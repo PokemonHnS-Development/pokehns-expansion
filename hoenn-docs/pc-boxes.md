@@ -30,6 +30,21 @@ Bryan asked what it would take to raise the PC from 14 boxes to 18–20. Not bui
 - **Wallpapers (2.1-33, lane A, WIP branch `v2.1-33-wallpapers`):** no conflict in data: wallpaper IDs stay one byte per box, and new boxes just get a default. It edits `src/pokemon_storage_system.c` (wallpaper menu), so build the box change after 33 merges to avoid a merge fight.
 - **Anamaria (2.1-32, merged):** her sorter already loops over `TOTAL_BOXES_COUNT` and allocates keys per slot (fine up to 18 in the heap). Two hard limits: `VAR_HOENN_ORGANIZER_NAMED` is a u16 bitmask (16 boxes max; 18 needs a second var) and her "boxes to leave alone" picker lists 0–13 in `data/scripts/hoenn_organizer.inc`. BY TYPE gets better: with 18 boxes each of the 18 types can have its own box.
 
+## Other ways to 18 (Bryan's follow-up)
+
+It's the **save chip** first and **EWRAM** second, not ROM: ROM can't be written while the game runs, so save data can't live there. 18 unpacked boxes need the PC in 11 of the 14 sectors, so SaveBlock1 + SaveBlock2 (19.6 KB used now) must fit in 3 (11.9 KB): about 7.7 KB has to go. EWRAM: 18 unpacked boxes cost +9.2 KB of the ~12 KB free; the packed format costs less RAM.
+
+| Option | Frees | Cost | Risk |
+|---|---|---|---|
+| Drop all record-mixing data: other players' bases (3,040), TV (720), Ranking Hall records (`FREE_RECORD_MIXING_HALL_RECORDS`, 1,032), trainer name records (240) | ~5.0 KB | M | Link-cable mixing stops bringing anything in. |
+| Turn on the remaining `include/config/save.h` frees: Union Room chat (212), link battle records (88), e-Reader Battle Tower (188), extra SaveBlock2 seen flags (108), Trainer Hill (28), Pokémon Jump (16) | ~0.6 KB | S each | Each one's feature has to be checked unused in HnS first. Mystery Gift, Mystery Event and the Enigma Berry are already freed. |
+| Rebuild the 64 object templates from ROM on load and save only their moved coordinates | ~1.2 KB | M | Lane code rewrites templates in RAM (Lugia cameo, Ampharos, Silver's starter), and every one of those needs checking. |
+| Move low-value data (contest winners 832, Dewford trends, Old Man, Lilycove Lady, Gabby & Ty…) to the recorded-battle sector, which is single copy | ~1.5 KB | M | Frontier battle recordings go; that data can be lost to a power cut mid-save. |
+| Put 2–4 boxes in single-copy sectors (recorded battle, a smaller Hall of Fame) | 4–8 KB | M | **A power cut mid-save can wipe those boxes.** No. |
+| LZ-compress the save | — | — | Size varies per save, so a full PC could stop fitting; Pokémon data is encrypted and barely compresses. No. |
+
+**Without packing,** 18 takes the first four rows together (~8.3 KB, just over the 7.7 KB), all with a save migration: about **L+**, with no slack left in SaveBlock1/2 and EWRAM nearly full. **With packing** (the table above) it's XL but leaves room. Both drop record mixing.
+
 ## Recommendation
 
 Do **16 boxes** as one L part after 2.1-33 merges (480 slots: a living dex of 416 plus 64 spare). Only go to **18** if Bryan really wants it, as a second XL part (packed format) built on top of 16, since that one touches every piece of box code and every Pokémon in the PC. Skip 20. Either way, decide first whether current saves must keep loading: that's what the migration cost is for.
