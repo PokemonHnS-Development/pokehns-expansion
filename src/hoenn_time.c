@@ -71,7 +71,7 @@ STATIC_ASSERT(HOENN_SPECIAL_WEATHER_STAGE < HOENN_WEATHER_CYCLE_LENGTH, HoennSpe
 // The emulator harness (tools/hoenn/emu/pt.py) pokes these at fixed offsets.
 STATIC_ASSERT(offsetof(struct SaveBlock1, weatherCycleStage) == 0x33, HoennHarnessWeatherStageOffset);
 STATIC_ASSERT(offsetof(struct SaveBlock1, weather) == 0x32, HoennHarnessWeatherOffset);
-STATIC_ASSERT(offsetof(struct SaveBlock2, localTimeOffset) == 0x98, HoennHarnessTimeOffsetOffset);
+STATIC_ASSERT(offsetof(struct SaveBlock2, localTimeOffset) == 0x30, HoennHarnessTimeOffsetOffset); // 0x98 until 2.1-37 freed the extra dex flags
 
 // ---- Weekday ----------------------------------------------------------------
 

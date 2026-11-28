@@ -4,7 +4,7 @@
 // She sorts the PC boxes three ways. One special does all of it:
 //
 //   setvar VAR_0x8004, HOENN_ORGANIZE_BY_NUMBER / _BY_TYPE / _BY_LEVEL
-//   copyvar VAR_0x8005, <boxes to leave alone, 0-13>
+//   copyvar VAR_0x8005, <boxes to leave alone, 0-17>
 //   specialvar VAR_RESULT, HoennOrganizeBoxes   @ HOENN_ORGANIZE_* below
 //
 // The sorted region is every box from the first one not left alone to the last.
@@ -230,7 +230,8 @@ static void TypeBoxName(u8 box, u8 group, u8 nth, bool32 shared)
 
 static void RelabelBoxes(struct OrganizerWork *w, u16 mode, u8 skip)
 {
-    u16 named = VarGet(VAR_HOENN_ORGANIZER_NAMED);
+    // A bit per box: VAR_HOENN_ORGANIZER_NAMED holds boxes 0-15, _HI the rest (2.1-37).
+    u32 named = VarGet(VAR_HOENN_ORGANIZER_NAMED) | (VarGet(VAR_HOENN_ORGANIZER_NAMED_HI) << 16);
     u8 box, starts[GROUP_EGGS + 1] = {0};
 
     for (box = skip; box < TOTAL_BOXES_COUNT; box++)
@@ -254,16 +255,17 @@ static void RelabelBoxes(struct OrganizerWork *w, u16 mode, u8 skip)
             }
             TypeBoxName(box, group, ++starts[group], shared);
             SetWallpaper(box, sGroupWallpaper[group]);
-            named |= 1 << box;
+            named |= 1u << box;
         }
-        else if (named & (1 << box))
+        else if (named & (1u << box))
         {
             DefaultBoxName(box);
             SetWallpaper(box, box % DEFAULT_WALLPAPER_COUNT);
-            named &= ~(1 << box);
+            named &= ~(1u << box);
         }
     }
-    VarSet(VAR_HOENN_ORGANIZER_NAMED, named);
+    VarSet(VAR_HOENN_ORGANIZER_NAMED, named & 0xFFFF);
+    VarSet(VAR_HOENN_ORGANIZER_NAMED_HI, named >> 16);
 }
 
 static u16 Organize(struct OrganizerWork *w, u16 mode, u8 skip)
