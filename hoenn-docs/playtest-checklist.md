@@ -808,3 +808,9 @@ Lane B's `## 2.0 part NN` sections go below this line, at the end of the file.
 - BROCK's, MISTY's and BLUE's weekend chains: on the weekend of each middle step, their gym guide names the place they're at (MT. MOON, the DAY CARE; SEAFOAM, the pool in her own gym; DAISY's house, OAK's lab), not their usual weekend spot.
 - Meet BRIDGETTE, AIDAN and BROCK the athlete: each one appears on the journal's HOENN tab and on TODAY every day afterwards. Before you meet them, Birch's aide's field notes may read their rumor out.
 - Completing the journal's HOENN page now needs the three friends met (not beaten) for Birch's JIRACHI DOLL.
+
+### 2.1-36 (the pre-pass)
+- CHUCK's weekend spot is now by MT. MORTAR's middle entrance, between the pools (it was on a lower floor you couldn't reach). On a weekend after beating him, walk in from ROUTE 42 and talk to him.
+- BROCK's second chain step is in the nook just below MT. MOON's fossil dig (it was inside the fenced dig). Walk there from the cave's entrance and do the step: the eggshells, ONIX's rock, the MOON STONE.
+- A 2.0 save: continue it on 2.1 and check your boxes, bag, badges and a few 2.0 events (a caught legend, a finished chain from 2.0) are as you left them.
+

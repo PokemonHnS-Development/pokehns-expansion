@@ -83,7 +83,7 @@
       "key": "CHUCK", "slot": 4, "part": "2.1-18",
       "gym": "CianwoodGym_hns", "trainer": "OBJ_EVENT_GFX_CHUCK_HNS", "story_flag": "0",
       "beaten": "FLAG_DEFEATED_CIANWOOD_GYM", "guide": null, "dojo": "FLAG_HIDE_DOJO_CHUCK", "cameo": null,
-      "spot": {"map": "MtMortar_1F_South_hns", "x": 27, "y": 43, "facing": "RIGHT", "elevation": 4},
+      "spot": {"map": "MtMortar_1F_South_hns", "x": 40, "y": 44, "facing": "UP", "elevation": 3},
       "line": [
         "WAHAHAH! {PLAYER}! You came all the way into MT. MORTAR?",
         "Every weekend I train by these waterfalls! My wife says I need a day off. THIS is my day off!",
