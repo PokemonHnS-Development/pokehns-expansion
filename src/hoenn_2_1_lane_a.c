@@ -34,9 +34,9 @@
 
 #if IS_HNS
 
-// 2.1-15: ETHAN or LYRA, your childhood friend next door, calls about every
-// other BADGE in Johto, Kanto badges 2/4/6, the Johto title and WALLACE (Aidan:
-// a call per badge was too many). Only the highest stage reached rings and the
+// 2.1-15: ETHAN or LYRA, your childhood friend next door, calls at a few
+// milestones: since 2.1-36c only two a region (NeighborStageCalls below;
+// Bryan: they show up in person a lot). Only the highest stage reached rings and the
 // ones below it are marked done, as Brendan & May's badge calls are
 // (src/hoenn_phone.c). At eight Kanto badges there's no call: they decide to
 // stay on as PROF. OAK's field aide in a scene in his lab (2.1-16), so Hoenn
@@ -84,6 +84,24 @@ u16 HoennNeighborStage(void)
     return NeighborStage();
 }
 
+// 2.1-36c (Bryan: they show up in person a lot, so twice a region): only
+// these stages ring. JOHTO: four BADGES and CHAMPION; KANTO: two and six
+// KANTO BADGES; HOENN: WALLACE (their only HOENN call; at eight KANTO BADGES
+// it's the lab scene). The other stages are passed silently.
+static bool32 NeighborStageCalls(u32 stage)
+{
+    switch (stage)
+    {
+    case 2: // four Johto badges
+    case 5: // Johto champion
+    case 6: // two Kanto badges
+    case 8: // six Kanto badges
+    case 9: // WALLACE
+        return TRUE;
+    }
+    return FALSE;
+}
+
 static u16 NeighborDueCall(void)
 {
     u32 i, stage;
@@ -95,7 +113,10 @@ static u16 NeighborDueCall(void)
     {
         for (i = 0; i + 1 < stage; i++)
             FlagSet(FLAG_HOENN_CALL_NEIGHBOR_FIRST + i);
-        return HOENN_CALL_NEIGHBOR_BADGE2 + stage - 1;
+        if (NeighborStageCalls(stage))
+            return HOENN_CALL_NEIGHBOR_BADGE2 + stage - 1;
+        // A stage without a call is marked passed, so the contact lines move on.
+        FlagSet(FLAG_HOENN_CALL_NEIGHBOR_FIRST + stage - 1);
     }
     return HOENN_CALL_NONE;
 }
