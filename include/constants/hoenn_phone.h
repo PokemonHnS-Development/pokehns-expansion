@@ -80,13 +80,13 @@
 #define HOENN_CALL_JOURNAL_JOHTO 100 // 2.1-06: Elm, the JOHTO page is all found
 #define HOENN_CALL_JOURNAL_KANTO 101 // Oak, KANTO
 #define HOENN_CALL_JOURNAL_HOENN 102 // Birch, HOENN
-#define HOENN_CALL_NEIGHBOR_BADGE2    103 // 2.1-15: ETHAN or LYRA, every other Johto badge: second
+#define HOENN_CALL_NEIGHBOR_BADGE2    103 // 2.1-15: ETHAN or LYRA, every other Johto badge: second (36c: not rung)
 #define HOENN_CALL_NEIGHBOR_BADGE4    104 // fourth
-#define HOENN_CALL_NEIGHBOR_BADGE6    105 // sixth
-#define HOENN_CALL_NEIGHBOR_BADGE8    106 // eighth
+#define HOENN_CALL_NEIGHBOR_BADGE6    105 // sixth (36c: not rung)
+#define HOENN_CALL_NEIGHBOR_BADGE8    106 // eighth (36c: not rung)
 #define HOENN_CALL_NEIGHBOR_CHAMPION  107 // Johto champion (they're off to help PROF. OAK)
 #define HOENN_CALL_NEIGHBOR_KANTO2    108 // every other Kanto badge: second
-#define HOENN_CALL_NEIGHBOR_KANTO4    109 // fourth
+#define HOENN_CALL_NEIGHBOR_KANTO4    109 // fourth (36c: not rung)
 #define HOENN_CALL_NEIGHBOR_KANTO6    110 // sixth (PROF. OAK asks them to stay)
 #define HOENN_CALL_NEIGHBOR_WALLACE   111 // Wallace beaten (their only Hoenn call; at 8 Kanto badges there's
                                           // no call: they decide to stay with OAK in a lab scene, 2.1-16)

@@ -643,6 +643,11 @@ Lane B's `## 2.0 part NN` sections go below this line, at the end of the file.
 - [ ] **HARD:** after the final Red (the Lv 100 Red), each friend asks NORMAL / HARD / NO; HARD is all Lv 100 (emulator-tested on Aidan) and the first HARD win has its own line (emulator-tested). Too hard, or about right for the last challenge before Pangea?
 - [ ] **Bridgette** still works the same after the scripts were merged into one (first meeting, battle and RUN re-checked on this build).
 
+### 2.1-36c (Bryan's text for AIDAN, BRIDGETTE and BROCK)
+- [ ] Every line from the PDF in game: meetings, name lines (name yourself AIDAN, BRIDGET or BROCK), "gotten stronger", the battle question and start, wins, forfeits, NO, "already battled", HARD wins and BROCK's type question. Meetings and AIDAN's battle tested.
+- [ ] Mid-battle lines: BRIDGETTE's first super-effective hit, last POKéMON and TYRANITAR PURSUIT line (two lines, no page break); AIDAN's first down, last POKéMON, low HP and switch (first down and switch tested); BROCK's first down, last POKéMON and switch.
+- [ ] BROCK's line once he's your BEST FRIEND (the Gion Shoja quote) after your first win against him.
+
 ### 2.1-14b (friends' battle tricks)
 - [ ] **Switching:** when your Pokémon is about to hit theirs super effectively, a friend switches to one that resists it (up to three times a battle). Emulator-tested: Aidan's AERODACTYL switched to SALAMENCE against LAPRAS's SURF. Does it feel clever, or too much?
 - [ ] **Lines:** Aidan's "Mid-air swap!" on his switch and "Pull the cord!" for his last Pokémon (emulator-tested). Not tested: Bridgette's PURSUIT jab (TYRANITAR switching in against a Pokémon weak to Dark), her super-effective and last-Pokémon lines, Brock's clap-and-swap and his lines, Aidan's low-HP line.
@@ -669,7 +674,7 @@ Lane B's `## 2.0 part NN` sections go below this line, at the end of the file.
 - [ ] **Elm's lab, first visit:** LYRA (a boy's game) or ETHAN (a girl's) is by the starter table. Before you pick, they explain the type triangle (emulator-tested); right after, "go show PROF. ELM". Does it feel like a friend you grew up with?
 - [ ] **After Elm's errand scene:** they call "Before you go, come here for a second!" (tested). Walk toward the exit: they come over, tell you about running and talking to your Pokémon, and register their number, then walk out ahead of you (tested from the middle tile; the left/right tiles step you to the middle first). Talking to them first works too.
 - [ ] **Route 29 catching demo:** on the way back from Mr. Pokémon, they run up behind you on Route 29 (column 19, on every row you can cross), their MARILL weakens a SENTRET (a HOOTHOOT at night) and they catch it, then give you 5 POKé BALLS (both emulator-tested from row 20). Check: their back pic and name in the battle, that your own party is back afterwards (tested), and that the battle music and ending look right. Rows 15–17 and 19/21 not walked in the emulator.
-- [ ] **Calls (every other badge since Aidan's cut):** Johto badges 2/4/6/8, Johto champion, Kanto badges 2/4/6, WALLACE; only the highest reached rings (2 Johto, 8 Johto, champion, 4 and 6 Kanto, WALLACE tested). No call at 16 badges (their decision is a scene in Oak's lab, 2.1-16). Does the story feel right with only the WALLACE call in Hoenn? Kanto 2 not heard in the emulator.
+- [ ] **Calls (two a region since 2.1-36c):** Johto at four badges and the Johto title, Kanto at two and six Kanto badges, Hoenn at WALLACE. Stages in between pass quietly (contact lines still move on). Tested: 8 Johto badges quiet, champion rings, 4 Kanto (with the title) quiet, 6 Kanto rings. No call at 16 badges (the Oak's lab scene, 2.1-16). Not heard in the emulator: the four-badge and Kanto 2 calls.
 - [ ] **Contact:** OLD FRIEND in the POKéGEAR list, NEW BARK TOWN; 11 lines by stage (Kanto lines at Oak's lab, a Hoenn line once you've been to Slateport). Not re-tested after the rework (the list itself was tested before it).
 - [ ] **Elm's journal calls** (2.1-06) now ring in Johto before you have Brendan & May's numbers (they couldn't before). Untested in the emulator on this part.
 
@@ -772,14 +777,13 @@ Lane B's `## 2.0 part NN` sections go below this line, at the end of the file.
 - MT. SILVER summit by day and by night: Red and Pikachu side by side on the middle of the peak; battle Red; Pikachu disappears with him afterwards.
 - PEWTER MUSEUM 1F on a weekend after beating BROCK: Onix beside him.
 
-### 2.1-30 (Ryan + THE LIBRARIAN)
-- Take the ferry to the BATTLE FRONTIER on each weekday (or change the day at a wall clock) and find RYAN in that day's lobby: SUN TOWER, MON FACTORY, TUE PIKE, WED ARENA, THU PALACE, FRI DOME, SAT PYRAMID. THE LIBRARIAN stands next to him. No other lobby has them.
-- First talk: his introduction. Talk to THE LIBRARIAN: the translation of "Nǚshìmen, xiānshengmen, huānyíng!" with an entry number. Talk to RYAN again: today's run (it names tomorrow's building), then his other lines in turn.
-- After each RYAN line, THE LIBRARIAN translates that line's phrase once, then says one of their own lines.
-- Read every pinyin line on your screen: the 14 new toned vowels (ā ǎ ē ě ī ǐ ō ǒ ū ǔ ǖ ǘ ǚ ǜ) next to the old ones (á à é è í ì ó ò ú ù). Small font: not used by these texts yet, so nothing to check there.
-- The record lines: a FACTORY or PYRAMID streak of 21+, a PIKE record of 28+, 35+ in the TOWER, all seven SILVER SYMBOLS, any GOLD SYMBOL, 100+ BP. The "never done a run" line goes away after your first record.
-- MAY's call after meeting RYAN (BRENDAN found the broadcast).
-- The rumor lines: VERMILION Pokémon Center's sailor (with 16 badges) and SLATEPORT's Pokémon Center woman, until you've met RYAN; the journal's HOENN page then lists "A loud trainer?".
+### 2.1-30 (RYAN; redone in 2.1-36c: Mandarin only, no LIBRARIAN)
+- Take the ferry to the BATTLE FRONTIER on each weekday (or change the day at a wall clock) and find RYAN in that day's lobby: SUN TOWER, MON FACTORY, TUE PIKE, WED ARENA, THU PALACE, FRI DOME, SAT PYRAMID. No other lobby has him, and THE LIBRARIAN is gone everywhere (TOWER tested).
+- First talk: his introduction. Then each talk is the next rant: sushi vs. pizza, picky eaters, delivering takeout, movie trivia, school and teachers, then back to the start. Each one opens with "Wǒ kěyǐ shuō yí jù ma?" and ends with "Hǎo, wǒ shuō wán le." (introduction and the first two rants tested).
+- **Check the Mandarin** against `hoenn-docs/2.1-ryan.md` (hanzi, pinyin and English): wording, tones, and whether it sounds like him.
+- Read every pinyin line on your screen: the 14 new toned vowels (ā ǎ ē ě ī ǐ ō ǒ ū ǔ ǖ ǘ ǚ ǜ) next to the old ones (á à é è í ì ó ò ú ù).
+- MAY's call after meeting RYAN (BRENDAN saw you there and got a rant of his own).
+- The rumor lines: VERMILION Pokémon Center's sailor (with 16 badges) and SLATEPORT's Pokémon Center woman, until you've met RYAN; the journal's HOENN page then lists "A loud trainer?" (entry title RYAN).
 
 ### 2.1-29 (people's Pokémon, Hoenn)
 - Walk through Hoenn towns and rooms (Slateport, Lilycove, Mauville, Rustboro, the Rustboro flats, the Cove Lily Motel, Lilycove's department store): no pet blocks a door, a path, a counter or someone you want to talk to.

@@ -12,13 +12,9 @@ HoennSeek_EventScript_PhoneEvent21LaneA::
 	case HOENN_CALL_JOURNAL_JOHTO, HoennSeek_EventScript_CallJournalJohto @ 2.1-06
 	case HOENN_CALL_JOURNAL_KANTO, HoennSeek_EventScript_CallJournalKanto
 	case HOENN_CALL_JOURNAL_HOENN, HoennSeek_EventScript_CallJournalHoenn
-	case HOENN_CALL_NEIGHBOR_BADGE2, HoennSeek_EventScript_CallNeighborBadge2 @ 2.1-15
 	case HOENN_CALL_NEIGHBOR_BADGE4, HoennSeek_EventScript_CallNeighborBadge4
-	case HOENN_CALL_NEIGHBOR_BADGE6, HoennSeek_EventScript_CallNeighborBadge6
-	case HOENN_CALL_NEIGHBOR_BADGE8, HoennSeek_EventScript_CallNeighborBadge8
 	case HOENN_CALL_NEIGHBOR_CHAMPION, HoennSeek_EventScript_CallNeighborChampion
 	case HOENN_CALL_NEIGHBOR_KANTO2, HoennSeek_EventScript_CallNeighborKanto2
-	case HOENN_CALL_NEIGHBOR_KANTO4, HoennSeek_EventScript_CallNeighborKanto4
 	case HOENN_CALL_NEIGHBOR_KANTO6, HoennSeek_EventScript_CallNeighborKanto6
 	case HOENN_CALL_NEIGHBOR_WALLACE, HoennSeek_EventScript_CallNeighborWallace
 	case HOENN_CALL_DAN, HoennSeek_EventScript_CallDan @ 2.1-31 (hoenn_dan.inc)
@@ -666,205 +662,205 @@ HoennSeek_Text_TypeFairy:
 
 @ ---- EXPLORER BRIDGETTE (Route 111) ----
 HoennSeek_Text_BridgetteMeet::
-	.string "Oh! Hello! I didn't hear you\n"
-	.string "over the wind.\p"
-	.string "I'm BRIDGETTE. I came all the way\n"
-	.string "from SINNOH to explore ruins.\p"
-	.string "This one hums at night, did you\n"
-	.string "know? I've been mapping it for\l"
-	.string "weeks now.$"
+	.string "Oh! Hi. Sorry, the wind out here eats\n"
+	.string "every single sound.\p"
+	.string "I'm BRIDGETTE. I flew in from SINNOH for\n"
+	.string "these ruins, which sounds cooler than\l"
+	.string "it is.\p"
+	.string "They hum at night, by the way. I've been\n"
+	.string "mapping them for weeks. I'm totally\l"
+	.string "normal about it.$"
 
 HoennSeek_Text_BridgetteNameAidan::
-	.string "Wait, your name's {PLAYER}?\n"
-	.string "My boyfriend is named AIDAN too!$"
+	.string "Wait, your name's {PLAYER}? My boyfriend's\n"
+	.string "named AIDAN too! He's a total chud.$"
 
 HoennSeek_Text_BridgetteNameBridget::
-	.string "{PLAYER}? Hey, that's my name!\n"
-	.string "Well, almost.$"
+	.string "{PLAYER}? Hey, that's my name! Minus the\n"
+	.string "TTE. Knockoff energy, but I respect it.$"
 
 HoennSeek_Text_BridgetteAgain::
-	.string "Back again? The ruins aren't\n"
-	.string "going anywhere. Neither am I.\p"
-	.string "Up for another battle?$"
+	.string "Oh hey, you again. Honestly the highlight\n"
+	.string "of my week.\p"
+	.string "Wanna battle?$"
 
 HoennSeek_Text_BridgetteStronger::
-	.string "Oh, it's you! I've been training\n"
-	.string "between digs.\p"
-	.string "My team's gotten stronger since\n"
-	.string "our last battle. Want to see?$"
+	.string "Okay, so I may have been training instead\n"
+	.string "of mapping. Don't tell anyone.\p"
+	.string "My team's way stronger now. Like, scary.\n"
+	.string "Wanna see?$"
 
 HoennSeek_Text_BridgetteAsk::
-	.string "You look like a strong TRAINER.\n"
-	.string "How about a battle?$"
+	.string "You look like you could take me. Wanna\n"
+	.string "find out?$"
 
 HoennSeek_Text_BridgetteGo::
-	.string "Let's go! I'll try not to get\n"
-	.string "sand in your eyes.$"
+	.string "Okay, let's go! No hard feelings if I win!$"
 
 HoennSeek_Text_BridgetteDefeat::
-	.string "You won! I knew this desert was\n"
-	.string "hiding something good.$"
+	.string "No, because how did you even do that?$"
 
 HoennSeek_Text_BridgetteWon::
-	.string "That was fun! Come back tomorrow.\n"
-	.string "I'll have dug up a new strategy.$"
+	.string "That was so fun. I'm gonna replay it in my\n"
+	.string "head all night.\p"
+	.string "Come back tomorrow. I'll have a\n"
+	.string "new strategy.$"
 
 HoennSeek_Text_BridgetteRan::
-	.string "Giving up already? The desert\n"
-	.string "gets to everyone.\p"
-	.string "Come back when you're ready.$"
+	.string "You ran? In front of me? That's chud\n"
+	.string "behavior, honestly.\p"
+	.string "Come back when you're ready. I'll pretend\n"
+	.string "I didn't see that.$"
 
 HoennSeek_Text_BridgetteDecline::
-	.string "That's fine. I'll be right\n"
-	.string "here, digging away.$"
+	.string "That's fine. I'll just be here. Alone. In a\n"
+	.string "desert. It's fine.$"
 
 HoennSeek_Text_BridgetteToday::
-	.string "I'm all battled out for today.\n"
-	.string "The ruins come first!\p"
-	.string "Come back tomorrow.$"
+	.string "I'm battled out for today. The ruins need\n"
+	.string "me. Come back tomorrow.$"
 
 HoennSeek_Text_BridgetteHardWon::
-	.string "Every one of them at their best,\n"
-	.string "and you still dug your way out.\p"
-	.string "I'm writing this one down in my\n"
-	.string "field notes. In ink!$"
+	.string "Everyone at full strength and you STILL\n"
+	.string "won? Fire.\p"
+	.string "I'm putting this in my field notes. In pen.\n"
+	.string "That's how serious this is.$"
 
 @ ---- SKYDIVER AIDAN (Route 119, the ledge above the Weather Institute) ----
 HoennSeek_Text_AidanMeet::
-	.string "Whoa, hey! Careful near the edge.\p"
-	.string "I'm AIDAN. I skydive! I come up\n"
-	.string "here to read the wind before\l"
-	.string "a jump.\p"
-	.string "The INSTITUTE folks tell me when\n"
-	.string "the updrafts are good. Today's\l"
-	.string "looking perfect.$"
+	.string "Oh, hey. Didn't hear you come up. Careful\n"
+	.string "by the edge.\p"
+	.string "I'm AIDAN. I jump off this ledge, mostly.\n"
+	.string "Best wind reads in HOENN, lowkey.\p"
+	.string "The INSTITUTE folks ping me when the\n"
+	.string "updrafts are good. Today's looking\l"
+	.string "pretty clean.$"
 
 HoennSeek_Text_AidanNameAidan::
-	.string "Hold on, you're {PLAYER} too?\n"
-	.string "That's my name!$"
+	.string "Wait, you're {PLAYER} too? Okay, that's\n"
+	.string "kind of sick.$"
 
 HoennSeek_Text_AidanNameBridget::
 	.string "{PLAYER}? No way. My girlfriend's\n"
-	.string "named BRIDGETTE!$"
+	.string "BRIDGETTE. She's gonna think that's\l"
+	.string "so funny.$"
 
 HoennSeek_Text_AidanAgain::
-	.string "Back up here? The view's worth\n"
-	.string "the climb, right?\p"
-	.string "Want to battle before I jump?$"
+	.string "Oh, you're back. The climb's brutal, huh?\n"
+	.string "Worth it though.\p"
+	.string "Wanna battle before I head out?$"
 
 HoennSeek_Text_AidanStronger::
-	.string "Hey! I've been jumping every day.\n"
-	.string "My team's gotten stronger too.\p"
-	.string "Want to see how high we fly now?$"
+	.string "Yo. I've been putting in work with my team\n"
+	.string "since last time.\p"
+	.string "Not to be dramatic, but we're kind of\n"
+	.string "different now. Wanna see?$"
 
 HoennSeek_Text_AidanAsk::
-	.string "You look like you've got guts.\n"
-	.string "Battle me before my next jump?$"
+	.string "You look like you know what you're doing.\n"
+	.string "Down to battle?$"
 
 HoennSeek_Text_AidanGo::
-	.string "Three, two, one... Let's go!$"
+	.string "Alright. Let's send it.$"
 
 HoennSeek_Text_AidanDefeat::
-	.string "Whoa! That was a free fall!$"
+	.string "Okay, yeah. That's fair. Good battle.$"
 
 HoennSeek_Text_AidanWon::
-	.string "You knocked the wind right out\n"
-	.string "of my sails!\p"
-	.string "I'm done for today. Come find\n"
-	.string "me tomorrow!$"
+	.string "That was actually so fun. You're good,\n"
+	.string "for real.\p"
+	.string "I'm done for today though. Come find\n"
+	.string "me tomorrow?$"
 
 HoennSeek_Text_AidanHardWon::
-	.string "Everyone at full strength and\n"
-	.string "you still came out on top?\p"
-	.string "That's the biggest rush I've had\n"
-	.string "without a parachute!$"
+	.string "Everyone at full strength and you still\n"
+	.string "beat me? Okay.\p"
+	.string "That's genuinely impressive. I'm gonna be\n"
+	.string "thinking about that one.$"
 
 HoennSeek_Text_AidanRan::
-	.string "Pulled the cord early, huh?\n"
-	.string "No shame in a safe landing.$"
+	.string "Hey, bailing is valid. Knowing when to call\n"
+	.string "it is the whole sport, honestly.$"
 
 HoennSeek_Text_AidanDecline::
-	.string "Suit yourself! I'll be up here\n"
-	.string "watching the clouds.$"
+	.string "No worries. I'll be up here for a while.$"
 
 HoennSeek_Text_AidanToday::
-	.string "I'm done battling for today.\n"
-	.string "Saving my energy for the jump!\p"
-	.string "Come back tomorrow.$"
+	.string "I'm good on battles for today. Gonna\n"
+	.string "catch a jump before the wind turns.\p"
+	.string "Come back tomorrow, yeah?$"
 
 @ ---- ATHLETE BROCK (Route 115, the north end of the beach) ----
 HoennSeek_Text_BrockMeet::
-	.string "HEY! You! Yeah, YOU!\p"
-	.string "I'm BROCK! Not the gym leader!\n"
-	.string "I train right here on the sand!$"
+	.string "HEY. You. Yeah, you. Stop right there.\p"
+	.string "I'm BROCK. Not the GYM LEADER. The\n"
+	.string "better BROCK.\p"
+	.string "Will you be able to deal with my hunger?$"
 
 HoennSeek_Text_BrockNameBrock::
 	.string "Wait, your name's {PLAYER}?!\p"
-	.string "With a name like that, you must\n"
-	.string "be a very good TRAINER!$"
+	.string "Are you strong because you're a BROCK…\n"
+	.string "or are you a BROCK because\l"
+	.string "you're strong?$"
 
 HoennSeek_Text_BrockTypeQuestion::
-	.string "Before anything else, tell me!\n"
+	.string "Hold on. Before anything else, I need to\n"
+	.string "know what's on the menu.\p"
 	.string "What type of POKéMON are you into?$"
 
 HoennSeek_Text_BrockTypeShared::
-	.string "{STR_VAR_1}!! Now THAT'S taste!\p"
-	.string "My {STR_VAR_2} is going to\n"
-	.string "love you!$"
+	.string "{STR_VAR_1}!! Now THAT sounds filling! My\n"
+	.string "{STR_VAR_2} has been waiting for someone\l"
+	.string "like you!$"
 
 HoennSeek_Text_BrockTypeOther::
-	.string "{STR_VAR_1}? Ha! None of mine are,\n"
-	.string "but I respect a TRAINER who\l"
-	.string "knows what they like!$"
+	.string "{STR_VAR_1}? None of mine are. Huh.\p"
+	.string "Maybe that's the flavor I've\n"
+	.string "been missing.$"
 
 HoennSeek_Text_BrockAgain::
-	.string "You came back! I knew it!\p"
-	.string "Want to go another round?$"
+	.string "You hungry for more?$"
 
 HoennSeek_Text_BrockAgainBest::
-	.string "BEST FRIEND!! You're here!\n"
-	.string "I've been training all day!\p"
-	.string "Another round? Say yes!$"
+	.string "The bells of the Gion Shoja temple echo\n"
+	.string "the impermanence of all things.\p"
+	.string "The color of the sala flowers reveals the\n"
+	.string "truth that the prosperous must decline.\p"
+	.string "However! We are the exception!$"
 
 HoennSeek_Text_BrockStronger::
-	.string "I've been doing sprints in the\n"
-	.string "sand since our last battle!\p"
-	.string "My team got stronger too. Ready\n"
-	.string "to feel it?$"
+	.string "Since our last battle, I've been starving.\n"
+	.string "You're the only one who can get rid of\l"
+	.string "this hunger.\p"
+	.string "My team's on another level now. Let's\n"
+	.string "go again.$"
 
 HoennSeek_Text_BrockAsk::
-	.string "Now that we know each other,\n"
-	.string "how about a battle?$"
+	.string "Now that we know each other… words\n"
+	.string "are unnecessary!$"
 
 HoennSeek_Text_BrockGo::
-	.string "Give me everything you've got!$"
+	.string "Nah. I'd win.$"
 
 HoennSeek_Text_BrockDefeat::
-	.string "WHAT A BATTLE!!\n"
-	.string "My heart is pounding!$"
+	.string "…Stand proud. You're strong.$"
 
 HoennSeek_Text_BrockWon::
-	.string "That settles it. From now on,\n"
-	.string "you're my BEST FRIEND!\p"
-	.string "Come back tomorrow, best friend!$"
+	.string "Thank you, I'm full now.\p"
+	.string "Come back tomorrow! Next time, I'll win.$"
 
 HoennSeek_Text_BrockHardWon::
-	.string "Every one of my team at full\n"
-	.string "power, and you beat them all!\p"
-	.string "Best friend for life.\n"
-	.string "No take-backs!$"
+	.string "Ah… you seriously are way too sweet.$"
 
 HoennSeek_Text_BrockRan::
-	.string "Taking a breather? Smart! Come\n"
-	.string "back when your legs are ready!$"
+	.string "Running already? That's how losers think.$"
 
 HoennSeek_Text_BrockDecline::
-	.string "No? That's fine! I'll be right\n"
-	.string "here doing push-ups!$"
+	.string "No? Don't worry. Everyone's scared of the\n"
+	.string "strongest at first.$"
 
 HoennSeek_Text_BrockToday::
-	.string "I'm all trained out for today,\n"
-	.string "best friend!\p"
+	.string "Sorry, I'm full now.\p"
 	.string "Come back tomorrow!$"
 
 @ ==== 2.1-15: your childhood friend, ETHAN or LYRA ====
@@ -873,9 +869,9 @@ HoennSeek_Text_BrockToday::
 @ more than you do and teach you things: types before you pick a starter,
 @ running from wild battles, your walking POKéMON and the POKéGEAR's phone
 @ after you get it (their number), how to catch on ROUTE 29 on the way back
-@ from MR. POKéMON (with POKé BALLS), then a call every other BADGE in Johto
-@ and Kanto (up to the sixth Kanto one), at the Johto title and after WALLACE
-@ (NeighborDueCall, src/hoenn_2_1_lane_a.c). After the Kanto title they decide,
+@ from MR. POKéMON (with POKé BALLS), then two calls a region since 2.1-36c
+@ (Bryan): four BADGES and the Johto title, two and six KANTO BADGES, and
+@ WALLACE (NeighborDueCall, src/hoenn_2_1_lane_a.c). After the Kanto title they decide,
 @ in a scene with PROF. OAK in his lab (2.1-16), to stay on as his field aide,
 @ which is why they're seldom heard from in Hoenn. VAR_HOENN_NEIGHBOR_STATE is
 @ HOENN_NEIGHBOR_*. Their objects take VAR_OBJ_GFX_ID_E, set on arrival.
@@ -1111,25 +1107,10 @@ HoennSeek_Movement_NeighborRunOff:
 	step_end
 
 @ ---- event calls (lower milestones are marked done when a higher one rings) ----
-HoennSeek_EventScript_CallNeighborBadge2::
-	setflag (FLAG_HOENN_CALL_NEIGHBOR_FIRST + 0)
-	call HoennSeek_EventScript_NeighborSpeaker
-	pokenavcall HoennSeek_Text_CallNeighborBadge2
-	goto HoennSeek_EventScript_CallEnd
 HoennSeek_EventScript_CallNeighborBadge4::
 	setflag (FLAG_HOENN_CALL_NEIGHBOR_FIRST + 1)
 	call HoennSeek_EventScript_NeighborSpeaker
 	pokenavcall HoennSeek_Text_CallNeighborBadge4
-	goto HoennSeek_EventScript_CallEnd
-HoennSeek_EventScript_CallNeighborBadge6::
-	setflag (FLAG_HOENN_CALL_NEIGHBOR_FIRST + 2)
-	call HoennSeek_EventScript_NeighborSpeaker
-	pokenavcall HoennSeek_Text_CallNeighborBadge6
-	goto HoennSeek_EventScript_CallEnd
-HoennSeek_EventScript_CallNeighborBadge8::
-	setflag (FLAG_HOENN_CALL_NEIGHBOR_FIRST + 3)
-	call HoennSeek_EventScript_NeighborSpeaker
-	pokenavcall HoennSeek_Text_CallNeighborBadge8
 	goto HoennSeek_EventScript_CallEnd
 HoennSeek_EventScript_CallNeighborChampion::
 	setflag (FLAG_HOENN_CALL_NEIGHBOR_FIRST + 4)
@@ -1140,11 +1121,6 @@ HoennSeek_EventScript_CallNeighborKanto2::
 	setflag (FLAG_HOENN_CALL_NEIGHBOR_FIRST + 5)
 	call HoennSeek_EventScript_NeighborSpeaker
 	pokenavcall HoennSeek_Text_CallNeighborKanto2
-	goto HoennSeek_EventScript_CallEnd
-HoennSeek_EventScript_CallNeighborKanto4::
-	setflag (FLAG_HOENN_CALL_NEIGHBOR_FIRST + 6)
-	call HoennSeek_EventScript_NeighborSpeaker
-	pokenavcall HoennSeek_Text_CallNeighborKanto4
 	goto HoennSeek_EventScript_CallEnd
 HoennSeek_EventScript_CallNeighborKanto6::
 	setflag (FLAG_HOENN_CALL_NEIGHBOR_FIRST + 7)
@@ -1244,15 +1220,6 @@ HoennSeek_Text_R29Bye:
 	.string "I'm off to check the trees by\n"
 	.string "CHERRYGROVE. Call me anytime!$"
 
-HoennSeek_Text_CallNeighborBadge2:
-	.string "Two BADGES already! PROF. ELM\n"
-	.string "read me the LEAGUE's note.\p"
-	.string "Did FALKNER and BUGSY give you\n"
-	.string "TMs? Open your BAG and teach\l"
-	.string "them to a POKéMON that can\l"
-	.string "learn them.\p"
-	.string "GOLDENROD is huge, so use the\n"
-	.string "MAP in your POKéGEAR. Bye!$"
 
 HoennSeek_Text_CallNeighborBadge4:
 	.string "You beat MORTY! That's four\n"
@@ -1264,22 +1231,7 @@ HoennSeek_Text_CallNeighborBadge4:
 	.string "The BURNED TOWER is in PROF.\n"
 	.string "ELM's next report, thanks to me!$"
 
-HoennSeek_Text_CallNeighborBadge6:
-	.string "Six BADGES, {PLAYER}! PROF. ELM\n"
-	.string "pinned the LEAGUE's notes to\l"
-	.string "the lab wall.\p"
-	.string "Here's a tip: let a POKéMON hold\n"
-	.string "a BERRY. It eats it by itself\l"
-	.string "when it's in trouble!$"
 
-HoennSeek_Text_CallNeighborBadge8:
-	.string "All eight BADGES! PROF. ELM got\n"
-	.string "the note and called me right away.\p"
-	.string "The POKéMON LEAGUE is past\n"
-	.string "VICTORY ROAD. Stock up on\l"
-	.string "potions before you go in!\p"
-	.string "MARILL and I are cheering for\n"
-	.string "you, {PLAYER}!$"
 
 HoennSeek_Text_CallNeighborChampion:
 	.string "You're the CHAMPION?! PROF. OAK\n"
@@ -1301,13 +1253,6 @@ HoennSeek_Text_CallNeighborKanto2:
 	.string "Catch some for your POKéDEX.\n"
 	.string "PROF. OAK will love that.$"
 
-HoennSeek_Text_CallNeighborKanto4:
-	.string "Four KANTO BADGES! PROF. OAK read\n"
-	.string "the note out loud, twice.\p"
-	.string "I've been mapping where KANTO's\n"
-	.string "POKéMON live for his POKéDEX.\p"
-	.string "It's like ROUTE 29 all over\n"
-	.string "again, just a lot bigger!$"
 
 HoennSeek_Text_CallNeighborKanto6:
 	.string "Six KANTO BADGES! Only two to go.\p"
