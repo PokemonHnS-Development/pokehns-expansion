@@ -1,5 +1,8 @@
 #!/usr/bin/env python3
-"""Hoenn & Seek 2.1-28: people's Pokémon (plan section 8).
+"""Hoenn & Seek 2.1-28: people's Pokémon (plan section 8); 2.1-29 adds Hoenn.
+
+Hoenn maps (game_version emerald) read the JSON's "hoenn" section over the top-level lists
+(region_cfg), and Emerald's own Pokémon sprites (EMERALD_MON_GFX) count as a room's Pokémon.
 
 HnS's Pokémon objects nearly all sit in scenery, and most houses have none. This gives
 people their Pokémon, from data/hoenn/peoples_pokemon.json (its comment explains the keys):
@@ -288,7 +291,9 @@ def toward(frm, to):
 
 class Placer:
     def __init__(self, folder, m, cfg, never, baseline):
-        self.folder, self.m, self.cfg, self.never = folder, m, cfg, never
+        self.folder, self.m, self.never = folder, m, never
+        self.cfg = region_cfg(cfg, region_of(m))
+        self.owner_species = {s for v in self.cfg["owners"].values() for s in v}
         self.room = Room(folder, m)
         self.rng = random.Random(zlib.crc32(folder.encode()))
         b = baseline.get(folder, [0, 0])
@@ -323,7 +328,7 @@ class Placer:
             local = sorted({o["graphics_id"].split("SPECIES_")[1] for o in self.room.objs
                             if "MON_BASE+SPECIES_" in o["graphics_id"] and o.get("script") != SCRIPT
                             and "+" not in o["graphics_id"].split("SPECIES_")[1]})
-            out += [s for s in local if s not in out and s not in self.never and (s in self.cfg["local_ok"] or s in OWNER_SPECIES)]
+            out += [s for s in local if s not in out and s not in self.never and (s in self.cfg["local_ok"] or s in self.owner_species)]
         return out
 
     def try_place(self, species, xy, elev, flag, movement):
@@ -389,19 +394,46 @@ class Placer:
                 return
 
 
-OWNER_SPECIES = set()
+# Emerald's own Pokémon graphics (2.1-29): a Hoenn room with one of these has a Pokémon.
+EMERALD_MON_GFX = re.compile(r"OBJ_EVENT_GFX_(ZIGZAGOON_\d|SKITTY|WINGULL|AZURILL|AZUMARILL|KECLEON|"
+                             r"PIKACHU|VIGOROTH_\w+|POOCHYENA|KIRLIA|DUSCLOPS)$")
 
 
 def is_pokemon(o):
     g = o.get("graphics_id", "")
-    return "MON_BASE" in g or "GFX_SPECIES" in g
+    return "MON_BASE" in g or "GFX_SPECIES" in g or bool(EMERALD_MON_GFX.match(g))
+
+
+def region_of(m):
+    return "hoenn" if m.get("game_version") == "emerald" else "johto_kanto"
+
+
+def region_cfg(cfg, region):
+    """The config for one region: cfg with the region's section (2.1-29: "hoenn") laid
+    over it. owners, local_ok, room_species and fallback are replaced whole, pairs merged."""
+    over = cfg.get(region)
+    if not over:
+        return cfg
+    out = dict(cfg)
+    for k in ("owners", "local_ok"):
+        if k in over:
+            out[k] = over[k]
+    ic = dict(cfg["interiors"])
+    for k in ("room_species", "fallback"):
+        if k in over:
+            ic[k] = over[k]
+    out["interiors"] = ic
+    towns = dict(cfg["towns"])
+    towns["pairs"] = {**cfg["towns"]["pairs"], **over.get("pairs", {})}
+    out["towns"] = towns
+    return out
 
 
 def wanted(folder, m, cfg):
     """'town', 'interior' or None."""
     if folder in cfg["skip"] or folder.endswith("_hoenn"):
         return None
-    region = "hoenn" if m.get("game_version") == "emerald" else "johto_kanto"
+    region = region_of(m)
     if region not in cfg["regions"]:
         return None
     if m["map_type"] in cfg["towns"]["types"]:
@@ -418,10 +450,14 @@ def wanted(folder, m, cfg):
 def main():
     cfg = json.load(open(P("data/hoenn/peoples_pokemon.json")))
     never = never_species(cfg)
-    OWNER_SPECIES.update(s for v in cfg["owners"].values() for s in v)
-    for sp in {s for v in cfg["owners"].values() for s in v} | set(cfg["interiors"]["room_species"].values()):
-        if sp in never:
-            sys.exit("peoples_pokemon.json: %s is one-of-a-kind or never a pet" % sp)
+    for region in ("johto_kanto", "hoenn"):
+        rc = region_cfg(cfg, region)
+        owned = {s for v in rc["owners"].values() for s in v}
+        pets = owned | set(rc["interiors"]["room_species"].values()) | \
+            {s for v in rc["interiors"]["fallback"].values() for s in v}
+        for sp in pets:
+            if sp in never:
+                sys.exit("peoples_pokemon.json: %s is one-of-a-kind or never a pet" % sp)
     baseline = json.load(open(CS.BASELINE))["maps"] if os.path.exists(CS.BASELINE) else {}
     towns = rooms = pets = 0
     missed = []
@@ -434,7 +470,7 @@ def main():
         if kind and m["layout"] in F.LAYOUTS:
             pl = Placer(folder, m, cfg, never, baseline)
             if kind == "town":
-                pl.town(cfg["towns"]["pairs"].get(folder, cfg["towns"]["pairs_default"]))
+                pl.town(pl.cfg["towns"]["pairs"].get(folder, cfg["towns"]["pairs_default"]))
                 towns += bool(pl.added)
             else:
                 pl.interior()
