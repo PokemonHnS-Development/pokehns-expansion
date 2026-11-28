@@ -34,14 +34,34 @@ Bryan asked what it would take to raise the PC from 14 boxes to 18–20. Not bui
 
 It's the **save chip** first and **EWRAM** second, not ROM: ROM can't be written while the game runs, so save data can't live there. 18 unpacked boxes need the PC in 11 of the 14 sectors, so SaveBlock1 + SaveBlock2 (19.6 KB used now) must fit in 3 (11.9 KB): about 7.7 KB has to go. EWRAM: 18 unpacked boxes cost +9.2 KB of the ~12 KB free; the packed format costs less RAM.
 
-| Option | Frees | Cost | Risk |
+Measured with `sizeof` (arm-none-eabi-gcc, this tree, Nov 28): SaveBlock1 15,760, SaveBlock2 3,892, SaveBlock3 1,252, PC 34,144 B.
+
+| Data | Bytes | What it is | Emulator (mGBA) |
 |---|---|---|---|
-| Drop all record-mixing data: other players' bases (3,040), TV (720), Ranking Hall records (`FREE_RECORD_MIXING_HALL_RECORDS`, 1,032), trainer name records (240) | ~5.0 KB | M | Link-cable mixing stops bringing anything in. |
-| Turn on the remaining `include/config/save.h` frees: Union Room chat (212), link battle records (88), e-Reader Battle Tower (188), extra SaveBlock2 seen flags (108), Trainer Hill (28), Pokémon Jump (16) | ~0.6 KB | S each | Each one's feature has to be checked unused in HnS first. Mystery Gift, Mystery Event and the Enigma Berry are already freed. |
-| Rebuild the 64 object templates from ROM on load and save only their moved coordinates | ~1.2 KB | M | Lane code rewrites templates in RAM (Lugia cameo, Ampharos, Silver's starter), and every one of those needs checking. |
-| Move low-value data (contest winners 832, Dewford trends, Old Man, Lilycove Lady, Gabby & Ty…) to the recorded-battle sector, which is single copy | ~1.5 KB | M | Frontier battle recordings go; that data can be lost to a power cut mid-save. |
-| Put 2–4 boxes in single-copy sectors (recorded battle, a smaller Hall of Fame) | 4–8 KB | M | **A power cut mid-save can wipe those boxes.** No. |
-| LZ-compress the save | — | — | Size varies per save, so a full PC could stop fitting; Pokémon data is encrypted and barely compresses. No. |
+| **Record mixing** | | | |
+| Other players' secret bases (19 of 20) | 3,040 | Friends' bases appear in your world | Needs two linked copies of the game |
+| Other players' Battle Tower trainers | 1,180 | Their tower teams show up in your tower | Same |
+| Ranking Hall records | 1,032 | Their Frontier streaks next to yours | Same |
+| Other players' TV shows (20 of 25) | 720 | Their shows air on your TV | Same |
+| Trainer name records | 240 | Who you've mixed with | Same |
+| Mixing gift | 16 | Leftover Mystery Gift mixing slot | Same |
+| **Small switches** | | | |
+| Union Room chat phrases | 210 | Wireless Union Room chat | Can't: mGBA has no wireless adapter |
+| e-Reader Battle Tower trainer | 188 | A trainer scanned from an e-Reader card | Cards were Japan-only |
+| Pokédex padding (2 × 55) | 110 | Unused room after the dex flags | Nothing visible |
+| Extra SaveBlock2 seen flags | 108 | Unused copy of the dex flags | Nothing visible |
+| Link battle records | 88 | Link win/loss table | Works over a link cable |
+| Trainer Hill | 28 | The Hill's times and progress | Works solo, so keep it |
+| Pokémon Jump, Dodrio Berry Picking, Berry Crush records | 16 each | Wireless minigame records | Can't: wireless only |
+| **Other** | | | |
+| Object templates (64 × 24) | 1,536 (~1,280 freed) | Where map objects stand; could be rebuilt from ROM, saving only moved coordinates | Not a feature. Lane code that moves templates needs checking |
+| Contest winners | 416 | Contest hall winners, museum paintings | Works solo |
+| Mauville Old Man, Lilycove Lady | 64 each | Their stories/quizzes/favors | Works solo |
+| Dewford trend | 40 | The trendy phrase | Works solo |
+| Gabby & Ty | 12 | Their TV interviews | Works solo |
+| Frontier battle recording | its own sector | Rewatching a recorded battle | Works solo |
+
+**Adding up for 18 without packing** (about 7,750 B must go): record mixing 6,228 + the small switches except Trainer Hill ~770 = ~7,000, still ~750 short. Rebuilding the object templates from ROM (~1,280) closes the gap with ~500 B spare. Or moving the solo-play items (contest winners … Gabby & Ty, ~600) into the recorded-battle sector (single copy, and recordings go) plus a little more. Putting boxes in single-copy sectors (a power cut mid-save can wipe them) and LZ-compressing the save (a full PC might not fit) are still not recommended.
 
 **Without packing,** 18 takes the first four rows together (~8.3 KB, just over the 7.7 KB), all with a save migration: about **L+**, with no slack left in SaveBlock1/2 and EWRAM nearly full. **With packing** (the table above) it's XL but leaves room. Both drop record mixing.
 
