@@ -110,7 +110,8 @@ def main():
     s += ["@ Story flags the gym objects had: " + ", ".join(old), ""]
     for l in leaders:
         k = l["key"]
-        s += ["%s::" % spot_script(k), "\tlock", "\tfaceplayer"]
+        s += ["%s::" % spot_script(k), "\tlock", "\tfaceplayer",
+              "\tsetflag FLAG_HOENN_MET_WEEKEND_LEADER @ 2.1-35: the journal's LEADER_WEEKENDS is found"]
         if l.get("chain"):  # 2.1-21: a fan chain's script runs first (TRUE = it said its line)
             s += ["\tcall %s" % l["chain"],
                   "\tgoto_if_eq VAR_RESULT, TRUE, %s_Rematch" % spot_script(k)]
@@ -122,15 +123,32 @@ def main():
         if l.get("rematch"):  # Hoenn: the leader's own rematch, once it's open
             s.append("\tgoto_if_set %s, %s" % (l["rematch"]["if_set"], l["rematch"]["script"]))
         s += ["\tclosemessage", "\trelease", "\tend", ""]
-        if l["guide"]:
+        if l["guide"] and l.get("guide_chain_lines"):
+            # 2.1-35: a fan chain can keep the leader at one of its own places on a weekend
+            # (src/hoenn_fan_chains.c sets the spot flag and clears that place's flag), so the
+            # guide names the place the leader is at, and only falls back once none is shown.
+            places = list(l["guide_chain_lines"])
+            s += ["%s::" % guide_script(k),
+                  "\tgoto_if_unset FLAG_HOENN_WEEKEND_SPOT_%s, %s_Spot" % (k, guide_script(k))]
+            s += ["\tgoto_if_unset %s, %s_%d" % (f, guide_script(k), n) for n, f in enumerate(places)]
+            s += ["\tgoto %s" % l["guide"], ""]
+            for n, label in [("Spot", "HoennSeek_Text_WeekendGuide_%s" % k)] + \
+                    [(n, "HoennSeek_Text_WeekendGuide_%s_%d" % (k, n)) for n in range(len(places))]:
+                s += ["%s_%s:" % (guide_script(k), n),
+                      "\tsetflag FLAG_HOENN_HEARD_LEADER_WEEKENDS @ 2.1-35: the journal heard it from a guide",
+                      "\tmsgbox %s, MSGBOX_NPC" % label, "\tend", ""]
+        elif l["guide"]:
             s += ["%s::" % guide_script(k),
                   "\tgoto_if_set FLAG_HOENN_WEEKEND_SPOT_%s, %s" % (k, l["guide"]),
+                  "\tsetflag FLAG_HOENN_HEARD_LEADER_WEEKENDS @ 2.1-35: the journal heard it from a guide",
                   "\tmsgbox HoennSeek_Text_WeekendGuide_%s, MSGBOX_NPC" % k, "\tend", ""]
     for l in leaders:
         k = l["key"]
         s += ["HoennSeek_Text_Weekend_%s:" % k, '\t.string "%s$"' % wrap(l["line"]), ""]
         if l["guide"]:
             s += ["HoennSeek_Text_WeekendGuide_%s:" % k, '\t.string "%s$"' % wrap(l["guide_line"]), ""]
+            for n, lines in enumerate(l.get("guide_chain_lines", {}).values()):
+                s += ["HoennSeek_Text_WeekendGuide_%s_%d:" % (k, n), '\t.string "%s$"' % wrap(lines), ""]
     open(P("data/scripts/hoenn_weekends.inc"), "w").write("\n".join(s))
 
     # ---- map.json edits -------------------------------------------------------------

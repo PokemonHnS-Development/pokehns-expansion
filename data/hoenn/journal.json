@@ -159,6 +159,12 @@
      "heard": {},
      "when": {"repeat": true, "text": "Today: {STR_VAR_1} on {STR_VAR_2}."}},
 
+    {"key": "LEADER_WEEKENDS", "page": "johto", "hint": "Leaders off duty?", "title": "Leaders' weekends",
+     "rumor": "Once you've beaten a GYM LEADER, they spend SATURDAY and SUNDAY away from their GYM. The GYM GUIDE knows where they've gone.",
+     "found_text": "GYM LEADERS on their days off. Every one of them has a favorite place to spend the weekend.",
+     "found": [{"flag": "FLAG_HOENN_MET_WEEKEND_LEADER"}],
+     "heard": {"calls": ["HOENN_CALL_WEEKENDS"], "if": [{"flag": "FLAG_HOENN_HEARD_LEADER_WEEKENDS"}]},
+     "when": {"days": ["SAT", "SUN"], "repeat": true, "text": "SATURDAYS and SUNDAYS, once beaten."}},
     {"key": "BULBASAUR_GARDEN", "page": "kanto", "hint": "A secret garden?", "title": "BULBASAUR's garden",
      "rumor": "BILL's grandpa says BULBASAUR meet in a garden behind his house. In the morning, slip through the trees above the cape.",
      "found_text": "A whole garden of BULBASAUR, and three of them blooming into IVYSAUR at once.",
@@ -425,6 +431,24 @@
      "rumor": "A trainer at the BATTLE FRONTIER talks through every battle for an audience at home, half of it in another language. He's in a different building each day.",
      "found_text": "RYAN narrates his FRONTIER runs in two languages. THE LIBRARIAN writes down every word and translates.",
      "found": [{"flag": "FLAG_HOENN_RYAN_MET"}],
-     "heard": {"lines": ["STORY_RYAN_J", "STORY_RYAN_H"]}}
+     "heard": {"lines": ["STORY_RYAN_J", "STORY_RYAN_H"]}},
+    {"key": "FRIEND_BRIDGETTE", "page": "hoenn", "hint": "An explorer?", "title": "EXPLORER BRIDGETTE",
+     "rumor": "An explorer from SINNOH camps in the ROUTE 111 desert, right by the DESERT RUINS. She battles anyone who finds her.",
+     "found_text": "BRIDGETTE, the explorer by the DESERT RUINS. One battle a day, if you're up for it.",
+     "found": [{"flag": "FLAG_HOENN_MET_BRIDGETTE"}],
+     "heard": {},
+     "when": {"repeat": true, "text": "Once a day, by the DESERT RUINS."}},
+    {"key": "FRIEND_AIDAN", "page": "hoenn", "hint": "A skydiver?", "title": "SKYDIVER AIDAN",
+     "rumor": "Someone in a wing suit keeps landing on ROUTE 119's high ledge, above the WEATHER INSTITUTE. He's a trainer, and a strong one.",
+     "found_text": "AIDAN, the skydiver above the WEATHER INSTITUTE. He's up for a battle once a day.",
+     "found": [{"flag": "FLAG_HOENN_MET_AIDAN"}],
+     "heard": {},
+     "when": {"repeat": true, "text": "Once a day, above the WEATHER INSTITUTE."}},
+    {"key": "FRIEND_BROCK", "page": "hoenn", "hint": "A beach athlete?", "title": "ATHLETE BROCK",
+     "rumor": "A loud athlete trains at the north end of ROUTE 115's beach, and he wants a battle with anyone who'll give him one.",
+     "found_text": "BROCK, the athlete on ROUTE 115's beach. Not the GYM LEADER! One battle a day.",
+     "found": [{"flag": "FLAG_HOENN_MET_BROCK"}],
+     "heard": {},
+     "when": {"repeat": true, "text": "Once a day, on ROUTE 115's beach."}}
   ]
 }

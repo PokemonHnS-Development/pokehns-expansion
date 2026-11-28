@@ -16,7 +16,7 @@
     "chain: (2.1-21) a fan chain's script the spot calls first (data/hoenn/fan_chains.json); it returns VAR_RESULT TRUE when it said its own line.",
     "spot: where the leader spends Saturdays and Sundays: map, x, y, facing, elevation. The leader's follower there",
     "comes from data/hoenn/trainer_followers.json (the trainer graphics_id is unique on the spot map).",
-    "line: what the leader says at the spot (before the rematch question). guide_line: the gym guide on a weekend."
+    "line: what the leader says at the spot (before the rematch question). guide_line: the gym guide on a weekend. guide_chain_lines (2.1-35, leaders with a chain): the guide's line while the leader is at that chain place instead of the spot (place hide flag -> lines)."
   ],
   "leaders": [
     {
@@ -150,7 +150,17 @@
       "guide_line": [
         "BROCK? He spends his weekends at the PEWTER MUSEUM, staring at fossils.",
         "He'll be back on MONDAY, solid as a rock."
-      ]
+      ],
+      "guide_chain_lines": {
+        "FLAG_HOENN_CHAIN_BROCK_MTMOON": [
+          "BROCK's not at the MUSEUM this weekend. He went up to MT. MOON, by the fossil dig.",
+          "Something about CLEFAIRY. He'll be back on MONDAY."
+        ],
+        "FLAG_HOENN_CHAIN_BROCK_DAYCARE": [
+          "BROCK went all the way to the DAY CARE on ROUTE 34 this weekend. In JOHTO!",
+          "He wants to learn breeding from the experts. He'll be back on MONDAY."
+        ]
+      }
     },
     {
       "key": "MISTY", "slot": 9, "part": "2.1-19",
@@ -165,7 +175,17 @@
       "guide_line": [
         "MISTY's gone swimming! On weekends she swims out to the SEAFOAM ISLANDS on ROUTE 20.",
         "She'll be back on MONDAY. Probably sunburned."
-      ]
+      ],
+      "guide_chain_lines": {
+        "FLAG_HOENN_CHAIN_MISTY_SEAFOAM": [
+          "MISTY swam right into the SEAFOAM ISLANDS this weekend. She's in the hall inside the west entrance, off ROUTE 20.",
+          "She'll be back on MONDAY."
+        ],
+        "FLAG_HOENN_CHAIN_MISTY_GYM": [
+          "The GYM's closed this weekend. MISTY's rehearsing her water show, and that's her in the pool!",
+          "She won't battle until MONDAY, but you can go and say hi."
+        ]
+      }
     },
     {
       "key": "SURGE", "slot": 10, "part": "2.1-19",
@@ -255,7 +275,17 @@
       "guide_line": [
         "BLUE takes weekends off. He trains on ROUTE 22, west of town, on the way to the LEAGUE.",
         "He'll be back on MONDAY. Bragging, probably."
-      ]
+      ],
+      "guide_chain_lines": {
+        "FLAG_HOENN_CHAIN_BLUE_DAISY": [
+          "BLUE went home to PALLET TOWN this weekend, to his sister DAISY's house. Can you believe it?",
+          "He'll be back on MONDAY."
+        ],
+        "FLAG_HOENN_CHAIN_BLUE_LAB": [
+          "BLUE's in PALLET TOWN this weekend, at PROF. OAK's lab. Don't tell him I told you.",
+          "He'll be back on MONDAY."
+        ]
+      }
     },
     {
       "key": "ROXANNE", "slot": 16, "part": "2.1-20",
