@@ -45,6 +45,8 @@ It's the **save chip** first and **EWRAM** second, not ROM: ROM can't be written
 
 **Without packing,** 18 takes the first four rows together (~8.3 KB, just over the 7.7 KB), all with a save migration: about **L+**, with no slack left in SaveBlock1/2 and EWRAM nearly full. **With packing** (the table above) it's XL but leaves room. Both drop record mixing.
 
+**Old saves (Bryan, Nov 28): not needed.** No migration: the save version goes up and older saves are refused as a new layout. That takes the riskiest work out, so 16 is about **M+** and 18 with packing about **L** (one long part plus heavy PC testing).
+
 ## Recommendation
 
 Do **16 boxes** as one L part after 2.1-33 merges (480 slots: a living dex of 416 plus 64 spare). Only go to **18** if Bryan really wants it, as a second XL part (packed format) built on top of 16, since that one touches every piece of box code and every Pokémon in the PC. Skip 20. Either way, decide first whether current saves must keep loading: that's what the migration cost is for.
