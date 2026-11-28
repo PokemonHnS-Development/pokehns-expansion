@@ -998,13 +998,13 @@ HoennSeek_Text_JournalRyanRunsHint::
 	.string "A loud trainer?$"
 
 HoennSeek_Text_JournalRyanRunsTitle::
-	.string "RYAN's runs$"
+	.string "RYAN$"
 
 HoennSeek_Text_JournalRyanRunsRumor::
-	.string "A trainer at the BATTLE FRONTIER\ntalks through every battle for an\laudience at home, half of it in\lanother language. He's in a\ldifferent building each day.$"
+	.string "A man at the BATTLE FRONTIER only\nspeaks Mandarin, and he has a lot\lto say. He's in a different\lbuilding each day.$"
 
 HoennSeek_Text_JournalRyanRunsFoundText::
-	.string "RYAN narrates his FRONTIER runs in\ntwo languages. THE LIBRARIAN\lwrites down every word\land translates.$"
+	.string "RYAN only speaks Mandarin. He\nalways asks if he can say one\lthing, then says a lot more:\lPIZZA, picky eaters,\lmovies, school...$"
 
 HoennSeek_Text_JournalFriendBridgetteHint::
 	.string "An explorer?$"
@@ -1043,7 +1043,7 @@ HoennSeek_Text_JournalFriendBrockTitle::
 	.string "ATHLETE BROCK$"
 
 HoennSeek_Text_JournalFriendBrockRumor::
-	.string "A loud athlete trains at the north\nend of ROUTE 115's beach, and he\lwants a battle with anyone who'll\lgive him one.$"
+	.string "A loud athlete trains at the north\nend of ROUTE 115's beach. He says\lhe's the strongest, and he'll\lbattle anyone to prove it.$"
 
 HoennSeek_Text_JournalFriendBrockFoundText::
 	.string "BROCK, the athlete on ROUTE 115's\nbeach. Not the GYM LEADER! One\lbattle a day.$"

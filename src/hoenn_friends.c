@@ -169,13 +169,13 @@ static EWRAM_DATA u8 sTauntsDone = 0;   // bit per friend: the switch line was s
 #define MAX_SWITCH_TRICKS 3
 
 // Trainer slides (the engine's mid-battle lines), one array per friend.
-static const u8 sText_BridgetteSuperEffective[] = _("Ooh, right on a weak spot!\nI'm writing that down.");
-static const u8 sText_BridgetteLast[] = _("Last one out of the dig site!\nLet's find something good!");
-static const u8 sText_AidanFirstDown[] = _("Ouch! Hard landing for that one.");
-static const u8 sText_AidanLast[] = _("Last one in the plane...\nPull the cord!");
-static const u8 sText_AidanLowHp[] = _("We're coming in fast!\nBrace for landing!");
-static const u8 sText_BrockFirstDown[] = _("HA! You're even better than\nI thought!");
-static const u8 sText_BrockLast[] = _("Last one standing! Let's make\nthis one count!");
+static const u8 sText_BridgetteSuperEffective[] = _("Okay, ow! You didn't have to be\nthat accurate.");
+static const u8 sText_BridgetteLast[] = _("Last one out. This is giving underdog\narc. Let's go!");
+static const u8 sText_AidanFirstDown[] = _("Ah, my bad, buddy. Take a rest.");
+static const u8 sText_AidanLast[] = _("Last one. Okay, no stress. We've been\nhere before.");
+static const u8 sText_AidanLowHp[] = _("Hmm. This is getting a little sketchy.");
+static const u8 sText_BrockFirstDown[] = _("Are you my dessert?");
+static const u8 sText_BrockLast[] = _("This is dessert!");
 
 static const u8 *const sFriendSlides[HOENN_FRIEND_COUNT][TRAINER_SLIDE_COUNT] =
 {
@@ -198,9 +198,9 @@ static const u8 *const sFriendSlides[HOENN_FRIEND_COUNT][TRAINER_SLIDE_COUNT] =
 };
 
 // Lines on a voluntary switch (BS_HoennFriendSwitchTaunt).
-static const u8 sText_BridgettePursuit[] = _("TYRANITAR's here! Go on, switch\nout. I dare you. PURSUIT's ready!");
-static const u8 sText_AidanSwitch[] = _("Mid-air swap! Never jump\nwithout a backup chute!");
-static const u8 sText_BrockSwitch[] = _("CLAP! Switched places!\nBet you didn't see that coming!");
+static const u8 sText_BridgettePursuit[] = _("TYRANITAR's here! Go on, switch out,\nchud. I dare you. PURSUIT's ready!");
+static const u8 sText_AidanSwitch[] = _("Swapping out. Gotta read the room.");
+static const u8 sText_BrockSwitch[] = _("Turn the volume up! This is a funeral\nfor the living!");
 
 bool32 HoennIsFriendTrainer(const struct Trainer *trainer)
 {
