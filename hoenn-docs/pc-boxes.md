@@ -65,6 +65,8 @@ Measured with `sizeof` (arm-none-eabi-gcc, this tree, Nov 28): SaveBlock1 15,760
 
 **Without packing,** 18 takes record mixing, the small switches and the object-template rebuild together: about **L** (no migration, since old saves don't need to load), with ~0.5 KB of slack in SaveBlock1/2 and EWRAM nearly full (+9.2 KB of ~12 KB). **With packing** it's L too, leaves room in both, and only needs record mixing gone.
 
+**Keeping 5 secret bases (Bryan's idea):** `SECRET_BASES_COUNT` 20 → 5 (yours + 4 mixed in) frees 2,400 B instead of 3,040. Fine with the packed format (it needs ~3.8 KB freed); without packing it leaves 18 ~140 B short unless the solo extras (~600 B) move to the recorded-battle sector.
+
 **Old saves (Bryan, Nov 28): not needed.** No migration: the save version goes up and older saves are refused as a new layout. That takes the riskiest work out, so 16 is about **M+** and 18 with packing about **L** (one long part plus heavy PC testing).
 
 **Cutting Gen 4+ species (Bryan's follow-up):** frees ~8.2 MB of ROM (plan section 1) but almost no save space or EWRAM. Each boxed Pokémon is a fixed 80 B whatever the species count. The species ID is 11 bits of that, and ~450 species would need 9, so a packed record saves 2 bits per Pokémon. The Pokédex flags are padded to a fixed 191 B each; dropping the padding would free ~0.3 KB. It doesn't change the box options above.
