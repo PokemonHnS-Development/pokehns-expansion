@@ -1,4 +1,4 @@
-// Hoenn & Seek 2.1-37: 18 PC boxes in the same 128 KB save chip.
+// Hoenn & Seek 2.1-36d: 18 PC boxes in the same 128 KB save chip.
 //
 // The save slot is 14 sectors of SECTOR_DATA_SIZE (3,968) bytes. Emerald gives
 // SaveBlock2 one sector, SaveBlock1 four and the PC nine, each block starting

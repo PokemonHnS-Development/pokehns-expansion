@@ -230,7 +230,7 @@ static void TypeBoxName(u8 box, u8 group, u8 nth, bool32 shared)
 
 static void RelabelBoxes(struct OrganizerWork *w, u16 mode, u8 skip)
 {
-    // A bit per box: VAR_HOENN_ORGANIZER_NAMED holds boxes 0-15, _HI the rest (2.1-37).
+    // A bit per box: VAR_HOENN_ORGANIZER_NAMED holds boxes 0-15, _HI the rest (2.1-36d).
     u32 named = VarGet(VAR_HOENN_ORGANIZER_NAMED) | (VarGet(VAR_HOENN_ORGANIZER_NAMED_HI) << 16);
     u8 box, starts[GROUP_EGGS + 1] = {0};
 

@@ -98,7 +98,7 @@ static void *sBattleTowerSave_Duplicate;
 static u32 sRecordStructSize;
 static u8 sDaycareMailRandSum;
 #if FREE_RECORD_MIXING_HALL_RECORDS == FALSE
-// Hoenn & Seek 2.1-37: one per link partner. Emerald used HALL_RECORDS_COUNT, which was 3
+// Hoenn & Seek 2.1-36d: one per link partner. Emerald used HALL_RECORDS_COUNT, which was 3
 // only because that is the number of partners; it keeps 2 records now.
 #define HALL_MIX_PARTNERS (MAX_LINK_PLAYERS - 1)
 static struct PlayerHallRecords *sPartnerHallRecords[HALL_MIX_PARTNERS];

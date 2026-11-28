@@ -818,3 +818,8 @@ Lane B's `## 2.0 part NN` sections go below this line, at the end of the file.
 - BROCK's second chain step is in the nook just below MT. MOON's fossil dig (it was inside the fenced dig). Walk there from the cave's entrance and do the step: the eggshells, ONIX's rock, the MOON STONE.
 - A 2.0 save: continue it on 2.1 and check your boxes, bag, badges and a few 2.0 events (a caught legend, a finished chain from 2.0) are as you left them.
 
+### 2.1-36d (18 PC boxes)
+- Start a new game (older saves no longer load: the title shows only NEW GAME). Fill some boxes past BOX14, save from the START menu, turn off, CONTINUE: every Pokémon, box name and wallpaper in BOX15–BOX18 is back.
+- Ask ANAMARIA to sort with 18 boxes (BY TYPE names and wallpapers past BOX14; leave 15–17 boxes alone in her picker).
+- Save in a link room or the Battle Frontier (they save the first sectors only): continue and check your boxes are unchanged.
+- Own a secret base and mix records: up to 6 bases are kept. The Ranking Hall and the Battle Tower records show 2 entries each.

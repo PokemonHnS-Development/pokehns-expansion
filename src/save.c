@@ -15,7 +15,7 @@
 #include "constants/rematches.h"
 #include "event_data.h"
 #include "hoenn_flags.h" // Hoenn & Seek
-#include "hoenn_save_stream.h" // Hoenn & Seek 2.1-37
+#include "hoenn_save_stream.h" // Hoenn & Seek 2.1-36d
 
 static u16 CalculateChecksum(void *, u16);
 static bool8 ReadFlashSector(u8, struct SaveSector *);
@@ -55,7 +55,7 @@ static void CopyFromSaveBlock3(u32, struct SaveSector *);
     min(sizeof(structure) - chunkNum * SECTOR_DATA_SIZE, SECTOR_DATA_SIZE) : 0 \
 }
 
-#if !IS_HNS // Hoenn & Seek 2.1-37: HnS saves one stream instead (src/hoenn_save_stream.c)
+#if !IS_HNS // Hoenn & Seek 2.1-36d: HnS saves one stream instead (src/hoenn_save_stream.c)
 struct
 {
     u16 offset;
@@ -97,7 +97,7 @@ STATIC_ASSERT(sizeof(struct SaveBlock3) <= SAVE_BLOCK_3_CHUNK_SIZE * NUM_SECTORS
 // migration rather than another field.
 STATIC_ASSERT(sizeof(struct ChallengeSettings) == 32, ChallengeSettingsLayoutPinned);
 STATIC_ASSERT(sizeof(struct SaveBlock2) <= SECTOR_DATA_SIZE, SaveBlock2FreeSpace);
-#if !IS_HNS // Hoenn & Seek 2.1-37: src/hoenn_save_stream.c checks the stream instead
+#if !IS_HNS // Hoenn & Seek 2.1-36d: src/hoenn_save_stream.c checks the stream instead
 STATIC_ASSERT(sizeof(struct SaveBlock1) <= SECTOR_DATA_SIZE * (SECTOR_ID_SAVEBLOCK1_END - SECTOR_ID_SAVEBLOCK1_START + 1), SaveBlock1FreeSpace);
 STATIC_ASSERT(sizeof(struct PokemonStorage) <= SECTOR_DATA_SIZE * (SECTOR_ID_PKMN_STORAGE_END - SECTOR_ID_PKMN_STORAGE_START + 1), PokemonStorageFreeSpace);
 #endif
@@ -223,7 +223,7 @@ static u8 HandleWriteSector(u16 sectorId, const struct SaveSectorLocation *locat
 
     // Copy current data to temp buffer for writing
 #if IS_HNS
-    // Hoenn & Seek 2.1-37: the slot is one stream with a packed PC (src/hoenn_save_stream.c).
+    // Hoenn & Seek 2.1-36d: the slot is one stream with a packed PC (src/hoenn_save_stream.c).
     (void)data;
     HoennSaveStreamFillSector(sectorId, gReadWriteSector->data);
 #else
@@ -365,7 +365,7 @@ static u8 HandleReplaceSector(u16 sectorId, const struct SaveSectorLocation *loc
 
     // Copy current data to temp buffer for writing
 #if IS_HNS
-    // Hoenn & Seek 2.1-37: the slot is one stream with a packed PC (src/hoenn_save_stream.c).
+    // Hoenn & Seek 2.1-36d: the slot is one stream with a packed PC (src/hoenn_save_stream.c).
     (void)data;
     HoennSaveStreamFillSector(sectorId, gReadWriteSector->data);
 #else
@@ -735,7 +735,7 @@ static u16 CalculateChecksum(void *data, u16 size)
 static void UpdateSaveAddresses(void)
 {
 #if IS_HNS
-    // Hoenn & Seek 2.1-37: every sector is a full slice of one stream
+    // Hoenn & Seek 2.1-36d: every sector is a full slice of one stream
     // (src/hoenn_save_stream.c); only the size is read (for the checksum).
     int i;
     for (i = 0; i < NUM_SECTORS_PER_SLOT; i++)

@@ -80,3 +80,16 @@ Measured with `sizeof` (arm-none-eabi-gcc, this tree, Nov 28): SaveBlock1 15,760
 ## Recommendation
 
 Do **16 boxes** as one L part after 2.1-33 merges (480 slots: a living dex of 416 plus 64 spare). Only go to **18** if Bryan really wants it, as a second XL part (packed format) built on top of 16, since that one touches every piece of box code and every Pokémon in the PC. Skip 20. Either way, decide first whether current saves must keep loading: that's what the migration cost is for.
+
+## Built in 2.1-36d (Bryan, Nov 28: 18 boxes, keep more)
+
+Bryan chose 18 boxes (540 slots) and asked to cut less. What was built:
+
+- **One save stream** (`src/hoenn_save_stream.c`): SaveBlock2, SaveBlock1, then the PC, cut into the slot's 14 sectors. No fixed sector per block any more; SaveBlock1 still ends in sector 3, so link and Frontier saves (sectors 0–3) still work.
+- **Packed box record, 73 bytes** in flash only (581 of 640 bits). RAM is unchanged (80 bytes), so no box code changed. Dropped: checksum (recomputed), tera type, hyper training, dynamax/gigantamax, shadow, three Gen 3 ribbons nothing gives, unused bits.
+- **Cuts:** Union Room chat, Pokémon Jump record, dex padding, SaveBlock2's extra seen flags, the e-Reader trainer, fusion storage (not saved; HnS has no fusion items).
+- **Kept, smaller:** 6 secret bases (was 20), 2 Battle Tower records (5), 2 Ranking Hall records per facility (3), 10 trainer name records (20).
+- **Kept as is:** TV shows, Trainer Hill, contest winners, the Old Man, Lilycove Lady, Dewford trend, Gabby & Ty, object templates.
+- **Result:** the slot has 343 B spare. EWRAM 97.34% (+5.6 KB for the 4 new boxes). ROM −1,472 B release.
+- **Old saves don't load** (save version 9, new sector signature), as Bryan agreed.
+- **Tested** on the harness: all 540 slots filled from four seeds (random-bit Pokémon, real ones, bad eggs, empty slots), saved, reloaded from flash and compared bit by bit (`tools/hoenn/emu/pc_boxes_test/`); the PC shows BOX18 and wraps. Not tested: ANAMARIA with 18 boxes, link saves (in the playtest checklist).

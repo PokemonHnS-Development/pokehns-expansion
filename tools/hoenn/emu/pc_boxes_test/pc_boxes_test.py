@@ -1,4 +1,4 @@
-# 2.1-37 harness test for the packed PC save (see README.md). Run from ~/emu
+# 2.1-36d harness test for the packed PC save (see README.md). Run from ~/emu
 # with the test-only pctest.gba/.elf:  python3 <repo>/tools/hoenn/emu/pc_boxes_test/pc_boxes_test.py [seed]
 #
 # Fills all 540 slots (random-bit Pokémon with a right checksum, real ones made

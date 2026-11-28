@@ -1,7 +1,7 @@
 #ifndef GUARD_HOENN_SAVE_STREAM_H
 #define GUARD_HOENN_SAVE_STREAM_H
 
-// Hoenn & Seek 2.1-37: 18 PC boxes. See src/hoenn_save_stream.c.
+// Hoenn & Seek 2.1-36d: 18 PC boxes. See src/hoenn_save_stream.c.
 
 // A boxed Pokémon in the save (RAM keeps the normal 80-byte struct BoxPokemon).
 #define HOENN_PACKED_BOXMON_SIZE 73

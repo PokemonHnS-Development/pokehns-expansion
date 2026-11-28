@@ -1,4 +1,4 @@
-# 18 PC boxes: harness test of the packed save (2.1-37)
+# 18 PC boxes: harness test of the packed save (2.1-36d)
 
 Tests `src/hoenn_save_stream.c` on a **test-only ROM**. Nothing here is built into the game.
 
@@ -23,5 +23,5 @@ every dropped bit must be 0, and the names, wallpapers, current box and player n
 Setting `gHoennPcTest.pad[0]` (byte at +9) to 1 fills with real Pokémon only and keeps the default
 box names: that's the mode for screenshots of the PC.
 
-Result at 2.1-37: PASS on seeds 1234, 7, 99 and 31337 (each 540 slots: ~225 random, ~205 real,
+Result at 2.1-36d: PASS on seeds 1234, 7, 99 and 31337 (each 540 slots: ~225 random, ~205 real,
 25–44 bad eggs, 61–84 empty).

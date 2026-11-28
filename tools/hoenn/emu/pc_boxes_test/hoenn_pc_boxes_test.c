@@ -1,4 +1,4 @@
-// TEST-ONLY (2.1-37): never built into the game. Fills all 540 PC slots, the
+// TEST-ONLY (2.1-36d): never built into the game. Fills all 540 PC slots, the
 // box names, wallpapers and current box from a seed, for pc_boxes_test.py.
 #include "global.h"
 #include "pokemon.h"
