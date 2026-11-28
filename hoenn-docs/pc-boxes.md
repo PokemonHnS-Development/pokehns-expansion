@@ -63,7 +63,7 @@ Measured with `sizeof` (arm-none-eabi-gcc, this tree, Nov 28): SaveBlock1 15,760
 
 **Adding up for 18 without packing** (about 7,750 B must go): record mixing 6,228 + the small switches except Trainer Hill ~770 = ~7,000, still ~750 short. Rebuilding the object templates from ROM (~1,280) closes the gap with ~500 B spare. Or moving the solo-play items (contest winners … Gabby & Ty, ~600) into the recorded-battle sector (single copy, and recordings go) plus a little more. Putting boxes in single-copy sectors (a power cut mid-save can wipe them) and LZ-compressing the save (a full PC might not fit) are still not recommended.
 
-**Without packing,** 18 takes the first four rows together (~8.3 KB, just over the 7.7 KB), all with a save migration: about **L+**, with no slack left in SaveBlock1/2 and EWRAM nearly full. **With packing** (the table above) it's XL but leaves room. Both drop record mixing.
+**Without packing,** 18 takes record mixing, the small switches and the object-template rebuild together: about **L** (no migration, since old saves don't need to load), with ~0.5 KB of slack in SaveBlock1/2 and EWRAM nearly full (+9.2 KB of ~12 KB). **With packing** it's L too, leaves room in both, and only needs record mixing gone.
 
 **Old saves (Bryan, Nov 28): not needed.** No migration: the save version goes up and older saves are refused as a new layout. That takes the riskiest work out, so 16 is about **M+** and 18 with packing about **L** (one long part plus heavy PC testing).
 
