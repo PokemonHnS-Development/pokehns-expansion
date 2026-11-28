@@ -71,6 +71,8 @@ Measured with `sizeof` (arm-none-eabi-gcc, this tree, Nov 28): SaveBlock1 15,760
 
 **The recommended build, in numbers:** packed 18 (~72 B per boxed Pokémon) with Bryan's list minus the solo extras and without the object-template change: frees 4,438 B (needs ~3,780). 420 → 540 slots (+120). Spare per save copy afterwards: ~620 B PC + ~660 B SaveBlock1/2 + 372 B SaveBlock3 ≈ 1,650 B (2,128 today). EWRAM about +0.5 KB net (the PC grows 4.9 KB, SaveBlock1/2 shrink 4.4 KB). SaveBlock1 and 2 share 4 sectors as one chunked block.
 
+**Keep more (Bryan, Nov 28, 4:51 PM CT: go ahead, remove less). Proposed:** also cut the unused data (dex padding 110, SaveBlock2 extra seen flags 108, e-Reader tower trainer 188, mixing gift 16 = 422 B), then keep secret bases 6 (+160 over 5), Battle Tower records 2 (+236), Ranking Hall 2 per facility (+344), trainer name records 10 (+120). Union Room chat and Pokémon Jump stay cut (wireless only). Leaves ~220 B slack in SaveBlock1/2, ~1.2 KB per save copy in all. Awaiting Bryan's OK.
+
 **Old saves (Bryan, Nov 28): not needed.** No migration: the save version goes up and older saves are refused as a new layout. That takes the riskiest work out, so 16 is about **M+** and 18 with packing about **L** (one long part plus heavy PC testing).
 
 **Cutting Gen 4+ species (Bryan's follow-up):** frees ~8.2 MB of ROM (plan section 1) but almost no save space or EWRAM. Each boxed Pokémon is a fixed 80 B whatever the species count. The species ID is 11 bits of that, and ~450 species would need 9, so a packed record saves 2 bits per Pokémon. The Pokédex flags are padded to a fixed 191 B each; dropping the padding would free ~0.3 KB. It doesn't change the box options above.
