@@ -54,7 +54,7 @@ Maps checked: 880. Over budget: 61 (all recorded in `data/hoenn/screen_baseline.
 | NewBarkTown_PlayersHouse_2F_hns | 12 | 12 ⚠ | (0, 0) |
 | NewSinjoh_hns | 15 ⚠ | 12 ⚠ | (20, 23) |
 | Route123 | 16 ⚠ | 8 | (17, 9) |
-| SlateportCity | 16 ⚠ | 5 | (24, 28) |
+| SlateportCity | 16 ⚠ | 5 | (23, 28) |
 | VioletCity_hns | 16 ⚠ | 10 ⚠ | (38, 39) |
 | BurnedTower_B1F_hns | 13 | 11 ⚠ | (15, 6) |
 | CeladonCity_GameCorner_hns | 11 | 11 ⚠ | (9, 2) |

@@ -774,6 +774,12 @@ Lane B's `## 2.0 part NN` sections go below this line, at the end of the file.
 - MAY's call after meeting RYAN (BRENDAN found the broadcast).
 - The rumor lines: VERMILION Pokémon Center's sailor (with 16 badges) and SLATEPORT's Pokémon Center woman, until you've met RYAN; the journal's HOENN page then lists "A loud trainer?".
 
+### 2.1-29 (people's Pokémon, Hoenn)
+- Walk through Hoenn towns and rooms (Slateport, Lilycove, Mauville, Rustboro, the Rustboro flats, the Cove Lily Motel, Lilycove's department store): no pet blocks a door, a path, a counter or someone you want to talk to.
+- Littleroot: the two family houses' 1F (Vigoroth movers) and 2F rooms have no new pet; Steven's house in Mossdeep has none either.
+- Talk to a few pets: each plays its cry and lets you go.
+- Busy screens (Slateport's market, Lilycove's harbor side, Mauville): no Pokémon objects missing or showing the wrong colours.
+
 ### 2.1-28 (people's Pokémon, Johto/Kanto)
 - Walk through towns and rooms: no pet blocks a door, a path, a counter or someone you want to talk to (the generator checks this, but cutscenes walk people around: watch the scenes in New Bark, Cherrygrove, Goldenrod and Ecruteak).
 - Talk to a few pets: each plays its cry and lets you go.
