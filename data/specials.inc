@@ -841,6 +841,7 @@ gSpecials::
 	def_special HoennDanFinishedCount
 	def_special HoennDanPushEpisodes
 	def_special HoennDanReplayNext
+	def_special HoennWallpaperTakeNews @ 2.1-33
 	@ (end of 2.1 lane A's specials)
 
 	@ Hoenn & Seek 2.1, builder lane B: lane B's 2.1 specials go here

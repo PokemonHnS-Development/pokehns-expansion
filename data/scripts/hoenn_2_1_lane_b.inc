@@ -133,6 +133,7 @@ HoennSeek_EventScript_ChainBrockStep4:
 	setvar VAR_0x8004, HOENN_CHAIN_BROCK
 	special HoennChainStepDone
 	msgbox HoennSeek_Text_ChainBrockStep4After, MSGBOX_DEFAULT
+	call HoennSeek_EventScript_WallpaperNews @ 2.1-33: the chain's AWARDS wallpaper
 	setvar VAR_RESULT, TRUE
 	return
 
@@ -368,6 +369,7 @@ HoennSeek_EventScript_ChainMistyStep4:
 	setvar VAR_0x8004, HOENN_CHAIN_MISTY
 	special HoennChainStepDone
 	msgbox HoennSeek_Text_ChainMistyStep4After, MSGBOX_DEFAULT
+	call HoennSeek_EventScript_WallpaperNews @ 2.1-33: the chain's AWARDS wallpaper
 	setvar VAR_RESULT, TRUE
 	return
 
@@ -598,6 +600,7 @@ HoennSeek_EventScript_ChainBlueStep4:
 	setvar VAR_0x8004, HOENN_CHAIN_BLUE
 	special HoennChainStepDone
 	msgbox HoennSeek_Text_ChainBlueStep4After, MSGBOX_DEFAULT
+	call HoennSeek_EventScript_WallpaperNews @ 2.1-33: the chain's AWARDS wallpaper
 	setvar VAR_RESULT, TRUE
 	return
 

@@ -156,6 +156,9 @@
 #define HOENN_DAN_TEXT_PART   0 // callnative HoennSeek_DanText's .byte
 #define HOENN_DAN_TEXT_TEASER 1
 #define HOENN_DAN_TEXT_REPLAY 2
+// 2.1-33: box wallpapers (lane B's part, built by lane A, so lane A's IDs).
+// src/hoenn_wallpapers.c; the wallpaper IDs are in constants/hoenn_wallpapers.h.
+#define VAR_HOENN_WALLPAPER_NEWS           (HOENN_21_LANE_A_VARS + 0x09)  // bit n: the AWARDS wallpaper n was announced
 #define FLAG_HOENN_DAILY_BRIDGETTE     (HOENN_21_LANE_A_DAILY + 0)    // battled today
 #define FLAG_HOENN_DAILY_AIDAN         (HOENN_21_LANE_A_DAILY + 1)
 #define FLAG_HOENN_DAILY_BROCK         (HOENN_21_LANE_A_DAILY + 2)

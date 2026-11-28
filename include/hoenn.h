@@ -129,6 +129,9 @@ u16 HoennFriendBattleEnded(void); // specialvar
 u16 HoennFriendHasNameLine(void); // specialvar
 u16 HoennFriendTypeReaction(void); // specialvar
 bool32 HoennDanCallDue(void);      // 2.1-31 (src/hoenn_dan.c): Brendan's call about DAN's show
+bool32 HoennWallpaperUnlocked(u32 wallpaper);  // 2.1-33 (src/hoenn_wallpapers.c): box wallpapers
+u32 HoennWallpaperSetList(u32 set, u8 *out);   //   a set's wallpapers shown now (room for 7)
+bool32 HoennWallpaperSetShown(u32 set);
 const u8 *const *HoennFriendSlides(u32 trainerId); // the friend's trainer slides, or NULL
 bool32 HoennFriendSwitchFunc(u32 battler);         // setdynamicswitchaifunc
 void BS_HoennFriendSwitchTaunt(void);              // battle script callnative
