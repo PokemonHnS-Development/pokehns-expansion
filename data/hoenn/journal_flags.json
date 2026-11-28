@@ -69,6 +69,10 @@
     "MISTY_WEEKENDS": 65,
     "BLUE_WEEKENDS": 66,
     "RYAN_RUNS": 67,
-    "DAN_SHOW": 68
+    "DAN_SHOW": 68,
+    "LEADER_WEEKENDS": 69,
+    "FRIEND_BRIDGETTE": 70,
+    "FRIEND_AIDAN": 71,
+    "FRIEND_BROCK": 72
   }
 }

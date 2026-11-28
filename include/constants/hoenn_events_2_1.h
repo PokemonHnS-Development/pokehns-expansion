@@ -71,6 +71,9 @@
 // from data/hoenn/journal.json): FLAG_HOENN_HEARD_<KEY> in HOENN_21_JOURNAL_FLAGS,
 // numbers locked in data/hoenn/journal_flags.json.
 #include "constants/hoenn_journal.h"
+
+// ---- 2.1-35 (the sweep): shared flags ------------------------------------
+#define FLAG_HOENN_MET_WEEKEND_LEADER  (HOENN_21_FLAGS_SHARED + 0x00) // talked to a gym leader at a weekend spot (journal LEADER_WEEKENDS)
 #define FLAG_HOENN_GOT_SEEKERS_JOURNAL (HOENN_21_LANE_A_FLAGS + 0x00) // Elm's aide gave it
 
 // ---- 2.1-06: the journal's rewards (a region's page all found) -------------

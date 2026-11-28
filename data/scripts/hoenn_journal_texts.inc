@@ -331,6 +331,21 @@ HoennSeek_Text_JournalDailySwarmFoundText::
 HoennSeek_Text_JournalDailySwarmWhen::
 	.string "Today: {STR_VAR_1} on {STR_VAR_2}.$"
 
+HoennSeek_Text_JournalLeaderWeekendsHint::
+	.string "Leaders off duty?$"
+
+HoennSeek_Text_JournalLeaderWeekendsTitle::
+	.string "Leaders' weekends$"
+
+HoennSeek_Text_JournalLeaderWeekendsRumor::
+	.string "Once you've beaten a GYM LEADER,\nthey spend SATURDAY and SUNDAY\laway from their GYM. The GYM GUIDE\lknows where they've gone.$"
+
+HoennSeek_Text_JournalLeaderWeekendsFoundText::
+	.string "GYM LEADERS on their days off.\nEvery one of them has a favorite\lplace to spend the weekend.$"
+
+HoennSeek_Text_JournalLeaderWeekendsWhen::
+	.string "SATURDAYS and SUNDAYS,\nonce beaten.$"
+
 HoennSeek_Text_JournalBulbasaurGardenHint::
 	.string "A secret garden?$"
 
@@ -990,4 +1005,49 @@ HoennSeek_Text_JournalRyanRunsRumor::
 
 HoennSeek_Text_JournalRyanRunsFoundText::
 	.string "RYAN narrates his FRONTIER runs in\ntwo languages. THE LIBRARIAN\lwrites down every word\land translates.$"
+
+HoennSeek_Text_JournalFriendBridgetteHint::
+	.string "An explorer?$"
+
+HoennSeek_Text_JournalFriendBridgetteTitle::
+	.string "EXPLORER BRIDGETTE$"
+
+HoennSeek_Text_JournalFriendBridgetteRumor::
+	.string "An explorer from SINNOH camps in\nthe ROUTE 111 desert, right by the\lDESERT RUINS. She battles anyone\lwho finds her.$"
+
+HoennSeek_Text_JournalFriendBridgetteFoundText::
+	.string "BRIDGETTE, the explorer by the\nDESERT RUINS. One battle a day, if\lyou're up for it.$"
+
+HoennSeek_Text_JournalFriendBridgetteWhen::
+	.string "Once a day, by the DESERT RUINS.$"
+
+HoennSeek_Text_JournalFriendAidanHint::
+	.string "A skydiver?$"
+
+HoennSeek_Text_JournalFriendAidanTitle::
+	.string "SKYDIVER AIDAN$"
+
+HoennSeek_Text_JournalFriendAidanRumor::
+	.string "Someone in a wing suit keeps\nlanding on ROUTE 119's high ledge,\labove the WEATHER INSTITUTE. He's\la trainer, and a strong one.$"
+
+HoennSeek_Text_JournalFriendAidanFoundText::
+	.string "AIDAN, the skydiver above the\nWEATHER INSTITUTE. He's up for a\lbattle once a day.$"
+
+HoennSeek_Text_JournalFriendAidanWhen::
+	.string "Once a day, above the\nWEATHER INSTITUTE.$"
+
+HoennSeek_Text_JournalFriendBrockHint::
+	.string "A beach athlete?$"
+
+HoennSeek_Text_JournalFriendBrockTitle::
+	.string "ATHLETE BROCK$"
+
+HoennSeek_Text_JournalFriendBrockRumor::
+	.string "A loud athlete trains at the north\nend of ROUTE 115's beach, and he\lwants a battle with anyone who'll\lgive him one.$"
+
+HoennSeek_Text_JournalFriendBrockFoundText::
+	.string "BROCK, the athlete on ROUTE 115's\nbeach. Not the GYM LEADER! One\lbattle a day.$"
+
+HoennSeek_Text_JournalFriendBrockWhen::
+	.string "Once a day, on ROUTE 115's beach.$"
 

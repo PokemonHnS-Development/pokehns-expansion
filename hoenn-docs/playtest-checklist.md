@@ -800,3 +800,11 @@ Lane B's `## 2.0 part NN` sections go below this line, at the end of the file.
 - FORTREE: the turnstiles still turn and block as before; the entrance door is 3 wide.
 - LAVARIDGE: walk the steam path to Flannery (the room is a tile wider at the top).
 - RUSTBORO: walk the maze to Roxanne (the top rows are a tile wider).
+
+## 2.1 sweep
+
+### 2.1-35 (the sweep)
+- On a SATURDAY or SUNDAY, after beating a gym leader: their gym guide says where they've gone, and the POKéGEAR journal's TODAY tab lists "Leaders' weekends" (heard). Talk to the leader at their spot: the entry gets its check mark.
+- BROCK's, MISTY's and BLUE's weekend chains: on the weekend of each middle step, their gym guide names the place they're at (MT. MOON, the DAY CARE; SEAFOAM, the pool in her own gym; DAISY's house, OAK's lab), not their usual weekend spot.
+- Meet BRIDGETTE, AIDAN and BROCK the athlete: each one appears on the journal's HOENN tab and on TODAY every day afterwards. Before you meet them, Birch's aide's field notes may read their rumor out.
+- Completing the journal's HOENN page now needs the three friends met (not beaten) for Birch's JIRACHI DOLL.
