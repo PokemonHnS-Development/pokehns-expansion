@@ -571,11 +571,13 @@ HoennSeek_EventScript_FriendBattleEnded::
 	goto_if_eq VAR_RESULT, B_OUTCOME_FORFEITED, HoennSeek_EventScript_FriendRan
 	goto_if_eq VAR_0x8005, TRUE, HoennSeek_EventScript_FriendHardWon
 	friendmsg HOENN_FRIEND_TEXT_WON
+	call HoennSeek_EventScript_WallpaperNews @ 2.1-33: the friend's AWARDS wallpaper (first win)
 	release
 	end
 
 HoennSeek_EventScript_FriendHardWon::
 	friendmsg HOENN_FRIEND_TEXT_HARD_WON
+	call HoennSeek_EventScript_WallpaperNews @ 2.1-33: the friend's AWARDS wallpaper (first win)
 	release
 	end
 

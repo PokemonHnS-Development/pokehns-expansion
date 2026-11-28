@@ -689,6 +689,13 @@ Lane B's `## 2.0 part NN` sections go below this line, at the end of the file.
 - [ ] **Brendan's call** after three episodes (needs BRENDAN's number; tested). The PEWTER POKéMON CENTER teacher mentions DAN until you've met him; the journal's Kanto page gets THE DEEP PAST.
 - [ ] **Dialogue is a draft** until the 2.1-36c pass.
 
+### 2.1-33 (box wallpapers; lane B's part, built by lane A)
+- [ ] **PC → MOVE POKéMON → box title → WALLPAPER:** the theme list has JOHTO-KANTO and HOENN after Emerald's four, and AWARDS once one reward is earned (tested, with and without a reward).
+- [ ] **JOHTO-KANTO** (RUINS, TIN TOWER, ILEX FOREST, LAVENDER) and **HOENN** (SKY PILLAR, CLIFFTOP, DUNES, STRAIT): pick each; the box redraws with it and the title strip shows a crop of that place (RUINS, SKY PILLAR tested). Scroll to the next box and back; close the PC and reopen it; save and reload.
+- [ ] **AWARDS:** ONIX after Brock's weekend chain, STARMIE after Misty's, PIDGEOT after Blue's; GARCHOMP/SALAMENCE/MACHAMP after your first win against BRIDGETTE/AIDAN/BROCK (a HARD win counts too). Tested by poking the chain and friend vars. WALDA's FRIENDS wallpaper moves into AWARDS (if you ever unlock it).
+- [ ] **The news line:** right after a chain's last step, or after the first friend win, "A new box wallpaper, X, was added to your PC's AWARDS!" with the item jingle, once per wallpaper (tested from a debug script).
+- [ ] **The art is placeholder** (recoloured Emerald wallpapers + map crops + box icons); Bryan may replace any of them later.
+
 ## 2.1 lane B
 
 ### 2.1-02 (foundations)

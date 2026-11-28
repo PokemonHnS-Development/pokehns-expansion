@@ -55,6 +55,14 @@ def read_tiles(path):
 
 
 def render(layout_id, out, secondary=None, pal_over=(), bin_path=None, scale=2):
+    img = render_image(layout_id, secondary, pal_over, bin_path)
+    if scale != 1:
+        img = img.resize((img.width * scale, img.height * scale), Image.NEAREST)
+    img.save(out)
+
+
+def render_image(layout_id, secondary=None, pal_over=(), bin_path=None):
+    """The layout as a PIL image at 1 pixel per pixel (2.1-33's wallpaper headers use it)."""
     lay = next(l for l in json.load(open(P("data/layouts/layouts.json")))["layouts"] if l.get("id") == layout_id)
     sets = tileset_sources()
     prim, sec = sets[lay["primary_tileset"]], sets[secondary or lay["secondary_tileset"]]
@@ -94,9 +102,7 @@ def render(layout_id, out, secondary=None, pal_over=(), bin_path=None, scale=2):
                             if c == 0 and layer: continue
                             if c == 0: c = 0
                             px[bx * 16 + (i % 2) * 8 + x, by * 16 + (i // 2) * 8 + y] = pals[pal][c] if c or not layer else px[0, 0]
-    if scale != 1:
-        img = img.resize((img.width * scale, img.height * scale), Image.NEAREST)
-    img.save(out)
+    return img
 
 
 if __name__ == "__main__":
