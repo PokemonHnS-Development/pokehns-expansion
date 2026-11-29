@@ -254,14 +254,7 @@ drift prints `708 files, 0 FAIL`.
 
 **Picked (round 39).** `e422268340` (on `he/fix-r39`), on `he/renderer` as `07ddec22d5` with its source's patch-id: the battle debug menu's screen mirrored in the Hebrew build (`DECISIONS.md` Q184; the window templates and sprite places of `src/battle_debug.c` under `TEXT_RTL`). Built with `TEXT_RTL` FALSE before and after, the English ROMs differ in 8 bytes, the line numbers of four assert sites in `src/battle_debug.c`, and `nm -S` lists the same symbols and sizes (`<private>/scratch/screens/r39/engproof/PROOF.md`).
 
-**To be picked (round 40).** On `he/fix-r40`: the Easy Chat commit `c1d5598038` (the ABC keyboard lists
-after the PSYWAVE rename, which moves from ayin to gimel, `DECISIONS.md` Q185; engine data compiled only
-under `TEXT_RTL`) is to be picked onto `he/renderer` `07ddec22d5`. Until it is there, CI's drift step
-fails on `src/data/easy_chat/easy_chat_words_by_letter_rtl.h` (`STRUCTURE`); against a clone with the
-pick, drift prints `708 files, 0 FAIL`. In that clone the commit picks cleanly and keeps its source's
-patch-id. Built with `TEXT_RTL` FALSE, the English ROM is byte for byte the same before and after the
-pick (SHA-1 `59f3383a…`), and `nm -S` lists the same symbols and sizes
-(`<private>/scratch/screens/r40/apply/engproof/PROOF.md`).
+**Picked (round 40).** `c1d5598038` (on `he/fix-r40`), on `he/renderer` as `6212937dfc` with its source's patch-id: the Easy Chat ABC keyboard lists after the PSYWAVE rename, which moves from ayin to gimel (`DECISIONS.md` Q185; engine data compiled only under `TEXT_RTL`). Its tree is the one proven in a scratch clone: built with `TEXT_RTL` FALSE, the English ROM is byte for byte the same before and after the pick (SHA-1 `59f3383a…`), and `nm -S` lists the same symbols and sizes (`<private>/scratch/screens/r40/apply/engproof/PROOF.md`).
 
 **Checking a pick with an English build.** Build `he/renderer` before and after the picks with
 `TEXT_RTL` set to FALSE (`include/config/text.h:20`, in a scratch worktree) and `make hns`, and
