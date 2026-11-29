@@ -328,6 +328,7 @@ gStdScripts_End::
 	.include "data/maps/RuinsOfAlph_Sanctum_hoenn/scripts.inc" @ Hoenn & Seek 2.0 part 28
 	.include "data/maps/Route41_Lagoon_hoenn/scripts.inc" @ Hoenn & Seek 2.0 part 32
 	.include "data/maps/Pangea_Edge_hoenn/scripts.inc" @ Hoenn & Seek 2.2-12
+	.include "data/maps/Pangea_Highlands_hoenn/scripts.inc" @ Hoenn & Seek 2.2-14
 	.include "data/maps/Pangea_Forest_hoenn/scripts.inc" @ Hoenn & Seek 2.2-13
 	.include "data/scripts/hoenn_pangea_joins.inc" @ Hoenn & Seek 2.2-13: edge triggers between Pangea maps (generated)
 	.include "data/maps/LilycoveCity_ContestHall/scripts.inc"
