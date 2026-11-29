@@ -23,7 +23,7 @@
 // `callstd MSGBOX_DEFAULT`, like the hint NPCs)
 //   The first meeting is its own text (HoennRyanMet ends it). After that his
 //   rants take turns (VAR_HOENN_RYAN_TURN): lock in, coffee and sushi, the
-//   stationary bike. Bryan writes every rant himself (2.1-36e, Nov 29); the
+//   stationary bike, vacation jokes. Bryan writes every rant himself (2.1-36e, Nov 29); the
 //   five earlier ones were retired. The texts are in
 //   data/scripts/hoenn_2_1_lane_b.inc's 2.1-30 section.
 #include "global.h"
@@ -77,12 +77,14 @@ static const u16 sHideFlags[RYAN_FACILITY_COUNT] =
 extern const u8 HoennSeek_Text_RyanLockIn[];
 extern const u8 HoennSeek_Text_RyanCoffeeSushi[];
 extern const u8 HoennSeek_Text_RyanBike[];
+extern const u8 HoennSeek_Text_RyanVacationJokes[];
 
 static const u8 *const sRants[] =
 {
     HoennSeek_Text_RyanLockIn,
     HoennSeek_Text_RyanCoffeeSushi,
     HoennSeek_Text_RyanBike,
+    HoennSeek_Text_RyanVacationJokes,
 };
 
 static u32 Today(void)

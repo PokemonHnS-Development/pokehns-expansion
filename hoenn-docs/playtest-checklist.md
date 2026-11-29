@@ -778,8 +778,8 @@ Lane B's `## 2.0 part NN` sections go below this line, at the end of the file.
 - PEWTER MUSEUM 1F on a weekend after beating BROCK: Onix beside him.
 
 ### 2.1-36e (RYAN's rants, Bryan's own)
-- After the first meeting RYAN's talks are "lock in", coffee and sushi, the stationary bike, then back to "lock in". The five 36c rants are gone. **A save made before this part** keeps its rant counter, so it may start the rotation anywhere (harmless).
-- **Check the Mandarin** of all three against `hoenn-docs/2.1-ryan.md`, and whether the swear (tā māde) is okay for the game.
+- After the first meeting RYAN's talks are "lock in", coffee and sushi, the stationary bike, vacation jokes, then back to "lock in". The five 36c rants are gone. **A save made before this part** keeps its rant counter, so it may start the rotation anywhere (harmless).
+- **Check the Mandarin** of all four against `hoenn-docs/2.1-ryan.md`, and whether the swear (tā māde) is okay for the game.
 
 ### 2.1-30 (RYAN; redone in 2.1-36c: Mandarin only, no LIBRARIAN)
 - Take the ferry to the BATTLE FRONTIER on each weekday (or change the day at a wall clock) and find RYAN in that day's lobby: SUN TOWER, MON FACTORY, TUE PIKE, WED ARENA, THU PALACE, FRI DOME, SAT PYRAMID. No other lobby has him, and THE LIBRARIAN is gone everywhere (TOWER tested).

@@ -916,6 +916,43 @@ HoennSeek_Text_RyanBike::
 	.string "nǐ zhège àojiāo bāgā?\p"
 	.string "Hǎo, wǒ shuō wán le.$"
 
+@ ---- Vacation jokes (2.1-36e: Bryan's jokes, the ones that work in Chinese;
+@ Han Solo is 汉·索罗, and 汉 means Han Chinese)
+HoennSeek_Text_RyanVacationJokes::
+	.string "Wǒ kěyǐ shuō yí jù ma?\p"
+	.string "Wǒ qù dùjià, zǒngshì bǐ dàjiā\n"
+	.string "qǐ de zǎo.\p"
+	.string "Biérén dōu zài shuìjiào,\n"
+	.string "wǒ bù xiǎng gān zuòzhe,\l"
+	.string "suǒyǐ wǒ xiǎng xiàohua. Nǐ tīngzhe.\p"
+	.string "Yǒu ge rén yǐwéi Hàn Suǒluó\n"
+	.string "shì Zhōngguó rén. Yīnwèi tā xìng “Hàn”.\p"
+	.string "Fǎn “juéxǐng” de bózhǔ zuò le\n"
+	.string "yí ge hěn cháng de shìpín,\l"
+	.string "qì de yàomìng: Díshìní jūrán bǎ\l"
+	.string "xīn de Huā Mùlán pāi chéng le\l"
+	.string "Zhōngguó rén!\p"
+	.string "Yàbólāhǎn Línkěn,\n"
+	.string "dànshì yǒu huābì.\p"
+	.string "Hē jiǔ de yóuchuán, dànshì nǐ děi\n"
+	.string "zìjǐ cǎi jiǎotàbǎn, chuán cái huì zǒu.\p"
+	.string "Yǒu ge rén yǐwéi Màndáluò Rén\n"
+	.string "de zhēn míng jiào “Tiěbǎnshāo”.\p"
+	.string "Yǒu ge rén hěn jǐnzhāng, yīnwèi tā\n"
+	.string "yǐwéi tiěbǎnshāo shì Hánguó kǎoròu,\l"
+	.string "tā bú huì bǎ xiā pāo jìn zìjǐ de\l"
+	.string "kǒudài lǐ.\p"
+	.string "Yǒu ge rén diǎn tiěbǎnshāo wàimài.\p"
+	.string "Dì-yī cì yuēhuì, tiěbǎnshāo shīfu\n"
+	.string "tài lìhai le, nán de yǒudiǎnr pà.\l"
+	.string "Ránhòu nǚ de gēn shīfu zǒu le.\p"
+	.string "Yí ge jiè le yǐn de rén,\n"
+	.string "zhǐ hē wú jiǔjīng de xǐshǒuyè.\p"
+	.string "Zìzhùcān de “wù wàng nǐ zhōng yǒu\n"
+	.string "yì sǐ”: jìzhù, zǒng yǒu yì tiān\l"
+	.string "nǐ huì zài è de.\p"
+	.string "Hǎo, wǒ shuō wán le.$"
+
 @ ---- May's call (2.1-30): BRENDAN saw you meet RYAN
 HoennSeek_Text_CallRyan:
 	.string "{PLAYER}! It's MAY! You met RYAN at the\n"
