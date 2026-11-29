@@ -18,6 +18,7 @@ HoennSeek_EventScript_PhoneEvent21LaneA::
 	case HOENN_CALL_NEIGHBOR_KANTO6, HoennSeek_EventScript_CallNeighborKanto6
 	case HOENN_CALL_NEIGHBOR_WALLACE, HoennSeek_EventScript_CallNeighborWallace
 	case HOENN_CALL_DAN, HoennSeek_EventScript_CallDan @ 2.1-31 (hoenn_dan.inc)
+	case HOENN_CALL_MEDIUMS, HoennSeek_EventScript_CallMediums @ Nov 29 (hoenn_ev_editor.inc)
 	goto HoennSeek_EventScript_PhoneEvent21LaneB @ lane B's 2.1 calls (hoenn_2_1_lane_b.inc)
 
 @ ==== 2.1-05: the SEEKER'S JOURNAL ====

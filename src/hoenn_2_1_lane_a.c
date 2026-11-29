@@ -218,6 +218,10 @@ u16 Hoenn21LaneADueCall(void)
     // 2.1-31: Brendan caught DAN's show in PEWTER (Brendan & May train in Kanto).
     if (FlagGet(FLAG_HOENN_BM_PHONE) && !FlagGet(FLAG_HOENN_CALL_DAN) && HoennDanCallDue())
         return HOENN_CALL_DAN;
+    // Nov 29: ETHAN or LYRA (in Kanto for PROF. OAK) met SERA in SAFFRON, and
+    // heard the KANTO leaders trained up for you. Rings at the first Kanto badge.
+    if (NeighborHasPhone() && FlagGet(FLAG_BADGE09_GET) && !FlagGet(FLAG_HOENN_CALL_MEDIUMS))
+        return HOENN_CALL_MEDIUMS;
     return Hoenn21LaneBDueCall(); // lane B's 2.1 calls come next
 }
 

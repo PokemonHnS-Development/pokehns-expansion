@@ -842,6 +842,11 @@ gSpecials::
 	def_special HoennDanPushEpisodes
 	def_special HoennDanReplayNext
 	def_special HoennWallpaperTakeNews @ 2.1-33
+	def_special HoennEvTrainingState @ strength mediums (hoenn_ev_editor.c)
+	def_special HoennEvPushStatList
+	def_special HoennEvStatState
+	def_special HoennEvMove
+	def_special HoennEvClear
 	@ (end of 2.1 lane A's specials)
 
 	@ Hoenn & Seek 2.1, builder lane B: lane B's 2.1 specials go here

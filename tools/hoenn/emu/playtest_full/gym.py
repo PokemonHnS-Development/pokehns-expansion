@@ -29,11 +29,15 @@ def set_party(state_in, state_out, team):
     for sp, lv, item, moves in team:
         mv = (list(moves) + ["MOVE_NONE"] * 4)[:4]
         vals = ev(sp, item, *mv)
-        regs = {0x8004: vals[0], 0x8005: lv, 0x8006: vals[1], 0x8008: vals[2], 0x8009: vals[3], 0x800A: vals[4], 0x800B: vals[5]}
+        # 0x8000 abilityNum, 0x8007 nature (0 = HARDY), VAR_TEMP_0..5 EVs: the Nov 29 Script_7 (comp.py) reads them
+        regs = {0x8000: 0, 0x8004: vals[0], 0x8005: lv, 0x8006: vals[1], 0x8007: 0, 0x8008: vals[2], 0x8009: vals[3], 0x800A: vals[4], 0x800B: vals[5]}
         for v, x in regs.items():
             c.append(f"w16 {specvar(v):x} {x}")
+        sb1 = T.read_words(state_in, sym("gSaveBlock1Ptr"), 1)[0]
+        c += [f"w16 {sb1 + VARS_OFF + 2 * i:x} 0" for i in range(6)]
         c += debug_script(7)
     run(state_in, c, state_out)
+VARS_OFF = ev("offsetof(struct SaveBlock1, vars)")[0]
 def specvar(v):
     return sym(f"gSpecialVar_0x{v:04X}")
 
