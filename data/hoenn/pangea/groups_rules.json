@@ -4,6 +4,7 @@
   "splits: a family too big for one group (max 4 species) becomes several, each with its biome.",
   "joins: groups that belong together (canon pairs, a ferry); max 4 species in all.",
   "biomes: a family's (or a split part's, or a join's) home, set by naming any member. Every line says why.",
+  "solo: species whose group stays on its own (canon loners); legendaries and mythicals always do.",
   "counts / behaviours / times: per species. Behaviours are the plan's library (5.4): follow, patrol, wander, swim_laps, fly_perches, graze, chase, pop_up, splash, sleep, bounce, pair, ferry.",
   "All of it is Claude's first pass (2.2-04) for Bryan's review."
  ],

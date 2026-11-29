@@ -25,16 +25,27 @@ How a species finds its biome (all automatic, then overridden by hand):
      legendaries' homes, sleepers, loners, night groups. Every rule there has
      a reason written next to it, for Bryan's review.
 
-What a group is:
-  - at most MAX_SPECIES different species (2.2-03: a screen holds 640 sprite
-    tiles, a 32x32 species sheet takes 112-144, so four species and their
-    duplicates leave room for the edge of the next vignette); a 64x64
-    species (a legendary's 448 tiles) is always alone;
-  - members with a count: a family's first stage comes in numbers, the
-    middle stage fewer, the final stage one (the leader), unless a rule
-    says otherwise;
-  - a time: "day", "night" or "any". A species only in night tables makes its
-    group a night group;
+What a group is (reworked after Bryan's review: "intermingle the species more"):
+  - one or more whole families (or split parts, or joins) of the same biome,
+    mixed: the largest families are placed first, and each goes into the open
+    group of its biome it fits best (shared types, similar habitat votes), so
+    most groups hold two or three families. Water-only and land-only families
+    never share a group (flyers go with either); day and night families never
+    do ("any" goes with either and takes the group's time);
+  - at most MAX_SPECIES different species and MAX_TILES sprite tiles (2.2-03:
+    a screen holds 640, a 32x32 species sheet takes 112-144, so the edge of
+    the next vignette still fits); one family is at most MAX_FAMILY species;
+  - members with a count: a family's first stage comes in numbers, the middle
+    stage fewer, the final stage one (the leader), unless a rule says
+    otherwise; a group holds at most MAX_POKEMON Pokemon, so mixed groups trim
+    their largest counts (evolved ones first);
+  - **legendaries and mythicals** (the species data's isRestrictedLegendary,
+    isSubLegendary, isMythical) are always one Pokemon and always on their own
+    (or as their canon trio, the Regis), as are 64x64 species and the rules'
+    `solo` loners. Before the review a lone single-stage species was counted
+    three times, which is why the beasts and birds showed up as three each;
+  - a time: "day", "night" or "any". A family only in night tables is a night
+    family;
   - a suggested behaviour per member, from the plan's library (5.4); the
     vignette parts may change it.
 
@@ -58,8 +69,10 @@ RULES = P("data/hoenn/pangea/groups_rules.json")
 OUT = P("data/hoenn/pangea/groups.json")
 DOC = P("hoenn-docs/2.2-groups.md")
 
-MAX_SPECIES = 4
-MAX_TILES = 576  # four 8-frame species (4 x 144); a legendary alone is 448
+MAX_SPECIES = 5     # five species fit when most are 4-frame sheets (5 x 112 = 560 tiles)
+MAX_FAMILY = 4      # a single family (or split part, or join) is at most four species
+MAX_POKEMON = 10    # plan round 9: a vignette is 8-10 Pokemon (2.1-03's object budget is 13 a screen)
+MAX_TILES = 576     # the real limit: four 8-frame species (4 x 144); a legendary alone is 448
 
 # The twelve biomes of plan section 4 (working names; Bryan names them in 05).
 BIOMES = ["EDGE", "FOREST", "RIVERLANDS", "SHORE", "DEEP", "CAVERNS",
@@ -134,7 +147,8 @@ def species_data():
             types = [x.strip()[5:] for x in t.group(1).split(",")] if t else []
             em = re.search(r"\.evolutions\s*=\s*EVOLUTION\((.*?)\)\s*,\s*\n", body, re.S)
             evos = set(re.findall(r"\{\s*EVO_[A-Z_]+\s*,[^,{}]*,\s*(SPECIES_[A-Z0-9_]+)", em.group(1))) if em else set()
-            info.setdefault(name, {"types": list(dict.fromkeys(types)), "evos": evos})
+            legend = bool(re.search(r"\.is(RestrictedLegendary|SubLegendary|Mythical)\s*=\s*TRUE", body))
+            info.setdefault(name, {"types": list(dict.fromkeys(types)), "evos": evos, "legend": legend})
     return info
 
 
@@ -304,31 +318,118 @@ def build(explain=None):
         if known(t["species"], "time"):
             times[t["species"]] = t["time"]
 
-    groups = []
+    solo_rules = {}
+    for o in rules.get("solo", []):
+        if known(o["species"], "solo rule"):
+            solo_rules[o["species"]] = o["why"]
+
+    def tile_cost(m):
+        return ow_sheets.object_cost("OBJ_EVENT_GFX_MON_BASE+" + m)[1]
+
+    # Each unit (a family, a split part or a join): checks, its time, and
+    # whether it stays on its own.
     for u, d in units.items():
         mem = d["members"]
-        if len(mem) > MAX_SPECIES:
-            errors.append(f"{u}: {len(mem)} species (max {MAX_SPECIES}): split it in groups_rules.json")
-        tiles = sum(ow_sheets.object_cost("OBJ_EVENT_GFX_MON_BASE+" + m)[1] for m in mem)
-        big = [m for m in mem if ow_sheets.object_cost("OBJ_EVENT_GFX_MON_BASE+" + m)[1] >= 448]
+        if len(mem) > MAX_FAMILY:
+            errors.append(f"{u}: {len(mem)} species (max {MAX_FAMILY}): split it in groups_rules.json")
+        d["tiles"] = sum(tile_cost(m) for m in mem)
+        big = [m for m in mem if tile_cost(m) >= 448]
         if big and len(mem) > 1:
             errors.append(f"{u}: {big[0]} is 64x64 (448 tiles) and must be alone")
-        if tiles > max(MAX_TILES, 448):
-            errors.append(f"{u}: {tiles} sprite tiles (max {MAX_TILES})")
-        members = []
-        for m in mem:
-            n = counts.get(m, 1 if big else STAGE_COUNTS.get(min(stage[m], 2), 1))
-            if len(mem) == 1 and m not in counts and not big:
-                n = 3 if stage[m] == 0 and not info.get(m, {}).get("evos") else 1
-            members.append({"species": m, "count": n, "behaviour": behaviours.get(m, default_behaviour(m, info, stage, mem))})
+        if d["tiles"] > max(MAX_TILES, 448):
+            errors.append(f"{u}: {d['tiles']} sprite tiles (max {MAX_TILES})")
         tvals = {times.get(m) for m in mem if m in times}
-        # A rule's time wins; otherwise a group is a night group only if every member is
+        # A rule's time wins; otherwise a unit is a night unit only if every member is
         # wild and only in night tables (a starter's final form alone at night doesn't count).
-        time = tvals.pop() if len(tvals) == 1 else ("night" if all(m in night_only for m in mem) else "any")
-        key = d["name"] or display(min(mem, key=lambda s: (stage[s], dex[s])))
-        groups.append({"key": key.lower().replace(" ", "_").replace("'", ""), "name": key, "biome": d["biome"],
-                       "time": time, "members": members, "tiles": tiles,
-                       "why": " ".join(d["why"]) if d["why"] else auto_reason(d)})
+        d["time"] = tvals.pop() if len(tvals) == 1 else ("night" if all(m in night_only for m in mem) else "any")
+        d["legend"] = any(info.get(m, {}).get("legend") for m in mem)
+        d["solo"] = bool(big) or d["legend"] or any(m in solo_rules for m in mem)
+        if any(m in solo_rules for m in mem):
+            d["why"] = d["why"] + [solo_rules[m] for m in mem if m in solo_rules]
+        d["aquatic"] = aquatic_kind(mem, info)
+        d["types"] = {t for m in mem for t in info.get(m, {}).get("types", [])}
+
+    # Mixing (Bryan, 2.2-04 review: "intermingle the species more"): families
+    # that share a biome and a time share a group, up to MAX_SPECIES species
+    # and MAX_TILES tiles. Largest units first; each goes to the open group it
+    # fits best (shared types, similar habitat votes), never water-only with
+    # land-only, or opens a new group. Legendaries, 64x64 species and the
+    # rules' loners stay on their own.
+    packs = []  # [ [unit ids], ... ]
+
+    def pack_time(pk):
+        # "any" families take on a day or night family's time when they share a group.
+        ts = {units[x]["time"] for x in pk} - {"any"}
+        return ts.pop() if ts else "any"
+    order = sorted(units, key=lambda u: (-len(units[u]["members"]), min(dex[m] for m in units[u]["members"])))
+    for u in order:
+        d = units[u]
+        if d["solo"]:
+            packs.append([u])
+            continue
+        best, best_score = None, None
+        for pk in packs:
+            first = units[pk[0]]
+            ptime = pack_time(pk)
+            if first["solo"] or first["biome"] != d["biome"] or not times_mix(ptime, d["time"]):
+                continue
+            if sum(len(units[x]["members"]) for x in pk) + len(d["members"]) > MAX_SPECIES:
+                continue
+            if sum(units[x]["tiles"] for x in pk) + d["tiles"] > MAX_TILES:
+                continue
+            kinds = {units[x]["aquatic"] for x in pk} | {d["aquatic"]}
+            if {"water", "land"} <= kinds:
+                continue
+            sc = sum(affinity(units[x], d) for x in pk) / len(pk)
+            # Prefer filling a group that has room for exactly this unit.
+            room = MAX_SPECIES - sum(len(units[x]["members"]) for x in pk) - len(d["members"])
+            key = (sc - 0.15 * room - (0.5 if ptime != d["time"] else 0.0), -packs.index(pk))
+            if best_score is None or key > best_score:
+                best, best_score = pk, key
+        if best is None:
+            packs.append([u])
+        else:
+            best.append(u)
+
+    groups = []
+    for pk in packs:
+        ptime = pack_time(pk)
+        pk.sort(key=lambda x: min((stage[m], dex[m]) for m in units[x]["members"]))
+        members = []
+        for u in pk:
+            d = units[u]
+            mem = d["members"]
+            for m in mem:
+                big = tile_cost(m) >= 448
+                if m in counts:
+                    n = counts[m]
+                elif big or info.get(m, {}).get("legend"):
+                    n = 1  # a legendary is one of a kind, even alone
+                else:
+                    n = STAGE_COUNTS.get(min(stage[m], 2), 1)
+                    if len(mem) == 1 and len(pk) == 1:
+                        n = 3 if stage[m] == 0 and not info.get(m, {}).get("evos") else 1
+                members.append({"species": m, "count": n,
+                                "behaviour": behaviours.get(m, default_behaviour(m, info, stage, mem))})
+        # A mixed group keeps to MAX_POKEMON: the largest counts give way first (evolved ones before first stages),
+        # the rules' counts only when nothing else can; nobody drops below one.
+        while sum(m["count"] for m in members) > MAX_POKEMON:
+            free = [m for m in members if m["count"] > 1 and m["species"] not in counts]
+            pool = free or [m for m in members if m["count"] > 1]
+            if not pool:
+                break
+            max(pool, key=lambda m: (m["count"], stage[m["species"]], -members.index(m)))["count"] -= 1
+        names = [units[u]["name"] or display(min(units[u]["members"], key=lambda s: (stage[s], dex[s]))) for u in pk]
+        name = " + ".join(names)
+        why = []
+        for u in pk:
+            d = units[u]
+            w = " ".join(d["why"]) if d["why"] else auto_reason(d)
+            why.append(w if len(pk) == 1 else f"{names[pk.index(u)]}: {w}")
+        groups.append({"key": re.sub(r"[^a-z0-9]+", "_", name.lower()).strip("_"), "name": name,
+                       "biome": units[pk[0]]["biome"], "time": ptime,
+                       "families": len(pk), "members": members,
+                       "tiles": sum(units[u]["tiles"] for u in pk), "why": " ".join(why)})
     seen = Counter(m["species"] for g in groups for m in g["members"])
     for sp in scope:
         if seen[sp] != 1:
@@ -360,6 +461,32 @@ def default_behaviour(sp, info, stage, members):
     return "graze" if ("GRASS" in t or "NORMAL" in t) else "wander"
 
 
+def times_mix(a, b):
+    """Day and night never share a group; "any" goes with either."""
+    return a == b or "any" in (a, b)
+
+
+def aquatic_kind(mem, info):
+    """'water' if every member lives in the water, 'land' if none does and none flies, else 'both'."""
+    def kind(m):
+        t = info.get(m, {}).get("types", [])
+        if "FLYING" in t:
+            return "both"
+        return "water" if ("WATER" in t and "GROUND" not in t and "GRASS" not in t and "BUG" not in t) else "land"
+    ks = {kind(m) for m in mem}
+    return ks.pop() if len(ks) == 1 else "both"
+
+
+def affinity(a, b):
+    """How well two units go together: shared types, then similar habitat votes (cosine)."""
+    shared = len(a["types"] & b["types"])
+    keys = set(a["scores"]) | set(b["scores"])
+    dot = sum(a["scores"][k] * b["scores"][k] for k in keys)
+    na = sum(v * v for v in a["scores"].values()) ** 0.5
+    nb = sum(v * v for v in b["scores"].values()) ** 0.5
+    return 0.5 * shared + (dot / (na * nb) if na and nb else 0.0)
+
+
 def auto_reason(d):
     top = d["scores"].most_common(2)
     return "Automatic: " + ", ".join(f"{BIOME_NAMES[b]} {w:.1f}" for b, w in top) + "."
@@ -384,8 +511,10 @@ def write(groups, dex):
              "(\"move Lapras to THE DEEP\", \"Absol alone on a ridge\") and the rules file gets a line.", "",
              f"**{sum(len(g['members']) for g in groups)} species in {len(groups)} groups** over the 12 biomes "
              f"(working names, Bryan names them in 2.2-05). A group has at most {MAX_SPECIES} different species "
-             "(2.2-03: a screen holds 640 sprite tiles, about five species), so families come together and "
-             "duplicates fill the screen for free. A 64x64 legendary (448 tiles) lives alone.", "",
+             f"and {MAX_POKEMON} Pokémon (2.2-03: a screen holds 640 sprite tiles, about five species). Whole families "
+             "stay together, and families of the same biome and time are mixed into one group (Bryan's review: "
+             "most groups hold two or three families). Legendaries and mythicals are always one Pokémon on their "
+             "own (the Regis as their trio), as are 64x64 species and the rules' loners.", "",
              "Columns: **Members** (count × species, with the suggested behaviour), **Time** (night groups only "
              "appear at night), **Why** (a hand rule's reason, or the automatic vote: wild tables + types).", "",
              "| Biome | Groups | Species | Pokémon |", "|---|---|---|---|"]
