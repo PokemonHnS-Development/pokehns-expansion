@@ -1,0 +1,113 @@
+{
+ "_comment": [
+  "Hoenn & Seek 2.2-05 mockup: OLD FOREST (working name), the canopy north of THE EDGE.",
+  "South gap (bottom middle) to THE EDGE, east gap (row 22-25) to CAVERNS. Paths wind between Ilex's trees (3 wide, 2 tall),",
+  "with a sunlit clearing in the middle (the light patch), two ponds and hedgerows."
+ ],
+ "source": [
+  "LAYOUT_ILEX_FOREST_HNS"
+ ],
+ "marks": {
+  "T": [
+   "0x288",
+   "0x289",
+   "0x28a",
+   "0x28b",
+   "0x28c",
+   "0x28d",
+   "0x290",
+   "0x291",
+   "0x292",
+   "0x298",
+   "0x299",
+   "0x29a",
+   "0x2a0",
+   "0x2a1",
+   "0x2a2",
+   "0x2a3",
+   "0x2a4",
+   "0x2a5",
+   "0x2a6",
+   "0x2a7",
+   "0x2a8",
+   "0x2a9",
+   "0x2aa",
+   "0x2ab",
+   "0x2ac",
+   "0x2ad",
+   "0x2ae",
+   "0x2af",
+   "0x2b0",
+   "0x2b1",
+   "0x2b2",
+   "0x2bb"
+  ],
+  ".": [
+   "0x286",
+   "0x287",
+   "0x28e",
+   "0x28f",
+   "0x02b",
+   "0x281",
+   "0x282",
+   "0x284",
+   "0x004"
+  ],
+  "l": [
+   "0x297"
+  ],
+  "h": [
+   "0x005"
+  ]
+ },
+ "rest": "o",
+ "coarse": [
+  3,
+  2
+ ],
+ "periods": {
+  "T": [
+   3,
+   2
+  ],
+  ".": [
+   2,
+   2
+  ]
+ },
+ "rows": [
+  "TTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTT...TTTTTTTTTT",
+  "TTTTTTTT.....TTTTTTTTT",
+  "TTTT....T...hhh..TTTTT",
+  "TTT.~~~..........TTTTT",
+  "TTT.~~~...TT.....TTTTT",
+  "TTT.......TTT...TTTTTT",
+  "TTTT.....TTTT...TTTTTT",
+  "TTTTT...TTTTT....TTTTT",
+  "TTTTT..TTTTTT.....TTTT",
+  "TTTT...TTTTTT..TT.....",
+  "TTTT..TTTTTTT..TTT....",
+  "TTT...TTTTTT..TTTT..TT",
+  "TT...llll.....TTT...TT",
+  "TT..lllll......TT..TTT",
+  "TT..llll...hh......TTT",
+  "TTT..ll.......TT...TTT",
+  "TTTT.....TTTTTTT..TTTT",
+  "TTTTTT..TTTTTTT...TTTT",
+  "TTTTTT..TTTT.....TTTTT",
+  "TTTTT...TTT..~~~..TTTT",
+  "TTTT...TTTT..~~~..TTTT",
+  "TTTT..TTTTT.......TTTT",
+  "TTTTT..TTTTT.....TTTTT",
+  "TTTTTT..TTTTT..TTTTTTT",
+  "TTTTTTT..TTTT..TTTTTTT",
+  "TTTTTTTT..TTT..TTTTTTT",
+  "TTTTTTTTT.....TTTTTTTT",
+  "TTTTTTTTTT...TTTTTTTTT"
+ ],
+ "anchors": {
+  "T": "0x290"
+ }
+}

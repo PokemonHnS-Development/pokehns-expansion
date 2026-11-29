@@ -13,6 +13,10 @@ Each biome is a file in data/hoenn/pangea/mockups/<biome>.json:
                                                blocks no mark lists
      "rows":   ["TTTT..,,~~", ...],            the sketch, one char per block
      "coarse": 2,                             optional: each char is 2x2 blocks
+                                               ([3, 2]: 3 wide, 2 tall)
+     "periods": {"T": [3, 2]},                optional: a class's pattern size
+     "anchors": {"T": "0x290"},               optional: the metatile at the
+                                               pattern's (0, 0) (its top left)
      "detail": ["   v  ", ...]}               optional: full-size rows drawn
                                                over it (space = keep)
 
@@ -95,7 +99,7 @@ def attributes(tileset):
 class Source:
     """The source layouts of one biome: their blocks, classes and pattern phases."""
 
-    def __init__(self, layout_ids, marks, rest=None):
+    def __init__(self, layout_ids, marks, rest=None, periods=None, anchors=None):
         rows = [layout_row(i) for i in layout_ids]
         pair = {(r["primary_tileset"], r["secondary_tileset"]) for r in rows}
         if len(pair) != 1:
@@ -112,6 +116,8 @@ class Source:
                 if mb in names:
                     self.beh_class[names[mb]] = c
         self.rest = rest
+        self.periods = {k: tuple(v) for k, v in (periods or {}).items()}
+        self.anchors = {k: int(v, 16) for k, v in (anchors or {}).items()}
         self.marks = {}
         for c, ids in marks.items():
             for i in ids:
@@ -124,6 +130,9 @@ class Source:
             self.maps.append((w, h, b, [self.cls(v) for v in b]))
         self.phase = self._phases()
         self._index()
+
+    def period(self, k):
+        return self.periods.get(k, (2, 2))
 
     def cls(self, block):
         mid = block & 0x3FF
@@ -142,7 +151,9 @@ class Source:
         """(map index, class) -> the (ox, oy) offset that puts the class's
         anchor metatile at phase (0, 0), for classes that repeat on a 2x2 grid.
 
-        A class is patterned in a map when, split by (x % 2, y % 2), one
+        A class is patterned in a map when, split by (x % px, y % py) (its
+        period, 2x2 unless the spec's "periods" says otherwise: Ilex trees are
+        3 wide), one
         metatile covers at least half of each phase's cells. The anchor is the
         class's most common metatile over every source map, so all maps agree
         on which corner of a tree is (0, 0)."""
@@ -153,21 +164,24 @@ class Source:
                 total[k][v & 0x3FF] += 1
         for mi, (w, h, b, c) in enumerate(self.maps):
             for k in set(c):
+                kx, ky = self.period(k)
                 buckets = collections.defaultdict(collections.Counter)
                 for y in range(h):
                     for x in range(w):
                         if c[y * w + x] == k:
-                            buckets[(x % 2, y % 2)][b[y * w + x] & 0x3FF] += 1
+                            buckets[(x % kx, y % ky)][b[y * w + x] & 0x3FF] += 1
                 n = sum(sum(v.values()) for v in buckets.values())
-                if n < 8 or len(buckets) < 4:
+                if n < 8 or len(buckets) < kx * ky:
                     continue
                 pure = sum(v.most_common(1)[0][1] for v in buckets.values()) / n
                 tops = {v.most_common(1)[0][0] for v in buckets.values()}
                 if pure < 0.5 or len(tops) < 2:
                     continue
-                anchor = next(m for m, _ in total[k].most_common() if any(v.most_common(1)[0][0] == m for v in buckets.values()))
+                anchor = self.anchors.get(k)
+                if anchor is None or not any(v.most_common(1)[0][0] == anchor for v in buckets.values()):
+                    anchor = next(m for m, _ in total[k].most_common() if any(v.most_common(1)[0][0] == m for v in buckets.values()))
                 px, py = next(ph for ph, v in buckets.items() if v.most_common(1)[0][0] == anchor)
-                out[(mi, k)] = (px % 2, py % 2)  # adding it to (x, y) puts the anchor at (0, 0)
+                out[(mi, k)] = ((kx - px) % kx, (ky - py) % ky)  # adding it to (x, y) puts the anchor at (0, 0)
         return out
 
     def _index(self):
@@ -179,7 +193,7 @@ class Source:
                     k = c[y * w + x]
                     nb = tuple(c[(y + dy) * w + x + dx] for dx, dy in ORTHO + DIAG)
                     ph = self.phase.get((mi, k))
-                    phase = ((x + ph[0]) % 2, (y + ph[1]) % 2) if ph else None
+                    phase = ((x + ph[0]) % self.period(k)[0], (y + ph[1]) % self.period(k)[1]) if ph else None
                     self.cells[k].append((nb, phase, b[y * w + x]))
 
     def pick(self, k, nb, phase, explain=False):
@@ -208,8 +222,9 @@ def sketch_rows(spec):
     any, overwrite single blocks (a space keeps the coarse one)."""
     rows = spec["rows"]
     n = spec.get("coarse", 1)
-    if n > 1:
-        rows = ["".join(ch * n for ch in r) for r in rows for _ in range(n)]
+    cx, cy = (n, n) if isinstance(n, int) else n
+    if cx > 1 or cy > 1:
+        rows = ["".join(ch * cx for ch in r) for r in rows for _ in range(cy)]
     for y, r in enumerate(spec.get("detail", [])):
         if y < len(rows):
             rows[y] = "".join(d if d != " " else c for c, d in zip(rows[y].ljust(len(r)), r.ljust(len(rows[y])))) [:max(len(rows[y]), len(r))]
@@ -227,7 +242,8 @@ def paint(spec, src):
             k = at(x, y)
             nb = tuple(at(x + dx, y + dy) for dx, dy in ORTHO + DIAG)
             patterned = any(key[1] == k for key in src.phase)
-            b = src.pick(k, nb, (x % 2, y % 2) if patterned else None)
+            kx, ky = src.period(k)
+            b = src.pick(k, nb, (x % kx, y % ky) if patterned else None)
             if b is None:
                 missing[k] += 1
                 b = src.pick(".", nb, None) or 0
@@ -267,20 +283,21 @@ def main():
     if a.explain:
         b, x, y = a.explain[0], int(a.explain[1]), int(a.explain[2])
         spec = json.load(open(os.path.join(SPEC_DIR, b + ".json")))
-        src = Source(spec["source"], spec.get("marks", {}), spec.get("rest"))
+        src = Source(spec["source"], spec.get("marks", {}), spec.get("rest"), spec.get("periods"), spec.get("anchors"))
         rows = sketch_rows(spec)
         at = lambda xx, yy: rows[min(max(yy, 0), len(rows) - 1)][min(max(xx, 0), len(rows[0]) - 1)]
         k = at(x, y)
         nb = tuple(at(x + dx, y + dy) for dx, dy in ORTHO + DIAG)
         print("cell (%d,%d) class %r, neighbours %s" % (x, y, k, "".join(nb)))
-        src.pick(k, nb, (x % 2, y % 2) if any(key[1] == k for key in src.phase) else None, explain=True)
+        kx, ky = src.period(k)
+        src.pick(k, nb, (x % kx, y % ky) if any(key[1] == k for key in src.phase) else None, explain=True)
         return
     names = a.biomes or sorted(os.path.basename(f)[:-5] for f in glob.glob(os.path.join(SPEC_DIR, "*.json")))
     os.makedirs(OUT_DIR, exist_ok=True)
     bad = False
     for name in names:
         spec = json.load(open(os.path.join(SPEC_DIR, name + ".json")))
-        src = Source(spec["source"], spec.get("marks", {}), spec.get("rest"))
+        src = Source(spec["source"], spec.get("marks", {}), spec.get("rest"), spec.get("periods"), spec.get("anchors"))
         w, h, blocks, missing = paint(spec, src)
         open(os.path.join(SPEC_DIR, name + ".bin"), "wb").write(struct.pack("<%dH" % len(blocks), *blocks))
         render(src, w, h, blocks, os.path.join(OUT_DIR, name + ".png"), a.scale)
