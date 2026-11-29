@@ -9,6 +9,8 @@ Each biome is a file in data/hoenn/pangea/mockups/<biome>.json:
                                                secondary tileset pair
      "marks":  {"T": [0x1a0, ...]},           optional: metatile IDs that get
                                                their own class (trees vs rock)
+     "blocked_as": {"M": "C"},                optional: a marked block with
+                                               collision takes the other class
      "rest":   "o",                           optional: the class of walkable
                                                blocks no mark lists
      "rows":   ["TTTT..,,~~", ...],            the sketch, one char per block
@@ -99,7 +101,7 @@ def attributes(tileset):
 class Source:
     """The source layouts of one biome: their blocks, classes and pattern phases."""
 
-    def __init__(self, layout_ids, marks, rest=None, periods=None, anchors=None):
+    def __init__(self, layout_ids, marks, rest=None, periods=None, anchors=None, blocked_as=None):
         rows = [layout_row(i) for i in layout_ids]
         pair = {(r["primary_tileset"], r["secondary_tileset"]) for r in rows}
         if len(pair) != 1:
@@ -117,6 +119,7 @@ class Source:
                     self.beh_class[names[mb]] = c
         self.rest = rest
         self.periods = {k: tuple(v) for k, v in (periods or {}).items()}
+        self.blocked_as = blocked_as or {}
         self.anchors = {k: int(v, 16) for k, v in (anchors or {}).items()}
         self.marks = {}
         for c, ids in marks.items():
@@ -137,7 +140,10 @@ class Source:
     def cls(self, block):
         mid = block & 0x3FF
         if mid in self.marks:
-            return self.marks[mid]
+            k = self.marks[mid]
+            # "blocked_as": a marked block with collision gets another class
+            # (Route 114's 241 is both mountain floor and cliff)
+            return self.blocked_as.get(k, k) if (block >> 10) & 3 else k
         c = self.beh_class.get(self.beh[mid] if mid < len(self.beh) else 0)
         if c:
             return c
@@ -283,7 +289,7 @@ def main():
     if a.explain:
         b, x, y = a.explain[0], int(a.explain[1]), int(a.explain[2])
         spec = json.load(open(os.path.join(SPEC_DIR, b + ".json")))
-        src = Source(spec["source"], spec.get("marks", {}), spec.get("rest"), spec.get("periods"), spec.get("anchors"))
+        src = Source(spec["source"], spec.get("marks", {}), spec.get("rest"), spec.get("periods"), spec.get("anchors"), spec.get("blocked_as"))
         rows = sketch_rows(spec)
         at = lambda xx, yy: rows[min(max(yy, 0), len(rows) - 1)][min(max(xx, 0), len(rows[0]) - 1)]
         k = at(x, y)
@@ -297,7 +303,7 @@ def main():
     bad = False
     for name in names:
         spec = json.load(open(os.path.join(SPEC_DIR, name + ".json")))
-        src = Source(spec["source"], spec.get("marks", {}), spec.get("rest"), spec.get("periods"), spec.get("anchors"))
+        src = Source(spec["source"], spec.get("marks", {}), spec.get("rest"), spec.get("periods"), spec.get("anchors"), spec.get("blocked_as"))
         w, h, blocks, missing = paint(spec, src)
         open(os.path.join(SPEC_DIR, name + ".bin"), "wb").write(struct.pack("<%dH" % len(blocks), *blocks))
         render(src, w, h, blocks, os.path.join(OUT_DIR, name + ".png"), a.scale)

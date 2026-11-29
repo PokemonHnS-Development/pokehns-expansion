@@ -11,3 +11,10 @@ gets redrawn. Names are working names; give each biome its real name here.
 | Biome | Size | Built from | Notes |
 |---|---|---|---|
 | THE EDGE (`edge.png`) | 64 x 56 | Route 43, Route 42, Lake of Rage | Meadow where Celebi lands (the glade at the bottom middle, where the path ends). North gap to OLD FOREST, east gap to RIVERLANDS. Pond in the west, a plateau in the north-east, tall-grass bands for the night groups. |
+| OLD FOREST (`forest.png`) | 66 x 60 | Ilex Forest | Dense trees with winding clearings, two forest ponds, flower patches. South gap to THE EDGE, east gap to CAVERNS. |
+| DUNE SEA (`dunes.png`) | 64 x 60 | Route 111 (both layouts) | Open sand ringed by desert cliffs, scattered boulders, darker sand drifts. West gap to HIGHLANDS. |
+| HIGHLANDS (`highlands.png`) | 64 x 58 | Route 114, Route 115 | Grass terraces between mountain rock, a tarn, tall grass. Gaps to FROSTREACH (north), EMBER PEAKS (west), DUNE SEA (east), CAVERNS (south). Draft: the rock still reads flat. |
+
+`overview.png` (`tools/hoenn/draw_pangea_overview.py`) puts the twelve on the ring with the ways between them; biomes without a mockup yet are coloured boxes.
+
+**Known limits of the painter:** it matches each block's 3x3 neighbourhood by class, so it can't tell a cliff face from a cliff top: mountains and plateaus read flat, and ponds come out blocky. The map parts fix those by hand where they matter.
