@@ -17,6 +17,7 @@
 #include "constants/songs.h"
 #include "constants/rgb.h"
 #include "event_data.h"
+#include "hoenn.h"
 
 #define GFXTAG_BLUE_LIGHT 1
 #define GFXTAG_OPTIONS    3
@@ -1369,7 +1370,11 @@ static void PrintCurrentOptionDescription(void)
     int menuItem = GetCurrentMenuItemId();
     const u8 *desc;
 #if IS_HNS
-    if (menuItem == POKENAV_MENUITEM_MAP)
+    // Hoenn & Seek: in Hoenn the MAP page shows Hoenn's map (region_map.c),
+    // so say so (2.1 playtest, Nov 29: it said JOHTO there).
+    if (menuItem == POKENAV_MENUITEM_MAP && IsHoennMapSec(gMapHeader.regionMapSectionId))
+        desc = sPageDescriptions[POKENAV_MENUITEM_MAP];
+    else if (menuItem == POKENAV_MENUITEM_MAP)
         desc = FlagGet(FLAG_VISITED_KANTO) ? sHnSMapPageDescriptionJohtoKanto : sHnSMapPageDescriptionJohto;
     else
 #endif
