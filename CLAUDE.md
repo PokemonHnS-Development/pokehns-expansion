@@ -199,6 +199,7 @@ Phase G sizes (38 on, one part at a time; measured on `hoenn` with every lane pa
 | 2.1-36a–b (pre-pass: CHUCK's and BROCK's unreachable spots moved, `check_reach.py`; object positions only, no size change) | 32,961,236 / 579 KB | 33,106,452 / 437 KB |
 | 2.1-36c (dialogue pass: Bryan's AIDAN/BRIDGETTE/BROCK text, ETHAN/LYRA call twice a region, RYAN in Mandarin only, THE LIBRARIAN removed: −5,600 B release, −5,568 B debug) | 32,955,636 / 584 KB | 33,100,884 / 442 KB |
 | 2.1-36d (18 PC boxes: one save stream, a 73-byte packed box record in flash, cuts to Union Room chat, Pokémon Jump, dex padding and the e-Reader trainer; 6 secret bases, 2 Battle Tower and Ranking Hall records, 10 trainer names; EWRAM 97.34%; re-measured after the PC moved to its own sector: −1,456 B release, −336 B debug over 36c) | 32,954,180 / 586 KB | 33,100,548 / 443 KB |
+| 2.1-36e (RYAN's rants 6–8: lock in, coffee and sushi, the stationary bike; +2,560 B release, +2,544 B debug over 36d) | 32,956,740 / 583 KB | 33,103,092 / 440 KB |
 
 ¹ Release got 12.5 KB *smaller*: flag/var lookups now go through `HoennGetFlagPointer`/`HoennGetVarPointer`, so LTO stops inlining `GetVarPointer` into ~100 callers (`ScrCmd_createmon` alone −1.6 KB). Same behavior. Measured against a fresh 1.0 release build, which matched the 20a row byte for byte.
 

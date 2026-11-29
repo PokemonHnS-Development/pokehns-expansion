@@ -964,6 +964,30 @@ HoennSeek_Text_RyanCoffeeSushi::
 	.string "Wǒ háishi bú yànnǚ.\p"
 	.string "Hǎo, wǒ shuō wán le.$"
 
+@ ---- The stationary bike (2.1-36e: Bryan's text, told from RYAN's side)
+HoennSeek_Text_RyanBike::
+	.string "Wǒ kěyǐ shuō yí jù ma?\p"
+	.string "Wǒ měi tiān qí dònggǎn dānchē.\n"
+	.string "Ránhòu yǒu ge rén gēn wǒ shuō:\p"
+	.string "“Qí zhēn de zìxíngchē, bù qí dònggǎn\n"
+	.string "dānchē, nǐ zěnme kàn?”\p"
+	.string "Hǎo a. Hēi, yùdào tíngchē pái jiù\n"
+	.string "tíng xiàlai, bié zhǐwàng qìchē gěi nǐ\l"
+	.string "tíng, nǐ zěnme kàn?\p"
+	.string "Nǐ jiù shì zhèyàng de, duì ba?\n"
+	.string "“Wǒ kěyǐ zhíjiē chōng guòqu!\l"
+	.string "Wǒ de chē shì kào wǒ de tuǐ de!”\p"
+	.string "“Wǒ bù néng wánquán tíng xiàlai!\n"
+	.string "Bùrán wǒ hái děi huā sān qiānkǎ\l"
+	.string "cái néng zài qǐbù!”\p"
+	.string "“Duìbuqǐ, duìbuqǐ, wǒ zhǐ néng qí\n"
+	.string "rénxíngdào! Wǒ zhǐ néng wēihài\l"
+	.string "xíngrén, bùrán qìchē jiù huì\l"
+	.string "wēihài wǒ!”\p"
+	.string "Zhège nǐ zěnme kàn,\n"
+	.string "nǐ zhège àojiāo bāgā?\p"
+	.string "Hǎo, wǒ shuō wán le.$"
+
 @ ---- May's call (2.1-30): BRENDAN saw you meet RYAN
 HoennSeek_Text_CallRyan:
 	.string "{PLAYER}! It's MAY! You met RYAN at the\n"
