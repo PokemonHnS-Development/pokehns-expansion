@@ -97,7 +97,7 @@ enum Language
 #define POKEBLOCKS_COUNT 40
 #define OBJECT_EVENTS_COUNT 16
 #define MAIL_COUNT (10 + PARTY_SIZE)
-#define SECRET_BASES_COUNT 20
+#define SECRET_BASES_COUNT 6 // Hoenn & Seek 2.1-36d: yours + 5 mixed in (was 20), to make room for 18 PC boxes
 #define POKE_NEWS_COUNT 16
 #define PC_ITEMS_COUNT 50
 #define OBJECT_EVENT_TEMPLATES_COUNT 64
@@ -140,8 +140,10 @@ enum Language
 // 7 facilities for single mode + tower double mode + tower multi mode.
 // Excludes link modes. See RANKING_HALL_* in include/constants/battle_frontier.h
 #define HALL_FACILITIES_COUNT 9
-// Received via record mixing, 1 for each player other than yourself
-#define HALL_RECORDS_COUNT 3
+// Received via record mixing. Emerald keeps 1 for each player other than yourself (3);
+// Hoenn & Seek 2.1-36d keeps the best 2 to make room for 18 PC boxes (record_mixing.c
+// sizes its partner arrays by MAX_LINK_PLAYERS instead).
+#define HALL_RECORDS_COUNT 2
 
 // Battle Frontier level modes.
 enum FrontierLevelMode

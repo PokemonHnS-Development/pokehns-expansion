@@ -7,7 +7,9 @@ T = E_.s('gHoennOrgTest')
 ORDER=[1,11,12,13,14,16,2,4,5,3,15,7,6,8,17,18,9,19]
 TNAME={1:'NORMAL',2:'FIGHTING',3:'FLYING',4:'POISON',5:'GROUND',6:'ROCK',7:'BUG',8:'GHOST',9:'STEEL',11:'FIRE',12:'WATER',13:'GRASS',14:'ELECTRIC',15:'PSYCHIC',16:'ICE',17:'DRAGON',18:'DARK',19:'FAIRY'}
 WP=[3,5,10,0,14,6,1,9,2,11,15,0,4,7,8,7,14,12,13]
-N=420
+BOXES=18  # TOTAL_BOXES_COUNT (14 before 2.1-36d)
+N=BOXES*30
+NAMES_OFF=4+N*80  # gPokemonStoragePtr->boxNames
 def group(r):
     if r['egg']: return 18
     return ORDER.index(r['type']) if r['type'] in ORDER else 17
@@ -31,9 +33,9 @@ def run(state, seed, mode, skip, fill, out_state):
     pp=E_.read_words(out_state, T+12, 2)
     pre=recs(E_.read_words(out_state, pp[0], N*3)); post=recs(E_.read_words(out_state, pp[1], N*3))
     sp=E_.read_words(out_state, E_.s('gPokemonStoragePtr'),1)[0]
-    raw=E_._bytes(E_.read_words(out_state, sp+0x8344, (14*9+14+3)//4+1))
-    names=[pt.decode(raw[i*9:i*9+9]) for i in range(14)]
-    wps=list(raw[14*9:14*9+14])
+    raw=E_._bytes(E_.read_words(out_state, sp+NAMES_OFF, (BOXES*9+BOXES+3)//4+1))
+    names=[pt.decode(raw[i*9:i*9+9]) for i in range(BOXES)]
+    wps=list(raw[BOXES*9:BOXES*9+BOXES])
     return done,result,pre,post,names,wps
 def expected(pre, mode, skip):
     first=skip*30; size=N-first
@@ -60,7 +62,7 @@ def expected(pre, mode, skip):
     return [pre[i] for i in range(first)]+[pre[first+t] for t in tgt], packed
 def expnames(post, skip):
     starts={};res={}
-    for b in range(skip,14):
+    for b in range(skip,BOXES):
         box=post[b*30:b*30+30]
         if not box[0]['has']: continue
         g=group(box[0]); shared=any(r['has'] and group(r)!=g for r in box)
@@ -87,7 +89,7 @@ def check(label, state, seed, mode, skip, fill, prev=None):
         for b,(nm,wp) in en.items():
             if names[b]!=nm or wps[b]!=wp: errs.append(f'box {b}: {names[b]!r}/{wps[b]} want {nm!r}/{wp}')
     if prev is not None:
-        for b in range(skip,14):
+        for b in range(skip,BOXES):
             if prev[b] and names[b]!='BOX%d'%(b+1): errs.append(f'box {b} not reset: {names[b]!r}')
     print(label, 'mode',mode,'skip',skip,'fill',fill,'count',count,'result',result,'packed' if packed else '', 'OK' if not errs else errs[:5])
     print('   names:',names)
@@ -107,6 +109,10 @@ nm=check('type60',B,14,1,0,60)
 check('type95',B,15,1,0,95)
 check('skip3',B,16,0,3,80)
 check('skip13',B,17,2,13,90)
+check('skip17',B,19,1,17,90)  # only the last box (2.1-36d)
+nm99=check('type99',B,20,1,0,99)  # all 18 boxes nearly full: BY TYPE packs, names boxes 16-18 too
 check('empty',B,18,0,0,0)
 # second sort on the type-sorted boxes: names she wrote go back to BOX<n>
-check('renum','pt/o_type60.ss',0,0,0,0,prev=[n!='BOX%d'%(i+1) for i,n in enumerate(nm)])
+# (after type99, that includes boxes 16-18, whose bits are in VAR_HOENN_ORGANIZER_NAMED_HI)
+E_.menu('pt/o_type99.ss','pt/o_type99m.ss')
+check('renum','pt/o_type99m.ss',0,0,0,0,prev=[n!='BOX%d'%(i+1) for i,n in enumerate(nm99)])

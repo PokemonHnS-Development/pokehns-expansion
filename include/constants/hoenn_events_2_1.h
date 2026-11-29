@@ -162,6 +162,8 @@
 // 2.1-33: box wallpapers (lane B's part, built by lane A, so lane A's IDs).
 // src/hoenn_wallpapers.c; the wallpaper IDs are in constants/hoenn_wallpapers.h.
 #define VAR_HOENN_WALLPAPER_NEWS           (HOENN_21_LANE_A_VARS + 0x09)  // bit n: the AWARDS wallpaper n was announced
+// 2.1-36d (18 PC boxes): ANAMARIA's named boxes past 16 (src/hoenn_organizer.c).
+#define VAR_HOENN_ORGANIZER_NAMED_HI       (HOENN_21_LANE_A_VARS + 0x0A)  // bit n: she named box 16 + n
 #define FLAG_HOENN_DAILY_BRIDGETTE     (HOENN_21_LANE_A_DAILY + 0)    // battled today
 #define FLAG_HOENN_DAILY_AIDAN         (HOENN_21_LANE_A_DAILY + 1)
 #define FLAG_HOENN_DAILY_BROCK         (HOENN_21_LANE_A_DAILY + 2)

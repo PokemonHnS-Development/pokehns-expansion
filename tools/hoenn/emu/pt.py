@@ -177,7 +177,7 @@ class Emu:
     # They take effect on the next time check: warp (go()) or walk a few steps.
     # Offsets are asserted in src/hoenn_time.c; vars are in constants/hoenn_events.h.
     VAR_WEEKDAY_OFFSET, VAR_WEEK_SEEN = 0x7080, 0x7081
-    SB1_WEATHER, SB1_WEATHER_STAGE, SB2_TIME_OFFSET = 0x32, 0x33, 0x98
+    SB1_WEATHER, SB1_WEATHER_STAGE, SB2_TIME_OFFSET = 0x32, 0x33, 0x30  # SB2 0x98 before 2.1-36d
     WEEKDAYS = ["SUN", "MON", "TUE", "WED", "THU", "FRI", "SAT"]
 
     def _sb2(self, state):

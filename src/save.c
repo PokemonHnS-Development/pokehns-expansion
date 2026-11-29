@@ -15,6 +15,7 @@
 #include "constants/rematches.h"
 #include "event_data.h"
 #include "hoenn_flags.h" // Hoenn & Seek
+#include "hoenn_save_stream.h" // Hoenn & Seek 2.1-36d
 
 static u16 CalculateChecksum(void *, u16);
 static bool8 ReadFlashSector(u8, struct SaveSector *);
@@ -54,6 +55,7 @@ static void CopyFromSaveBlock3(u32, struct SaveSector *);
     min(sizeof(structure) - chunkNum * SECTOR_DATA_SIZE, SECTOR_DATA_SIZE) : 0 \
 }
 
+#if !IS_HNS // Hoenn & Seek 2.1-36d: HnS saves one stream instead (src/hoenn_save_stream.c)
 struct
 {
     u16 offset;
@@ -77,6 +79,7 @@ struct
     SAVEBLOCK_CHUNK(struct PokemonStorage, 7),
     SAVEBLOCK_CHUNK(struct PokemonStorage, 8), // SECTOR_ID_PKMN_STORAGE_END
 };
+#endif
 
 // These will produce an error if a save struct is larger than the space
 // alloted for it in the flash.
@@ -94,8 +97,10 @@ STATIC_ASSERT(sizeof(struct SaveBlock3) <= SAVE_BLOCK_3_CHUNK_SIZE * NUM_SECTORS
 // migration rather than another field.
 STATIC_ASSERT(sizeof(struct ChallengeSettings) == 32, ChallengeSettingsLayoutPinned);
 STATIC_ASSERT(sizeof(struct SaveBlock2) <= SECTOR_DATA_SIZE, SaveBlock2FreeSpace);
+#if !IS_HNS // Hoenn & Seek 2.1-36d: src/hoenn_save_stream.c checks the stream instead
 STATIC_ASSERT(sizeof(struct SaveBlock1) <= SECTOR_DATA_SIZE * (SECTOR_ID_SAVEBLOCK1_END - SECTOR_ID_SAVEBLOCK1_START + 1), SaveBlock1FreeSpace);
 STATIC_ASSERT(sizeof(struct PokemonStorage) <= SECTOR_DATA_SIZE * (SECTOR_ID_PKMN_STORAGE_END - SECTOR_ID_PKMN_STORAGE_START + 1), PokemonStorageFreeSpace);
+#endif
 
 COMMON_DATA u16 gLastWrittenSector = 0;
 COMMON_DATA u32 gLastSaveCounter = 0;
@@ -217,12 +222,18 @@ static u8 HandleWriteSector(u16 sectorId, const struct SaveSectorLocation *locat
     gReadWriteSector->counter = gSaveCounter;
 
     // Copy current data to temp buffer for writing
+#if IS_HNS
+    // Hoenn & Seek 2.1-36d: the slot is one stream with a packed PC (src/hoenn_save_stream.c).
+    (void)data;
+    HoennSaveStreamFillSector(sectorId, gReadWriteSector->data);
+#else
     for (i = 0; i < size; i++)
         gReadWriteSector->data[i] = data[i];
+#endif
 
     CopyFromSaveBlock3(sectorId, gReadWriteSector);
 
-    gReadWriteSector->checksum = CalculateChecksum(data, size);
+    gReadWriteSector->checksum = CalculateChecksum(gReadWriteSector->data, size);
 
     return TryWriteSector(sector, gReadWriteSector->data);
 }
@@ -353,12 +364,18 @@ static u8 HandleReplaceSector(u16 sectorId, const struct SaveSectorLocation *loc
     gReadWriteSector->counter = gSaveCounter;
 
     // Copy current data to temp buffer for writing
+#if IS_HNS
+    // Hoenn & Seek 2.1-36d: the slot is one stream with a packed PC (src/hoenn_save_stream.c).
+    (void)data;
+    HoennSaveStreamFillSector(sectorId, gReadWriteSector->data);
+#else
     for (i = 0; i < size; i++)
         gReadWriteSector->data[i] = data[i];
+#endif
 
     CopyFromSaveBlock3(sectorId, gReadWriteSector);
 
-    gReadWriteSector->checksum = CalculateChecksum(data, size);
+    gReadWriteSector->checksum = CalculateChecksum(gReadWriteSector->data, size);
 
     // Erase old save data
     EraseFlashSector(sector);
@@ -524,13 +541,20 @@ static u8 CopySaveSlotData(u16 sectorId, struct SaveSectorLocation *locations)
         // Only copy data for sectors whose signature and checksum fields are correct
         if (gReadWriteSector->signature == SECTOR_SIGNATURE && gReadWriteSector->checksum == checksum)
         {
+#if IS_HNS
+            HoennSaveStreamLoadSector(id, gReadWriteSector->data);
+#else
             u16 j;
             for (j = 0; j < locations[id].size; j++)
                 ((u8 *)locations[id].data)[j] = gReadWriteSector->data[j];
+#endif
             CopyToSaveBlock3(id, gReadWriteSector);
         }
     }
 
+#if IS_HNS
+    HoennSaveStreamFinishLoad();
+#endif
     return SAVE_STATUS_OK;
 }
 
@@ -710,6 +734,16 @@ static u16 CalculateChecksum(void *data, u16 size)
 
 static void UpdateSaveAddresses(void)
 {
+#if IS_HNS
+    // Hoenn & Seek 2.1-36d: every sector is a full slice of one stream
+    // (src/hoenn_save_stream.c); only the size is read (for the checksum).
+    int i;
+    for (i = 0; i < NUM_SECTORS_PER_SLOT; i++)
+    {
+        gRamSaveSectorLocations[i].data = NULL;
+        gRamSaveSectorLocations[i].size = SECTOR_DATA_SIZE;
+    }
+#else
     int i = SECTOR_ID_SAVEBLOCK2;
     gRamSaveSectorLocations[i].data = (void *)(gSaveBlock2Ptr) + sSaveSlotLayout[i].offset;
     gRamSaveSectorLocations[i].size = sSaveSlotLayout[i].size;
@@ -725,6 +759,7 @@ static void UpdateSaveAddresses(void)
         gRamSaveSectorLocations[i].data = (void *)(gPokemonStoragePtr) + sSaveSlotLayout[i].offset;
         gRamSaveSectorLocations[i].size = sSaveSlotLayout[i].size;
     }
+#endif
 }
 
 u8 HandleSavingData(u8 saveType)
