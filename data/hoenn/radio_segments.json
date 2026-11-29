@@ -1,0 +1,31 @@
+{
+  "_comment": [
+    "Hoenn & Seek 2.1-02: radio segments. Read by tools/hoenn/gen_hoenn_radio.py, which writes",
+    "src/data/hoenn_radio_segments.h (the table src/hoenn_radio.c reads). Design: src/hoenn_radio.c.",
+    "",
+    "segments: played in front of a station's normal broadcast, in this order, when their",
+    "  conditions hold and they fit (15 lines and 8 text buffers per broadcast; a segment that",
+    "  doesn't fit whole is skipped). On OAK's POKéMON TALK they play in the intro, after MARY.",
+    "  key: unique name (letters, digits, _). station: oak, pokedex, music, lucky, buena, unown,",
+    "  places, sing, rocket, hoenn_sound. if: the hint engine's conditions (npc_hints.json's",
+    "  _comment lists them). Then either",
+    "    text: a string or a list of strings, word-wrapped into radio lines (at most 8), or",
+    "    native: a C builder (HoennRadioBuilder, include/hoenn_radio.h) with lines: the most it",
+    "      writes and buffers: the text buffers it uses.",
+    "  heard (2.1-07): a FLAG_HOENN_HEARD_<KEY> the segment sets when it plays (the Seeker's Journal)."
+  ],
+
+  "segments": [
+    {"key": "UNOWN_SIGNAL", "station": "unown", "native": "HoennRadioUnownBroadcast", "lines": 2, "buffers": 1,
+     "_note": "2.0 part 28: the cipher's signal at the Ruins of Alph (src/hoenn_lane_a.c)"},
+    {"key": "EUSINE_NOTES", "station": "oak", "if": [{"flag": "FLAG_HOENN_EUSINE_NOTES"}],
+     "native": "HoennRadioEusineReport", "lines": 3, "buffers": 2,
+     "_note": "2.0 part 35b: where the uncaught beast was last tracked (src/hoenn_johto_legends.c)"},
+    {"key": "DAILY_SWARM", "station": "pokedex", "native": "HoennRadioSwarm", "lines": 3, "buffers": 2,
+     "heard": "FLAG_HOENN_HEARD_DAILY_SWARM",
+     "_note": "2.1-07: today's swarm, on PROF. OAK's POKéDEX show (src/hoenn_swarm.c)"},
+    {"key": "DAN_SHOW", "station": "places", "native": "HoennRadioDan", "lines": 8,
+     "heard": "FLAG_HOENN_HEARD_DAN_SHOW",
+     "_note": "2.1-31: DAN's history show THE DEEP PAST, this week's episode (src/hoenn_dan.c)"}
+  ]
+}

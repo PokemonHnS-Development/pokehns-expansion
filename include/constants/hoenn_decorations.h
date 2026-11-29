@@ -12,8 +12,16 @@
 #define DECOR_UNOWN_DOLL 124
 #define DECOR_VULPIX_DOLL 125
 #define DECOR_EEVEE_DOLL 126
+// 2.1-06: the professors' rewards for a complete SEEKER'S JOURNAL page (not sold)
+#define DECOR_CELEBI_DOLL 127
+#define DECOR_MEW_DOLL 128
+#define DECOR_JIRACHI_DOLL 129
+// 2.1-21 to 23: the fan chains' rewards (not sold)
+#define DECOR_ONIX_DOLL 130
+#define DECOR_STARMIE_DOLL 131
+#define DECOR_PIDGEOT_DOLL 132
 
 #define HOENN_DECORATIONS_START DECOR_SUDOWOODO_DOLL
-#define HOENN_DECORATIONS_END   DECOR_EEVEE_DOLL
+#define HOENN_DECORATIONS_END   DECOR_PIDGEOT_DOLL
 
 #endif

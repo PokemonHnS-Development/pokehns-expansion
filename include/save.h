@@ -12,17 +12,34 @@
 #define NUM_SAVE_SLOTS 2
 
 // If the sector's signature field is not this value then the sector is either invalid or empty.
+#if IS_HNS
+// Hoenn & Seek 2.1-36d (save version 9): the slot is one stream with a packed PC
+// (src/hoenn_save_stream.c), which older saves can't be read as. A new
+// signature makes an older save read as empty, so the game offers a new game
+// instead of loading it as garbage.
+#define SECTOR_SIGNATURE 0x48532025
+#else
 #define SECTOR_SIGNATURE 0x8012025
+#endif
 
 #define SPECIAL_SECTOR_SENTINEL 0xB39D
 
-#define SAVE_VERSION       6 // Hoenn & Seek 2.0: event flags/vars in SaveBlock3 (src/save.c)
+#define SAVE_VERSION       9 // Hoenn & Seek 2.1: 9 = 18 PC boxes, one save stream (2.1-36d; older saves don't load), 8 = 20 more key-item slots (2.1-04), 7 = 2.1 flags/vars in SaveBlock3 (src/save.c); 6 was 2.0's
 #define SAVE_VERSION_MAGIC 0xE8F828BC
 
 #define SECTOR_ID_SAVEBLOCK2          0
+#if IS_HNS
+// Hoenn & Seek 2.1-36d: SaveBlocks 2 and 1 and the PC run on from each other
+// (src/hoenn_save_stream.c); SaveBlock1 is padded to the end of sector 3, and
+// the PC starts on sector 4, so link saves (sectors 0-3) never touch it.
+#define SECTOR_ID_SAVEBLOCK1_START    0
+#define SECTOR_ID_SAVEBLOCK1_END      3
+#define SECTOR_ID_PKMN_STORAGE_START  4 // the PC starts on its own sector (src/hoenn_save_stream.c)
+#else
 #define SECTOR_ID_SAVEBLOCK1_START    1
 #define SECTOR_ID_SAVEBLOCK1_END      4
 #define SECTOR_ID_PKMN_STORAGE_START  5
+#endif
 #define SECTOR_ID_PKMN_STORAGE_END   13
 #define NUM_SECTORS_PER_SLOT         14
 // Save Slot 1: 0-13;  Save Slot 2: 14-27

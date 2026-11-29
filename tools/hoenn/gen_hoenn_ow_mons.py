@@ -17,10 +17,18 @@ treetop or roof edge would hide it) and no reachable tile two below (a wall face
 stay on their tile and animate (walk in place, look around, turn); in an enclosed open patch
 they can also roam a step. Spots also avoid warps, signs, triggers and other objects, and
 never more than 9 objects (11 in towns) share a screen. Sea birds from a surf table perch on
-rocks when no water is out of reach. Generated objects run HoennSeek_EventScript_OWMon (cry);
+rocks when no water is out of reach.
+
+Full playtest (Nov 29, Aidan): "nothing on the sides of cliffs or rock faces". A land mon
+now also needs a ground tile: a metatile that layouts often let the player walk on (plain
+ground, grass, cave floor, sand; ground_metatiles()), so cliff faces, ridge tops, tree
+trunks and treetops are out, and not a lone rock in the sea. Maps whose only out-of-reach
+tiles were those (Petalburg Woods, Route 102, a few towns) now have no scenery mons. A map
+that would crowd a screen past check_screens' budget drops its last mons.
+Generated objects run HoennSeek_EventScript_OWMon (cry);
 the script name is how re-runs find and replace them. Placement is deterministic per map.
 """
-import json, os, random, re, struct, zlib
+import json, os, random, re, struct, sys, zlib
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..")
 P = lambda *a: os.path.join(ROOT, *a)
@@ -93,8 +101,47 @@ def grid(layout_id):
             else:
                 i = mt - npri
                 attr, cov = (sec[i], scov[i]) if i < len(sec) else (0, True)
-            cells[x, y] = (col, elev, attr & 0xFF, cov)
+            cells[x, y] = (col, elev, attr & 0xFF, cov, ground_key(l, mt))
     return w, h, cells
+
+
+def ground_key(layout, mt):
+    """(tileset, metatile) for a block: the same picture in every layout that uses it."""
+    return (layout["primary_tileset"], mt) if mt < 512 else (layout["secondary_tileset"], mt - 512)
+
+
+def ground_metatiles():
+    """Metatiles some layout lets the player walk on (no collision, land behavior): plain
+    ground, grass, cave floor, sand. Full playtest (Nov 29, Aidan): a mon has to stand on
+    one of these, so none sits on a cliff face, a rock face, a ledge, a treetop or a wall.
+    An unreachable cliff top or fenced patch still qualifies: its blocks are the same
+    ground metatiles with the collision bit set."""
+    walk, blocked = {}, {}
+    for l in LAYOUTS.values():
+        if "blockdata_filepath" not in l or l.get("layout_version", "emerald") != "emerald" or not os.path.exists(P(l["blockdata_filepath"])):
+            continue
+        if l["primary_tileset"] not in TS or l["secondary_tileset"] not in TS:
+            continue
+        w, h = l["width"], l["height"]
+        raw = open(P(l["blockdata_filepath"]), "rb").read()[: w * h * 2]
+        (pri, _), (sec, _) = TS[l["primary_tileset"]], TS[l["secondary_tileset"]]
+        for v in struct.unpack("<%dH" % (len(raw) // 2), raw):
+            mt = v & 0x3FF
+            a = pri[mt] if mt < 512 else (sec[mt - 512] if mt - 512 < len(sec) else 0)
+            if a & 0xFF not in LAND:
+                continue
+            k = ground_key(l, mt)
+            d = blocked if (v >> 10) & 3 else walk
+            d[k] = d.get(k, 0) + 1
+    # Walked on often, not just once: a ridge top or tree trunk that some map happens to
+    # leave passable (under a bridge, at a seam) is still mostly a wall.
+    return {k for k, n in walk.items() if n >= GROUND_MIN_WALKED and n * 100 >= GROUND_MIN_SHARE * (n + blocked.get(k, 0))}
+
+
+GROUND_MIN_WALKED, GROUND_MIN_SHARE = 10, 15  # times walkable in some layout, % of all uses
+
+
+GROUND = None
 
 
 def species_weights(table, rates):
@@ -115,7 +162,32 @@ def pick(rng, wts):
     return wts[-1][0]
 
 
+def trim_to_screen_budget(name, m):
+    """Drop this run's last mons (a day/night pair goes together) while the map crowds a
+    screen past check_screens' budget, or past its baseline for maps already over it.
+    screen_ok() above only looks at a smaller window, so the check that regen_all runs
+    can still fail after the ground rule (Nov 29) moved mons closer together."""
+    import check_screens as cs
+    base = json.load(open(cs.BASELINE))["maps"].get(name) if os.path.exists(cs.BASELINE) else None
+    lim_o, lim_p = (max(base[0], cs.OBJECT_BUDGET), max(base[1], cs.PALETTE_BUDGET)) if base else (cs.OBJECT_BUDGET, cs.PALETTE_BUDGET)
+    dropped = 0
+    while True:
+        res = [cs.count_map(m, sc) for sc in ("day", "night")]
+        if max(r[0] for r in res) <= lim_o and max(r[1] for r in res) <= lim_p:
+            return dropped
+        mons = [i for i, o in enumerate(m["object_events"]) if o.get("script") == SCRIPT]
+        if not mons:
+            return dropped
+        last = m["object_events"][mons[-1]]
+        tile = (last["x"], last["y"])
+        keep = [o for o in m["object_events"] if not (o.get("script") == SCRIPT and (o["x"], o["y"]) == tile)]
+        dropped += len(m["object_events"]) - len(keep)
+        m["object_events"] = keep
+
+
 def main():
+    global GROUND
+    GROUND = ground_metatiles()
     cfg = json.load(open(P("data/hoenn/ow_mons.json")))
     kept = json.load(open(P("data/hoenn/maps.json")))["items"]
     wild = {}
@@ -214,12 +286,23 @@ def main():
             the sprite), and not a wall face (a reachable tile two below)."""
             if (x, y) in blocked or x < 2 or y < 2 or x >= w - 2 or y >= h - 2:
                 return False
-            col, e, b, cov = cells[x, y]
+            col, e, b, cov, key = cells[x, y]
             if cov or near_reach(x, y) or (x, y + 2) in reach:
                 return False
             if kind == "water":
                 return b in WATER
-            return b not in WATER and b not in (MB["MB_WATERFALL"],)
+            if b in WATER or b == MB["MB_WATERFALL"] or key not in GROUND:
+                return False
+            # The sprite is two tiles tall: its top half covers the tile above, so that tile
+            # has to be ground (or open water) too, or the mon looks stuck to the wall or cliff face behind it
+            # (full playtest, Nov 29: Crobat on Meteor Falls' and Shoal Cave's north walls).
+            above = cells.get((x, y - 1))
+            if above is None or above[3] or (above[2] not in WATER and above[4] not in GROUND):
+                return False
+            # not a rock standing alone in the sea: most of the 5x5 around it is land
+            land = sum(1 for dy in range(-2, 3) for dx in range(-2, 3)
+                       if (x + dx, y + dy) in cells and cells[x + dx, y + dy][2] not in WATER)
+            return land >= 15
 
         limit = 11 if is_town else 9  # town counts include story objects that are hidden after Emerald
 
@@ -305,6 +388,7 @@ def main():
                 if night_only:
                     add(pick(rng, night_only), *xy, "FLAG_NIGHT_POKEMON", kind)
                     added += 1
+        added -= trim_to_screen_budget(name, m)
         json.dump(m, open(path, "w"), indent=2, ensure_ascii=False)
         open(path, "a").write("\n")
         if added:
@@ -315,3 +399,6 @@ def main():
 
 if __name__ == "__main__":
     main()
+    # 2.1-03: stop if this run's objects crowd a screen past the sprite budget.
+    import check_screens
+    sys.exit(check_screens.main(["--quiet"]))

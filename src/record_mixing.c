@@ -45,8 +45,8 @@
 
 struct RecordMixingHallRecords
 {
-    struct RankingHall1P hallRecords1P[HALL_FACILITIES_COUNT][FRONTIER_LVL_MODE_COUNT][HALL_RECORDS_COUNT * 2];
-    struct RankingHall2P hallRecords2P[FRONTIER_LVL_MODE_COUNT][HALL_RECORDS_COUNT * 2];
+    struct RankingHall1P hallRecords1P[HALL_FACILITIES_COUNT][FRONTIER_LVL_MODE_COUNT][HALL_RECORDS_COUNT + MAX_LINK_PLAYERS - 1];
+    struct RankingHall2P hallRecords2P[FRONTIER_LVL_MODE_COUNT][HALL_RECORDS_COUNT + MAX_LINK_PLAYERS - 1];
 };
 
 struct PlayerRecordRS
@@ -98,7 +98,10 @@ static void *sBattleTowerSave_Duplicate;
 static u32 sRecordStructSize;
 static u8 sDaycareMailRandSum;
 #if FREE_RECORD_MIXING_HALL_RECORDS == FALSE
-static struct PlayerHallRecords *sPartnerHallRecords[HALL_RECORDS_COUNT];
+// Hoenn & Seek 2.1-36d: one per link partner. Emerald used HALL_RECORDS_COUNT, which was 3
+// only because that is the number of partners; it keeps 2 records now.
+#define HALL_MIX_PARTNERS (MAX_LINK_PLAYERS - 1)
+static struct PlayerHallRecords *sPartnerHallRecords[HALL_MIX_PARTNERS];
 #endif //FREE_RECORD_MIXING_HALL_RECORDS
 
 static EWRAM_DATA struct RecordMixingDaycareMail sRecordMixMail = {0};
@@ -1210,7 +1213,7 @@ static void GetNewHallRecords(struct RecordMixingHallRecords *dst, void *records
     {
         if (i != multiplayerId)
             sPartnerHallRecords[k++] = records;
-        if (k == HALL_RECORDS_COUNT)
+        if (k == HALL_MIX_PARTNERS)
             break;
         records += recordSize;
     }
@@ -1288,7 +1291,7 @@ static void FillWinStreakRecords1P(struct RankingHall1P *playerRecords, struct R
         // Get the highest remaining win streak in the mixed hall records
         s32 highestWinStreak = 0;
         s32 highestId = -1;
-        for (j = 0; j < HALL_RECORDS_COUNT * 2; j++)
+        for (j = 0; j < HALL_RECORDS_COUNT + HALL_MIX_PARTNERS; j++)
         {
             if (mixRecords[j].winStreak > highestWinStreak)
             {
@@ -1316,7 +1319,7 @@ static void FillWinStreakRecords2P(struct RankingHall2P *playerRecords, struct R
         // Get the highest remaining win streak in the mixed hall records
         s32 highestWinStreak = 0;
         s32 highestId = -1;
-        for (j = 0; j < HALL_RECORDS_COUNT * 2; j++)
+        for (j = 0; j < HALL_RECORDS_COUNT + HALL_MIX_PARTNERS; j++)
         {
             if (mixRecords[j].winStreak > highestWinStreak)
             {

@@ -208,6 +208,32 @@
       "trainer_sight_or_berry_tree_id": "0",
       "script": "HoennSeek_EventScript_GlyphRing",
       "flag": "FLAG_HOENN_CIPHER_HIDE_RING"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_CHUCK_HNS",
+      "x": 40,
+      "y": 44,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_UP",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "HoennSeek_EventScript_Weekend_CHUCK",
+      "flag": "FLAG_HOENN_WEEKEND_SPOT_CHUCK"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_MON_BASE+SPECIES_POLIWRATH",
+      "x": 41,
+      "y": 44,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_WALK_IN_PLACE_UP",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "HoennSeek_EventScript_TrainerFollower",
+      "flag": "FLAG_HOENN_WEEKEND_SPOT_CHUCK"
     }
   ],
   "warp_events": [

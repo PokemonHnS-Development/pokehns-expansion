@@ -30,6 +30,7 @@ struct Trainer;
 #if IS_HNS
 u32 HoennCountStamps(void);
 u32 HoennGymAceLevel(void);
+u32 HoennScaledAce(u32 ladder); // 2.1-02: HOENN_LADDER_* (constants/hoenn_events_2_1.h)
 #define HOENN_SCALED_WILD_GAP 8 // scripted wild battles: gym-ace level - 8 (60-70, 77 after Wallace)
 u8 HoennScaleTrainerMonLevel(const struct Trainer *trainer, u8 level);
 void HoennSetupScaledWildBattle(void);
@@ -54,10 +55,101 @@ u16 HoennSpeciesDueCall(void);
 u16 HoennHiddenDueCall(void);
 u16 HoennLaneADueCall(void); // src/hoenn_lane_a.c (lane setup, Nov 27)
 u32 HoennObjectPaletteSpecies(u32 species); // src/hoenn_lane_a.c (part 27b)
-u32 HoennRadioUnownBroadcast(const u8 **lines, u8 *line); // src/hoenn_lane_a.c (part 28): the Ruins' Unown station
 bool32 HoennLaneAOnStep(void); // src/hoenn_lane_a.c (part 32: the Ampharos ride)
 bool32 HoennLaneAFollowerOverride(u32 *species, bool32 *shiny, bool32 *female); // src/hoenn_lane_a.c (part 32)
 u16 HoennLaneBDueCall(void); // src/hoenn_lane_b.c
+u16 Hoenn21LaneADueCall(void); // src/hoenn_2_1_lane_a.c (2.1-02)
+u16 HoennNeighborStage(void);                // 2.1-15: specialvar, your progress stage for ETHAN/LYRA's lines
+u16 HoennNeighborTownArm(void);             // 2.1-16: specialvar, shows/hides ETHAN/LYRA in town VAR_0x8004
+u16 HoennNeighborLeaveDir(void);            // 2.1-16: specialvar, the way they move along
+u16 HoennCatchTutorialBackPic(void);         // 2.1-15: the catch-tutorial back pic (WALLY's unless it's your friend's demo)
+const u8 *HoennCatchTutorialString(u32 stringId, const u8 *str);
+const u8 *HoennCatchTutorialWhatWill(const u8 *str);
+void HoennUpdateLeaderWeekends(void); // 2.1-18: leaders' weekends (src/hoenn_2_1_lane_b.c)
+u16 Hoenn21LaneBDueCall(void); // src/hoenn_2_1_lane_b.c (2.1-02)
+// 2.1-21 to 23: fan-favorite chains (src/hoenn_fan_chains.c)
+void HoennUpdateFanChains(void);
+bool32 HoennChainCallDue(u32 chain, u16 callFlag);
+u16 HoennChainStepReady(void); // specialvar
+void HoennChainStepDone(void);  // special
+struct ScriptContext;
+void HoennSeek_ChainPoolLine(struct ScriptContext *ctx); // callnative
+// 2.1-30: RYAN and THE LIBRARIAN (src/hoenn_ryan.c)
+void HoennUpdateRyan(void);
+void HoennRyanMet(void); // special
+void HoennSeek_RyanLine(struct ScriptContext *ctx);      // callnative
+// 2.1-05: the SEEKER'S JOURNAL (src/hoenn_journal.c, lane A)
+void HoennJournalHeardCall(u16 call); // an event call rang (HoennTryEventCall)
+// 2.1-06b: the POKéGEAR page's reading of the journal (src/hoenn_journal_page.c).
+enum { HOENN_JOURNAL_NOT_HEARD, HOENN_JOURNAL_HEARD, HOENN_JOURNAL_FOUND };
+u32 HoennJournalPageEntries(u32 page, u8 *entries); // entry ids on a page (TODAY too); returns how many
+u32 HoennJournalEntryCount(void);
+u32 HoennJournalEntryState(u32 entry);
+const u8 *HoennJournalEntryName(u32 entry);  // ??? / its question / its title
+const u8 *HoennJournalEntryText(u32 entry);  // its rumor or found line
+const u8 *HoennJournalEntryWhen(u32 entry);  // its TODAY line, or NULL
+void HoennJournalPageCounts(u32 page, u32 *found, u32 *total);
+const u8 *HoennJournalPageName(u32 page);
+// 2.1-06: the field notes, the professors' rewards.
+u32 HoennJournalCountFound(u32 *total);
+const u8 *HoennJournalFieldNote(void);
+bool32 HoennJournalPageComplete(u32 page);
+u16 HoennJournalPageDone(void); // specialvar, page in VAR_0x8004
+// 2.1-07: the daily swarm (src/hoenn_swarm.c) and soil planting (src/hoenn_2_1_lane_a.c)
+void HoennSwarmRoll(void);
+bool32 HoennSwarmHere(void);
+void HoennSwarmPick(u16 *species, u8 *level);
+void HoennSwarmMet(void);
+void HoennSwarmBufferNames(void); // special: STR_VAR_1 species, STR_VAR_2 map
+void HoennPlantBerryInSoil(void); // special: VAR_ITEM_ID into the soil patch you talked to
+// 2.1-08: SILVER's ladder and milestone teams (src/hoenn_silver.c)
+u32 HoennSilverTier(void);
+u16 HoennSilverTierForScript(void); // specialvar
+// 2.1-09: SILVER's starter walks behind him (src/hoenn_silver_starter.c)
+#define LOCALID_HOENN_SILVER_STARTER 250 // spawned, no template (IDs from 0xF0 need no map)
+void HoennSilverStarterUpdate(void);
+u16 HoennSilverStarterSpecies(void);
+u16 HoennSilverStarterForScript(void); // specialvar
+extern const u8 HoennSeek_EventScript_SilverStarter[];
+// 2.1-12: the friend trainers (src/hoenn_friends.c)
+struct Trainer;
+bool32 HoennIsFriendTrainer(const struct Trainer *trainer);
+bool32 HoennIsFriendBattle(void);
+#if IS_HNS
+#define HOENN_IS_FRIEND_BATTLE() HoennIsFriendBattle()
+#else
+#define HOENN_IS_FRIEND_BATTLE() FALSE
+#endif
+// Nov 29: MAVIS's egg and event moves in the move relearner (src/hoenn_move_tutor.c)
+struct BoxPokemon;
+u32 HoennEventTutorMoves(struct BoxPokemon *mon, u16 *moves);
+bool32 HoennHasEventTutorMoves(struct BoxPokemon *mon);
+#if IS_HNS
+#define HOENN_TUTOR_EGG_ON() FlagGet(FLAG_HOENN_TUTOR_EGG)
+#else
+#define HOENN_TUTOR_EGG_ON() FALSE
+#endif
+u32 HoennFriendHardLevel(void);   // MAX_LEVEL in a HARD friend battle, else 0
+u16 HoennFriendTalkState(void);   // specialvar
+u16 HoennFriendHardUnlocked(void); // specialvar
+void HoennFriendSetHard(void);    // special
+u16 HoennFriendBattleEnded(void); // specialvar
+u16 HoennFriendHasNameLine(void); // specialvar
+u16 HoennFriendTypeReaction(void); // specialvar
+bool32 HoennDanCallDue(void);      // 2.1-31 (src/hoenn_dan.c): Brendan's call about DAN's show
+bool32 HoennWallpaperUnlocked(u32 wallpaper);  // 2.1-33 (src/hoenn_wallpapers.c): box wallpapers
+u32 HoennWallpaperSetList(u32 set, u8 *out);   //   a set's wallpapers shown now (room for 7)
+bool32 HoennWallpaperSetShown(u32 set);
+const u8 *const *HoennFriendSlides(u32 trainerId); // the friend's trainer slides, or NULL
+bool32 HoennFriendSwitchFunc(u32 battler);         // setdynamicswitchaifunc
+void BS_HoennFriendSwitchTaunt(void);              // battle script callnative
+bool32 HoennIsSilverScaled(const struct Trainer *trainer);
+// Teleport to your secret base (src/hoenn_2_1_lane_b.c, 2.1-34)
+void HoennRecordBaseEntrance(u32 secretBaseId);
+bool32 HoennCanTeleportToBase(void);
+bool32 HoennTeleportOffersBase(void);
+bool32 HoennTeleportBaseDestination(void);
+void HoennPrepareOwnSecretBaseWarp(void); // src/secret_base.c
 // The Kangaskhan baby as your follower (src/hoenn_lane_b.c, 2.0 part 30a)
 bool32 HoennIsKangaBabyGfx(u32 species);
 u32 HoennFollowerPaletteSpecies(u32 species);
@@ -71,7 +163,6 @@ u16 HoennCipherDueCall(void);      // 2.0 part 27a (src/hoenn_cipher.c)
 u32 HoennNightWeekday(void);       // 27r: a night's weekday, dusk to dawn (src/hoenn_cipher.c)
 // 2.0 part 35b (src/hoenn_johto_legends.c)
 void HoennJohtoBeastBattleEnded(u32 roamerIndex);
-u32 HoennRadioEusineReport(const u8 **lines, u8 *line1, u8 *line2);
 u16 HoennEusineState(void);
 u16 HoennHoOhClue(void);
 u16 HoennForestSoilState(void);

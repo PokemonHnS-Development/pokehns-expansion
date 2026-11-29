@@ -101,9 +101,10 @@ HoennSeek_EventScript_WinonaRoute119::
 	msgbox HoennSeek_Text_WinonaRoute119, MSGBOX_DEFAULT
 	closemessage
 	playse SE_M_FLY
-	fadescreen FADE_TO_BLACK
+	fadescreenswapbuffers FADE_TO_BLACK
 	removeobject VAR_LAST_TALKED
-	fadescreen FADE_FROM_BLACK
+	clearflag FLAG_HOENN_WINONA_GYM_HIDDEN @ 2.1-20: the gym's weekend flag reads it before Fortree Gym's OnTransition runs
+	fadescreenswapbuffers FADE_FROM_BLACK
 	release
 	end
 

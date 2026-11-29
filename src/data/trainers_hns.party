@@ -8284,48 +8284,60 @@ AI: Basic Trainer
 Mugshot: Orange
 Items: Full Restore / Full Restore
 
-Golem @ Quick Claw
+Golem @ Life Orb
 Level: 66
+Nature: Brave
+EVs: 128 HP / 252 Atk
 IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 - Curse
 - Stone Edge
 - Body Slam
 - Earthquake
 
-Aerodactyl @ Hard Stone
+Aerodactyl @ Expert Belt
 Level: 66
+Nature: Adamant
+EVs: 252 Atk / 128 Spe
 IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 - Ancient Power
 - Sky Attack
 - Earthquake
 - Fire Fang
 
-Kabutops @ Scope Lens
+Kabutops @ Lum Berry
 Level: 66
+Nature: Adamant
+EVs: 252 Atk / 128 Spe
 IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 - Surf
 - Ancient Power
 - Night Slash
 - Swords Dance
 
-Omastar @ Focus Band
+Omastar @ Leftovers
 Level: 66
+Nature: Modest
+EVs: 128 HP / 252 SpA
 IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 - Ancient Power
 - Ice Beam
 - Surf
 - Toxic
 
-Relicanth @ Hard Stone
+Relicanth @ Weakness Policy
 Level: 66
+Nature: Brave
+EVs: 128 HP / 252 Atk
 IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 - Hydro Pump
 - Rock Slide
 - Curse
 - Thunderbolt
 
-Kleavor @ Quick Claw
+Kleavor @ Sitrus Berry
 Level: 66
+Nature: Adamant
+EVs: 252 Atk / 128 Spe
 IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 - Swords Dance
 - Stone Axe
@@ -8343,16 +8355,20 @@ AI: Basic Trainer
 Mugshot: Light Blue
 Items: Full Restore / Full Restore
 
-Golduck
+Golduck @ Sitrus Berry
 Level: 62
+Nature: Adamant
+EVs: 252 Atk / 128 Spe
 IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 - Aqua Tail
 - Psychic
 - Wonder Room
 - Cross Chop
 
-Quagsire @ Quick Claw
+Quagsire @ Mystic Water
 Level: 62
+Nature: Brave
+EVs: 128 HP / 252 Atk
 IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 - Muddy Water
 - Amnesia
@@ -8361,30 +8377,38 @@ IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 
 Vaporeon @ Leftovers
 Level: 61
+Nature: Modest
+EVs: 128 HP / 252 SpA
 IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 - Hydro Pump
 - Ice Beam
 - Acid Armor
 - Shadow Ball
 
-Milotic
+Milotic @ Rocky Helmet
 Level: 61
+Nature: Calm
+EVs: 252 HP / 128 SpD
 IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 - Hydro Pump
 - Ice Beam
 - Rest
 - Sleep Talk
 
-Lapras @ Never Melt Ice
+Lapras @ Never-Melt Ice
 Level: 62
+Nature: Calm
+EVs: 252 HP / 128 SpD
 IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 - Hydro Pump
 - Ice Beam
 - Rain Dance
 - Reflect
 
-Starmie @ Mystic Water
+Starmie @ Life Orb
 Level: 63
+Nature: Modest
+EVs: 252 SpA / 128 Spe
 IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 - Surf
 - Psychic
@@ -8402,16 +8426,20 @@ AI: Basic Trainer
 Items: Full Restore / Full Restore
 Mugshot: Yellow
 
-Electrode @ Focus Band
+Electrode @ Focus Sash
 Level: 57
+Nature: Modest
+EVs: 252 SpA / 128 Spe
 IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 - Shock Wave
 - Rain Dance
 - Thunder Wave
 - Explosion
 
-Magnezone
+Magnezone @ Life Orb
 Level: 59
+Nature: Modest
+EVs: 128 HP / 252 SpA
 IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 - Thunder
 - Reflect
@@ -8420,22 +8448,28 @@ IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 
 Lanturn @ Leftovers
 Level: 58
+Nature: Modest
+EVs: 128 HP / 252 SpA
 IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 - Ion Deluge
 - Hydro Pump
 - Discharge
 - Confuse ray
 
-Manectric
+Manectric @ Sitrus Berry
 Level: 58
+Nature: Adamant
+EVs: 252 Atk / 128 Spe
 IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 - Wild Charge
 - Charge
 - Crunch
 - Electric Terrain
 
-Electivire @ Scope Lens
+Electivire @ Choice Band
 Level: 59
+Nature: Adamant
+EVs: 252 Atk / 128 Spe
 IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 - Thunderbolt
 - Fire Punch
@@ -8444,6 +8478,8 @@ IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 
 Raichu @ Magnet
 Level: 60
+Nature: Modest
+EVs: 252 SpA / 128 Spe
 IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 - Thunder
 - Rain Dance
@@ -8461,48 +8497,60 @@ AI: Basic Trainer
 Mugshot: Green
 Items: Full Restore / Full Restore
 
-Jumpluff @ Focus Band
+Jumpluff @ Leftovers
 Level: 61
+Nature: Careful
+EVs: 252 HP / 128 SpD
 IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 - Acrobatics
 - U Turn
 - Sleep Powder
 - Leech Seed
 
-Roserade
+Roserade @ Black Sludge
 Level: 60
+Nature: Calm
+EVs: 252 HP / 128 SpD
 IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 - Synthesis
 - Grass Whistle
 - Toxic
 - Petal Dance
 
-Tangrowth
+Tangrowth @ Sitrus Berry
 Level: 60
+Nature: Bold
+EVs: 252 HP / 128 Def
 IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 - Power Whip
 - Wring Out
 - Grassy Terrain
 - Tickle
 
-Venusaur @ Leftovers
+Venusaur @ Life Orb
 Level: 61
+Nature: Modest
+EVs: 252 SpA / 128 Spe
 IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 - Sunny Day
 - Solar Beam
 - Sludge Bomb
 - Sleep Powder
 
-Victreebel @ Poison Barb
+Victreebel @ Lum Berry
 Level: 62
+Nature: Adamant
+EVs: 252 Atk / 128 Spe
 IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 - Sludge Bomb
 - Leaf Blade
 - Swords Dance
 - Sleep Powder
 
-Bellossom @ Miracle Seed
+Bellossom @ Rocky Helmet
 Level: 62
+Nature: Calm
+EVs: 252 HP / 128 SpD
 IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 - Petal Blizzard
 - Quiver Dance
@@ -8520,48 +8568,60 @@ AI: Basic Trainer
 Mugshot: Pink
 Items: Full Restore / Full Restore
 
-Mr Mime @ Quick Claw
+Mr Mime @ Leftovers
 Level: 65
+Nature: Calm
+EVs: 252 HP / 128 SpD
 IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 - Magical Leaf
 - Psychic
 - Substitute
 - Reflect
 
-Jynx
+Jynx @ Life Orb
 Level: 64
+Nature: Modest
+EVs: 252 SpA / 128 Spe
 IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 - Psychic
 - Ice Beam
 - Lovely Kiss
 - Grass Knot
 
-Slowbro @ Chesto Berry
+Slowbro @ Sitrus Berry
 Level: 64
+Nature: Bold
+EVs: 252 HP / 128 Def
 IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 - Rest
 - Sleep Talk
 - Submission
 - Surf
 
-Wobbuffet @ Leftovers
+Wobbuffet @ Rocky Helmet
 Level: 64
+Nature: Impish
+EVs: 252 HP / 128 Def
 IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 - Mirror Coat
 - Counter
 - Safeguard
 - Destiny Bond
 
-Espeon
+Espeon @ Twisted Spoon
 Level: 65
+Nature: Modest
+EVs: 252 SpA / 128 Spe
 IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 - Psychic
 - Morning Sun
 - Future Sight
 - Power Gem
 
-Alakazam @ Twisted Spoon
+Alakazam @ Lum Berry
 Level: 66
+Nature: Modest
+EVs: 252 SpA / 128 Spe
 IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 - Shadow Ball
 - Psychic
@@ -8581,46 +8641,58 @@ Items: Full Restore / Full Restore
 
 Weezing @ Leftovers
 Level: 63
+Nature: Modest
+EVs: 128 HP / 252 SpA
 IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 - Sludge Bomb
 - Flamethrower
 - Belch
 - Amnesia
 
-Muk
+Muk @ Black Sludge
 Level: 62
+Nature: Careful
+EVs: 252 HP / 128 SpD
 IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 - Minimize
 - Gunk Shot
 - Toxic
 - Acid Armor
 
-Swalot
+Swalot @ Sitrus Berry
 Level: 61
+Nature: Bold
+EVs: 252 HP / 128 Def
 IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 - Swallow
 - Stockpile
 - Amnesia
 - Spit Up
 
-Nidoqueen @ Quick Claw
+Nidoqueen @ Expert Belt
 Level: 62
+Nature: Adamant
+EVs: 252 Atk / 128 Spe
 IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 - Earthquake
 - Cross Poison
 - Thunder
 - Superpower
 
-Crobat
+Crobat @ Rocky Helmet
 Level: 63
+Nature: Modest
+EVs: 252 SpA / 128 Spe
 IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 - Air Slash
 - Venoshock
 - Toxic
 - Confuse Ray
 
-Venomoth @ Bright Powder
+Venomoth @ Silver Powder
 Level: 64
+Nature: Modest
+EVs: 252 SpA / 128 Spe
 IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 - Signal Beam
 - Poison Fang
@@ -8638,8 +8710,10 @@ AI: Basic Trainer
 Mugshot: Dark Red
 Items: Full Restore / Full Restore
 
-Rapidash @ Quick Claw
+Rapidash @ Focus Sash
 Level: 66
+Nature: Adamant
+EVs: 252 Atk / 128 Spe
 IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 - Bounce
 - Sunny Day
@@ -8648,14 +8722,18 @@ IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 
 Magmortar @ Sitrus Berry
 Level: 65
+Nature: Modest
+EVs: 252 SpA / 128 Spe
 IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 - Thunder Punch
 - Fire Blast
 - Psychic
 - Confuse Ray
 
-Houndoom @ Miracle Seed
+Houndoom @ Charcoal
 Level: 66
+Nature: Adamant
+EVs: 252 Atk / 128 Spe
 IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 - Fire Blast
 - Sunny Day
@@ -8664,6 +8742,8 @@ IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 
 Magcargo @ Leftovers
 Level: 65
+Nature: Bold
+EVs: 252 HP / 128 Def
 IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 - Flamethrower
 - Recover
@@ -8672,14 +8752,18 @@ IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 
 Torkoal @ White Herb
 Level: 67
+Nature: Impish
+EVs: 252 HP / 128 Def
 IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 - Curse
 - Iron Defense
 - Withdraw
 - Heat Wave
 
-Camerupt @ Charcoal
+Camerupt @ Life Orb
 Level: 67
+Nature: Quiet
+EVs: 128 HP / 252 SpA
 IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 - Earth Power
 - Eruption
@@ -8699,6 +8783,8 @@ Items: Full Restore / Full Restore
 
 Rhyperior @ Sitrus Berry
 Level: 69
+Nature: Brave
+EVs: 128 HP / 252 Atk
 IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 - Drill Run
 - Stone Edge
@@ -8707,14 +8793,18 @@ IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 
 Pidgeot @ Sharp Beak
 Level: 68
+Nature: Modest
+EVs: 252 SpA / 128 Spe
 IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 - Hurricane
 - Giga Impact
 - Air Slash
 - Feather Dance
 
-Machamp @ Scope Lens
+Machamp @ Choice Band
 Level: 67
+Nature: Adamant
+EVs: 128 HP / 252 Atk
 IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 - Cross Chop
 - Rock Slide
@@ -8723,22 +8813,28 @@ IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 
 Exeggutor @ Leftovers
 Level: 68
+Nature: Quiet
+EVs: 128 HP / 252 SpA
 IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 - Leech Seed
 - Trick Room
 - Psychic
 - Seed Bomb
 
-Tyranitar @ Focus Band
+Tyranitar @ Assault Vest
 Level: 68
+Nature: Adamant
+EVs: 128 HP / 252 Atk
 IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 - Stone Edge
 - Payback
 - Crunch
 - Thunder Fang
 
-Arcanine @ Silk Scarf
+Arcanine @ Life Orb
 Level: 69
+Nature: Brave
+EVs: 128 HP / 252 Atk
 IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 - Flamethrower
 - Curse
@@ -8866,48 +8962,60 @@ AI: Basic Trainer
 Mugshot: Pink
 Items: Full Restore / Full Restore
 
-Gardevoir
+Gardevoir @ Life Orb
 Level: 66
+Nature: Modest
+EVs: 252 SpA / 128 Spe
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Psychic
 - Hyper Voice
 - Moonblast
 - Reflect
 
-Jynx
+Jynx @ Sitrus Berry
 Level: 67
+Nature: Modest
+EVs: 252 SpA / 128 Spe
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Blizzard
 - Psychic
 - Perish Song
 - Sing
 
-Exeggutor @ Sitrus Berry
+Exeggutor @ Leftovers
 Level: 67
+Nature: Modest
+EVs: 128 HP / 252 SpA
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Ancient Power
 - Sleep Powder
 - Dream Eater
 - Soft Boiled
 
-Grumpig
+Grumpig @ Rocky Helmet
 Level: 67
+Nature: Calm
+EVs: 252 HP / 128 SpD
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Teeter Dance
 - Power Gem
 - Snore
 - Rest
 
-Slowbro @ Quick Claw
+Slowbro @ Lum Berry
 Level: 66
+Nature: Brave
+EVs: 128 HP / 252 Atk
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Fire Punch
 - Curse
 - Earthquake
 - Zen Headbutt
 
-Xatu @ Leftovers
+Xatu @ Twisted Spoon
 Level: 68
+Nature: Modest
+EVs: 252 SpA / 128 Spe
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Future Sight
 - Air Slash
@@ -8976,40 +9084,50 @@ AI: Basic Trainer
 Mugshot: Orange
 Items: Full Restore / Full Restore
 
-Steelix @ Quick Claw
+Steelix @ Assault Vest
 Level: 67
+Nature: Brave
+EVs: 128 HP / 252 Atk
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Crunch
 - Earthquake
 - Explosion
 - Iron Tail
 
-Poliwrath @ Scope Lens
+Poliwrath @ Expert Belt
 Level: 68
+Nature: Modest
+EVs: 252 SpA / 128 Spe
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Submission
 - Blizzard
 - Hydro Pump
 - Psychic
 
-Heracross @ Quick Claw
+Heracross @ Choice Band
 Level: 67
+Nature: Adamant
+EVs: 252 Atk / 128 Spe
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Close Combat
 - Megahorn
 - Reversal
 - Earthquake
 
-Hariyama
+Hariyama @ Life Orb
 Level: 68
+Nature: Adamant
+EVs: 128 HP / 252 Atk
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Belly Drum
 - SmellingSalt
 - Focus Punch
 - Seismic Toss
 
-Hitmontop @ Scope Lens
+Hitmontop @ Sitrus Berry
 Level: 67
+Nature: Adamant
+EVs: 252 Atk / 128 Spe
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Triple Kick
 - Double Kick
@@ -9018,6 +9136,8 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 
 Machamp @ Leftovers
 Level: 68
+Nature: Adamant
+EVs: 128 HP / 252 Atk
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Rock Slide
 - Earthquake
@@ -9088,30 +9208,38 @@ Items: Full Restore / Full Restore
 
 Umbreon @ Sitrus Berry
 Level: 68
+Nature: Modest
+EVs: 128 HP / 252 SpA
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Growth
 - Shadow Ball
 - Hidden Power
 - Baton Pass
 
-Weavile
+Weavile @ Life Orb
 Level: 67
+Nature: Adamant
+EVs: 252 Atk / 128 Spe
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Hone Claws
 - Metal Claw
 - Night Slash
 - Avalanche
 
-Persian @ Scope Lens
+Persian @ Expert Belt
 Level: 68
+Nature: Adamant
+EVs: 252 Atk / 128 Spe
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Slash
 - Assurance
 - Iron Tail
 - Play Rough
 
-Honchkrow @ Sharp Beak
+Honchkrow @ Lum Berry
 Level: 68
+Nature: Modest
+EVs: 252 SpA / 128 Spe
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Air Slash
 - Dark Pulse
@@ -9120,14 +9248,18 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 
 Absol @ Leftovers
 Level: 67
+Nature: Adamant
+EVs: 252 Atk / 128 Spe
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Psycho Cut
 - Shadow Claw
 - Perish Song
 - Slash
 
-Houndoom @ Charcoal
+Houndoom @ Choice Specs
 Level: 69
+Nature: Modest
+EVs: 252 SpA / 128 Spe
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Flamethrower
 - Crunch
@@ -9196,8 +9328,10 @@ AI: Basic Trainer
 Mugshot: Purple
 Items: Full Restore / Full Restore
 
-Tentacruel @ Chesto Berry
+Tentacruel @ Black Sludge
 Level: 67
+Nature: Modest
+EVs: 252 SpA / 128 Spe
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Waterfall
 - Blizzard
@@ -9206,38 +9340,48 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 
 Muk @ Leftovers
 Level: 67
+Nature: Adamant
+EVs: 128 HP / 252 Atk
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Minimize
 - Fire Blast
 - Gunk Shot
 - Toxic
 
-Swalot
+Swalot @ Sitrus Berry
 Level: 67
+Nature: Bold
+EVs: 252 HP / 128 Def
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Swallow
 - Stockpile
 - Amnesia
 - Spit Up
 
-Nidoking @ Quick Claw
+Nidoking @ Soft Sand
 Level: 67
+Nature: Modest
+EVs: 252 SpA / 128 Spe
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Lovely Kiss
 - Fire Blast
 - Surf
 - Earthquake
 
-Venomoth @ Bright Powder
+Venomoth @ Silver Powder
 Level: 67
+Nature: Modest
+EVs: 252 SpA / 128 Spe
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Silver Wind
 - Signal Beam
 - Psychic
 - Supersonic
 
-Crobat @ Leftovers
+Crobat @ Rocky Helmet
 Level: 68
+Nature: Adamant
+EVs: 252 Atk / 128 Spe
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Cross Poison
 - Air Slash
@@ -9314,8 +9458,10 @@ AI: Basic Trainer
 Items: Full Restore / Full Restore
 Mugshot: Blue
 
-Salamence
+Salamence @ Choice Band
 Level: 69
+Nature: Adamant
+EVs: 252 Atk / 128 Spe
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Dragon Claw
 - Air Slash
@@ -9324,14 +9470,18 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 
 Dragonite @ Sitrus Berry
 Level: 68
+Nature: Adamant
+EVs: 252 Atk / 128 Spe
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Iron Tail
 - Ice Punch
 - Dragon Rush
 - Dragon Dance
 
-Gyarados @ Quick Claw
+Gyarados @ Expert Belt
 Level: 69
+Nature: Adamant
+EVs: 252 Atk / 128 Spe
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Waterfall
 - Hyper Beam
@@ -9340,22 +9490,28 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 
 Charizard @ Leftovers
 Level: 68
+Nature: Adamant
+EVs: 252 Atk / 128 Spe
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Fire Blast
 - Crunch
 - Earthquake
 - Swords Dance
 
-Aerodactyl @ Scope Lens
+Aerodactyl @ Life Orb
 Level: 69
+Nature: Adamant
+EVs: 252 Atk / 128 Spe
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Sky Attack
 - Rock Slide
 - Earthquake
 - Iron Tail
 
-Altaria @ Silk Scarf
+Altaria @ Lum Berry
 Level: 70
+Nature: Modest
+EVs: 252 SpA / 128 Spe
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Dragon Dance
 - MoonBlast
@@ -10398,6 +10554,8 @@ Items: Full Restore / Full Restore
 
 Pikachu-Starter @ Light Ball
 Level: 95
+Nature: Modest
+EVs: 252 SpA / 128 Spe
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Thunderbolt
 - Surf
@@ -10406,30 +10564,38 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 
 Snorlax @ Leftovers
 Level: 87
+Nature: Brave
+EVs: 128 HP / 252 Atk
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Belly Drum
 - Curse
 - Heavy Slam
 - Earthquake
 
-Charizard @ Charcoal
+Charizard @ Expert Belt
 Level: 90
+Nature: Adamant
+EVs: 252 Atk / 128 Spe
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Fire Blast
 - Aerial Ace
 - Outrage
 - Steel Wing
 
-Venusaur @ Miracle Seed
+Venusaur @ Black Sludge
 Level: 88
+Nature: Adamant
+EVs: 252 Atk / 128 Spe
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Petal Blizzard
 - Double Edge
 - Sleep Powder
 - Leech Seed
 
-Blastoise @ Quick Claw
+Blastoise @ Life Orb
 Level: 88
+Nature: Naive
+EVs: 128 Atk / 128 SpA / 126 Spe
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Ice Beam
 - Hydro Pump
@@ -10438,6 +10604,8 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 
 Espeon @ Sitrus Berry
 Level: 86
+Nature: Modest
+EVs: 252 SpA / 128 Spe
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Psychic
 - Shadow Ball
@@ -15146,50 +15314,62 @@ AI: Smart Trainer / Prediction
 Mugshot: Orange
 Items: Full Restore / Full Restore
 
-Kleavor @ Razor Claw  
+Kleavor @ Life Orb
 Ability: Sharpness  
 Level: 72 
+Nature: Adamant
+EVs: 252 Atk / 128 Spe
 - Stone Axe  
 - X-Scissor  
 - Agility  
 - Swords Dance  
 
-Gliscor @ Toxic Orb  
+Gliscor @ Toxic Orb
 Ability: Poison Heal  
 Level: 71 
+Nature: Impish
+EVs: 252 HP / 128 Def
 - Spikes  
 - Protect  
 - Crabhammer  
 - Earthquake  
 
-Aerodactyl  
+Aerodactyl @ Lum Berry
 Ability: Unnerve  
 Level: 72
+Nature: Adamant
+EVs: 252 Atk / 128 Spe
 - Fire Fang  
 - Sky Attack  
 - Earthquake  
 - Dragon Dance  
 
-Omastar  
+Omastar @ Leftovers
 Ability: Swift Swim  
 Level: 70
+Nature: Modest
+EVs: 128 HP / 252 SpA
 IVs: 0 Atk  
 - Ancient Power  
 - Surf  
 - Ice Beam  
 - Toxic  
 
-Relicanth @ Hard Stone  
+Relicanth @ Weakness Policy
 Ability: Rock Head  
 Level: 70 
+Nature: Adamant
+EVs: 128 HP / 252 Atk
 - Wave Crash  
 - Head Smash  
 - Calm Mind  
 - Thunderbolt  
 
-Golem-Alola @ Magnet  
+Golem-Alola @ Sitrus Berry
 Ability: Galvanize  
 Level: 72  
+Nature: Brave
+EVs: 128 HP / 252 Atk
 - Stone Edge  
 - Body Slam  
 - Autotomize  
@@ -15206,17 +15386,21 @@ AI: Smart Trainer / Prediction
 Mugshot: Light Blue
 Items: Full Restore / Full Restore
 
-Politoed @ Damp Rock  
+Politoed @ Damp Rock
 Ability: Drizzle  
 Level: 71 
+Nature: Calm
+EVs: 252 HP / 128 SpD
 - Weather Ball  
 - Seismic Toss  
 - Metronome  
 - Hypnosis  
 
-Swampert @ Quick Claw  
+Swampert @ Life Orb
 Ability: Torrent  
 Level: 71 
+Nature: Adamant
+EVs: 128 HP / 252 Atk
 - Rain Dance  
 - Barrier  
 - Earthquake  
@@ -15232,27 +15416,33 @@ IVs: 0 Atk
 - Ice Beam  
 - Acid Armor  
 
-Milotic @ Shell Bell  
+Milotic @ Sitrus Berry
 Ability: Marvel Scale  
 Level: 70   
+Nature: Calm
+EVs: 252 HP / 128 SpD
 IVs: 0 Atk  
 - Scald  
 - Ice Beam  
 - Rest  
 - Sleep Talk  
 
-Lapras  
+Lapras @ Rocky Helmet
 Ability: Shell Armor  
 Level: 70 
+Nature: Calm
+EVs: 252 HP / 128 SpD
 IVs: 0 Atk  
 - Freeze-Dry  
 - Hydro Pump  
 - Rain Dance  
 - Reflect  
 
-Starmie @ Mystic Water  
+Starmie @ Twisted Spoon
 Ability: Natural Cure  
 Level: 70
+Nature: Modest
+EVs: 252 SpA / 128 Spe
 IVs: 0 Atk  
 - Psyshock  
 - Surf  
@@ -15270,50 +15460,62 @@ AI: Smart Trainer / Prediction
 Items: Full Restore / Full Restore
 Mugshot: Yellow
 
-Electrode @ Normal Gem  
+Electrode @ Focus Sash
 Ability: Soundproof  
 Level: 70  
+Nature: Modest
+EVs: 252 SpA / 128 Spe
 - Electro Ball  
 - Rain Dance  
 - Explosion  
 
-Jolteon  
+Jolteon @ Leftovers
 Ability: Volt Absorb  
 Level: 69   
+Nature: Calm
+EVs: 252 HP / 128 SpD
 IVs: 0 Atk  
 - Electric Terrain  
 - Thunder  
 - Rain Dance  
 - Reflect  
 
-Lanturn @ Leftovers  
+Lanturn @ Sitrus Berry
 Ability: Volt Absorb  
 Level: 70   
+Nature: Modest
+EVs: 128 HP / 252 SpA
 IVs: 0 Atk  
 - Rain Dance  
 - Thunder  
 - Ion Deluge  
 - Hydro Pump  
 
-Manectric @ Terrain Extender  
+Manectric @ Life Orb
 Ability: Lightning Rod  
 Level: 70  
+Nature: Adamant
+EVs: 252 Atk / 128 Spe
 - Electric Terrain  
 - Charge  
 - Wild Charge  
 - Crunch  
 
-Electivire @ Scope Lens  
+Electivire @ Lum Berry
 Ability: Motor Drive  
 Level: 69  
+Nature: Adamant
+EVs: 252 Atk / 128 Spe
 - Thunder Punch  
 - Ice Punch  
 - Cross Chop  
 - Bulk Up  
 
-Raichu-Alola @ Electric Seed  
+Raichu-Alola @ Weakness Policy
 Ability: Surge Surfer  
 Level: 71  
+Nature: Modest
+EVs: 252 SpA / 128 Spe
 IVs: 0 Atk  
 - Rising Voltage  
 - Electric Terrain  
@@ -15331,53 +15533,65 @@ AI: Smart Trainer / Prediction
 Mugshot: Green
 Items: Full Restore / Full Restore
 
-Roserade @ Focus Sash  
+Roserade @ Focus Sash
 Ability: Natural Cure  
 Level: 70
+Nature: Modest
+EVs: 252 SpA / 128 Spe
 IVs: 0 Atk  
 - Toxic Spikes  
 - Venoshock  
 - Toxic  
 - Petal Dance  
 
-Tangrowth @ Leftovers  
+Tangrowth @ Leftovers
 Ability: Chlorophyll  
 Level: 71 
+Nature: Bold
+EVs: 252 HP / 128 Def
 IVs: 0 Atk  
 - Ingrain  
 - Giga Drain  
 - Grassy Terrain  
 - Protect  
 
-Venusaur  
+Venusaur @ Black Sludge
 Ability: Overgrow  
 Level: 70
+Nature: Modest
+EVs: 252 SpA / 128 Spe
 IVs: 0 Atk  
 - Sludge Bomb  
 - Energy Ball  
 - Synthesis  
 - Poison Powder  
 
-Electrode-Hisui @ Miracle Seed  
+Electrode-Hisui @ Life Orb
 Ability: Aftermath  
 Level: 71  
+Nature: Modest
+EVs: 252 SpA / 128 Spe
 IVs: 0 Atk  
 - Chloroblast  
 - Electro Ball  
 - Foul Play  
 
-Bellossom @ Lum Berry  
+Bellossom @ Lum Berry
 Ability: Chlorophyll  
 Level: 72
+Nature: Calm
+EVs: 252 HP / 128 SpD
 IVs: 0 Atk  
 - Grassy Terrain  
 - Quiver Dance  
 - Petal Dance  
 - Attract  
 
-Ludicolo  
+Ludicolo @ Sitrus Berry
 Ability: Swift Swim  
 Level: 70
+Nature: Calm
+EVs: 252 HP / 128 SpD
 IVs: 0 Atk  
 - Rain Dance  
 - Hydro Pump  
@@ -15395,51 +15609,63 @@ AI: Smart Trainer / Prediction
 Mugshot: Purple
 Items: Full Restore / Full Restore
 
-Swalot  
+Swalot @ Black Sludge
 Ability: Liquid Ooze  
 IVs: 0 Atk  
 Level: 70
+Nature: Bold
+EVs: 252 HP / 128 Def
 - Toxic Spikes  
 - Stockpile  
 - Swallow  
 - Spit Up  
 
-Weezing-Galar @ Fairy Feather  
+Weezing-Galar @ Sitrus Berry
 Ability: Levitate  
 Level: 70 
+Nature: Modest
+EVs: 128 HP / 252 SpA
 IVs: 0 Atk  
 - Strange Steam  
 - Sludge Bomb  
 - Flamethrower  
 - Corrosive Gas  
 
-Muk-Alola @ Leftovers  
+Muk-Alola @ Leftovers
 Ability: Poison Touch  
 Level: 70 
+Nature: Adamant
+EVs: 128 HP / 252 Atk
 - Gunk Shot  
 - Acid Armor  
 - Power-Up Punch  
 - Disable  
 
-Crobat  
+Crobat @ Rocky Helmet
 Ability: Infiltrator  
 Level: 70  
+Nature: Adamant
+EVs: 252 Atk / 128 Spe
 - Leech Life  
 - Confuse Ray  
 - Brave Bird  
 - Toxic  
 
-Sneasler @ Flying Gem  
+Sneasler @ Choice Band
 Ability: Unburden  
 Level: 70 
+Nature: Adamant
+EVs: 252 Atk / 128 Spe
 - Acrobatics  
 - Dire Claw  
 - Close Combat  
 - Fake Out  
 
-Venomoth @ Bright Powder  
+Venomoth @ Poison Barb
 Ability: Shield Dust  
 Level: 73 
+Nature: Modest
+EVs: 252 SpA / 128 Spe
 IVs: 0 Atk  
 - Venoshock  
 - Signal Beam  
@@ -15457,52 +15683,64 @@ AI: Smart Trainer / Prediction
 Mugshot: Pink
 Items: Full Restore / Full Restore
 
-Mr. Mime-Galar @ Eviolite  
+Mr. Mime-Galar @ Eviolite
 Ability: Vital Spirit  
 Level: 70
+Nature: Modest
+EVs: 252 SpA / 128 Spe
 IVs: 0 Atk  
 - Light Screen  
 - Reflect  
 - Psychic  
 - Freeze-Dry  
 
-Slowbro-Galar @ Quick Claw  
+Slowbro-Galar @ Black Sludge
 Ability: Quick Draw  
 Level: 70 
+Nature: Quiet
+EVs: 128 HP / 252 SpA
 - Shell Side Arm  
 - Calm Mind  
 - Psyshock  
 - Slack Off  
 
-Espeon  
+Espeon @ Leftovers
 Ability: Magic Bounce  
 Level: 70
+Nature: Modest
+EVs: 252 SpA / 128 Spe
 IVs: 0 Atk  
 - Psychic  
 - Morning Sun  
 - Psychic Terrain  
 - Power Gem  
 
-Rapidash-Galar  
+Rapidash-Galar @ Life Orb
 Ability: Pastel Veil  
 Level: 70 
+Nature: Adamant
+EVs: 252 Atk / 128 Spe
 - Play Rough  
 - Psycho Cut  
 - Wild Charge  
 - Swords Dance  
 
-Wobbuffet @ Leftovers  
+Wobbuffet @ Sitrus Berry
 Ability: Shadow Tag  
 Level: 70  
+Nature: Impish
+EVs: 252 HP / 128 Def
 IVs: 0 Atk  
 - Counter  
 - Mirror Coat  
 - Encore  
 - Destiny Bond  
 
-Alakazam  
+Alakazam @ Lum Berry
 Ability: Magic Guard  
 Level: 70 
+Nature: Modest
+EVs: 252 SpA / 128 Spe
 IVs: 0 Atk  
 - Psyshock  
 - Shadow Ball  
@@ -15520,52 +15758,64 @@ AI: Smart Trainer / Prediction
 Mugshot: Dark Red
 Items: Full Restore / Full Restore
 
-Torkoal @ Heat Rock  
+Torkoal @ Heat Rock
 Ability: Drought  
 Level: 71 
+Nature: Quiet
+EVs: 128 HP / 252 SpA
 IVs: 0 Spe  
 - Solar Beam  
 - Heat Wave  
 - Gyro Ball  
 - Iron Defense  
 
-Magmortar @ Magnet  
+Magmortar @ Life Orb
 Ability: Flame Body  
 Level: 70 
+Nature: Modest
+EVs: 252 SpA / 128 Spe
 IVs: 0 Atk  
 - Fire Blast  
 - Thunderbolt  
 - Confuse Ray  
 - Clear Smog  
 
-Blaziken @ Scope Lens  
+Blaziken @ Sitrus Berry
 Ability: Speed Boost  
 Level: 70 
+Nature: Adamant
+EVs: 252 Atk / 128 Spe
 - Blaze Kick  
 - Power-Up Punch  
 - Thunder Punch  
 - Protect  
 
-Magcargo @ Absorb Bulb  
+Magcargo @ Leftovers
 Ability: Flame Body  
 Level: 70 
+Nature: Bold
+EVs: 252 HP / 128 Def
 IVs: 0 Atk  
 - Sunny Day  
 - Flamethrower  
 - Recover  
 - Amnesia  
 
-Arcanine-Hisui @ Rock Incense  
+Arcanine-Hisui @ Choice Band
 Ability: Rock Head  
 Level: 70 
+Nature: Adamant
+EVs: 252 Atk / 128 Spe
 - Head Smash  
 - Raging Fury  
 - Wild Charge  
 - Extreme Speed  
 
-Camerupt @ Leftovers  
+Camerupt @ Charcoal
 Ability: Solid Rock  
 Level: 70 
+Nature: Quiet
+EVs: 128 HP / 252 SpA
 IVs: 0 Atk  
 - Eruption  
 - Protect  
@@ -15583,49 +15833,61 @@ AI: Smart Trainer / Prediction
 Mugshot: Blue
 Items: Full Restore / Full Restore
 
-Rhyperior @ Loaded Dice  
+Rhyperior @ Leftovers
 Ability: Solid Rock  
 Level: 70 
+Nature: Brave
+EVs: 128 HP / 252 Atk
 - Rock Blast  
 - Drill Run  
 - Toxic  
 - Stealth Rock  
 
-Pidgeot @ Quick Claw  
+Pidgeot @ Sitrus Berry
 Ability: Keen Eye  
 Level: 70  
+Nature: Adamant
+EVs: 252 Atk / 128 Spe
 - Feather Dance  
 - Air Slash  
 - Brave Bird  
 - Roost  
 
-Machamp @ Scope Lens  
+Machamp @ Life Orb
 Ability: No Guard  
 Level: 70  
+Nature: Adamant
+EVs: 128 HP / 252 Atk
 - Dynamic Punch  
 - Dual Chop  
 - Stone Edge  
 - Bulk Up  
 
-Marowak-Alola @ Thick Club  
+Marowak-Alola @ Thick Club
 Ability: Lightning Rod  
 Level: 71  
+Nature: Brave
+EVs: 128 HP / 252 Atk
 - Shadow Bone  
 - Flame Charge  
 - Pain Split  
 - Bonemerang  
 
-Tyranitar @ Rocky Helmet  
+Tyranitar @ Rocky Helmet
 Ability: Unnerve  
 Level: 70  
+Nature: Brave
+EVs: 128 HP / 252 Atk
 - Stone Edge  
 - Crunch  
 - Curse  
 - Thunder Punch  
 
-Blastoise @ Sitrus Berry  
+Blastoise @ Lum Berry
 Ability: Torrent  
 Level: 73   
+Nature: Modest
+EVs: 252 SpA / 128 Spe
 IVs: 0 Atk  
 - Scald  
 - Dark Pulse  
@@ -15643,53 +15905,65 @@ AI: Smart Trainer / Prediction
 Mugshot: Pink
 Items: Full Restore / Full Restore
 
-Gardevoir @ Light Clay  
+Gardevoir @ Light Clay
 Ability: Trace  
 Level: 74 
+Nature: Modest
+EVs: 252 SpA / 128 Spe
 IVs: 0 Atk  
 - Psyshock  
 - Moonblast  
 - Reflect  
 - Vacuum Wave  
 
-Jynx @ Never-Melt Ice  
+Jynx @ Life Orb
 Ability: Dry Skin  
 Level: 75 
+Nature: Modest
+EVs: 252 SpA / 128 Spe
 IVs: 0 Atk  
 - Lovely Kiss  
 - Sweet Kiss  
 - Ice Beam  
 - Psychic  
 
-Slowking-Galar @ Black Sludge  
+Slowking-Galar @ Black Sludge
 Ability: Own Tempo  
 Level: 76 
+Nature: Quiet
+EVs: 128 HP / 252 SpA
 IVs: 0 Atk  
 - Eerie Spell  
 - Trick Room  
 - Calm Mind  
 - Sludge Wave  
 
-Grumpig @ Leftovers  
+Grumpig @ Leftovers
 Ability: Thick Fat  
 Level: 77  
+Nature: Calm
+EVs: 252 HP / 128 SpD
 IVs: 0 Atk  
 - Teeter Dance  
 - Power Gem  
 - Snore  
 - Rest  
 
-Slowbro  
+Slowbro @ Lum Berry
 Ability: Oblivious  
 Level: 77  
+Nature: Brave
+EVs: 128 HP / 252 Atk
 - Fire Punch  
 - Curse  
 - Earthquake  
 - Zen Headbutt  
 
-Xatu  
+Xatu @ Sitrus Berry
 Ability: Magic Bounce  
 Level: 79 
+Nature: Modest
+EVs: 252 SpA / 128 Spe
 IVs: 0 Atk  
 - Future Sight  
 - Air Slash  
@@ -15707,17 +15981,21 @@ AI: Smart Trainer / Prediction
 Mugshot: Purple
 Items: Full Restore / Full Restore
 
-Clodsire  
+Clodsire @ Life Orb
 Ability: Water Absorb  
 Level: 74 
+Nature: Brave
+EVs: 128 HP / 252 Atk
 - Toxic Spikes  
 - Earthquake  
 - Gunk Shot  
 - Curse  
 
-Overqwil @ Black Sludge  
+Overqwil @ Black Sludge
 Ability: Poison Point  
 Level: 75
+Nature: Adamant
+EVs: 252 Atk / 128 Spe
 - Barb Barrage  
 - Lash Out  
 - Swords Dance  
@@ -15733,27 +16011,33 @@ Jolly Nature
 - Cross Poison  
 - Disable  
 
-Nidoking @ Life Orb  
+Nidoking @ Sitrus Berry
 Ability: Sheer Force  
 Level: 77   
+Nature: Modest
+EVs: 252 SpA / 128 Spe
 IVs: 0 Atk  
 - Fire Blast  
 - Ice Beam  
 - Earth Power  
 - Noble Roar  
 
-Venomoth @ Bright Powder  
+Venomoth @ Poison Barb
 Ability: Shield Dust  
 Level: 77  
+Nature: Modest
+EVs: 252 SpA / 128 Spe
 IVs: 0 Atk  
 - Venoshock  
 - Bug Buzz  
 - Double Team  
 - Disable  
 
-Crobat  
+Crobat @ Leftovers
 Ability: Inner Focus  
 Level: 79  
+Nature: Adamant
+EVs: 252 Atk / 128 Spe
 - Acrobatics  
 - Cross Poison  
 - Toxic  
@@ -15780,41 +16064,51 @@ Sassy Nature
 - Crunch  
 - Aqua Tail  
 
-Tauros-Paldea-Blaze  
+Tauros-Paldea-Blaze @ Life Orb
 Ability: Intimidate  
 Level: 75 
+Nature: Adamant
+EVs: 252 Atk / 128 Spe
 - Raging Bull  
 - Close Combat  
 - Rock Slide  
 - Bulk Up  
 
-Heracross @ Loaded Dice  
+Heracross @ Choice Band
 Ability: Moxie  
 Level: 76 
+Nature: Adamant
+EVs: 252 Atk / 128 Spe
 - Pin Missile  
 - Close Combat  
 - Earthquake  
 - Knock Off  
 
-Hariyama @ Sitrus Berry  
+Hariyama @ Sitrus Berry
 Ability: Thick Fat  
 Level: 77  
+Nature: Adamant
+EVs: 128 HP / 252 Atk
 - Fake Out  
 - Belly Drum  
 - Cross Chop  
 - Body Slam  
 
-Hitmontop @ Expert Belt  
+Hitmontop @ Expert Belt
 Ability: Technician  
 Level: 77 
+Nature: Adamant
+EVs: 252 Atk / 128 Spe
 - Triple Kick  
 - Victory Dance  
 - Bullet Punch  
 - Pursuit  
 
-Machamp @ Flame Orb  
+Machamp @ Flame Orb
 Ability: Guts  
 Level: 79  
+Nature: Adamant
+EVs: 128 HP / 252 Atk
 - Facade  
 - Cross Chop  
 - Earthquake  
@@ -15831,50 +16125,62 @@ AI: Smart Trainer / Prediction
 Mugshot: Yellow
 Items: Full Restore / Full Restore
 
-Umbreon @ Black Glasses  
+Umbreon @ Life Orb
 Ability: Synchronize  
 Level: 74  
+Nature: Modest
+EVs: 128 HP / 252 SpA
 IVs: 0 Atk  
 - Lunar Blessing  
 - Foul Play  
 - Shadow Ball  
 - Calm Mind  
 
-Weavile @ Razor Claw  
+Weavile @ Lum Berry
 Ability: Pressure  
 Level: 75  
+Nature: Adamant
+EVs: 252 Atk / 128 Spe
 - Hone Claws  
 - Night Slash  
 - Icicle Crash  
 - Low Kick  
 
-Persian-Alola @ Charcoal  
+Persian-Alola @ Weakness Policy
 Ability: Fur Coat  
 Level: 76 
+Nature: Modest
+EVs: 252 SpA / 128 Spe
 - Fake Out  
 - Dark Pulse  
 - Nasty Plot  
 - Burning Jealousy  
 
-Honchkrow  
+Honchkrow @ Leftovers
 Ability: Moxie  
 Level: 77 
+Nature: Adamant
+EVs: 252 Atk / 128 Spe
 - Night Slash  
 - Brave Bird  
 - Roost  
 - Taunt  
 
-Obstagoon @ Flame Orb  
+Obstagoon @ Flame Orb
 Ability: Guts  
 Level: 77 
+Nature: Adamant
+EVs: 252 Atk / 128 Spe
 - Close Combat  
 - Double-Edge  
 - Fling  
 - Cross Chop  
 
-Houndoom  
+Houndoom @ Sitrus Berry
 Ability: Unnerve  
 Level: 79  
+Nature: Adamant
+EVs: 252 Atk / 128 Spe
 - Fire Blast  
 - Crunch  
 - Iron Tail  
@@ -15891,50 +16197,62 @@ AI: Smart Trainer / Prediction
 Items: Full Restore / Full Restore
 Mugshot: Blue
 
-Salamence @ Assault Vest  
+Salamence @ Assault Vest
 Ability: Intimidate  
 Level: 77 
+Nature: Adamant
+EVs: 252 Atk / 128 Spe
 - Draco Meteor  
 - Iron Head  
 - Double-Edge  
 - Fly  
 
-Gyarados @ Eject Button  
+Gyarados @ Life Orb
 Ability: Intimidate  
 Level: 77 
+Nature: Adamant
+EVs: 252 Atk / 128 Spe
 - Waterfall  
 - Hyper Beam  
 - Crunch  
 - Scary Face  
 
-Charizard  
+Charizard @ Lum Berry
 Ability: Blaze  
 Level: 78 
+Nature: Adamant
+EVs: 252 Atk / 128 Spe
 - Fire Blast  
 - Earthquake  
 - Acrobatics  
 - Swords Dance  
 
-Noivern @ Silk Scarf  
+Noivern @ Leftovers
 Ability: Infiltrator  
 Level: 78 
+Nature: Modest
+EVs: 252 SpA / 128 Spe
 IVs: 0 Atk  
 - Boomburst  
 - Dragon Pulse  
 - Moonlight  
 - Super Fang  
 
-Aerodactyl @ Scope Lens  
+Aerodactyl @ Weakness Policy
 Ability: Rock Head  
 Level: 79
+Nature: Adamant
+EVs: 252 Atk / 128 Spe
 - Rock Slide  
 - Earthquake  
 - Sky Attack  
 - Dragon Dance  
 
-Dragonite @ Leftovers  
+Dragonite @ Sitrus Berry
 Ability: Multiscale  
 Level: 79 
+Nature: Adamant
+EVs: 252 Atk / 128 Spe
 - Iron Head  
 - Fire Punch  
 - Dragon Rush  

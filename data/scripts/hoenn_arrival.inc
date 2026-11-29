@@ -34,6 +34,7 @@ HoennSeek_EventScript_SlateportAide::
 HoennSeek_EventScript_Birch::
 	lock
 	faceplayer
+	call HoennSeek_EventScript_BirchJournal @ 2.1-06: the JIRACHI DOLL (hoenn_2_1_lane_a.inc)
 	goto_if_set FLAG_HOENN_RECEIVED_MUDKIP, HoennSeek_EventScript_BirchAfter
 	msgbox HoennSeek_Text_BirchWelcome, MSGBOX_DEFAULT
 	showmonpic SPECIES_MUDKIP, 10, 3
@@ -80,9 +81,9 @@ HoennSeek_EventScript_LabWallyLate::
 	msgbox HoennSeek_Text_LabWallyLate, MSGBOX_DEFAULT
 HoennSeek_EventScript_LabWallyLeave::
 	closemessage
-	fadescreen FADE_TO_BLACK
+	fadescreenswapbuffers FADE_TO_BLACK
 	removeobject VAR_LAST_TALKED
-	fadescreen FADE_FROM_BLACK
+	fadescreenswapbuffers FADE_FROM_BLACK
 	release
 	end
 

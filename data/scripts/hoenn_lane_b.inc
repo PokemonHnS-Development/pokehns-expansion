@@ -19,8 +19,7 @@ HoennSeek_EventScript_PhoneEventLaneB::
 	case HOENN_CALL_RAYQUAZA, HoennSeek_EventScript_CallRayquaza @ part 36
 	case HOENN_CALL_MEWTWO, HoennSeek_EventScript_CallMewtwo @ part 35a
 	case HOENN_CALL_MEW, HoennSeek_EventScript_CallMew @ part 35a
-	releaseall @ no call matched: the end of the chain
-	end
+	goto HoennSeek_EventScript_PhoneEvent21LaneA @ 2.1's calls (hoenn_2_1_lane_a.inc, then _b)
 
 @ ==========================================================================
 @ Part 31b: Teddiursa's honey trail (Route 45) and the moon hollow
@@ -2221,10 +2220,10 @@ HoennSeek_EventScript_MuseumStoneExpert::
 	goto_if_lt VAR_RESULT, HOENN_ENIGMA_SHARDS, HoennSeek_EventScript_MuseumStoneMore
 	msgbox HoennSeek_Text_MuseumStoneJoin, MSGBOX_DEFAULT
 	closemessage
-	fadescreen FADE_TO_WHITE
+	fadescreenswapbuffers FADE_TO_WHITE
 	playse SE_M_HEAL_BELL
 	waitse
-	fadescreen FADE_FROM_WHITE
+	fadescreenswapbuffers FADE_FROM_WHITE
 	msgbox HoennSeek_Text_MuseumStoneJoined, MSGBOX_DEFAULT
 	giveitem ITEM_ENIGMA_STONE
 	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_LaneBRelease

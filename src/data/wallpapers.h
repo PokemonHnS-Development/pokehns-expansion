@@ -16,6 +16,9 @@ enum {
     WALLPAPER_MACHINE,
     WALLPAPER_PLAIN,
     WALLPAPER_FRIENDS, // The one received as a gift from Walda's parents.
+#if IS_HNS
+    HOENN_WALLPAPER_ENUM // Hoenn & Seek 2.1-33 (src/hoenn_wallpapers.c), IDs 17 on
+#endif
     WALLPAPER_COUNT
 };
 #define MAX_DEFAULT_WALLPAPER WALLPAPER_SAVANNA
@@ -150,6 +153,12 @@ static const u32 sWallpaperTilemap_Plain[] = INCBIN_U32("graphics/pokemon_storag
 // 12x18 tilemap
 static const u32 sWallpaperTilemap_Unused[] = INCBIN_U32("graphics/pokemon_storage/wallpapers/unused.bin");
 
+#if IS_HNS
+#define HOENN_WALLPAPER_GRAPHICS
+#include "hoenn_wallpapers.h" // src/data/hoenn_wallpapers.h (generated)
+STATIC_ASSERT(WALLPAPER_HOENN_RUINS == HOENN_WALLPAPER_FIRST, HoennWallpaperIdsFollowFriends);
+#endif
+
 // Shadow color, text color
 static const u16 sBoxTitleColors[WALLPAPER_COUNT][2] =
 {
@@ -169,14 +178,19 @@ static const u16 sBoxTitleColors[WALLPAPER_COUNT][2] =
     [WALLPAPER_POKECENTER] = {RGB(7, 7, 7), RGB_WHITE},
     [WALLPAPER_MACHINE]    = {RGB(7, 7, 7), RGB_WHITE},
     [WALLPAPER_PLAIN]      = {RGB(7, 7, 7), RGB_WHITE},
-    [WALLPAPER_FRIENDS]    = {RGB(7, 7, 7), RGB_WHITE}
+    [WALLPAPER_FRIENDS]    = {RGB(7, 7, 7), RGB_WHITE},
+#if IS_HNS
+    HOENN_WALLPAPER_TITLE_COLORS
+#endif
 };
 
 #define WALLPAPER_ENTRY(name) {sWallpaperTiles_##name, sWallpaperTilemap_##name, sWallpaperPalettes_##name[0]}
 // A few wallpapers are not defined in this file
 #define WALLPAPER_ENTRY_G(name) {gWallpaperTiles_##name, gWallpaperTilemap_##name, gWallpaperPalettes_##name[0]}
 
-static const struct Wallpaper sWallpapers[WALLPAPER_COUNT - 1] =
+// Sized WALLPAPER_COUNT (was COUNT - 1): Hoenn & Seek's come after FRIENDS,
+// which LoadWallpaperGfx never looks up here.
+static const struct Wallpaper sWallpapers[WALLPAPER_COUNT] =
 {
     [WALLPAPER_FOREST]     = WALLPAPER_ENTRY(Forest),
     [WALLPAPER_CITY]       = WALLPAPER_ENTRY(City),
@@ -194,6 +208,9 @@ static const struct Wallpaper sWallpapers[WALLPAPER_COUNT - 1] =
     [WALLPAPER_POKECENTER] = WALLPAPER_ENTRY(Pokecenter),
     [WALLPAPER_MACHINE]    = WALLPAPER_ENTRY(Machine),
     [WALLPAPER_PLAIN]      = WALLPAPER_ENTRY(Plain),
+#if IS_HNS
+    HOENN_WALLPAPER_ENTRIES
+#endif
 };
 
 static const u8 sArrow_Gfx[] = INCBIN_U8("graphics/pokemon_storage/arrow.4bpp");

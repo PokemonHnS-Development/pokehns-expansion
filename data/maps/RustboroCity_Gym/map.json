@@ -26,7 +26,7 @@
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
       "script": "RustboroCity_Gym_EventScript_Roxanne",
-      "flag": "0"
+      "flag": "FLAG_HOENN_WEEKEND_GYM_ROXANNE"
     },
     {
       "graphics_id": "OBJ_EVENT_GFX_YOUNGSTER",
@@ -64,7 +64,7 @@
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
-      "script": "RustboroCity_Gym_EventScript_GymGuide",
+      "script": "HoennSeek_EventScript_WeekendGuide_ROXANNE",
       "flag": "0"
     },
     {
@@ -82,7 +82,7 @@
     },
     {
       "graphics_id": "OBJ_EVENT_GFX_MON_BASE+SPECIES_PROBOPASS",
-      "x": 4,
+      "x": 6,
       "y": 2,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_WALK_IN_PLACE_DOWN",
@@ -91,7 +91,7 @@
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
       "script": "HoennSeek_EventScript_TrainerFollower",
-      "flag": "0"
+      "flag": "FLAG_HOENN_WEEKEND_GYM_ROXANNE"
     }
   ],
   "warp_events": [
@@ -122,7 +122,7 @@
     },
     {
       "type": "sign",
-      "x": 8,
+      "x": 9,
       "y": 18,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",

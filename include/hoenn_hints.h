@@ -5,6 +5,36 @@
 // Code and design: src/hoenn_hints.c. Data: data/hoenn/npc_hints.json.
 
 #if IS_HNS
+// Conditions, shared by the hint tables and the radio segment table (2.1-02):
+// the generators write them from the JSON's "if" lists (gen_hoenn_hints.py's
+// cond_c, which gen_hoenn_radio.py reuses).
+enum HoennHintCondType
+{
+    HINT_IF_FLAG,
+    HINT_IF_NOT_FLAG,
+    HINT_IF_VAR_MIN,
+    HINT_IF_VAR_BELOW,
+    HINT_IF_STAMPS_MIN,   // Hoenn gym badges (stamp flags)
+    HINT_IF_STAMPS_BELOW,
+    HINT_IF_BADGES_MIN,   // HnS's 16 Johto + Kanto badges
+    HINT_IF_BADGES_BELOW,
+    HINT_IF_CAUGHT,       // Pokédex caught flag
+    HINT_IF_NOT_CAUGHT,
+    HINT_IF_LEVEL_CAP,    // HnS's LEVEL CAP challenge setting is on
+    HINT_IF_FOLLOWER,     // 2.1-21: the Pokémon following you is this species
+    HINT_IF_PARTY,        // 2.1-21: this species is in your party (not an egg)
+    HINT_IF_DEFEATED,     // 2.1-21: you've beaten this trainer (HasTrainerBeenFought)
+};
+
+struct HoennHintCond
+{
+    u8 type;
+    u16 id;     // flag, var or species
+    u16 value;  // var / badge threshold
+};
+
+bool32 HoennHintConditionsHold(const struct HoennHintCond *conds, u32 count);
+
 struct ScriptContext;
 // callnatives used by data/scripts/hoenn_hints.inc (generated)
 void HoennSeek_NpcHint(struct ScriptContext *ctx);

@@ -39,7 +39,7 @@
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
-      "script": "NewBarkTown_Lab_EventScript_Elm",
+      "script": "HoennSeek_EventScript_ElmJournal",
       "flag": "0"
     },
     {
@@ -108,6 +108,20 @@
       "trainer_sight_or_berry_tree_id": "0",
       "script": "0",
       "flag": "FLAG_HIDE_LAB_POLICEMAN"
+    },
+    {
+      "local_id": "LOCALID_HOENN_LAB_NEIGHBOR",
+      "graphics_id": "OBJ_EVENT_GFX_VAR_E",
+      "x": 9,
+      "y": 6,
+      "elevation": 0,
+      "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "HoennSeek_EventScript_LabNeighbor",
+      "flag": "FLAG_HOENN_HIDE_LAB_NEIGHBOR"
     }
   ],
   "warp_events": [
@@ -207,6 +221,33 @@
       "var": "VAR_NEWBARKTOWN_LABSTATE",
       "var_value": "5",
       "script": "NewBarkTown_Lab_EventScript_TriggerAideGiveBalls"
+    },
+    {
+      "type": "trigger",
+      "x": 5,
+      "y": 8,
+      "elevation": 0,
+      "var": "VAR_HOENN_NEIGHBOR_STATE",
+      "var_value": "HOENN_NEIGHBOR_WAITING",
+      "script": "HoennSeek_EventScript_LabNeighborStopLeft"
+    },
+    {
+      "type": "trigger",
+      "x": 6,
+      "y": 8,
+      "elevation": 0,
+      "var": "VAR_HOENN_NEIGHBOR_STATE",
+      "var_value": "HOENN_NEIGHBOR_WAITING",
+      "script": "HoennSeek_EventScript_LabNeighborStop"
+    },
+    {
+      "type": "trigger",
+      "x": 7,
+      "y": 8,
+      "elevation": 0,
+      "var": "VAR_HOENN_NEIGHBOR_STATE",
+      "var_value": "HOENN_NEIGHBOR_WAITING",
+      "script": "HoennSeek_EventScript_LabNeighborStopRight"
     }
   ],
   "bg_events": [

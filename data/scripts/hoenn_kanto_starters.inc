@@ -235,9 +235,9 @@ HoennSeek_EventScript_CharmanderTrainer::
 	msgbox HoennSeek_Text_CharmanderTrainerAfter, MSGBOX_DEFAULT
 	closemessage
 	setflag FLAG_HOENN_CHARMANDER_TRAINER_BEATEN
-	fadescreen FADE_TO_BLACK
+	fadescreenswapbuffers FADE_TO_BLACK
 	removeobject VAR_LAST_TALKED
-	fadescreen FADE_FROM_BLACK
+	fadescreenswapbuffers FADE_FROM_BLACK
 	release
 	end
 

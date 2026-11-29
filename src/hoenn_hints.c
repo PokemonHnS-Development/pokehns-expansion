@@ -25,7 +25,9 @@
 // exactly what msgbox's `loadword 0, text` would do, so callstd shows it.
 #include "global.h"
 #include "caps.h"
+#include "battle_setup.h"
 #include "event_data.h"
+#include "event_object_movement.h"
 #include "fieldmap.h"
 #include "hoenn.h"
 #include "hoenn_hints.h"
@@ -40,21 +42,6 @@
 
 #if IS_HNS
 
-enum HoennHintCondType
-{
-    HINT_IF_FLAG,
-    HINT_IF_NOT_FLAG,
-    HINT_IF_VAR_MIN,
-    HINT_IF_VAR_BELOW,
-    HINT_IF_STAMPS_MIN,   // Hoenn gym badges (stamp flags)
-    HINT_IF_STAMPS_BELOW,
-    HINT_IF_BADGES_MIN,   // HnS's 16 Johto + Kanto badges
-    HINT_IF_BADGES_BELOW,
-    HINT_IF_CAUGHT,       // Pokédex caught flag
-    HINT_IF_NOT_CAUGHT,
-    HINT_IF_LEVEL_CAP,    // HnS's LEVEL CAP challenge setting is on
-};
-
 enum HoennHintKind
 {
     HINT_TIP,
@@ -63,20 +50,12 @@ enum HoennHintKind
     HINT_FORECAST,
 };
 
-struct HoennHintCond
-{
-    u8 type;
-    u16 id;     // flag, var or species
-    u16 value;  // var / badge threshold
-};
-
 struct HoennHintRumor
 {
     const struct HoennHintCond *found;
     u8 foundCount;
     const u8 *before;
     const u8 *after;
-    const u8 *notes;  // the field-notes researcher's vague hint
 };
 
 struct HoennHintLine
@@ -105,6 +84,17 @@ struct HoennForecast
 };
 
 #include "data/hoenn_hints.h"
+#include "data/hoenn_journal_hints.h" // 2.1-05: each line's and rumor's journal heard flag
+
+STATIC_ASSERT(ARRAY_COUNT(sHintLineHeard) == ARRAY_COUNT(sHintLines), JournalHintLinesMatch);
+
+// 2.1-05: hearing a line marks its SEEKER'S JOURNAL entry as heard
+// (data/hoenn/journal.json).
+static void NoteHeard(u16 flag)
+{
+    if (flag != 0)
+        FlagSet(flag);
+}
 
 static const u8 sText_Today[] = _("today");
 static const u8 sText_Tomorrow[] = _("tomorrow");
@@ -124,6 +114,28 @@ static bool32 IsCaught(u16 species)
     return GetSetPokedexFlag(SpeciesToNationalPokedexNum(species), FLAG_GET_CAUGHT);
 }
 
+// 2.1-21: the species following you, or SPECIES_NONE.
+static u32 FollowerSpecies(void)
+{
+    struct Pokemon *mon;
+
+    if (GetFollowerObject() == NULL || (mon = GetFirstLiveMon()) == NULL)
+        return SPECIES_NONE;
+    return GetMonData(mon, MON_DATA_SPECIES);
+}
+
+static bool32 InParty(u16 species)
+{
+    u32 i;
+
+    for (i = 0; i < CalculatePlayerPartyCount(); i++)
+    {
+        if (!GetMonData(&gPlayerParty[i], MON_DATA_IS_EGG) && GetMonData(&gPlayerParty[i], MON_DATA_SPECIES) == species)
+            return TRUE;
+    }
+    return FALSE;
+}
+
 static bool32 CondHolds(const struct HoennHintCond *cond)
 {
     switch (cond->type)
@@ -139,11 +151,15 @@ static bool32 CondHolds(const struct HoennHintCond *cond)
     case HINT_IF_CAUGHT:       return IsCaught(cond->id);
     case HINT_IF_NOT_CAUGHT:   return !IsCaught(cond->id);
     case HINT_IF_LEVEL_CAP:    return gSaveBlock3Ptr->challengeSettings.tx_Challenges_LevelCap != 0;
+    case HINT_IF_FOLLOWER:     return FollowerSpecies() == cond->id;
+    case HINT_IF_PARTY:        return InParty(cond->id);
+    case HINT_IF_DEFEATED:     return HasTrainerBeenFought(cond->id);
     }
     return FALSE;
 }
 
-static bool32 AllHold(const struct HoennHintCond *conds, u32 count)
+// Also used by the radio segments (src/hoenn_radio.c, 2.1-02).
+bool32 HoennHintConditionsHold(const struct HoennHintCond *conds, u32 count)
 {
     u32 i;
 
@@ -155,7 +171,7 @@ static bool32 AllHold(const struct HoennHintCond *conds, u32 count)
 
 static bool32 IsRumorFound(u32 rumor)
 {
-    return AllHold(sHintRumors[rumor].found, sHintRumors[rumor].foundCount);
+    return HoennHintConditionsHold(sHintRumors[rumor].found, sHintRumors[rumor].foundCount);
 }
 
 // The first forecast that applies in the player's region: a map whose special
@@ -172,7 +188,7 @@ static const u8 *FindForecast(void)
         {
             const struct HoennForecast *f = &sForecasts[i];
 
-            if (f->hoenn != inHoenn || !AllHold(f->conds, f->condCount))
+            if (f->hoenn != inHoenn || !HoennHintConditionsHold(f->conds, f->condCount))
                 continue;
             if (HoennIsSpecialWeatherInDays(f->map >> 8, f->map & 0xFF, days))
             {
@@ -187,7 +203,7 @@ static const u8 *FindForecast(void)
 // The text of one line, or NULL if its conditions don't hold.
 static const u8 *LineText(const struct HoennHintLine *line)
 {
-    if (!AllHold(line->conds, line->condCount))
+    if (!HoennHintConditionsHold(line->conds, line->condCount))
         return NULL;
     switch (line->kind)
     {
@@ -232,7 +248,10 @@ void HoennSeek_NpcHint(struct ScriptContext *ctx)
         const u8 *lineText = LineText(&sHintLines[npc->lines[i]]);
 
         if (lineText != NULL && pick-- == 0)
+        {
             text = lineText;
+            NoteHeard(sHintLineHeard[npc->lines[i]]); // 2.1-05: the journal's heard flag
+        }
     }
     // Count this one (bit 0 stays as the toggle left it; wraps harmlessly).
     VarSet(VAR_HOENN_HINT_TOGGLE, (VarGet(VAR_HOENN_HINT_TOGGLE) & 1) | (((toggle >> 1) + 1) << 1));
@@ -240,34 +259,26 @@ void HoennSeek_NpcHint(struct ScriptContext *ctx)
     gSpecialVar_Result = TRUE;
 }
 
-// callnative HoennSeek_FieldNotesCount: STR_VAR_1 = rumors found, STR_VAR_2 =
-// rumors in the notes, VAR_RESULT = how many are left.
+// The field notes (Birch's aide) read the SEEKER'S JOURNAL's table since
+// 2.1-06 (src/hoenn_journal.c): every event in it, not only the rumors here.
+// callnative HoennSeek_FieldNotesCount: STR_VAR_1 = events found, STR_VAR_2 =
+// events in the notes, VAR_RESULT = how many are left.
 void HoennSeek_FieldNotesCount(struct ScriptContext *ctx)
 {
-    u32 i, found = 0;
+    u32 total, found = HoennJournalCountFound(&total);
 
-    for (i = 0; i < ARRAY_COUNT(sHintRumors); i++)
-        if (IsRumorFound(i))
-            found++;
     ConvertIntToDecimalStringN(gStringVar1, found, STR_CONV_MODE_LEFT_ALIGN, 3);
-    ConvertIntToDecimalStringN(gStringVar2, ARRAY_COUNT(sHintRumors), STR_CONV_MODE_LEFT_ALIGN, 3);
-    gSpecialVar_Result = ARRAY_COUNT(sHintRumors) - found;
+    ConvertIntToDecimalStringN(gStringVar2, total, STR_CONV_MODE_LEFT_ALIGN, 3);
+    gSpecialVar_Result = total - found;
 }
 
-// callnative HoennSeek_FieldNotesHint: data[0] = the first unfound rumor's notes.
+// callnative HoennSeek_FieldNotesHint: data[0] = the rumor of the next event
+// he reads out (it goes in your journal as heard).
 void HoennSeek_FieldNotesHint(struct ScriptContext *ctx)
 {
-    u32 i;
+    const u8 *text = HoennJournalFieldNote();
 
-    for (i = 0; i < ARRAY_COUNT(sHintRumors); i++)
-    {
-        if (!IsRumorFound(i))
-        {
-            ctx->data[0] = (uintptr_t)sHintRumors[i].notes;
-            return;
-        }
-    }
-    ctx->data[0] = (uintptr_t)sHintRumors[0].after; // not reached: the script checks the count first
+    ctx->data[0] = (uintptr_t)(text != NULL ? text : sHintRumors[0].after); // not NULL: the script checks the count first
 }
 
 // callnative HoennSeek_Forecast: VAR_RESULT = TRUE and the forecast in data[0]

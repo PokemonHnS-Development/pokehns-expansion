@@ -811,3 +811,48 @@ gSpecials::
 	def_special HoennMewtwoBattleEnded
 	def_special HoennSeaMapPieceCount
 	def_special HoennMewBlurState
+	@ (end of lane B's specials)
+
+	@ Hoenn & Seek 2.1, shared (2.1-02 on)
+	def_special HoennScaledAceForScript
+	@ (end of 2.1's shared specials)
+
+	@ Hoenn & Seek 2.1, builder lane A: lane A's 2.1 specials go here
+	def_special HoennJournalPageDone @ 2.1-06
+	def_special HoennSwarmBufferNames @ 2.1-07
+	def_special HoennPlantBerryInSoil @ 2.1-07
+	def_special HoennSilverTierForScript @ 2.1-08
+	def_special HoennSilverStarterForScript @ 2.1-09
+	def_special HoennFriendTalkState @ 2.1-12/14
+	def_special HoennFriendBattleEnded
+	def_special HoennFriendHasNameLine
+	def_special HoennFriendHardUnlocked
+	def_special HoennFriendSetHard
+	def_special HoennFriendTypeReaction
+	def_special HoennNeighborStage @ 2.1-15
+	def_special HoennNeighborTownArm @ 2.1-16
+	def_special HoennNeighborLeaveDir @ 2.1-16
+	def_special HoennLoadNeighborMarill
+	def_special HoennStartNeighborDemo
+	def_special HoennEndNeighborDemo
+	def_special HoennOrganizeBoxes @ 2.1-32
+	def_special HoennDanState @ 2.1-31
+	def_special HoennDanPartDone
+	def_special HoennDanFinishedCount
+	def_special HoennDanPushEpisodes
+	def_special HoennDanReplayNext
+	def_special HoennWallpaperTakeNews @ 2.1-33
+	def_special HoennEvTrainingState @ strength mediums (hoenn_ev_editor.c)
+	def_special HoennEvPushStatList
+	def_special HoennEvStatState
+	def_special HoennEvMove
+	def_special HoennEvClear
+	def_special HoennTutorClear
+	@ (end of 2.1 lane A's specials)
+
+	@ Hoenn & Seek 2.1, builder lane B: lane B's 2.1 specials go here
+	def_special HoennTeleportGo
+	def_special HoennChainStepReady @ 2.1-21
+	def_special HoennChainStepDone
+	def_special HoennRyanMet @ 2.1-30
+	@ (end of 2.1 lane B's specials)

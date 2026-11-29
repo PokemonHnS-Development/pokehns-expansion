@@ -12,10 +12,10 @@
 #
 # The order (each line's notes are in CLAUDE.md):
 #   lists → mapsecs → wild tables (+ item upgrades) → weather cycles → weather
-#   tables → strait → base entrances → base spots → composed maps → trainers →
+#   tables → strait → base entrances → base spots → composed maps → gym rugs → trainers →
 #   IDs → gyms, new-game state → battle backgrounds and art → overworld
 #   Pokémon → trainer followers → buildings → hints → light paths → Unown
-#   tiles, then the living dex check.
+#   tiles → radio segments, then the living dex check.
 #
 # Usage: tools/hoenn/regen_all.sh           run everything
 #        tools/hoenn/regen_all.sh --check   run, then fail if the tree changed
@@ -33,6 +33,7 @@ GENERATORS=(
     gen_hoenn_base_entrances # Johto/Kanto base entrance metatiles (before spots)
     gen_hoenn_base_spots     # secret base spots, chamber-bases
     gen_hoenn_composed_maps  # maps and patches painted from other layouts
+    gen_hoenn_gym_rugs       # leaders' rooms: side-by-side pairs on rugs (2.1-25; before followers)
     gen_hoenn_trainers       # trainer curation (before gen_hoenn_ids)
     gen_hoenn_ids            # Hoenn flag/var/trainer IDs
     gen_hoenn_gyms           # gym trainer table (after IDs)
@@ -40,11 +41,19 @@ GENERATORS=(
     gen_hoenn_battle_bgs     # battle environments per map
     gen_hoenn_battle_art     # battle background art
     gen_hoenn_ow_mons        # overworld Pokémon (after map objects change)
+    gen_hoenn_weekends       # leaders' weekend spots, gym/Dojo flags (2.1-18; before followers)
+    gen_hoenn_chains         # fan-favorite chains: tables and pool texts (2.1-21; after weekends)
     gen_hoenn_followers      # trainer followers (after trainers + ow mons)
     gen_hoenn_buildings      # opened buildings (before hints)
+    gen_hoenn_peoples_pokemon # people's Pokémon in towns and rooms (2.1-28; after objects move, before hints)
     gen_hoenn_hints          # hint NPC wrappers (after everything that moves objects)
+    gen_hoenn_swarms         # daily swarm table (2.1-07)
+    gen_hoenn_journal        # SEEKER'S JOURNAL table (2.1-05; after hints, reads their order)
     gen_hoenn_lights         # follow-the-lights paths (after layouts and objects)
     gen_hoenn_unown_tiles    # Ruins of Alph braille + glowing Unown blocks (2.0 part 27a)
+    gen_hoenn_dan            # DAN's episodes: table and texts (2.1-31)
+    gen_hoenn_wallpapers     # box wallpapers: pictures and tables (2.1-33)
+    gen_hoenn_radio          # radio segments (2.1-02)
 )
 
 # What changed, by content: `git status` also lists the battle-art .pal files
@@ -76,6 +85,17 @@ python3 tools/hoenn/living_dex.py --report hoenn-docs/living-dex.md
 # on a one-word line. Stops the run if anything is found.
 echo "== text_audit"
 python3 tools/hoenn/text_audit.py
+
+# Also a check (2.1-03): no screen gets more objects or sprite palettes than
+# the engine can load (the generators above run it too). Rewrites
+# hoenn-docs/screens.md.
+echo "== check_screens"
+python3 tools/hoenn/check_screens.py --report hoenn-docs/screens.md
+
+# And the key-item pocket (2.1-04): fails when the key items a player can hold
+# come within 5 slots of the pocket's size. Rewrites hoenn-docs/key-items.md.
+echo "== key_item_audit"
+python3 tools/hoenn/key_item_audit.py --report hoenn-docs/key-items.md
 
 # Two generators rewrite files that come out byte-different but identical in
 # content: gen_hoenn_base_entrances.py and gen_hoenn_battle_art.py re-encode
