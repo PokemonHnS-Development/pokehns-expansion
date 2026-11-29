@@ -236,7 +236,7 @@
       "key": "SABRINA", "slot": 13, "part": "2.1-19",
       "gym": "SaffronCity_Gym_hns", "trainer": "OBJ_EVENT_GFX_SABRINA_HNS", "story_flag": "0",
       "beaten": "FLAG_DEFEATED_SAFFRON_GYM", "guide": "SaffronCity_Gym_EventScript_GymGuy", "dojo": "FLAG_HIDE_DOJO_SABRINA", "cameo": "FLAG_HIDE_OLIVINE_SABRINA",
-      "spot": {"map": "LavenderTown_SoulHouse_hns", "x": 10, "y": 10, "facing": "UP", "elevation": 3},
+      "spot": {"map": "LavenderTown_SoulHouse_hns", "x": 10, "y": 13, "facing": "UP", "elevation": 3},
       "line": [
         "…I knew you would come here today, {PLAYER}.",
         "On weekends I sit with MR. FUJI's spirits. The POKéMON who rest here have a lot to say.",
@@ -324,7 +324,7 @@
       "gym": "MauvilleCity_Gym", "trainer": "OBJ_EVENT_GFX_WATTSON", "story_flag": "FLAG_HIDE_MAUVILLE_GYM_WATTSON",
       "beaten": "FLAG_HOENN_STAMP_GYM_3", "guide": "MauvilleCity_Gym_EventScript_GymGuide", "dojo": null, "cameo": null,
       "rematch": {"if_set": "FLAG_HOENN_STAMP_WALLACE", "script": "HoennSeek_EventScript_RematchWattson"},
-      "spot": {"map": "Route110", "x": 12, "y": 18, "facing": "RIGHT", "elevation": 3},
+      "spot": {"map": "Route110", "x": 20, "y": 17, "facing": "RIGHT", "elevation": 3},
       "line": [
         "Wahahahah! Well, if it isn't {PLAYER}!",
         "Every weekend I come out here to watch the young ones on the CYCLING ROAD. All that pedaling could power a city!",
