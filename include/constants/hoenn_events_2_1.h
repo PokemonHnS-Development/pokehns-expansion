@@ -82,6 +82,7 @@
 #define FLAG_HOENN_TUTOR_EGG           (HOENN_21_FLAGS_SHARED + 0x04) // MAVIS's screen is open on egg moves (cleared on every way out)
 #define FLAG_HOENN_TUTOR_EVENT         (HOENN_21_FLAGS_SHARED + 0x05) // MAVIS's screen is open on event moves (cleared on every way out)
 #define FLAG_HOENN_MET_MAVIS           (HOENN_21_FLAGS_SHARED + 0x06) // MAVIS's introduction was given
+#define FLAG_HOENN_CALL_MAVIS          (HOENN_21_FLAGS_SHARED + 0x07) // ETHAN or LYRA's call about MAVIS rang
 #define HOENN_EV_NONE       0 // HoennEvTrainingState / HoennEvStatState
 #define HOENN_EV_SOME       1
 #define HOENN_EV_FULL       2

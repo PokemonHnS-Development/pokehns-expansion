@@ -69,6 +69,29 @@ static const struct HoennEventMove sEventMoves[] =
     { SPECIES_JIRACHI,   MOVE_DRACO_METEOR },
     { SPECIES_CELEBI,    MOVE_NASTY_PLOT },
     { SPECIES_VICTINI,   MOVE_V_CREATE },
+    // Aidan's picks (Nov 29): old event and Gen 3 tutor gifts. A table entry
+    // also covers the species' evolutions (Lickitung -> Lickilicky, Magmar ->
+    // Magmortar, Electabuzz -> Electivire). Left out because they are already
+    // learnable here: Snorlax's SELF-DESTRUCT (Munchlax egg move), Clefable's
+    // SOFT-BOILED (tutor) and Zigzagoon's BELLY DRUM (level-up).
+    { SPECIES_MEW,        MOVE_TELEPORT },
+    { SPECIES_MEW,        MOVE_HYPNOSIS },
+    { SPECIES_MEW,        MOVE_SYNTHESIS },
+    { SPECIES_MEWTWO,     MOVE_SELF_DESTRUCT },
+    { SPECIES_BLISSEY,    MOVE_WISH },
+    { SPECIES_SALAMENCE,  MOVE_WISH },
+    { SPECIES_HYPNO,      MOVE_WISH },
+    { SPECIES_HYPNO,      MOVE_BATON_PASS },
+    { SPECIES_KANGASKHAN, MOVE_WISH },
+    { SPECIES_LICKITUNG,  MOVE_WISH },
+    { SPECIES_WAILORD,    MOVE_SELF_DESTRUCT },
+    { SPECIES_ARTICUNO,   MOVE_BATON_PASS },
+    { SPECIES_ZAPDOS,     MOVE_BATON_PASS },
+    { SPECIES_MOLTRES,    MOVE_BATON_PASS },
+    { SPECIES_LUNATONE,   MOVE_BATON_PASS },
+    { SPECIES_MAGMAR,     MOVE_FOLLOW_ME },
+    { SPECIES_ELECTABUZZ, MOVE_FOLLOW_ME },
+    { SPECIES_VILEPLUME,  MOVE_LEECH_SEED },
 };
 
 static bool32 LineMatches(u32 species, u32 tableSpecies)

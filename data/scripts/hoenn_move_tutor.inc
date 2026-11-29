@@ -86,6 +86,27 @@ HoennSeek_EventScript_MavisNoStars:
 	msgbox HoennSeek_Text_MavisNoStars, MSGBOX_DEFAULT
 	goto HoennSeek_EventScript_MavisMenu
 
+@ ---- ETHAN or LYRA's call (HOENN_CALL_MAVIS), once you've reached HOENN ----
+HoennSeek_EventScript_CallMavis::
+	setflag FLAG_HOENN_CALL_MAVIS
+	call HoennSeek_EventScript_NeighborSpeaker
+	pokenavcall HoennSeek_Text_CallMavis
+	goto HoennSeek_EventScript_CallEnd
+
+HoennSeek_Text_CallMavis:
+	.string "You're in HOENN now, right?\n"
+	.string "PROF. OAK has a tip for you.\p"
+	.string "He trades letters with the MOVE\n"
+	.string "RELEARNER in FALLARBOR TOWN.\p"
+	.string "His sister MAVIS lives there too.\n"
+	.string "She teaches moves a POKéMON could\l"
+	.string "never learn the usual way!\p"
+	.string "An EGG MOVE costs a BIG PEARL.\n"
+	.string "A move only a special event ever\l"
+	.string "gave costs three STAR PIECES.\p"
+	.string "And she only takes them if it\n"
+	.string "learns the move. Go see her!$"
+
 HoennSeek_Text_MavisIntro:
 	.string "I'm MAVIS. My brother over there helps\n"
 	.string "POKéMON remember what they forgot.\p"
