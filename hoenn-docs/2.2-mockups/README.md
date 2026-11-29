@@ -14,6 +14,7 @@ gets redrawn. Names are working names; give each biome its real name here.
 | OLD FOREST (`forest.png`) | 66 x 60 | Ilex Forest | Dense trees with winding clearings, two forest ponds, flower patches. South gap to THE EDGE, east gap to CAVERNS. |
 | DUNE SEA (`dunes.png`) | 64 x 60 | Route 111 (both layouts) | Open sand ringed by desert cliffs, scattered boulders, darker sand drifts. West gap to HIGHLANDS. |
 | HIGHLANDS (`highlands.png`) | 64 x 58 | Route 114, Route 115 | Grass terraces between mountain rock, a tarn, tall grass. Gaps to FROSTREACH (north), EMBER PEAKS (west), DUNE SEA (east), CAVERNS (south). Draft: the rock still reads flat. |
+| EMBER PEAKS (`ember.png`) | 64 x 56 | Mt. Chimney | A lava crater at the top, rock terraces and outcrops, ash trees on the lower slopes (a big grove in the south-west thinning to the east). East gap to HIGHLANDS. Draft: the crater's south shore has no rim yet. |
 
 `overview.png` (`tools/hoenn/draw_pangea_overview.py`) puts the twelve on the ring with the ways between them; biomes without a mockup yet are coloured boxes.
 
