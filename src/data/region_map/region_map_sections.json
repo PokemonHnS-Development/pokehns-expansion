@@ -3515,6 +3515,114 @@
       "width": 1,
       "height": 1,
       "hoenn": true
+    },
+    {
+      "id": "MAPSEC_PANGEA_EDGE",
+      "name": "THE EDGE",
+      "x": 0,
+      "y": 0,
+      "width": 1,
+      "height": 1,
+      "pangea": true
+    },
+    {
+      "id": "MAPSEC_PANGEA_FOREST",
+      "name": "OLD FOREST",
+      "x": 0,
+      "y": 0,
+      "width": 1,
+      "height": 1,
+      "pangea": true
+    },
+    {
+      "id": "MAPSEC_PANGEA_RIVERLANDS",
+      "name": "RIVERLANDS",
+      "x": 0,
+      "y": 0,
+      "width": 1,
+      "height": 1,
+      "pangea": true
+    },
+    {
+      "id": "MAPSEC_PANGEA_SHORE",
+      "name": "THE SHORE",
+      "x": 0,
+      "y": 0,
+      "width": 1,
+      "height": 1,
+      "pangea": true
+    },
+    {
+      "id": "MAPSEC_PANGEA_DEEP",
+      "name": "THE DEEP",
+      "x": 0,
+      "y": 0,
+      "width": 1,
+      "height": 1,
+      "pangea": true
+    },
+    {
+      "id": "MAPSEC_PANGEA_CAVERNS",
+      "name": "CAVERNS",
+      "x": 0,
+      "y": 0,
+      "width": 1,
+      "height": 1,
+      "pangea": true
+    },
+    {
+      "id": "MAPSEC_PANGEA_HIGHLANDS",
+      "name": "HIGHLANDS",
+      "x": 0,
+      "y": 0,
+      "width": 1,
+      "height": 1,
+      "pangea": true
+    },
+    {
+      "id": "MAPSEC_PANGEA_DUNES",
+      "name": "DUNE SEA",
+      "x": 0,
+      "y": 0,
+      "width": 1,
+      "height": 1,
+      "pangea": true
+    },
+    {
+      "id": "MAPSEC_PANGEA_EMBER",
+      "name": "EMBER PEAKS",
+      "x": 0,
+      "y": 0,
+      "width": 1,
+      "height": 1,
+      "pangea": true
+    },
+    {
+      "id": "MAPSEC_PANGEA_FROST",
+      "name": "FROSTREACH",
+      "x": 0,
+      "y": 0,
+      "width": 1,
+      "height": 1,
+      "pangea": true
+    },
+    {
+      "id": "MAPSEC_PANGEA_RUINS",
+      "name": "SUNKEN RUINS",
+      "x": 0,
+      "y": 0,
+      "width": 1,
+      "height": 1,
+      "pangea": true
+    },
+    {
+      "id": "MAPSEC_PANGEA_HEART",
+      "name": "THE HEART",
+      "x": 0,
+      "y": 0,
+      "width": 1,
+      "height": 1,
+      "pangea": true
     }
   ]
 }

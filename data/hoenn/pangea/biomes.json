@@ -1,0 +1,24 @@
+{
+  "_comment": [
+    "Hoenn & Seek 2.2 (Pangea): the twelve biomes, in index order (HOENN_PANGEA_* in",
+    "include/constants/hoenn_events_2_2.h). tools/hoenn/gen_hoenn_mapsecs.py appends one map",
+    "section per biome after every Hoenn section, in this order, so HOENN_PANGEA_MAPSEC_FIRST +",
+    "index is the biome's section. Append only (an index picks a saved visited flag); a",
+    "biome's name may change (it is the location popup's text, at most 16 characters).",
+    "Names are working names until Bryan names the biomes (plan section 3.8)."
+  ],
+  "biomes": [
+    {"key": "EDGE",       "mapsec": "MAPSEC_PANGEA_EDGE",       "name": "THE EDGE"},
+    {"key": "FOREST",     "mapsec": "MAPSEC_PANGEA_FOREST",     "name": "OLD FOREST"},
+    {"key": "RIVERLANDS", "mapsec": "MAPSEC_PANGEA_RIVERLANDS", "name": "RIVERLANDS"},
+    {"key": "SHORE",      "mapsec": "MAPSEC_PANGEA_SHORE",      "name": "THE SHORE"},
+    {"key": "DEEP",       "mapsec": "MAPSEC_PANGEA_DEEP",       "name": "THE DEEP"},
+    {"key": "CAVERNS",    "mapsec": "MAPSEC_PANGEA_CAVERNS",    "name": "CAVERNS"},
+    {"key": "HIGHLANDS",  "mapsec": "MAPSEC_PANGEA_HIGHLANDS",  "name": "HIGHLANDS"},
+    {"key": "DUNES",      "mapsec": "MAPSEC_PANGEA_DUNES",      "name": "DUNE SEA"},
+    {"key": "EMBER",      "mapsec": "MAPSEC_PANGEA_EMBER",      "name": "EMBER PEAKS"},
+    {"key": "FROST",      "mapsec": "MAPSEC_PANGEA_FROST",      "name": "FROSTREACH"},
+    {"key": "RUINS",      "mapsec": "MAPSEC_PANGEA_RUINS",      "name": "SUNKEN RUINS"},
+    {"key": "HEART",      "mapsec": "MAPSEC_PANGEA_HEART",      "name": "THE HEART"}
+  ]
+}

@@ -102,4 +102,13 @@
 #define HOENN_CALL_BLUE_CHAIN  (HOENN_CALL_21_LANE_B_FIRST + 3) // 2.1-23: Brendan, Blue went home
 #define HOENN_CALL_RYAN        (HOENN_CALL_21_LANE_B_FIRST + 4) // 2.1-30: May, you were on RYAN's broadcast
 
+// ---- Hoenn & Seek 2.2, Pangea (hoenn-docs/lanes/2.2-lanes.md) ----
+#define HOENN_CALL_22_LANE_A_FIRST 160
+#define HOENN_CALL_22_LANE_A_LAST  179
+// (2.2 lane A's calls)
+
+#define HOENN_CALL_22_LANE_B_FIRST 180
+#define HOENN_CALL_22_LANE_B_LAST  199
+// (2.2 lane B's calls)
+
 #endif // GUARD_CONSTANTS_HOENN_PHONE_H

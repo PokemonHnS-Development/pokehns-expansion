@@ -20,8 +20,16 @@ static inline bool32 IsHoennMapSec(u32 mapSecId)
             return TRUE;
     return FALSE;
 }
+
+// 2.2 (Pangea): true for the twelve biome sections (2.2-01). They sit after
+// every Hoenn section, so IsHoennMapSec is FALSE for them.
+static inline bool32 IsPangeaMapSec(u32 mapSecId)
+{
+    return mapSecId >= HOENN_PANGEA_MAPSEC_FIRST && mapSecId <= HOENN_PANGEA_MAPSEC_LAST;
+}
 #else
 static inline bool32 IsHoennMapSec(u32 mapSecId) { (void)mapSecId; return FALSE; }
+static inline bool32 IsPangeaMapSec(u32 mapSecId) { (void)mapSecId; return FALSE; }
 #endif
 
 // Trainer card stamps and gym level scaling (src/hoenn_scaling.c, part 9).
@@ -67,6 +75,12 @@ const u8 *HoennCatchTutorialString(u32 stringId, const u8 *str);
 const u8 *HoennCatchTutorialWhatWill(const u8 *str);
 void HoennUpdateLeaderWeekends(void); // 2.1-18: leaders' weekends (src/hoenn_2_1_lane_b.c)
 u16 Hoenn21LaneBDueCall(void); // src/hoenn_2_1_lane_b.c (2.1-02)
+// 2.2 (Pangea, hoenn-docs/2.2-plan.md)
+void HoennPangeaOnMapLoad(void);        // 2.2-01: every map load, before OnTransition (src/hoenn_pangea.c)
+bool32 HoennInPangea(void);             // 2.2-01: the current map is a Pangea biome map
+u16 HoennPangeaVisitedCount(void);      // 2.2-01: specialvar, biomes visited (THE HEART counts too)
+u16 Hoenn22LaneADueCall(void);          // src/hoenn_pangea_lane_a.c (2.2-01)
+u16 Hoenn22LaneBDueCall(void);          // src/hoenn_pangea_lane_b.c (2.2-01)
 // 2.1-21 to 23: fan-favorite chains (src/hoenn_fan_chains.c)
 void HoennUpdateFanChains(void);
 bool32 HoennChainCallDue(u32 chain, u16 callFlag);

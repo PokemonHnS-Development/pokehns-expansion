@@ -954,6 +954,7 @@ void LoadMapFromCameraTransition(u8 mapGroup, u8 mapNum)
     Overworld_ClearSavedMusic();
 #if IS_HNS
     HoennUpdateLeaderWeekends(); // Hoenn & Seek 2.1-18: leaders away on weekends (before objects spawn)
+    HoennPangeaOnMapLoad(); // Hoenn & Seek 2.2-01: Pangea's visited flags (and 2.2-07's scenes)
 #endif
     RunOnTransitionMapScript();
     InitMap();
@@ -1027,6 +1028,7 @@ static void LoadMapFromWarp(bool32 a1)
     Overworld_ClearSavedMusic();
 #if IS_HNS
     HoennUpdateLeaderWeekends(); // Hoenn & Seek 2.1-18: leaders away on weekends (before objects spawn)
+    HoennPangeaOnMapLoad(); // Hoenn & Seek 2.2-01: Pangea's visited flags (and 2.2-07's scenes)
 #endif
     RunOnTransitionMapScript();
     UpdateLocationHistoryForRoamer();

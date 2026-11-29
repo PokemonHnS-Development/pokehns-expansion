@@ -17,21 +17,22 @@
 // - 2.1 hidden items need a flag below 0x20E9, which this range isn't: take
 //   them from the top of your 2.0 lane's hidden-item range, counting down
 //   (HOENN_LANE_A_HIDDEN / HOENN_LANE_B_HIDDEN in constants/hoenn_events.h).
-// - If a lane runs out, it takes from HOENN_21_FLAGS_SPARE / HOENN_21_VARS_SPARE
-//   and says so in its lane status file.
+// - Since 2.2-01 the top third of each lane, the spare blocks and the spare
+//   daily/weekly halves are 2.2's (constants/hoenn_events_2_2.h). A 2.1 fix that
+//   runs out of its lane takes from 2.1's shared block.
 // - src/hoenn_flags.c checks at build time that the blocks are in order and fit.
 
 #include "constants/hoenn_layout.h"
 
 // ---- Event flags (0x2400-0x267F) ---------------------------------------
 #define HOENN_21_FLAGS_SHARED       (HOENN_21_FLAGS_START + 0x000) //  64  2.1-02, the sweep, anything both lanes use
-#define HOENN_21_LANE_A_FLAGS       (HOENN_21_FLAGS_START + 0x040) // 192  lane A
-#define HOENN_21_LANE_A_FLAGS_COUNT 0xC0
-#define HOENN_21_LANE_B_FLAGS       (HOENN_21_FLAGS_START + 0x100) // 192  lane B
-#define HOENN_21_LANE_B_FLAGS_COUNT 0xC0
+#define HOENN_21_LANE_A_FLAGS       (HOENN_21_FLAGS_START + 0x040) // 128  lane A (the next 64 are 2.2 lane A's)
+#define HOENN_21_LANE_A_FLAGS_COUNT 0x80
+#define HOENN_21_LANE_B_FLAGS       (HOENN_21_FLAGS_START + 0x100) // 128  lane B (the next 64 are 2.2 lane B's)
+#define HOENN_21_LANE_B_FLAGS_COUNT 0x80
 #define HOENN_21_JOURNAL_FLAGS      (HOENN_21_FLAGS_START + 0x1C0) // 128  Seeker's Journal "heard" flags (generated, 2.1-05)
 #define HOENN_21_JOURNAL_FLAGS_COUNT 0x80
-#define HOENN_21_FLAGS_SPARE        (HOENN_21_FLAGS_START + 0x240) //  64  overflow, parts not split yet
+#define HOENN_21_FLAGS_SPARE        (HOENN_21_FLAGS_START + 0x240) //  64  2.2's shared block since 2.2-01
 #define HOENN_21_FLAGS_BLOCKS_END   HOENN_21_DAILY_FLAGS_START
 
 // ---- Daily (0x2680-0x26BF) and weekly (0x26C0-0x26FF) flags ------------
@@ -39,20 +40,20 @@
 #define HOENN_21_LANE_A_DAILY_COUNT 16
 #define HOENN_21_LANE_B_DAILY       (HOENN_21_DAILY_FLAGS_START + 0x10) // 16
 #define HOENN_21_LANE_B_DAILY_COUNT 16
-#define HOENN_21_DAILY_SPARE        (HOENN_21_DAILY_FLAGS_START + 0x20) // 32
+#define HOENN_21_DAILY_SPARE        (HOENN_21_DAILY_FLAGS_START + 0x20) // 32, 2.2's since 2.2-01
 #define HOENN_21_LANE_A_WEEKLY      (HOENN_21_WEEKLY_FLAGS_START + 0x00) // 16
 #define HOENN_21_LANE_A_WEEKLY_COUNT 16
 #define HOENN_21_LANE_B_WEEKLY      (HOENN_21_WEEKLY_FLAGS_START + 0x10) // 16
 #define HOENN_21_LANE_B_WEEKLY_COUNT 16
-#define HOENN_21_WEEKLY_SPARE       (HOENN_21_WEEKLY_FLAGS_START + 0x20) // 32
+#define HOENN_21_WEEKLY_SPARE       (HOENN_21_WEEKLY_FLAGS_START + 0x20) // 32, 2.2's since 2.2-01
 
 // ---- Vars (0x7100-0x713F) -----------------------------------------------
 #define HOENN_21_VARS_SHARED        (HOENN_21_VARS_START + 0x00) //  8
-#define HOENN_21_LANE_A_VARS        (HOENN_21_VARS_START + 0x08) // 24
-#define HOENN_21_LANE_A_VARS_COUNT  24
-#define HOENN_21_LANE_B_VARS        (HOENN_21_VARS_START + 0x20) // 24
-#define HOENN_21_LANE_B_VARS_COUNT  24
-#define HOENN_21_VARS_SPARE         (HOENN_21_VARS_START + 0x38) //  8
+#define HOENN_21_LANE_A_VARS        (HOENN_21_VARS_START + 0x08) // 16 (the next 8 are 2.2 lane A's)
+#define HOENN_21_LANE_A_VARS_COUNT  16
+#define HOENN_21_LANE_B_VARS        (HOENN_21_VARS_START + 0x20) // 16 (the next 8 are 2.2 lane B's)
+#define HOENN_21_LANE_B_VARS_COUNT  16
+#define HOENN_21_VARS_SPARE         (HOENN_21_VARS_START + 0x38) //  8, 2.2's shared since 2.2-01
 #define HOENN_21_VARS_BLOCKS_END    (HOENN_21_VARS_START + HOENN_21_VARS_COUNT)
 
 // ==== Shared (2.1-02 on) ====================================================
