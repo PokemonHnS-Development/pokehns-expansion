@@ -18,224 +18,320 @@
 Items: Full Restore / Full Restore / Hyper Potion
 AI: Basic Trainer
 
-Golem
+Golem @ Life Orb
 Level: 48
+Nature: Brave
+EVs: 128 HP / 252 Atk
 IVs: 28 HP / 28 Atk / 28 Def / 28 SpA / 28 SpD / 28 Spe
 
-Kabutops
+Kabutops @ Sitrus Berry
 Level: 48
+Nature: Adamant
+EVs: 252 Atk / 128 Spe
 IVs: 28 HP / 28 Atk / 28 Def / 28 SpA / 28 SpD / 28 Spe
 
-Omastar
+Omastar @ Hard Stone
 Level: 49
+Nature: Modest
+EVs: 128 HP / 252 SpA
 IVs: 28 HP / 28 Atk / 28 Def / 28 SpA / 28 SpD / 28 Spe
 
-Aerodactyl
+Aerodactyl @ Sharp Beak
 Level: 49
+Nature: Adamant
+EVs: 252 Atk / 128 Spe
 IVs: 28 HP / 28 Atk / 28 Def / 28 SpA / 28 SpD / 28 Spe
 
-Relicanth
+Relicanth @ Mystic Water
 Level: 49
+Nature: Adamant
+EVs: 128 HP / 252 Atk
 IVs: 28 HP / 28 Atk / 28 Def / 28 SpA / 28 SpD / 28 Spe
 
-Probopass @ Sitrus Berry
+Probopass @ Metal Coat
 Level: 50
+Nature: Quiet
+EVs: 128 HP / 252 SpA
 IVs: 28 HP / 28 Atk / 28 Def / 28 SpA / 28 SpD / 28 Spe
 
 === TRAINER_BRAWLY_1 ===
 Items: Full Restore / Full Restore / Hyper Potion
 AI: Basic Trainer
 
-Breloom
+Breloom @ Life Orb
 Level: 48
+Nature: Adamant
+EVs: 252 Atk / 128 Spe
 IVs: 28 HP / 28 Atk / 28 Def / 28 SpA / 28 SpD / 28 Spe
 
-Poliwrath
+Poliwrath @ Sitrus Berry
 Level: 48
+Nature: Adamant
+EVs: 252 Atk / 128 Spe
 IVs: 28 HP / 28 Atk / 28 Def / 28 SpA / 28 SpD / 28 Spe
 
-Machamp
+Machamp @ Black Belt
 Level: 49
+Nature: Adamant
+EVs: 128 HP / 252 Atk
 IVs: 28 HP / 28 Atk / 28 Def / 28 SpA / 28 SpD / 28 Spe
 
-Hitmontop
+Hitmontop @ Leftovers
 Level: 49
+Nature: Adamant
+EVs: 252 Atk / 128 Spe
 IVs: 28 HP / 28 Atk / 28 Def / 28 SpA / 28 SpD / 28 Spe
 
-Medicham
+Medicham @ Twisted Spoon
 Level: 49
+Nature: Hardy
+EVs: 128 Atk / 128 SpA / 126 Spe
 IVs: 28 HP / 28 Atk / 28 Def / 28 SpA / 28 SpD / 28 Spe
 
-Hariyama @ Sitrus Berry
+Hariyama @ Expert Belt
 Level: 50
+Nature: Adamant
+EVs: 128 HP / 252 Atk
 IVs: 28 HP / 28 Atk / 28 Def / 28 SpA / 28 SpD / 28 Spe
 
 === TRAINER_WATTSON_1 ===
 Items: Full Restore / Full Restore / Hyper Potion
 AI: Basic Trainer
 
-Electrode
+Electrode @ Focus Sash
 Level: 48
+Nature: Modest
+EVs: 252 SpA / 128 Spe
 IVs: 28 HP / 28 Atk / 28 Def / 28 SpA / 28 SpD / 28 Spe
 
-Lanturn
+Lanturn @ Sitrus Berry
 Level: 48
+Nature: Modest
+EVs: 128 HP / 252 SpA
 IVs: 28 HP / 28 Atk / 28 Def / 28 SpA / 28 SpD / 28 Spe
 
-Raichu
+Raichu @ Life Orb
 Level: 49
+Nature: Hardy
+EVs: 128 Atk / 128 SpA / 126 Spe
 IVs: 28 HP / 28 Atk / 28 Def / 28 SpA / 28 SpD / 28 Spe
 
-Magnezone
+Magnezone @ Magnet
 Level: 49
+Nature: Modest
+EVs: 128 HP / 252 SpA
 IVs: 28 HP / 28 Atk / 28 Def / 28 SpA / 28 SpD / 28 Spe
 
-Electivire
+Electivire @ Leftovers
 Level: 49
+Nature: Adamant
+EVs: 252 Atk / 128 Spe
 IVs: 28 HP / 28 Atk / 28 Def / 28 SpA / 28 SpD / 28 Spe
 
-Manectric @ Sitrus Berry
+Manectric @ Expert Belt
 Level: 50
+Nature: Modest
+EVs: 252 SpA / 128 Spe
 IVs: 28 HP / 28 Atk / 28 Def / 28 SpA / 28 SpD / 28 Spe
 
 === TRAINER_FLANNERY_1 ===
 Items: Full Restore / Full Restore / Hyper Potion
 AI: Basic Trainer
 
-Ninetales
+Ninetales @ Sitrus Berry
 Level: 48
+Nature: Hardy
+EVs: 128 Atk / 128 SpA / 126 Spe
 IVs: 28 HP / 28 Atk / 28 Def / 28 SpA / 28 SpD / 28 Spe
 
-Magcargo
+Magcargo @ Charcoal
 Level: 48
+Nature: Quiet
+EVs: 128 HP / 252 SpA
 IVs: 28 HP / 28 Atk / 28 Def / 28 SpA / 28 SpD / 28 Spe
 
-Camerupt
+Camerupt @ Life Orb
 Level: 49
+Nature: Hardy
+EVs: 126 HP / 128 Atk / 128 SpA
 IVs: 28 HP / 28 Atk / 28 Def / 28 SpA / 28 SpD / 28 Spe
 
-Houndoom
+Houndoom @ Black Glasses
 Level: 49
+Nature: Modest
+EVs: 252 SpA / 128 Spe
 IVs: 28 HP / 28 Atk / 28 Def / 28 SpA / 28 SpD / 28 Spe
 
-Magmortar
+Magmortar @ Leftovers
 Level: 49
+Nature: Modest
+EVs: 252 SpA / 128 Spe
 IVs: 28 HP / 28 Atk / 28 Def / 28 SpA / 28 SpD / 28 Spe
 
-Torkoal @ Sitrus Berry
+Torkoal @ Expert Belt
 Level: 50
+Nature: Hardy
+EVs: 126 HP / 128 Atk / 128 SpA
 IVs: 28 HP / 28 Atk / 28 Def / 28 SpA / 28 SpD / 28 Spe
 
 === TRAINER_NORMAN_1 ===
 Items: Full Restore / Full Restore / Hyper Potion
 AI: Basic Trainer
 
-Kangaskhan
+Kangaskhan @ Sitrus Berry
 Level: 48
+Nature: Adamant
+EVs: 252 Atk / 128 Spe
 IVs: 28 HP / 28 Atk / 28 Def / 28 SpA / 28 SpD / 28 Spe
 
-Linoone
+Linoone @ Focus Sash
 Level: 48
+Nature: Adamant
+EVs: 252 Atk / 128 Spe
 IVs: 28 HP / 28 Atk / 28 Def / 28 SpA / 28 SpD / 28 Spe
 
-Exploud
+Exploud @ Silk Scarf
 Level: 49
+Nature: Hardy
+EVs: 126 HP / 128 Atk / 128 SpA
 IVs: 28 HP / 28 Atk / 28 Def / 28 SpA / 28 SpD / 28 Spe
 
-Ursaring
+Ursaring @ Life Orb
 Level: 49
+Nature: Adamant
+EVs: 128 HP / 252 Atk
 IVs: 28 HP / 28 Atk / 28 Def / 28 SpA / 28 SpD / 28 Spe
 
-Vigoroth
+Vigoroth @ Leftovers
 Level: 49
+Nature: Adamant
+EVs: 252 Atk / 128 Spe
 IVs: 28 HP / 28 Atk / 28 Def / 28 SpA / 28 SpD / 28 Spe
 
-Slaking @ Sitrus Berry
+Slaking @ Expert Belt
 Level: 50
+Nature: Adamant
+EVs: 252 Atk / 128 Spe
 IVs: 28 HP / 28 Atk / 28 Def / 28 SpA / 28 SpD / 28 Spe
 
 === TRAINER_WINONA_1 ===
 Items: Full Restore / Full Restore / Hyper Potion
 AI: Basic Trainer
 
-Tropius
+Tropius @ Sitrus Berry
 Level: 48
+Nature: Hardy
+EVs: 126 HP / 128 Atk / 128 SpA
 IVs: 28 HP / 28 Atk / 28 Def / 28 SpA / 28 SpD / 28 Spe
 
-Pelipper
+Pelipper @ Mystic Water
 Level: 48
+Nature: Modest
+EVs: 128 HP / 252 SpA
 IVs: 28 HP / 28 Atk / 28 Def / 28 SpA / 28 SpD / 28 Spe
 
-Skarmory
+Skarmory @ Metal Coat
 Level: 49
+Nature: Adamant
+EVs: 252 Atk / 128 Spe
 IVs: 28 HP / 28 Atk / 28 Def / 28 SpA / 28 SpD / 28 Spe
 
-Swellow
+Swellow @ Focus Sash
 Level: 49
+Nature: Hardy
+EVs: 128 Atk / 128 SpA / 126 Spe
 IVs: 28 HP / 28 Atk / 28 Def / 28 SpA / 28 SpD / 28 Spe
 
-Xatu
+Xatu @ Twisted Spoon
 Level: 49
+Nature: Modest
+EVs: 252 SpA / 128 Spe
 IVs: 28 HP / 28 Atk / 28 Def / 28 SpA / 28 SpD / 28 Spe
 
-Altaria @ Sitrus Berry
+Altaria @ Dragon Fang
 Level: 50
+Nature: Hardy
+EVs: 128 Atk / 128 SpA / 126 Spe
 IVs: 28 HP / 28 Atk / 28 Def / 28 SpA / 28 SpD / 28 Spe
 
 === TRAINER_TATE_AND_LIZA_1 ===
 Items: Full Restore / Full Restore / Hyper Potion
 AI: Basic Trainer
 
-Claydol
+Claydol @ Sitrus Berry
 Level: 48
+Nature: Hardy
+EVs: 128 Atk / 128 SpA / 126 Spe
 IVs: 28 HP / 28 Atk / 28 Def / 28 SpA / 28 SpD / 28 Spe
 
-Xatu
+Xatu @ Twisted Spoon
 Level: 48
+Nature: Modest
+EVs: 252 SpA / 128 Spe
 IVs: 28 HP / 28 Atk / 28 Def / 28 SpA / 28 SpD / 28 Spe
 
-Bronzong
+Bronzong @ Metal Coat
 Level: 49
+Nature: Hardy
+EVs: 126 HP / 128 Atk / 128 SpA
 IVs: 28 HP / 28 Atk / 28 Def / 28 SpA / 28 SpD / 28 Spe
 
-Gardevoir
+Gardevoir @ Life Orb
 Level: 49
+Nature: Modest
+EVs: 252 SpA / 128 Spe
 IVs: 28 HP / 28 Atk / 28 Def / 28 SpA / 28 SpD / 28 Spe
 
-Lunatone
+Lunatone @ Hard Stone
 Level: 50
+Nature: Modest
+EVs: 252 SpA / 128 Spe
 IVs: 28 HP / 28 Atk / 28 Def / 28 SpA / 28 SpD / 28 Spe
 
-Solrock @ Sitrus Berry
+Solrock @ Leftovers
 Level: 50
+Nature: Adamant
+EVs: 252 Atk / 128 Spe
 IVs: 28 HP / 28 Atk / 28 Def / 28 SpA / 28 SpD / 28 Spe
 
 === TRAINER_JUAN_1 ===
 Items: Full Restore / Full Restore / Hyper Potion
 AI: Basic Trainer
 
-Whiscash
+Whiscash @ Sitrus Berry
 Level: 48
+Nature: Hardy
+EVs: 126 HP / 128 Atk / 128 SpA
 IVs: 28 HP / 28 Atk / 28 Def / 28 SpA / 28 SpD / 28 Spe
 
-Walrein
+Walrein @ Never-Melt Ice
 Level: 48
+Nature: Hardy
+EVs: 126 HP / 128 Atk / 128 SpA
 IVs: 28 HP / 28 Atk / 28 Def / 28 SpA / 28 SpD / 28 Spe
 
-Crawdaunt
+Crawdaunt @ Life Orb
 Level: 49
+Nature: Adamant
+EVs: 128 HP / 252 Atk
 IVs: 28 HP / 28 Atk / 28 Def / 28 SpA / 28 SpD / 28 Spe
 
-Ludicolo
+Ludicolo @ Mystic Water
 Level: 49
+Nature: Modest
+EVs: 252 SpA / 128 Spe
 IVs: 28 HP / 28 Atk / 28 Def / 28 SpA / 28 SpD / 28 Spe
 
-Milotic
+Milotic @ Leftovers
 Level: 49
+Nature: Modest
+EVs: 252 SpA / 128 Spe
 IVs: 28 HP / 28 Atk / 28 Def / 28 SpA / 28 SpD / 28 Spe
 
-Kingdra @ Sitrus Berry
+Kingdra @ Dragon Fang
 Level: 50
+Nature: Hardy
+EVs: 128 Atk / 128 SpA / 126 Spe
 IVs: 28 HP / 28 Atk / 28 Def / 28 SpA / 28 SpD / 28 Spe
 
 === TRAINER_JOSH ===
@@ -1004,28 +1100,40 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 Items: Full Restore / Full Restore / Full Restore
 AI: Smart Trainer
 
-Mightyena
+Mightyena @ Sitrus Berry
 Level: 76
+Nature: Adamant
+EVs: 252 Atk / 128 Spe
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 
-Shiftry
+Shiftry @ Life Orb
 Level: 76
+Nature: Hardy
+EVs: 128 Atk / 128 SpA / 126 Spe
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 
-Cacturne
+Cacturne @ Miracle Seed
 Level: 77
+Nature: Hardy
+EVs: 126 HP / 128 Atk / 128 SpA
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 
-Crawdaunt
+Crawdaunt @ Mystic Water
 Level: 77
+Nature: Adamant
+EVs: 128 HP / 252 Atk
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 
-Sharpedo
+Sharpedo @ Black Glasses
 Level: 77
+Nature: Adamant
+EVs: 252 Atk / 128 Spe
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 
-Absol @ Scope Lens
+Absol @ Leftovers
 Level: 78
+Nature: Adamant
+EVs: 252 Atk / 128 Spe
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 
 
@@ -1033,28 +1141,40 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 Items: Full Restore / Full Restore / Full Restore
 AI: Smart Trainer
 
-Banette
+Banette @ Life Orb
 Level: 77
+Nature: Adamant
+EVs: 128 HP / 252 Atk
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 
-Sableye
+Sableye @ Sitrus Berry
 Level: 77
+Nature: Hardy
+EVs: 126 HP / 128 Atk / 128 SpA
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 
-Mismagius
+Mismagius @ Spell Tag
 Level: 78
+Nature: Modest
+EVs: 252 SpA / 128 Spe
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 
-Spiritomb
+Spiritomb @ Black Glasses
 Level: 78
+Nature: Hardy
+EVs: 126 HP / 128 Atk / 128 SpA
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 
-Froslass
+Froslass @ Focus Sash
 Level: 78
+Nature: Hardy
+EVs: 128 Atk / 128 SpA / 126 Spe
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 
 Dusknoir @ Leftovers
 Level: 79
+Nature: Brave
+EVs: 128 HP / 252 Atk
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 
 
@@ -1062,28 +1182,40 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 Items: Full Restore / Full Restore / Full Restore
 AI: Smart Trainer
 
-Glalie
+Glalie @ Sitrus Berry
 Level: 78
+Nature: Hardy
+EVs: 128 Atk / 128 SpA / 126 Spe
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 
-Froslass
+Froslass @ Focus Sash
 Level: 78
+Nature: Hardy
+EVs: 128 Atk / 128 SpA / 126 Spe
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 
-Abomasnow
+Abomasnow @ Miracle Seed
 Level: 79
+Nature: Hardy
+EVs: 126 HP / 128 Atk / 128 SpA
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 
-Weavile
+Weavile @ Life Orb
 Level: 79
+Nature: Adamant
+EVs: 252 Atk / 128 Spe
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 
-Mamoswine
+Mamoswine @ Never-Melt Ice
 Level: 79
+Nature: Adamant
+EVs: 252 Atk / 128 Spe
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 
-Walrein @ Sitrus Berry
+Walrein @ Mystic Water
 Level: 80
+Nature: Hardy
+EVs: 126 HP / 128 Atk / 128 SpA
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 
 
@@ -1091,28 +1223,40 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 Items: Full Restore / Full Restore / Full Restore
 AI: Smart Trainer
 
-Altaria
+Altaria @ Sitrus Berry
 Level: 79
+Nature: Hardy
+EVs: 128 Atk / 128 SpA / 126 Spe
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 
-Flygon
+Flygon @ Life Orb
 Level: 79
+Nature: Adamant
+EVs: 252 Atk / 128 Spe
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 
-Kingdra
+Kingdra @ Mystic Water
 Level: 80
+Nature: Hardy
+EVs: 128 Atk / 128 SpA / 126 Spe
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 
-Garchomp
+Garchomp @ Dragon Fang
 Level: 80
+Nature: Adamant
+EVs: 252 Atk / 128 Spe
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 
-Dragonite
+Dragonite @ Sharp Beak
 Level: 80
+Nature: Adamant
+EVs: 252 Atk / 128 Spe
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 
 Salamence @ Lum Berry
 Level: 81
+Nature: Adamant
+EVs: 252 Atk / 128 Spe
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 
 
@@ -1120,28 +1264,40 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 Items: Full Restore / Full Restore / Full Restore
 AI: Smart Trainer
 
-Wailord
+Wailord @ Sitrus Berry
 Level: 80
+Nature: Hardy
+EVs: 126 HP / 128 Atk / 128 SpA
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 
-Tentacruel
+Tentacruel @ Mystic Water
 Level: 80
+Nature: Hardy
+EVs: 128 Atk / 128 SpA / 126 Spe
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 
-Ludicolo
+Ludicolo @ Miracle Seed
 Level: 81
+Nature: Modest
+EVs: 252 SpA / 128 Spe
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 
-Whiscash
+Whiscash @ Soft Sand
 Level: 81
+Nature: Hardy
+EVs: 126 HP / 128 Atk / 128 SpA
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 
-Gyarados
+Gyarados @ Life Orb
 Level: 82
+Nature: Adamant
+EVs: 252 Atk / 128 Spe
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 
 Milotic @ Leftovers
 Level: 84
+Nature: Modest
+EVs: 252 SpA / 128 Spe
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 
 === TRAINER_MATT ===
@@ -1208,56 +1364,80 @@ IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
 Items: Full Restore / Full Restore / Full Restore
 AI: Smart Trainer
 
-Mightyena
+Mightyena @ Sitrus Berry
 Level: 80
+Nature: Adamant
+EVs: 252 Atk / 128 Spe
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 
-Crobat
+Crobat @ Poison Barb
 Level: 80
+Nature: Adamant
+EVs: 252 Atk / 128 Spe
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 
-Tentacruel
+Tentacruel @ Mystic Water
 Level: 81
+Nature: Hardy
+EVs: 128 Atk / 128 SpA / 126 Spe
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 
-Wailord
+Wailord @ Leftovers
 Level: 81
+Nature: Hardy
+EVs: 126 HP / 128 Atk / 128 SpA
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 
-Kingdra
+Kingdra @ Dragon Fang
 Level: 81
+Nature: Hardy
+EVs: 128 Atk / 128 SpA / 126 Spe
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 
 Sharpedo @ Life Orb
 Level: 82
+Nature: Adamant
+EVs: 252 Atk / 128 Spe
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 
 === TRAINER_MAXIE_MT_CHIMNEY ===
 Items: Full Restore / Full Restore / Full Restore
 AI: Smart Trainer
 
-Mightyena
+Mightyena @ Sitrus Berry
 Level: 80
+Nature: Adamant
+EVs: 252 Atk / 128 Spe
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 
-Crobat
+Crobat @ Poison Barb
 Level: 80
+Nature: Adamant
+EVs: 252 Atk / 128 Spe
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 
-Weezing
+Weezing @ Leftovers
 Level: 81
+Nature: Hardy
+EVs: 126 HP / 128 Atk / 128 SpA
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 
-Torkoal
+Torkoal @ Charcoal
 Level: 81
+Nature: Hardy
+EVs: 126 HP / 128 Atk / 128 SpA
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 
-Donphan
+Donphan @ Life Orb
 Level: 81
+Nature: Adamant
+EVs: 128 HP / 252 Atk
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 
-Camerupt @ Life Orb
+Camerupt @ Soft Sand
 Level: 82
+Nature: Hardy
+EVs: 126 HP / 128 Atk / 128 SpA
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 
 === TRAINER_MAXIE_MOSSDEEP ===
@@ -1268,14 +1448,20 @@ Double Battle: Yes
 Torkoal @ Heat Rock
 Ability: Drought
 Level: 85
+Nature: Hardy
+EVs: 126 HP / 128 Atk / 128 SpA
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 
-Mightyena
+Mightyena @ Sitrus Berry
 Level: 85
+Nature: Adamant
+EVs: 252 Atk / 128 Spe
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 
 Camerupt @ Life Orb
 Level: 86
+Nature: Hardy
+EVs: 126 HP / 128 Atk / 128 SpA
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 
 === TRAINER_SHELLY_SEAFLOOR_CAVERN ===
@@ -1290,48 +1476,54 @@ Double Battle: Yes
 Pelipper @ Damp Rock
 Ability: Drizzle
 Level: 85
+Nature: Modest
+EVs: 128 HP / 252 SpA
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 
-Crobat
+Crobat @ Sitrus Berry
 Level: 85
+Nature: Adamant
+EVs: 252 Atk / 128 Spe
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 
 Sharpedo @ Life Orb
 Level: 86
+Nature: Adamant
+EVs: 252 Atk / 128 Spe
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 
 === TRAINER_BRENDAN_LILYCOVE_MUDKIP ===
-Items: Full Restore / Full Restore
+Items: Full Restore
 AI: Smart Trainer
 Double Battle: Yes
 
 Sceptile @ Life Orb
 Ability: Overgrow
-Level: 87
-Nature: Timid
-EVs: 4 HP / 252 SpA / 252 Spe
+Level: 84
+Nature: Modest
+EVs: 252 SpA / 128 Spe
 IVs: 31 HP / 0 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Leaf Storm
 - Dragon Pulse
 - Focus Blast
 - Protect
 
-Manectric @ Life Orb
+Manectric @ Focus Sash
 Ability: Lightning Rod
-Level: 85
-Nature: Timid
-EVs: 4 HP / 252 SpA / 252 Spe
+Level: 82
+Nature: Modest
+EVs: 252 SpA / 128 Spe
 IVs: 31 HP / 0 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Thunderbolt
 - Flamethrower
 - Snarl
 - Protect
 
-Absol @ Scope Lens
+Absol @ Choice Band
 Ability: Super Luck
-Level: 85
-Nature: Jolly
-EVs: 4 HP / 252 Atk / 252 Spe
+Level: 82
+Nature: Adamant
+EVs: 252 Atk / 128 Spe
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Night Slash
 - Psycho Cut
@@ -1339,15 +1531,15 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Sucker Punch
 
 === TRAINER_MAY_LILYCOVE_MUDKIP ===
-Items: Full Restore / Full Restore
+Items: Full Restore
 AI: Smart Trainer
 Double Battle: Yes
 
 Blaziken @ Life Orb
 Ability: Speed Boost
-Level: 87
+Level: 84
 Nature: Adamant
-EVs: 4 HP / 252 Atk / 252 Spe
+EVs: 252 Atk / 128 Spe
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Flare Blitz
 - Close Combat
@@ -1356,20 +1548,20 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 
 Glaceon @ Choice Specs
 Ability: Ice Body
-Level: 85
+Level: 82
 Nature: Modest
-EVs: 4 HP / 252 SpA / 252 Spe
+EVs: 128 HP / 252 SpA
 IVs: 31 HP / 0 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Blizzard
 - Ice Beam
 - Shadow Ball
 - Hyper Voice
 
-Blastoise @ White Herb
+Blastoise @ Lum Berry
 Ability: Torrent
-Level: 85
+Level: 82
 Nature: Modest
-EVs: 4 HP / 252 SpA / 252 Spe
+EVs: 252 SpA / 128 Spe
 IVs: 31 HP / 0 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Shell Smash
 - Hydro Pump
@@ -1472,6 +1664,8 @@ AI: Smart Trainer
 
 Swellow @ Flame Orb
 Level: 70
+Nature: Adamant
+EVs: 252 Atk / 128 Spe
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Facade
 - Brave Bird
@@ -1480,6 +1674,8 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 
 Starmie @ Life Orb
 Level: 70
+Nature: Modest
+EVs: 252 SpA / 128 Spe
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Surf
 - Thunderbolt
@@ -1488,6 +1684,8 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 
 Roserade @ Black Sludge
 Level: 70
+Nature: Modest
+EVs: 252 SpA / 128 Spe
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Sludge Bomb
 - Energy Ball
@@ -1496,22 +1694,28 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 
 Lanturn @ Leftovers
 Level: 71
+Nature: Modest
+EVs: 128 HP / 252 SpA
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Scald
 - Discharge
 - Ice Beam
 - Confuse Ray
 
-Ninetales @ Charcoal
+Ninetales @ Sitrus Berry
 Level: 71
+Nature: Modest
+EVs: 252 SpA / 128 Spe
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Flamethrower
 - Solar Beam
 - Will-O-Wisp
 - Extrasensory
 
-Manectric @ Magnet
+Manectric @ Focus Sash
 Level: 72
+Nature: Modest
+EVs: 252 SpA / 128 Spe
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Thunderbolt
 - Overheat
@@ -1524,22 +1728,28 @@ AI: Smart Trainer
 
 Manectric @ Life Orb
 Level: 70
+Nature: Modest
+EVs: 252 SpA / 128 Spe
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Thunderbolt
 - Flamethrower
 - Volt Switch
 - Ice Fang
 
-Crobat @ Sharp Beak
+Crobat @ Black Sludge
 Level: 70
+Nature: Adamant
+EVs: 252 Atk / 128 Spe
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Brave Bird
 - Cross Poison
 - U-turn
 - Roost
 
-Houndoom @ Life Orb
+Houndoom @ Lum Berry
 Level: 70
+Nature: Modest
+EVs: 252 SpA / 128 Spe
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Fire Blast
 - Dark Pulse
@@ -1548,14 +1758,18 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 
 Tangrowth @ Leftovers
 Level: 71
+Nature: Modest
+EVs: 128 HP / 252 SpA
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Giga Drain
 - Earthquake
 - Sleep Powder
 - Ancient Power
 
-Quagsire @ Leftovers
+Quagsire @ Sitrus Berry
 Level: 71
+Nature: Brave
+EVs: 128 HP / 252 Atk
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Earthquake
 - Waterfall
@@ -1564,6 +1778,8 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 
 Electivire @ Expert Belt
 Level: 72
+Nature: Adamant
+EVs: 252 Atk / 128 Spe
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Wild Charge
 - Ice Punch
@@ -1574,8 +1790,10 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 Items: Full Restore / Full Restore
 AI: Smart Trainer
 
-Manectric @ Magnet
+Manectric @ Focus Sash
 Level: 70
+Nature: Modest
+EVs: 252 SpA / 128 Spe
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Thunderbolt
 - Flamethrower
@@ -1584,14 +1802,18 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 
 Breloom @ Life Orb
 Level: 70
+Nature: Adamant
+EVs: 252 Atk / 128 Spe
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Spore
 - Seed Bomb
 - Mach Punch
 - Rock Tomb
 
-Weavile @ Never-Melt Ice
+Weavile @ Choice Band
 Level: 70
+Nature: Adamant
+EVs: 252 Atk / 128 Spe
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Icicle Crash
 - Knock Off
@@ -1600,22 +1822,28 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 
 Swampert @ Leftovers
 Level: 71
+Nature: Adamant
+EVs: 128 HP / 252 Atk
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Earthquake
 - Waterfall
 - Ice Punch
 - Stealth Rock
 
-Gliscor @ Leftovers
+Gliscor @ Sitrus Berry
 Level: 71
+Nature: Adamant
+EVs: 252 Atk / 128 Spe
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Earthquake
 - Knock Off
 - Roost
 - Swords Dance
 
-Shiftry @ Life Orb
+Shiftry @ Expert Belt
 Level: 72
+Nature: Modest
+EVs: 252 SpA / 128 Spe
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Leaf Storm
 - Dark Pulse
@@ -1628,6 +1856,8 @@ AI: Smart Trainer
 
 Swellow @ Flame Orb
 Level: 70
+Nature: Adamant
+EVs: 252 Atk / 128 Spe
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Facade
 - Brave Bird
@@ -1636,6 +1866,8 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 
 Wailord @ Leftovers
 Level: 70
+Nature: Modest
+EVs: 128 HP / 252 SpA
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Water Spout
 - Surf
@@ -1644,30 +1876,38 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 
 Magnezone @ Choice Specs
 Level: 70
+Nature: Modest
+EVs: 128 HP / 252 SpA
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Thunderbolt
 - Flash Cannon
 - Volt Switch
 - Tri Attack
 
-Shiftry @ Miracle Seed
+Shiftry @ Life Orb
 Level: 71
+Nature: Adamant
+EVs: 252 Atk / 128 Spe
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Leaf Blade
 - Sucker Punch
 - Fake Out
 - Swords Dance
 
-Armaldo @ Leftovers
+Armaldo @ Choice Band
 Level: 71
+Nature: Brave
+EVs: 128 HP / 252 Atk
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Stone Edge
 - X-Scissor
 - Earthquake
 - Rapid Spin
 
-Flygon @ Choice Band
+Flygon @ Expert Belt
 Level: 72
+Nature: Adamant
+EVs: 252 Atk / 128 Spe
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Outrage
 - Earthquake
@@ -1680,14 +1920,18 @@ AI: Smart Trainer
 
 Poliwrath @ Leftovers
 Level: 70
+Nature: Adamant
+EVs: 252 Atk / 128 Spe
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Waterfall
 - Close Combat
 - Ice Punch
 - Bulk Up
 
-Hitmontop @ Leftovers
+Hitmontop @ Expert Belt
 Level: 70
+Nature: Adamant
+EVs: 252 Atk / 128 Spe
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Close Combat
 - Stone Edge
@@ -1696,30 +1940,38 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 
 Ursaring @ Toxic Orb
 Level: 70
+Nature: Adamant
+EVs: 128 HP / 252 Atk
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Facade
 - Close Combat
 - Crunch
 - Swords Dance
 
-Steelix @ Leftovers
+Steelix @ Sitrus Berry
 Level: 71
+Nature: Impish
+EVs: 252 HP / 128 Def
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Earthquake
 - Iron Tail
 - Stealth Rock
 - Roar
 
-Exeggutor @ Sitrus Berry
+Exeggutor @ Rocky Helmet
 Level: 71
+Nature: Modest
+EVs: 128 HP / 252 SpA
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Psychic
 - Giga Drain
 - Sleep Powder
 - Leech Seed
 
-Machamp @ Expert Belt
+Machamp @ Choice Band
 Level: 72
+Nature: Adamant
+EVs: 128 HP / 252 Atk
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Dynamic Punch
 - Stone Edge
@@ -1730,16 +1982,20 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 Items: Full Restore / Full Restore
 AI: Smart Trainer
 
-Manectric @ Magnet
+Manectric @ Expert Belt
 Level: 70
+Nature: Modest
+EVs: 252 SpA / 128 Spe
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Thunderbolt
 - Overheat
 - Signal Beam
 - Volt Switch
 
-Machamp @ Black Belt
+Machamp @ Choice Band
 Level: 70
+Nature: Adamant
+EVs: 128 HP / 252 Atk
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Cross Chop
 - Knock Off
@@ -1748,14 +2004,18 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 
 Lapras @ Leftovers
 Level: 70
+Nature: Modest
+EVs: 128 HP / 252 SpA
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Surf
 - Ice Beam
 - Thunderbolt
 - Confuse Ray
 
-Skarmory @ Leftovers
+Skarmory @ Sitrus Berry
 Level: 71
+Nature: Impish
+EVs: 252 HP / 128 Def
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Brave Bird
 - Steel Wing
@@ -1764,6 +2024,8 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 
 Gengar @ Life Orb
 Level: 71
+Nature: Modest
+EVs: 252 SpA / 128 Spe
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Shadow Ball
 - Sludge Bomb
@@ -1772,6 +2034,8 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 
 Heracross @ Choice Scarf
 Level: 72
+Nature: Adamant
+EVs: 252 Atk / 128 Spe
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Megahorn
 - Close Combat
@@ -1782,24 +2046,30 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 Items: Full Restore / Full Restore
 AI: Smart Trainer
 
-Linoone @ Silk Scarf
+Linoone @ Life Orb
 Level: 70
+Nature: Adamant
+EVs: 252 Atk / 128 Spe
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Extreme Speed
 - Belly Drum
 - Seed Bomb
 - Shadow Claw
 
-Manectric @ Magnet
+Manectric @ Focus Sash
 Level: 70
+Nature: Modest
+EVs: 252 SpA / 128 Spe
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Thunderbolt
 - Flamethrower
 - Volt Switch
 - Thunder Wave
 
-Sceptile @ Life Orb
+Sceptile @ Expert Belt
 Level: 70
+Nature: Modest
+EVs: 252 SpA / 128 Spe
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Leaf Storm
 - Focus Blast
@@ -1808,22 +2078,28 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 
 Altaria @ Leftovers
 Level: 71
+Nature: Adamant
+EVs: 252 Atk / 128 Spe
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Dragon Claw
 - Fire Blast
 - Roost
 - Dragon Dance
 
-Blaziken @ Life Orb
+Blaziken @ Lum Berry
 Level: 71
+Nature: Adamant
+EVs: 252 Atk / 128 Spe
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Flare Blitz
 - Close Combat
 - Thunder Punch
 - Swords Dance
 
-Milotic @ Leftovers
+Milotic @ Sitrus Berry
 Level: 72
+Nature: Calm
+EVs: 252 HP / 128 SpD
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Surf
 - Ice Beam
@@ -1834,8 +2110,10 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 Items: Full Restore / Full Restore
 AI: Smart Trainer
 
-Shiftry @ Miracle Seed
+Shiftry @ Life Orb
 Level: 70
+Nature: Adamant
+EVs: 252 Atk / 128 Spe
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Leaf Blade
 - Night Slash
@@ -1844,38 +2122,48 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 
 Probopass @ Leftovers
 Level: 70
+Nature: Quiet
+EVs: 128 HP / 252 SpA
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Power Gem
 - Earth Power
 - Flash Cannon
 - Thunder Wave
 
-Sharpedo @ Life Orb
+Sharpedo @ Choice Band
 Level: 70
+Nature: Adamant
+EVs: 252 Atk / 128 Spe
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Crunch
 - Waterfall
 - Ice Fang
 - Aqua Jet
 
-Camerupt @ Charcoal
+Camerupt @ Sitrus Berry
 Level: 71
+Nature: Quiet
+EVs: 128 HP / 252 SpA
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Eruption
 - Earth Power
 - Fire Blast
 - Yawn
 
-Walrein @ Leftovers
+Walrein @ Mystic Water
 Level: 71
+Nature: Modest
+EVs: 128 HP / 252 SpA
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Surf
 - Ice Beam
 - Body Slam
 - Yawn
 
-Aggron @ Choice Band
+Aggron @ Assault Vest
 Level: 72
+Nature: Adamant
+EVs: 128 HP / 252 Atk
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Head Smash
 - Iron Head
@@ -1888,6 +2176,8 @@ AI: Smart Trainer
 
 Swellow @ Choice Band
 Level: 70
+Nature: Adamant
+EVs: 252 Atk / 128 Spe
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Brave Bird
 - Facade
@@ -1896,14 +2186,18 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 
 Cradily @ Leftovers
 Level: 70
+Nature: Careful
+EVs: 252 HP / 128 SpD
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Giga Drain
 - Rock Slide
 - Recover
 - Toxic
 
-Kangaskhan @ Silk Scarf
+Kangaskhan @ Expert Belt
 Level: 70
+Nature: Adamant
+EVs: 252 Atk / 128 Spe
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Return
 - Earthquake
@@ -1912,6 +2206,8 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 
 Torkoal @ Heat Rock
 Level: 71
+Nature: Quiet
+EVs: 128 HP / 252 SpA
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Eruption
 - Earth Power
@@ -1920,6 +2216,8 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 
 Zangoose @ Toxic Orb
 Level: 71
+Nature: Adamant
+EVs: 252 Atk / 128 Spe
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Facade
 - Close Combat
@@ -1928,6 +2226,8 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 
 Breloom @ Life Orb
 Level: 72
+Nature: Adamant
+EVs: 252 Atk / 128 Spe
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Spore
 - Seed Bomb
@@ -1940,6 +2240,8 @@ AI: Smart Trainer
 
 Lanturn @ Leftovers
 Level: 70
+Nature: Modest
+EVs: 128 HP / 252 SpA
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Surf
 - Thunderbolt
@@ -1948,30 +2250,38 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 
 Starmie @ Life Orb
 Level: 70
+Nature: Modest
+EVs: 252 SpA / 128 Spe
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Hydro Pump
 - Thunderbolt
 - Ice Beam
 - Recover
 
-Mamoswine @ Never-Melt Ice
+Mamoswine @ Choice Band
 Level: 70
+Nature: Adamant
+EVs: 252 Atk / 128 Spe
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Earthquake
 - Icicle Crash
 - Ice Shard
 - Stone Edge
 
-Scizor @ Metal Coat
+Scizor @ Lum Berry
 Level: 71
+Nature: Adamant
+EVs: 128 HP / 252 Atk
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Bullet Punch
 - X-Scissor
 - Superpower
 - Swords Dance
 
-Slowking @ Leftovers
+Slowking @ Sitrus Berry
 Level: 71
+Nature: Calm
+EVs: 252 HP / 128 SpD
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Surf
 - Psychic
@@ -1980,6 +2290,8 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 
 Hariyama @ Flame Orb
 Level: 72
+Nature: Adamant
+EVs: 128 HP / 252 Atk
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Close Combat
 - Facade
@@ -1992,6 +2304,8 @@ AI: Smart Trainer
 
 Altaria @ Leftovers
 Level: 70
+Nature: Adamant
+EVs: 252 Atk / 128 Spe
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Dragon Claw
 - Fire Blast
@@ -2000,6 +2314,8 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 
 Kingdra @ Life Orb
 Level: 70
+Nature: Modest
+EVs: 252 SpA / 128 Spe
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Draco Meteor
 - Surf
@@ -2008,30 +2324,38 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 
 Dragonite @ Choice Band
 Level: 70
+Nature: Adamant
+EVs: 252 Atk / 128 Spe
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Outrage
 - Extreme Speed
 - Earthquake
 - Fire Punch
 
-Aerodactyl @ Life Orb
+Aerodactyl @ Expert Belt
 Level: 71
+Nature: Adamant
+EVs: 252 Atk / 128 Spe
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Stone Edge
 - Earthquake
 - Crunch
 - Aerial Ace
 
-Charizard @ Charcoal
+Charizard @ Sitrus Berry
 Level: 71
+Nature: Adamant
+EVs: 252 Atk / 128 Spe
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Flamethrower
 - Air Slash
 - Dragon Pulse
 - Focus Blast
 
-Salamence @ Life Orb
+Salamence @ Lum Berry
 Level: 72
+Nature: Adamant
+EVs: 252 Atk / 128 Spe
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Dragon Dance
 - Outrage
@@ -2044,22 +2368,28 @@ AI: Smart Trainer
 
 Dusknoir @ Leftovers
 Level: 70
+Nature: Brave
+EVs: 128 HP / 252 Atk
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Shadow Sneak
 - Ice Punch
 - Earthquake
 - Will-O-Wisp
 
-Rhyperior @ Leftovers
+Rhyperior @ Choice Band
 Level: 70
+Nature: Brave
+EVs: 128 HP / 252 Atk
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Earthquake
 - Stone Edge
 - Megahorn
 - Ice Punch
 
-Vaporeon @ Leftovers
+Vaporeon @ Sitrus Berry
 Level: 70
+Nature: Modest
+EVs: 128 HP / 252 SpA
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Surf
 - Ice Beam
@@ -2068,22 +2398,28 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 
 Jolteon @ Life Orb
 Level: 71
+Nature: Modest
+EVs: 252 SpA / 128 Spe
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Thunderbolt
 - Shadow Ball
 - Volt Switch
 - Baton Pass
 
-Honchkrow @ Life Orb
+Honchkrow @ Expert Belt
 Level: 71
+Nature: Adamant
+EVs: 252 Atk / 128 Spe
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Brave Bird
 - Sucker Punch
 - Night Slash
 - Heat Wave
 
-Slaking @ Choice Band
+Slaking @ Silk Scarf
 Level: 72
+Nature: Adamant
+EVs: 252 Atk / 128 Spe
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Return
 - Earthquake
@@ -2096,6 +2432,8 @@ AI: Smart Trainer
 
 Exploud @ Choice Specs
 Level: 70
+Nature: Modest
+EVs: 128 HP / 252 SpA
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Hyper Voice
 - Fire Blast
@@ -2104,6 +2442,8 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 
 Togekiss @ Leftovers
 Level: 70
+Nature: Modest
+EVs: 252 SpA / 128 Spe
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Air Slash
 - Aura Sphere
@@ -2112,14 +2452,18 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 
 Ludicolo @ Life Orb
 Level: 70
+Nature: Modest
+EVs: 252 SpA / 128 Spe
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Surf
 - Giga Drain
 - Ice Beam
 - Rain Dance
 
-Mismagius @ Life Orb
+Mismagius @ Lum Berry
 Level: 71
+Nature: Modest
+EVs: 252 SpA / 128 Spe
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Shadow Ball
 - Thunderbolt
@@ -2128,14 +2472,18 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 
 Medicham @ Choice Band
 Level: 71
+Nature: Adamant
+EVs: 252 Atk / 128 Spe
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - High Jump Kick
 - Zen Headbutt
 - Ice Punch
 - Bullet Punch
 
-Gardevoir @ Choice Specs
+Gardevoir @ Expert Belt
 Level: 72
+Nature: Modest
+EVs: 252 SpA / 128 Spe
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Psychic
 - Moonblast
@@ -2148,6 +2496,8 @@ AI: Smart Trainer
 
 Dodrio @ Choice Band
 Level: 70
+Nature: Adamant
+EVs: 252 Atk / 128 Spe
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Brave Bird
 - Return
@@ -2156,6 +2506,8 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 
 Electrode @ Light Clay
 Level: 70
+Nature: Modest
+EVs: 252 SpA / 128 Spe
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Reflect
 - Light Screen
@@ -2164,6 +2516,8 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 
 Venusaur @ Black Sludge
 Level: 70
+Nature: Modest
+EVs: 252 SpA / 128 Spe
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Giga Drain
 - Sludge Bomb
@@ -2172,6 +2526,8 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 
 Magmortar @ Life Orb
 Level: 71
+Nature: Modest
+EVs: 252 SpA / 128 Spe
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Fire Blast
 - Thunderbolt
@@ -2180,14 +2536,18 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 
 Snorlax @ Leftovers
 Level: 71
+Nature: Brave
+EVs: 128 HP / 252 Atk
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Body Slam
 - Earthquake
 - Crunch
 - Curse
 
-Alakazam @ Life Orb
+Alakazam @ Choice Specs
 Level: 72
+Nature: Modest
+EVs: 252 SpA / 128 Spe
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Psychic
 - Shadow Ball
@@ -2200,6 +2560,8 @@ AI: Smart Trainer
 
 Swellow @ Choice Scarf
 Level: 70
+Nature: Adamant
+EVs: 252 Atk / 128 Spe
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Brave Bird
 - Facade
@@ -2208,6 +2570,8 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 
 Mawile @ Choice Band
 Level: 70
+Nature: Adamant
+EVs: 128 HP / 252 Atk
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Iron Head
 - Sucker Punch
@@ -2216,14 +2580,18 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 
 Bronzong @ Leftovers
 Level: 70
+Nature: Impish
+EVs: 252 HP / 128 Def
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Gyro Ball
 - Earthquake
 - Stealth Rock
 - Hypnosis
 
-Glalie @ Never-Melt Ice
+Glalie @ Expert Belt
 Level: 71
+Nature: Adamant
+EVs: 252 Atk / 128 Spe
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Ice Fang
 - Earthquake
@@ -2232,14 +2600,18 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 
 Crawdaunt @ Life Orb
 Level: 71
+Nature: Adamant
+EVs: 128 HP / 252 Atk
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Crabhammer
 - Knock Off
 - Aqua Jet
 - Swords Dance
 
-Absol @ Life Orb
+Absol @ Sitrus Berry
 Level: 72
+Nature: Adamant
+EVs: 252 Atk / 128 Spe
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Night Slash
 - Psycho Cut

@@ -756,13 +756,13 @@ HoennSeek_EventScript_AbsolCliff::
 	closemessage
 	delay 20
 	playse SE_THUNDER
-	fadescreen FADE_TO_WHITE
+	fadescreenswapbuffers FADE_TO_WHITE
 	removeobject LOCALID_HOENN_ABSOL_CLIFF
 	setflag FLAG_HOENN_HIDE_ABSOL_CLIFF
 	specialvar VAR_RESULT, HoennWakeAbsol
 	setflag FLAG_HOENN_ABSOL_WOKEN
 	delay 8
-	fadescreen FADE_FROM_WHITE
+	fadescreenswapbuffers FADE_FROM_WHITE
 	msgbox HoennSeek_Text_AbsolGone, MSGBOX_DEFAULT
 	releaseall
 	end
@@ -1441,13 +1441,13 @@ HoennSeek_EventScript_MetangFuse::
 	applymovement LOCALID_HOENN_METANG_2, HoennSeek_Movement_MetangLeft
 	waitmovement 0
 	playse SE_M_REFLECT
-	fadescreen FADE_TO_WHITE
+	fadescreenswapbuffers FADE_TO_WHITE
 	removeobject LOCALID_HOENN_METANG_1
 	removeobject LOCALID_HOENN_METANG_2
 	clearflag FLAG_HOENN_HIDE_METAGROSS
 	addobject LOCALID_HOENN_METAGROSS
 	delay 30
-	fadescreen FADE_FROM_WHITE
+	fadescreenswapbuffers FADE_FROM_WHITE
 	playmoncry SPECIES_METAGROSS, CRY_MODE_ENCOUNTER
 	msgbox HoennSeek_Text_MetagrossFused, MSGBOX_DEFAULT
 	waitmoncry
@@ -2061,11 +2061,11 @@ HoennSeek_EventScript_GlassWorkerSand:
 HoennSeek_EventScript_GlassChimeFuse:
 	msgbox HoennSeek_Text_GlassChimeOffer, MSGBOX_DEFAULT
 	closemessage
-	fadescreen FADE_TO_BLACK
+	fadescreenswapbuffers FADE_TO_BLACK
 	playse SE_M_FLAMETHROWER
 	waitse
 	delay 30
-	fadescreen FADE_FROM_BLACK
+	fadescreenswapbuffers FADE_FROM_BLACK
 	removeitem ITEM_SINGING_SAND
 	giveitem ITEM_SAND_CHIME
 	setflag FLAG_HOENN_GOT_SAND_CHIME

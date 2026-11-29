@@ -74,6 +74,23 @@
 
 // ---- 2.1-35 (the sweep): shared flags ------------------------------------
 #define FLAG_HOENN_MET_WEEKEND_LEADER  (HOENN_21_FLAGS_SHARED + 0x00) // talked to a gym leader at a weekend spot (journal LEADER_WEEKENDS)
+// The strength mediums (after the full playtest, Nov 29): SERA in SAFFRON, SOLA in
+// MOSSDEEP move or clear a Pokémon's effort values. src/hoenn_ev_editor.c.
+#define FLAG_HOENN_MET_SERA            (HOENN_21_FLAGS_SHARED + 0x01) // SERA's introduction was given
+#define FLAG_HOENN_MET_SOLA            (HOENN_21_FLAGS_SHARED + 0x02) // SOLA's introduction was given
+#define FLAG_HOENN_CALL_MEDIUMS        (HOENN_21_FLAGS_SHARED + 0x03) // ETHAN or LYRA's call about SERA rang
+#define FLAG_HOENN_TUTOR_EGG           (HOENN_21_FLAGS_SHARED + 0x04) // MAVIS's screen is open on egg moves (cleared on every way out)
+#define FLAG_HOENN_TUTOR_EVENT         (HOENN_21_FLAGS_SHARED + 0x05) // MAVIS's screen is open on event moves (cleared on every way out)
+#define FLAG_HOENN_MET_MAVIS           (HOENN_21_FLAGS_SHARED + 0x06) // MAVIS's introduction was given
+#define FLAG_HOENN_CALL_MAVIS          (HOENN_21_FLAGS_SHARED + 0x07) // ETHAN or LYRA's call about MAVIS rang
+#define HOENN_EV_NONE       0 // HoennEvTrainingState / HoennEvStatState
+#define HOENN_EV_SOME       1
+#define HOENN_EV_FULL       2
+#define HOENN_EV_HALF       0 // VAR_0x8007 for HoennEvMove (the menu's order)
+#define HOENN_EV_ALL        1
+#define HOENN_EV_MOVED_ALL  0 // HoennEvMove's result
+#define HOENN_EV_MOVED_SOME 1 //   the stat it went to filled up; the rest stayed
+#define HOENN_EV_MOVED_NONE 2 //   that stat was already full; nothing moved
 #define FLAG_HOENN_GOT_SEEKERS_JOURNAL (HOENN_21_LANE_A_FLAGS + 0x00) // Elm's aide gave it
 
 // ---- 2.1-06: the journal's rewards (a region's page all found) -------------

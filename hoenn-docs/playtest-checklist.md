@@ -587,7 +587,7 @@ Lane B's `## 2.0 part NN` sections go below this line, at the end of the file.
 
 ### 2.1-06 (the SEEKER'S JOURNAL: TODAY page, field notes, the professors' dolls)
 - [ ] **TODAY page:** it's listed first and the journal opens on it. It lists the events you've heard of that are on today or tonight (weekday events only on their day; night events by the night's weekday, so after midnight it still shows last night's); found ones drop off unless they come back (repeat). Picking one shows when ("In the morning or by day.") and then its rumor. (Emulator-tested on a Sunday with every entry heard: 40 listed.)
-- [ ] **Weather entries on TODAY:** Absol, Zapdos, the SEAFOAM titans, Castform and Masquerain only show on their route's special-weather day. Not tested in the emulator: check one on a storm/fog day.
+- [ ] **Weather entries on TODAY:** Absol, Zapdos, the SEAFOAM titans, Castform and Masquerain only show on their route's special-weather day. Emulator-tested Nov 29 (2.1 playtest): with every entry heard, TODAY's count moves with the weather stage (44, 43, 45, 45 over Route 120's four days); check one entry by name on a real storm/fog day.
 - [ ] **Is TODAY useful?** With everything heard it lists most events (about 40), because only weekday and weather rules filter it; times of day are shown, not filtered. If it reads like a second copy of the pages, say so and it can filter by the hour instead.
 - [ ] **Field notes:** Birch's aide counts found events out of all 62, then reads the first one you haven't heard of (Hoenn's page first, then Johto, Kanto), and it turns from ??? into its question in the journal. (Emulator-tested.)
 - [ ] **The professors' calls and dolls:** when a page is all found, its professor calls (Elm, Oak, Birch, outdoors, a few hundred steps apart) and gives the doll at the lab: CELEBI (Elm, New Bark), MEW (Oak, Pallet), JIRACHI (Birch, after his MUDKIP). The doll goes to the PC; place it in a secret base on a desk or mat. (Calls and gifts emulator-tested with every found flag poked; placing the dolls wasn't.)
@@ -603,7 +603,7 @@ Lane B's `## 2.0 part NN` sections go below this line, at the end of the file.
 ### 2.1-08 (Silver keeps up)
 - [ ] **Indigo levels:** his rematch lead is your progress level: 68 before the Kanto League (HnS's own), then it rises with Kanto/Hoenn badges, 84 after Wallace, 86 after Brendan & May, 89 after Red (the ace is one higher). (Emulator-tested: 68, 69, 73, 84, 86 for tiers 0–4.)
 - [ ] **His teams:** after the Kanto League, after 4 Hoenn badges, after Wallace and after Brendan & May he brings a new team with a new intro (Weavile, then Magnezone, then Metagross, then Gengar). Is each tier a real step up? Is the last one too hard, or not hard enough, at your level?
-- [ ] **Mt. Moon:** if you meet him there late, he's scaled too (not tested in the emulator).
+- [ ] **Mt. Moon:** if you meet him there late, he's scaled too (emulator-tested Nov 29: his scene fired on walking in after Brendan & May, team Lv 87).
 - [ ] **Ever Grande:** after beating Wallace, Silver waits in the Pokémon League lobby; battling him there counts as the day's Indigo rematch too. (Emulator-tested: meet line, YES/NO, Metagross Lv 84.)
 - [ ] **Brendan & May:** the first time you talk to either at home after the League, they mention the red-haired trainer. (Emulator-tested.)
 - [ ] **Celebi:** with Celebi caught, the Viridian Pokémon Center bug catcher tells you to walk Route 22 with it following you (it must lead, follow, and be at full HP). After the scene, Silver at Indigo says his one-time line before his usual talk. (The line was emulator-tested; the rumor and the scene weren't.)
@@ -612,7 +612,7 @@ Lane B's `## 2.0 part NN` sections go below this line, at the end of the file.
 - [ ] **His scenes:** in every Silver scene (Cherrygrove, Azalea, Burned Tower, Goldenrod Underground, Mahogany's hideout, Victory Road, Dragon's Den, Mt. Moon, Olivine, Ecruteak, Sprout Tower), his starter walks in behind him and leaves with him. Watch for scenes where it gets in the way or looks odd. (Emulator-tested: Rocket Hideout B3F, walking in and out.)
 - [ ] **Its form:** it's the form he used in your last battle with him (base, then middle after your second battle, final from the fourth). After a battle where it evolved, it shows the new form straight away (not tested: the swap after a battle).
 - [ ] **Standing still:** at Indigo (and Ever Grande, Mt. Moon) it stands behind or beside him; talk to it (cry + a line). (Emulator-tested at Indigo: Meganium.)
-- [ ] **After a battle with him** in a scene, it's still there next to him (not tested).
+- [ ] **After a battle with him** in a scene, it's still there next to him (emulator-tested Nov 29 at the Ever Grande LEAGUE: his TYPHLOSION stood beside him before and after the battle).
 - [ ] **Busy maps (reviewer):** the starter takes an object slot. In Ecruteak (already over the screen budget in places) and Olivine, Silver himself is added by the scene's script; check that he, the starter and everyone else in view all show up. Also save next to the waiting Silver at Indigo and Continue: the starter should reappear beside him within a frame.
 
 ### 2.1-01 (friend sprite mockups)
@@ -630,7 +630,7 @@ Lane B's `## 2.0 part NN` sections go below this line, at the end of the file.
 - [ ] **Name lines:** a player named AIDAN (any case) hears about her boyfriend; BRIDGET gets "that's my name!" Only at the first meeting. (Emulator-tested with AIDAN.)
 - [ ] **Levels:** her Garchomp is your progress level (85 after Wallace, 87 after Brendan & May, 90 after Red), the rest a level or two below. Is she a fair fight at each point? (Emulator-tested: Lv 54 lead on the debug save.)
 - [ ] **RUN:** asks "Would you like to forfeit the match?"; YES puts you back on the field with her line, no whiteout, no money lost, and you can battle her again the same day. (Emulator-tested.)
-- [ ] **Losing to her** whites out as usual (not tested).
+- [ ] **Losing to her** whites out as usual (emulator-tested Nov 29: back at the last Pokémon Center).
 - [ ] **Winning:** prize money only, then "battled out for today" until tomorrow. (Emulator-tested, ₽9000 on the debug save.)
 - [ ] **"Gotten stronger":** after your progress level goes up, she opens with that line next time. (Emulator-tested by lowering the stored level.)
 - [ ] **Her team:** does the AI switch sensibly (Smart + Prediction)? Any set you'd change?
@@ -638,7 +638,7 @@ Lane B's `## 2.0 part NN` sections go below this line, at the end of the file.
 ### 2.1-14 (friend trainers: SKYDIVER AIDAN, ATHLETE BROCK, HARD mode)
 - [ ] **Finding them:** Aidan on Route 119's ledge above the Weather Institute (10,20); Brock at the north end of Route 115's beach (12,35). Out of the way enough? (Sprites and battle pics are 2.1-01's placeholder repaints since 2.1-13.)
 - [ ] **Aidan:** meeting, battle, win, "battled out" (emulator-tested), and the BRIDGET name line (emulator-tested); the AIDAN name line ("that's my name!") wasn't tested.
-- [ ] **Brock:** meeting, the BROCK name line, the type question (FIGHTING → "My MACHAMP is going to love you!", NORMAL → "None of mine are…"), then the battle (emulator-tested). After your first win he calls you his BEST FRIEND (not tested in the emulator).
+- [ ] **Brock:** meeting, the BROCK name line, the type question (FIGHTING → "My MACHAMP is going to love you!", NORMAL → "None of mine are…"), then the battle (emulator-tested). After your first win his AGAIN line becomes Bryan's Gion Shoja line (36c; emulator-tested Nov 29).
 - [ ] **Teams:** Aidan (Aerodactyl, Blastoise, Jolteon, Gardevoir, Scizor, Salamence) and Brock (Starmie, Breloom, Altaria, Rhyperior, Metagross, Machamp), sets as in the plan. Fair at Lv 85–90?
 - [ ] **HARD:** after the final Red (the Lv 100 Red), each friend asks NORMAL / HARD / NO; HARD is all Lv 100 (emulator-tested on Aidan) and the first HARD win has its own line (emulator-tested). Too hard, or about right for the last challenge before Pangea?
 - [ ] **Bridgette** still works the same after the scripts were merged into one (first meeting, battle and RUN re-checked on this build).
@@ -696,9 +696,9 @@ Lane B's `## 2.0 part NN` sections go below this line, at the end of the file.
 
 ### 2.1-33 (box wallpapers; lane B's part, built by lane A)
 - [ ] **PC → MOVE POKéMON → box title → WALLPAPER:** the theme list has JOHTO-KANTO and HOENN after Emerald's four, and AWARDS once one reward is earned (tested, with and without a reward).
-- [ ] **JOHTO-KANTO** (RUINS, TIN TOWER, ILEX FOREST, LAVENDER) and **HOENN** (SKY PILLAR, CLIFFTOP, DUNES, STRAIT): pick each; the box redraws with it and the title strip shows a crop of that place (RUINS, SKY PILLAR tested). Scroll to the next box and back; close the PC and reopen it; save and reload.
+- [ ] **JOHTO-KANTO** (RUINS, TIN TOWER, ILEX FOREST, LAVENDER) and **HOENN** (SKY PILLAR, CLIFFTOP, DUNES, STRAIT): pick each; the box redraws with it and the title strip shows a crop of that place (RUINS, SKY PILLAR tested). Scroll to the next box and back; close the PC and reopen it; save and reload. (Nov 29: all 14 drawn in boxes 1–14, RIGHT from box 14 wraps to box 1, and all 14 kept through a save and a reload from flash.)
 - [ ] **AWARDS:** ONIX after Brock's weekend chain, STARMIE after Misty's, PIDGEOT after Blue's; GARCHOMP/SALAMENCE/MACHAMP after your first win against BRIDGETTE/AIDAN/BROCK (a HARD win counts too). Tested by poking the chain and friend vars. WALDA's FRIENDS wallpaper moves into AWARDS (if you ever unlock it).
-- [ ] **The news line:** right after a chain's last step, or after the first friend win, "A new box wallpaper, X, was added to your PC's AWARDS!" with the item jingle, once per wallpaper (tested from a debug script).
+- [ ] **The news line:** right after a chain's last step, or after the first friend win, "A new box wallpaper, X, was added to your PC's AWARDS!" with the item jingle, once per wallpaper (tested from a debug script; Nov 29: played for real after BROCK's, MISTY's and BLUE's last steps and BRIDGETTE's first win, and a second win gives no second line).
 - [ ] **The art is placeholder** (recoloured Emerald wallpapers + map crops + box icons); Bryan may replace any of them later.
 
 ## 2.1 lane B
@@ -777,9 +777,13 @@ Lane B's `## 2.0 part NN` sections go below this line, at the end of the file.
 - MT. SILVER summit by day and by night: Red and Pikachu side by side on the middle of the peak; battle Red; Pikachu disappears with him afterwards.
 - PEWTER MUSEUM 1F on a weekend after beating BROCK: Onix beside him.
 
+### 2.1-36e (RYAN's rants, Bryan's own)
+- After the first meeting RYAN's talks are "lock in", coffee and sushi, the stationary bike, vacation jokes, then back to "lock in". The five 36c rants are gone. **A save made before this part** keeps its rant counter, so it may start the rotation anywhere (harmless).
+- **Check the Mandarin** of all four against `hoenn-docs/2.1-ryan.md`, and whether the swear (tā māde) is okay for the game.
+
 ### 2.1-30 (RYAN; redone in 2.1-36c: Mandarin only, no LIBRARIAN)
 - Take the ferry to the BATTLE FRONTIER on each weekday (or change the day at a wall clock) and find RYAN in that day's lobby: SUN TOWER, MON FACTORY, TUE PIKE, WED ARENA, THU PALACE, FRI DOME, SAT PYRAMID. No other lobby has him, and THE LIBRARIAN is gone everywhere (TOWER tested).
-- First talk: his introduction. Then each talk is the next rant: sushi vs. pizza, picky eaters, delivering takeout, movie trivia, school and teachers, then back to the start. Each one opens with "Wǒ kěyǐ shuō yí jù ma?" and ends with "Hǎo, wǒ shuō wán le." (introduction and the first two rants tested).
+- First talk: his introduction. Then each talk is the next rant (since 2.1-36e: Bryan's three, see above), then back to the start. Each one opens with "Wǒ kěyǐ shuō yí jù ma?" and ends with "Hǎo, wǒ shuō wán le." (introduction and the first two rants tested).
 - **Check the Mandarin** against `hoenn-docs/2.1-ryan.md` (hanzi, pinyin and English): wording, tones, and whether it sounds like him.
 - Read every pinyin line on your screen: the 14 new toned vowels (ā ǎ ē ě ī ǐ ō ǒ ū ǔ ǖ ǘ ǚ ǜ) next to the old ones (á à é è í ì ó ò ú ù).
 - MAY's call after meeting RYAN (BRENDAN saw you there and got a rant of his own).
@@ -823,3 +827,22 @@ Lane B's `## 2.0 part NN` sections go below this line, at the end of the file.
 - Ask ANAMARIA to sort with 18 boxes (BY TYPE names and wallpapers past BOX14; leave 15–17 boxes alone in her picker). Tested in the emulator; look at the names and wallpapers in mGBA.
 - Save in a link room or the Battle Frontier (they save the first sectors only): continue and check your boxes are unchanged. Each save path was tested on a test ROM; a real link or Frontier save wasn't.
 - Own a secret base and mix records: up to 6 bases are kept. The Ranking Hall and the Battle Tower records show 2 entries each.
+### 2.1-37 prep (Claude's emulator playtest, Nov 29; log in `2.1-playtest.md`)
+- **The journal list after scrolling (fixed):** open POKéGEAR → JOURNAL, go to TODAY on a Saturday with lots heard, and hold DOWN to the bottom and back up. Every row reads cleanly (before the fix, a short name kept the end of the row 16 places back: "A plain fish?len?").
+- **POKéGEAR in Hoenn (fixed):** with the cursor on MAP, the bottom line says "Check the map of the HOENN region" in Hoenn (it said JOHTO, or "combined region map", though the map it opens is Hoenn's). In Johto and Kanto it's unchanged.
+- **18 boxes (#162) is in:** saves from before it don't load (only NEW GAME), as agreed, so start the real 2.1 playthrough on a new game.
+- **Still only on real hardware or a real playthrough:** link trade/battle, real-week timing, how often calls and hint lines come on a real save, the placeholder friend sprites, and Elm's/Oak's/Birch's journal calls (they need a whole region's page found).
+
+
+### Full start-to-finish playtest (Claude, Nov 29, level cap NORMAL; log in `full-playtest.md`)
+- **Scenery Pokémon (fixed):** none sit on cliff faces, cave walls or half on a wall any more (278 → 230). Walk Routes 111–120, Meteor Falls, Victory Road and the Johto caves and look for any that still look odd, and note maps that feel empty now.
+- **Brendan & May in Littleroot (fixed):** after May's call they stand at (9,10)/(10,10), in front of Birch's lab instead of on the roof's edge row. Talk to both.
+- **Hard fights at the cap (HnS teams, unchanged):** MORTY, CHUCK, MISTY (Lv 62), BLAINE (sun + stall) and the Kanto E4 rematch at 70 were close with a strong team; Hoenn's GLACIA and DRAKE too.
+- **FLAGGED, too difficult (Aidan, Nov 29):** Brendan & May's double after WALLACE (Lv 85–87, full EVs, Life Orbs, Smart AI, 2 Full Restores each). Claude's bot lost even at Lv 100. Needs tuning before release (`full-playtest.md`, "Flagged").
+- Large followers cover the player when facing up indoors (HnS behavior, not changed).
+- **Absol's flash (fixed):** on Route 120's storm night, after the ridge scene's lightning flash the route keeps its normal night colours (before the fix it stayed much darker until you left). The same fade fix is in 13 other scenes (Metagross fusion, the Ruins boulder, the ENIGMA STONE, Brendan & May going home…): after each, the screen should look exactly as before it.
+- **Amphy (fixed):** the rescued AMPHAROS walks up the lighthouse stairs and stops one tile right of AMPHY, clear of JASMINE, and lives there from then on.
+- **SERA and SOLA (EV mediums):** SERA in MR. PSYCHIC's house (Saffron), SOLA in the Mossdeep mind reader's parlor. With a Pokémon at 510 EVs: MOVE HALF and ALL between stats (the stat screen should change; nothing shows a number), moving into a full stat, a part move when the target fills; CLEAR with the warning and both YES/NO. A Pokémon short of 510 is refused for MOVE but CLEAR works. ETHAN or LYRA calls about them after your first Kanto badge.
+- **EV'd trainers (Kanto/Hoenn leaders + rematches, both Elite Fours, elites, MAXIE/ARCHIE, RED, Brendan & May):** they now have natures, held items and partial EVs (`trainer-builds.md`). Claude's non-switching bot lost to BLAINE, BRUNO, LANCE (70), RED and Brendan & May (now Lv 82–84, one Full Restore each). Play them with switching and say whether any is too much.
+- **MAVIS (Fallarbor move relearner's house):** EGG MOVE for a BIG PEARL, EVENT MOVE for 3 STAR PIECES (Raikou/Entei/Suicune, Pikachu, Rayquaza, Jirachi, Celebi, Victini...). Check the item is taken only after a move is learned (not on giving up or on a Pokémon with nothing to learn), and that Emerald's relearner beside her still works as before.
+- **MAVIS, Aidan's event moves:** every list was opened in the emulator (Nov 29): Mew, Blissey, Salamence (also IRON DEFENSE from Bagon's line), Hypno, Kangaskhan (WISH learned, three STAR PIECES taken), Lickilicky, Wailord, Mewtwo, the three birds, Lunatone, Magmortar, Electivire, Vileplume, Delcatty, Gardevoir, Bagon, Raikou, Entei, Suicune, Jirachi, Celebi, Victini. Altaria has nothing (FALSE SWIPE is learnable another way). ETHAN or LYRA's MAVIS call rang after the mediums call, with flags poked; check it rings on a real first arrival in Hoenn.

@@ -253,7 +253,7 @@
     {
       "local_id": "LOCALID_HOENN_LIGHTHOUSE_AMPHAROS",
       "graphics_id": "OBJ_EVENT_GFX_MON_BASE+SPECIES_AMPHAROS",
-      "x": 157,
+      "x": 158,
       "y": 8,
       "elevation": 0,
       "movement_type": "MOVEMENT_TYPE_FACE_LEFT",

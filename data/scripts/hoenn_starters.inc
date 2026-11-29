@@ -193,11 +193,11 @@ HoennSeek_EventScript_BurnedTowerFirstSight::
 	waitmoncry
 	msgbox HoennSeek_Text_BurnedTowerCopy, MSGBOX_DEFAULT
 	closemessage
-	fadescreen FADE_TO_BLACK
+	fadescreenswapbuffers FADE_TO_BLACK
 	removeobject LOCALID_HOENN_BT_TYPHLOSION
 	removeobject LOCALID_HOENN_BT_CYNDAQUIL_A
 	call_if_eq VAR_STARTER_MON, 1, HoennSeek_EventScript_BurnedTowerAllLeave
-	fadescreen FADE_FROM_BLACK
+	fadescreenswapbuffers FADE_FROM_BLACK
 	call_if_eq VAR_STARTER_MON, 1, HoennSeek_EventScript_BurnedTowerWatched
 	call_if_eq VAR_STARTER_MON, 0, HoennSeek_EventScript_BurnedTowerStayedWild
 	call_if_eq VAR_STARTER_MON, 2, HoennSeek_EventScript_BurnedTowerStayedTag
@@ -460,9 +460,9 @@ HoennSeek_EventScript_StarterCaught:
 	release
 	end
 HoennSeek_EventScript_StarterFainted:
-	fadescreen FADE_TO_BLACK
+	fadescreenswapbuffers FADE_TO_BLACK
 	removeobject VAR_LAST_TALKED
-	fadescreen FADE_FROM_BLACK
+	fadescreenswapbuffers FADE_FROM_BLACK
 	bufferspeciesname STR_VAR_1, VAR_0x8004
 	msgbox HoennSeek_Text_StarterFled, MSGBOX_DEFAULT
 	release
