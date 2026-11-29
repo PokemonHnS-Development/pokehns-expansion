@@ -645,6 +645,14 @@
    "border": "source",
    "ops": []
   },
+  "Pangea_Ember_hoenn": {
+   "_": "2.2-16: EMBER PEAKS, the volcano west of the HIGHLANDS. The base is the 2.2-05 mockup (ember.json, painted from Mt. Chimney): a lava crater at the top (its south edge meets the floor flat, as Mt. Chimney's does), rock terraces and outcrops, ash trees on the lower slopes; one gap, east, to the HIGHLANDS. Mt. Chimney's border is plain rock.",
+   "source": "LAYOUT_MT_CHIMNEY",
+   "layout": "LAYOUT_PANGEA_EMBER_HOENN",
+   "base": "data/hoenn/pangea/mockups/ember.bin",
+   "border": "source",
+   "ops": []
+  },
   "Pangea_Forest_hoenn": {
    "_": "2.2-13: OLD FOREST, Pangea's canopy north of THE EDGE. The base is the 2.2-05 mockup (forest.json, painted from Ilex Forest); the ops fix what the painter got wrong.",
    "source": "LAYOUT_ILEX_FOREST_HNS",

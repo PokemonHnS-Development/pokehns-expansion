@@ -8,6 +8,7 @@
  ],
  "joins": [
   {"a": ["Pangea_Edge_hoenn", "N"], "b": ["Pangea_Forest_hoenn", "S"], "part": "2.2-13"},
-  {"a": ["Pangea_Highlands_hoenn", "E"], "b": ["Pangea_Dunes_hoenn", "W"], "part": "2.2-15"}
+  {"a": ["Pangea_Highlands_hoenn", "E"], "b": ["Pangea_Dunes_hoenn", "W"], "part": "2.2-15"},
+  {"a": ["Pangea_Ember_hoenn", "E"], "b": ["Pangea_Highlands_hoenn", "W"], "part": "2.2-16"}
  ]
 }

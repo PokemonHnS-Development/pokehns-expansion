@@ -16469,6 +16469,18 @@
       "layout_version": "emerald"
     },
     {
+      "id": "LAYOUT_PANGEA_EMBER_HOENN",
+      "name": "Pangea_Ember_hoenn_Layout",
+      "width": 64,
+      "height": 56,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_Lavaridge",
+      "border_filepath": "data/layouts/Pangea_Ember_hoenn/border.bin",
+      "blockdata_filepath": "data/layouts/Pangea_Ember_hoenn/map.bin",
+      "game_version": "hns",
+      "layout_version": "emerald"
+    },
+    {
       "id": "LAYOUT_PANGEA_FOREST_HOENN",
       "name": "Pangea_Forest_hoenn_Layout",
       "width": 66,
