@@ -170,10 +170,12 @@ def trim_to_screen_budget(name, m):
     import check_screens as cs
     base = json.load(open(cs.BASELINE))["maps"].get(name) if os.path.exists(cs.BASELINE) else None
     lim_o, lim_p = (max(base[0], cs.OBJECT_BUDGET), max(base[1], cs.PALETTE_BUDGET)) if base else (cs.OBJECT_BUDGET, cs.PALETTE_BUDGET)
+    # 2.2-03: the sprite tile budget too (a baseline without a tile count allows the budget).
+    lim_t = max(base[2], cs.TILE_BUDGET) if base and len(base) > 2 else cs.TILE_BUDGET
     dropped = 0
     while True:
         res = [cs.count_map(m, sc) for sc in ("day", "night")]
-        if max(r[0] for r in res) <= lim_o and max(r[1] for r in res) <= lim_p:
+        if max(r[0] for r in res) <= lim_o and max(r[1] for r in res) <= lim_p and max(r[2] for r in res) <= lim_t:
             return dropped
         mons = [i for i, o in enumerate(m["object_events"]) if o.get("script") == SCRIPT]
         if not mons:
