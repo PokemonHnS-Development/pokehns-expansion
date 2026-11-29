@@ -142,6 +142,7 @@ Measured in the emulator (2.2-03; each Pokémon's loaded range matched the table
 | AkalaIsle_hns | 8 | 8 | 608 | (15, 17), (15, 17) |
 | PalletTown_hns | 8 | 8 | 608 | (9, 12), (9, 12) |
 | Route22_hns | 10 | 8 | 604 | (21, 10), (24, 10) |
+| FuchsiaCity_SafariZoneBrush_hns | 5 | 4 | 592 | (13, 11), (13, 11) |
 | SafariZone_Low_Left_hns | 5 | 5 | 592 | (24, 23), (24, 23) |
 | SinjohRuins_hns | 10 | 7 | 588 | (23, 43), (23, 43) |
 | IcePath_1F_hns | 6 | 4 | 576 | (37, 20), (37, 20) |
@@ -157,4 +158,3 @@ Measured in the emulator (2.2-03; each Pokémon's loaded range matched the table
 | RuinsOfAlph_Sanctum_hoenn | 5 | 1 | 560 | (5, 2), (5, 2) |
 | SafariZone_Top_Left_hns | 6 | 5 | 560 | (7, 7), (7, 7) |
 | CeruleanCave_B2F_hns | 9 | 6 | 544 | (28, 4), (28, 4) |
-| IlexForest_hns | 8 | 8 | 528 | (35, 33), (35, 31) |

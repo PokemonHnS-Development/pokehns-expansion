@@ -170,9 +170,9 @@ def object_cost(gfx):
             species, extra = m.group(1), m.group(2)
         else:
             species, extra = m.group(2), m.group(1) or ""
-        if species == "NONE":
-            species = "KANGASKHAN"  # lane B's Kangaskhan baby (30a) has a 32x32 sheet of its own
-        row = SHEETS.get("SPECIES_" + species)
+        # lane B's Kangaskhan baby (30a) is SPECIES_NONE with a 32x32 sheet of its own:
+        # its own tag (graphicsId), Kangaskhan's size.
+        row = SHEETS.get("SPECIES_" + ("KANGASKHAN" if species == "NONE" else species))
         if row is None:
             return ("MON:" + g, 112)  # unknown: assume a 32x32 sheet of 6 frames
         female = "FEMALE" in extra
