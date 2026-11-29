@@ -65,6 +65,10 @@ Where they disagree, the glossary wins for names and this file wins for everythi
   person noun (`דווקאי`) (Q177). A prepositional phrase is not a name: NO GUARD is `חוסר הגנה`, not `ללא משמר`,
   which the Ability Capsule printed as `לללא משמר` (Q177). A rename starts in the glossary and goes on to the
   Easy Chat word, the hints that quote the word and the descriptions that cite the name (HANDOFF section 3.5).
+- Psychic in a name is the adjective `על-חושי`, agreeing in gender and number with its head noun, never the noun
+  `על-חוש` (the owner: 'לא קרן על-חוש אלא קרן על-חושית', `DECISIONS.md` Q185): PSYBEAM `קרן על-חושית`, PSYWAVE
+  `גל על-חושי`, PSYCHO SHIFT `הסטה על-חושית`, PSYCHIC SEED `זרע על-חושי` (plural `זרעים על-חושיים`), as the type
+  `על-חושי` and the terrain `שטח על-חושי`. PSYCHIC TERA SHARD's `שבר טרה על-חוש` is left for the owner (Q185).
 
 ## 4. Characters you may use
 
@@ -241,12 +245,14 @@ and check it against this list before it ships (`DECISIONS.md` Q159-Q172).
    'הנתון דיוק ירד' (Q160); a vitamin gives 'חיזוק ל{stat}', not 'נתון הבסיס' (Q170); the Pokédex
    sorts 'מהכבד לקל', not 'מצב הכבד ביותר'.
 3. **A name must read as a name.** A bare adjective, an imperative or a calque does not: סטטי
-   became חשמל סטטי, על-קולי גל על-קולי, רכז אנרגיה ריכוז אנרגיה, שנה צורה שינוי צורה (Q167). Read
+   became חשמל סטטי, על-קולי גל על-קולי, רכז אנרגיה ריכוז אנרגיה, שנה צורה שינוי צורה (Q167). An
+   adjective in a name agrees with its noun: קרן על-חוש became קרן על-חושית (the owner, Q185). Read
    a move, item or ability name inside its battle line: 'השתמש ב{move}!' must not turn into another
-   word (בעל-קולי, בשנה צורה, בחזרה, ברואה כפול: Q178), and a name must not be an everyday word with
-   another meaning (הפלה, Q167; singular משקף, Q168) or a word the game already uses for something
-   else (הורדה, its stat drop, for DOWNLOAD: Q177). The ability FLUFFY keeps the adjective פרוותי by the
-   owner's decision (Q173); §3 lists the other adjective names kept (Q177).
+   word (בעל-קולי, בשנה צורה, בחזרה, ברואה כפול: Q178; בעל-חוש, now גל על-חושי: Q185), and a name
+   must not be an everyday word with another meaning (הפלה, Q167; singular משקף, Q168) or a word
+   the game already uses for something else (הורדה, its stat drop, for DOWNLOAD: Q177). The ability
+   FLUFFY keeps the adjective פרוותי by the owner's decision (Q173); §3 lists the other adjective
+   names kept (Q177).
 4. **No article or possessive glued to a name.** Not 'הסטטי של פיקאצ'ו': the Pokémon keeps its
    English place and the name follows its noun ('שיתק ביכולת חשמל סטטי את…', Q162, Q164). A definite
    adjective in construct reads as a person: 'מהלך העל-קולי של זובאט' became 'הגל העל-קולי של זובאט' (Q167).
