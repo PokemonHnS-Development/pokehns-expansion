@@ -845,3 +845,4 @@ Lane B's `## 2.0 part NN` sections go below this line, at the end of the file.
 
 ### 2.2 lane B
 - **Sprite tile memory (2.2-03, nothing changed in the game):** the new screen check says 15 existing screens hold more different Pokémon species than sprite memory fits (list in `screens.md`, Tiles column). In the emulator, Poni Island's corner by (18,12) loses your follower. If you notice a follower or an overworld Pokémon that's missing on Whirl Islands B1F/B2F, Poni Island, Union Cave B1F, the Bug-Catching Contest, Melemele Isle or Mt. Moon's outside, that's why: say which ones bother you and a later part can thin them out.
+- [ ] 2.2-02: a Battle Frontier battle and a cable-club battle still run (trainer slides now come from one empty row; tested only on AIDAN and CAROLINA).
