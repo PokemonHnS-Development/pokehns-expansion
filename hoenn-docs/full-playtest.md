@@ -20,6 +20,7 @@ This file is the running log, so another account can pick it up if this one runs
 | Red, credits | done |
 | Friends, Silver | done |
 | Write-up, patch, PR | done |
+| EV pass for the strong trainers + SERA/SOLA + re-test (section 4) | done |
 | Hoenn (2.0) | not started |
 | 2.1 content, post-game | not started |
 
@@ -114,6 +115,32 @@ Aidan's call after reading this log: **flag it as too hard; not changed yet.** I
 - **Fixed (5):** overworld Pokémon on cliffs/ridges/treetops (fix 1), sprites overlapping the wall or cliff above (fix 2), Brendan & May on the edge of Birch's lab roof (fix 3), the Absol flash (and 13 other same-map fades) leaving the night too dark (fix 4), the rescued AMPHAROS standing on JASMINE (fix 5). Before/after sheets for each.
 - **Played at the level cap:** all 24 leaders, three Elite Four runs with their champions, Brendan & May, Red; exp stops at every cap.
 - **Hardest fights at the cap** (HnS's teams, not changed): Misty 62, Blaine 67, the Kanto Elite Four rematch at 70. The Hoenn gyms are easy at the cap.
-- **Flagged as too difficult (Aidan):** Brendan & May's double after Wallace (see 2, "Flagged"). Not changed yet.
+- **Flagged as too difficult (Aidan):** Brendan & May's double after Wallace (see 2, "Flagged"). Toned down in section 4 (Lv 82–84, the new partial builds, one Full Restore each).
 - **Small notes, not changed:** the wall-clock prompt defaults to YES; large followers cover the player when you face up to talk (HnS); Slateport harbor's black strip below the map (Emerald); borderline scenery spots listed in 1c.
 - **Builds (debug patch in the project files):** release 32,950,868 B, debug 33,097,236 B (fewer overworld Pokémon objects than 2.1-37 prep: −3,392 B release, −3,392 B debug).
+
+## 4. EV pass, SERA and SOLA, re-test (Aidan, Nov 29, after the playtest)
+Aidan's ask: "good items and smart EVs" for the Kanto and Hoenn leaders (rematches too), the 15 Hoenn elites, the Kanto E4 + LANCE rematch, the Hoenn E4 + WALLACE, MAXIE and ARCHIE, RED, and Brendan & May toned down; partial EVs are fine, Johto stays as it is. Then an NPC who moves EVs between stats without numbers (Saffron, a twin in Mossdeep), a call so the player hears of her, CLEAR for one stat, and a lot of testing, including the friends' HARD option against a competitive team.
+
+**Builds.** `tools/hoenn/gen_trainer_builds.py` (rules in its header, table in `trainer-builds.md`): 354 Pokémon in 61 trainers get a nature, one item each (none twice per team) and partial EVs from their moves and base stats: 252 in the attacking stat plus 128 in Speed (fast sweepers) or HP (slow ones); support sets 252 HP + 128 in the better defence. Re-runs start from `data/hoenn/trainer_builds_originals.json`, so they're idempotent. Brendan & May: Sceptile and Blaziken Lv 84, the rest 82, the new builds instead of their old full competitive sets, one Full Restore each.
+
+**SERA and SOLA** (`hoenn_ev_editor.inc`, `src/hoenn_ev_editor.c`), every path checked in the emulator: a Lapras with 100 SP. ATK EVs gets "I can't feel enough strength in it yet"; at 510, moving into a full stat (SPEED 252) is refused; HALF of ATTACK into HP left 126/132 (rounded up), then ALL of the rest moved what fit (HP to 252, 6 left in ATTACK) with "it couldn't take in much more there"; CLEAR with NO at either prompt kept the EVs, YES + YES zeroed SPEED. SOLA's intro names her twin. LYRA's call ("A KANTO BADGE already!…") rang at New Bark after the first Kanto badge with every older call marked done.
+
+**Re-test** with the same type-aware bot (it never switches and plays doubles badly), at the cap, against the new builds:
+| Fight | Result |
+|---|---|
+| Kanto: BROCK, MISTY, SURGE, ERIKA, JANINE, SABRINA | won |
+| Kanto: BLAINE (67) | **lost twice**: sun Houndoom (Life Orb) swept the Water/Ground team |
+| Kanto: BLUE (69) | won, 2 left |
+| Kanto E4 at 70: WILL, KOGA, KAREN | won |
+| Kanto E4 at 70: BRUNO, LANCE | **lost** |
+| Hoenn: ROXANNE → JUAN (70–78) | all won (Tate & Liza with 3 left; JUAN, a long stall, with 4 left) |
+| Hoenn E4 + WALLACE at 84 | all won |
+| Brendan & May (82–84 double) at 84 | **lost** (the bot's doubles play; not proof it's still too hard) |
+| RED (86–95) with a Lv 90 team | **lost** |
+
+**Friends' HARD (all Lv 100) vs a competitive Lv 100 team** (Life Orb Garchomp, Mewtwo, Rayquaza; Choice Band Scizor; Leftovers Ferrothorn and Rotom-Wash; Smogon sets): BRIDGETTE lost the first try (the bot misplayed: it never switches), won the second; AIDAN won with 2 left; BROCK won with 1 left. Their switch-outs on predicted super-effective hits and the switch lines showed.
+
+**What this means:** the Kanto gyms and the Hoenn side stay beatable at the cap; BLAINE, BRUNO, LANCE and RED are now the walls for a player who doesn't switch. A human who switches should manage, but these four are the first to tune if Bryan finds them too much (drop the Speed EVs to HP, or swap Life Orbs for Leftovers, through `overrides` in `trainer_builds.json`).
+
+**Builds:** release 32,957,476 B (582 KB free), debug 33,103,812 B (440 KB free): +6,580 B release, +6,544 B debug over fixes 4–5. Pictures: `ev_mediums.png` (SERA's intro, menu, a HALF move) in the project files.

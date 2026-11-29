@@ -74,7 +74,9 @@ def battle(state_in, state_out, tag, max_chunks=40):
     for k in range(max_chunks):
         if not fp.in_battle(s): return True, texts
         mk = pick(s)
-        c = ["press UP 2", "wait 3", "press LEFT 2", "wait 3", "press A 4", "wait 25", "press UP 2", "wait 3", "press LEFT 2", "wait 3"]
+        # wait for the action menu first: an A eaten by text sends the move keys to the action
+        # menu, and DOWN+RIGHT there is RUN (a forfeit prompt in friend and League battles)
+        c = ["wait 60", "press UP 2", "wait 3", "press LEFT 2", "wait 3", "press A 4", "wait 25", "press UP 2", "wait 3", "press LEFT 2", "wait 3"]
         c += sum([[f"press {m} 2", "wait 3"] for m in mk], []) + ["press A 4", "wait 60"]
         c += sum([["press A 4", "wait 45"] + E.text_cmds(48) for _ in range(6)], [])
         c += ["shot"]
