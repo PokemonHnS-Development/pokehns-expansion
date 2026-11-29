@@ -781,6 +781,11 @@ Lane B's `## 2.0 part NN` sections go below this line, at the end of the file.
 - After the first meeting RYAN's talks are "lock in", coffee and sushi, the stationary bike, vacation jokes, then back to "lock in". The five 36c rants are gone. **A save made before this part** keeps its rant counter, so it may start the rotation anywhere (harmless).
 - **Check the Mandarin** of all four against `hoenn-docs/2.1-ryan.md`, and whether the swear (tā māde) is okay for the game.
 
+### 2.1-36f (moved spots)
+- [ ] A weekend after beating SABRINA: she stands in the SOUL HOUSE's middle aisle at (10,13) facing the shrine, with ALAKAZAM on her left, and MR. FUJI is free to talk to from the right side (tested).
+- [ ] A weekend after beating WATTSON: he's on the grass east of the CYCLING ROAD gate on ROUTE 110 (20,17), MANECTRIC beside him, both fully visible (tested).
+- [ ] VIOLET with LYRA's number and one or no badges: she waits below the east gate at (49,48), the gate's side entrance is free, and she walks up to you (tested).
+
 ### 2.1-30 (RYAN; redone in 2.1-36c: Mandarin only, no LIBRARIAN)
 - Take the ferry to the BATTLE FRONTIER on each weekday (or change the day at a wall clock) and find RYAN in that day's lobby: SUN TOWER, MON FACTORY, TUE PIKE, WED ARENA, THU PALACE, FRI DOME, SAT PYRAMID. No other lobby has him, and THE LIBRARIAN is gone everywhere (TOWER tested).
 - First talk: his introduction. Then each talk is the next rant (since 2.1-36e: Bryan's three, see above), then back to the start. Each one opens with "Wǒ kěyǐ shuō yí jù ma?" and ends with "Hǎo, wǒ shuō wán le." (introduction and the first two rants tested).

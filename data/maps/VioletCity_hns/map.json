@@ -764,7 +764,7 @@
       "local_id": "LOCALID_HOENN_VIOLET_NEIGHBOR",
       "graphics_id": "OBJ_EVENT_GFX_VAR_E",
       "x": 49,
-      "y": 46,
+      "y": 48,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
       "movement_range_x": 0,
