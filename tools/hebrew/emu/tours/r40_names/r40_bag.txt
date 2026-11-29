@@ -1,0 +1,10 @@
+# Round 40 (run with scripts/r4_bag/bag.py tour): PSYCHIC SEED, 5 of them alone in the ITEMS pocket (index
+# 352 of the pocket's id-ordered list, as tours/r20_names/n20_bag.txt), its row and description; then the same with
+# the context menu open.
+start saves/menuA_base.sav
+include ../../scripts/continue.txt
+fillpocket ITEMS 5 352 1
+bagopen ITEMS
+bagrows r40_seed list 3
+bagrows r40_seed_ctx ctx 3
+bagclose

@@ -1,0 +1,22 @@
+# Round 40 (run with scripts/r16_items/items16.py tour): PC ITEM STORAGE > WITHDRAW with 2 PSYCHIC SEEDs in
+# the PC: the list row and the 'how many' prompt ('{how many}\n{plural}?', src/player_pc.c), as it_pc_a.txt.
+start saves/menuA_base.sav
+include ../../scripts/continue.txt
+pclist r40_plural.json
+go RIGHT 4
+go UP 2
+talk pc_boot 10
+tap DOWN 4
+tap A 0
+talk pc_player_open 10 - PlayerPCProcessMenuInput
+waittaskx PlayerPCProcessMenuInput 600
+waitquiet
+tap A 0
+waittaskx ItemStorageMenuProcessInput 600
+waitquiet
+pcfillc 0 1 2
+tap A 0
+waittaskx ItemStorage_ProcessInput 600
+waitquiet
+snap r40_pc_list
+pcwrows r40_pw 60

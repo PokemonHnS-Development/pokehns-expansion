@@ -1,0 +1,12 @@
+# Round 40 (run with scripts/r10_names/r10names.py tour): the move relearner of a SPECIES_HOOTHOOT at level 30
+# that knows only SPLASH, CELEBRATE, HOLD HANDS and HAPPY HOUR, so its level-up moves up to 30 are listed
+# (src/data/pokemon/level_up_learnsets/gen_7.h), PSYCHO_SHIFT among them: each row under the cursor with its
+# battle-move window and description.
+start saves/ladder6_postgame.sav
+include ../../scripts/continue.txt
+ev .set ROM_SIZE, 0; callnative ZeroPlayerPartyMons; createmon 0, 0, SPECIES_HOOTHOOT, 30, move1=MOVE_SPLASH, move2=MOVE_CELEBRATE, move3=MOVE_HOLD_HANDS, move4=MOVE_HAPPY_HOUR; special CalculatePlayerPartyCount; end
+evstart setvar VAR_0x8004, 0; special TeachMoveRelearnerMove; waitstate; release; end
+waitcb2x CB2_MoveRelearnerMain 900
+waitpmem 8 move_relearner:sMoveRelearnerStruct 0 4 900
+waitquiet
+relwalk r40_rel_hoothoot 13
