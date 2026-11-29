@@ -13,6 +13,7 @@ These docs live in the repo so any Claude session, on any account, sees the same
 | `playtest-checklist.md` | Things the emulator couldn't test, for Bryan's real playthrough. Add to it at the end of every part |
 | `lanes/` | **Two builder lanes + a reviewer (Nov 27):** the rules (`README.md`) and each lane's status. Read it before claiming a part. **2.1 (Nov 28 on):** `lanes/2.1-lanes.md` (branch `hoenn-2.1`, the 2.1 split, ID ranges) and `2.1-lane-a.md` / `2.1-lane-b.md` |
 | `2.1-plan.md` | **Hoenn & Seek 2.1** (after 2.0 ships): Bryan's Nov 27 ideas and decisions (Seeker's Journal, swarms, Silver, friend trainers, second rival, leaders' weekends, gym redesign, homage NPCs) and the 2.1 order (2.1-01 on). **Nothing built yet** |
+| `2.2-plan.md` | **Hoenn & Seek 2.2: Pangea** (Nov 29 plan): the design, Claude's defaults, the world, streaming and the 34 parts. Who builds what: `lanes/2.2-lanes.md` (branch `hoenn-2.2`, ID ranges). **Plan only, waiting for Bryan's go** |
 | `review-notes.md` | Open items from Bryan's reviews (placement, look, unapproved choices) to adjust later. Mark them done when a part fixes one |
 | `../CLAUDE.md` | The technical memory: build commands, every subsystem's notes, conventions, ROM size table |
 
