@@ -35,6 +35,15 @@ Before/after screenshots (in-game, before ROM vs after ROM, same spot): `fix1_ow
 - Lilycove contest lobby receptionists (14–17,1), Celadon 4F decoration clerk (1,13), Mossdeep game corner mind reader (6,2): on blocked tiles behind counters; check they look right.
 - Sinjoh Ruins Regi seal rocks (on warp tiles), Route 119 WINONA (elevation 3 on an elevation-4 tile).
 
+
+### 1c. In-game look at every new or moved object (day)
+`objpass.py` warped to all 849 objects that are new or moved since HnS 2.0.6 (681 views, trainer sight off, 12:00) and boxed each one in red. Findings:
+- **Fixed: a Pokémon's top half covering a wall or cliff face.** The sprite is two tiles tall, so a mon on a ground tile right under a wall looked stuck to the wall: Crobat on Meteor Falls' and Shoal Cave's north walls, Camerupt among Route 112's cliff stripes, Numel on Lavaridge's cliff edge, Mightyena on Route 120's cliff edge. `gen_hoenn_ow_mons.py` now also needs the tile above to be ground (or open water). 230 Pokémon on 57 maps (was 278 on 65); Lavaridge, Slateport, Route 121, Routes 133–134, Safari Northwest/Southwest and Seafloor Cavern Room 5 lose theirs. Pictures: `fix2_wall_overlap_before_after.png`, `fix2_wall_overlap_new_spots.png`.
+- Meteor Falls 1F_1R's upper floor (with the item ball) counts as out of reach for the generator, so its Crobat and Solrock/Lunatone stand where you can walk. They look fine; noted only because scenery mons are meant to be out of reach.
+- HnS's own scenery Pokémon peek out of treetops on Routes 13 and 16 (Bellsprout, Doduo): upstream style, left alone.
+- Storm flashes on Routes 124–128 turn the screen red and cyan for a frame: Emerald's thunderstorm, not a palette bug.
+- Not checked in game: dark caves (Granite Cave B1F/B2F, Victory Road B1F/B2F) need Flash; their objects were checked on offline renders instead and stand on plateau tops.
+
 ## 2. The playthrough
 ### Intro and New Bark Town
 - Options: in CUSTOM mode, the LEVEL CAP row offers NORMAL / HARD; the description "Maximum level is based on the next gym's highest P̲K̲M̲N̲ level" reads fine.

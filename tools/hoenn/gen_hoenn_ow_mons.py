@@ -293,6 +293,12 @@ def main():
                 return b in WATER
             if b in WATER or b == MB["MB_WATERFALL"] or key not in GROUND:
                 return False
+            # The sprite is two tiles tall: its top half covers the tile above, so that tile
+            # has to be ground (or open water) too, or the mon looks stuck to the wall or cliff face behind it
+            # (full playtest, Nov 29: Crobat on Meteor Falls' and Shoal Cave's north walls).
+            above = cells.get((x, y - 1))
+            if above is None or above[3] or (above[2] not in WATER and above[4] not in GROUND):
+                return False
             # not a rock standing alone in the sea: most of the 5x5 around it is land
             land = sum(1 for dy in range(-2, 3) for dx in range(-2, 3)
                        if (x + dx, y + dy) in cells and cells[x + dx, y + dy][2] not in WATER)
