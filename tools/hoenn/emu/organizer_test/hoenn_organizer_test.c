@@ -1,4 +1,4 @@
-// TEST-ONLY (2.1-32): never committed. Fills boxes, sorts, dumps for the harness.
+// TEST-ONLY (2.1-32, 18 boxes since 2.1-36d): never committed. Fills boxes, sorts, dumps for the harness.
 #include "global.h"
 #include "event_data.h"
 #include "malloc.h"
@@ -45,7 +45,7 @@ static void Fill(void)
 }
 void HoennOrganizerTestRun(void)
 {
-    if (gHoennOrgTest.pre == NULL) { gHoennOrgTest.pre = Alloc(420 * sizeof(struct OrgTestRec)); gHoennOrgTest.post = Alloc(420 * sizeof(struct OrgTestRec)); }
+    if (gHoennOrgTest.pre == NULL) { gHoennOrgTest.pre = Alloc(TOTAL_BOXES_COUNT * IN_BOX_COUNT * sizeof(struct OrgTestRec)); gHoennOrgTest.post = Alloc(TOTAL_BOXES_COUNT * IN_BOX_COUNT * sizeof(struct OrgTestRec)); }
     if (gHoennOrgTest.fill) Fill();
     Dump(gHoennOrgTest.pre);
     if (gHoennOrgTest.mode < 3) { gSpecialVar_0x8004 = gHoennOrgTest.mode; gSpecialVar_0x8005 = gHoennOrgTest.skip; gHoennOrgTest.result = HoennOrganizeBoxes(); }

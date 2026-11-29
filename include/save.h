@@ -30,10 +30,11 @@
 #define SECTOR_ID_SAVEBLOCK2          0
 #if IS_HNS
 // Hoenn & Seek 2.1-36d: SaveBlocks 2 and 1 and the PC run on from each other
-// (src/hoenn_save_stream.c); SaveBlock1 ends in sector 3, where the PC starts.
+// (src/hoenn_save_stream.c); SaveBlock1 is padded to the end of sector 3, and
+// the PC starts on sector 4, so link saves (sectors 0-3) never touch it.
 #define SECTOR_ID_SAVEBLOCK1_START    0
 #define SECTOR_ID_SAVEBLOCK1_END      3
-#define SECTOR_ID_PKMN_STORAGE_START  3
+#define SECTOR_ID_PKMN_STORAGE_START  4 // the PC starts on its own sector (src/hoenn_save_stream.c)
 #else
 #define SECTOR_ID_SAVEBLOCK1_START    1
 #define SECTOR_ID_SAVEBLOCK1_END      4

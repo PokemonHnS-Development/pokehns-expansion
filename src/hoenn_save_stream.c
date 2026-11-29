@@ -8,15 +8,13 @@
 //   SaveBlock2 | SaveBlock1 | current box | box names | wallpapers | boxed Pokémon
 //
 // SaveBlock2 still opens sector 0 (GetSaveBlocksPointersBaseOffset reads the
-// trainer ID from there) and SaveBlock1 still ends by SECTOR_ID_SAVEBLOCK1_END,
-// so the link saves that write only SaveBlocks 1 and 2 still write the sectors
-// holding them (the last of those also holds the start of the PC, which is
-// packed like any other sector: the current box, box names, wallpapers and
-// the first Pokémon and a bit). Those saves only happen where the PC can't
-// have changed since the last full save (the Battle Frontier saves before a
-// challenge), as in Emerald, where a link save next to an older PC could
-// already split the party from the boxes. SaveBlock3's 116-byte slices are
-// unchanged.
+// trainer ID from there), and SaveBlock1 is padded out to the end of sector
+// SECTOR_ID_SAVEBLOCK1_END, so the PC starts on a sector of its own
+// (SECTOR_ID_PKMN_STORAGE_START), as in Emerald. That matters for link saves
+// (cable club, record mixing, the Battle Frontier): they write only the
+// sectors of SaveBlocks 1 and 2, and with the PC on its own sectors they can't
+// mix a newer piece of the PC into an older one. SaveBlock3's 116-byte slices
+// are unchanged.
 //
 // Boxed Pokémon are packed: in the save each one takes HOENN_PACKED_BOXMON_SIZE
 // (73) bytes instead of 80. RAM keeps the normal encrypted struct BoxPokemon,
@@ -47,11 +45,14 @@
 
 #define PC_MON_COUNT (TOTAL_BOXES_COUNT * IN_BOX_COUNT)
 #define PACKED_PC_MONS_SIZE (PC_MON_COUNT * HOENN_PACKED_BOXMON_SIZE)
+#define SAVEBLOCKS_1_2_SIZE (sizeof(struct SaveBlock2) + sizeof(struct SaveBlock1))
+#define PC_STREAM_START (SECTOR_ID_PKMN_STORAGE_START * SECTOR_DATA_SIZE)
 
 enum
 {
     SEG_SAVEBLOCK2,
     SEG_SAVEBLOCK1,
+    SEG_PAD,            // zeros up to the end of sector SECTOR_ID_SAVEBLOCK1_END
     SEG_CURRENT_BOX,
     SEG_BOX_NAMES,
     SEG_BOX_WALLPAPERS,
@@ -63,25 +64,25 @@ static const u16 sSegmentSizes[SEG_COUNT] =
 {
     [SEG_SAVEBLOCK2]     = sizeof(struct SaveBlock2),
     [SEG_SAVEBLOCK1]     = sizeof(struct SaveBlock1),
+    [SEG_PAD]            = PC_STREAM_START - SAVEBLOCKS_1_2_SIZE,
     [SEG_CURRENT_BOX]    = sizeof(((struct PokemonStorage *)0)->currentBox),
     [SEG_BOX_NAMES]      = sizeof(((struct PokemonStorage *)0)->boxNames),
     [SEG_BOX_WALLPAPERS] = sizeof(((struct PokemonStorage *)0)->boxWallpapers),
     [SEG_PC_MONS]        = PACKED_PC_MONS_SIZE,
 };
 
-#define STREAM_SIZE (sizeof(struct SaveBlock2) + sizeof(struct SaveBlock1) \
+#define STREAM_SIZE (PC_STREAM_START \
                    + sizeof(((struct PokemonStorage *)0)->currentBox)       \
                    + sizeof(((struct PokemonStorage *)0)->boxNames)         \
                    + sizeof(((struct PokemonStorage *)0)->boxWallpapers)    \
                    + PACKED_PC_MONS_SIZE)
-#define SAVEBLOCKS_1_2_SIZE (sizeof(struct SaveBlock2) + sizeof(struct SaveBlock1))
 
 // The whole stream fits in a save slot.
 STATIC_ASSERT(STREAM_SIZE <= NUM_SECTORS_PER_SLOT * SECTOR_DATA_SIZE, HoennSaveStreamFreeSpace);
-// SaveBlocks 1 and 2 end in sector SECTOR_ID_SAVEBLOCK1_END (link saves write
-// sectors 0 to it). If this fails, move SECTOR_ID_SAVEBLOCK1_END in save.h.
-STATIC_ASSERT(SAVEBLOCKS_1_2_SIZE <= (SECTOR_ID_SAVEBLOCK1_END + 1) * SECTOR_DATA_SIZE
-           && SAVEBLOCKS_1_2_SIZE > SECTOR_ID_SAVEBLOCK1_END * SECTOR_DATA_SIZE, HoennSaveBlock1EndSector);
+// SaveBlocks 1 and 2 fit in sectors 0 to SECTOR_ID_SAVEBLOCK1_END (link saves
+// write those), and the PC starts on the next one.
+STATIC_ASSERT(SAVEBLOCKS_1_2_SIZE <= (SECTOR_ID_SAVEBLOCK1_END + 1) * SECTOR_DATA_SIZE, HoennSaveBlock1EndSector);
+STATIC_ASSERT(SECTOR_ID_PKMN_STORAGE_START == SECTOR_ID_SAVEBLOCK1_END + 1, HoennPcOwnSector);
 // Packed Pokémon fit where the unpacked ones go (loading unpacks in place).
 STATIC_ASSERT(HOENN_PACKED_BOXMON_SIZE <= sizeof(struct BoxPokemon), HoennPackedBoxMonSmaller);
 STATIC_ASSERT(sizeof(struct BoxPokemon) == 80 && NUM_SUBSTRUCT_BYTES == 12, HoennBoxMonLayout);
@@ -317,6 +318,7 @@ static u8 *SegmentData(u32 segment)
     {
     case SEG_SAVEBLOCK2:     return (u8 *)gSaveBlock2Ptr;
     case SEG_SAVEBLOCK1:     return (u8 *)gSaveBlock1Ptr;
+    case SEG_PAD:            return NULL;
     case SEG_CURRENT_BOX:    return &gPokemonStoragePtr->currentBox;
     case SEG_BOX_NAMES:      return (u8 *)gPokemonStoragePtr->boxNames;
     case SEG_BOX_WALLPAPERS: return gPokemonStoragePtr->boxWallpapers;
@@ -357,7 +359,7 @@ static void CopySector(u32 sectorId, u8 *buf, bool32 saving)
         u32 lo = max(sectorStart, segmentStart);
         u32 hi = min(sectorEnd, segmentEnd);
 
-        if (lo < hi)
+        if (lo < hi && segment != SEG_PAD) // the pad saves as zeros, loads as nothing
         {
             u8 *data = SegmentData(segment) + (lo - segmentStart);
             u8 *bytes = buf + (lo - sectorStart);

@@ -85,11 +85,11 @@ Do **16 boxes** as one L part after 2.1-33 merges (480 slots: a living dex of 41
 
 Bryan chose 18 boxes (540 slots) and asked to cut less. What was built:
 
-- **One save stream** (`src/hoenn_save_stream.c`): SaveBlock2, SaveBlock1, then the PC, cut into the slot's 14 sectors. No fixed sector per block any more; SaveBlock1 still ends in sector 3, so link and Frontier saves (sectors 0–3) still work.
+- **One save stream** (`src/hoenn_save_stream.c`): SaveBlock2, SaveBlock1, then the PC, cut into the slot's 14 sectors. No fixed sector per block any more; SaveBlock1 is padded to the end of sector 3 and the PC starts on sector 4, as in Emerald, so link and Frontier saves (sectors 0–3) never touch the PC.
 - **Packed box record, 73 bytes** in flash only (581 of 640 bits). RAM is unchanged (80 bytes), so no box code changed. Dropped: checksum (recomputed), tera type, hyper training, dynamax/gigantamax, shadow, three Gen 3 ribbons nothing gives, unused bits.
 - **Cuts:** Union Room chat, Pokémon Jump record, dex padding, SaveBlock2's extra seen flags, the e-Reader trainer, fusion storage (not saved; HnS has no fusion items).
 - **Kept, smaller:** 6 secret bases (was 20), 2 Battle Tower records (5), 2 Ranking Hall records per facility (3), 10 trainer name records (20).
 - **Kept as is:** TV shows, Trainer Hill, contest winners, the Old Man, Lilycove Lady, Dewford trend, Gabby & Ty, object templates.
-- **Result:** the slot has 343 B spare. EWRAM 97.34% (+5.6 KB for the 4 new boxes). ROM −1,472 B release.
+- **Result:** the slot has 76 B spare (343 B before the PC got its own sector). EWRAM 97.34% (+5.6 KB for the 4 new boxes). ROM −1,456 B release.
 - **Old saves don't load** (save version 9, new sector signature), as Bryan agreed.
-- **Tested** on the harness: all 540 slots filled from four seeds (random-bit Pokémon, real ones, bad eggs, empty slots), saved, reloaded from flash and compared bit by bit (`tools/hoenn/emu/pc_boxes_test/`); the PC shows BOX18 and wraps. Not tested: ANAMARIA with 18 boxes, link saves (in the playtest checklist).
+- **Tested** on the harness: all 540 slots filled from four seeds (random-bit Pokémon, real ones, bad eggs, empty slots), saved, reloaded from flash and compared bit by bit (`tools/hoenn/emu/pc_boxes_test/`); the PC shows BOX18 and wraps. Also tested (Bryan's recheck): every save path (`pc_save_paths_test.py`: normal, trade, link/Frontier, record mixing, Hall of Fame), ANAMARIA's harness test on all 18 boxes (every sort, skips 3/13/15/17, packing, names reset, save + reload), and in the real ROM flow: 530 Pokémon, ANAMARIA BY TYPE leaving 15 boxes, a START-menu save, a new emulator run that CONTINUEs: every slot, name and wallpaper matched.

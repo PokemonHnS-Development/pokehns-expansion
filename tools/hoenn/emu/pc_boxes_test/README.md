@@ -25,3 +25,11 @@ box names: that's the mode for screenshots of the PC.
 
 Result at 2.1-36d: PASS on seeds 1234, 7, 99 and 31337 (each 540 slots: ~225 random, ~205 real,
 25–44 bad eggs, 61–84 empty).
+
+**Save paths** (`pc_save_paths_test.py`): also add `def_special HoennPcBoxesTestSave` and put
+`special HoennPcBoxesTestSave` + `waitstate` in Script 8 instead of `SaveGame`. Byte +10 of
+`gHoennPcTest` picks the path: 0 `SAVE_NORMAL`, 1 the trade save (`LinkFullSave_*`), 2 `SAVE_LINK`
+(Frontier, contests, link rooms), 3 record mixing (`WriteSaveBlock2` + `WriteSaveBlock1Sector`),
+4 `SAVE_HALL_OF_FAME`. For each, the test saves PC A normally, fills PC B and marks a SaveBlock1
+byte, saves that way and reloads: full saves must bring back PC B, link saves PC A whole; the mark
+and the player name must survive every time. PASS on all five.

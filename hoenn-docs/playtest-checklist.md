@@ -820,6 +820,6 @@ Lane B's `## 2.0 part NN` sections go below this line, at the end of the file.
 
 ### 2.1-36d (18 PC boxes)
 - Start a new game (older saves no longer load: the title shows only NEW GAME). Fill some boxes past BOX14, save from the START menu, turn off, CONTINUE: every Pokémon, box name and wallpaper in BOX15–BOX18 is back.
-- Ask ANAMARIA to sort with 18 boxes (BY TYPE names and wallpapers past BOX14; leave 15–17 boxes alone in her picker).
-- Save in a link room or the Battle Frontier (they save the first sectors only): continue and check your boxes are unchanged.
+- Ask ANAMARIA to sort with 18 boxes (BY TYPE names and wallpapers past BOX14; leave 15–17 boxes alone in her picker). Tested in the emulator; look at the names and wallpapers in mGBA.
+- Save in a link room or the Battle Frontier (they save the first sectors only): continue and check your boxes are unchanged. Each save path was tested on a test ROM; a real link or Frontier save wasn't.
 - Own a secret base and mix records: up to 6 bases are kept. The Ranking Hall and the Battle Tower records show 2 entries each.

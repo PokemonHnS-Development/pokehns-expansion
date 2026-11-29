@@ -6,6 +6,7 @@
 #include "hoenn_save_stream.h"
 #include "constants/species.h"
 #include "constants/characters.h"
+#include "save.h"
 
 struct PcTest { u32 seed; u32 bits; u8 done; u8 pad[3]; u32 kinds[4]; };
 EWRAM_DATA struct PcTest gHoennPcTest = {0};
@@ -84,4 +85,40 @@ void HoennPcBoxesTestRun(void)
     gPokemonStoragePtr->currentBox = gHoennPcTest.pad[0] ? 0 : TOTAL_BOXES_COUNT - 1;
     gHoennPcTest.bits = HoennPackedBoxMonBits();
     gHoennPcTest.done = 1;
+}
+
+// Script 8 (2.1-36d review): saves the way pad[1] says, so every write path
+// in src/save.c is tested against the stream.
+//   0 SAVE_NORMAL (special SaveGame's path)
+//   1 the incremental full save trades use (LinkFullSave_*)
+//   2 SAVE_LINK (cable club, Battle Frontier, contests): SaveBlocks 1 and 2 only
+//   3 WriteSaveBlock2 + WriteSaveBlock1Sector (record mixing, Berry Blender)
+//   4 SAVE_HALL_OF_FAME
+void HoennPcBoxesTestSave(void)
+{
+    switch (gHoennPcTest.pad[1])
+    {
+    default:
+        TrySavingData(SAVE_NORMAL);
+        break;
+    case 1:
+        LinkFullSave_Init();
+        while (!LinkFullSave_WriteSector())
+            ;
+        LinkFullSave_ReplaceLastSector();
+        LinkFullSave_SetLastSectorSignature();
+        break;
+    case 2:
+        TrySavingData(SAVE_LINK);
+        break;
+    case 3:
+        WriteSaveBlock2();
+        while (!WriteSaveBlock1Sector())
+            ;
+        break;
+    case 4:
+        TrySavingData(SAVE_HALL_OF_FAME);
+        break;
+    }
+    gHoennPcTest.done = 2;
 }
