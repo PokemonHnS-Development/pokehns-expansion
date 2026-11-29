@@ -34,6 +34,7 @@ GENERATORS=(
     gen_hoenn_base_spots     # secret base spots, chamber-bases
     gen_pangea_mockups       # 2.2 biome mockups (their .bin is the base of each Pangea map; before composed maps)
     gen_hoenn_composed_maps  # maps and patches painted from other layouts
+    gen_pangea_joins         # edge triggers between Pangea maps (2.2-13; after the composed maps)
     gen_hoenn_gym_rugs       # leaders' rooms: side-by-side pairs on rugs (2.1-25; before followers)
     gen_hoenn_trainers       # trainer curation (before gen_hoenn_ids)
     gen_hoenn_ids            # Hoenn flag/var/trainer IDs

@@ -11,7 +11,7 @@ gets redrawn. Names are working names; give each biome its real name here.
 | Biome | Size | Built from | Notes |
 |---|---|---|---|
 | THE EDGE (`edge.png`) | 64 x 56 | Route 43, Route 42, Lake of Rage | Meadow where Celebi lands (the glade at the bottom middle, where the path ends). North gap to OLD FOREST, east gap to RIVERLANDS. Pond in the west, a plateau in the north-east, tall-grass bands for the night groups. Built in 2.2-12 (pond reshaped from a cross to an uneven outline). |
-| OLD FOREST (`forest.png`) | 66 x 60 | Ilex Forest | Dense trees with winding clearings, two forest ponds, flower patches. South gap to THE EDGE, east gap to CAVERNS. |
+| OLD FOREST (`forest.png`) | 66 x 60 | Ilex Forest | Dense trees with winding clearings, two forest ponds, flower patches. South gap to THE EDGE, east gap to CAVERNS. Built in 2.2-13 (pond corners fixed by hand, a rock in each pond). |
 | DUNE SEA (`dunes.png`) | 64 x 60 | Route 111 (both layouts) | Open sand ringed by desert cliffs, scattered boulders, darker sand drifts. West gap to HIGHLANDS. |
 | HIGHLANDS (`highlands.png`) | 64 x 58 | Route 114, Route 115 | Grass terraces between mountain rock, a tarn, tall grass. Gaps to FROSTREACH (north), EMBER PEAKS (west), DUNE SEA (east), CAVERNS (south). Draft: the rock still reads flat. |
 | EMBER PEAKS (`ember.png`) | 64 x 56 | Mt. Chimney | A lava crater at the top, rock terraces and outcrops, ash trees on the lower slopes (a big grove in the south-west thinning to the east). East gap to HIGHLANDS. Draft: the crater's south shore has no rim yet. |

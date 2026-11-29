@@ -27,7 +27,8 @@ secondary tileset (checked).
 Keeping the rows' and columns' parity between source and destination keeps 2x2
 patterns (trees, checkered grass) lined up. "border" is the 2x2 border's top-left
 block in the source, or "source" for the source layout's own border (2.0 part 28:
-the Ruins' black border has no 2x2 block of its own in the map). Every cell must be painted.
+the Ruins' black border has no 2x2 block of its own in the map), or {"blocks": [TL, TR, BL, BR]}
+with four hex block values (2.2-13: OLD FOREST's canopy, which no 2x2 of Ilex Forest gives). Every cell must be painted.
 
 A patch changes blocks of an existing layout in place:
   {"layout": L, "cells": [[x, y], ...], "from": [sx, sy]}  copies the layout's own block
@@ -123,7 +124,9 @@ def build(name, m, lays):
     missing = [(i % w, i // w) for i, b in enumerate(out) if b is None]
     assert not missing, (name, "unpainted cells", missing[:8])
     write_blocks(lay, out)
-    if m["border"] == "source":
+    if isinstance(m["border"], dict):  # {"blocks": [TL, TR, BL, BR]} as hex block values (2.2-13)
+        border = [int(v, 16) for v in m["border"]["blocks"]]
+    elif m["border"] == "source":
         border = list(struct.unpack("<4H", open(P(src["border_filepath"]), "rb").read()))
     else:
         bx, by = m["border"]
