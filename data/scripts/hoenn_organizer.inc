@@ -43,8 +43,8 @@ HoennSeek_EventScript_AnamariaLastAnswer::
 HoennSeek_EventScript_AnamariaAskSkip::
 	message HoennSeek_Text_AnamariaSkipHowMany
 	waitmessage
-	dynmultichoice 17, 0, FALSE, 6, 0, DYN_MULTICHOICE_CB_NONE, HoennSeek_Text_OrganizeSkip0, HoennSeek_Text_OrganizeSkip1, HoennSeek_Text_OrganizeSkip2, HoennSeek_Text_OrganizeSkip3, HoennSeek_Text_OrganizeSkip4, HoennSeek_Text_OrganizeSkip5, HoennSeek_Text_OrganizeSkip6, HoennSeek_Text_OrganizeSkip7, HoennSeek_Text_OrganizeSkip8, HoennSeek_Text_OrganizeSkip9, HoennSeek_Text_OrganizeSkip10, HoennSeek_Text_OrganizeSkip11, HoennSeek_Text_OrganizeSkip12, HoennSeek_Text_OrganizeSkip13
-	goto_if_gt VAR_RESULT, 13, HoennSeek_EventScript_AnamariaBye
+	dynmultichoice 17, 0, FALSE, 6, 0, DYN_MULTICHOICE_CB_NONE, HoennSeek_Text_OrganizeSkip0, HoennSeek_Text_OrganizeSkip1, HoennSeek_Text_OrganizeSkip2, HoennSeek_Text_OrganizeSkip3, HoennSeek_Text_OrganizeSkip4, HoennSeek_Text_OrganizeSkip5, HoennSeek_Text_OrganizeSkip6, HoennSeek_Text_OrganizeSkip7, HoennSeek_Text_OrganizeSkip8, HoennSeek_Text_OrganizeSkip9, HoennSeek_Text_OrganizeSkip10, HoennSeek_Text_OrganizeSkip11, HoennSeek_Text_OrganizeSkip12, HoennSeek_Text_OrganizeSkip13, HoennSeek_Text_OrganizeSkip14, HoennSeek_Text_OrganizeSkip15, HoennSeek_Text_OrganizeSkip16, HoennSeek_Text_OrganizeSkip17
+	goto_if_gt VAR_RESULT, 17, HoennSeek_EventScript_AnamariaBye
 	copyvar VAR_0x8005, VAR_RESULT
 	copyvar VAR_HOENN_ORGANIZER_SKIP, VAR_RESULT
 	addvar VAR_HOENN_ORGANIZER_SKIP, 1
@@ -200,6 +200,18 @@ HoennSeek_Text_OrganizeSkip12:
 
 HoennSeek_Text_OrganizeSkip13:
 	.string "13 BOXES$"
+
+HoennSeek_Text_OrganizeSkip14:
+	.string "14 BOXES$"
+
+HoennSeek_Text_OrganizeSkip15:
+	.string "15 BOXES$"
+
+HoennSeek_Text_OrganizeSkip16:
+	.string "16 BOXES$"
+
+HoennSeek_Text_OrganizeSkip17:
+	.string "17 BOXES$"
 
 HoennSeek_Text_AnamariaTypeLabels:
 	.string "Each type gets a box of its own,\n"

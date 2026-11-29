@@ -818,9 +818,14 @@ Lane B's `## 2.0 part NN` sections go below this line, at the end of the file.
 - BROCK's second chain step is in the nook just below MT. MOON's fossil dig (it was inside the fenced dig). Walk there from the cave's entrance and do the step: the eggshells, ONIX's rock, the MOON STONE.
 - A 2.0 save: continue it on 2.1 and check your boxes, bag, badges and a few 2.0 events (a caught legend, a finished chain from 2.0) are as you left them.
 
+### 2.1-36d (18 PC boxes)
+- Start a new game (older saves no longer load: the title shows only NEW GAME). Fill some boxes past BOX14, save from the START menu, turn off, CONTINUE: every Pokémon, box name and wallpaper in BOX15–BOX18 is back.
+- Ask ANAMARIA to sort with 18 boxes (BY TYPE names and wallpapers past BOX14; leave 15–17 boxes alone in her picker). Tested in the emulator; look at the names and wallpapers in mGBA.
+- Save in a link room or the Battle Frontier (they save the first sectors only): continue and check your boxes are unchanged. Each save path was tested on a test ROM; a real link or Frontier save wasn't.
+- Own a secret base and mix records: up to 6 bases are kept. The Ranking Hall and the Battle Tower records show 2 entries each.
 ### 2.1-37 prep (Claude's emulator playtest, Nov 29; log in `2.1-playtest.md`)
 - **The journal list after scrolling (fixed):** open POKéGEAR → JOURNAL, go to TODAY on a Saturday with lots heard, and hold DOWN to the bottom and back up. Every row reads cleanly (before the fix, a short name kept the end of the row 16 places back: "A plain fish?len?").
 - **POKéGEAR in Hoenn (fixed):** with the cursor on MAP, the bottom line says "Check the map of the HOENN region" in Hoenn (it said JOHTO, or "combined region map", though the map it opens is Hoenn's). In Johto and Kanto it's unchanged.
-- **If 18 boxes (PR #162) merges:** saves from before it don't load (only NEW GAME), as agreed. A 2.1 playtest save started before that merge will be lost, so start the real playthrough on a build with #162 in it, or before it merges and keep that build.
+- **18 boxes (#162) is in:** saves from before it don't load (only NEW GAME), as agreed, so start the real 2.1 playthrough on a new game.
 - **Still only on real hardware or a real playthrough:** link trade/battle, real-week timing, how often calls and hint lines come on a real save, the placeholder friend sprites, and Elm's/Oak's/Birch's journal calls (they need a whole region's page found).
 
