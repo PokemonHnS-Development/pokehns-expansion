@@ -1911,6 +1911,7 @@ static void OverworldBasic(void)
     RunTasks();
 #if IS_HNS
     HoennSilverStarterUpdate(); // Hoenn & Seek (2.1-09)
+    HoennPangeaStreamUpdate(); // Hoenn & Seek (2.2-07)
 #endif
     AnimateSprites();
     CameraUpdate();

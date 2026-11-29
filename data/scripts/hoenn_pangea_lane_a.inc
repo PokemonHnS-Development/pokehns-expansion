@@ -10,3 +10,10 @@
 @ 	case HOENN_CALL_X, HoennSeek_EventScript_CallX
 HoennSeek_EventScript_PhoneEvent22LaneA::
 	goto HoennSeek_EventScript_PhoneEvent22LaneB @ lane B's 2.2 calls (hoenn_pangea_lane_b.inc)
+
+@ ---------------------------------------------------------------- 2.2-07 streaming
+
+@ Every pool slot of a streamed map runs this (src/hoenn_pangea_stream.c). Its
+@ Pokémon calls out; 2.2-09 gives vignettes their lines.
+HoennSeek_EventScript_PangeaSlot::
+	goto HoennSeek_EventScript_TrainerFollower

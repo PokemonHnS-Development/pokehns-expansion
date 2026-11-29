@@ -240,6 +240,10 @@ def count_map(m, scenario):
     for o in m.get("object_events", []):
         if o.get("type") == "clone" or "graphics_id" not in o:
             continue
+        # 2.2-07's pool slots hold nothing in map.json; gen_hoenn_pangea.py checks
+        # the Pokémon that stream into them, with this same function.
+        if o.get("script") == "HoennSeek_EventScript_PangeaSlot":
+            continue
         if o.get("flag") == hidden:
             continue
         objs.append(o)

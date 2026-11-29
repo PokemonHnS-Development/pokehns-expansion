@@ -1,0 +1,259 @@
+// Hoenn & Seek 2.2-07: scene streaming, the runtime half.
+// Design: hoenn-docs/2.2-plan.md, section 5. Data: tools/hoenn/gen_hoenn_pangea.py
+// (its header explains zones, neighbours and the checks it runs).
+//
+// The problem. A map loads at most 64 object templates (OBJECT_EVENT_TEMPLATES_COUNT)
+// and a Pangea biome has far more Pokémon than that. Only the ones near you can be
+// seen, though, so a streamed map is cut into ZONES, and the templates always hold
+// the Pokémon of your zone and of its neighbours (zones close enough that something
+// in them could come into view while you stand in yours).
+//
+// The pool. The generator gives each streamed map's map.json its fixed objects
+// first, then POOL SLOTS up to 64: objects running HoennSeek_EventScript_PangeaSlot
+// with FLAG_HOENN_PANGEA_POOL_EMPTY, which is set on every map load, so a slot that
+// holds nothing never spawns. The ROM header's object count includes the slots,
+// which is what makes the engine look at them at all.
+//
+// A slot's content. The RAM copy of a slot's template (gSaveBlock1Ptr->
+// objectEventTemplates[i]) is rewritten to hold a member: graphics, place,
+// movement and its day/night flag. Which member it holds is kept in the template's
+// own spare u16 (`filler`, always 0 in the ROM): member index + 1, 0 = empty. That
+// field is saved with the templates, so a game continued from a save knows what its
+// slots hold without anything extra.
+//
+// The update. HoennPangeaStreamUpdate runs every overworld frame (one hook line in
+// src/overworld.c's OverworldBasic, next to 2.1-09's) and does nothing until the
+// tile under the camera (gSaveBlock1Ptr->pos, which follows a scripted camera too,
+// so a pan streams what it shows) is in another zone or on another map. Then:
+//   1. slots whose member's zone isn't wanted any more are emptied (their object is
+//      removed if it's out; it's out of view, by the neighbour rule);
+//   2. every wanted member not in a slot takes an empty one.
+// New members aren't spawned here: they're outside the view, and the engine spawns
+// any template that enters the view as the camera moves (TrySpawnObjectEvents).
+// Walking, running, cycling, surfing, sliding on ice and scripted moves all move
+// the camera, so all of them stream.
+//
+// Day and night. A day-only member keeps FLAG_DAY_POKEMON (set by HnS at night) and
+// a night-only one FLAG_NIGHT_POKEMON, exactly like HnS's own day/night Pokémon,
+// so the engine hides the half that isn't out. Both halves hold slots; the
+// generator counts them together.
+//
+// Loading a map. HoennPangeaOnMapLoad (src/hoenn_pangea.c) calls
+// HoennPangeaStreamOnMapLoad after the ROM templates are loaded and before objects
+// spawn, so the first frame already has the right Pokémon.
+#include "global.h"
+#include "event_data.h"
+#include "event_object_movement.h"
+#include "hoenn.h"
+#include "constants/event_objects.h"
+#include "constants/event_object_movement.h"
+#include "constants/flags.h"
+#include "constants/map_groups.h"
+#include "constants/species.h"
+#include "constants/trainer_types.h"
+
+#if IS_HNS
+
+struct HoennPangeaMember
+{
+    u16 graphicsId;
+    u8 x, y;
+    u8 elevation;
+    u8 movementType;
+    u8 range;
+    u16 flagId;      // 0, FLAG_DAY_POKEMON (day only) or FLAG_NIGHT_POKEMON (night only)
+};
+
+struct HoennPangeaZone
+{
+    u8 x0, y0, x1, y1;   // inclusive, in map tiles
+    u16 first, count;    // its members: members[first .. first + count - 1]
+    u32 neighbours;      // a bit per zone of the same map
+};
+
+struct HoennPangeaStreamMap
+{
+    u16 mapId;           // MAP_GROUP << 8 | MAP_NUM, as the MAP_* constants
+    const struct HoennPangeaZone *zones;
+    const struct HoennPangeaMember *members;
+    u8 zoneCount;
+    u8 firstSlot;        // the first pool slot's template index (after the fixed objects)
+};
+
+#include "data/hoenn_pangea_vignettes.h"
+
+#define NO_ZONE 0xFF
+#define MEMBER_WORDS 16  // a bitmap of loaded members: up to 512 per map
+
+extern const u8 HoennSeek_EventScript_PangeaSlot[];
+
+// What the last update streamed for. Reset on every map load; after a soft reset
+// it may hold anything, which costs at most one extra (idempotent) update.
+static EWRAM_DATA const struct HoennPangeaStreamMap *sStreamMap = NULL;
+static EWRAM_DATA u8 sStreamZone = 0;
+static EWRAM_DATA s16 sStreamX = 0;
+static EWRAM_DATA s16 sStreamY = 0;
+
+static const struct HoennPangeaStreamMap *FindStreamMap(void)
+{
+    u32 i;
+    u16 id = (gSaveBlock1Ptr->location.mapGroup << 8) | gSaveBlock1Ptr->location.mapNum;
+    for (i = 0; i < ARRAY_COUNT(sPangeaStreamMaps); i++)
+        if (sPangeaStreamMaps[i].mapId == id)
+            return &sPangeaStreamMaps[i];
+    return NULL;
+}
+
+static u32 ZoneAt(const struct HoennPangeaStreamMap *map, s32 x, s32 y)
+{
+    u32 i;
+    for (i = 0; i < map->zoneCount; i++)
+    {
+        const struct HoennPangeaZone *z = &map->zones[i];
+        if (x >= z->x0 && x <= z->x1 && y >= z->y0 && y <= z->y1)
+            return i;
+    }
+    return NO_ZONE; // off the map (a camera pan past the edge): keep what's loaded
+}
+
+static u32 ZoneOfMember(const struct HoennPangeaStreamMap *map, u32 member)
+{
+    u32 i;
+    for (i = 0; i < map->zoneCount; i++)
+        if (member >= map->zones[i].first && member < map->zones[i].first + map->zones[i].count)
+            return i;
+    return NO_ZONE;
+}
+
+static void EmptySlot(struct ObjectEventTemplate *t)
+{
+    t->graphicsId = OBJ_EVENT_GFX_MON_BASE + SPECIES_NONE;
+    t->kind = OBJ_KIND_NORMAL;
+    t->x = t->y = 0;
+    t->elevation = 0;
+    t->movementType = MOVEMENT_TYPE_NONE;
+    t->movementRangeX = t->movementRangeY = 0;
+    t->trainerType = TRAINER_TYPE_NONE;
+    t->trainerRange_berryTreeId = 0;
+    t->script = HoennSeek_EventScript_PangeaSlot;
+    t->flagId = FLAG_HOENN_PANGEA_POOL_EMPTY;
+    t->filler = 0;
+}
+
+static void FillSlot(struct ObjectEventTemplate *t, const struct HoennPangeaMember *m, u32 member)
+{
+    t->graphicsId = m->graphicsId;
+    t->kind = OBJ_KIND_NORMAL;
+    t->x = m->x;
+    t->y = m->y;
+    t->elevation = m->elevation;
+    t->movementType = m->movementType;
+    t->movementRangeX = t->movementRangeY = m->range;
+    t->trainerType = TRAINER_TYPE_NONE;
+    t->trainerRange_berryTreeId = 0;
+    t->script = HoennSeek_EventScript_PangeaSlot;
+    t->flagId = m->flagId;
+    t->filler = member + 1;
+}
+
+// Remove a slot's object if it's out. Not RemoveObjectEventByLocalIdAndMap: that
+// sets the template's flag, which for a day/night member is FLAG_DAY/NIGHT_POKEMON
+// and would hide every other member of that half.
+static void RemoveSlotObject(const struct ObjectEventTemplate *t)
+{
+    u8 objectEventId;
+    if (!TryGetObjectEventIdByLocalIdAndMap(t->localId, gSaveBlock1Ptr->location.mapNum,
+                                            gSaveBlock1Ptr->location.mapGroup, &objectEventId))
+        RemoveObjectEvent(&gObjectEvents[objectEventId]);
+}
+
+static void Stream(const struct HoennPangeaStreamMap *map, u32 zone, bool32 spawned)
+{
+    struct ObjectEventTemplate *templates = gSaveBlock1Ptr->objectEventTemplates;
+    u32 loaded[MEMBER_WORDS] = {0};
+    u32 want = (1u << zone) | map->zones[zone].neighbours;
+    u32 slotCount = gMapHeader.events->objectEventCount;
+    u32 i, z, next = map->firstSlot;
+
+    // 1. Let go of members that aren't wanted; note the ones that stay.
+    for (i = map->firstSlot; i < slotCount; i++)
+    {
+        u32 id = templates[i].filler;
+        if (id == 0)
+            continue;
+        if (want & (1u << ZoneOfMember(map, id - 1)))
+        {
+            loaded[(id - 1) / 32] |= 1u << ((id - 1) % 32);
+            continue;
+        }
+        if (spawned)
+            RemoveSlotObject(&templates[i]);
+        EmptySlot(&templates[i]);
+    }
+
+    // 2. Give every wanted member that isn't loaded an empty slot.
+    for (z = 0; z < map->zoneCount; z++)
+    {
+        if (!(want & (1u << z)))
+            continue;
+        for (i = map->zones[z].first; i < map->zones[z].first + map->zones[z].count; i++)
+        {
+            if (loaded[i / 32] & (1u << (i % 32)))
+                continue;
+            while (next < slotCount && templates[next].filler != 0)
+                next++;
+            if (next >= slotCount)
+                return; // can't happen: the generator checks every zone set fits the pool
+            FillSlot(&templates[next], &map->members[i], i);
+        }
+    }
+}
+
+static void Update(bool32 spawned)
+{
+    const struct HoennPangeaStreamMap *map = sStreamMap;
+    s16 x = gSaveBlock1Ptr->pos.x, y = gSaveBlock1Ptr->pos.y;
+    u32 zone;
+
+    if (map == NULL || (x == sStreamX && y == sStreamY))
+        return;
+    sStreamX = x;
+    sStreamY = y;
+    zone = ZoneAt(map, x, y);
+    if (zone == NO_ZONE || zone == sStreamZone)
+        return;
+    sStreamZone = zone;
+    Stream(map, zone, spawned);
+}
+
+void HoennPangeaStreamOnMapLoad(void)
+{
+    sStreamMap = FindStreamMap();
+    if (sStreamMap == NULL)
+        return;
+    FlagSet(FLAG_HOENN_PANGEA_POOL_EMPTY);
+    sStreamZone = NO_ZONE;
+    sStreamX = sStreamY = -1;
+    Update(FALSE); // nothing has spawned yet
+}
+
+void HoennPangeaStreamUpdate(void)
+{
+    // A game continued from a save skips the map-load hook (CB2_ContinueSavedGame):
+    // find the map again if it changed. Its slots were saved with their contents.
+    if (sStreamMap == NULL || sStreamMap->mapId != ((gSaveBlock1Ptr->location.mapGroup << 8) | gSaveBlock1Ptr->location.mapNum))
+    {
+        const struct HoennPangeaStreamMap *map = FindStreamMap();
+        if (map == NULL)
+        {
+            sStreamMap = NULL;
+            return;
+        }
+        sStreamMap = map;
+        sStreamZone = NO_ZONE;
+        sStreamX = sStreamY = -1;
+    }
+    Update(TRUE);
+}
+
+#endif // IS_HNS

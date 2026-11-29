@@ -77,6 +77,8 @@ void HoennUpdateLeaderWeekends(void); // 2.1-18: leaders' weekends (src/hoenn_2_
 u16 Hoenn21LaneBDueCall(void); // src/hoenn_2_1_lane_b.c (2.1-02)
 // 2.2 (Pangea, hoenn-docs/2.2-plan.md)
 void HoennPangeaOnMapLoad(void);        // 2.2-01: every map load, before OnTransition (src/hoenn_pangea.c)
+void HoennPangeaStreamOnMapLoad(void); // 2.2-07, src/hoenn_pangea_stream.c
+void HoennPangeaStreamUpdate(void);
 bool32 HoennInPangea(void);             // 2.2-01: the current map is a Pangea biome map
 u16 HoennPangeaVisitedCount(void);      // 2.2-01: specialvar, biomes visited (THE HEART counts too)
 u16 Hoenn22LaneADueCall(void);          // src/hoenn_pangea_lane_a.c (2.2-01)
