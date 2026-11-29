@@ -1,0 +1,1894 @@
+{
+ "TRAINER_AARON": {
+  "0": {
+   "evs": null,
+   "item": "Leftovers",
+   "nature": null
+  },
+  "1": {
+   "evs": null,
+   "item": "Life Orb",
+   "nature": null
+  },
+  "2": {
+   "evs": null,
+   "item": "Choice Band",
+   "nature": null
+  },
+  "3": {
+   "evs": null,
+   "item": "Life Orb",
+   "nature": null
+  },
+  "4": {
+   "evs": null,
+   "item": "Charcoal",
+   "nature": null
+  },
+  "5": {
+   "evs": null,
+   "item": "Life Orb",
+   "nature": null
+  }
+ },
+ "TRAINER_ARCHIE": {
+  "0": {
+   "evs": null,
+   "item": null,
+   "nature": null
+  },
+  "1": {
+   "evs": null,
+   "item": null,
+   "nature": null
+  },
+  "2": {
+   "evs": null,
+   "item": null,
+   "nature": null
+  },
+  "3": {
+   "evs": null,
+   "item": null,
+   "nature": null
+  },
+  "4": {
+   "evs": null,
+   "item": null,
+   "nature": null
+  },
+  "5": {
+   "evs": null,
+   "item": "Life Orb",
+   "nature": null
+  }
+ },
+ "TRAINER_ATHENA": {
+  "0": {
+   "evs": null,
+   "item": "Silk Scarf",
+   "nature": null
+  },
+  "1": {
+   "evs": null,
+   "item": "Magnet",
+   "nature": null
+  },
+  "2": {
+   "evs": null,
+   "item": "Life Orb",
+   "nature": null
+  },
+  "3": {
+   "evs": null,
+   "item": "Leftovers",
+   "nature": null
+  },
+  "4": {
+   "evs": null,
+   "item": "Life Orb",
+   "nature": null
+  },
+  "5": {
+   "evs": null,
+   "item": "Leftovers",
+   "nature": null
+  }
+ },
+ "TRAINER_AURON": {
+  "0": {
+   "evs": null,
+   "item": "Magnet",
+   "nature": null
+  },
+  "1": {
+   "evs": null,
+   "item": "Black Belt",
+   "nature": null
+  },
+  "2": {
+   "evs": null,
+   "item": "Leftovers",
+   "nature": null
+  },
+  "3": {
+   "evs": null,
+   "item": "Leftovers",
+   "nature": null
+  },
+  "4": {
+   "evs": null,
+   "item": "Life Orb",
+   "nature": null
+  },
+  "5": {
+   "evs": null,
+   "item": "Choice Scarf",
+   "nature": null
+  }
+ },
+ "TRAINER_BLAINE_HNS": {
+  "0": {
+   "evs": null,
+   "item": "Quick Claw",
+   "nature": null
+  },
+  "1": {
+   "evs": null,
+   "item": "Sitrus Berry",
+   "nature": null
+  },
+  "2": {
+   "evs": null,
+   "item": "Miracle Seed",
+   "nature": null
+  },
+  "3": {
+   "evs": null,
+   "item": "Leftovers",
+   "nature": null
+  },
+  "4": {
+   "evs": null,
+   "item": "White Herb",
+   "nature": null
+  },
+  "5": {
+   "evs": null,
+   "item": "Charcoal",
+   "nature": null
+  }
+ },
+ "TRAINER_BLAINE_POSTOBC_HNS": {
+  "0": {
+   "evs": null,
+   "item": "Heat Rock",
+   "nature": null
+  },
+  "1": {
+   "evs": null,
+   "item": "Magnet",
+   "nature": null
+  },
+  "2": {
+   "evs": null,
+   "item": "Scope Lens",
+   "nature": null
+  },
+  "3": {
+   "evs": null,
+   "item": "Absorb Bulb",
+   "nature": null
+  },
+  "4": {
+   "evs": null,
+   "item": "Rock Incense",
+   "nature": null
+  },
+  "5": {
+   "evs": null,
+   "item": "Leftovers",
+   "nature": null
+  }
+ },
+ "TRAINER_BLUE_HNS": {
+  "0": {
+   "evs": null,
+   "item": "Sitrus Berry",
+   "nature": null
+  },
+  "1": {
+   "evs": null,
+   "item": "Sharp Beak",
+   "nature": null
+  },
+  "2": {
+   "evs": null,
+   "item": "Scope Lens",
+   "nature": null
+  },
+  "3": {
+   "evs": null,
+   "item": "Leftovers",
+   "nature": null
+  },
+  "4": {
+   "evs": null,
+   "item": "Focus Band",
+   "nature": null
+  },
+  "5": {
+   "evs": null,
+   "item": "Silk Scarf",
+   "nature": null
+  }
+ },
+ "TRAINER_BLUE_POSTOBC_HNS": {
+  "0": {
+   "evs": null,
+   "item": "Loaded Dice",
+   "nature": null
+  },
+  "1": {
+   "evs": null,
+   "item": "Quick Claw",
+   "nature": null
+  },
+  "2": {
+   "evs": null,
+   "item": "Scope Lens",
+   "nature": null
+  },
+  "3": {
+   "evs": null,
+   "item": "Thick Club",
+   "nature": null
+  },
+  "4": {
+   "evs": null,
+   "item": "Rocky Helmet",
+   "nature": null
+  },
+  "5": {
+   "evs": null,
+   "item": "Sitrus Berry",
+   "nature": null
+  }
+ },
+ "TRAINER_BRAWLY_1": {
+  "0": {
+   "evs": null,
+   "item": null,
+   "nature": null
+  },
+  "1": {
+   "evs": null,
+   "item": null,
+   "nature": null
+  },
+  "2": {
+   "evs": null,
+   "item": null,
+   "nature": null
+  },
+  "3": {
+   "evs": null,
+   "item": null,
+   "nature": null
+  },
+  "4": {
+   "evs": null,
+   "item": null,
+   "nature": null
+  },
+  "5": {
+   "evs": null,
+   "item": "Sitrus Berry",
+   "nature": null
+  }
+ },
+ "TRAINER_BRAXTON": {
+  "0": {
+   "evs": null,
+   "item": "Flame Orb",
+   "nature": null
+  },
+  "1": {
+   "evs": null,
+   "item": "Leftovers",
+   "nature": null
+  },
+  "2": {
+   "evs": null,
+   "item": "Choice Specs",
+   "nature": null
+  },
+  "3": {
+   "evs": null,
+   "item": "Miracle Seed",
+   "nature": null
+  },
+  "4": {
+   "evs": null,
+   "item": "Leftovers",
+   "nature": null
+  },
+  "5": {
+   "evs": null,
+   "item": "Choice Band",
+   "nature": null
+  }
+ },
+ "TRAINER_BRENDAN_LILYCOVE_MUDKIP": {
+  "0": {
+   "evs": "4 HP / 252 SpA / 252 Spe",
+   "item": "Life Orb",
+   "nature": "Timid"
+  },
+  "1": {
+   "evs": "4 HP / 252 SpA / 252 Spe",
+   "item": "Life Orb",
+   "nature": "Timid"
+  },
+  "2": {
+   "evs": "4 HP / 252 Atk / 252 Spe",
+   "item": "Scope Lens",
+   "nature": "Jolly"
+  }
+ },
+ "TRAINER_BROCK_HNS": {
+  "0": {
+   "evs": null,
+   "item": "Quick Claw",
+   "nature": null
+  },
+  "1": {
+   "evs": null,
+   "item": "Hard Stone",
+   "nature": null
+  },
+  "2": {
+   "evs": null,
+   "item": "Scope Lens",
+   "nature": null
+  },
+  "3": {
+   "evs": null,
+   "item": "Focus Band",
+   "nature": null
+  },
+  "4": {
+   "evs": null,
+   "item": "Hard Stone",
+   "nature": null
+  },
+  "5": {
+   "evs": null,
+   "item": "Quick Claw",
+   "nature": null
+  }
+ },
+ "TRAINER_BROCK_POSTOBC_HNS": {
+  "0": {
+   "evs": null,
+   "item": "Razor Claw",
+   "nature": null
+  },
+  "1": {
+   "evs": null,
+   "item": "Toxic Orb",
+   "nature": null
+  },
+  "2": {
+   "evs": null,
+   "item": null,
+   "nature": null
+  },
+  "3": {
+   "evs": null,
+   "item": null,
+   "nature": null
+  },
+  "4": {
+   "evs": null,
+   "item": "Hard Stone",
+   "nature": null
+  },
+  "5": {
+   "evs": null,
+   "item": "Magnet",
+   "nature": null
+  }
+ },
+ "TRAINER_BRUNO_2_HNS": {
+  "0": {
+   "evs": null,
+   "item": "Quick Claw",
+   "nature": null
+  },
+  "1": {
+   "evs": null,
+   "item": "Scope Lens",
+   "nature": null
+  },
+  "2": {
+   "evs": null,
+   "item": "Quick Claw",
+   "nature": null
+  },
+  "3": {
+   "evs": null,
+   "item": null,
+   "nature": null
+  },
+  "4": {
+   "evs": null,
+   "item": "Scope Lens",
+   "nature": null
+  },
+  "5": {
+   "evs": null,
+   "item": "Leftovers",
+   "nature": null
+  }
+ },
+ "TRAINER_BRUNO_POSTOBC_HNS": {
+  "0": {
+   "evs": "252 SpD",
+   "item": "Assault Vest",
+   "nature": null
+  },
+  "1": {
+   "evs": null,
+   "item": null,
+   "nature": null
+  },
+  "2": {
+   "evs": null,
+   "item": "Loaded Dice",
+   "nature": null
+  },
+  "3": {
+   "evs": null,
+   "item": "Sitrus Berry",
+   "nature": null
+  },
+  "4": {
+   "evs": null,
+   "item": "Expert Belt",
+   "nature": null
+  },
+  "5": {
+   "evs": null,
+   "item": "Flame Orb",
+   "nature": null
+  }
+ },
+ "TRAINER_CAROLINA": {
+  "0": {
+   "evs": null,
+   "item": "Flame Orb",
+   "nature": null
+  },
+  "1": {
+   "evs": null,
+   "item": "Life Orb",
+   "nature": null
+  },
+  "2": {
+   "evs": null,
+   "item": "Black Sludge",
+   "nature": null
+  },
+  "3": {
+   "evs": null,
+   "item": "Leftovers",
+   "nature": null
+  },
+  "4": {
+   "evs": null,
+   "item": "Charcoal",
+   "nature": null
+  },
+  "5": {
+   "evs": null,
+   "item": "Magnet",
+   "nature": null
+  }
+ },
+ "TRAINER_CONOR": {
+  "0": {
+   "evs": null,
+   "item": "Leftovers",
+   "nature": null
+  },
+  "1": {
+   "evs": null,
+   "item": "Life Orb",
+   "nature": null
+  },
+  "2": {
+   "evs": null,
+   "item": "Never-Melt Ice",
+   "nature": null
+  },
+  "3": {
+   "evs": null,
+   "item": "Metal Coat",
+   "nature": null
+  },
+  "4": {
+   "evs": null,
+   "item": "Leftovers",
+   "nature": null
+  },
+  "5": {
+   "evs": null,
+   "item": "Flame Orb",
+   "nature": null
+  }
+ },
+ "TRAINER_DRAKE": {
+  "0": {
+   "evs": null,
+   "item": null,
+   "nature": null
+  },
+  "1": {
+   "evs": null,
+   "item": null,
+   "nature": null
+  },
+  "2": {
+   "evs": null,
+   "item": null,
+   "nature": null
+  },
+  "3": {
+   "evs": null,
+   "item": null,
+   "nature": null
+  },
+  "4": {
+   "evs": null,
+   "item": null,
+   "nature": null
+  },
+  "5": {
+   "evs": null,
+   "item": "Lum Berry",
+   "nature": null
+  }
+ },
+ "TRAINER_ERIKA_HNS": {
+  "0": {
+   "evs": null,
+   "item": "Focus Band",
+   "nature": null
+  },
+  "1": {
+   "evs": null,
+   "item": null,
+   "nature": null
+  },
+  "2": {
+   "evs": null,
+   "item": null,
+   "nature": null
+  },
+  "3": {
+   "evs": null,
+   "item": "Leftovers",
+   "nature": null
+  },
+  "4": {
+   "evs": null,
+   "item": "Poison Barb",
+   "nature": null
+  },
+  "5": {
+   "evs": null,
+   "item": "Miracle Seed",
+   "nature": null
+  }
+ },
+ "TRAINER_ERIKA_POSTOBC_HNS": {
+  "0": {
+   "evs": null,
+   "item": "Focus Sash",
+   "nature": null
+  },
+  "1": {
+   "evs": null,
+   "item": "Leftovers",
+   "nature": null
+  },
+  "2": {
+   "evs": null,
+   "item": null,
+   "nature": null
+  },
+  "3": {
+   "evs": null,
+   "item": "Miracle Seed",
+   "nature": null
+  },
+  "4": {
+   "evs": null,
+   "item": "Lum Berry",
+   "nature": null
+  },
+  "5": {
+   "evs": null,
+   "item": null,
+   "nature": null
+  }
+ },
+ "TRAINER_FLANNERY_1": {
+  "0": {
+   "evs": null,
+   "item": null,
+   "nature": null
+  },
+  "1": {
+   "evs": null,
+   "item": null,
+   "nature": null
+  },
+  "2": {
+   "evs": null,
+   "item": null,
+   "nature": null
+  },
+  "3": {
+   "evs": null,
+   "item": null,
+   "nature": null
+  },
+  "4": {
+   "evs": null,
+   "item": null,
+   "nature": null
+  },
+  "5": {
+   "evs": null,
+   "item": "Sitrus Berry",
+   "nature": null
+  }
+ },
+ "TRAINER_FREDRICK": {
+  "0": {
+   "evs": null,
+   "item": "Leftovers",
+   "nature": null
+  },
+  "1": {
+   "evs": null,
+   "item": "Leftovers",
+   "nature": null
+  },
+  "2": {
+   "evs": null,
+   "item": "Toxic Orb",
+   "nature": null
+  },
+  "3": {
+   "evs": null,
+   "item": "Leftovers",
+   "nature": null
+  },
+  "4": {
+   "evs": null,
+   "item": "Sitrus Berry",
+   "nature": null
+  },
+  "5": {
+   "evs": null,
+   "item": "Expert Belt",
+   "nature": null
+  }
+ },
+ "TRAINER_GLACIA": {
+  "0": {
+   "evs": null,
+   "item": null,
+   "nature": null
+  },
+  "1": {
+   "evs": null,
+   "item": null,
+   "nature": null
+  },
+  "2": {
+   "evs": null,
+   "item": null,
+   "nature": null
+  },
+  "3": {
+   "evs": null,
+   "item": null,
+   "nature": null
+  },
+  "4": {
+   "evs": null,
+   "item": null,
+   "nature": null
+  },
+  "5": {
+   "evs": null,
+   "item": "Sitrus Berry",
+   "nature": null
+  }
+ },
+ "TRAINER_JANINE_HNS": {
+  "0": {
+   "evs": null,
+   "item": "Leftovers",
+   "nature": null
+  },
+  "1": {
+   "evs": null,
+   "item": null,
+   "nature": null
+  },
+  "2": {
+   "evs": null,
+   "item": null,
+   "nature": null
+  },
+  "3": {
+   "evs": null,
+   "item": "Quick Claw",
+   "nature": null
+  },
+  "4": {
+   "evs": null,
+   "item": null,
+   "nature": null
+  },
+  "5": {
+   "evs": null,
+   "item": "Bright Powder",
+   "nature": null
+  }
+ },
+ "TRAINER_JANINE_POSTOBC_HNS": {
+  "0": {
+   "evs": null,
+   "item": null,
+   "nature": null
+  },
+  "1": {
+   "evs": null,
+   "item": "Fairy Feather",
+   "nature": null
+  },
+  "2": {
+   "evs": null,
+   "item": "Leftovers",
+   "nature": null
+  },
+  "3": {
+   "evs": null,
+   "item": null,
+   "nature": null
+  },
+  "4": {
+   "evs": null,
+   "item": "Flying Gem",
+   "nature": null
+  },
+  "5": {
+   "evs": null,
+   "item": "Bright Powder",
+   "nature": null
+  }
+ },
+ "TRAINER_JUAN_1": {
+  "0": {
+   "evs": null,
+   "item": null,
+   "nature": null
+  },
+  "1": {
+   "evs": null,
+   "item": null,
+   "nature": null
+  },
+  "2": {
+   "evs": null,
+   "item": null,
+   "nature": null
+  },
+  "3": {
+   "evs": null,
+   "item": null,
+   "nature": null
+  },
+  "4": {
+   "evs": null,
+   "item": null,
+   "nature": null
+  },
+  "5": {
+   "evs": null,
+   "item": "Sitrus Berry",
+   "nature": null
+  }
+ },
+ "TRAINER_KAREN_2_HNS": {
+  "0": {
+   "evs": null,
+   "item": "Sitrus Berry",
+   "nature": null
+  },
+  "1": {
+   "evs": null,
+   "item": null,
+   "nature": null
+  },
+  "2": {
+   "evs": null,
+   "item": "Scope Lens",
+   "nature": null
+  },
+  "3": {
+   "evs": null,
+   "item": "Sharp Beak",
+   "nature": null
+  },
+  "4": {
+   "evs": null,
+   "item": "Leftovers",
+   "nature": null
+  },
+  "5": {
+   "evs": null,
+   "item": "Charcoal",
+   "nature": null
+  }
+ },
+ "TRAINER_KAREN_POSTOBC_HNS": {
+  "0": {
+   "evs": null,
+   "item": "Black Glasses",
+   "nature": null
+  },
+  "1": {
+   "evs": null,
+   "item": "Razor Claw",
+   "nature": null
+  },
+  "2": {
+   "evs": null,
+   "item": "Charcoal",
+   "nature": null
+  },
+  "3": {
+   "evs": null,
+   "item": null,
+   "nature": null
+  },
+  "4": {
+   "evs": null,
+   "item": "Flame Orb",
+   "nature": null
+  },
+  "5": {
+   "evs": null,
+   "item": null,
+   "nature": null
+  }
+ },
+ "TRAINER_KATELYNN": {
+  "0": {
+   "evs": null,
+   "item": "Choice Specs",
+   "nature": null
+  },
+  "1": {
+   "evs": null,
+   "item": "Leftovers",
+   "nature": null
+  },
+  "2": {
+   "evs": null,
+   "item": "Life Orb",
+   "nature": null
+  },
+  "3": {
+   "evs": null,
+   "item": "Life Orb",
+   "nature": null
+  },
+  "4": {
+   "evs": null,
+   "item": "Choice Band",
+   "nature": null
+  },
+  "5": {
+   "evs": null,
+   "item": "Choice Specs",
+   "nature": null
+  }
+ },
+ "TRAINER_KOGA_2_HNS": {
+  "0": {
+   "evs": null,
+   "item": "Chesto Berry",
+   "nature": null
+  },
+  "1": {
+   "evs": null,
+   "item": "Leftovers",
+   "nature": null
+  },
+  "2": {
+   "evs": null,
+   "item": null,
+   "nature": null
+  },
+  "3": {
+   "evs": null,
+   "item": "Quick Claw",
+   "nature": null
+  },
+  "4": {
+   "evs": null,
+   "item": "Bright Powder",
+   "nature": null
+  },
+  "5": {
+   "evs": null,
+   "item": "Leftovers",
+   "nature": null
+  }
+ },
+ "TRAINER_KOGA_POSTOBC_HNS": {
+  "0": {
+   "evs": null,
+   "item": null,
+   "nature": null
+  },
+  "1": {
+   "evs": null,
+   "item": "Black Sludge",
+   "nature": null
+  },
+  "2": {
+   "evs": "252 Spe",
+   "item": "Blunder Policy",
+   "nature": null
+  },
+  "3": {
+   "evs": null,
+   "item": "Life Orb",
+   "nature": null
+  },
+  "4": {
+   "evs": null,
+   "item": "Bright Powder",
+   "nature": null
+  },
+  "5": {
+   "evs": null,
+   "item": null,
+   "nature": null
+  }
+ },
+ "TRAINER_LANCE_2_HNS": {
+  "0": {
+   "evs": null,
+   "item": null,
+   "nature": null
+  },
+  "1": {
+   "evs": null,
+   "item": "Sitrus Berry",
+   "nature": null
+  },
+  "2": {
+   "evs": null,
+   "item": "Quick Claw",
+   "nature": null
+  },
+  "3": {
+   "evs": null,
+   "item": "Leftovers",
+   "nature": null
+  },
+  "4": {
+   "evs": null,
+   "item": "Scope Lens",
+   "nature": null
+  },
+  "5": {
+   "evs": null,
+   "item": "Silk Scarf",
+   "nature": null
+  }
+ },
+ "TRAINER_LANCE_POSTOBC_HNS": {
+  "0": {
+   "evs": null,
+   "item": "Assault Vest",
+   "nature": null
+  },
+  "1": {
+   "evs": null,
+   "item": "Eject Button",
+   "nature": null
+  },
+  "2": {
+   "evs": null,
+   "item": null,
+   "nature": null
+  },
+  "3": {
+   "evs": null,
+   "item": "Silk Scarf",
+   "nature": null
+  },
+  "4": {
+   "evs": null,
+   "item": "Scope Lens",
+   "nature": null
+  },
+  "5": {
+   "evs": null,
+   "item": "Leftovers",
+   "nature": null
+  }
+ },
+ "TRAINER_LEONEL": {
+  "0": {
+   "evs": null,
+   "item": "Life Orb",
+   "nature": null
+  },
+  "1": {
+   "evs": null,
+   "item": "Sharp Beak",
+   "nature": null
+  },
+  "2": {
+   "evs": null,
+   "item": "Life Orb",
+   "nature": null
+  },
+  "3": {
+   "evs": null,
+   "item": "Leftovers",
+   "nature": null
+  },
+  "4": {
+   "evs": null,
+   "item": "Leftovers",
+   "nature": null
+  },
+  "5": {
+   "evs": null,
+   "item": "Expert Belt",
+   "nature": null
+  }
+ },
+ "TRAINER_LTSURGE_HNS": {
+  "0": {
+   "evs": null,
+   "item": "Focus Band",
+   "nature": null
+  },
+  "1": {
+   "evs": null,
+   "item": null,
+   "nature": null
+  },
+  "2": {
+   "evs": null,
+   "item": "Leftovers",
+   "nature": null
+  },
+  "3": {
+   "evs": null,
+   "item": null,
+   "nature": null
+  },
+  "4": {
+   "evs": null,
+   "item": "Scope Lens",
+   "nature": null
+  },
+  "5": {
+   "evs": null,
+   "item": "Magnet",
+   "nature": null
+  }
+ },
+ "TRAINER_LTSURGE_POSTOBC_HNS": {
+  "0": {
+   "evs": null,
+   "item": "Normal Gem",
+   "nature": null
+  },
+  "1": {
+   "evs": null,
+   "item": null,
+   "nature": null
+  },
+  "2": {
+   "evs": null,
+   "item": "Leftovers",
+   "nature": null
+  },
+  "3": {
+   "evs": null,
+   "item": "Terrain Extender",
+   "nature": null
+  },
+  "4": {
+   "evs": null,
+   "item": "Scope Lens",
+   "nature": null
+  },
+  "5": {
+   "evs": null,
+   "item": "Electric Seed",
+   "nature": null
+  }
+ },
+ "TRAINER_MARCEL": {
+  "0": {
+   "evs": null,
+   "item": "Magnet",
+   "nature": null
+  },
+  "1": {
+   "evs": null,
+   "item": "Life Orb",
+   "nature": null
+  },
+  "2": {
+   "evs": null,
+   "item": "Never-Melt Ice",
+   "nature": null
+  },
+  "3": {
+   "evs": null,
+   "item": "Leftovers",
+   "nature": null
+  },
+  "4": {
+   "evs": null,
+   "item": "Leftovers",
+   "nature": null
+  },
+  "5": {
+   "evs": null,
+   "item": "Life Orb",
+   "nature": null
+  }
+ },
+ "TRAINER_MAXIE_MOSSDEEP": {
+  "0": {
+   "evs": null,
+   "item": "Heat Rock",
+   "nature": null
+  },
+  "1": {
+   "evs": null,
+   "item": null,
+   "nature": null
+  },
+  "2": {
+   "evs": null,
+   "item": "Life Orb",
+   "nature": null
+  }
+ },
+ "TRAINER_MAXIE_MT_CHIMNEY": {
+  "0": {
+   "evs": null,
+   "item": null,
+   "nature": null
+  },
+  "1": {
+   "evs": null,
+   "item": null,
+   "nature": null
+  },
+  "2": {
+   "evs": null,
+   "item": null,
+   "nature": null
+  },
+  "3": {
+   "evs": null,
+   "item": null,
+   "nature": null
+  },
+  "4": {
+   "evs": null,
+   "item": null,
+   "nature": null
+  },
+  "5": {
+   "evs": null,
+   "item": "Life Orb",
+   "nature": null
+  }
+ },
+ "TRAINER_MAY_LILYCOVE_MUDKIP": {
+  "0": {
+   "evs": "4 HP / 252 Atk / 252 Spe",
+   "item": "Life Orb",
+   "nature": "Adamant"
+  },
+  "1": {
+   "evs": "4 HP / 252 SpA / 252 Spe",
+   "item": "Choice Specs",
+   "nature": "Modest"
+  },
+  "2": {
+   "evs": "4 HP / 252 SpA / 252 Spe",
+   "item": "White Herb",
+   "nature": "Modest"
+  }
+ },
+ "TRAINER_MISTY_HNS": {
+  "0": {
+   "evs": null,
+   "item": null,
+   "nature": null
+  },
+  "1": {
+   "evs": null,
+   "item": "Quick Claw",
+   "nature": null
+  },
+  "2": {
+   "evs": null,
+   "item": "Leftovers",
+   "nature": null
+  },
+  "3": {
+   "evs": null,
+   "item": null,
+   "nature": null
+  },
+  "4": {
+   "evs": null,
+   "item": "Never Melt Ice",
+   "nature": null
+  },
+  "5": {
+   "evs": null,
+   "item": "Mystic Water",
+   "nature": null
+  }
+ },
+ "TRAINER_MISTY_POSTOBC_HNS": {
+  "0": {
+   "evs": null,
+   "item": "Damp Rock",
+   "nature": null
+  },
+  "1": {
+   "evs": null,
+   "item": "Quick Claw",
+   "nature": null
+  },
+  "2": {
+   "evs": "32 HP / 40 Def / 12 SpD",
+   "item": "Leftovers",
+   "nature": null
+  },
+  "3": {
+   "evs": null,
+   "item": "Shell Bell",
+   "nature": null
+  },
+  "4": {
+   "evs": null,
+   "item": null,
+   "nature": null
+  },
+  "5": {
+   "evs": null,
+   "item": "Mystic Water",
+   "nature": null
+  }
+ },
+ "TRAINER_NORMAN_1": {
+  "0": {
+   "evs": null,
+   "item": null,
+   "nature": null
+  },
+  "1": {
+   "evs": null,
+   "item": null,
+   "nature": null
+  },
+  "2": {
+   "evs": null,
+   "item": null,
+   "nature": null
+  },
+  "3": {
+   "evs": null,
+   "item": null,
+   "nature": null
+  },
+  "4": {
+   "evs": null,
+   "item": null,
+   "nature": null
+  },
+  "5": {
+   "evs": null,
+   "item": "Sitrus Berry",
+   "nature": null
+  }
+ },
+ "TRAINER_PAXTON": {
+  "0": {
+   "evs": null,
+   "item": "Choice Band",
+   "nature": null
+  },
+  "1": {
+   "evs": null,
+   "item": "Leftovers",
+   "nature": null
+  },
+  "2": {
+   "evs": null,
+   "item": "Silk Scarf",
+   "nature": null
+  },
+  "3": {
+   "evs": null,
+   "item": "Heat Rock",
+   "nature": null
+  },
+  "4": {
+   "evs": null,
+   "item": "Toxic Orb",
+   "nature": null
+  },
+  "5": {
+   "evs": null,
+   "item": "Life Orb",
+   "nature": null
+  }
+ },
+ "TRAINER_PHOEBE": {
+  "0": {
+   "evs": null,
+   "item": null,
+   "nature": null
+  },
+  "1": {
+   "evs": null,
+   "item": null,
+   "nature": null
+  },
+  "2": {
+   "evs": null,
+   "item": null,
+   "nature": null
+  },
+  "3": {
+   "evs": null,
+   "item": null,
+   "nature": null
+  },
+  "4": {
+   "evs": null,
+   "item": null,
+   "nature": null
+  },
+  "5": {
+   "evs": null,
+   "item": "Leftovers",
+   "nature": null
+  }
+ },
+ "TRAINER_QUINCY": {
+  "0": {
+   "evs": null,
+   "item": "Leftovers",
+   "nature": null
+  },
+  "1": {
+   "evs": null,
+   "item": "Leftovers",
+   "nature": null
+  },
+  "2": {
+   "evs": null,
+   "item": "Leftovers",
+   "nature": null
+  },
+  "3": {
+   "evs": null,
+   "item": "Life Orb",
+   "nature": null
+  },
+  "4": {
+   "evs": null,
+   "item": "Life Orb",
+   "nature": null
+  },
+  "5": {
+   "evs": null,
+   "item": "Choice Band",
+   "nature": null
+  }
+ },
+ "TRAINER_RED_HNS": {
+  "0": {
+   "evs": null,
+   "item": "Light Ball",
+   "nature": null
+  },
+  "1": {
+   "evs": null,
+   "item": "Leftovers",
+   "nature": null
+  },
+  "2": {
+   "evs": null,
+   "item": "Charcoal",
+   "nature": null
+  },
+  "3": {
+   "evs": null,
+   "item": "Miracle Seed",
+   "nature": null
+  },
+  "4": {
+   "evs": null,
+   "item": "Quick Claw",
+   "nature": null
+  },
+  "5": {
+   "evs": null,
+   "item": "Sitrus Berry",
+   "nature": null
+  }
+ },
+ "TRAINER_ROXANNE_1": {
+  "0": {
+   "evs": null,
+   "item": null,
+   "nature": null
+  },
+  "1": {
+   "evs": null,
+   "item": null,
+   "nature": null
+  },
+  "2": {
+   "evs": null,
+   "item": null,
+   "nature": null
+  },
+  "3": {
+   "evs": null,
+   "item": null,
+   "nature": null
+  },
+  "4": {
+   "evs": null,
+   "item": null,
+   "nature": null
+  },
+  "5": {
+   "evs": null,
+   "item": "Sitrus Berry",
+   "nature": null
+  }
+ },
+ "TRAINER_RUBEN": {
+  "0": {
+   "evs": null,
+   "item": "Miracle Seed",
+   "nature": null
+  },
+  "1": {
+   "evs": null,
+   "item": "Leftovers",
+   "nature": null
+  },
+  "2": {
+   "evs": null,
+   "item": "Life Orb",
+   "nature": null
+  },
+  "3": {
+   "evs": null,
+   "item": "Charcoal",
+   "nature": null
+  },
+  "4": {
+   "evs": null,
+   "item": "Leftovers",
+   "nature": null
+  },
+  "5": {
+   "evs": null,
+   "item": "Choice Band",
+   "nature": null
+  }
+ },
+ "TRAINER_SABRINA_HNS": {
+  "0": {
+   "evs": null,
+   "item": "Quick Claw",
+   "nature": null
+  },
+  "1": {
+   "evs": null,
+   "item": null,
+   "nature": null
+  },
+  "2": {
+   "evs": null,
+   "item": "Chesto Berry",
+   "nature": null
+  },
+  "3": {
+   "evs": null,
+   "item": "Leftovers",
+   "nature": null
+  },
+  "4": {
+   "evs": null,
+   "item": null,
+   "nature": null
+  },
+  "5": {
+   "evs": null,
+   "item": "Twisted Spoon",
+   "nature": null
+  }
+ },
+ "TRAINER_SABRINA_POSTOBC_HNS": {
+  "0": {
+   "evs": null,
+   "item": "Eviolite",
+   "nature": null
+  },
+  "1": {
+   "evs": null,
+   "item": "Quick Claw",
+   "nature": null
+  },
+  "2": {
+   "evs": null,
+   "item": null,
+   "nature": null
+  },
+  "3": {
+   "evs": null,
+   "item": null,
+   "nature": null
+  },
+  "4": {
+   "evs": null,
+   "item": "Leftovers",
+   "nature": null
+  },
+  "5": {
+   "evs": null,
+   "item": null,
+   "nature": null
+  }
+ },
+ "TRAINER_SAMUEL": {
+  "0": {
+   "evs": null,
+   "item": "Choice Scarf",
+   "nature": null
+  },
+  "1": {
+   "evs": null,
+   "item": "Choice Band",
+   "nature": null
+  },
+  "2": {
+   "evs": null,
+   "item": "Leftovers",
+   "nature": null
+  },
+  "3": {
+   "evs": null,
+   "item": "Never-Melt Ice",
+   "nature": null
+  },
+  "4": {
+   "evs": null,
+   "item": "Life Orb",
+   "nature": null
+  },
+  "5": {
+   "evs": null,
+   "item": "Life Orb",
+   "nature": null
+  }
+ },
+ "TRAINER_SHELLY_SEAFLOOR_CAVERN": {
+  "0": {
+   "evs": null,
+   "item": "Damp Rock",
+   "nature": null
+  },
+  "1": {
+   "evs": null,
+   "item": null,
+   "nature": null
+  },
+  "2": {
+   "evs": null,
+   "item": "Life Orb",
+   "nature": null
+  }
+ },
+ "TRAINER_SIDNEY": {
+  "0": {
+   "evs": null,
+   "item": null,
+   "nature": null
+  },
+  "1": {
+   "evs": null,
+   "item": null,
+   "nature": null
+  },
+  "2": {
+   "evs": null,
+   "item": null,
+   "nature": null
+  },
+  "3": {
+   "evs": null,
+   "item": null,
+   "nature": null
+  },
+  "4": {
+   "evs": null,
+   "item": null,
+   "nature": null
+  },
+  "5": {
+   "evs": null,
+   "item": "Scope Lens",
+   "nature": null
+  }
+ },
+ "TRAINER_TATE_AND_LIZA_1": {
+  "0": {
+   "evs": null,
+   "item": null,
+   "nature": null
+  },
+  "1": {
+   "evs": null,
+   "item": null,
+   "nature": null
+  },
+  "2": {
+   "evs": null,
+   "item": null,
+   "nature": null
+  },
+  "3": {
+   "evs": null,
+   "item": null,
+   "nature": null
+  },
+  "4": {
+   "evs": null,
+   "item": null,
+   "nature": null
+  },
+  "5": {
+   "evs": null,
+   "item": "Sitrus Berry",
+   "nature": null
+  }
+ },
+ "TRAINER_VITO": {
+  "0": {
+   "evs": null,
+   "item": "Choice Band",
+   "nature": null
+  },
+  "1": {
+   "evs": null,
+   "item": "Light Clay",
+   "nature": null
+  },
+  "2": {
+   "evs": null,
+   "item": "Black Sludge",
+   "nature": null
+  },
+  "3": {
+   "evs": null,
+   "item": "Life Orb",
+   "nature": null
+  },
+  "4": {
+   "evs": null,
+   "item": "Leftovers",
+   "nature": null
+  },
+  "5": {
+   "evs": null,
+   "item": "Life Orb",
+   "nature": null
+  }
+ },
+ "TRAINER_WALLACE": {
+  "0": {
+   "evs": null,
+   "item": null,
+   "nature": null
+  },
+  "1": {
+   "evs": null,
+   "item": null,
+   "nature": null
+  },
+  "2": {
+   "evs": null,
+   "item": null,
+   "nature": null
+  },
+  "3": {
+   "evs": null,
+   "item": null,
+   "nature": null
+  },
+  "4": {
+   "evs": null,
+   "item": null,
+   "nature": null
+  },
+  "5": {
+   "evs": null,
+   "item": "Leftovers",
+   "nature": null
+  }
+ },
+ "TRAINER_WATTSON_1": {
+  "0": {
+   "evs": null,
+   "item": null,
+   "nature": null
+  },
+  "1": {
+   "evs": null,
+   "item": null,
+   "nature": null
+  },
+  "2": {
+   "evs": null,
+   "item": null,
+   "nature": null
+  },
+  "3": {
+   "evs": null,
+   "item": null,
+   "nature": null
+  },
+  "4": {
+   "evs": null,
+   "item": null,
+   "nature": null
+  },
+  "5": {
+   "evs": null,
+   "item": "Sitrus Berry",
+   "nature": null
+  }
+ },
+ "TRAINER_WILL_2_HNS": {
+  "0": {
+   "evs": null,
+   "item": null,
+   "nature": null
+  },
+  "1": {
+   "evs": null,
+   "item": null,
+   "nature": null
+  },
+  "2": {
+   "evs": null,
+   "item": "Sitrus Berry",
+   "nature": null
+  },
+  "3": {
+   "evs": null,
+   "item": null,
+   "nature": null
+  },
+  "4": {
+   "evs": null,
+   "item": "Quick Claw",
+   "nature": null
+  },
+  "5": {
+   "evs": null,
+   "item": "Leftovers",
+   "nature": null
+  }
+ },
+ "TRAINER_WILL_POSTOBC_HNS": {
+  "0": {
+   "evs": null,
+   "item": "Light Clay",
+   "nature": null
+  },
+  "1": {
+   "evs": null,
+   "item": "Never-Melt Ice",
+   "nature": null
+  },
+  "2": {
+   "evs": null,
+   "item": "Black Sludge",
+   "nature": null
+  },
+  "3": {
+   "evs": null,
+   "item": "Leftovers",
+   "nature": null
+  },
+  "4": {
+   "evs": null,
+   "item": null,
+   "nature": null
+  },
+  "5": {
+   "evs": null,
+   "item": null,
+   "nature": null
+  }
+ },
+ "TRAINER_WINONA_1": {
+  "0": {
+   "evs": null,
+   "item": null,
+   "nature": null
+  },
+  "1": {
+   "evs": null,
+   "item": null,
+   "nature": null
+  },
+  "2": {
+   "evs": null,
+   "item": null,
+   "nature": null
+  },
+  "3": {
+   "evs": null,
+   "item": null,
+   "nature": null
+  },
+  "4": {
+   "evs": null,
+   "item": null,
+   "nature": null
+  },
+  "5": {
+   "evs": null,
+   "item": "Sitrus Berry",
+   "nature": null
+  }
+ }
+}
