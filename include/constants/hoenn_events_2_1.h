@@ -79,6 +79,9 @@
 #define FLAG_HOENN_MET_SERA            (HOENN_21_FLAGS_SHARED + 0x01) // SERA's introduction was given
 #define FLAG_HOENN_MET_SOLA            (HOENN_21_FLAGS_SHARED + 0x02) // SOLA's introduction was given
 #define FLAG_HOENN_CALL_MEDIUMS        (HOENN_21_FLAGS_SHARED + 0x03) // ETHAN or LYRA's call about SERA rang
+#define FLAG_HOENN_TUTOR_EGG           (HOENN_21_FLAGS_SHARED + 0x04) // MAVIS's screen is open on egg moves (cleared on every way out)
+#define FLAG_HOENN_TUTOR_EVENT         (HOENN_21_FLAGS_SHARED + 0x05) // MAVIS's screen is open on event moves (cleared on every way out)
+#define FLAG_HOENN_MET_MAVIS           (HOENN_21_FLAGS_SHARED + 0x06) // MAVIS's introduction was given
 #define HOENN_EV_NONE       0 // HoennEvTrainingState / HoennEvStatState
 #define HOENN_EV_SOME       1
 #define HOENN_EV_FULL       2
