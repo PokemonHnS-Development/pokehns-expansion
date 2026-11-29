@@ -19,6 +19,7 @@ gets redrawn. Names are working names; give each biome its real name here.
 | RIVERLANDS (`riverlands.png`) | 64 x 56 | Route 119 | A waterfall off a northern bluff, the river widening south through jungle trees and wide tall-grass meadows, a sand path down the west bank. West gap to THE EDGE, east gap to THE SHORE (rows 24-27). |
 | THE SHORE (`shore.png`) | 64 x 56 | Routes 105-107, Dewford | A long beach curving round a bay, trees inland, a rocky headland in the north-east, a sandbar island, rocks in the open sea (where you Dive to THE DEEP). West gap to RIVERLANDS (rows 24-27), north gap to SUNKEN RUINS. |
 | THE DEEP (`deep.png`) | 64 x 56 | Underwater Routes 124, 126, 127 | Trenches winding through the rock, seaweed beds in the hollows. You surface at the four trench ends; the north-west one comes up in THE SHORE. |
+| CAVERNS (`caverns.png`) | 64 x 56 | Dark Cave (both sides), Union Cave 1F | Chambers between rock pillars, an underground lake and a smaller pool in the south-west. East gap to SUNKEN RUINS, south gap toward OLD FOREST, the HIGHLANDS ladder in the north. Draft: walls are one tier high. |
 
 `overview.png` (`tools/hoenn/draw_pangea_overview.py`) puts the twelve on the ring with the ways between them; biomes without a mockup yet are coloured boxes.
 
