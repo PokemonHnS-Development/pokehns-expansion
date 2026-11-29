@@ -78,7 +78,7 @@ Each entry is one open question from the review of the first release candidate: 
 | [Q136](#q136) | Names inherited from or modelled on the FireRed translation differ from FireRed's current names in 34 rows; which ones should follow FireRed? | B. Take FireRed's name only where H&S's has an error (two lost letters fixed); list the rest with a reason | changed; superseded by [Q139](#q139) and [Q140](#q140) |
 | [Q137](#q137) | In the Gen 4 battle interface the frostbite tag is a copy of the burn tag and reads כויה, as in English. | B. Redraw it as קור, the word of the H&S sheets | changed |
 | [Q138](#q138) | The brief says a ROM nobody has played by hand is not committed, but 0.1, 0.2 and every 1.0 update were committed with hand play declared as not tested. | B. Publish to the private builds repository, with hand play always declared in the release notes | no change |
-| [Q139](#q139) | Psychic is פסיכי in the type, the PSYCHIC and PSYCHO names, the items and the prose; FireRed now writes על-חושי. | A. The על-חושי family everywhere (owner's decision); names too wide for their lists are shortened, and PSYCHIC SURGE and SEED take the noun על-חוש as their siblings do; the plates redrawn in narrower glyphs | changed |
+| [Q139](#q139) | Psychic is פסיכי in the type, the PSYCHIC and PSYCHO names, the items and the prose; FireRed now writes על-חושי. | A. The על-חושי family everywhere (owner's decision); names too wide for their lists are shortened, and PSYCHIC SURGE and SEED take the noun על-חוש as their siblings do; the plates redrawn in narrower glyphs | changed; its noun על-חוש superseded by [Q185](#q185) |
 | [Q140](#q140) | Which naming and wording conventions of the owner's FireRed translation (PR #2) should H&S follow? | B. Follow them; keep H&S's form only where an H&S limit or a FireRed slip stands in the way, each keep listed | changed; its הנתון superseded by [Q160](#q160) |
 | [Q141](#q141) | Hoenn names left in Latin inside Hebrew strings until a Hoenn-names pass (Q106), MR. STONE in the H&S PokéGear contact data, and the Latin left after them | C. Rows for every Hoenn name a Hebrew string uses, FireRed's form first, a common word translated (MT. PYRE הר המוקד); the cartridge titles in Hebrew letters (רובי, ספיר, אמרלד), rows for the e-Reader and Ash-Greninja, GLACIA גלסיה | changed |
 | [Q142](#q142) | The contest APPEAL is רושם on the hearts' label, in the judge's results and from the MC, but הופעה in the turn lines, the move descriptions and the Easy Chat word; one English sentence was translated both ways. | A. הופעה everywhere the game names the contest appeal | changed |
@@ -124,6 +124,7 @@ Each entry is one open question from the review of the first release candidate: 
 | [Q182](#q182) | The Mart clerk's ברצונך, 'לזה לא תהיה שום השפעה', the Pokérus explanation, the day-care question. | A. 'כמה תרצה?', 'זה לא ישפיע.', the nurse's and the day-care lady's lines in plain Hebrew | changed |
 | [Q183](#q183) | The gym sign read ןוכא, the Jump banners' final nun read as a 1, and the sign glows lit English letters over the Hebrew signs at night. | A. A box mem, the dash pixel, the banners' metrics, the glows redrawn from the Hebrew signs; the other art folders keep their art | changed |
 | [Q184](#q184) | After a RetroArch save state the game came back on a white screen of lists that read as scrambled: the battle debug menu, laid out in English order. | A. Mirror the debug menu's screen in the Hebrew build; the menu stays on, as in English | changed |
+| [Q185](#q185) | The owner: 'לא קרן על-חוש אלא קרן על-חושית'. Nine Psychic names used the noun על-חוש (PSYBEAM, PSYWAVE, PSYCHO SHIFT, PSYSTRIKE, PSYSHIELD BASH, PSYBLADE, PSYCHIC SURGE, PSYCHIC SEED, PSYCHIC TERA SHARD). | A. The adjective agreeing with the head noun in all nine: קרן על-חושית, גל על-חושי, הסטה על-חושית, מכה על-חושית, חבטה על-חושית, להב על-חושי, נחשול על-חושי, זרע על-חושי, שבר טרה על-חושי (owner's decision) | changed |
 
 ## K1
 
@@ -1866,6 +1867,8 @@ The English and the Japanese (ノーマル, スーパー, ハイパー, マス�
 
 ## Q139
 
+*Superseded in part by [Q185](#q185):* the owner decided that Psychic in a name is the adjective agreeing with its head noun (קרן על-חושית, not קרן על-חוש); the nine names below that used the noun על-חוש now take the adjective. The analysis below is kept as it was.
+
 **Question.** Psychic is פסיכי in H&S: the type, the PSYCHIC and PSYCHO move names, PSYCHIC SURGE, the Psychic items, and (since Q134) 'psychic power' in prose. FireRed has since renamed its type to על-חושי. Should H&S follow?
 
 *Source:* the owner, round 20: "Psychic is על חושי"; FireRed PR #2 (`ofir286/pokefirered-heb`, head `df2ee712e`), which renamed the type in `src/battle_main.c` gTypeNames (commit `f5d0c2116`).
@@ -3152,6 +3155,56 @@ The round's release checks, on the build of `he/fix-r38`: the 71 release tours r
 **Chosen:** A. The 61 shots of the `btw_debug_menu` tour beside English and English mirrored: every page reads right to left with English's places mirrored; 0 clip records on the clip ROM, as rc34. Built with `TEXT_RTL` FALSE before and after the commit, the English ROMs differ in 8 bytes, the line numbers of four `src/battle_debug.c` assert sites, and `nm -S` lists the same symbols and sizes (`<private>/scratch/screens/r39/engproof/PROOF.md`).
 
 *Changed:* `src/battle_debug.c` (engine)
+
+## Q185
+
+**Question.** The owner: 'לא קרן על-חוש אלא קרן על-חושית'. PSYBEAM read קרן על-חוש, the noun על-חוש in construct. Eight more Psychic names used that noun: PSYWAVE (the bare על-חוש), PSYCHO SHIFT, PSYSTRIKE, PSYSHIELD BASH, PSYBLADE, PSYCHIC SURGE, PSYCHIC SEED and PSYCHIC TERA SHARD (Q139). Should they take the adjective too?
+
+*Source:* the owner, round 40: "לא קרן על-חוש אלא קרן על-חושית"; round 40's search for the noun in every name (`git grep -P 'על-חוש(?!י)'`), each name checked by a second reader.
+
+**Analysis.**
+- The owner's word states a rule, not a one-off: Psychic in a name is the adjective על-חושי, agreeing in gender and number with its head noun. Every other Psychic name already reads so: הלם על-חושי, חיתוך על-חושי, דחף על-חושי, כנף על-חושית, ניב על-חושי, רעש על-חושי, שטח על-חושי, זיכרון על-חושי, אבן חן על-חושית, מר על-חושי. Hebrew has no everyday noun על-חוש.
+- The noun was in 11 strings: 6 moves, 1 ability, 2 items and their plurals (`src/data/moves_info.h:1701`, `:4066`, `:10005`, `:14008`, `:19377`, `:20983`; `src/data/abilities.h:1746`; `src/data/items.h:10193-10195`, `:16205-16207`). No dialogue, description, Pokédex entry, Day Care hint, fixed Easy Chat phrase or test expectation quotes them. Each head noun keeps its gender, so no line that agrees with a name changes.
+- The names:
+  - PSYBEAM קרן על-חושית, the owner's form; קרן is feminine, as AURORA BEAM קרן זוהרת and TWIN BEAM קרן כפולה.
+  - PSYWAVE גל על-חושי. FireRed's bare על-חוש read 'X השתמש בעל-חוש!' (`src/battle_message.c:144`), the word בעל, as SUPERSONIC's על-קולי did (Q167). WAVE is גל as THUNDER WAVE גל רעם and HEAT WAVE גל חום, and the move's description already says 'תוקף בגל על-חושי' (`src/data/moves_info.h:4068`).
+  - PSYCHO SHIFT הסטה על-חושית. SHIFT stays הסטה, as POWER SHIFT הסטת כוח. היסט על-חושי would keep the normal fonts, but היסט is a technical word (STYLE §11, 2); מעבר and שיגור change the meaning.
+  - PSYSTRIKE מכה על-חושית: STRIKE is מכה, as SMART STRIKE מכה מחוכמת.
+  - PSYSHIELD BASH חבטה על-חושית. BASH stays חבטה (BODY SLAM חבטת גוף, KNOCK OFF חבטת העפה). The shield does not fit: מכת מגן על-חושי is 65 px in FONT_NARROWER, over the 64 px FIGHT cell (Q139). ניגוח על-חושי would sit beside HEADBUTT נגיחה and ZEN HEADBUTT נגיחת זן.
+  - PSYBLADE להב על-חושי, as BITTER BLADE להב מריר.
+  - PSYCHIC SURGE נחשול על-חושי. Q139 gave it the noun by choice and said the adjective fits. The name now agrees with the terrain it makes, שטח על-חושי, and with its description ('השטח הופך לעל-חושי.', `src/data/abilities.h:1747`). Mixed families already exist (שבר טרה חשמל beside שבר טרה אפל, זיכרון חשמל beside זיכרון אפל).
+  - PSYCHIC SEED זרע על-חושי, plural זרעים על-חושיים: the head noun's plural and the adjective in the plural, as זיכרונות על-חושיים and אבני חן על-חושיות. Its description names the terrain 'שטח על-חושי' (`src/data/items.h:10200-10202`).
+- Widths (`textwidth.py`, FONT_NORMAL / NARROW / NARROWER), and the font each screen draws by its fit (`src/text.c` sNarrowerFontIds, NORMAL to NARROW to NARROWER):
+  - קרן על-חושית 65/59/52 px, 12 bytes: FIGHT cell FONT_NARROW 59 of 64; summary FONT_NORMAL 65 of 70; relearner 65, under its 68 px fit width; contest list FONT_NARROW 59. It is now the widest move word in Easy Chat (65 px; the widest word is 71).
+  - גל על-חושי 53/50/44 and להב על-חושי 62/57/49: their own fonts on every screen.
+  - מכה על-חושית 69/62/54: FIGHT FONT_NARROW 62; summary FONT_NORMAL 69 of 70; relearner FONT_NARROW (69 > 68); contest FONT_NARROWER 54 (62 > 61).
+  - הסטה על-חושית and חבטה על-חושית, both 77/69/59, 13 bytes: FONT_NARROWER in the FIGHT cell, the relearner and the contest list; FONT_NARROW in the summary (69 of 70) and the party move-select (69 of 72). PSYCHO SHIFT is one font narrower than English on each screen; PSYSHIELD BASH only in the relearner, as English narrows it elsewhere too. Names in the engine's fallback font are accepted (Q168). `test/text.c`'s move-name tests measure FONT_NARROWER: 59 px is within 59, 61, 64 and 72.
+  - נחשול על-חושי: ability pop-up FONT_SMALL 65 of 76, 13 bytes of 16. זרע על-חושי: bag FONT_NARROW 55 of 88, 11 bytes of 19; זרעים על-חושיים 80 px FONT_NORMAL, 15 bytes of 21.
+- Tools. `audit.py` measured every move name against the party menu's 72 px field-move list, so הסטה על-חושית (77 px) would fail CI's audit job, though the list names only the moves of gFieldMoveInfo (`src/field_move.c:129-256`) and PSYCHO SHIFT is not one; it now measures only those. Its relearner budget was 72 px, where the list narrows above `textNarrowWidth` 68 (`src/menu_specialized.c:194`); at 68 it reports מכה על-חושית's narrowing, and three names already in the tree (פריקה חשמלית, לחיצה מעופפת, רעם ביום בהיר), the same in English. `glossary_widths.py` now gives a summary move name its FONT_NARROW fallback. Each audit change has a tool test.
+- PSYBEAM and PSYWAVE leave FireRed's names (קרן על-חוש, על-חוש); each difference is in `namecheck_allow.json` with its reason (Q140). PSYWAVE's glossary row moves from inherited to proposed. The Easy Chat ABC lists move PSYWAVE from ayin to gimel (`gen_ec_letters.py`); PSYBEAM keeps its place under qof, and the group lists do not move (`gen_ec_order.py`). The header is engine data compiled only under `TEXT_RTL` (`src/easy_chat.c:1250-1253`); its commit is to be picked onto `he/renderer`.
+- PSYCHIC TERA SHARD שבר טרה על-חושי, plural שברי טרה על-חושיים: its family takes the type word (TYPE_PSYCHIC על-חושי), and the adjective types already agree in the plural (שברי טרה אפלים, רגילים, כוכביים). Q139 kept the noun because שבר טרה על-חושי is 68 px in FONT_SMALL_NARROWER against the 66 px that `test/text.c` held every Hebrew item to in PC storage's held-item field. Under `TEXT_RTL` that panel is mirrored around 78 px (`SetWindowRtlMirrorWidth` in `InitPokeStorageWindows`), so a name that starts 6 px from the right edge has 72 px to the window's left edge; the test now measures 72 under `TEXT_RTL` and 66 in English. Seen held by Quilava in the panel at x 4-71, with 0 clip records (`tours/r40_names/r40_pcbox.txt`). Every other screen fits it (bag FONT_NARROW 77 of 88, summary and item PC FONT_NARROWER 68 of 72 and 73; plural 18 bytes of 21). Only the debug menu gives the shard.
+
+| Option | How | Risk |
+|---|---|---|
+| A. Psychic as the adjective agreeing with its head noun in the nine names | Glossary, the move, ability and item tables, the Easy Chat ABC lists, `namecheck_allow.json`; the audit's field-move list and relearner budget | Two names fit three lists only in the narrower fallback font; a pick for `he/renderer` (the Easy Chat lists) |
+| B. Only PSYBEAM | קרן על-חושית alone | The owner's rule broken in seven siblings; PSYWAVE still reads בעל-חוש |
+| C. Keep Q139's nouns | No change | Against the owner's word |
+
+**Chosen:** A, the owner's decision. It supersedes Q139's three nouns kept by choice (PSYCHIC SURGE, PSYCHIC SEED, PSYCHO SHIFT) and the noun in PSYBEAM, PSYWAVE, PSYSTRIKE, PSYSHIELD BASH, PSYBLADE and PSYCHIC TERA SHARD. Q139's text and Q167's mention of חבטת על-חוש stay as history. Seen on screen on the new clip ROM beside 1.0 and English, with 0 clip records (`<private>/scratch/screens/r40/apply/`; the tours are in `tools/hebrew/emu/tours/r40_names/`):
+- the used-move line of all six moves, for the foe's and the player's Pokémon, in a trainer and a wild battle, with species names and with 12-letter nicknames: one view each, the same rows as 1.0 (`bsweep.py`, `bs/`);
+- the FIGHT cells and move-info windows of the six, each name in every slot (`fight_moves.py`, `fm/`);
+- the summary's move list and move details of Tapu Lele and Wyrdeer, PSYCHIC SURGE on the INFO page and the held PSYCHIC SEED (`st/`);
+- each of the six under the cursor in a move relearner list (Porygon, Staryu, Hoothoot, Mewtwo, Wyrdeer, Iron Leaves);
+- the Easy Chat MOVE group and the gimel, ayin and qof lists;
+- PSYCHIC SURGE's pop-up on each side;
+- PSYCHIC SEED's bag row, 'קיבלת 2 זרעים על-חושיים!' and its put-away line, and the PC's 'למשוך כמה זרעים על-חושיים?';
+- PSYCHIC TERA SHARD held in PC storage's panel.
+
+Not seen: the contest list and PSYCHIC SEED in PC storage's held-item field (widths only). Static checks: `audit.py --baseline ../pokehns-en` 0 errors, 71 warnings, 96 suppressed (58 and 91 before: PSYCHO SHIFT 4 more FIT warnings, PSYSTRIKE and PSYSHIELD BASH 3 each, the three names at the relearner's 68 px); `namecheck.py --all --warnings` 0 problems, 53 allowlisted; `glossary_widths.py` 1 over budget (EXEGGUTOR-A, Q129); the tool tests 235 OK; drift 1 FAIL until the Easy Chat commit is on `he/renderer` (`STRUCTURE` in its header), 0 FAIL against a clone with the pick; the English build of the pick byte for byte the same (`<private>/scratch/screens/r40/apply/engproof/PROOF.md`); `make check`: 5,074 results, 1,899 failing, all of them known upstream failures, as 1.0 (the move-name width tests of `test/text.c` pass but the contest one, which fails in English too).
+
+*Changed:* `src/data/moves_info.h`, `src/data/abilities.h`, `src/data/items.h`, `src/data/easy_chat/easy_chat_words_by_letter_rtl.h`, `tools/hebrew/data/namecheck_allow.json`, `tools/hebrew/audit.py`, `tools/hebrew/data/budgets.json`, `tools/hebrew/glossary_widths.py`, `tools/hebrew/tests/test_audit.py`
+
+*Glossary:* `MOVE_PSYBEAM`, `MOVE_PSYWAVE`, `MOVE_PSYCHO_SHIFT`, `MOVE_PSYSTRIKE`, `MOVE_PSYSHIELD_BASH`, `MOVE_PSYBLADE`, `ABILITY_PSYCHIC_SURGE`, `ITEM_PSYCHIC_SEED`, `ITEM_PSYCHIC_TERA_SHARD` (and their plurals); notes of `MOVE_PSYSHOCK`, `MOVE_DOUBLE_IRON_BASH`, `MOVE_POWER_SHIFT`, `MOVE_ESPER_WING`
 
 ## Proposed names
 

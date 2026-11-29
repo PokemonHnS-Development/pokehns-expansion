@@ -1,0 +1,50 @@
+# Round 40: PSYCHIC TERA SHARD held by Quilava in the PC storage display panel (MOVE ITEMS: BAG takes
+# the Charcoal, GIVE gives the shard from the bag; src/pokemon_storage_system.c PrintDisplayMonInfo),
+# from the Ecruteak Center as pm_b_pc. Run with scripts/r16_items/items16.py tour (setpocket, bagpos).
+start saves/ladder3_ecruteak.sav
+include ../../scripts/continue.txt
+setpocket POCKET_ITEMS ITEM_PSYCHIC_TERA_SHARD:1
+go UP 4
+go RIGHT 4
+go UP 2
+face UP
+talk r40ps_pc_boot 10
+tap A 0
+talk r40ps_storage_open 10 - Task_PCMainMenu
+waittaskdata Task_PCMainMenu 0 2 600
+press DOWN
+press DOWN
+press DOWN
+snap r40ps_menu_items
+tap A 0
+waitcb2x CB2_PokeStorage 900
+waittaskx Task_PokeStorageMain 900
+waitpmem 8 pokemon_storage_system:sStorage 0 0 900
+seek 8 @pokemon_storage_system:sCursorArea@ 3 UP
+12 -
+press A
+waitpmem 8 pokemon_storage_system:sStorage 0 0 300
+12 -
+snap r40ps_items_charcoal
+press A
+12 -
+press DOWN
+press A
+waitquiet
+12 -
+press A
+waitpmem 8 pokemon_storage_system:sStorage 0 0 300
+12 -
+press A
+12 -
+bagpos ITEMS 0
+press A
+waitcb2x CB2_BagMenuRun 900
+waittaskx Task_BagMenu_HandleInput 900
+waitquiet
+snap r40ps_bag
+press A
+waitcb2x CB2_PokeStorage 900
+60 -
+waitquiet
+snap r40ps_items_shard

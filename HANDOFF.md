@@ -30,7 +30,7 @@ fresh clone.
 | [`tools/hebrew/release/README.md`](tools/hebrew/release/README.md) | the release scripts; [`REVIEW.md`](tools/hebrew/release/REVIEW.md) there is the screenshot review |
 | [`tools/hebrew/testmsgs/README.md`](tools/hebrew/testmsgs/README.md) | the Hebrew battle-test message table |
 | [`translation/hebrew/STYLE.md`](translation/hebrew/STYLE.md) | the binding style rules |
-| [`translation/hebrew/DECISIONS.md`](translation/hebrew/DECISIONS.md) | 114 recorded decisions, up to Q184, and the names review |
+| [`translation/hebrew/DECISIONS.md`](translation/hebrew/DECISIONS.md) | 115 recorded decisions, up to Q185, and the names review |
 | [`translation/hebrew/transliteration_rules.md`](translation/hebrew/transliteration_rules.md) | how names are transliterated |
 | [`translation/hebrew/STATUS.md`](translation/hebrew/STATUS.md) | per-file state (generated) |
 | [`translation/hebrew/glossary.csv`](translation/hebrew/glossary.csv) | every name and fixed term |
@@ -254,6 +254,8 @@ drift prints `708 files, 0 FAIL`.
 
 **Picked (round 39).** `e422268340` (on `he/fix-r39`), on `he/renderer` as `07ddec22d5` with its source's patch-id: the battle debug menu's screen mirrored in the Hebrew build (`DECISIONS.md` Q184; the window templates and sprite places of `src/battle_debug.c` under `TEXT_RTL`). Built with `TEXT_RTL` FALSE before and after, the English ROMs differ in 8 bytes, the line numbers of four assert sites in `src/battle_debug.c`, and `nm -S` lists the same symbols and sizes (`<private>/scratch/screens/r39/engproof/PROOF.md`).
 
+**Picked (round 40).** `c1d5598038` (on `he/fix-r40`), on `he/renderer` as `6212937dfc` with its source's patch-id: the Easy Chat ABC keyboard lists after the PSYWAVE rename, which moves from ayin to gimel (`DECISIONS.md` Q185; engine data compiled only under `TEXT_RTL`). Its tree is the one proven in a scratch clone: built with `TEXT_RTL` FALSE, the English ROM is byte for byte the same before and after the pick (SHA-1 `59f3383a…`), and `nm -S` lists the same symbols and sizes (`<private>/scratch/screens/r40/apply/engproof/PROOF.md`).
+
 **Checking a pick with an English build.** Build `he/renderer` before and after the picks with
 `TEXT_RTL` set to FALSE (`include/config/text.h:20`, in a scratch worktree) and `make hns`, and
 compare the two English ROMs. When a picked graphic is compressed and its size changes, every
@@ -321,7 +323,7 @@ Reference machine: Apple Silicon, macOS.
 | libpng, pkg-config | Homebrew libpng 1.6.58 | `brew install libpng pkg-config`; Linux: `libpng-dev` |
 | GNU make | macOS ships 3.81 | 3.81 builds fine but has no `-O` (section 6.1) |
 | git | any | the build refuses to run without git history (section 6.1) |
-| Python 3 | 3.9 or newer: the 232 tool tests pass on 3.9.6 and 3.11.9 (199 also on 3.14.7 at `1124d9661d`), and all 248 scripts under `tools/hebrew` compile with every warning turned into an error on 3.9.6, 3.11.9 and 3.14.7 (`he/main` `1124d9661d`; CI: Ubuntu 26.04's python3) | standard library only, except the picture tools |
+| Python 3 | 3.9 or newer: the 235 tool tests pass on 3.9.6 and 3.11.9 (199 also on 3.14.7 at `1124d9661d`), and all 248 scripts under `tools/hebrew` compile with every warning turned into an error on 3.9.6, 3.11.9 and 3.14.7 (`he/main` `1124d9661d`; CI: Ubuntu 26.04's python3) | standard library only, except the picture tools |
 | Pillow | 12.2.0 | `python3 -m pip install Pillow`. Needed by `fontcells.py`, `tools/hebrew/graphics/`, the font previews and the review-sheet scripts; the harness writes PNGs itself |
 | numpy | any recent | only `tools/hebrew/inventory/` |
 | cmake | 4.4.3 | only for building mGBA for the harness |
@@ -649,7 +651,8 @@ The glossary wins for names, STYLE.md for everything else (`STYLE.md:3-4`). In s
   - the battle debug menu translated and the R+START menu English (Q118, Q120);
   - the link battle lines without the player's gender (Q132);
   - the five Pokédex terms היסואי, הר הנזר, חור תולעת אולטרה, צוות פלזמה, רוז (Q133);
-  - Psychic is על-חושי in every name, line and plate (Q139, which supersedes Q134);
+  - Psychic is על-חושי in every name, line and plate (Q139, which supersedes Q134); in a name it is
+    the adjective agreeing with its head noun, קרן על-חושית, not the noun על-חוש (Q185, the owner's word);
   - Easy Chat in Hebrew, with the Hebrew-letter keyboard (Q135);
   - names follow the FireRed translation's PR #2 conventions; each name kept apart is listed
     with its reason (Q140, which supersedes Q136).
@@ -837,10 +840,11 @@ git -C <main worktree> merge --no-ff he/fix-<topic> -m "Merge he/fix-<topic>: <w
 
 - `translation/hebrew/glossary.csv`: columns `kind,constant,english,firered_hebrew,proposed_hebrew,status,notes`;
   7,133 rows, with CRLF line ends. The tools read `proposed_hebrew`.
-  - Status `inherited` (1,891) comes from the FireRed fork.
-  - Status `proposed` (5,242) is new and has not been checked against an official Hebrew source.
+  - Status `inherited` (1,890) comes from the FireRed fork.
+  - Status `proposed` (5,243) is new and has not been checked against an official Hebrew source.
     It includes the 25 inherited rows that round 20 renamed after FireRed's newer names (Q139,
-    Q140); their `firered_hebrew` column still holds the form they were first taken from.
+    Q140) and PSYWAVE, renamed in round 40 (Q185); their `firered_hebrew` column still holds the
+    form they were first taken from.
 - `translation/hebrew/glossary_sources.csv`: `kind,constant,english,source,pattern` (5,529 rows).
   `make_chunks.py` uses it to pre-fill name fields.
 
@@ -856,7 +860,7 @@ Keep families together; `python3 tools/hebrew/translit_stats.py 'EON$'` lists th
 
 1. Commit `glossary.csv` alone, **before** any text that uses the name.
 2. `python3 tools/hebrew/namecheck.py --all --warnings` should print `rows 7133, still empty 0,
-   problems 0` and `warnings 0, allowlisted 51`; then run `python3 tools/hebrew/glossary_widths.py`
+   problems 0` and `warnings 0, allowlisted 53`; then run `python3 tools/hebrew/glossary_widths.py`
    (today `1 over budget`: the EXEGGUTOR-A healthbox name, 49 px against 48, decided in Q129).
    A move or ability rename also changes its Easy Chat word: run `gen_ec_order.py` and `gen_ec_letters.py`,
    commit the headers alone and pick that commit onto `he/renderer` (English proof: `TEXT_RTL` FALSE build
@@ -951,7 +955,7 @@ Apply a decision in this order:
 | whole tree | `audit.py --baseline ../pokehns-en` | WIDTH, LINES, BUFFER, BYTES, TERMINATOR, CHARSET | 28 s |
 | glossary | `namecheck.py --all --warnings` | byte limits, final letters, duplicates; warnings for FireRed differences, transliteration slips, two-way names | instant |
 | generated data | `gen_dex_alpha.py`, `gen_ec_order.py`, `gen_ec_letters.py`, `flag_gates.py`, each `--check` | a stale A–Z order, Easy Chat list or live-label list | instant |
-| tool tests | `python3 -m unittest discover -s tools/hebrew/tests` | the tools themselves (232 tests) | 16 s |
+| tool tests | `python3 -m unittest discover -s tools/hebrew/tests` | the tools themselves (235 tests) | 16 s |
 | game logic | `make check BUILD=hns` + `check_tests.py` | a test that passes upstream but fails in Hebrew | about 4 min at `-j12` in the release worktree (rc5, rc20: `make_check.log` created to last written; 15 hydra runners), 13 to 20 min in CI |
 | screens | `hns.py tour` (71 tours) | crashes, timeouts, wrong typed bytes; screenshots for review | about 3 min |
 | glyphs outside windows | `hns.py tour --clip`, `sweep.py` on the clip ROM | every glyph drawn outside its window | about 2.5 min: 6,611 labels in 150 s on rc21's clip ROM (191 s with a cold cache) |
@@ -987,7 +991,7 @@ python3 tools/hebrew/audit.py --baseline ../pokehns-en --report build/hebrew/aud
 # 3. glossary (hebrew.yml:59-60), here with ../pokefirered-heb present (HNS_FIRERED, section 1.3)
 python3 tools/hebrew/namecheck.py --all --warnings
 #    rows 7133, still empty 0, problems 0
-#    warnings 0, allowlisted 51
+#    warnings 0, allowlisted 53
 #    CI checks out no FireRed tree, so it prints the skipped variant (run 43102206527):
 #    rows 7133, still empty 0, problems 0 / WARN FRSYNC skipped: ... / warnings 1, allowlisted 27
 # 4. generated data (hebrew.yml:62-71)
@@ -997,7 +1001,7 @@ python3 tools/hebrew/gen_ec_letters.py --check    # gen_ec_letters: 23 lists, th
 python3 tools/hebrew/flag_gates.py --check        # total: live 6585, flag_off 451, not_built 147 / no change
 # 5. tool tests (hebrew.yml:73-74)
 python3 -m unittest discover -s tools/hebrew/tests
-#    Ran 232 tests ... OK   (no skip with tools/preproc built, ../pokehns-en/pokehns.gba present,
+#    Ran 235 tests ... OK   (no skip with tools/preproc built, ../pokehns-en/pokehns.gba present,
 #                            devkitARM's arm-none-eabi-gcc and a host cc; tools/hebrew/README.md)
 # not in CI: item plurals
 python3 tools/hebrew/plurals.py                   # items 902, stackable 693, problems 0
@@ -1826,14 +1830,14 @@ rc24's shipped `TESTING.md` byte for byte, and the old list still exits 1
   without hand play (Q138).
 - **Decided in round 20:** Psychic is על-חושי (Q139) and names follow FireRed's PR #2 conventions
   (Q140).
-  - Three Psychic names keep the noun על-חוש where an adjective was possible; the owner left the
-    round's open choices to the project, and these are decided, not open. PSYCHIC SURGE נחשול
-    על-חוש and PSYCHIC SEED זרע על-חוש take the noun as their siblings do (נחשול חשמל, נחשול
-    ערפל, נחשול עשב, זרע חשמל) and as FireRed's PSYBEAM קרן על-חוש; the adjective forms would fit
-    too. PSYCHO SHIFT הסטת על-חוש fits the FIGHT menu, the summary and the relearner in their own
-    fonts and needs the narrower font only in the contest list (60 px of 59, one of the six FIT
-    warnings of Q139). הסטה על-חושית (77 px) would need the narrower font in all four, and
-    `audit.py`, which applies the party field-move budget to every move, would report an error.
+  - The noun על-חוש that Q139 kept in the PSY- names and chose for PSYCHIC SURGE, PSYCHIC SEED and
+    PSYCHO SHIFT is gone since round 40 (Q185): the owner's 'לא קרן על-חוש אלא קרן על-חושית' makes
+    Psychic in a name the adjective agreeing with its head noun (קרן על-חושית, גל על-חושי, הסטה
+    על-חושית, מכה על-חושית, חבטה על-חושית, להב על-חושי, נחשול על-חושי, זרע על-חושי, שבר טרה על-חושי). PSYCHO SHIFT
+    and PSYSHIELD BASH (77 px) are drawn in FONT_NARROWER in the FIGHT cell, the relearner and the
+    contest list; `audit.py` now measures the party field-move list only for the moves of
+    gFieldMoveInfo. PSYCHIC TERA SHARD's 68 px draws whole in PC storage's panel, which is mirrored
+    around 78 px and so has 72 for a Hebrew name; `test/text.c` measures 72 there under `TEXT_RTL`.
   - Both Psychic plates, `graphics/types/psychic.png` and the plate in
     `graphics/interface/menu_info.png`, are drawn in FONT_SMALL_NARROWER glyphs with a 2 px hyphen:
     the word is 30 px wide, with 1 px to spare on each side (`tools/hebrew/graphics/README.md`,
@@ -1903,7 +1907,7 @@ rc24's shipped `TESTING.md` byte for byte, and the old list still exits 1
 - **The radio's Pokédex Show** wraps two place names across its lines (הר / הנזר in the
   Typhlosion-H entry, נהרות / היסואי in Basculegion's). Accepted: the ticker breaks between words,
   nothing clips, and 1.0 and English split at the same places.
-- **Proposed names.** The 5,242 `proposed` glossary rows were never checked against an official
+- **Proposed names.** The 5,243 `proposed` glossary rows were never checked against an official
   Hebrew source. `namecheck.py --warnings` checks them for consistency with FireRed and for
   transliteration slips (Q140); the roughly 3,000 rows translated by meaning stay `proposed` until
   a native speaker reads them.
@@ -2030,7 +2034,7 @@ Earlier passes: round 20 corrected the audit's example finding (section 4.2:
 section 7. Round 19 corrected six line references: `RELEASE ?= 0` is at `Makefile:69`, `KEPT_LATIN`
 at `status_report.py:22-48`, the Hebrew count at `status_report.py:82`, the sweep's path guard at
 `sweep.py:391-396`, `walk_tree` (now at `audit.py:461-481`) and `LoadSaveblockObjEventScripts` at
-`src/overworld.c:592-600`. Every text tool has tests: 232 tests in 28 files under
+`src/overworld.c:592-600`. Every text tool has tests: 235 tests in 28 files under
 `tools/hebrew/tests`, with small committed fixtures in `tools/hebrew/tests/data/`. Add a row here
 when a document and the tree disagree, and fix it in a docs-only commit.
 
@@ -2536,6 +2540,10 @@ is the build of the merge (below). Scratch in `<private>/scratch/screens/r25/`, 
   kept), RETURN and DOUBLE TEAM in Q178. Open for the owner: round 33's list (female trainer classes, ROCKET GRUNT,
   ANTIDOTE, ETHER, NUGGET, SODA POP, the nature IMPISH), and Kurt's plural lines, which a script change
   (`bufferitemnameplural`) would let read 'הכנתי לך {STR_VAR_1}' (Q181).
+- Of round 40: the contest list with the renamed Psychic moves and PSYCHIC SEED in PC storage's held-item field were
+  measured, not shown. The move relearner was shown with each move in a real learnset: `relpoke` (the method of
+  `tours/r20_names/n20_relearner.txt`) changed the move under the cursor but left the list's names as they were, on
+  1.0 and English too.
 - Of round 38: the Battle Arena referee lines were forced in a battle, not met in the Arena (Q180); the Emerald Game Corner
   prize menu, the move relearner and contest lists with RETURN and DOUBLE TEAM, and the Ability Patch's result line were
   measured, not shown (Q177, Q178); the sign glows were seen at 22:00 only, not in the morning or evening (Q183); the

@@ -1,0 +1,43 @@
+# Round 40 (run with scripts/r10_names/r10names.py tour): PSYCHIC SURGE and the held PSYCHIC SEED on
+# Tapu Lele's INFO page, and the renamed Psychic moves on the BATTLE MOVES page (list and each move's detail) of
+# Tapu Lele (PSYBEAM, PSYWAVE, PSYCHO SHIFT, PSYSTRIKE) and Wyrdeer (PSYSHIELD BASH, PSYBLADE, PSYCHO SHIFT, PSYBEAM).
+start saves/ladder6_postgame.sav
+include ../../scripts/continue.txt
+ev .set ROM_SIZE, 0; callnative ZeroPlayerPartyMons; createmon 0, 0, SPECIES_TAPU_LELE, 60, item=ITEM_PSYCHIC_SEED, abilityNum=0, move1=MOVE_PSYBEAM, move2=MOVE_PSYWAVE, move3=MOVE_PSYCHO_SHIFT, move4=MOVE_PSYSTRIKE; createmon 0, 1, SPECIES_WYRDEER, 60, move1=MOVE_PSYSHIELD_BASH, move2=MOVE_PSYBLADE, move3=MOVE_PSYCHO_SHIFT, move4=MOVE_PSYBEAM; special CalculatePlayerPartyCount; end
+include ../../scripts/r2_summary_info_page_variants/_sum_open.txt
+snap r40_sum_s0_info
+sumkey RIGHT
+snap r40_sum_s0_skills
+sumkey RIGHT
+snap r40_sum_s0_moves
+tap A 4
+waittaskx Task_HandleInput_MoveSelect 300
+waitnotask Task_SlidePowerAccWindow 120
+waitquiet
+snap r40_sum_s0_bm_1
+tap DOWN 4
+waitquiet
+snap r40_sum_s0_bm_2
+tap DOWN 4
+waitquiet
+snap r40_sum_s0_bm_3
+tap DOWN 4
+waitquiet
+snap r40_sum_s0_bm_4
+tap B 4
+sumwait
+sumkey LEFT
+sumkey LEFT
+sumkey DOWN
+snap r40_sum_s1_info
+sumkey RIGHT
+sumkey RIGHT
+snap r40_sum_s1_moves
+tap A 4
+waittaskx Task_HandleInput_MoveSelect 300
+waitnotask Task_SlidePowerAccWindow 120
+waitquiet
+snap r40_sum_s1_bm_1
+tap DOWN 4
+waitquiet
+snap r40_sum_s1_bm_2

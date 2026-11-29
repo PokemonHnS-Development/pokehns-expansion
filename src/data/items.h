@@ -10190,9 +10190,9 @@ const struct ItemInfo gItemsInfo[] =
 
     [ITEM_PSYCHIC_SEED] =
     {
-        .name = ITEM_NAME("זרע על-חוש"),
+        .name = ITEM_NAME("זרע על-חושי"),
     #if TEXT_RTL
-        .pluralName = ITEM_PLURAL_NAME("זרעי על-חוש"),
+        .pluralName = ITEM_PLURAL_NAME("זרעים על-חושיים"),
     #endif
         .price = (I_PRICE >= GEN_9) ? 20000 : 4000,
         .holdEffect = HOLD_EFFECT_TERRAIN_SEED,
@@ -16202,9 +16202,9 @@ const struct ItemInfo gItemsInfo[] =
 
     [ITEM_PSYCHIC_TERA_SHARD] =
     {
-        .name = ITEM_NAME("שבר טרה על-חוש"),
+        .name = ITEM_NAME("שבר טרה על-חושי"),
     #if TEXT_RTL
-        .pluralName = ITEM_PLURAL_NAME("שברי טרה על-חוש"),
+        .pluralName = ITEM_PLURAL_NAME("שברי טרה על-חושיים"),
     #endif
         .price = 0,
         .description = sTeraShardDesc,

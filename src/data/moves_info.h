@@ -1698,7 +1698,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_PSYBEAM] =
     {
-        .name = COMPOUND_STRING("קרן על-חוש"),
+        .name = COMPOUND_STRING("קרן על-חושית"),
         .description = COMPOUND_STRING(
             "יורה קרן משונה\n"
             "שעלולה לבלבל את היריב."),
@@ -4063,7 +4063,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_PSYWAVE] =
     {
-        .name = COMPOUND_STRING("על-חוש"),
+        .name = COMPOUND_STRING("גל על-חושי"),
         .description = COMPOUND_STRING(
             "תוקף בגל על-חושי\n"
             "בעוצמה משתנה."),
@@ -10002,7 +10002,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_PSYCHO_SHIFT] =
     {
-        .name = COMPOUND_STRING("הסטת על-חוש"),
+        .name = COMPOUND_STRING("הסטה על-חושית"),
         .description = COMPOUND_STRING(
             "מעביר את בעיות המצב\n"
             "אל היריב."),
@@ -14005,7 +14005,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_PSYSTRIKE] =
     {
-        .name = COMPOUND_STRING("מכת על-חוש"),
+        .name = COMPOUND_STRING("מכה על-חושית"),
         .description = sPsyshockDescription,
         .effect = EFFECT_PSYSHOCK,
         .power = 100,
@@ -19374,7 +19374,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_PSYSHIELD_BASH] =
     {
-        .name = COMPOUND_STRING("חבטת על-חוש"),
+        .name = COMPOUND_STRING("חבטה על-חושית"),
         .description = COMPOUND_STRING(
             "פוגע באנרגיה על-חושית.\n"
             "עשוי להעלות הגנה."),
@@ -20980,7 +20980,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_PSYBLADE] =
     {
-        .name = COMPOUND_STRING("להב על-חוש"),
+        .name = COMPOUND_STRING("להב על-חושי"),
         .description = COMPOUND_STRING(
             "עוצמת המהלך עולה\n"
             "בשטח חשמלי."),

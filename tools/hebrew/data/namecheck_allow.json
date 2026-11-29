@@ -120,6 +120,16 @@
    "hs": "כפילים",
    "firered": "רואה כפול",
    "why": "a participle phrase used as a name: 'השתמש ברואה כפול' reads 'used sees-double'; כפילים are the lookalike copies the move makes, as its description says (DECISIONS Q178)"
+  },
+  "move:MOVE_PSYBEAM": {
+   "hs": "קרן על-חושית",
+   "firered": "קרן על-חוש",
+   "why": "the owner's word: 'לא קרן על-חוש אלא קרן על-חושית'; Psychic in a name is the adjective agreeing with its head noun, as AURORA BEAM קרן זוהרת (DECISIONS Q185)"
+  },
+  "move:MOVE_PSYWAVE": {
+   "hs": "גל על-חושי",
+   "firered": "על-חוש",
+   "why": "the bare noun is not a name, and 'השתמש בעל-חוש' starts with the word בעל, as SUPERSONIC's על-קולי (Q167); WAVE is גל as THUNDER WAVE גל רעם, and the move's description already says 'גל על-חושי' (DECISIONS Q185)"
   }
  },
  "translit": {
