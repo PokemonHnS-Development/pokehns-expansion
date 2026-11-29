@@ -13,8 +13,11 @@ This file is the running log, so another account can pick it up if this one runs
 |---|---|
 | Static placement audit (every object on every map) | done, see section 1 |
 | Intro → New Bark → starter | done |
-| Johto 8 badges | in progress |
-| Kanto, Red | not started |
+| Johto 8 badges, E4, Lance | done (section 2, "Johto at the cap") |
+| Kanto 8 badges, E4 rematch (Kanto champion) | done |
+| Oak's ticket → ferry → Birch | done |
+| Hoenn 8 badges, E4, Wallace, Brendan & May | done |
+| Red | next |
 | Hoenn (2.0) | not started |
 | 2.1 content, post-game | not started |
 
@@ -49,3 +52,38 @@ Before/after screenshots (in-game, before ROM vs after ROM, same spot): `fix1_ow
 - Options: in CUSTOM mode, the LEVEL CAP row offers NORMAL / HARD; the description "Maximum level is based on the next gym's highest P̲K̲M̲N̲ level" reads fine.
 - The wall clock prompt after setting the calendar ("The calendar says it's SUNDAY. Change the day?") defaults to **YES**, so mashing A through the bedroom asks for the day a second time. Small: defaulting to NO would be safer. (HnS's own clock flow then opens the clock with "Press the R Button…".)
 - Mom, POKéGEAR, Running Shoes, Elm's lab, the childhood friend (2.1-15) waiting by the starter table, CYNDAQUIL: all fine.
+
+### Method for the gyms (from Route 31 on)
+The legit run reached Route 31. From there the gyms were played on a test ROM (`ptt.gba`: two debug scripts give a Pokémon with set moves and items, all 31 IVs, or an item) with a team set to **exactly the cap** before each leader, a warp to the tile below the leader, and real battles. The battle bot (`~/emu/smart.py`, copied into `tools/hoenn/emu/playtest_full/` at the end) picks the move that does the most damage by type and skips moves with no PP; it never switches, so a loss means "hard without switching", not "unbeatable".
+
+### Johto at the cap (caps 11 → 45, then 56)
+Pictures: `johto_leaders_overworld.png`, `johto_leaders_battles.png`, `johto_hall_of_fame.png`.
+- Every leader stands on their rug with their Pokémon (2.1-25), and every badge, TM, badge text and after-battle line showed fine. Whitney's crying scene and the lass's trigger work as in HGSS. Clair sends you to the Dragon's Den (the shrine test itself wasn't replayed; badge 8 was set by hand).
+- Exp stops at the cap every time ("gained 0 Exp. Points"); the Exp. Share line still says the rest of the team gained Exp.
+- **Difficulty at the cap:** Falkner close (Cyndaquil fainted to Noctowl's Mud-Slap); Whitney won with one Pokémon left; **Morty** (Misdreavus' Perish Song) and **Chuck** (5 Pokémon, Wood Hammer, Ice Punch) each beat a team of plain level-up moves, and fell to TM moves (Psychic, Flamethrower, Thunderbolt); Jasmine and Pryce won with one Pokémon left. Lance and the Elite Four at 56 were easy with TM moves.
+- The Hall of Fame, HnS's credits and Elm's call in New Bark after the title screen all ran.
+- Note: the jump from cap 45 (seven badges) to 56 (eight) is HnS's table, unchanged.
+
+### Kanto at the cap (caps 60 → 69)
+Pictures: `kanto_leaders_overworld.png`, `kanto_leaders_battles.png`.
+- All eight leaders stand with their Pokémon (Onix behind Brock, Starmie beside Misty, Blaine has none, as planned). Blaine is in the Seafoam gym.
+- **Misty at 62 is the hardest fight so far:** Quagsire (Earthquake) walls Electric leads and her rain team (Lapras, Vaporeon, Milotic, Starmie with Hydro Pump) beat two teams; a third with Grass + Electric coverage won with three Pokémon left. **Blaine at 67** (sun, Magcargo/Torkoal with Recover and Iron Defense) also took three Pokémon from a Water/Ground team, and stalled the first team out of PP. Brock, Surge, Erika, Janine and Sabrina were easy; Blue won with two left. These are HnS's teams; nothing to change, but worth knowing.
+- **Elite Four rematch at cap 70** (Kanto champion): Will and Koga easy, but Bruno, Karen and Lance each left one Pokémon standing. The second Hall of Fame and credits ran; FLAG_IS_KANTO_CHAMPION was set.
+
+### Kanto → Hoenn
+Picture: `kanto_to_hoenn.png`.
+- Oak's lab on the first visit with 8 Kanto badges: LYRA (2.1-16) waits, Oak offers her the field-aide job, she stays, says goodbye; then Oak gives the TIDAL TICKET and names Wallace and Mt. Silver. All lines fit.
+- Vermilion's sailor: SLATEPORT CITY is the 6th row of the scrolling menu; the ferry sails, the harbor aide greets you by name with directions, Birch gives MUDKIP (to the PC with a full party, "BOX1") and Brendan's and May's numbers.
+- (Setup note: the ship needs the Power Plant story done, `VAR_SSAQUA_STATE` 7 + `FLAG_RETURNED_MACHINE_PART`; poked here because Kanto's story was skipped.)
+- HnS's follower drawing: a large lead (Mamoswine) one tile below the player covers most of the player while you face up to talk (Oak, Birch). Upstream behaviour, not changed.
+- The Slateport harbor shows a black strip below its bottom row (outside the map) with the exit mat: Emerald's own harbor layout.
+
+### Hoenn at the cap (caps 70 → 78, then 84)
+Pictures: `hoenn_leaders_overworld.png`, `hoenn_leaders_battles.png`.
+- Prerequisites were poked (`VAR_NEW_MAUVILLE_STATE` 2, `FLAG_HOENN_METEORITE_DELIVERED`, `FLAG_HOENN_WINONA_BACK`), then each leader fought at the cap. All eight stamps, badge texts, TMs and Rare Candies showed fine; Tate & Liza's double works with the shared script.
+- **Difficulty:** Roxanne to Juan are easy at the cap. The leaders' aces are the cap or a little below (Wattson's Magnezone 70 at cap 72), so the player is never under-levelled. Tate & Liza (Lv 77 double) took four Pokémon from a bot that doesn't play doubles well.
+- **Elite Four and Wallace at 84:** Sidney and Phoebe easy; Glacia and Drake each left one Pokémon standing; Wallace won with four left. Wallace's League badge line ("You already hold JOHTO's and KANTO's titles. Take HOENN's mark, too."), the Hall of Fame room and record, May's call and the return to the lobby all ran.
+- **Brendan & May (Lv 85–87 double, Smart AI):** beat a Lv 87 team and a Lv 100 team played by the bot (Speed Boost Blaziken + Leaf Storm Sceptile; the bot can't play doubles). With the foes' HP lowered, the win, both eggs (Treecko, Torchic) and their going-home lines worked.
+
+### Fix 3: Brendan & May stood on the edge of Birch's lab roof
+`fix3_brendan_may_before_after.png`. Their Littleroot objects were at (9,11)/(10,11), the row right above the lab's roof, so the tile you talk to them from, (9,12), is the roof's top row: the player is drawn under the roof with only the cap showing. Moved both one tile up to (9,10)/(10,10), open grass between the two houses (no triggers there while `VAR_LITTLEROOT_TOWN_STATE` isn't 3). `regen_all.sh` is clean.

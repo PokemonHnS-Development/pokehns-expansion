@@ -8,7 +8,8 @@ import os, re, subprocess, sys
 EMU_TOOLS = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
 sys.path.insert(0, EMU_TOOLS)
 from pt import Emu, decode  # noqa
-E = Emu("pt.gba", "pt.elf")
+ROM = "pt.gba"
+E = Emu(ROM, "pt.elf")
 SH = []
 
 CNT = {}
@@ -21,7 +22,7 @@ def run(state_in, cmds, state_out=None, tag=None):
             k += 1; CNT[tag] = k; f = f"full/{tag}_{k:03d}.png"; SH.append(f); out.append(f"shot {f}")
         else: out.append(c)
     if state_out: out.append(f"savestate {state_out}")
-    r = subprocess.run(["./harness", "pt.gba"], input="\n".join(out) + "\n", capture_output=True, text=True, timeout=1200)
+    r = subprocess.run(["./harness", ROM], input="\n".join(out) + "\n", capture_output=True, text=True, timeout=1200)
     return r.stdout
 
 def presses(keys, gap=40, shot=True):
