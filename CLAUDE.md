@@ -205,7 +205,7 @@ Phase G sizes (38 on, one part at a time; measured on `hoenn` with every lane pa
 | Trainer builds + SERA/SOLA (natures, items and partial EVs for 354 Pokémon in 61 trainers; Brendan & May Lv 82–84; the EV mediums and LYRA/ETHAN's call: +6,580 B release, +6,544 B debug) | 32,957,476 / 582 KB | 33,103,812 / 440 KB |
 | MAVIS, the move maven (egg moves for a BIG PEARL, event moves for 3 STAR PIECES, in the Fallarbor relearner's house: +1,712 B release, +1,680 B debug) | 32,959,188 / 581 KB | 33,105,492 / 438 KB |
 | MAVIS additions (21 event moves Aidan picked, ETHAN or LYRA's call once you reach HOENN: +496 B release, +528 B debug) | 32,959,684 / 580 KB | 33,106,020 / 437 KB |
-| 2.1-36e (RYAN's rants are Bryan's: lock in, coffee and sushi, the stationary bike, vacation jokes replace 36c's five; measured on 36d: +1,776 B release, +1,760 B debug; RE_MEASURE) | RE_REL | RE_DBG |
+| 2.1-36e (RYAN's rants are Bryan's: lock in, coffee and sushi, the stationary bike, vacation jokes replace 36c's five; re-measured on `hoenn-2.1` with MAVIS: +1,776 B release, +1,760 B debug) | 32,961,460 / 579 KB | 33,107,780 / 436 KB |
 
 ¹ Release got 12.5 KB *smaller*: flag/var lookups now go through `HoennGetFlagPointer`/`HoennGetVarPointer`, so LTO stops inlining `GetVarPointer` into ~100 callers (`ScrCmd_createmon` alone −1.6 KB). Same behavior. Measured against a fresh 1.0 release build, which matched the 20a row byte for byte.
 
