@@ -1,6 +1,6 @@
 # Hoenn & Seek: start here
 
-Hoenn & Seek is Bryan's fork of Pokémon Heart & Soul (HnS) 2.0.6 that adds Hoenn as an open, post-Emerald region. **1.0 is done** (tag `1.0`, commit `c0c62f19`). **2.0 is being built**, one small part per sitting.
+Hoenn & Seek is Bryan's fork of Pokémon Heart & Soul (HnS) 2.0.6 that adds Hoenn as an open, post-Emerald region. **1.0, 2.0 and 2.1 are done** (2.1 shipped to playtesters on Nov 29: `hoenn` = 2.1, tag `v2.1`). **2.2 (Pangea)** is next. Playtesters get the [Playtester Guide](https://claude.ai/artifact/4F64tXvVLbFpSGpPC1Jw2H) (a Claude Doc): what's in the game, how to patch it, what to report.
 
 These docs live in the repo so any Claude session, on any account, sees the same version. **The repo is the source of truth**: update these files in the same PR as the code they describe.
 
@@ -12,7 +12,7 @@ These docs live in the repo so any Claude session, on any account, sees the same
 | `2.0-plan.md` | Every 2.0 design decision, the repo check results and a master to-do list |
 | `playtest-checklist.md` | Things the emulator couldn't test, for Bryan's real playthrough. Add to it at the end of every part |
 | `lanes/` | **Two builder lanes + a reviewer (Nov 27):** the rules (`README.md`) and each lane's status. Read it before claiming a part. **2.1 (Nov 28 on):** `lanes/2.1-lanes.md` (branch `hoenn-2.1`, the 2.1 split, ID ranges) and `2.1-lane-a.md` / `2.1-lane-b.md` |
-| `2.1-plan.md` | **Hoenn & Seek 2.1** (after 2.0 ships): Bryan's Nov 27 ideas and decisions (Seeker's Journal, swarms, Silver, friend trainers, second rival, leaders' weekends, gym redesign, homage NPCs) and the 2.1 order (2.1-01 on). **Nothing built yet** |
+| `2.1-plan.md` | **Hoenn & Seek 2.1** (after 2.0 ships): Bryan's Nov 27 ideas and decisions (Seeker's Journal, swarms, Silver, friend trainers, second rival, leaders' weekends, gym redesign, homage NPCs) and the 2.1 order (2.1-01 on). **Shipped Nov 29**; section 18 and the last order row are 2.2 |
 | `review-notes.md` | Open items from Bryan's reviews (placement, look, unapproved choices) to adjust later. Mark them done when a part fixes one |
 | `../CLAUDE.md` | The technical memory: build commands, every subsystem's notes, conventions, ROM size table |
 
