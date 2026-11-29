@@ -430,16 +430,24 @@ static void CreateJournalList(void)
     CreatePokenavList(&sJournalBgTemplates[2], &template, 2);
 }
 
+// The list reuses its 16 rows as it scrolls, so a row is printed over
+// whatever the row 16 places back left there. Clearing the text to the row's
+// full width (like Match Call's names) stops a short name leaving the end of
+// a longer one behind ("A plain fish?len?"; 2.1 playtest, Nov 29).
+#define JOURNAL_ROW_WIDTH 120
+
 static void BufferJournalRow(struct PokenavListItem *item, u8 *dest)
 {
     u32 entry = item->item.mon.data;
+    const u8 *name;
 
     if (entry == ROW_NOTHING)
-        StringCopy(dest, sText_NothingToday);
+        name = sText_NothingToday;
     else if (HoennJournalEntryState(entry) == HOENN_JOURNAL_NOT_HEARD)
-        StringCopy(dest, sText_Unread);
+        name = sText_Unread;
     else
-        StringCopy(dest, HoennJournalEntryName(entry));
+        name = HoennJournalEntryName(entry);
+    GetStringClearToWidth(dest, FONT_NARROW, name, JOURNAL_ROW_WIDTH);
 }
 
 // The list engine calls this with the row's list index (the same argument

@@ -120,6 +120,15 @@ bool32 HoennIsFriendBattle(void);
 #else
 #define HOENN_IS_FRIEND_BATTLE() FALSE
 #endif
+// Nov 29: MAVIS's egg and event moves in the move relearner (src/hoenn_move_tutor.c)
+struct BoxPokemon;
+u32 HoennEventTutorMoves(struct BoxPokemon *mon, u16 *moves);
+bool32 HoennHasEventTutorMoves(struct BoxPokemon *mon);
+#if IS_HNS
+#define HOENN_TUTOR_EGG_ON() FlagGet(FLAG_HOENN_TUTOR_EGG)
+#else
+#define HOENN_TUTOR_EGG_ON() FALSE
+#endif
 u32 HoennFriendHardLevel(void);   // MAX_LEVEL in a HARD friend battle, else 0
 u16 HoennFriendTalkState(void);   // specialvar
 u16 HoennFriendHardUnlocked(void); // specialvar
