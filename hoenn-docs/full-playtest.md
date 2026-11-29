@@ -17,7 +17,9 @@ This file is the running log, so another account can pick it up if this one runs
 | Kanto 8 badges, E4 rematch (Kanto champion) | done |
 | Oak's ticket → ferry → Birch | done |
 | Hoenn 8 badges, E4, Wallace, Brendan & May | done |
-| Red | next |
+| Red, credits | done |
+| Friends, Silver | done |
+| Write-up, patch, PR | done |
 | Hoenn (2.0) | not started |
 | 2.1 content, post-game | not started |
 
@@ -87,3 +89,18 @@ Pictures: `hoenn_leaders_overworld.png`, `hoenn_leaders_battles.png`.
 
 ### Fix 3: Brendan & May stood on the edge of Birch's lab roof
 `fix3_brendan_may_before_after.png`. Their Littleroot objects were at (9,11)/(10,11), the row right above the lab's roof, so the tile you talk to them from, (9,12), is the roof's top row: the player is drawn under the roof with only the cap showing. Moved both one tile up to (9,10)/(10,10), open grass between the two houses (no triggers there while `VAR_LITTLEROOT_TOWN_STATE` isn't 3). `regen_all.sh` is clean.
+
+### Red and after
+- Mt. Silver opens with `FLAG_HOENN_BEAT_BM`; Red (10,6) with Pikachu beside him, Lv 86–95, beaten by a Lv 100 team. His finale, the Hall of Fame and the credits ran, back to New Bark.
+- Elm's first event call (the escapee CHIKORITA, "Congratulations on your first BADGE!") rang right after Red here, because this run reached Route 31 and then warped from gym to gym, so it never walked 256 steps outdoors between badge 1 and the end. In a normal game it rings soon after the first badge. Not a bug; noted because the line would read oddly if a player somehow avoided it.
+
+### Friends and Silver (post-game, top-90 ladder)
+- BRIDGETTE (Route 111) and AIDAN (Route 119) stand right above you on open ground; their intros, sprites and battle teams (Swampert, Lucario, Gengar; Aerodactyl, Jolteon) look right. Both beat a Lv 95 team played by the bot (they switch on predicted super-effective hits; the bot doesn't switch). A loss is an ordinary whiteout; RUN is the forfeit.
+- SILVER at the Indigo Plateau Pokémon Center: his starter (Totodile, base stage because no Silver battle was fought in this run) stands behind him; his Lv 89 team beat the bot's Lv 95 team. (The rival's name in these shots is AAAAAAA from mashing A at the naming screen.)
+
+## 3. Summary
+- **Fixed (3):** overworld Pokémon on cliffs/ridges/treetops (fix 1), sprites overlapping the wall or cliff above (fix 2), Brendan & May on the edge of Birch's lab roof (fix 3). Before/after sheets for each.
+- **Played at the level cap:** all 24 leaders, three Elite Four runs with their champions, Brendan & May, Red; exp stops at every cap.
+- **Hardest fights at the cap** (HnS's teams, not changed): Misty 62, Blaine 67, the Kanto Elite Four rematch at 70; in Hoenn, Brendan & May. The Hoenn gyms are easy at the cap.
+- **Small notes, not changed:** the wall-clock prompt defaults to YES; large followers cover the player when you face up to talk (HnS); Slateport harbor's black strip below the map (Emerald); borderline scenery spots listed in 1c.
+- **Builds (debug patch in the project files):** release 32,950,868 B, debug 33,097,236 B (fewer overworld Pokémon objects than 2.1-37 prep: −3,392 B release, −3,392 B debug).

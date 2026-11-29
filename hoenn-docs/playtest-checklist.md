@@ -829,3 +829,9 @@ Lane B's `## 2.0 part NN` sections go below this line, at the end of the file.
 - **18 boxes (#162) is in:** saves from before it don't load (only NEW GAME), as agreed, so start the real 2.1 playthrough on a new game.
 - **Still only on real hardware or a real playthrough:** link trade/battle, real-week timing, how often calls and hint lines come on a real save, the placeholder friend sprites, and Elm's/Oak's/Birch's journal calls (they need a whole region's page found).
 
+
+### Full start-to-finish playtest (Claude, Nov 29, level cap NORMAL; log in `full-playtest.md`)
+- **Scenery Pokémon (fixed):** none sit on cliff faces, cave walls or half on a wall any more (278 → 230). Walk Routes 111–120, Meteor Falls, Victory Road and the Johto caves and look for any that still look odd, and note maps that feel empty now.
+- **Brendan & May in Littleroot (fixed):** after May's call they stand at (9,10)/(10,10), in front of Birch's lab instead of on the roof's edge row. Talk to both.
+- **Hard fights at the cap (HnS teams, unchanged):** MORTY, CHUCK, MISTY (Lv 62), BLAINE (sun + stall) and the Kanto E4 rematch at 70 were close with a strong team; Hoenn's GLACIA and DRAKE too. Brendan & May's double was out of reach for Claude's bot even at Lv 100; see whether it feels fair by hand.
+- Large followers cover the player when facing up indoors (HnS behavior, not changed).
