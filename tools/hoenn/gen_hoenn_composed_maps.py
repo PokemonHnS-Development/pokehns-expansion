@@ -17,6 +17,9 @@ blocks copied (metatile, collision and elevation) from the map's "source" layout
       patch block that lands on even (x, y); an entry with "metatile": "0x1e6" keeps the
       collision and elevation of its "from" block but draws that metatile instead (for
       a piece no layout uses yet, 2.0 part 30a)
+A map may name a "base": a .bin of exactly width x height blocks (a 2.2 biome mockup,
+data/hoenn/pangea/mockups/<biome>.bin) that fills every cell before the ops run, so the
+ops only hand-finish it (2.2-12).
 Any op or legend entry may take "src": LAYOUT_X to copy from another layout with the same
 primary tileset; its blocks must be primary metatiles, or that layout must also share the
 secondary tileset (checked).
@@ -71,6 +74,10 @@ def build(name, m, lays):
     lay = lays[m["layout"]]
     w, h = lay["width"], lay["height"]
     out = [None] * (w * h)
+    if "base" in m:
+        d = open(P(m["base"]), "rb").read()
+        assert len(d) == 2 * w * h, (name, "base size", len(d), w, h)
+        out = list(struct.unpack("<%dH" % (w * h), d))
     get = lambda sx, sy: sb[sy * sw + sx]
 
     def getter(op):

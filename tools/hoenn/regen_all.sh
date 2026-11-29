@@ -12,7 +12,7 @@
 #
 # The order (each line's notes are in CLAUDE.md):
 #   lists → mapsecs → wild tables (+ item upgrades) → weather cycles → weather
-#   tables → strait → base entrances → base spots → composed maps → gym rugs → trainers →
+#   tables → strait → base entrances → base spots → Pangea mockups → composed maps → gym rugs → trainers →
 #   IDs → gyms, new-game state → battle backgrounds and art → overworld
 #   Pokémon → trainer followers → buildings → hints → light paths → Unown
 #   tiles → radio segments, then the living dex check.
@@ -32,6 +32,7 @@ GENERATORS=(
     gen_hoenn_strait         # Tidal Strait maps, Route 41 rocks
     gen_hoenn_base_entrances # Johto/Kanto base entrance metatiles (before spots)
     gen_hoenn_base_spots     # secret base spots, chamber-bases
+    gen_pangea_mockups       # 2.2 biome mockups (their .bin is the base of each Pangea map; before composed maps)
     gen_hoenn_composed_maps  # maps and patches painted from other layouts
     gen_hoenn_gym_rugs       # leaders' rooms: side-by-side pairs on rugs (2.1-25; before followers)
     gen_hoenn_trainers       # trainer curation (before gen_hoenn_ids)

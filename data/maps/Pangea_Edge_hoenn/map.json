@@ -1,0 +1,30 @@
+{
+  "id": "MAP_PANGEA_EDGE_HOENN",
+  "name": "Pangea_Edge_hoenn",
+  "layout": "LAYOUT_PANGEA_EDGE_HOENN",
+  "music": "MUS_HG_ROUTE42",
+  "region_map_section": "MAPSEC_ILEX_FOREST",
+  "requires_flash": false,
+  "weather": "WEATHER_NONE",
+  "map_type": "MAP_TYPE_ROUTE",
+  "allow_cycling": true,
+  "allow_escaping": false,
+  "allow_running": true,
+  "show_map_name": false,
+  "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
+  "connections": null,
+  "game_version": "hns",
+  "region": "REGION_JOHTO",
+  "object_events": [],
+  "warp_events": [
+    {
+      "x": 30,
+      "y": 50,
+      "elevation": 0,
+      "dest_map": "MAP_ILEX_FOREST_HNS",
+      "dest_warp_id": "0"
+    }
+  ],
+  "coord_events": [],
+  "bg_events": []
+}
