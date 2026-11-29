@@ -151,9 +151,9 @@ HoennSeek_EventScript_StationTorkoal::
 	goto_if_ne VAR_RESULT, B_OUTCOME_WON, HoennSeek_EventScript_TorkoalStillAgitated
 	msgbox HoennSeek_Text_TorkoalCalm, MSGBOX_DEFAULT
 	closemessage
-	fadescreen FADE_TO_BLACK
+	fadescreenswapbuffers FADE_TO_BLACK
 	removeobject VAR_LAST_TALKED
-	fadescreen FADE_FROM_BLACK
+	fadescreenswapbuffers FADE_FROM_BLACK
 	msgbox HoennSeek_Text_TorkoalFollows, MSGBOX_DEFAULT
 	release
 	end
@@ -274,11 +274,11 @@ HoennSeek_EventScript_RivalsOutside::
 	call HoennSeek_EventScript_RivalsEggs
 	msgbox HoennSeek_Text_RivalsGoingHome, MSGBOX_DEFAULT
 	closemessage
-	fadescreen FADE_TO_BLACK
+	fadescreenswapbuffers FADE_TO_BLACK
 	removeobject LOCALID_LITTLEROOT_BRENDAN
 	removeobject LOCALID_LITTLEROOT_MAY
 	clearflag FLAG_HOENN_HIDE_BM_HOME
-	fadescreen FADE_FROM_BLACK
+	fadescreenswapbuffers FADE_FROM_BLACK
 	release
 	end
 HoennSeek_EventScript_RivalsLater::

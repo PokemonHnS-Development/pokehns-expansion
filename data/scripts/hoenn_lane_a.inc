@@ -73,9 +73,9 @@ HoennSeek_EventScript_GlyphRing::
 	specialvar VAR_RESULT, GetBattleOutcome
 	goto_if_eq VAR_RESULT, B_OUTCOME_RAN, HoennSeek_EventScript_GlyphRingStays
 	goto_if_eq VAR_RESULT, B_OUTCOME_PLAYER_TELEPORTED, HoennSeek_EventScript_GlyphRingStays
-	fadescreen FADE_TO_BLACK
+	fadescreenswapbuffers FADE_TO_BLACK
 	special HoennGlyphTakeFragment
-	fadescreen FADE_FROM_BLACK
+	fadescreenswapbuffers FADE_FROM_BLACK
 	msgbox HoennSeek_Text_GlyphRingGone, MSGBOX_DEFAULT
 	playfanfare MUS_OBTAIN_ITEM
 	message HoennSeek_Text_GlyphFragment
@@ -439,7 +439,7 @@ HoennSeek_EventScript_AlphBoulder::
 	setvar VAR_0x8007, 5  @ shake delay
 	special ShakeCamera
 	waitstate
-	fadescreen FADE_TO_WHITE
+	fadescreenswapbuffers FADE_TO_WHITE
 	removeobject LOCALID_HOENN_ALPH_SEAL_1
 	removeobject LOCALID_HOENN_ALPH_SEAL_2
 	removeobject LOCALID_HOENN_ALPH_SEAL_3
@@ -447,7 +447,7 @@ HoennSeek_EventScript_AlphBoulder::
 	setflag FLAG_HOENN_CIPHER_SANCTUM_OPEN
 	setmetatile 23, 27, 0xA9, FALSE
 	special DrawWholeMapView
-	fadescreen FADE_FROM_WHITE
+	fadescreenswapbuffers FADE_FROM_WHITE
 	msgbox HoennSeek_Text_AlphBoulderOpens, MSGBOX_DEFAULT
 	releaseall
 	end
@@ -1054,7 +1054,7 @@ HoennSeek_EventScript_LighthouseAmpharosArrives::
 	waitmoncry
 	setvar VAR_HOENN_AMPHAROS_STATE, HOENN_AMPHAROS_HOME
 	setflag FLAG_HOENN_RESCUED_AMPHAROS
-	setobjectxyperm LOCALID_HOENN_LIGHTHOUSE_AMPHAROS, 157, 8
+	setobjectxyperm LOCALID_HOENN_LIGHTHOUSE_AMPHAROS, 158, 8
 	call_if_set FLAG_HOENN_AMPHAROS_JASMINE_AWAY, HoennSeek_EventScript_LighthouseJasmineAway
 	fadescreen FADE_TO_BLACK
 	special HoennAmpharosReturn
@@ -1071,6 +1071,7 @@ HoennSeek_Movement_AmpharosUpTheStairs:
 	walk_up
 	walk_up
 	walk_up
+	walk_right
 	walk_right
 	walk_up
 	walk_up

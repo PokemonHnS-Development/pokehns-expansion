@@ -833,5 +833,8 @@ Lane B's `## 2.0 part NN` sections go below this line, at the end of the file.
 ### Full start-to-finish playtest (Claude, Nov 29, level cap NORMAL; log in `full-playtest.md`)
 - **Scenery Pokémon (fixed):** none sit on cliff faces, cave walls or half on a wall any more (278 → 230). Walk Routes 111–120, Meteor Falls, Victory Road and the Johto caves and look for any that still look odd, and note maps that feel empty now.
 - **Brendan & May in Littleroot (fixed):** after May's call they stand at (9,10)/(10,10), in front of Birch's lab instead of on the roof's edge row. Talk to both.
-- **Hard fights at the cap (HnS teams, unchanged):** MORTY, CHUCK, MISTY (Lv 62), BLAINE (sun + stall) and the Kanto E4 rematch at 70 were close with a strong team; Hoenn's GLACIA and DRAKE too. Brendan & May's double was out of reach for Claude's bot even at Lv 100; see whether it feels fair by hand.
+- **Hard fights at the cap (HnS teams, unchanged):** MORTY, CHUCK, MISTY (Lv 62), BLAINE (sun + stall) and the Kanto E4 rematch at 70 were close with a strong team; Hoenn's GLACIA and DRAKE too.
+- **FLAGGED, too difficult (Aidan, Nov 29):** Brendan & May's double after WALLACE (Lv 85–87, full EVs, Life Orbs, Smart AI, 2 Full Restores each). Claude's bot lost even at Lv 100. Needs tuning before release (`full-playtest.md`, "Flagged").
 - Large followers cover the player when facing up indoors (HnS behavior, not changed).
+- **Absol's flash (fixed):** on Route 120's storm night, after the ridge scene's lightning flash the route keeps its normal night colours (before the fix it stayed much darker until you left). The same fade fix is in 13 other scenes (Metagross fusion, the Ruins boulder, the ENIGMA STONE, Brendan & May going home…): after each, the screen should look exactly as before it.
+- **Amphy (fixed):** the rescued AMPHAROS walks up the lighthouse stairs and stops one tile right of AMPHY, clear of JASMINE, and lives there from then on.

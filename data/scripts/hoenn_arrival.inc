@@ -81,9 +81,9 @@ HoennSeek_EventScript_LabWallyLate::
 	msgbox HoennSeek_Text_LabWallyLate, MSGBOX_DEFAULT
 HoennSeek_EventScript_LabWallyLeave::
 	closemessage
-	fadescreen FADE_TO_BLACK
+	fadescreenswapbuffers FADE_TO_BLACK
 	removeobject VAR_LAST_TALKED
-	fadescreen FADE_FROM_BLACK
+	fadescreenswapbuffers FADE_FROM_BLACK
 	release
 	end
 

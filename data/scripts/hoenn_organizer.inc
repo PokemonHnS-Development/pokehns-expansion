@@ -55,14 +55,14 @@ HoennSeek_EventScript_AnamariaConfirm::
 HoennSeek_EventScript_AnamariaSort::
 	msgbox HoennSeek_Text_AnamariaLeaveItToMe, MSGBOX_DEFAULT
 	closemessage
-	fadescreen FADE_TO_BLACK
+	fadescreenswapbuffers FADE_TO_BLACK
 	playmoncry SPECIES_SKITTY, CRY_MODE_NORMAL
 	waitmoncry
 	copyvar VAR_0x8004, VAR_0x8006
 	specialvar VAR_RESULT, HoennOrganizeBoxes
 	playse SE_PC_LOGIN
 	waitse
-	fadescreen FADE_FROM_BLACK
+	fadescreenswapbuffers FADE_FROM_BLACK
 	goto_if_eq VAR_RESULT, HOENN_ORGANIZE_EMPTY, HoennSeek_EventScript_AnamariaEmpty
 	goto_if_eq VAR_RESULT, HOENN_ORGANIZE_FAILED, HoennSeek_EventScript_AnamariaFailed
 	goto_if_eq VAR_RESULT, HOENN_ORGANIZE_PACKED, HoennSeek_EventScript_AnamariaPacked
@@ -107,10 +107,10 @@ HoennSeek_EventScript_OrganizerYoungster::
 	faceplayer
 	msgbox HoennSeek_Text_OrganizerYoungster, MSGBOX_DEFAULT
 	closemessage
-	fadescreen FADE_TO_BLACK
+	fadescreenswapbuffers FADE_TO_BLACK
 	setflag FLAG_HOENN_HIDE_ORGANIZER_YOUNGSTER
 	removeobject LOCALID_HOENN_ORGANIZER_YOUNGSTER
-	fadescreen FADE_FROM_BLACK
+	fadescreenswapbuffers FADE_FROM_BLACK
 	release
 	end
 
