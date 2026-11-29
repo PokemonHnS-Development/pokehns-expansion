@@ -82,6 +82,11 @@ done
 echo "== living_dex"
 python3 tools/hoenn/living_dex.py --report hoenn-docs/living-dex.md
 
+# 2.2-04: Pangea's species groups. Reads the in-scope list living_dex.py just
+# wrote, so it runs after it; stops the run if a species is missing or doubled.
+echo "== gen_hoenn_pangea_groups"
+python3 tools/hoenn/gen_hoenn_pangea_groups.py
+
 # Part 38: every Hoenn & Seek text fits the message box (216 px) and no box ends
 # on a one-word line. Stops the run if anything is found.
 echo "== text_audit"
