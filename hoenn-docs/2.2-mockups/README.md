@@ -21,6 +21,7 @@ gets redrawn. Names are working names; give each biome its real name here.
 | THE DEEP (`deep.png`) | 64 x 56 | Underwater Routes 124, 126, 127 | Trenches winding through the rock, seaweed beds in the hollows. You surface at the four trench ends; the north-west one comes up in THE SHORE. |
 | CAVERNS (`caverns.png`) | 64 x 56 | Dark Cave (both sides), Union Cave 1F | Chambers between rock pillars, an underground lake and a smaller pool in the south-west. East gap to SUNKEN RUINS, south gap toward OLD FOREST, the HIGHLANDS ladder in the north. Draft: walls are one tier high. |
 | SUNKEN RUINS (`ruins.png`) | 64 x 56 | Ruins of Alph (outside) | The old ruin floor flooded into one wide pool around rock mesas; the ruin chambers and statues go on the mesas in the map part. West gap to CAVERNS, south gap to THE SHORE, east gate to THE HEART (rows 26-29). |
+| THE HEART (`heart.png`) | 56 x 42 | Faraway Island (inside), Route 119 | The garden at the centre: a horseshoe pool round an island of flowers, ringed by flowers, tall grass and jungle trees. The west gate from SUNKEN RUINS (rows 22-25) walks straight onto the island, where CLAUDE waits (2.2-30). Closed until every biome is visited. |
 
 `overview.png` (`tools/hoenn/draw_pangea_overview.py`) puts the twelve on the ring with the ways between them; biomes without a mockup yet are coloured boxes.
 
