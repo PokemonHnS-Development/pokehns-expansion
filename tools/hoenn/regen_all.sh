@@ -40,6 +40,7 @@ GENERATORS=(
     gen_hoenn_newgame        # new-game flags and overrides (after IDs)
     gen_hoenn_battle_bgs     # battle environments per map
     gen_hoenn_battle_art     # battle background art
+    ow_sheets                # sprite sheet sizes per species (2.2-03; check_screens' tile budget)
     gen_hoenn_ow_mons        # overworld Pokémon (after map objects change)
     gen_hoenn_weekends       # leaders' weekend spots, gym/Dojo flags (2.1-18; before followers)
     gen_hoenn_chains         # fan-favorite chains: tables and pool texts (2.1-21; after weekends)
