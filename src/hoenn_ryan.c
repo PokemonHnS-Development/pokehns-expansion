@@ -22,9 +22,9 @@
 // What he says (callnative HoennSeek_RyanLine; text left in data[0] for
 // `callstd MSGBOX_DEFAULT`, like the hint NPCs)
 //   The first meeting is its own text (HoennRyanMet ends it). After that his
-//   rants take turns (VAR_HOENN_RYAN_TURN): sushi vs. pizza, picky eaters,
-//   delivering takeout, movie trivia, school and teachers, lock in, coffee and
-//   sushi, the stationary bike (the last three added in 2.1-36e). The texts are in
+//   rants take turns (VAR_HOENN_RYAN_TURN): lock in, coffee and sushi, the
+//   stationary bike. Bryan writes every rant himself (2.1-36e, Nov 29); the
+//   five earlier ones were retired. The texts are in
 //   data/scripts/hoenn_2_1_lane_b.inc's 2.1-30 section.
 #include "global.h"
 #include "event_data.h"
@@ -74,25 +74,15 @@ static const u16 sHideFlags[RYAN_FACILITY_COUNT] =
 };
 
 // His rants, in the order they come.
-extern const u8 HoennSeek_Text_RyanSushiPizza[];
-extern const u8 HoennSeek_Text_RyanPickyEaters[];
-extern const u8 HoennSeek_Text_RyanDelivery[];
-extern const u8 HoennSeek_Text_RyanMovies[];
-extern const u8 HoennSeek_Text_RyanSchool[];
 extern const u8 HoennSeek_Text_RyanLockIn[];
 extern const u8 HoennSeek_Text_RyanCoffeeSushi[];
 extern const u8 HoennSeek_Text_RyanBike[];
 
 static const u8 *const sRants[] =
 {
-    HoennSeek_Text_RyanSushiPizza,
-    HoennSeek_Text_RyanPickyEaters,
-    HoennSeek_Text_RyanDelivery,
-    HoennSeek_Text_RyanMovies,
-    HoennSeek_Text_RyanSchool,
-    HoennSeek_Text_RyanLockIn,      // 2.1-36e
-    HoennSeek_Text_RyanCoffeeSushi, // 2.1-36e
-    HoennSeek_Text_RyanBike,        // 2.1-36e
+    HoennSeek_Text_RyanLockIn,
+    HoennSeek_Text_RyanCoffeeSushi,
+    HoennSeek_Text_RyanBike,
 };
 
 static u32 Today(void)
