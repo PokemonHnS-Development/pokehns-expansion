@@ -1,6 +1,6 @@
 # Claude's sprite and Celebi's arrival (2.2-06 mockups)
 
-Drawn by `tools/hoenn/draw_claude_mockups.py hoenn-docs/2.2-mockups/claude --edge <lane B's edge.png>` (its header explains each option). Nothing in the game changed. **Waiting for Bryan's pick**; 2.2-11 (the shrine scene) and 2.2-30 (Claude) build from what he approves.
+Drawn by `tools/hoenn/draw_claude_mockups.py hoenn-docs/2.2-mockups/claude --edge <lane B's edge.png>` (its header explains each option). Nothing in the game changed. **Bryan picked C, the Spark** (Nov 29, 5:23 PM CT). 2.2-30 builds Claude from `claude_c.png`; 2.2-11 builds the shrine scene from the storyboard.
 
 ## Claude's overworld sprite: `claude_options.png`
 Three options, each a full 10-frame HnS sheet (`claude_a/b/c.png`), shown beside GOLD and CELEBI for scale:
