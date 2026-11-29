@@ -26,6 +26,8 @@ Of the 372 generated scenery Pokémon (part 20a), about 100 stood on tiles no Po
 
 **Fix (`tools/hoenn/gen_hoenn_ow_mons.py`):** a land Pokémon now also needs a *ground* tile: a metatile that layouts across the game often let the player walk on (≥10 walkable uses and ≥15% of all its uses), which is what an unreachable cliff top or fenced patch is made of, and never what a cliff face, ridge, trunk or treetop is. Not on a lone sea rock (≥15 of the 25 tiles around must be land). A map that would crowd a screen past the sprite budget drops its last Pokémon (`check_screens` passes). Result: 278 Pokémon on 65 maps (was 372 on 88); every one was checked on a render.
 
+Before/after screenshots (in-game, before ROM vs after ROM, same spot): `fix1_ow_mons_before_after_a.png`, `_b.png` and `fix1_ow_mons_new_spots.png` in the screenshot folder.
+
 **For Aidan:** maps whose only out-of-reach spots were trees or cliffs now have none: **Petalburg Woods (8 before), Route 102 (6), Safari Zone South (6), Fallarbor (3), Petalburg (2), Rusturf Tunnel (2), Dewford, Littleroot, Verdanturf, Meteor Falls B1F 2R, Mt. Pyre 4F and 6F (1 each)**. If you'd like Pokémon there, they would have to stand somewhere you can walk up to (like HnS's town Pokémon), which is a design change.
 
 ### 1b. Hand-placed objects to check in the emulator
