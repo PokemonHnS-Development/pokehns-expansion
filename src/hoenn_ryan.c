@@ -23,7 +23,8 @@
 // `callstd MSGBOX_DEFAULT`, like the hint NPCs)
 //   The first meeting is its own text (HoennRyanMet ends it). After that his
 //   rants take turns (VAR_HOENN_RYAN_TURN): sushi vs. pizza, picky eaters,
-//   delivering takeout, movie trivia, school and teachers. The texts are in
+//   delivering takeout, movie trivia, school and teachers, lock in, coffee and
+//   sushi (the last two added in 2.1-36e). The texts are in
 //   data/scripts/hoenn_2_1_lane_b.inc's 2.1-30 section.
 #include "global.h"
 #include "event_data.h"
@@ -78,6 +79,8 @@ extern const u8 HoennSeek_Text_RyanPickyEaters[];
 extern const u8 HoennSeek_Text_RyanDelivery[];
 extern const u8 HoennSeek_Text_RyanMovies[];
 extern const u8 HoennSeek_Text_RyanSchool[];
+extern const u8 HoennSeek_Text_RyanLockIn[];
+extern const u8 HoennSeek_Text_RyanCoffeeSushi[];
 
 static const u8 *const sRants[] =
 {
@@ -86,6 +89,8 @@ static const u8 *const sRants[] =
     HoennSeek_Text_RyanDelivery,
     HoennSeek_Text_RyanMovies,
     HoennSeek_Text_RyanSchool,
+    HoennSeek_Text_RyanLockIn,      // 2.1-36e
+    HoennSeek_Text_RyanCoffeeSushi, // 2.1-36e
 };
 
 static u32 Today(void)
