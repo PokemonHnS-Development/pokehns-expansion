@@ -637,6 +637,14 @@
     {"_": "... and one step lower down the terraces", "cells": [[37, 15]], "src": "LAYOUT_ROUTE115", "from": [20, 41]}
    ]
   },
+  "Pangea_Dunes_hoenn": {
+   "_": "2.2-15: DUNE SEA, the desert east of the HIGHLANDS. The base is the 2.2-05 mockup (dunes.json, painted from Route 111's desert; a boulder moved off the north wall in 2.2-15): open sand, deep-sand drifts, loose boulders, canyon walls all round, one gap west to the HIGHLANDS. Route 111's border is plain rock already.",
+   "source": "LAYOUT_ROUTE111",
+   "layout": "LAYOUT_PANGEA_DUNES_HOENN",
+   "base": "data/hoenn/pangea/mockups/dunes.bin",
+   "border": "source",
+   "ops": []
+  },
   "Pangea_Forest_hoenn": {
    "_": "2.2-13: OLD FOREST, Pangea's canopy north of THE EDGE. The base is the 2.2-05 mockup (forest.json, painted from Ilex Forest); the ops fix what the painter got wrong.",
    "source": "LAYOUT_ILEX_FOREST_HNS",

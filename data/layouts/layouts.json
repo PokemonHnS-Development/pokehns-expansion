@@ -16457,6 +16457,18 @@
       "layout_version": "emerald"
     },
     {
+      "id": "LAYOUT_PANGEA_DUNES_HOENN",
+      "name": "Pangea_Dunes_hoenn_Layout",
+      "width": 64,
+      "height": 60,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_Mauville",
+      "border_filepath": "data/layouts/Pangea_Dunes_hoenn/border.bin",
+      "blockdata_filepath": "data/layouts/Pangea_Dunes_hoenn/map.bin",
+      "game_version": "hns",
+      "layout_version": "emerald"
+    },
+    {
       "id": "LAYOUT_PANGEA_FOREST_HOENN",
       "name": "Pangea_Forest_hoenn_Layout",
       "width": 66,

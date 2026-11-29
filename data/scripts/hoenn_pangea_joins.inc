@@ -64,3 +64,53 @@ PangeaJoin_Pangea_Forest_hoenn_38_59::
 	warp MAP_PANGEA_EDGE_HOENN, 29, 1
 	waitstate
 	end
+
+PangeaJoin_Pangea_Highlands_hoenn_63_24::
+	warp MAP_PANGEA_DUNES_HOENN, 1, 26
+	waitstate
+	end
+
+PangeaJoin_Pangea_Highlands_hoenn_63_25::
+	warp MAP_PANGEA_DUNES_HOENN, 1, 28
+	waitstate
+	end
+
+PangeaJoin_Pangea_Highlands_hoenn_63_26::
+	warp MAP_PANGEA_DUNES_HOENN, 1, 29
+	waitstate
+	end
+
+PangeaJoin_Pangea_Highlands_hoenn_63_27::
+	warp MAP_PANGEA_DUNES_HOENN, 1, 31
+	waitstate
+	end
+
+PangeaJoin_Pangea_Dunes_hoenn_0_26::
+	warp MAP_PANGEA_HIGHLANDS_HOENN, 62, 24
+	waitstate
+	end
+
+PangeaJoin_Pangea_Dunes_hoenn_0_27::
+	warp MAP_PANGEA_HIGHLANDS_HOENN, 62, 25
+	waitstate
+	end
+
+PangeaJoin_Pangea_Dunes_hoenn_0_28::
+	warp MAP_PANGEA_HIGHLANDS_HOENN, 62, 25
+	waitstate
+	end
+
+PangeaJoin_Pangea_Dunes_hoenn_0_29::
+	warp MAP_PANGEA_HIGHLANDS_HOENN, 62, 26
+	waitstate
+	end
+
+PangeaJoin_Pangea_Dunes_hoenn_0_30::
+	warp MAP_PANGEA_HIGHLANDS_HOENN, 62, 26
+	waitstate
+	end
+
+PangeaJoin_Pangea_Dunes_hoenn_0_31::
+	warp MAP_PANGEA_HIGHLANDS_HOENN, 62, 27
+	waitstate
+	end
