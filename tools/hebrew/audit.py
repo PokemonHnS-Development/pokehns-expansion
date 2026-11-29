@@ -523,6 +523,19 @@ def _rows_overflow(lines, max_lines):
 # move set, so only the battle move-select box and battle messages can show their names.
 BATTLE_ONLY_WHERE = ('battle move select', 'battle messages')
 BATTLE_ONLY = set()
+# The party menu's action list shows a move name only for the field moves of gFieldMoveInfo.
+FIELD_MOVE_WHERE = 'party field-move list'
+FIELD_MOVES = set()
+
+
+def field_moves(tree):
+    """The moves of gFieldMoveInfo (src/field_move.c); an empty set when the file is missing."""
+    try:
+        with open(os.path.join(tree, 'src', 'field_move.c'), encoding='utf-8') as f:
+            text = f.read()
+    except OSError:
+        return set()
+    return set(re.findall(r'\.moveID\s*=\s*(MOVE_[A-Z0-9_]+)', text))
 
 
 def _move_const(key):
@@ -573,6 +586,9 @@ def check_entry(model, kinds, e):
         units = [tw.NBSP if u == tw.SPACE else u for u in units]
     for where, fonts, px_warn, px_err, prompt_px, max_lines in k['checks']:
         if e.kind == 'move_name' and not where.startswith(BATTLE_ONLY_WHERE) and _move_const(e.key) in BATTLE_ONLY:
+            continue
+        if (e.kind == 'move_name' and where.startswith(FIELD_MOVE_WHERE) and FIELD_MOVES
+                and _move_const(e.key) not in FIELD_MOVES):
             continue
         try:
             first = fonts[0]
@@ -703,6 +719,7 @@ def main(argv=None):
                          hebrew_widths=a.hebrew_widths)
     kinds = build_kinds(a.budgets)
     BATTLE_ONLY.update(battle_only_moves(a.tree))
+    FIELD_MOVES.update(field_moves(a.tree))
     entries, findings = audit(a.tree, model, kinds, a.paths or None)
     suppressed = []
     if a.baseline:

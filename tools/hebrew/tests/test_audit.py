@@ -1,5 +1,6 @@
 import json
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -170,6 +171,73 @@ class GeneratedHeaderTest(unittest.TestCase):
         self.assertEqual(self.strings(), [('src/data/region_map/region_map_entries.h', 'עיירת ניו בארק'),
                                           ('src/data/text/hello.h', 'שלום'),
                                           ('src/data/trainers.h', 'יואי')])
+
+
+MOVES_INFO_H = """const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
+{
+    [MOVE_CUT] =
+    {
+        .name = COMPOUND_STRING("אבגדהוזחטיכ"),
+    },
+    [MOVE_PSYCHO_SHIFT] =
+    {
+        .name = COMPOUND_STRING("אבגדהוזחטיכ"),
+    },
+};
+"""
+FIELD_MOVE_C = """const struct FieldMoveInfo gFieldMoveInfo[FIELD_MOVES_COUNT] =
+{
+    [FIELD_MOVE_CUT] =
+    {
+        .moveID = MOVE_CUT,
+    },
+};
+"""
+
+
+class FieldMoveListTest(unittest.TestCase):
+    """The party menu's 72 px action list shows a move name only for a field move of gFieldMoveInfo,
+    so only those moves are measured against it (both names here are 77 px in FONT_NORMAL)."""
+
+    def setUp(self):
+        self.tmp = TempTree(hebrew=True)
+        self.tree = self.tmp.__enter__()
+        write(self.tree, 'src/data/moves_info.h', MOVES_INFO_H)
+
+    def tearDown(self):
+        self.tmp.__exit__(None, None, None)
+
+    def listed(self):
+        _, d, err = run_audit(self.tree)
+        return sorted(audit._move_const(f['key']) for f in d['findings']
+                      if f['where'].startswith(audit.FIELD_MOVE_WHERE))
+
+    def test_only_field_moves_are_measured(self):
+        write(self.tree, 'src/field_move.c', FIELD_MOVE_C)
+        self.assertEqual(audit.field_moves(self.tree), {'MOVE_CUT'})
+        self.assertEqual(self.listed(), ['MOVE_CUT'])
+
+    def test_every_move_without_the_field_move_table(self):
+        self.assertEqual(audit.field_moves(self.tree), set())
+        self.assertEqual(self.listed(), ['MOVE_CUT', 'MOVE_PSYCHO_SHIFT'])
+
+
+class RelearnerBudgetTest(unittest.TestCase):
+    """The audit measures relearner move names at the width the game fits them to: the list template's
+    textNarrowWidth (src/menu_specialized.c), not the 72 px of the window."""
+
+    def test_relearner_budget_is_the_games_fit_width(self):
+        src = os.path.join(os.path.dirname(os.path.dirname(TOOLS)), 'src', 'menu_specialized.c')
+        if not os.path.exists(src):
+            self.skipTest('no src/menu_specialized.c beside the tools')
+        with open(src, encoding='utf-8') as f:
+            text = f.read()
+        m = re.search(r'sMoveRelearnerMovesListTemplate\s*=\s*\{(.*?)\};', text, re.S)
+        width = int(re.search(r'\.textNarrowWidth\s*=\s*(\d+)', m.group(1)).group(1))
+        checks = {c[0]: c for c in audit.build_kinds()['move_name']['checks']}
+        where, fonts, warn, err, _, _ = checks['move relearner']
+        self.assertEqual((warn, err), (width, width))
+        self.assertEqual(fonts[0], 'FONT_NORMAL')
 
 
 if __name__ == '__main__':

@@ -9474,7 +9474,7 @@
    {
     "where": "move relearner",
     "font": "FONT_NORMAL->NARROWER",
-    "px": 72,
+    "px": 68,
     "ref": "relearner_move_list"
    },
    {
