@@ -164,7 +164,9 @@ TEST("Item plural names fit on PC storage (left box)")
 TEST("Item names fit on Pokemon Storage System")
 {
     u32 i;
-    const u32 fontId = FONT_SMALL_NARROWER, widthPx = 66;
+    // Mirrored around the 78 px panel (SetWindowRtlMirrorWidth in InitPokeStorageWindows), a Hebrew
+    // name that starts 6 px from the right edge has 72 px to the window's left edge.
+    const u32 fontId = FONT_SMALL_NARROWER, widthPx = TEXT_RTL ? 72 : 66;
     enum Item item = ITEM_NONE;
     for (i = 1; i < ITEMS_COUNT; i++)
     {

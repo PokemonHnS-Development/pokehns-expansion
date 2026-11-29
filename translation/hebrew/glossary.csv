@@ -4381,7 +4381,7 @@ item,ITEM_GROUND_TERA_SHARD,GROUND TERA SHARD,,שבר טרה אדמה,proposed,S
 item,ITEM_ICE_TERA_SHARD,ICE TERA SHARD,,שבר טרה קרח,proposed,SHARD = שבר as FR RED SHARD שבר אדום; type word = TYPE_ICE (FR); reviewed
 item,ITEM_NORMAL_TERA_SHARD,NORMAL TERA SHARD,,שבר טרה רגיל,proposed,SHARD = שבר as FR RED SHARD שבר אדום; type word = TYPE_NORMAL (FR); reviewed
 item,ITEM_POISON_TERA_SHARD,POISON TERA SHARD,,שבר טרה רעל,proposed,SHARD = שבר as FR RED SHARD שבר אדום; type word = TYPE_POISON (FR); reviewed
-item,ITEM_PSYCHIC_TERA_SHARD,PSYCHIC TERA SHARD,,שבר טרה על-חוש,proposed,"SHARD = שבר as FR RED SHARD שבר אדום; the noun על-חוש as שבר טרה חשמל; שבר טרה על-חושי is 68 px > 66 in the PC storage held item; DECISIONS Q139 (Psychic is על-חושי); the one Psychic name still on the noun, left for the owner in Q185"
+item,ITEM_PSYCHIC_TERA_SHARD,PSYCHIC TERA SHARD,,שבר טרה על-חושי,proposed,SHARD = שבר as FR RED SHARD שבר אדום; type word = TYPE_PSYCHIC על-חושי as שבר טרה אפל/רגיל/כוכבי; 68 px in the PC storage held item, which mirrored around the 78 px panel has 72; DECISIONS Q185
 item,ITEM_ROCK_TERA_SHARD,ROCK TERA SHARD,,שבר טרה סלע,proposed,SHARD = שבר as FR RED SHARD שבר אדום; type word = TYPE_ROCK (FR); reviewed
 item,ITEM_STEEL_TERA_SHARD,STEEL TERA SHARD,,שבר טרה פלדה,proposed,SHARD = שבר as FR RED SHARD שבר אדום; type word = TYPE_STEEL (FR); reviewed
 item,ITEM_WATER_TERA_SHARD,WATER TERA SHARD,,שבר טרה מים,proposed,SHARD = שבר as FR RED SHARD שבר אדום; type word = TYPE_WATER (FR); reviewed
@@ -5123,7 +5123,7 @@ item_plural,ITEM_GROUND_TERA_SHARD,GROUND TERA SHARDs,,שברי טרה אדמה,
 item_plural,ITEM_ICE_TERA_SHARD,ICE TERA SHARDs,,שברי טרה קרח,proposed,construct plural of the head noun; English adds s (no pluralName); singular: שבר טרה קרח; Q125
 item_plural,ITEM_NORMAL_TERA_SHARD,NORMAL TERA SHARDs,,שברי טרה רגילים,proposed,"construct plural, adjective in the plural; English adds s (no pluralName); singular: שבר טרה רגיל; Q125"
 item_plural,ITEM_POISON_TERA_SHARD,POISON TERA SHARDs,,שברי טרה רעל,proposed,construct plural of the head noun; English adds s (no pluralName); singular: שבר טרה רעל; Q125
-item_plural,ITEM_PSYCHIC_TERA_SHARD,PSYCHIC TERA SHARDs,,שברי טרה על-חוש,proposed,construct plural of the head noun; English adds s (no pluralName); singular: שבר טרה על-חוש; Q125; DECISIONS Q139 (Psychic is על-חושי)
+item_plural,ITEM_PSYCHIC_TERA_SHARD,PSYCHIC TERA SHARDs,,שברי טרה על-חושיים,proposed,construct plural of the head noun with the adjective in the plural as שברי טרה אפלים/רגילים/כוכביים; English adds s (no pluralName); singular: שבר טרה על-חושי; Q125; DECISIONS Q185
 item_plural,ITEM_ROCK_TERA_SHARD,ROCK TERA SHARDs,,שברי טרה סלע,proposed,construct plural of the head noun; English adds s (no pluralName); singular: שבר טרה סלע; Q125
 item_plural,ITEM_STEEL_TERA_SHARD,STEEL TERA SHARDs,,שברי טרה פלדה,proposed,construct plural of the head noun; English adds s (no pluralName); singular: שבר טרה פלדה; Q125
 item_plural,ITEM_WATER_TERA_SHARD,WATER TERA SHARDs,,שברי טרה מים,proposed,construct plural of the head noun; English adds s (no pluralName); singular: שבר טרה מים; Q125

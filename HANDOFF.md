@@ -1840,11 +1840,11 @@ rc24's shipped `TESTING.md` byte for byte, and the old list still exits 1
   - The noun על-חוש that Q139 kept in the PSY- names and chose for PSYCHIC SURGE, PSYCHIC SEED and
     PSYCHO SHIFT is gone since round 40 (Q185): the owner's 'לא קרן על-חוש אלא קרן על-חושית' makes
     Psychic in a name the adjective agreeing with its head noun (קרן על-חושית, גל על-חושי, הסטה
-    על-חושית, מכה על-חושית, חבטה על-חושית, להב על-חושי, נחשול על-חושי, זרע על-חושי). PSYCHO SHIFT
+    על-חושית, מכה על-חושית, חבטה על-חושית, להב על-חושי, נחשול על-חושי, זרע על-חושי, שבר טרה על-חושי). PSYCHO SHIFT
     and PSYSHIELD BASH (77 px) are drawn in FONT_NARROWER in the FIGHT cell, the relearner and the
     contest list; `audit.py` now measures the party field-move list only for the moves of
-    gFieldMoveInfo. Left for the owner: PSYCHIC TERA SHARD שבר טרה על-חוש, whose adjective form is
-    68 px against the 66 px that `test/text.c` holds every Hebrew item to in PC storage (Q185).
+    gFieldMoveInfo. PSYCHIC TERA SHARD's 68 px draws whole in PC storage's panel, which is mirrored
+    around 78 px and so has 72 for a Hebrew name; `test/text.c` measures 72 there under `TEXT_RTL`.
   - Both Psychic plates, `graphics/types/psychic.png` and the plate in
     `graphics/interface/menu_info.png`, are drawn in FONT_SMALL_NARROWER glyphs with a 2 px hyphen:
     the word is 30 px wide, with 1 px to spare on each side (`tools/hebrew/graphics/README.md`,
@@ -2550,7 +2550,7 @@ is the build of the merge (below). Scratch in `<private>/scratch/screens/r25/`, 
 - Of round 40: the contest list with the renamed Psychic moves and PSYCHIC SEED in PC storage's held-item field were
   measured, not shown. The move relearner was shown with each move in a real learnset: `relpoke` (the method of
   `tours/r20_names/n20_relearner.txt`) changed the move under the cursor but left the list's names as they were, on
-  1.0 and English too. Open for the owner: PSYCHIC TERA SHARD (Q185).
+  1.0 and English too.
 - Of round 38: the Battle Arena referee lines were forced in a battle, not met in the Arena (Q180); the Emerald Game Corner
   prize menu, the move relearner and contest lists with RETURN and DOUBLE TEAM, and the Ability Patch's result line were
   measured, not shown (Q177, Q178); the sign glows were seen at 22:00 only, not in the morning or evening (Q183); the

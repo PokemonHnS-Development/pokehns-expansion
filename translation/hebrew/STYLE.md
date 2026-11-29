@@ -67,8 +67,8 @@ Where they disagree, the glossary wins for names and this file wins for everythi
   Easy Chat word, the hints that quote the word and the descriptions that cite the name (HANDOFF section 3.5).
 - Psychic in a name is the adjective `על-חושי`, agreeing in gender and number with its head noun, never the noun
   `על-חוש` (the owner: 'לא קרן על-חוש אלא קרן על-חושית', `DECISIONS.md` Q185): PSYBEAM `קרן על-חושית`, PSYWAVE
-  `גל על-חושי`, PSYCHO SHIFT `הסטה על-חושית`, PSYCHIC SEED `זרע על-חושי` (plural `זרעים על-חושיים`), as the type
-  `על-חושי` and the terrain `שטח על-חושי`. PSYCHIC TERA SHARD's `שבר טרה על-חוש` is left for the owner (Q185).
+  `גל על-חושי`, PSYCHO SHIFT `הסטה על-חושית`, PSYCHIC SEED `זרע על-חושי` (plural `זרעים על-חושיים`), PSYCHIC TERA
+  SHARD `שבר טרה על-חושי` (plural `שברי טרה על-חושיים`), as the type `על-חושי` and the terrain `שטח על-חושי`.
 
 ## 4. Characters you may use
 
