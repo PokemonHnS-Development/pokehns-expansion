@@ -653,6 +653,14 @@
    "border": "source",
    "ops": []
   },
+  "Pangea_Frost_hoenn": {
+   "_": "2.2-17: FROSTREACH, the snowfield north of the HIGHLANDS. The base is the 2.2-05 mockup (frost.json, painted from Route 50): snow-laden pines all round, a frozen lake in the north-west, a packed-snow path winding south, snowy tall grass; one gap, south, to the HIGHLANDS. Route 50's border is a pine.",
+   "source": "LAYOUT_ROUTE50_HNS",
+   "layout": "LAYOUT_PANGEA_FROST_HOENN",
+   "base": "data/hoenn/pangea/mockups/frost.bin",
+   "border": "source",
+   "ops": []
+  },
   "Pangea_Forest_hoenn": {
    "_": "2.2-13: OLD FOREST, Pangea's canopy north of THE EDGE. The base is the 2.2-05 mockup (forest.json, painted from Ilex Forest); the ops fix what the painter got wrong.",
    "source": "LAYOUT_ILEX_FOREST_HNS",
