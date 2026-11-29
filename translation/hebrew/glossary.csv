@@ -2360,7 +2360,7 @@ move,MOVE_HYDRO_PUMP,HYDRO PUMP,זרנוק,זרנוק,inherited,FR match: consta
 move,MOVE_SURF,SURF,גלישה,גלישה,inherited,FR match: constant
 move,MOVE_ICE_BEAM,ICE BEAM,קרן קרח,קרן קרח,inherited,FR match: constant
 move,MOVE_BLIZZARD,BLIZZARD,סופת שלג,סופת שלג,inherited,FR match: constant
-move,MOVE_PSYBEAM,PSYBEAM,קרןעל-חוש,קרן על-חוש,proposed,"spacing restored (FR removed the space for its 64 px cell, FR commit 9908ae109); 52 px narrow; reviewed (the join dates from FR 091d397f4; 9908ae109 kept it)"
+move,MOVE_PSYBEAM,PSYBEAM,קרןעל-חוש,קרן על-חושית,proposed,"the owner's word: 'לא קרן על-חוש אלא קרן על-חושית', the adjective agreeing with קרן (DECISIONS Q185); 59 px narrow; FR keeps the noun קרן על-חוש (namecheck_allow.json); spacing restored (FR removed the space for its 64 px cell, FR commit 9908ae109; the join dates from FR 091d397f4); reviewed"
 move,MOVE_BUBBLE_BEAM,BUBBLE BEAM,קרן בועות,קרן בועות,inherited,FR match: constant
 move,MOVE_AURORA_BEAM,AURORA BEAM,קרן זוהרת,קרן זוהרת,inherited,FR match: constant
 move,MOVE_HYPER_BEAM,HYPER BEAM,קרן על,קרן על,inherited,FR match: constant
@@ -2449,7 +2449,7 @@ move,MOVE_BUBBLE,BUBBLE,בעבוע,בעבוע,inherited,FR match: constant
 move,MOVE_DIZZY_PUNCH,DIZZY PUNCH,מכת סחרחר,מכת סחרחר,inherited,FR match: constant
 move,MOVE_SPORE,SPORE,נבג,נבג,inherited,FR match: constant
 move,MOVE_FLASH,FLASH,הבזק,הבזק,inherited,FR match: constant
-move,MOVE_PSYWAVE,PSYWAVE,על-חוש,על-חוש,inherited,FR match: constant
+move,MOVE_PSYWAVE,PSYWAVE,על-חוש,גל על-חושי,proposed,"FR match: constant; FR's bare על-חוש reads 'השתמש בעל-חוש' (the word בעל), as SUPERSONIC גל על-קולי (Q167); WAVE = גל as THUNDER WAVE גל רעם, HEAT WAVE גל חום; the adjective agrees with גל (DECISIONS Q185)"
 move,MOVE_SPLASH,SPLASH,שכשוך,שכשוך,inherited,FR match: constant
 move,MOVE_ACID_ARMOR,ACID ARMOR,מגן חומצי,מגן חומצי,inherited,FR match: constant
 move,MOVE_CRABHAMMER,CRABHAMMER,צבתות,צבתות,inherited,FR match: constant
@@ -2675,7 +2675,7 @@ move,MOVE_PAYBACK,PAYBACK,,סגירת חשבון,proposed,meaning: settling a sc
 move,MOVE_ASSURANCE,ASSURANCE,,וידוא פגיעה,proposed,meaning: making sure (of the hit); הבטחה reads as promise; reviewed
 move,MOVE_EMBARGO,EMBARGO,,אמברגו,proposed,the Hebrew word is the loanword; reviewed
 move,MOVE_FLING,FLING,,השלכה,proposed,reviewed
-move,MOVE_PSYCHO_SHIFT,PSYCHO SHIFT,,הסטת על-חוש,proposed,"chunk PSYCHO = the noun על-חוש (PSYBEAM קרן על-חוש, PSYSTRIKE מכת על-חוש); SHIFT = הסטה; הסטה על-חושית is 77 px: not a field move, but it fits the FIGHT menu, summary, relearner and contest list only in the narrower font, and the audit applies the party field-move budget (72) to every move; DECISIONS Q139 (Psychic is על-חושי)"
+move,MOVE_PSYCHO_SHIFT,PSYCHO SHIFT,,הסטה על-חושית,proposed,"chunk PSYCHO = על-חושי, the adjective agreeing with its head noun (DECISIONS Q185); SHIFT = הסטה as MOVE_POWER_SHIFT הסטת כוח; 77 px normal, 69 narrow, 59 narrower: the FIGHT menu, relearner and contest list draw it in FONT_NARROWER, the summary in FONT_NARROW; not a field move (src/field_move.c), so the party field-move list never shows it; DECISIONS Q139 (Psychic is על-חושי)"
 move,MOVE_TRUMP_CARD,TRUMP CARD,,קלף מנצח,proposed,meaning: the Hebrew idiom for a trump card; reviewed
 move,MOVE_HEAL_BLOCK,HEAL BLOCK,,חסימת ריפוי,proposed,"chunk BLOCK=חסימה (MOVE_BLOCK), HEAL=ריפוי; reviewed"
 move,MOVE_WRING_OUT,WRING OUT,,סחיטה,proposed,reviewed
@@ -2773,7 +2773,7 @@ move,MOVE_WIDE_GUARD,WIDE GUARD,,הגנה רחבה,proposed,GUARD=הגנה (ITEM
 move,MOVE_GUARD_SPLIT,GUARD SPLIT,,חלוקת הגנה,proposed,"chunk SPLIT=חלוקה (PAIN SPLIT), GUARD=הגנה; reviewed"
 move,MOVE_POWER_SPLIT,POWER SPLIT,,חלוקת כוח,proposed,"chunk SPLIT=חלוקה, POWER=כוח; reviewed"
 move,MOVE_WONDER_ROOM,WONDER ROOM,,חדר פלאים,proposed,WONDER=פלא (ABILITY_WONDER_GUARD); reviewed
-move,MOVE_PSYSHOCK,PSYSHOCK,,הלם על-חושי,proposed,"chunk PSY=על-חוש (PSYBEAM, PSYWAVE), SHOCK=הלם (SHOCK WAVE); reviewed"
+move,MOVE_PSYSHOCK,PSYSHOCK,,הלם על-חושי,proposed,"chunk PSY = על-חושי (MOVE_PSYBEAM קרן על-חושית, MOVE_PSYWAVE גל על-חושי; Q185), SHOCK=הלם (SHOCK WAVE); reviewed"
 move,MOVE_VENOSHOCK,VENOSHOCK,,הלם ארס,proposed,reviewed: was הלם רעל; VENOM=ארס as VENOM DRENCH הצפת ארס (POISON keeps רעל); SHOCK=הלם
 move,MOVE_AUTOTOMIZE,AUTOTOMIZE,,השלה עצמית,proposed,meaning: shedding parts of its own body; reviewed
 move,MOVE_RAGE_POWDER,RAGE POWDER,,אבקת זעם,proposed,"chunk POWDER=אבקת (POISON/SLEEP POWDER), RAGE=זעם; reviewed"
@@ -2840,7 +2840,7 @@ move,MOVE_LEAF_TORNADO,LEAF TORNADO,,טורנדו עלים,proposed,TORNADO=טו
 move,MOVE_STEAMROLLER,STEAMROLLER,,מכבש כבישים,proposed,meaning: road roller; device-noun style; reviewed
 move,MOVE_COTTON_GUARD,COTTON GUARD,,הגנת כותנה,proposed,"chunk COTTON=כותנה (MOVE_COTTON_SPORE); GUARD=הגנה like MOVE_IRON_DEFENSE, keeps מגן for SHIELD; reviewed"
 move,MOVE_NIGHT_DAZE,NIGHT DAZE,,טשטוש לילי,proposed,chunk NIGHT=לילי (MOVE_NIGHT_SHADE); daze=blur (lowers accuracy); reviewed
-move,MOVE_PSYSTRIKE,PSYSTRIKE,,מכת על-חוש,proposed,"chunk PSY=על-חוש (MOVE_PSYWAVE, MOVE_PSYBEAM); reviewed"
+move,MOVE_PSYSTRIKE,PSYSTRIKE,,מכה על-חושית,proposed,chunk PSY = על-חושי agreeing with its head noun (MOVE_PSYBEAM קרן על-חושית; DECISIONS Q185); STRIKE = מכה as MOVE_SMART_STRIKE מכה מחוכמת; reviewed
 move,MOVE_TAIL_SLAP,TAIL SLAP,,סטירת זנב,proposed,"chunk SLAP=סטירה (MOVE_MUD_SLAP), TAIL=זנב; reviewed"
 move,MOVE_HURRICANE,HURRICANE,,הוריקן,proposed,standard Hebrew word; reviewed
 move,MOVE_HEAD_CHARGE,HEAD CHARGE,,שעטת ראש,proposed,"CHARGE=שעטה as MOVE_FLAME_CHARGE שעטת להבה and MOVE_WILD_CHARGE; HEAD=ראש (ABILITY_ROCK_HEAD, MOVE_IRON_HEAD); reviewed: was הסתערות ראש, CHARGE chunk aligned"
@@ -2989,7 +2989,7 @@ move,MOVE_SAPPY_SEED,SAPPY SEED,,זרע עסיסי,proposed,meaning; SEED = זר
 move,MOVE_FREEZY_FROST,FREEZY FROST,,כפור קפוא,proposed,meaning; alliteration kept; reviewed
 move,MOVE_SPARKLY_SWIRL,SPARKLY SWIRL,,סחרור נוצץ,proposed,"meaning; swirl = סחרור, shared with MOVE_SPIN_OUT; מערבולת נוצצת is 60 px > 59 (contest); reviewed"
 move,MOVE_VEEVEE_VOLLEY,VEEVEE VOLLEY,,מטח איווי,proposed,"meaning; VEEVEE = Eevee, איווי (SPECIES_EEVEE); volley = מטח; reviewed"
-move,MOVE_DOUBLE_IRON_BASH,DOUBLE IRON BASH,,כפל מכת ברזל,proposed,"meaning; DOUBLE = כפל (MOVE_DOUBLE_KICK); IRON = ברזל (MOVE_IRON_TAIL); BASH = מכה, shared with MOVE_BEHEMOTH_BASH, MOVE_PSYSHIELD_BASH (כפל חבטת ברזל is 60 px > 59); reviewed"
+move,MOVE_DOUBLE_IRON_BASH,DOUBLE IRON BASH,,כפל מכת ברזל,proposed,"meaning; DOUBLE = כפל (MOVE_DOUBLE_KICK); IRON = ברזל (MOVE_IRON_TAIL); BASH = מכה, shared with MOVE_BEHEMOTH_BASH; MOVE_PSYSHIELD_BASH takes חבטה (חבטה על-חושית, Q185), since MOVE_PSYSTRIKE is מכה על-חושית (כפל חבטת ברזל is 60 px > 59); reviewed"
 move,MOVE_DYNAMAX_CANNON,DYNAMAX CANNON,,תותח דיינמקס,proposed,DYNAMAX = דיינמקס (ITEM_DYNAMAX_BAND); CANNON = תותח; reviewed
 move,MOVE_SNIPE_SHOT,SNIPE SHOT,,ירי צלף,proposed,"meaning; SHOT = ירי (MOVE_MUD_SHOT, MOVE_STRING_SHOT); reviewed"
 move,MOVE_JAW_LOCK,JAW LOCK,,נעילת לסת,proposed,meaning; LOCK = נעילה (MOVE_LOCK_ON); reviewed
@@ -3056,8 +3056,8 @@ move,MOVE_GLACIAL_LANCE,GLACIAL LANCE,,רומח קרחוני,proposed,meaning; l
 move,MOVE_ASTRAL_BARRAGE,ASTRAL BARRAGE,,מטח אסטרלי,proposed,meaning; barrage = מטח (FR BARRAGE ידוי אבן is a stone volley); reviewed
 move,MOVE_EERIE_SPELL,EERIE SPELL,,כישוף מצמרר,proposed,meaning; reviewed
 move,MOVE_DIRE_CLAW,DIRE CLAW,,טופר אימה,proposed,"meaning; CLAW = טופר (MOVE_METAL_CLAW, ITEM_QUICK_CLAW); dire = אימה (ITEM_DREAD_PLATE); reviewed"
-move,MOVE_PSYSHIELD_BASH,PSYSHIELD BASH,,חבטת על-חוש,proposed,"PSY = the noun על-חוש (PSYSHOCK, PSYBLADE); BASH = חבטה; מכת מגן על-חוש is 62 px > 59 contest list, מכת מגן על-חושי 65 px > 64 battle; DECISIONS Q139 (Psychic is על-חושי)"
-move,MOVE_POWER_SHIFT,POWER SHIFT,,הסטת כוח,proposed,"meaning; SHIFT = הסטה (MOVE_PSYCHO_SHIFT הסטת על-חוש); POWER SWAP is חילוף כוח, POWER TRICK תעלול כוח; reviewed: note corrected"
+move,MOVE_PSYSHIELD_BASH,PSYSHIELD BASH,,חבטה על-חושית,proposed,PSY = על-חושי agreeing with its head noun (DECISIONS Q185); BASH = חבטה as MOVE_BODY_SLAM חבטת גוף; מכת מגן על-חושי is 65 px > 64 battle even in FONT_NARROWER; חבטה על-חושית is 59 px in FONT_NARROWER; DECISIONS Q139 (Psychic is על-חושי)
+move,MOVE_POWER_SHIFT,POWER SHIFT,,הסטת כוח,proposed,"meaning; SHIFT = הסטה (MOVE_PSYCHO_SHIFT הסטה על-חושית); POWER SWAP is חילוף כוח, POWER TRICK תעלול כוח; reviewed: note corrected"
 move,MOVE_STONE_AXE,STONE AXE,,גרזן אבן,proposed,meaning; reviewed
 move,MOVE_SPRINGTIDE_STORM,SPRINGTIDE STORM,,סופת אביב,proposed,"meaning; STORM = סופה (MOVE_SANDSTORM, MOVE_BLIZZARD); spring = אביב (MOVE_PETAL_DANCE מחול אביב); reviewed"
 move,MOVE_MYSTICAL_POWER,MYSTICAL POWER,,כוח מיסטי,proposed,meaning; POWER = כוח (MOVE_HIDDEN_POWER); reviewed
@@ -3068,7 +3068,7 @@ move,MOVE_MOUNTAIN_GALE,MOUNTAIN GALE,,סערת הרים,proposed,meaning; gale 
 move,MOVE_VICTORY_DANCE,VICTORY DANCE,,ריקוד ניצחון,proposed,meaning; DANCE = ריקוד (MOVE_RAIN_DANCE); VICTORY = ניצחון (VICTORY ROAD); reviewed
 move,MOVE_HEADLONG_RUSH,HEADLONG RUSH,,דהירה פזיזה,proposed,"meaning; RUSH = דהירה (MOVE_DRAGON_RUSH דהירת דרקון), shared with MOVE_GLAIVE_RUSH; reviewed: was הסתערות פזיזה; הסתערות is CHARGE/BLITZ in move_01/02 (MOVE_FLARE_BLITZ, MOVE_WILD_CHARGE, MOVE_HEAD_CHARGE)"
 move,MOVE_BARB_BARRAGE,BARB BARRAGE,,מטח קוצים,proposed,meaning; BARB = קוץ (ITEM_POISON_BARB); barrage = מטח; reviewed
-move,MOVE_ESPER_WING,ESPER WING,,כנף על-חושית,proposed,"meaning; PSY/esper = על-חוש (MOVE_PSYWAVE, MOVE_PSYBEAM); WING = כנף; reviewed"
+move,MOVE_ESPER_WING,ESPER WING,,כנף על-חושית,proposed,"meaning; PSY/esper = על-חושי (MOVE_PSYWAVE גל על-חושי, MOVE_PSYBEAM קרן על-חושית; Q185); WING = כנף; reviewed"
 move,MOVE_BITTER_MALICE,BITTER MALICE,,זדון מריר,proposed,meaning; reviewed
 move,MOVE_SHELTER,SHELTER,,מחסה,proposed,meaning; reviewed
 move,MOVE_TRIPLE_ARROWS,TRIPLE ARROWS,,חץ משולש,proposed,meaning; TRIPLE = משולש; reviewed
@@ -3127,7 +3127,7 @@ move,MOVE_WICKED_TORQUE,WICKED TORQUE,,מומנט מרושע,proposed,meaning; T
 move,MOVE_NOXIOUS_TORQUE,NOXIOUS TORQUE,,מומנט רעיל,proposed,meaning; TORQUE = מומנט family; רעיל as MOVE_POISON_GAS גז רעיל; reviewed
 move,MOVE_COMBAT_TORQUE,COMBAT TORQUE,,מומנט קרבי,proposed,meaning; TORQUE = מומנט family; reviewed
 move,MOVE_MAGICAL_TORQUE,MAGICAL TORQUE,,מומנט קסום,proposed,meaning; TORQUE = מומנט family; MAGICAL = קסום as MOVE_MAGICAL_LEAF עלה קסום; reviewed
-move,MOVE_PSYBLADE,PSYBLADE,,להב על-חוש,proposed,"meaning; PSY- = על-חוש as MOVE_PSYBEAM קרן על-חוש and MOVE_PSYSTRIKE מכת על-חוש, BLADE = להב as MOVE_LEAF_BLADE; reviewed"
+move,MOVE_PSYBLADE,PSYBLADE,,להב על-חושי,proposed,"meaning; PSY- = על-חושי agreeing with its head noun, as MOVE_PSYBEAM קרן על-חושית and MOVE_PSYSTRIKE מכה על-חושית (DECISIONS Q185), BLADE = להב as MOVE_LEAF_BLADE; reviewed"
 move,MOVE_HYDRO_STEAM,HYDRO STEAM,,קיטור מים,proposed,"meaning; HYDRO = מים as MOVE_HYDRO_CANNON תותח מים, STEAM = קיטור as MOVE_STEAM_ERUPTION התפרצות קיטור; reviewed"
 move,MOVE_BLOOD_MOON,BLOOD MOON,,ירח דם,proposed,meaning: the Hebrew term for a blood moon; reviewed
 move,MOVE_MATCHA_GOTCHA,MATCHA GOTCHA,,מאצ'ה מוחצת,proposed,pun: the English rhyme becomes an מ-מ alliteration (crushing matcha); MATCHA = מאצ'ה as DEXCAT_MATCHA תה מאצ'ה; reviewed
@@ -3462,7 +3462,7 @@ ability,ABILITY_POWER_OF_ALCHEMY,POWER OF ALCHEMY,,כוח האלכימיה,propo
 ability,ABILITY_BEAST_BOOST,BEAST BOOST,,דחף חיה,proposed,"meaning; BEAST = חיה as ITEM_BEAST_BALL כדור חיה; BOOST = חיזוק, check vs TOXIC/FLARE BOOST (ability_01); reviewed: BOOST = דחף as ABILITY_TOXIC_BOOST דחף הרעלה, ABILITY_FLARE_BOOST דחף להבה (ability_01), MOVE_PSYCHO_BOOST דחף על-חושי, ITEM_BOOSTER_ENERGY אנרגיית דחף; was חיזוק חיה"
 ability,ABILITY_RKS_SYSTEM,RKS SYSTEM,,מערכת RKS,proposed,meaning; RKS kept Latin as ITEM_GS_BALL כדור GS; reviewed
 ability,ABILITY_ELECTRIC_SURGE,ELECTRIC SURGE,,נחשול חשמל,proposed,"meaning; SURGE = נחשול; ELECTRIC = TYPE_ELECTRIC חשמל, parallel to ITEM_ELECTRIC_SEED זרע חשמל; reviewed"
-ability,ABILITY_PSYCHIC_SURGE,PSYCHIC SURGE,,נחשול על-חוש,proposed,SURGE = נחשול; the noun like נחשול חשמל / נחשול ערפל / נחשול עשב and ITEM_PSYCHIC_SEED זרע על-חוש; DECISIONS Q139 (Psychic is על-חושי)
+ability,ABILITY_PSYCHIC_SURGE,PSYCHIC SURGE,,נחשול על-חושי,proposed,"SURGE = נחשול (נחשול חשמל / נחשול ערפל / נחשול עשב); Psychic is the adjective agreeing with נחשול, as the terrain it makes, שטח על-חושי (DECISIONS Q185); DECISIONS Q139 (Psychic is על-חושי)"
 ability,ABILITY_MISTY_SURGE,MISTY SURGE,,נחשול ערפל,proposed,"meaning; SURGE = נחשול; MIST = ערפל as MOVE_MIST, parallel to ITEM_MISTY_SEED זרע ערפל; reviewed"
 ability,ABILITY_GRASSY_SURGE,GRASSY SURGE,,נחשול עשב,proposed,"meaning; SURGE = נחשול; GRASS = TYPE_GRASS עשב, parallel to ITEM_GRASSY_SEED זרע עשב; reviewed"
 ability,ABILITY_FULL_METAL_BODY,FULL METAL BODY,,גוף מתכת מלא,proposed,meaning; BODY = גוף as ABILITY_CLEAR_BODY; METAL = מתכת as ITEM_METAL_COAT; reviewed
@@ -4044,7 +4044,7 @@ item,ITEM_HEAT_ROCK,HEAT ROCK,,סלע חם,proposed,meaning (JP あついいわ 
 item,ITEM_SMOOTH_ROCK,SMOOTH ROCK,,סלע חלק,proposed,meaning; ROCK סלע; reviewed
 item,ITEM_ICY_ROCK,ICY ROCK,,סלע קר,proposed,meaning; ICY chunk from MOVE_ICY_WIND רוח קרה; ROCK סלע; reviewed
 item,ITEM_ELECTRIC_SEED,ELECTRIC SEED,,זרע חשמל,proposed,meaning; SEED chunk from ITEM_MIRACLE_SEED זרע פלא; ELECTRIC = TYPE_ELECTRIC חשמל; reviewed
-item,ITEM_PSYCHIC_SEED,PSYCHIC SEED,,זרע על-חוש,proposed,meaning; SEED זרע; the noun על-חוש like זרע חשמל / זרע ערפל / זרע עשב; DECISIONS Q139 (Psychic is על-חושי)
+item,ITEM_PSYCHIC_SEED,PSYCHIC SEED,,זרע על-חושי,proposed,"meaning; SEED זרע (זרע חשמל / זרע ערפל / זרע עשב); Psychic is the adjective agreeing with זרע, as the terrain שטח על-חושי its description names (DECISIONS Q185); DECISIONS Q139 (Psychic is על-חושי)"
 item,ITEM_MISTY_SEED,MISTY SEED,,זרע ערפל,proposed,meaning; SEED זרע; MIST chunk from MOVE_MIST ערפל; reviewed
 item,ITEM_GRASSY_SEED,GRASSY SEED,,זרע עשב,proposed,meaning; SEED זרע; GRASS = TYPE_GRASS עשב; reviewed
 item,ITEM_ABSORB_BULB,ABSORB BULB,,פקעת ספיגה,proposed,"meaning; ABSORB chunk from MOVE_ABSORB יניקה; bulb = פקעת; reviewed: the bulb soaks up a Water hit, so ABSORB = ספיגה as inherited ABILITY_WATER_ABSORB ספיגת מים / ABILITY_VOLT_ABSORB; יניקה (MOVE_ABSORB) reads as sucking, was פקעת יניקה"
@@ -4381,7 +4381,7 @@ item,ITEM_GROUND_TERA_SHARD,GROUND TERA SHARD,,שבר טרה אדמה,proposed,S
 item,ITEM_ICE_TERA_SHARD,ICE TERA SHARD,,שבר טרה קרח,proposed,SHARD = שבר as FR RED SHARD שבר אדום; type word = TYPE_ICE (FR); reviewed
 item,ITEM_NORMAL_TERA_SHARD,NORMAL TERA SHARD,,שבר טרה רגיל,proposed,SHARD = שבר as FR RED SHARD שבר אדום; type word = TYPE_NORMAL (FR); reviewed
 item,ITEM_POISON_TERA_SHARD,POISON TERA SHARD,,שבר טרה רעל,proposed,SHARD = שבר as FR RED SHARD שבר אדום; type word = TYPE_POISON (FR); reviewed
-item,ITEM_PSYCHIC_TERA_SHARD,PSYCHIC TERA SHARD,,שבר טרה על-חוש,proposed,SHARD = שבר as FR RED SHARD שבר אדום; the noun על-חוש as שבר טרה חשמל; שבר טרה על-חושי is 68 px > 66 in the PC storage held item; DECISIONS Q139 (Psychic is על-חושי)
+item,ITEM_PSYCHIC_TERA_SHARD,PSYCHIC TERA SHARD,,שבר טרה על-חוש,proposed,"SHARD = שבר as FR RED SHARD שבר אדום; the noun על-חוש as שבר טרה חשמל; שבר טרה על-חושי is 68 px > 66 in the PC storage held item; DECISIONS Q139 (Psychic is על-חושי); the one Psychic name still on the noun, left for the owner in Q185"
 item,ITEM_ROCK_TERA_SHARD,ROCK TERA SHARD,,שבר טרה סלע,proposed,SHARD = שבר as FR RED SHARD שבר אדום; type word = TYPE_ROCK (FR); reviewed
 item,ITEM_STEEL_TERA_SHARD,STEEL TERA SHARD,,שבר טרה פלדה,proposed,SHARD = שבר as FR RED SHARD שבר אדום; type word = TYPE_STEEL (FR); reviewed
 item,ITEM_WATER_TERA_SHARD,WATER TERA SHARD,,שבר טרה מים,proposed,SHARD = שבר as FR RED SHARD שבר אדום; type word = TYPE_WATER (FR); reviewed
@@ -5050,7 +5050,7 @@ item_plural,ITEM_HEAT_ROCK,HEAT ROCKs,,סלעים חמים,proposed,noun + adjec
 item_plural,ITEM_SMOOTH_ROCK,SMOOTH ROCKs,,סלעים חלקים,proposed,noun + adjective plural; English adds s (no pluralName); singular: סלע חלק; Q125
 item_plural,ITEM_ICY_ROCK,ICY ROCKs,,סלעים קרים,proposed,noun + adjective plural; English adds s (no pluralName); singular: סלע קר; Q125
 item_plural,ITEM_ELECTRIC_SEED,ELECTRIC SEEDs,,זרעי חשמל,proposed,construct plural of the head noun; English adds s (no pluralName); singular: זרע חשמל; Q125
-item_plural,ITEM_PSYCHIC_SEED,PSYCHIC SEEDs,,זרעי על-חוש,proposed,construct plural like זרעי חשמל; English adds s (no pluralName); singular: זרע על-חוש; Q125; DECISIONS Q139 (Psychic is על-חושי)
+item_plural,ITEM_PSYCHIC_SEED,PSYCHIC SEEDs,,זרעים על-חושיים,proposed,"the head noun's plural and the adjective in the plural, as זיכרונות על-חושיים; English adds s (no pluralName); singular: זרע על-חושי; Q125; DECISIONS Q185"
 item_plural,ITEM_MISTY_SEED,MISTY SEEDs,,זרעי ערפל,proposed,construct plural of the head noun; English adds s (no pluralName); singular: זרע ערפל; Q125
 item_plural,ITEM_GRASSY_SEED,GRASSY SEEDs,,זרעי עשב,proposed,construct plural of the head noun; English adds s (no pluralName); singular: זרע עשב; Q125
 item_plural,ITEM_ABSORB_BULB,ABSORB BULBs,,פקעות ספיגה,proposed,construct plural of the head noun; English adds s (no pluralName); singular: פקעת ספיגה; Q125
