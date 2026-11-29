@@ -19,6 +19,10 @@ Each biome is a file in data/hoenn/pangea/mockups/<biome>.json:
      "periods": {"T": [3, 2]},                optional: a class's pattern size
      "anchors": {"T": "0x290"},               optional: the metatile at the
                                                pattern's (0, 0) (its top left)
+     "phase_tiles": {"T": {"0x014": [0, 0]}}, optional: for patterns with no
+                                               map-wide grid, a source cell's
+                                               phase comes from the nearest
+                                               listed metatile (Route 50's pines)
      "detail": ["   v  ", ...]}               optional: full-size rows drawn
                                                over it (space = keep)
 
@@ -101,7 +105,7 @@ def attributes(tileset):
 class Source:
     """The source layouts of one biome: their blocks, classes and pattern phases."""
 
-    def __init__(self, layout_ids, marks, rest=None, periods=None, anchors=None, blocked_as=None):
+    def __init__(self, layout_ids, marks, rest=None, periods=None, anchors=None, blocked_as=None, phase_tiles=None):
         rows = [layout_row(i) for i in layout_ids]
         pair = {(r["primary_tileset"], r["secondary_tileset"]) for r in rows}
         if len(pair) != 1:
@@ -121,6 +125,10 @@ class Source:
         self.periods = {k: tuple(v) for k, v in (periods or {}).items()}
         self.blocked_as = blocked_as or {}
         self.anchors = {k: int(v, 16) for k, v in (anchors or {}).items()}
+        # "phase_tiles": {class: {metatile: [px, py]}} for patterns with no
+        # map-wide grid (Route 50's pines are stacked in columns that start on
+        # any row): a cell's phase comes from the nearest listed metatile
+        self.phase_tiles = {k: {int(m, 16): tuple(v) for m, v in t.items()} for k, t in (phase_tiles or {}).items()}
         self.marks = {}
         for c, ids in marks.items():
             for i in ids:
@@ -170,6 +178,9 @@ class Source:
                 total[k][v & 0x3FF] += 1
         for mi, (w, h, b, c) in enumerate(self.maps):
             for k in set(c):
+                if k in self.phase_tiles:
+                    out[(mi, k)] = "local"
+                    continue
                 kx, ky = self.period(k)
                 buckets = collections.defaultdict(collections.Counter)
                 for y in range(h):
@@ -199,8 +210,27 @@ class Source:
                     k = c[y * w + x]
                     nb = tuple(c[(y + dy) * w + x + dx] for dx, dy in ORTHO + DIAG)
                     ph = self.phase.get((mi, k))
-                    phase = ((x + ph[0]) % self.period(k)[0], (y + ph[1]) % self.period(k)[1]) if ph else None
+                    if ph == "local":
+                        phase = self._local_phase(w, h, b, c, x, y, k)
+                    else:
+                        phase = ((x + ph[0]) % self.period(k)[0], (y + ph[1]) % self.period(k)[1]) if ph else None
                     self.cells[k].append((nb, phase, b[y * w + x]))
+
+    def _local_phase(self, w, h, b, c, x, y, k):
+        """The phase of (x, y) from the nearest cell of class k (within 3)
+        whose metatile has a listed phase, or None if there is none."""
+        tiles, (kx, ky) = self.phase_tiles[k], self.period(k)
+        for r in range(4):
+            for dy in range(-r, r + 1):
+                for dx in range(-r, r + 1):
+                    if max(abs(dx), abs(dy)) != r:
+                        continue
+                    xx, yy = x + dx, y + dy
+                    if 0 <= xx < w and 0 <= yy < h and c[yy * w + xx] == k:
+                        p = tiles.get(b[yy * w + xx] & 0x3FF)
+                        if p:
+                            return ((p[0] - dx) % kx, (p[1] - dy) % ky)
+        return None
 
     def pick(self, k, nb, phase, explain=False):
         """The best source block for class k with sketch neighbours nb."""
@@ -289,7 +319,7 @@ def main():
     if a.explain:
         b, x, y = a.explain[0], int(a.explain[1]), int(a.explain[2])
         spec = json.load(open(os.path.join(SPEC_DIR, b + ".json")))
-        src = Source(spec["source"], spec.get("marks", {}), spec.get("rest"), spec.get("periods"), spec.get("anchors"), spec.get("blocked_as"))
+        src = Source(spec["source"], spec.get("marks", {}), spec.get("rest"), spec.get("periods"), spec.get("anchors"), spec.get("blocked_as"), spec.get("phase_tiles"))
         rows = sketch_rows(spec)
         at = lambda xx, yy: rows[min(max(yy, 0), len(rows) - 1)][min(max(xx, 0), len(rows[0]) - 1)]
         k = at(x, y)
@@ -303,7 +333,7 @@ def main():
     bad = False
     for name in names:
         spec = json.load(open(os.path.join(SPEC_DIR, name + ".json")))
-        src = Source(spec["source"], spec.get("marks", {}), spec.get("rest"), spec.get("periods"), spec.get("anchors"), spec.get("blocked_as"))
+        src = Source(spec["source"], spec.get("marks", {}), spec.get("rest"), spec.get("periods"), spec.get("anchors"), spec.get("blocked_as"), spec.get("phase_tiles"))
         w, h, blocks, missing = paint(spec, src)
         open(os.path.join(SPEC_DIR, name + ".bin"), "wb").write(struct.pack("<%dH" % len(blocks), *blocks))
         render(src, w, h, blocks, os.path.join(OUT_DIR, name + ".png"), a.scale)

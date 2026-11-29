@@ -15,6 +15,7 @@ gets redrawn. Names are working names; give each biome its real name here.
 | DUNE SEA (`dunes.png`) | 64 x 60 | Route 111 (both layouts) | Open sand ringed by desert cliffs, scattered boulders, darker sand drifts. West gap to HIGHLANDS. |
 | HIGHLANDS (`highlands.png`) | 64 x 58 | Route 114, Route 115 | Grass terraces between mountain rock, a tarn, tall grass. Gaps to FROSTREACH (north), EMBER PEAKS (west), DUNE SEA (east), CAVERNS (south). Draft: the rock still reads flat. |
 | EMBER PEAKS (`ember.png`) | 64 x 56 | Mt. Chimney | A lava crater at the top, rock terraces and outcrops, ash trees on the lower slopes (a big grove in the south-west thinning to the east). East gap to HIGHLANDS. Draft: the crater's south shore has no rim yet. |
+| FROSTREACH (`frost.png`) | 64 x 56 | Route 50 | Snow-laden pines all round, a frozen lake in the north-west, a packed-snow path winding south to HIGHLANDS, snowy tall grass. Pines are stacked in columns that start on any row, so the painter takes their phase from the nearest pine (`phase_tiles`). |
 
 `overview.png` (`tools/hoenn/draw_pangea_overview.py`) puts the twelve on the ring with the ways between them; biomes without a mockup yet are coloured boxes.
 
