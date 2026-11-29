@@ -1743,7 +1743,7 @@ const struct AbilityInfo gAbilitiesInfo[ABILITIES_COUNT] =
 
     [ABILITY_PSYCHIC_SURGE] =
     {
-        .name = _("נחשול על-חוש"),
+        .name = _("נחשול על-חושי"),
         .description = COMPOUND_STRING("השטח הופך לעל-חושי."),
         .aiRating = 8,
     },
