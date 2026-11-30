@@ -61,7 +61,7 @@ VioletCity_TrainerSchool_EventScript_BlackBoard::
 	end
 
 VioletCity_TrainerSchool_Text_Twin:
-	.string "אני לא ילדת GBA, אבל אני\n"
+	.string "אני לא מילדי הגיים בוי אדוונס, אבל אני\n"
 	.string "מתה על משחקי פוקימון!\p"
 	.string "במשחקים הישנים היה צריך להילחם בהמון\n"
 	.string "פוקימונים פראיים כדי לצבור מספיק ניסיון.\p"
