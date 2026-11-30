@@ -861,3 +861,8 @@ Lane B's `## 2.0 part NN` sections go below this line, at the end of the file.
 - [ ] **Violet Gym:** Noctowl stands on the green rug, not under it.
 - [ ] **TRAINER EVs setting:** OFF says only gym leaders and other key trainers have EVs. On SCALE/HARD/EXTREM, a leader's or elite's Pokémon keeps its own EVs where they're higher than the setting's.
 
+## 2.1.2 — Playtest build: settings unlocked
+- [ ] **Changing settings mid-game:** at any PC, CHALLENGES lets every setting go both ways (randomizer on, Nuzlocke on, level cap on, PARTY LIMIT, POKéCENTER off...). After SAVE, does the game behave as set (randomized wild Pokémon on the next route, no healing at Centers)?
+- [ ] **Party limit:** with a full party, a limit lower than your party size won't take (failure sound); deposit Pokémon first.
+- [ ] **Known, not bugs:** the RARE CANDY option only matters on a new game; a Nuzlocke can't be started after beating RED at Mt. Silver; turning on the randomizer leaves the Pokémon you already have as they are.
+
