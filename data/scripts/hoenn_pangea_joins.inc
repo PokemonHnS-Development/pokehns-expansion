@@ -584,3 +584,58 @@ PangeaJoin_Pangea_Shore_hoenn_33_0::
 	warp MAP_PANGEA_RUINS_HOENN, 33, 54
 	waitstate
 	end
+
+PangeaJoin_Pangea_Ruins_hoenn_63_26::
+	warp MAP_PANGEA_HEART_HOENN, 1, 22
+	waitstate
+	end
+
+PangeaJoin_Pangea_Ruins_hoenn_63_27::
+	warp MAP_PANGEA_HEART_HOENN, 1, 23
+	waitstate
+	end
+
+PangeaJoin_Pangea_Ruins_hoenn_63_28::
+	warp MAP_PANGEA_HEART_HOENN, 1, 24
+	waitstate
+	end
+
+PangeaJoin_Pangea_Ruins_hoenn_63_29::
+	warp MAP_PANGEA_HEART_HOENN, 1, 24
+	waitstate
+	end
+
+PangeaJoin_Pangea_Ruins_hoenn_63_30::
+	warp MAP_PANGEA_HEART_HOENN, 1, 25
+	waitstate
+	end
+
+PangeaJoin_Pangea_Ruins_hoenn_63_31::
+	warp MAP_PANGEA_HEART_HOENN, 1, 26
+	waitstate
+	end
+
+PangeaJoin_Pangea_Heart_hoenn_0_22::
+	warp MAP_PANGEA_RUINS_HOENN, 62, 26
+	waitstate
+	end
+
+PangeaJoin_Pangea_Heart_hoenn_0_23::
+	warp MAP_PANGEA_RUINS_HOENN, 62, 27
+	waitstate
+	end
+
+PangeaJoin_Pangea_Heart_hoenn_0_24::
+	warp MAP_PANGEA_RUINS_HOENN, 62, 28
+	waitstate
+	end
+
+PangeaJoin_Pangea_Heart_hoenn_0_25::
+	warp MAP_PANGEA_RUINS_HOENN, 62, 30
+	waitstate
+	end
+
+PangeaJoin_Pangea_Heart_hoenn_0_26::
+	warp MAP_PANGEA_RUINS_HOENN, 62, 31
+	waitstate
+	end

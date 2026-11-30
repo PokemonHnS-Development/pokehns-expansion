@@ -16565,6 +16565,18 @@
       "layout_version": "hns"
     },
     {
+      "id": "LAYOUT_PANGEA_HEART_HOENN",
+      "name": "Pangea_Heart_hoenn_Layout",
+      "width": 56,
+      "height": 42,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_Fortree",
+      "border_filepath": "data/layouts/Pangea_Heart_hoenn/border.bin",
+      "blockdata_filepath": "data/layouts/Pangea_Heart_hoenn/map.bin",
+      "game_version": "hns",
+      "layout_version": "emerald"
+    },
+    {
       "id": "LAYOUT_CELADON_CITY_FLORISTS_HOUSE_HOENN",
       "name": "CeladonCity_FloristsHouse_hoenn_Layout",
       "width": 13,
