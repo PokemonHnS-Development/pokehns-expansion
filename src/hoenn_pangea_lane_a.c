@@ -289,7 +289,7 @@ void HoennPangeaRollCredits(void)
     if (gSpecialVar_0x8004 == HOENN_PANGEA_WAKE_HEART)
     {
         // beside CLAUDE, on the tile you talk to it from
-        SetContinueGameWarp(MAP_GROUP(MAP_PANGEA_HEART_HOENN), MAP_NUM(MAP_PANGEA_HEART_HOENN), WARP_ID_NONE, 23, 23);
+        SetContinueGameWarp(MAP_GROUP(MAP_PANGEA_HEART_HOENN), MAP_NUM(MAP_PANGEA_HEART_HOENN), WARP_ID_NONE, 27, 23);
     }
     else
     {

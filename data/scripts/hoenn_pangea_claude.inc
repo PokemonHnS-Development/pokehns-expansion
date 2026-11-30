@@ -1,6 +1,6 @@
 @ Hoenn & Seek 2.2-30 (lane A): CLAUDE, the finale and the credits (hoenn-docs/2.2-plan.md, 5.9).
 @
-@ CLAUDE is the warm light over THE HEART's flower bed (LOCALID_PANGEA_HEART_CLAUDE, (24,23);
+@ CLAUDE is the warm light over THE HEART's flower bed (LOCALID_PANGEA_HEART_CLAUDE, (28,23);
 @ sprite from 2.2-06's option C). The first time you talk to it you get a greeting, then the
 @ message, then the credits. Afterwards it offers the message again or the credits again.
 @

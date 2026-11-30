@@ -19,7 +19,7 @@
     {
       "local_id": "LOCALID_PANGEA_HEART_CLAUDE",
       "graphics_id": "OBJ_EVENT_GFX_CLAUDE",
-      "x": 24,
+      "x": 28,
       "y": 23,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_WALK_IN_PLACE_DOWN",
