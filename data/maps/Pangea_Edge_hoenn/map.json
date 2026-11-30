@@ -1,0 +1,67 @@
+{
+  "id": "MAP_PANGEA_EDGE_HOENN",
+  "name": "Pangea_Edge_hoenn",
+  "layout": "LAYOUT_PANGEA_EDGE_HOENN",
+  "music": "MUS_HG_ROUTE42",
+  "region_map_section": "MAPSEC_ILEX_FOREST",
+  "requires_flash": false,
+  "weather": "WEATHER_NONE",
+  "map_type": "MAP_TYPE_ROUTE",
+  "allow_cycling": true,
+  "allow_escaping": false,
+  "allow_running": true,
+  "show_map_name": false,
+  "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
+  "connections": null,
+  "game_version": "hns",
+  "region": "REGION_JOHTO",
+  "object_events": [],
+  "warp_events": [
+    {
+      "x": 30,
+      "y": 50,
+      "elevation": 0,
+      "dest_map": "MAP_ILEX_FOREST_HNS",
+      "dest_warp_id": "0"
+    }
+  ],
+  "coord_events": [
+    {
+      "type": "trigger",
+      "x": 26,
+      "y": 0,
+      "elevation": 0,
+      "var": "VAR_TEMP_0",
+      "var_value": "0",
+      "script": "PangeaJoin_Pangea_Edge_hoenn_26_0"
+    },
+    {
+      "type": "trigger",
+      "x": 27,
+      "y": 0,
+      "elevation": 0,
+      "var": "VAR_TEMP_0",
+      "var_value": "0",
+      "script": "PangeaJoin_Pangea_Edge_hoenn_27_0"
+    },
+    {
+      "type": "trigger",
+      "x": 28,
+      "y": 0,
+      "elevation": 0,
+      "var": "VAR_TEMP_0",
+      "var_value": "0",
+      "script": "PangeaJoin_Pangea_Edge_hoenn_28_0"
+    },
+    {
+      "type": "trigger",
+      "x": 29,
+      "y": 0,
+      "elevation": 0,
+      "var": "VAR_TEMP_0",
+      "var_value": "0",
+      "script": "PangeaJoin_Pangea_Edge_hoenn_29_0"
+    }
+  ],
+  "bg_events": []
+}

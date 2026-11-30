@@ -615,6 +615,29 @@
     {"_": "potted plants: tops", "cells": [[1, 3], [8, 3]], "from": [10, 7]},
     {"_": "potted plants: bottoms", "cells": [[1, 4], [8, 4]], "from": [10, 8]}
    ]
+  },
+  "Pangea_Edge_hoenn": {
+   "_": "2.2-12: THE EDGE, Pangea's meadow where CELEBI lands. The whole map is the 2.2-05 mockup (data/hoenn/pangea/mockups/edge.json, painted from Route 43, Route 42 and the Lake of Rage by tools/hoenn/gen_pangea_mockups.py); ops hand-finish it.",
+   "source": "LAYOUT_ROUTE43_HNS",
+   "layout": "LAYOUT_PANGEA_EDGE_HOENN",
+   "base": "data/hoenn/pangea/mockups/edge.bin",
+   "border": "source",
+   "ops": []
+  },
+  "Pangea_Forest_hoenn": {
+   "_": "2.2-13: OLD FOREST, Pangea's canopy north of THE EDGE. The base is the 2.2-05 mockup (forest.json, painted from Ilex Forest); the ops fix what the painter got wrong.",
+   "source": "LAYOUT_ILEX_FOREST_HNS",
+   "layout": "LAYOUT_PANGEA_FOREST_HOENN",
+   "base": "data/hoenn/pangea/mockups/forest.bin",
+   "border": {"_": "tree middles side by side: an unbroken canopy (Ilex's own border is rock)", "blocks": ["0x691", "0x691", "0x699", "0x699"]},
+   "ops": [
+    {"_": "ponds' top-right corners", "cells": [[20, 10], [47, 42]], "from": [34, 17]},
+    {"_": "ponds' left banks on their last water row", "cells": [[12, 13], [39, 45]], "from": [26, 18]},
+    {"_": "a stray south-bank tile right of the top pond", "cells": [[21, 12]], "from": [26, 16]},
+    {"_": "a rock in each pond, as Ilex's ponds have: top", "cells": [[15, 11], [44, 43]], "from": [28, 19]},
+    {"_": "... and bottom", "cells": [[15, 12], [44, 44]], "from": [28, 20]},
+    {"_": "a tree whose bottom-left was a trunk piece", "cells": [[18, 27]], "from": [35, 19]}
+   ]
   }
  },
  "patches": [

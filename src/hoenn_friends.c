@@ -32,7 +32,7 @@
 //   hook, set by the script with setdynamicswitchaifunc) switches out of a
 //   predicted super-effective hit into a party member that resists it (at most
 //   three times a battle); trainer slides from sFriendSlides (one hook in
-//   src/trainer_slide.c, so the 197 KB slide table doesn't grow); and a line on
+//   src/trainer_slide.c, HnS has no dense slide table since 2.2-02); and a line on
 //   a voluntary switch (BS_HoennFriendSwitchTaunt, one callnative in
 //   BattleScript_DoSwitchOut): Bridgette's PURSUIT jab when TYRANITAR comes in
 //   against a Pokémon weak to Dark, Aidan's and Brock's on their first switch.
