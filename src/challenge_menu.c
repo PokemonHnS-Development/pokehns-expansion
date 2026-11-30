@@ -1000,7 +1000,7 @@ static const u8 *const sDesc_ScalingIVs[] = {
     COMPOUND_STRING("All Trainer {PKMN} have perfect IVs!"),
 };
 static const u8 *const sDesc_ScalingEVs[] = {
-    COMPOUND_STRING("The {PKMN} of enemy Trainer have\nno EVs."),
+    COMPOUND_STRING("Only gym leaders and other key\nTrainers have EVs."),
     COMPOUND_STRING("The EVs of Trainer {PKMN} increase\nwith gym badges!"),
     COMPOUND_STRING("All Trainer {PKMN} have high EVs!"),
     COMPOUND_STRING("All Trainer {PKMN} have 252 EVs!\nVery Hard!"),

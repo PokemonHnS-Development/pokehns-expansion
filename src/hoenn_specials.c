@@ -3,6 +3,7 @@
 #include "daycare.h"
 #include "event_data.h"
 #include "event_object_movement.h"
+#include "constants/characters.h"
 #include "hoenn.h"
 #include "item.h"
 #include "list_menu.h"
@@ -13,6 +14,7 @@
 #include "script_menu.h"
 #include "sound.h"
 #include "string_util.h"
+#include "text.h"
 #include "constants/abilities.h"
 #include "constants/metatile_behaviors.h"
 #include "constants/event_objects.h"
@@ -319,10 +321,210 @@ void HoennMaxFriendshipOfGift(void)
         SetBoxMonData(GetBoxedMonPtr(gSpecialVar_MonBoxId, gSpecialVar_MonBoxPos), MON_DATA_FRIENDSHIP, &friendship);
 }
 
+// 2.1.1: Emerald's own Pokémon sprites (not follower graphics) that sit on maps with no
+// script; they talk like the rest.
+static const u16 sEmeraldMonGfx[][2] = {
+    {OBJ_EVENT_GFX_ZIGZAGOON_1, SPECIES_ZIGZAGOON}, {OBJ_EVENT_GFX_ZIGZAGOON_2, SPECIES_ZIGZAGOON},
+    {OBJ_EVENT_GFX_SKITTY, SPECIES_SKITTY}, {OBJ_EVENT_GFX_WINGULL, SPECIES_WINGULL},
+    {OBJ_EVENT_GFX_AZURILL, SPECIES_AZURILL}, {OBJ_EVENT_GFX_AZUMARILL, SPECIES_AZUMARILL},
+    {OBJ_EVENT_GFX_KECLEON, SPECIES_KECLEON}, {OBJ_EVENT_GFX_PIKACHU, SPECIES_PIKACHU},
+    {OBJ_EVENT_GFX_POOCHYENA, SPECIES_POOCHYENA}, {OBJ_EVENT_GFX_KIRLIA, SPECIES_KIRLIA},
+    {OBJ_EVENT_GFX_DUSCLOPS, SPECIES_DUSCLOPS},
+};
+
+// The species an object shows, or SPECIES_NONE if it isn't a Pokémon.
+static u16 ObjectSpecies(const struct ObjectEvent *obj)
+{
+    u32 i;
+
+    if (obj->graphicsId & OBJ_EVENT_MON)
+        return OW_SPECIES(obj);
+    for (i = 0; i < ARRAY_COUNT(sEmeraldMonGfx); i++)
+        if (obj->graphicsId == sEmeraldMonGfx[i][0])
+            return sEmeraldMonGfx[i][1];
+    return SPECIES_NONE;
+}
+
+static u8 LastTalkedObject(void)
+{
+    return GetObjectEventIdByLocalIdAndMap(gSpecialVar_LastTalked, gSaveBlock1Ptr->location.mapNum, gSaveBlock1Ptr->location.mapGroup);
+}
+
 // Part 20a: overworld Pokémon (HoennSeek_EventScript_OWMon) play their species' cry.
 void HoennOWMonCry(void)
 {
-    u8 id = GetObjectEventIdByLocalIdAndMap(gSpecialVar_LastTalked, gSaveBlock1Ptr->location.mapNum, gSaveBlock1Ptr->location.mapGroup);
-    if (id < OBJECT_EVENTS_COUNT && (gObjectEvents[id].graphicsId & OBJ_EVENT_MON))
-        PlayCry_Normal(OW_SPECIES(&gObjectEvents[id]), 0);
+    u8 id = LastTalkedObject();
+    if (id < OBJECT_EVENTS_COUNT && ObjectSpecies(&gObjectEvents[id]) != SPECIES_NONE)
+        PlayCry_Normal(ObjectSpecies(&gObjectEvents[id]), 0);
+}
+
+// 2.1.1 (Bryan): every Pokémon in the overworld says something when you talk to it,
+// the way Heart & Soul's own do ("CORSOLA: Corsola! La!", "CHINCHOU: Chou!"): its
+// name, or the last syllable of it, said once, twice or drawn out. Which one is fixed
+// for each object (species, local ID and map), so the same Pokémon always says the same.
+static EWRAM_DATA u8 sMonTalkText[64] = {0};
+
+static bool32 IsUpperLetter(u8 c) { return c >= CHAR_A && c <= CHAR_Z; }
+static bool32 IsLowerLetter(u8 c) { return c >= CHAR_a && c <= CHAR_z; }
+static u8 ToUpper(u8 c) { return IsLowerLetter(c) ? c - (CHAR_a - CHAR_A) : c; }
+static u8 ToLower(u8 c) { return IsUpperLetter(c) ? c + (CHAR_a - CHAR_A) : c; }
+static u8 LetterIndex(u8 c) { return ToUpper(c) - CHAR_A; } // 0 = A, for IsUpper/IsLower letters
+
+static bool32 IsVowelAt(const u8 *w, u32 i, u32 start)
+{
+    u8 l = LetterIndex(w[i]);
+    if (l == 0 || l == 4 || l == 8 || l == 14 || l == 20) // A E I O U
+        return TRUE;
+    return l == 24 && i > start; // Y, except at the start of a word
+}
+
+// Consonant pairs and triples that can start a syllable (CH-OU, SPR-OUT).
+static bool32 IsOnset(const u8 *w, u32 i, u32 n)
+{
+    static const char *const sOnsets[] = {
+        "CH", "SH", "TH", "PH", "WH", "ST", "SP", "SN", "SL", "SM", "SW", "SK", "SC", "TW", "BR", "CR",
+        "DR", "FR", "GR", "PR", "TR", "KR", "BL", "CL", "FL", "GL", "PL", "SPR", "STR", "SCR", "THR", "CHR",
+    };
+    u32 k, j;
+
+    for (k = 0; k < ARRAY_COUNT(sOnsets); k++)
+    {
+        for (j = 0; j < n && sOnsets[k][j] != '\0'; j++)
+            if (LetterIndex(w[i + j]) != sOnsets[k][j] - 'A')
+                break;
+        if (j == n && sOnsets[k][n] == '\0')
+            return TRUE;
+    }
+    return FALSE;
+}
+
+static u8 *CopyPart(u8 *p, const u8 *w, u32 from, u32 to, bool32 capital, u32 stretch)
+{
+    u32 i, k;
+    bool32 stretched = FALSE;
+
+    for (i = from; i < to; i++)
+    {
+        u8 c = (i == from && capital) ? ToUpper(w[i]) : ToLower(w[i]);
+        *p++ = c;
+        if (stretch && !stretched && (IsUpperLetter(w[i]) || IsLowerLetter(w[i])) && IsVowelAt(w, i, from))
+        {
+            for (k = 0; k < stretch; k++)
+                *p++ = ToLower(c);
+            stretched = TRUE;
+        }
+    }
+    return p;
+}
+
+static void BuildMonTalkText(u16 species, u32 seed)
+{
+    const u8 *name = GetSpeciesName(species);
+    u8 w[POKEMON_NAME_LENGTH + 1];
+    u32 len, runStart, runEnd, syl, v, c;
+    u8 *p = sMonTalkText, *gap;
+
+    // The name in title case: each word's first letter stays a capital.
+    for (len = 0; name[len] != EOS && len < POKEMON_NAME_LENGTH; len++)
+    {
+        bool32 wordStart = (len == 0 || !(IsUpperLetter(name[len - 1]) || IsLowerLetter(name[len - 1])));
+        w[len] = wordStart ? name[len] : ToLower(name[len]);
+    }
+    w[len] = EOS;
+
+    // The last run of letters, and its last syllable.
+    runEnd = len;
+    while (runEnd > 0 && !(IsUpperLetter(w[runEnd - 1]) || IsLowerLetter(w[runEnd - 1])))
+        runEnd--;
+    runStart = runEnd;
+    while (runStart > 0 && (IsUpperLetter(w[runStart - 1]) || IsLowerLetter(w[runStart - 1])))
+        runStart--;
+    syl = runStart;
+    if (runEnd - runStart >= 4)
+    {
+        v = runEnd;
+        while (v > runStart && !IsVowelAt(w, v - 1, runStart))
+            v--;                          // just after the last vowel
+        while (v > runStart && IsVowelAt(w, v - 1, runStart))
+            v--;                          // the start of the last vowel group
+        c = v;
+        while (c > runStart && !IsVowelAt(w, c - 1, runStart))
+            c--;                          // the consonants before it run from c to v
+        if (v - c >= 3 && IsOnset(w, v - 3, 3))
+            syl = v - 3;
+        else if (v - c >= 2 && IsOnset(w, v - 2, 2))
+            syl = v - 2;
+        else if (v - c >= 1)
+            syl = v - 1;
+        else
+            syl = v;
+        if (syl <= runStart || runEnd - syl < 2)
+            syl = runStart;
+    }
+
+    p = StringCopy(p, name);
+    *p++ = CHAR_COLON;
+    gap = p;
+    *p++ = CHAR_SPACE;
+    switch (syl == runStart ? seed % 3 : seed % 5)
+    {
+    case 0: // "Pidgey!"
+        p = CopyPart(p, w, 0, len, TRUE, 0);
+        *p++ = CHAR_EXCL_MARK;
+        break;
+    case 1: // "Pidgey, pidgey!"
+        p = CopyPart(p, w, 0, len, TRUE, 0);
+        *p++ = CHAR_COMMA;
+        *p++ = CHAR_SPACE;
+        p = CopyPart(p, w, 0, len, FALSE, 0);
+        *p++ = CHAR_EXCL_MARK;
+        break;
+    case 2: // "Piiidgey!" or "Geeey!"
+        p = CopyPart(p, w, syl, runEnd, TRUE, 2);
+        *p++ = CHAR_EXCL_MARK;
+        break;
+    case 3: // "Gey! Gey!"
+        p = CopyPart(p, w, syl, runEnd, TRUE, 0);
+        *p++ = CHAR_EXCL_MARK;
+        *p++ = CHAR_SPACE;
+        p = CopyPart(p, w, syl, runEnd, TRUE, 0);
+        *p++ = CHAR_EXCL_MARK;
+        break;
+    default: // "Pidgey… gey!"
+        p = CopyPart(p, w, 0, len, TRUE, 0);
+        *p++ = CHAR_ELLIPSIS;
+        *p++ = CHAR_SPACE;
+        p = CopyPart(p, w, syl, runEnd, FALSE, 0);
+        *p++ = CHAR_EXCL_MARK;
+        break;
+    }
+    *p = EOS;
+    // Long names said twice don't fit one line of the box: the line goes under the name.
+    if (GetStringWidth(FONT_NORMAL, sMonTalkText, 0) > 208)
+        *gap = CHAR_NEWLINE;
+}
+
+// callnative HoennSeek_MonTalkText: the talked-to Pokémon's line goes in the script's
+// data[0] (what msgbox's loadword 0 does), then `callstd MSGBOX_DEFAULT` prints it.
+// The text has no placeholders, and it isn't gStringVar4, which the message box
+// expands into.
+void HoennSeek_MonTalkText(struct ScriptContext *ctx)
+{
+    u8 id = LastTalkedObject();
+    u16 species = (id < OBJECT_EVENTS_COUNT) ? ObjectSpecies(&gObjectEvents[id]) : SPECIES_NONE;
+
+    if (species == SPECIES_NONE)
+        species = SPECIES_PIKACHU; // never reached: only Pokémon objects run this
+    BuildMonTalkText(species, species * 7 + gSpecialVar_LastTalked * 13 + gSaveBlock1Ptr->location.mapNum * 3);
+    ctx->data[0] = (uintptr_t)sMonTalkText;
+}
+
+// 2.1.1: a Pokémon object with no script (Heart & Soul's own overworld Pokémon, 1,300
+// of them) says its line too. Hooked at the end of GetInteractedObjectEventScript.
+const u8 *HoennMonTalkScript(u8 objectEventId, const u8 *script)
+{
+    if (script == NULL && objectEventId < OBJECT_EVENTS_COUNT
+     && ObjectSpecies(&gObjectEvents[objectEventId]) != SPECIES_NONE)
+        return HoennSeek_EventScript_OWMon;
+    return script;
 }

@@ -8,7 +8,7 @@
   "gyms": [
     {"map": "VioletCity_Gym_hns", "_": "Noctowl stands behind Falkner: the rug grows a row up so it stands on it",
      "ops": [
-       {"op": "nine", "src": [8, 4, 3, 1], "dst": [8, 3, 3, 2], "b": 5}
+       {"op": "nine", "src": [8, 4, 3, 1], "dst": [8, 3, 3, 2], "b": 5, "layer": "src", "_": "row 3 was a NORMAL block, whose second layer is drawn over sprites: the rug takes its own layer type so it stays under Noctowl (2.1.1)"}
      ]},
     {"map": "EcruteakCity_Gym_hns", "_": "the leader's room (rows 0-7) gets a middle column; a 2-wide mat just under Morty and Gengar (Bryan, 8:25 AM CT)",
      "ops": [

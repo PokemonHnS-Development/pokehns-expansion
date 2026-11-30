@@ -7,6 +7,8 @@ HoennSeek_EventScript_TrainerFollower::
 	lock
 	faceplayer
 	special HoennOWMonCry
+	callnative HoennSeek_MonTalkText
+	callstd MSGBOX_DEFAULT
 	waitmoncry
 	release
 	end

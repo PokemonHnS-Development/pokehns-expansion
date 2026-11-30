@@ -851,3 +851,13 @@ Lane B's `## 2.0 part NN` sections go below this line, at the end of the file.
 - **EV'd trainers (Kanto/Hoenn leaders + rematches, both Elite Fours, elites, MAXIE/ARCHIE, RED, Brendan & May):** they now have natures, held items and partial EVs (`trainer-builds.md`). Claude's non-switching bot lost to BLAINE, BRUNO, LANCE (70), RED and Brendan & May (now Lv 82–84, one Full Restore each). Play them with switching and say whether any is too much.
 - **MAVIS (Fallarbor move relearner's house):** EGG MOVE for a BIG PEARL, EVENT MOVE for 3 STAR PIECES (Raikou/Entei/Suicune, Pikachu, Rayquaza, Jirachi, Celebi, Victini...). Check the item is taken only after a move is learned (not on giving up or on a Pokémon with nothing to learn), and that Emerald's relearner beside her still works as before.
 - **MAVIS, Aidan's event moves:** every list was opened in the emulator (Nov 29): Mew, Blissey, Salamence (also IRON DEFENSE from Bagon's line), Hypno, Kangaskhan (WISH learned, three STAR PIECES taken), Lickilicky, Wailord, Mewtwo, the three birds, Lunatone, Magmortar, Electivire, Vileplume, Delcatty, Gardevoir, Bagon, Raikou, Entei, Suicune, Jirachi, Celebi, Victini. Altaria has nothing (FALSE SWIPE is learnable another way). ETHAN or LYRA's MAVIS call rang after the mediums call, with flags poked; check it rings on a real first arrival in Hoenn.
+
+## 2.1.1 — Bryan's playtest fixes
+- [ ] **Talking to Pokémon:** any Pokémon in a town, route, house or gym (followers too) plays its cry and says a line built from its name ("PIDGEY: Gey! Gey!"). Do the lines read well? Any species whose line looks odd?
+- [ ] **Movement:** pets and Pokémon that used to stand still now walk or jog in place or look around. Anything that looks wrong moving (a sleeping-looking Pokémon jogging)?
+- [ ] **Nothing in the way:** PCs, shop shelves, bookshelves, TVs and region maps can all be used (26 pets moved; Violet's Pikachu was on the PC's tile).
+- [ ] **Mr. POKéMON's house:** the Growlithe is there before and after he hands over the egg.
+- [ ] **Route 29 demo:** from the path, LYRA/ETHAN lead you into the tall grass at the bottom left before the catch; from the grass strip above, it starts where you are.
+- [ ] **Violet Gym:** Noctowl stands on the green rug, not under it.
+- [ ] **TRAINER EVs setting:** OFF says only gym leaders and other key trainers have EVs. On SCALE/HARD/EXTREM, a leader's or elite's Pokémon keeps its own EVs where they're higher than the setting's.
+
