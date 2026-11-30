@@ -778,7 +778,8 @@ Lane B's `## 2.0 part NN` sections go below this line, at the end of the file.
 - PEWTER MUSEUM 1F on a weekend after beating BROCK: Onix beside him.
 
 ### 2.1-36e (RYAN's rants, Bryan's own)
-- After the first meeting RYAN's talks are "lock in", coffee and sushi, the stationary bike, vacation jokes, then back to "lock in". The five 36c rants are gone. **A save made before this part** keeps its rant counter, so it may start the rotation anywhere (harmless).
+- **2.2, unmarried men:** the fifth rant, after vacation jokes: 21 boxes, ends with the "twice divorced" heckle and "give it a rest for a decade". Every box was read in the emulator. An older save keeps its rant counter, so its rotation may shift by one (harmless).
+- After the first meeting RYAN's talks are "lock in", coffee and sushi, the stationary bike, vacation jokes, unmarried men (2.2), then back to "lock in". The five 36c rants are gone. **A save made before this part** keeps its rant counter, so it may start the rotation anywhere (harmless).
 - **Check the Mandarin** of all four against `hoenn-docs/2.1-ryan.md`, and whether the swear (tā māde) is okay for the game.
 
 ### 2.1-36f (moved spots)

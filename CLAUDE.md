@@ -209,6 +209,7 @@ Phase G sizes (38 on, one part at a time; measured on `hoenn` with every lane pa
 | 2.1-36e (RYAN's rants are Bryan's: lock in, coffee and sushi, the stationary bike, vacation jokes replace 36c's five; re-measured on `hoenn-2.1` with MAVIS: +1,776 B release, +1,760 B debug) | 32,961,460 / 579 KB | 33,107,780 / 436 KB |
 | 2.1.1 (Bryan's playtest, on `hoenn`: every Pokémon object talks, pets and static Pokémon animate, pets kept off PCs/shelves/TVs, Mr. POKéMON's Growlithe, LYRA/ETHAN lead you into the grass, Violet's rug under Noctowl, TRAINER EVs never lower a build: +2,256 B release, +2,144 B debug) | 32,963,716 / 576 KB | 33,109,924 / 434 KB |
 | 2.1.2 (playtest build: every challenge setting changes both ways mid-game, `HOENN_PLAYTEST_UNLOCK_SETTINGS`; party limit never below your party: −304 B release, −128 B debug) | 32,963,412 / 577 KB | 33,109,796 / 434 KB |
+| 2.2 RYAN's fifth rant (unmarried men, Bryan's bit in Mandarin, after vacation jokes; on `hoenn` at #199: +1,552 B release, +1,568 B debug) | 32,964,964 / 575 KB | 33,111,364 / 432 KB |
 
 ¹ Release got 12.5 KB *smaller*: flag/var lookups now go through `HoennGetFlagPointer`/`HoennGetVarPointer`, so LTO stops inlining `GetVarPointer` into ~100 callers (`ScrCmd_createmon` alone −1.6 KB). Same behavior. Measured against a fresh 1.0 release build, which matched the 20a row byte for byte.
 

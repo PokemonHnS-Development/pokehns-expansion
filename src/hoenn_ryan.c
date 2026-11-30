@@ -23,8 +23,8 @@
 // `callstd MSGBOX_DEFAULT`, like the hint NPCs)
 //   The first meeting is its own text (HoennRyanMet ends it). After that his
 //   rants take turns (VAR_HOENN_RYAN_TURN): lock in, coffee and sushi, the
-//   stationary bike, vacation jokes. Bryan writes every rant himself (2.1-36e, Nov 29); the
-//   five earlier ones were retired. The texts are in
+//   stationary bike, vacation jokes, unmarried men (2.2). Bryan writes every
+//   rant himself (2.1-36e, Nov 29); the five earlier ones were retired. The texts are in
 //   data/scripts/hoenn_2_1_lane_b.inc's 2.1-30 section.
 #include "global.h"
 #include "event_data.h"
@@ -78,6 +78,7 @@ extern const u8 HoennSeek_Text_RyanLockIn[];
 extern const u8 HoennSeek_Text_RyanCoffeeSushi[];
 extern const u8 HoennSeek_Text_RyanBike[];
 extern const u8 HoennSeek_Text_RyanVacationJokes[];
+extern const u8 HoennSeek_Text_RyanUnmarriedMen[];
 
 static const u8 *const sRants[] =
 {
@@ -85,6 +86,7 @@ static const u8 *const sRants[] =
     HoennSeek_Text_RyanCoffeeSushi,
     HoennSeek_Text_RyanBike,
     HoennSeek_Text_RyanVacationJokes,
+    HoennSeek_Text_RyanUnmarriedMen,
 };
 
 static u32 Today(void)
