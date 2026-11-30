@@ -26,6 +26,8 @@
 #include "overworld.h"
 #include "script.h"
 #include "challenge_menu.h"
+#include "pokemon.h"
+#include "config/hoenn_playtest.h"
 
 
 // =============================================================================
@@ -1267,6 +1269,9 @@ static u8 GetLockPolicy(u8 tab, u8 itemIndex)
 {
     if (sIsInitialSetup)
         return LOCK_FREE;
+#if IS_HNS && HOENN_PLAYTEST_UNLOCK_SETTINGS
+    return LOCK_FREE; // Hoenn & Seek playtest: every setting changes both ways mid-game
+#endif
     return sMidGameLockPolicy[tab * MAX_ITEMS_PER_TAB + itemIndex];
 }
 
@@ -1814,6 +1819,17 @@ static void ProcessLeftRight(void)
         PlaySE(SE_FAILURE);
         return;
     }
+
+#if IS_HNS
+    // Hoenn & Seek: a party limit below the current party would hide or overwrite party slots
+    if (*sel != prev && !sIsInitialSetup && sMenu->currentTab == TAB_DIFFICULTY
+     && itemIndex == ITEM_DIFFICULTY_PARTY_LIMIT && PARTY_SIZE - *sel < CalculatePlayerPartyCount())
+    {
+        *sel = prev;
+        PlaySE(SE_FAILURE);
+        return;
+    }
+#endif
 
     if (*sel != prev)
     {
