@@ -8,6 +8,8 @@
 #   s41_bp_small, s41_bp0, s41_bp5, s41_bp99, s41_bp999, s41_bp9999, s41_bp_none, s41_bp_qty
 #   (HNS_SAVES=$S/r10/stores)
 #       $E/scripts/r10_stores/stores.py tour ROM OUT --tours $K --only '^s41_'
+#   x41_exchange_lists, the Emerald-only Exchange Corner scroll lists, forced (HNS_SAVES=$S)
+#       $E/hns.py tour ROM OUT --tours $K --only '^x41_'
 #
 # Screens shown by a driver that takes no tour, or by the tours of other folders:
 #   the Pokedex INFO page of every list entry (478 caught, 4 seen), metric and imperial (HNS_SAVES=$S):
