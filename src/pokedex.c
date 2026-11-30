@@ -4428,9 +4428,9 @@ static u8* ConvertMonHeightToImperialString(u32 height)
 
 #if TEXT_RTL
 // Strings in the Hebrew build, so the units can be translated; the English build keeps the bytes.
-static const u8 sText_MetresUnit[] = _("m");
-static const u8 sText_KilogramsUnit[] = _("kg");
-static const u8 sText_PoundsUnit[] = _("lbs");
+static const u8 sText_MetresUnit[] = _("מ'");
+static const u8 sText_KilogramsUnit[] = _("ק”ג");
+static const u8 sText_PoundsUnit[] = _("ליב'");
 // The number before a unit takes at most 6 bytes in metric ("999.9 ") and 7 in imperial ("2204.4 ").
 STATIC_ASSERT(6 + sizeof(sText_MetresUnit) <= WEIGHT_HEIGHT_STR_MEM, MetresUnitFits);
 STATIC_ASSERT(6 + sizeof(sText_KilogramsUnit) <= WEIGHT_HEIGHT_STR_MEM, KilogramsUnitFits);
