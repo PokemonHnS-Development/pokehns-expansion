@@ -328,6 +328,10 @@ gStdScripts_End::
 	.include "data/maps/RuinsOfAlph_Sanctum_hoenn/scripts.inc" @ Hoenn & Seek 2.0 part 28
 	.include "data/maps/Route41_Lagoon_hoenn/scripts.inc" @ Hoenn & Seek 2.0 part 32
 	.include "data/maps/Pangea_Edge_hoenn/scripts.inc" @ Hoenn & Seek 2.2-12
+	.include "data/maps/Pangea_Highlands_hoenn/scripts.inc" @ Hoenn & Seek 2.2-14
+	.include "data/maps/Pangea_Dunes_hoenn/scripts.inc" @ Hoenn & Seek 2.2-15
+	.include "data/maps/Pangea_Ember_hoenn/scripts.inc" @ Hoenn & Seek 2.2-16
+	.include "data/maps/Pangea_Frost_hoenn/scripts.inc" @ Hoenn & Seek 2.2-17
 	.include "data/maps/Pangea_Forest_hoenn/scripts.inc" @ Hoenn & Seek 2.2-13
 	.include "data/maps/Pangea_Riverlands_hoenn/scripts.inc" @ Hoenn & Seek 2.2-18
 	.include "data/maps/Pangea_Shore_hoenn/scripts.inc" @ Hoenn & Seek 2.2-19

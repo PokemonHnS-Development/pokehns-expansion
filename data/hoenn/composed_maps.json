@@ -624,6 +624,43 @@
    "border": "source",
    "ops": []
   },
+  "Pangea_Highlands_hoenn": {
+   "_": "2.2-14: HIGHLANDS, the mountain at the centre of Pangea's ring. The base is the 2.2-05 mockup (highlands.json, painted from Routes 114 and 115; the valley north and the west and east passes were cut down to the meadow in 2.2-14). The terraces stay out of reach (sky ledges for the vignettes).",
+   "source": "LAYOUT_ROUTE114",
+   "layout": "LAYOUT_PANGEA_HIGHLANDS_HOENN",
+   "base": "data/hoenn/pangea/mockups/highlands.bin",
+   "border": {"_": "plain mountain rock (Route 114's border is trees)", "blocks": ["0x641", "0x641", "0x641", "0x641"]},
+   "ops": [
+    {"_": "the north valley's east wall: a west-facing cliff edge (the painter left the terrace top flat against the grass)", "at": [32, 0, 1, 10], "from": [33, 32], "tile": [1, 1]},
+    {"_": "the west pass's north side: a south cliff face over the grass", "at": [0, 23, 4, 1], "src": "LAYOUT_ROUTE115", "from": [20, 41], "tile": [1, 1]},
+    {"_": "a south cliff face where the painter put a row of corner pieces (teeth) above the tall grass", "at": [33, 13, 4, 1], "src": "LAYOUT_ROUTE115", "from": [20, 41], "tile": [1, 1]},
+    {"_": "... and one step lower down the terraces", "cells": [[37, 15]], "src": "LAYOUT_ROUTE115", "from": [20, 41]}
+   ]
+  },
+  "Pangea_Dunes_hoenn": {
+   "_": "2.2-15: DUNE SEA, the desert east of the HIGHLANDS. The base is the 2.2-05 mockup (dunes.json, painted from Route 111's desert; a boulder moved off the north wall in 2.2-15): open sand, deep-sand drifts, loose boulders, canyon walls all round, one gap west to the HIGHLANDS. Route 111's border is plain rock already.",
+   "source": "LAYOUT_ROUTE111",
+   "layout": "LAYOUT_PANGEA_DUNES_HOENN",
+   "base": "data/hoenn/pangea/mockups/dunes.bin",
+   "border": "source",
+   "ops": []
+  },
+  "Pangea_Ember_hoenn": {
+   "_": "2.2-16: EMBER PEAKS, the volcano west of the HIGHLANDS. The base is the 2.2-05 mockup (ember.json, painted from Mt. Chimney): a lava crater at the top (its south edge meets the floor flat, as Mt. Chimney's does), rock terraces and outcrops, ash trees on the lower slopes; one gap, east, to the HIGHLANDS. Mt. Chimney's border is plain rock.",
+   "source": "LAYOUT_MT_CHIMNEY",
+   "layout": "LAYOUT_PANGEA_EMBER_HOENN",
+   "base": "data/hoenn/pangea/mockups/ember.bin",
+   "border": "source",
+   "ops": []
+  },
+  "Pangea_Frost_hoenn": {
+   "_": "2.2-17: FROSTREACH, the snowfield north of the HIGHLANDS. The base is the 2.2-05 mockup (frost.json, painted from Route 50): snow-laden pines all round, a frozen lake in the north-west, a packed-snow path winding south, snowy tall grass; one gap, south, to the HIGHLANDS. Route 50's border is a pine.",
+   "source": "LAYOUT_ROUTE50_HNS",
+   "layout": "LAYOUT_PANGEA_FROST_HOENN",
+   "base": "data/hoenn/pangea/mockups/frost.bin",
+   "border": "source",
+   "ops": []
+  },
   "Pangea_Forest_hoenn": {
    "_": "2.2-13: OLD FOREST, Pangea's canopy north of THE EDGE. The base is the 2.2-05 mockup (forest.json, painted from Ilex Forest); the ops fix what the painter got wrong.",
    "source": "LAYOUT_ILEX_FOREST_HNS",

@@ -3,7 +3,8 @@
   "Hoenn & Seek 2.2-05 mockup: EMBER PEAKS (working name), the volcano west of the HIGHLANDS.",
   "East gap (rows 30-35) to the HIGHLANDS. A lava crater at the top, rock terraces and outcrops below, a grove of ash trees",
   "on the lower slopes. Ash falls here (fire groups by day, ghosts in the ash trees at night).",
-  "'x' marks the fences, the cable car station and signs, so they're never picked."
+  "'x' marks the fences, the cable car station and signs, so they're never picked.",
+  "2.2-16: single-cell outcrops (one coarse '#' with no rock beside it) painted as broken wall fragments, so they became floor."
  ],
  "source": [
   "LAYOUT_MT_CHIMNEY"
@@ -124,7 +125,7 @@
   "########LLLLLLLLLLLL..##########",
   "#########...LLLLL......#########",
   "####.....................#######",
-  "###.......#.......#.......######",
+  "###.......#...............######",
   "###......###.............#######",
   "####.....#.......####......#####",
   "#####...........######.....#####",
@@ -132,7 +133,7 @@
   "##..#####......####...........##",
   "##...###.....########..........#",
   "###.........#########...........",
-  "####.....................#......",
+  "####............................",
   "#####....####.......###.....####",
   "####....######.........####..###",
   "###TT.....####...............###",

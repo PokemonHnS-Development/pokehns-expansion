@@ -16445,6 +16445,54 @@
       "layout_version": "hns"
     },
     {
+      "id": "LAYOUT_PANGEA_HIGHLANDS_HOENN",
+      "name": "Pangea_Highlands_hoenn_Layout",
+      "width": 64,
+      "height": 58,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_Fallarbor",
+      "border_filepath": "data/layouts/Pangea_Highlands_hoenn/border.bin",
+      "blockdata_filepath": "data/layouts/Pangea_Highlands_hoenn/map.bin",
+      "game_version": "hns",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_PANGEA_DUNES_HOENN",
+      "name": "Pangea_Dunes_hoenn_Layout",
+      "width": 64,
+      "height": 60,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_Mauville",
+      "border_filepath": "data/layouts/Pangea_Dunes_hoenn/border.bin",
+      "blockdata_filepath": "data/layouts/Pangea_Dunes_hoenn/map.bin",
+      "game_version": "hns",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_PANGEA_EMBER_HOENN",
+      "name": "Pangea_Ember_hoenn_Layout",
+      "width": 64,
+      "height": 56,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_Lavaridge",
+      "border_filepath": "data/layouts/Pangea_Ember_hoenn/border.bin",
+      "blockdata_filepath": "data/layouts/Pangea_Ember_hoenn/map.bin",
+      "game_version": "hns",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_PANGEA_FROST_HOENN",
+      "name": "Pangea_Frost_hoenn_Layout",
+      "width": 64,
+      "height": 56,
+      "primary_tileset": "gTileset_MtSilver_Exp_Hns",
+      "secondary_tileset": "gTileset_MtSilver_Ancient_Hns",
+      "border_filepath": "data/layouts/Pangea_Frost_hoenn/border.bin",
+      "blockdata_filepath": "data/layouts/Pangea_Frost_hoenn/map.bin",
+      "game_version": "hns",
+      "layout_version": "hns"
+    },
+    {
       "id": "LAYOUT_PANGEA_FOREST_HOENN",
       "name": "Pangea_Forest_hoenn_Layout",
       "width": 66,
