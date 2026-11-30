@@ -653,6 +653,22 @@
    ],
    "elevations": [{"_": "the painter took Route 119's elevation-4 grass (by its bridges) for some meadow cells, and the bluff's top; all of it is ground level here", "from": 4, "to": 3}],
    "clear_collision": [[30, 7]]
+  },
+  "Pangea_Shore_hoenn": {
+   "_": "2.2-19: THE SHORE, Pangea's beach east of RIVERLANDS. The base is the 2.2-05 mockup (shore.json, painted from Routes 105-107 and Dewford); the ops hand-finish it.",
+   "source": "LAYOUT_ROUTE106",
+   "layout": "LAYOUT_PANGEA_SHORE_HOENN",
+   "base": "data/hoenn/pangea/mockups/shore.bin",
+   "border": "source",
+   "ops": [
+    {"_": "the headland's rock meets the trees with plain rock, not the step corners the painter picked", "cells": [[48, 2], [49, 2], [50, 2], [46, 4], [52, 0]], "from": [33, 14]},
+    {"_": "the beach under the headland ends in one straight edge", "cells": [[54, 10]], "from": [66, 14]},
+    {"_": "the island's clump: no lone treetop above it, and every tree in its bottom row ends in a trunk", "cells": [[37, 29]], "from": [51, 12]},
+    {"cells": [[37, 35]], "from": [78, 14]},
+    {"cells": [[34, 30], [35, 30], [36, 30], [37, 30]], "from": [78, 15]},
+    {"_": "the island's top: an inner corner where its two sand blocks meet", "src": "LAYOUT_ROUTE105", "cells": [[37, 28]], "from": [13, 46]},
+    {"_": "and an inner corner at its bottom", "src": "LAYOUT_ROUTE105", "cells": [[37, 36]], "from": [7, 22]}
+   ]
   }
 
  },

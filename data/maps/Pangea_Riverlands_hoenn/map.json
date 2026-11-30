@@ -88,6 +88,69 @@
       "var": "VAR_TEMP_0",
       "var_value": "0",
       "script": "PangeaJoin_Pangea_Riverlands_hoenn_0_30"
+    },
+    {
+      "type": "trigger",
+      "x": 63,
+      "y": 24,
+      "elevation": 0,
+      "var": "VAR_TEMP_0",
+      "var_value": "0",
+      "script": "PangeaJoin_Pangea_Riverlands_hoenn_63_24"
+    },
+    {
+      "type": "trigger",
+      "x": 63,
+      "y": 25,
+      "elevation": 0,
+      "var": "VAR_TEMP_0",
+      "var_value": "0",
+      "script": "PangeaJoin_Pangea_Riverlands_hoenn_63_25"
+    },
+    {
+      "type": "trigger",
+      "x": 63,
+      "y": 26,
+      "elevation": 0,
+      "var": "VAR_TEMP_0",
+      "var_value": "0",
+      "script": "PangeaJoin_Pangea_Riverlands_hoenn_63_26"
+    },
+    {
+      "type": "trigger",
+      "x": 63,
+      "y": 27,
+      "elevation": 0,
+      "var": "VAR_TEMP_0",
+      "var_value": "0",
+      "script": "PangeaJoin_Pangea_Riverlands_hoenn_63_27"
+    },
+    {
+      "type": "trigger",
+      "x": 63,
+      "y": 28,
+      "elevation": 0,
+      "var": "VAR_TEMP_0",
+      "var_value": "0",
+      "script": "PangeaJoin_Pangea_Riverlands_hoenn_63_28"
+    },
+    {
+      "type": "trigger",
+      "x": 63,
+      "y": 29,
+      "elevation": 0,
+      "var": "VAR_TEMP_0",
+      "var_value": "0",
+      "script": "PangeaJoin_Pangea_Riverlands_hoenn_63_29"
+    },
+    {
+      "type": "trigger",
+      "x": 63,
+      "y": 30,
+      "elevation": 0,
+      "var": "VAR_TEMP_0",
+      "var_value": "0",
+      "script": "PangeaJoin_Pangea_Riverlands_hoenn_63_30"
     }
   ],
   "bg_events": []
