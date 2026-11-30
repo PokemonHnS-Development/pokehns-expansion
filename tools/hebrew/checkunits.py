@@ -26,8 +26,8 @@ from drift import DROPPABLE_TOKENS as DROPPABLE, same_tokens  # noqa: E402  the 
 
 TOKEN_RE = re.compile(r'\{[^}]*\}')
 LATIN_OK = {
-    'PP', 'HP', 'TM', 'HM', 'Lv', 'LV', 'OK', 'ID', 'No', 'PC', 'TV', 'CD', 'GBA', 'EXP', 'IV', 'IVs',
-    'EV', 'EVs', 'BP', 'GTS', 'HnS', 'DS', 'Wi', 'Fi', 'vs', 'VS', 'KO', 'SP', 'ATK', 'DEF', 'SPD',
+    'PP', 'HP', 'TM', 'HM', 'Lv', 'LV', 'OK', 'ID', 'No', 'PC', 'TV', 'CD', 'EXP', 'IV', 'IVs',
+    'EV', 'EVs', 'GTS', 'DS', 'Wi', 'Fi', 'vs', 'VS', 'KO', 'SP', 'ATK', 'DEF', 'SPD',
     'STAB', 'UFO', 'DNA', 'XD', 'GO', 'A', 'B', 'L', 'R', 'X', 'Y', 'Z', 'START', 'SELECT',
 }
 CHARMAP = os.path.join(paths.FONTS_TREE, 'charmap.txt')

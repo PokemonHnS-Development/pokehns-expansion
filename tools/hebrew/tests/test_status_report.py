@@ -1,6 +1,6 @@
 """status_report.py: every file KEPT_LATIN names still holds Latin letters in a live string. STATUS.md
 prints the reason only for a file with a string that has no Hebrew at all; an entry may also explain
-Latin inside Hebrew strings (Heart & Soul, IV, x1.5). A file with no Latin left needs no entry."""
+Latin inside Hebrew strings (the abbreviations IV and EV). A file with no Latin left needs no entry."""
 import os
 import re
 import sys

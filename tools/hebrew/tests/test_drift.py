@@ -122,6 +122,20 @@ class DriftTest(unittest.TestCase):
         self.assertEqual(errors, [])
         self.assertEqual([w.split()[0] for w in warnings], ['UNTRANSLATED'], warnings)
 
+    def test_latin_left_in_hebrew(self):
+        """A Latin word in a Hebrew string warns unless the text keeps it on purpose (LATIN_OK): the
+        acronyms IV and HP and the button START pass; BP, GBA, NES, HnS and the game's title, which the
+        text writes in Hebrew, are flagged. checkunits keeps its own copy of the list and agrees."""
+        rel = 'data/maps/Latin/scripts.inc'
+        kept, flagged = ['IV', 'HP', 'START'], ['BP', 'GBA', 'NES', 'HnS', 'HEART', 'Soul']
+        self.write(self.en, rel, ''.join('Latin_Text_%s:\n\t.string "Word %s!$"\n\n' % (w, w) for w in kept + flagged))
+        self.write(self.he, rel, ''.join('Latin_Text_%s:\n\t.string "מילה %s!$"\n\n' % (w, w) for w in kept + flagged))
+        errors, warnings = self.check(rel)
+        self.assertEqual(errors, [])
+        self.assertEqual(sorted(warnings), sorted('LATIN Latin_Text_%s: %s' % (w, w) for w in flagged))
+        import checkunits
+        self.assertEqual([w for w in kept + flagged if w in checkunits.LATIN_OK], kept)
+
     def test_command_line(self):
         rel = 'data/maps/Latin/scripts.inc'
         n = 45

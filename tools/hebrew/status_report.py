@@ -21,7 +21,7 @@ BLOCKED = {
 # Files whose remaining Latin is deliberate, and why.
 KEPT_LATIN = {
     'src/data/credits_hns.h': 'the names of people, teams and organisations, and the game titles',
-    'src/data/help_window.h': 'the game title Heart & Soul and the abbreviation IV',
+    'src/data/help_window.h': 'the abbreviation IV',
     'src/save_failed_screen.c': 'the emulator save type (Flash 1Mb/128K), its name for the memory, and ROM',
     'src/data/battle_frontier/apprentice.h': "the other languages' name columns; the English column is Hebrew",
     'src/scrcmd.c': "the Odd Egg name list, which the game compares with the player's typed name",
@@ -30,10 +30,10 @@ KEPT_LATIN = {
     'src/option_menu.c': 'button names (L, R, A, B)',
     'src/start_menu.c': 'the debug entry and AM/PM (the clock is 24-hour)',
     'src/rtc.c': 'AM/PM (the clock is 24-hour)',
-    'src/strings.c': 'button names, abbreviations (BP), unit placeholders and Emerald-only names',
-    'src/challenge_menu.c': 'multipliers (x1.5) and numbers',
+    'src/strings.c': 'button names and Emerald-only names',
+    'src/challenge_menu.c': 'the abbreviations IV and EV, and numbers',
     'src/trainer_tower_sets.c': 'Trainer Tower data, which Heart & Soul cannot reach',
-    'src/data/script_menu.h': 'BP amounts and the link-contest modes E and G',
+    'src/data/script_menu.h': 'the link-contest modes E and G',
     'src/berry_fix_program.c': 'the game names under the console picture, printed left to right',
     'data/scripts/config.inc': 'a developer configuration message',
     'data/scripts/debug.inc': 'the R+START debug menu',
