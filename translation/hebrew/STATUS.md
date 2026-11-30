@@ -542,7 +542,7 @@ seen on screen: 525 | translated: 125
 | `src/berry_blender.c` | 27 | 27 | translated |
 | `src/berry_fix_program.c` | 9 | 7 | translated (2 kept in Latin: the game names under the console picture, printed left to right) |
 | `src/berry_tag_screen.c` | 12 | 12 | translated |
-| `src/challenge_menu.c` | 265 | 265 | translated |
+| `src/challenge_menu.c` | 272 | 272 | translated |
 | `src/contest.c` | 48 | 48 | translated |
 | `src/contest_painting.c` | 26 | 26 | translated |
 | `src/data/abilities.h` | 621 | 621 | translated |
@@ -591,7 +591,7 @@ seen on screen: 525 | translated: 125
 | `src/data/pokemon/species_info/gen_8_families.h` | 302 | 302 | translated |
 | `src/data/pokemon/species_info/gen_9_families.h` | 374 | 374 | translated |
 | `src/data/pokemon/species_info/shared_dex_text.h` | 46 | 46 | translated |
-| `src/data/script_menu.h` | 222 | 219 | translated (3 kept in Latin: BP amounts and the link-contest modes E and G) |
+| `src/data/script_menu.h` | 222 | 222 | translated |
 | `src/data/speaker_names.h` | 1 | 1 | translated |
 | `src/data/text/follower_messages.h` | 138 | 138 | translated |
 | `src/data/text/gift_ribbon_descriptions.h` | 46 | 46 | translated |
@@ -647,7 +647,7 @@ seen on screen: 525 | translated: 125
 | `src/sliding_puzzle.c` | 6 | 6 | translated |
 | `src/slot_machine.c` | 5 | 5 | translated |
 | `src/start_menu.c` | 3 | 0 | translated (3 kept in Latin: the debug entry and AM/PM (the clock is 24-hour)) |
-| `src/strings.c` | 1134 | 1114 | translated (20 kept in Latin: button names, abbreviations (BP), unit placeholders and Emerald-only names) |
+| `src/strings.c` | 1135 | 1120 | translated (15 kept in Latin: button names and Emerald-only names) |
 | `src/text_input_strings.c` | 23 | 2 | translated (21 kept in Latin: the Latin keyboard layouts, and the English rows of the Easy Chat keyboard, which the Hebrew build does not print) |
 | `src/trader.c` | 4 | 4 | translated |
 | `src/trainer_fan_club.c` | 2 | 2 | translated |

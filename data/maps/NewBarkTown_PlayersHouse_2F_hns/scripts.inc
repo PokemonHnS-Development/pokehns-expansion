@@ -83,6 +83,6 @@ NewBarkTown_PlayersHouse_2F_EventScript_TurnOffPlayerPC::
 	end
 
 NewBarkTown_PlayersHouse_2F_Text_NES:
-    .string "{PLAYER} שיחק בקונסולת ה-NES.\p"
+    .string "{PLAYER} שיחק עם הקונסולה.\p"
     .string "…אוקיי!\n"
     .string "הגיע הזמן לזוז!$"

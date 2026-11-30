@@ -1,0 +1,25 @@
+# The Battle Frontier Pokemon Center 2F, the player's way. The DIRECT CORNER attendant (10,2)
+# without a Wireless Adapter opens the cable club menu, whose rows print
+# CableClub_Text_TradeUsingLinkCable and BattleUsingLinkCable (data/scripts/cable_club.inc); the
+# WIRELESS CLUB attendant (2,2), answered YES, explains the club (CableClub_Text_ExplainWirelessClub).
+# Save: r2menus_postgame.sav.
+start saves/r2menus_postgame.sav
+include ../../scripts/continue.txt
+warptoloose MAP_BATTLE_FRONTIER_POKEMON_CENTER_2F_HNS 10 4
+waitnotask map_name_popup:Task_MapNamePopUpWindow 600
+waitctl 600 B
+face UP
+talk fdc 40 A Task_HandleMultichoiceInput
+snap fdc_r1
+seek 8 @menu:sMenu+2@ 1 DOWN
+snap fdc_r2
+tap B 0
+waitctl 900 B
+warptoloose MAP_BATTLE_FRONTIER_POKEMON_CENTER_2F_HNS 2 4
+waitnotask map_name_popup:Task_MapNamePopUpWindow 600
+waitctl 600 B
+face UP
+talk fwc 40 A
+tap A 4
+talk fwc_yes 40 -
+waitctl 900 B

@@ -1,0 +1,62 @@
+# The GB PLAYER key item: its bag row, the USE context grid over it, the on and off lines in the
+# bag's message box (DisplayItemMessage, ITEMWIN_MESSAGE 27x4 tiles) and through SELECT in the field
+# box (Task_UseGBPlayer, src/item_use.c). Save: r3fi_base.sav (saves/r7/saves_aug); KEY pocket:
+# 1 GB PLAYER.
+start saves/r3fi_base.sav
+include ../../scripts/continue.txt
+clearflag FLAG_SYS_GBS_ENABLED
+w32 @gMenuCallback@ 0
+w8 @gBagPosition+5@ 5
+w16 @gBagPosition+12@ 1
+w16 @gBagPosition+1E@ 0
+startmenu BAG
+waitcb2x CB2_BagMenuRun 600
+waittaskx Task_BagMenu_HandleInput 600
+waitquiet
+snap gb_01_bag
+tap A 4
+waittaskx Task_ItemContext_MultipleRows 60
+waitquiet
+snap gb_02_context
+tap A 4                                   # USE: on
+waitkey 900
+snap gb_03_on
+tap A 4
+waittaskx Task_BagMenu_HandleInput 900
+waitquiet
+tap A 4
+waittaskx Task_ItemContext_MultipleRows 60
+waitquiet
+tap A 4                                   # USE: off
+waitkey 900
+snap gb_04_off
+tap A 4
+waittaskx Task_BagMenu_HandleInput 900
+waitquiet
+tap A 4
+waittaskx Task_ItemContext_MultipleRows 60
+waitquiet
+tap ROWNEXT 4
+waitquiet
+tap A 4                                   # REGISTER: tap / hold submenu
+waittaskx Task_ItemContext_SingleRow 120
+waitquiet
+tap A 4                                   # tap (SELECT)
+waittaskx Task_BagMenu_HandleInput 600
+waitquiet
+snap gb_05_registered
+tap B 4
+waitcb2x CB2_Overworld 600
+waitptr gMenuCallback HandleStartMenuInput 600
+tap B 4
+waitctl 600
+tap SELECT 10                             # on, in the field box
+waitkey 900
+snap gb_06_select_on
+tap A 4
+waitctl 900
+tap SELECT 10                             # off
+waitkey 900
+snap gb_07_select_off
+tap A 4
+waitctl 900

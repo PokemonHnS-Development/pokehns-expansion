@@ -1,0 +1,42 @@
+# How the round-41 screens are run (E = tools/hebrew/emu, K = $E/tours/r41_keeps, S = the saves folder
+# of the builds repository; one emulator at a time, HNS_SRC = the ROM's tree, --clip only on an
+# RTL_CLIP_REPORT build). DECISIONS.md Q186-Q189.
+#
+# Tours of this folder:
+#   k41_gbplayer, k41_frontier, k41_places, k41_screens, k41_boot_poweredby (HNS_SAVES=$S/r7/saves_aug)
+#       $E/hns.py tour ROM OUT --tours $K --only '^k41_'
+#   s41_bp_small, s41_bp0, s41_bp5, s41_bp99, s41_bp999, s41_bp9999, s41_bp_none, s41_bp_qty
+#   (HNS_SAVES=$S/r10/stores)
+#       $E/scripts/r10_stores/stores.py tour ROM OUT --tours $K --only '^s41_'
+#   x41_exchange_lists, the Emerald-only Exchange Corner scroll lists, forced (HNS_SAVES=$S)
+#       $E/hns.py tour ROM OUT --tours $K --only '^x41_'
+#
+# Screens shown by a driver that takes no tour, or by the tours of other folders:
+#   the Pokedex INFO page of every list entry (478 caught, 4 seen), metric and imperial (HNS_SAVES=$S):
+#       $E/scripts/r2_pokedex/dexsweep.py info ROM OUT --save $S/r2dex_mixed.sav --units metric [--clip]
+#       $E/scripts/r2_pokedex/dexsweep.py info ROM OUT --save $S/r2dex_mixed.sav --units imperial [--clip]
+#   the BP marts' lists, prices, questions and label (HNS_SAVES=$S/r10/stores):
+#       $E/scripts/r10_stores/stores.py tour ROM OUT --tours $E/tours/r10_stores --only '^p0[1-7]_|^p2[12]_'
+#   the move tutors' lists (HNS_SAVES=$S/r4_tutors):
+#       $E/scripts/r4_tutors/tutor.py tour ROM OUT --tours $E/scripts/r4_tutors/tours --only '^t20_bp_lounge7$|^t21_bp_dojo_courtyard$'
+#   the Lounge 3 gambler's bets (HNS_SAVES=$S/r6):
+#       $E/scripts/r5_npcsvc/npcsvc.py tour ROM OUT --tours $E/tours/r6_frontier_npcs --only '^f02_gambler$'
+#   credits page 1 after the Hall of Fame (HNS_SAVES=$S):
+#       $E/scripts/r28_align/play_late.py tour ROM OUT --tours $E/tours/r28_align --only '^pl17_e4hof$'
+#   the battle-background option (HNS_SAVES=$S):
+#       $E/hns.py tour ROM OUT --tours $E/tours/r16_menus --only '^menu_options_values$'
+#   the release tours (HNS_SAVES=$S) that show the Pokedex page (menu_pokedex, battle_catch,
+#   bv_catch_full, chr_10_nuzlocke_catch), the challenge menu (ncm_newgame_challenge,
+#   ncm_viewer_midgame, chr_00_newgame_a, chr_00_newgame_hc), the GB PLAYER (menu_bag, pbi_keyitems,
+#   bv_expshare), the battle-background option (menu_options), the PokeGear title and footer
+#   (menu_pokegear, cardgear_condsearch) and the summary's R and L tabs (menu_party, pbi_vitamins):
+#       $E/hns.py tour ROM OUT
+#   the changed dialogue labels, with the default name and with a 7-letter one (HNS_SAVES=$S):
+#       $E/sweep.py run ROM OUT --src TREE --labels-file LABELS --shots all [--player 'MMMMMMM']
+#       LABELS: CableClub_Text_TradeUsingLinkCable, CableClub_Text_BattleUsingLinkCable,
+#       CableClub_Text_RecordCornerUsingLinkCable, CableClub_Text_ExplainWirelessClubFirstTime,
+#       CableClub_Text_ExplainWirelessClub, LilycoveCity_ContestLobby_Text_PlayerAt4PCounterUseGMode,
+#       LilycoveCity_ContestLobby_Text_ExplainLinkContest, LilycoveCity_ContestLobby_Text_ExplainEMode,
+#       LilycoveCity_ContestLobby_Text_ExplainGMode, LilycoveCity_ContestLobby_Text_NoWirelessAdapterInGMode,
+#       BattleFrontier_BattleTowerLobby_Text_ExplainMultiLinkRules_hns, VioletCity_TrainerSchool_Text_Twin,
+#       NewBarkTown_PlayersHouse_2F_Text_NES, RedsHouse_Text_NES, GoldenrodDeptStore_Text_4FGameboyKid

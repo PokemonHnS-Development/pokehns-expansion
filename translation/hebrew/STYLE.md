@@ -40,9 +40,10 @@ Where they disagree, the glossary wins for names and this file wins for everythi
   your report; do not guess.
 - Fixed terms (glossary kind `term`): פוקימון / פוקימונים, מאמן, פוקדקס, פוכדור (POKé BALL, the owner's
   decision, `DECISIONS.md` Q159; plural פוכדורים, which is also the bag pocket POKé BALLS, Q161), מרכז פוקימון,
-  מכון (gym), מחשב (PC), מהלך (move), יכולת, אופי, סוג (type), נ”ח (HP), נ”כ (PP), מ”מ (TM), מ”נ (HM),
-  רמה (level), נקודות ניסיון (EXP; the full spelling ניסיון, as FireRed now writes it). Hebrew uses the
-  definite article and prefixes on these normally: `הפוקימון שלך`, `לפוקדקס`, `במרכז הפוקימון`.
+  מכון (gym), מחשב (PC), מהלך (move), יכולת, אופי, סוג (type), נ”ח (HP), נ”כ (PP), נ”ק (BP, נקודות קרב: after
+  the number with a space, `256 נ”ק`; a line with no number attached writes נקודות קרב, Q187), מ”מ (TM),
+  מ”נ (HM), רמה (level), נקודות ניסיון (EXP; the full spelling ניסיון, as FireRed now writes it). Hebrew uses
+  the definite article and prefixes on these normally: `הפוקימון שלך`, `לפוקדקס`, `במרכז הפוקימון`.
 - Upper-case English names (NEW BARK TOWN, PROF. ELM) are just names: Hebrew has no case.
   `PROF. ELM` = `פרופ' אלם` (abbreviation with a geresh), unless the glossary says otherwise.
 - Generic place words are translated, proper parts transliterated: `העיירה ניו בארק`,
@@ -87,6 +88,8 @@ Only characters in `charmap.txt`. In particular:
 | Two numbers in a row | a Hebrew word between them: `יומן מחקר 9, מיום 20 בספטמבר 1975` | Digits joined only by spaces or punctuation are drawn as one left-to-right block. That is right for one number (`10:30`, `1/2`), but two numbers then read in the wrong order: `יומן מחקר 9: 20 בספטמבר` shows the 20 first (Q147) |
 | Arrows typed with `-`, `<`, `>` | the arrow mirrored: `<-` for an arrow that points right, `->` for one that points left | Outside a digit or Latin run `<` and `>` swap. `<- כיכר הר הירח` shows `כיכר הר הירח ->`, the arrow at the right edge as on the English sign (Q147) |
 | Currency | keep `¥` where the English has it, in the same position relative to the number | |
+| Units of measure | after the number, with a space: `0.5 מ'`, `7.9 ק”ג`, `2094.4 ליב'`, `2.0 ס”מ`, `1.2 אינץ'` | The number is read first, as in FireRed's Pokédex. The Pokédex's imperial height keeps the feet and inch marks, `21'04”`; the Berry Tag spells אינץ' out (DECISIONS.md Q175, Q186) |
+| Multiplier (`x1.5`, `x50!`) | `פי 1.5`, `פי 50!` | The word the descriptions use, not a Latin x; a whole number drops `.0` (`פי 2`) (Q187) |
 | ♂ ♀ … ! ? . , : ; ( ) | as in English | Punctuation goes at the logical end of the Hebrew sentence |
 
 ## 5. Control codes and structure (hard rules, checked by `tools/hebrew/drift.py`)
@@ -219,6 +222,11 @@ keeps upstream's pen and mirrors what it draws (`docs/hebrew_translation.md`, wi
     row (Q155).
 - Numbers that English right-aligns with leading spaces keep the English layout
   (`WINDOW_RTL_LTR`): the summary's stat columns and its EXP box (Q151).
+- A measured value with a Hebrew unit, printed leftwards from its label in a mirrored window, drops the
+  spacers that right-align a short number in English: the number ends next to its label, so the decimal
+  points line up as English's do, and the unit follows it; a placeholder value is written so it ends
+  there too. A clear-to that lines up English's marks is kept, so the imperial height's inch marks stay
+  in one column (the Pokédex height and weight, `DECISIONS.md` Q186).
 - Where a mirrored column meets a column laid out differently from English (the summary's PP
   text, 2 px wider), keep at least the blank columns English leaves in its worst case, taken from
   the mirrored side, its text fitted to the room left (Q150).

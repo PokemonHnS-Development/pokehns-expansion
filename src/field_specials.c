@@ -2581,48 +2581,48 @@ static const u8 *const sScrollableMultichoiceOptions[][MAX_SCROLL_MULTI_LENGTH] 
     },
     [SCROLL_MULTI_BF_EXCHANGE_CORNER_DECOR_VENDOR_1] =
     {
-        COMPOUND_STRING("פוסטר נשיקה{CLEAR_TO 0x5E}16BP"),
-        COMPOUND_STRING("כרית נשיקה{CLEAR_TO 0x5E}32BP"),
-        COMPOUND_STRING("בובת סמוצ'ום{CLEAR_TO 0x5E}32BP"),
-        COMPOUND_STRING("בובת טוגפי{CLEAR_TO 0x5E}48BP"),
-        COMPOUND_STRING("בובת מיאו{CLEAR_TO 0x5E}48BP"),
-        COMPOUND_STRING("בובת קלפרי{CLEAR_TO 0x5E}48BP"),
-        COMPOUND_STRING("בובת דיטו{CLEAR_TO 0x5E}48BP"),
-        COMPOUND_STRING("בובת סינדקוויל{CLEAR_TO 0x5E}80BP"),
-        COMPOUND_STRING("בובת צ'יקוריטה{CLEAR_TO 0x5E}80BP"),
-        COMPOUND_STRING("בובת טוטודייל{CLEAR_TO 0x5E}80BP"),
+        COMPOUND_STRING("פוסטר נשיקה{CLEAR_TO 0x5E}16 נ”ק"),
+        COMPOUND_STRING("כרית נשיקה{CLEAR_TO 0x5E}32 נ”ק"),
+        COMPOUND_STRING("בובת סמוצ'ום{CLEAR_TO 0x5E}32 נ”ק"),
+        COMPOUND_STRING("בובת טוגפי{CLEAR_TO 0x5E}48 נ”ק"),
+        COMPOUND_STRING("בובת מיאו{CLEAR_TO 0x5E}48 נ”ק"),
+        COMPOUND_STRING("בובת קלפרי{CLEAR_TO 0x5E}48 נ”ק"),
+        COMPOUND_STRING("בובת דיטו{CLEAR_TO 0x5E}48 נ”ק"),
+        COMPOUND_STRING("בובת סינדקוויל{CLEAR_TO 0x5E}80 נ”ק"),
+        COMPOUND_STRING("בובת צ'יקוריטה{CLEAR_TO 0x5E}80 נ”ק"),
+        COMPOUND_STRING("בובת טוטודייל{CLEAR_TO 0x5E}80 נ”ק"),
         gText_Exit
     },
     [SCROLL_MULTI_BF_EXCHANGE_CORNER_DECOR_VENDOR_2] =
     {
-        COMPOUND_STRING("בובת לפרס{CLEAR_TO 0x58}128BP"),
-        COMPOUND_STRING("בובת סנורלקס{CLEAR_TO 0x58}128BP"),
-        COMPOUND_STRING("בובת וינאזור{CLEAR_TO 0x58}256BP"),
-        COMPOUND_STRING("בובת צ'ריזארד{CLEAR_TO 0x58}256BP"),
-        COMPOUND_STRING("בובת בלסטויז{CLEAR_TO 0x58}256BP"),
+        COMPOUND_STRING("בובת לפרס{CLEAR_TO 0x58}128 נ”ק"),
+        COMPOUND_STRING("בובת סנורלקס{CLEAR_TO 0x58}128 נ”ק"),
+        COMPOUND_STRING("בובת וינאזור{CLEAR_TO 0x58}256 נ”ק"),
+        COMPOUND_STRING("בובת צ'ריזארד{CLEAR_TO 0x58}256 נ”ק"),
+        COMPOUND_STRING("בובת בלסטויז{CLEAR_TO 0x58}256 נ”ק"),
         gText_Exit
     },
     [SCROLL_MULTI_BF_EXCHANGE_CORNER_VITAMIN_VENDOR] =
     {
-        COMPOUND_STRING("חלבון{CLEAR_TO 0x64}1BP"),
-        COMPOUND_STRING("סידן{CLEAR_TO 0x64}1BP"),
-        COMPOUND_STRING("ברזל{CLEAR_TO 0x64}1BP"),
-        COMPOUND_STRING("אבץ{CLEAR_TO 0x64}1BP"),
-        COMPOUND_STRING("פחמימות{CLEAR_TO 0x64}1BP"),
-        COMPOUND_STRING("הגדלת נ”ח{CLEAR_TO 0x64}1BP"),
+        COMPOUND_STRING("חלבון{CLEAR_TO 0x64}1 נ”ק"),
+        COMPOUND_STRING("סידן{CLEAR_TO 0x64}1 נ”ק"),
+        COMPOUND_STRING("ברזל{CLEAR_TO 0x64}1 נ”ק"),
+        COMPOUND_STRING("אבץ{CLEAR_TO 0x64}1 נ”ק"),
+        COMPOUND_STRING("פחמימות{CLEAR_TO 0x64}1 נ”ק"),
+        COMPOUND_STRING("הגדלת נ”ח{CLEAR_TO 0x64}1 נ”ק"),
         gText_Exit
     },
     [SCROLL_MULTI_BF_EXCHANGE_CORNER_HOLD_ITEM_VENDOR] =
     {
-        COMPOUND_STRING("שאריות{CLEAR_TO 0x5E}48BP"),
-        COMPOUND_STRING("עשב לבן{CLEAR_TO 0x5E}48BP"),
-        COMPOUND_STRING("טופר מהיר{CLEAR_TO 0x5E}48BP"),
-        COMPOUND_STRING("עשב נפשי{CLEAR_TO 0x5E}48BP"),
-        COMPOUND_STRING("אבקה מבריקה{CLEAR_TO 0x5E}64BP"),
-        COMPOUND_STRING("סרט בחירה{CLEAR_TO 0x5E}64BP"),
-        COMPOUND_STRING("סלע המלך{CLEAR_TO 0x5E}64BP"),
-        COMPOUND_STRING("רצועת ריכוז{CLEAR_TO 0x5E}64BP"),
-        COMPOUND_STRING("עדשת דיוק{CLEAR_TO 0x5E}64BP"),
+        COMPOUND_STRING("שאריות{CLEAR_TO 0x5E}48 נ”ק"),
+        COMPOUND_STRING("עשב לבן{CLEAR_TO 0x5E}48 נ”ק"),
+        COMPOUND_STRING("טופר מהיר{CLEAR_TO 0x5E}48 נ”ק"),
+        COMPOUND_STRING("עשב נפשי{CLEAR_TO 0x5E}48 נ”ק"),
+        COMPOUND_STRING("אבקה מבריקה{CLEAR_TO 0x5E}64 נ”ק"),
+        COMPOUND_STRING("סרט בחירה{CLEAR_TO 0x5E}64 נ”ק"),
+        COMPOUND_STRING("סלע המלך{CLEAR_TO 0x5E}64 נ”ק"),
+        COMPOUND_STRING("רצועת ריכוז{CLEAR_TO 0x5E}64 נ”ק"),
+        COMPOUND_STRING("עדשת דיוק{CLEAR_TO 0x5E}64 נ”ק"),
         gText_Exit
     },
     [SCROLL_MULTI_BERRY_POWDER_VENDOR] =
@@ -2653,42 +2653,84 @@ static const u8 *const sScrollableMultichoiceOptions[][MAX_SCROLL_MULTI_LENGTH] 
         gText_ExchangeService,
         gText_Exit
     },
+#if TEXT_RTL
+    // The price column starts 7 px nearer the move names than in English, so a price with its
+    // Hebrew unit keeps the list at English's 14 tiles, clear of the move description box.
     [SCROLL_MULTI_BF_MOVE_TUTOR_1] =
     {
-        COMPOUND_STRING("ביצה רכה{CLEAR_TO 0x4E}16BP"),
-        COMPOUND_STRING("מכה ססמית{CLEAR_TO 0x4E}24BP"),
-        COMPOUND_STRING("זלילת חלום{CLEAR_TO 0x4E}24BP"),
-        COMPOUND_STRING("אגרוף על{CLEAR_TO 0x4E}24BP"),
-        COMPOUND_STRING("בעיטת על{CLEAR_TO 0x4E}48BP"),
-        COMPOUND_STRING("חבטת גוף{CLEAR_TO 0x4E}48BP"),
-        COMPOUND_STRING("מפולת סלע{CLEAR_TO 0x4E}48BP"),
-        COMPOUND_STRING("מתקפת נגד{CLEAR_TO 0x4E}48BP"),
-        COMPOUND_STRING("גל רעם{CLEAR_TO 0x4E}48BP"),
-        COMPOUND_STRING("מחול חרבות{CLEAR_TO 0x4E}48BP"),
+        COMPOUND_STRING("ביצה רכה{CLEAR_TO 0x47}16 נ”ק"),
+        COMPOUND_STRING("מכה ססמית{CLEAR_TO 0x47}24 נ”ק"),
+        COMPOUND_STRING("זלילת חלום{CLEAR_TO 0x47}24 נ”ק"),
+        COMPOUND_STRING("אגרוף על{CLEAR_TO 0x47}24 נ”ק"),
+        COMPOUND_STRING("בעיטת על{CLEAR_TO 0x47}48 נ”ק"),
+        COMPOUND_STRING("חבטת גוף{CLEAR_TO 0x47}48 נ”ק"),
+        COMPOUND_STRING("מפולת סלע{CLEAR_TO 0x47}48 נ”ק"),
+        COMPOUND_STRING("מתקפת נגד{CLEAR_TO 0x47}48 נ”ק"),
+        COMPOUND_STRING("גל רעם{CLEAR_TO 0x47}48 נ”ק"),
+        COMPOUND_STRING("מחול חרבות{CLEAR_TO 0x47}48 נ”ק"),
         gText_Exit
     },
     [SCROLL_MULTI_BF_MOVE_TUTOR_2] =
     {
-        COMPOUND_STRING("עמדת הגנה{CLEAR_TO 0x4E}16BP"),
-        COMPOUND_STRING("נחירה{CLEAR_TO 0x4E}24BP"),
-        COMPOUND_STRING("סטירת בוץ{CLEAR_TO 0x4E}24BP"),
-        COMPOUND_STRING("מטר כוכבים{CLEAR_TO 0x4E}24BP"),
-        COMPOUND_STRING("רוח קרה{CLEAR_TO 0x4E}24BP"),
-        COMPOUND_STRING("עמידה{CLEAR_TO 0x4E}48BP"),
-        COMPOUND_STRING("עידוד עצמי{CLEAR_TO 0x4E}48BP"),
-        COMPOUND_STRING("אגרוף קרח{CLEAR_TO 0x4E}48BP"),
-        COMPOUND_STRING("אגרוף רעם{CLEAR_TO 0x4E}48BP"),
-        COMPOUND_STRING("אגרוף אש{CLEAR_TO 0x4E}48BP"),
+        COMPOUND_STRING("עמדת הגנה{CLEAR_TO 0x47}16 נ”ק"),
+        COMPOUND_STRING("נחירה{CLEAR_TO 0x47}24 נ”ק"),
+        COMPOUND_STRING("סטירת בוץ{CLEAR_TO 0x47}24 נ”ק"),
+        COMPOUND_STRING("מטר כוכבים{CLEAR_TO 0x47}24 נ”ק"),
+        COMPOUND_STRING("רוח קרה{CLEAR_TO 0x47}24 נ”ק"),
+        COMPOUND_STRING("עמידה{CLEAR_TO 0x47}48 נ”ק"),
+        COMPOUND_STRING("עידוד עצמי{CLEAR_TO 0x47}48 נ”ק"),
+        COMPOUND_STRING("אגרוף קרח{CLEAR_TO 0x47}48 נ”ק"),
+        COMPOUND_STRING("אגרוף רעם{CLEAR_TO 0x47}48 נ”ק"),
+        COMPOUND_STRING("אגרוף אש{CLEAR_TO 0x47}48 נ”ק"),
         gText_Exit
     },
 #if IS_HNS
         [SCROLL_MULTI_BF_MOVE_TUTOR_3] =
     {
-        COMPOUND_STRING("צמח פראי{CLEAR_TO 0x4E}64BP"),
-        COMPOUND_STRING("פיצוץ אש{CLEAR_TO 0x4E}64BP"),
-        COMPOUND_STRING("תותח מים{CLEAR_TO 0x4E}64BP"),
+        COMPOUND_STRING("צמח פראי{CLEAR_TO 0x47}64 נ”ק"),
+        COMPOUND_STRING("פיצוץ אש{CLEAR_TO 0x47}64 נ”ק"),
+        COMPOUND_STRING("תותח מים{CLEAR_TO 0x47}64 נ”ק"),
         gText_Exit
     },
+#endif
+#else
+    [SCROLL_MULTI_BF_MOVE_TUTOR_1] =
+    {
+        COMPOUND_STRING("SOFTBOILED{CLEAR_TO 0x4E}16BP"),
+        COMPOUND_STRING("SEISMIC TOSS{CLEAR_TO 0x4E}24BP"),
+        COMPOUND_STRING("DREAM EATER{CLEAR_TO 0x4E}24BP"),
+        COMPOUND_STRING("MEGA PUNCH{CLEAR_TO 0x4E}24BP"),
+        COMPOUND_STRING("MEGA KICK{CLEAR_TO 0x4E}48BP"),
+        COMPOUND_STRING("BODY SLAM{CLEAR_TO 0x4E}48BP"),
+        COMPOUND_STRING("ROCK SLIDE{CLEAR_TO 0x4E}48BP"),
+        COMPOUND_STRING("COUNTER{CLEAR_TO 0x4E}48BP"),
+        COMPOUND_STRING("THUNDER WAVE{CLEAR_TO 0x4E}48BP"),
+        COMPOUND_STRING("SWORDS DANCE{CLEAR_TO 0x4E}48BP"),
+        gText_Exit
+    },
+    [SCROLL_MULTI_BF_MOVE_TUTOR_2] =
+    {
+        COMPOUND_STRING("DEFENSE CURL{CLEAR_TO 0x4E}16BP"),
+        COMPOUND_STRING("SNORE{CLEAR_TO 0x4E}24BP"),
+        COMPOUND_STRING("MUD-SLAP{CLEAR_TO 0x4E}24BP"),
+        COMPOUND_STRING("SWIFT{CLEAR_TO 0x4E}24BP"),
+        COMPOUND_STRING("ICY WIND{CLEAR_TO 0x4E}24BP"),
+        COMPOUND_STRING("ENDURE{CLEAR_TO 0x4E}48BP"),
+        COMPOUND_STRING("PSYCH UP{CLEAR_TO 0x4E}48BP"),
+        COMPOUND_STRING("ICE PUNCH{CLEAR_TO 0x4E}48BP"),
+        COMPOUND_STRING("THUNDERPUNCH{CLEAR_TO 0x4E}48BP"),
+        COMPOUND_STRING("FIRE PUNCH{CLEAR_TO 0x4E}48BP"),
+        gText_Exit
+    },
+#if IS_HNS
+        [SCROLL_MULTI_BF_MOVE_TUTOR_3] =
+    {
+        COMPOUND_STRING("FRENZY PLANT{CLEAR_TO 0x4E}64BP"),
+        COMPOUND_STRING("BLAST BURN{CLEAR_TO 0x4E}64BP"),
+        COMPOUND_STRING("HYDRO CANNON{CLEAR_TO 0x4E}64BP"),
+        gText_Exit
+    },
+#endif
 #endif
     [SCROLL_MULTI_SS_TIDAL_DESTINATION] =
     {

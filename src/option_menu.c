@@ -328,7 +328,7 @@ static const u8 *const sDesc_FastBattles[] = {
 };
 static const u8 *const sDesc_NewBackgrounds[] = {
     COMPOUND_STRING("רקעי הקרב המקוריים."),
-    COMPOUND_STRING("רקעי קרב מודרניים\nשל HnS."),
+    COMPOUND_STRING("רקעי קרב מודרניים\nשל הארט אנד סול."),
 };
 static const u8 *const sDesc_NewBattleUI[] = {
     COMPOUND_STRING("ממשק הקרב המקורי של דור 3."),

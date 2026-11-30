@@ -46,14 +46,17 @@ const u8 gText_Boy[] = _("בן");
 const u8 gText_Girl[] = _("בת");
 const u8 gText_ThisIsAPokemon[] = _("לזה אנחנו קוראים ”פוקימון”.{PAUSE 96}\p");
 const u8 gText_5MarksPokemon[] = _("פוקימון ?????");
-// The unit comes first so that the mirrored renderer draws it at the right end, as it does for a measured value.
+// Drawn mirrored, leftwards from the label, as a measured value is (src/pokedex.c): the question marks
+// are written in reverse, so they read ???.? and end next to the label as a measured number does, and
+// the unit follows them. The inch mark comes first, so it is drawn at the right end, as a measured
+// height's is.
 const u8 gText_UnkHeight[] = _("{CLEAR_TO 0x0C}”??'??");
-const u8 gText_UnkHeightMetric[] = _("m ?.???");
-const u8 gText_UnkWeight[] = _("lbs ?.????");
-const u8 gText_UnkWeightMetric[] = _("kg ?.???");
+const u8 gText_UnkHeightMetric[] = _("?.??? מ'");
+const u8 gText_UnkWeight[] = _("?.???? ליב'");
+const u8 gText_UnkWeightMetric[] = _("?.??? ק”ג");
 const u8 gText_EmptyPkmnCategory[] = _("                       פוקימון"); // Unused
 const u8 gText_EmptyHeight[] = _("{CLEAR_TO 0x0C}    '    ”"); // Unused
-const u8 gText_EmptyWeight[] = _("        .   lbs."); // Unused
+const u8 gText_EmptyWeight[] = _("        .   ליב'"); // Unused
 const u8 gText_EmptyPokedexInfo1[] = _(""); // Unused
 const u8 gText_CryOf[] = _("הקריאה של");
 const u8 gText_EmptyPokedexInfo2[] = _(""); // Unused
@@ -242,15 +245,15 @@ const u8 gText_QuitShopping[] = _("יציאה מהחנות.");
 const u8 gText_Var1CertainlyHowMany[] = _("{STR_VAR_1}? בשמחה.\nכמה תרצה?");
 const u8 gText_Var1CertainlyHowMany2[] = _("{STR_VAR_1}? בשמחה.\nכמה תרצה?");
 const u8 gText_Var1AndYouWantedVar2[] = _("{STR_VAR_1}? ורצית {STR_VAR_2}?\nזה יעלה ¥{STR_VAR_3}.");
-const u8 gText_Var1AndYouWantedVar2BP[] = _("{STR_VAR_1}? ורצית {STR_VAR_2}?\nזה יעלה {STR_VAR_3}BP.");
+const u8 gText_Var1AndYouWantedVar2BP[] = _("{STR_VAR_1}? ורצית {STR_VAR_2}?\nזה יעלה {STR_VAR_3} נ”ק.");
 const u8 gText_Var1IsItThatllBeVar2[] = _("{STR_VAR_1}, נכון?\nזה יעלה ¥{STR_VAR_2}. רוצה לקנות?");
 const u8 gText_YouWantedVar1ThatllBeVar2[] = _("רצית {STR_VAR_1}?\nזה יעלה ¥{STR_VAR_2}. בסדר?");
-const u8 gText_YouWantedVar1ThatllBeVar2BP[] = _("רצית {STR_VAR_1}?\nזה יעלה {STR_VAR_2}BP. בסדר?");
+const u8 gText_YouWantedVar1ThatllBeVar2BP[] = _("רצית {STR_VAR_1}?\nזה יעלה {STR_VAR_2} נ”ק. בסדר?");
 const u8 gText_HereYouGoThankYou[] = _("הנה לך!\nתודה רבה.");
 const u8 gText_ThankYouIllSendItHome[] = _("תודה!\nאשלח את זה למחשב הביתי שלך.");
 const u8 gText_ThanksIllSendItHome[] = _("תודה!\nאשלח את זה למחשב שלך בבית.");
 const u8 gText_YouDontHaveMoney[] = _("אין לך מספיק כסף.{PAUSE_UNTIL_PRESS}");
-const u8 gText_YouDontHaveEnoughBP[] = _("אין לך מספיק BP.{PAUSE_UNTIL_PRESS}");
+const u8 gText_YouDontHaveEnoughBP[] = _("אין לך מספיק נקודות קרב.{PAUSE_UNTIL_PRESS}");
 const u8 gText_DontHaveEnoughVar1[] = _("אין לך {STR_VAR_1}.{PAUSE_UNTIL_PRESS}");
 const u8 gText_Var1SureHowMany[] = _("{STR_VAR_1}? בטח.\nכמה להכין לך?");
 const u8 gText_xOne[] = _("×1");
@@ -614,7 +617,7 @@ const u8 gText_B3F[] = _("מרתף 3");
 const u8 gText_B4F[] = _("מרתף 4");
 const u8 gText_Rooftop[] = _("גג");
 const u8 gText_ElevatorNowOn[] = _("קומה נוכחית:");
-const u8 gText_BP[] = _("BP");
+const u8 gText_BP[] = _(" נ”ק");
 const u8 gText_RankingHall[] = _("היכל הדירוג");
 const u8 gText_ExchangeService[] = _("שירות ההמרה");
 const u8 gText_LilycoveCity[] = _("העיר ליליקוב");
@@ -776,7 +779,7 @@ const u8 gText_PokeblocksWithFriends[] = _("פוקיבלוקים עם חברים
 const u8 gText_NumPokeblocks[] = _("{STR_VAR_1}{COLOR DARK_GRAY}{SHADOW LIGHT_GRAY}");
 const u8 gText_WonContestsWFriends[] = _("ניצחונות בתחרויות עם חברים");
 const u8 gText_BattlePtsWon[] = _("נקודות קרב שהושגו");
-const u8 gText_NumBP[] = _("{STR_VAR_1}{COLOR DARK_GRAY}{SHADOW LIGHT_GRAY}BP");
+const u8 gText_NumBP[] = _("{STR_VAR_1}{COLOR DARK_GRAY}{SHADOW LIGHT_GRAY} נ”ק");
 const u8 gText_BattleTower[] = _("מגדל הקרב");
 const u8 gText_WinsStraight[] = _("ניצחונות/{COLOR RED}{SHADOW LIGHT_RED}{STR_VAR_1}{COLOR DARK_GRAY}{SHADOW LIGHT_GRAY}  רצף/{COLOR RED}{SHADOW LIGHT_RED}{STR_VAR_2}");
 const u8 gText_BattleTower2[] = _("מגדל הקרב");
@@ -1276,8 +1279,8 @@ const u8 gText_Earthbadge[] = _("תג אדמה");
 const u8 gText_OakImportantToGetToKnowPokemonThroughly[] = _("אוק: חשוב להכיר לעומק\nאת הפוקימונים שלך.\p");
 const u8 gText_OakThisIsListOfPokemon[] = _("זו רשימת הפוקימונים שלך,\n{PLAYER}.\pפותחים אותה כדי לבדוק את הכישורים\nוהמהלכים של הפוקימונים שלך.\pכאן גם בוחרים את הפוקימון\nשעליו רוצים להשתמש בפריט.{PAUSE_UNTIL_PRESS}");
 
-const u8 gText_GBPlayerOn[] = _("נגן GB הופעל.\nצלילי העבר ממלאים את האוויר.{PAUSE_UNTIL_PRESS}");
-const u8 gText_GBPlayerOff[] = _("נגן GB כובה.\nצלילי הנוסטלגיה נמוגים.{PAUSE_UNTIL_PRESS}");
+const u8 gText_GBPlayerOn[] = _("נגן הגיים בוי הופעל.\nצלילי העבר ממלאים את האוויר.{PAUSE_UNTIL_PRESS}");
+const u8 gText_GBPlayerOff[] = _("נגן הגיים בוי כובה.\nצלילי הנוסטלגיה נמוגים.{PAUSE_UNTIL_PRESS}");
 
 const u8 gText_Sunday[] = _("יום ראשון");
 const u8 gText_Monday[] = _("יום שני");

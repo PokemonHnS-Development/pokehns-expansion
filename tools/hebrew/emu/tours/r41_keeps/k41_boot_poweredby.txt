@@ -1,0 +1,7 @@
+# The boot screen after the copyright: POWERED BY (graphics/expansion_intro/powered_by.png) above
+# the PRET x RHH logos, once the fade-in is over (Task_HandleExpansionIntro state 2,
+# src/expansion_intro.c) and before the fade-out at frame 208 of that state.
+start empty
+waittaskdata Task_HandleExpansionIntro 0 2 900
+60 -
+snap boot_poweredby

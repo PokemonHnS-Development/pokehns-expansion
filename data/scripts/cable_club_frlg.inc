@@ -1693,7 +1693,7 @@ CableClub_Text_ExplainWirelessClub_Frlg::
 	.string "במקרה כזה, כדאי להתקרב\n"
 	.string "אל החברים שלך.\p"
 	.string "אם מתאם האלחוט לא מחובר, עדיין\n"
-	.string "אפשר להתחבר בכבל קישור של GBA.\p"
+	.string "אפשר להתחבר בכבל קישור משחק.\p"
 	.string "במקרה כזה, צריך ללכת\n"
 	.string "לפינה הישירה.\p"
 	.string "אני מקווה שתיהנה ממערכת\n"

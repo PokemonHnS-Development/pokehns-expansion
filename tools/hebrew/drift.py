@@ -52,12 +52,11 @@ def same_tokens(t_en, t_tr):
 LATIN_WORD_RE = re.compile(r'[A-Za-z][A-Za-z]+')
 # Latin that may legitimately stay in Hebrew text.
 LATIN_OK = {
-    'PP', 'HP', 'TM', 'HM', 'Lv', 'LV', 'OK', 'ID', 'No', 'PC', 'TV', 'CD', 'GBA', 'EXP', 'IV', 'IVs',
-    'EV', 'EVs', 'BP', 'GTS', 'HnS', 'DS', 'Wi', 'Fi', 'vs', 'VS', 'KO', 'SP', 'ATK', 'DEF', 'SPD',
+    'PP', 'HP', 'TM', 'HM', 'Lv', 'LV', 'OK', 'ID', 'No', 'PC', 'TV', 'CD', 'EXP', 'IV', 'IVs',
+    'EV', 'EVs', 'GTS', 'DS', 'Wi', 'Fi', 'vs', 'VS', 'KO', 'SP', 'ATK', 'DEF', 'SPD',
     'SPATK', 'SPDEF', 'STAB', 'UFO', 'DNA', 'XD', 'RNG', 'GO', 'ONLINE',
-    # Button names, acronyms the glossary keeps in Latin (GS BALL, RKS SYSTEM), the NES console and
-    # the game title HEART & SOUL.
-    'START', 'SELECT', 'GS', 'RKS', 'NES', 'HEART', 'SOUL', 'Heart', 'Soul',
+    # Button names and acronyms the glossary keeps in Latin (GS BALL, RKS SYSTEM).
+    'START', 'SELECT', 'GS', 'RKS',
     # The emulator save type as its menus print it (Flash 1Mb/128K), the same name for the memory,
     # and ROM, on the flash-not-detected screen.
     'Flash', 'Mb', 'ROM',

@@ -7798,7 +7798,7 @@ const struct ItemInfo gItemsInfo[] =
 // GB Player
     [ITEM_GB_PLAYER] =
     {
-        .name = ITEM_NAME("נגן GB"),
+        .name = ITEM_NAME("נגן גיים בוי"),
         .price = 0,
         .description = COMPOUND_STRING(
             "מכשיר שמנגן מוזיקה\n"

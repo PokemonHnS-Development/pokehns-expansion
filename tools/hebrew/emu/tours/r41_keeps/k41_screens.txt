@@ -1,0 +1,44 @@
+# The link warning window (HELP_TRADE_WINDOW, src/data/help_window.h), the cable club menu's row
+# descriptions (CableClub_Text_TradeUsingLinkCable and the rest, printed in window 0 by
+# DrawLinkServicesMultichoiceMenu, src/script_menu.c), and the credits' first title line forced
+# into the message box (sCreditsText_PkmnHnS; the credits draw it centred in FONT_NORMAL). Each is
+# run as a RAM event script on the Goldenrod Pokemon Center map, as the link NPC runs it.
+# Save: r2menus_postgame.sav.
+start saves/r2menus_postgame.sav
+include ../../scripts/continue.txt
+warptoloose MAP_GOLDENROD_CITY_POKEMON_CENTER_HNS 9 9
+waitnotask map_name_popup:Task_MapNamePopUpWindow 600
+
+# the link NPC's TRADE path (GoldenrodCity_PokemonCenter_hns:48 helpwindow HELP_TRADE_WINDOW)
+evstart lockall; showhelpwindow HELP_TRADE_WINDOW; waitbuttonpress; hidehelpwindow; closemessage; releaseall; end
+waitmem 32 @sGlobalScriptContext+4@ @WaitForAorBPress@ 300
+snap help_trade
+tap A 0
+waitctl 900
+
+# the cable club menu without RECORD CORNER (data/scripts/cable_club.inc:258-266)
+evstart lockall; message 0x@CableClub_Text_WelcomeWhichCableClubService@; waitmessage; multichoice 0, 0, MULTI_CABLE_CLUB_NO_RECORD_MIX, FALSE; closemessage; releaseall; end
+talk cable_m 40 - Task_HandleMultichoiceInput
+snap cable_r1
+seek 8 @menu:sMenu+2@ 1 DOWN
+snap cable_r2
+seek 8 @menu:sMenu+2@ 2 DOWN
+snap cable_r3
+tap B 0
+waitctl 900
+
+# the cable club menu with RECORD CORNER (FLAG_VISITED_MAUVILLE_CITY is 0 in H&S: forced)
+evstart lockall; message 0x@CableClub_Text_WelcomeWhichCableClubService@; waitmessage; multichoice 0, 0, MULTI_CABLE_CLUB_WITH_RECORD_MIX, FALSE; closemessage; releaseall; end
+talk cablerec_m 40 - Task_HandleMultichoiceInput
+snap cablerec_r1
+seek 8 @menu:sMenu+2@ 2 DOWN
+snap cablerec_r3
+tap B 0
+waitctl 900
+
+# the credits' first title line, forced into the message box
+evstart lockall; message 0x@sCreditsText_PkmnHnS@; waitmessage; waitbuttonpress; closemessage; releaseall; end
+waitmem 32 @sGlobalScriptContext+4@ @WaitForAorBPress@ 300
+snap credits_title
+tap A 0
+waitctl 900

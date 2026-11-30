@@ -10,15 +10,15 @@ CableClub_Text_WhichService:
 
 CableClub_Text_TradeUsingLinkCable::
 	.string "אפשר להחליף פוקימונים עם שחקן אחר\n"
-	.string "בכבל קישור של GBA.$"
+	.string "בכבל קישור משחק.$"
 
 CableClub_Text_BattleUsingLinkCable::
 	.string "אפשר להילחם במאמן אחר\n"
-	.string "בכבל קישור של GBA.$"
+	.string "בכבל קישור משחק.$"
 
 CableClub_Text_RecordCornerUsingLinkCable::
 	.string "אפשר להשתמש בפינת הרשומות עם\n"
-	.string "אחרים בכבל קישור של GBA.$"
+	.string "אחרים בכבל קישור משחק.$"
 
 @ Unused
 CableClub_Text_CloseThisMenu:
@@ -430,7 +430,7 @@ CableClub_Text_ExplainWirelessClubFirstTime:
 	.string "בחדר הזה אפשר להחליף פוקימונים\n"
 	.string "או להילחם עם החברים שלך.\p"
 	.string "אם מתאם האלחוט לא מחובר, עדיין\n"
-	.string "אפשר להתחבר בכבל קישור של GBA.\p"
+	.string "אפשר להתחבר בכבל קישור משחק.\p"
 	.string "במקרה כזה, צריך ללכת\n"
 	.string "לפינה הישירה.\p"
 	.string "אני מקווה שתיהנה ממערכת\n"
@@ -463,7 +463,7 @@ CableClub_Text_ExplainWirelessClub:
 	.string "במקרה כזה, כדאי להתקרב\n"
 	.string "אל החברים שלך.\p"
 	.string "אם מתאם האלחוט לא מחובר, עדיין\n"
-	.string "אפשר להתחבר בכבל קישור של GBA.\p"
+	.string "אפשר להתחבר בכבל קישור משחק.\p"
 	.string "במקרה כזה, צריך ללכת\n"
 	.string "לפינה הישירה.\p"
 	.string "אני מקווה שתיהנה ממערכת\n"
