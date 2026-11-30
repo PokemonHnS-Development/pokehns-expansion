@@ -739,7 +739,10 @@
   "Pangea_Heart_hoenn": {
    "_": "2.2-23: THE HEART, Pangea's garden at the centre, east of SUNKEN RUINS' gate. The base is the 2.2-05 mockup (heart.json, painted from Faraway Island's inside and Route 119).",
    "source": "LAYOUT_FARAWAY_ISLAND_INTERIOR", "layout": "LAYOUT_PANGEA_HEART_HOENN", "base": "data/hoenn/pangea/mockups/heart.bin", "border": "source",
-   "ops": [],
+   "ops": [
+    {"_": "the island's flower bed loses its square corners and spills out a little (blocks from this map: plain ground at (18,23), a flower at (23,23), neither changed here)", "src": "LAYOUT_PANGEA_HEART_HOENN", "cells": [[22, 22], [25, 25], [25, 22]], "from": [18, 23]},
+    {"src": "LAYOUT_PANGEA_HEART_HOENN", "cells": [[23, 21], [26, 23], [21, 24], [24, 26]], "from": [23, 23]}
+   ],
    "elevations": [{"_": "as in RIVERLANDS: the painter took Route 119's elevation-4 grass (by its bridges) for a few cells; all of it is ground level here", "from": 4, "to": 3}]
   },
   "Pangea_Deep_hoenn": {
