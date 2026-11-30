@@ -311,6 +311,96 @@ def job_radio(f):
     return cv
 
 
+HEADER_MAP = 'graphics/pokenav/hns/header.bin'
+
+
+def _title_glyph(ch):
+    """A BOLD letter cut to the title's 13-row body, the height of the English capitals: one row of
+    its longest straight run (the lower run on a tie) is dropped, so no 2-px bar gets thinner."""
+    rows, top = H.BOLD[ch]
+    body, tail = rows[:14], rows[14:]
+    runs, i = [], 0
+    while i < len(body):
+        j = i
+        while j + 1 < len(body) and body[j + 1] == body[i]:
+            j += 1
+        runs.append((i, j))
+        i = j + 1
+    _, last = max(runs, key=lambda r: (r[1] - r[0], r[0]))
+    return body[:last] + body[last + 1:] + tail, top + 1
+
+
+TITLE = {ch: _title_glyph(ch) for ch in set(T['POKéMON GEAR'])}
+
+
+def header_map():
+    """header.bin with the English title's columns 7-13 (map rows 0-2) set to the bar's plain tiles
+    (1, and 16 on row 2), so tiles 2-11 and 17-21 are each used once, in columns 2-6."""
+    data = gpaths.english(HEADER_MAP)
+    ents = list(struct.unpack('<%dH' % (len(data) // 2), data))
+    for r, plain in ((0, 1), (1, 1), (2, 16)):
+        for c in range(7, 14):
+            ents[r * 32 + c] = plain
+    return ents
+
+
+def job_header(f):
+    """PokéGear title bar (BG0, header.bin, 32 wide). English POKéMON GEAR is drawn twice:
+    - the title: white (1) capitals 13 rows high (y 6-18), 2-px strokes, on the bar (4), at
+      x 16-110 (map rows 0-2, columns 2-13, whose letter tiles repeat between columns). Hebrew:
+      the BOLD letters cut to 13 rows, from x 16 as the English; qof's tail takes rows 19-21.
+    - the footer bar below the screen, which slides up 32 px into view when the map, call list or
+      radio opens: 1-px letters (1) with a drop shadow (6) on the bar (4), y 180-188 at x 169-228
+      (map rows 22-23, columns 21-28, tiles 25-40, each used once). Hebrew: the GEAR letters of
+      the other PokéGear labels, right-aligned to the English right edge.
+    header.bin changes only in the title's columns 7-13 (header_map); tiles 12-15 and 22 are then
+    unused and are filled with 2, as the sheet's other unused tiles 41-52."""
+    ents = header_map()
+    used = Counter(e & 0x3FF for e in ents)
+    title_tiles = [ents[r * 32 + c] & 0x3FF for r in range(3) for c in range(2, 7)]
+    assert all(used[t] == 1 for t in title_tiles), 'title tile shared'
+    ntx = f.width // 8
+    for t in set(range(2, 23)) - set(title_tiles) - {16}:
+        assert used[t] == 0, t
+        for y in range(8):
+            for x in range(8):
+                f.put((t % ntx) * 8 + x, (t // ntx) * 8 + y, 2)
+
+    cv = TilemapCanvas(f, ents, 32, 2, 0, 5, 3)          # screen x 16-55, y 0-23
+    for y in range(24):
+        for x in range(cv.width):
+            v = cv.get(x, y)
+            assert v in ((1, 4) if y < 23 else (5,)), (x, y, v)
+            if v == 1:
+                cv.put(x, y, 4)
+    ink = place(T['POKéMON GEAR'], TITLE, baseline=18, x_left=0)
+    check_inside(ink, (0, 6, 39, 21))
+    paint(cv, ink, 1)
+
+    cv2 = TilemapCanvas(f, ents, 32, 21, 22, 8, 2)       # screen x 168-231, y 176-191
+    eng = [x for y in range(4, 13) for x in range(cv2.width) if cv2.get(x, y) == 1]
+    erase(cv2, (0, 4, 63, 12), {1, 6})
+    ink = place(T['POKéMON GEAR'], H.GEAR, baseline=11, x_right=max(eng))
+    check_inside(ink, (0, 4, 62, 14))
+    draw_shadowed(cv2, ink, 1, 6, bg_ok={4})
+
+    dst = gpaths.write_target(HEADER_MAP)
+    with open(dst, 'wb') as out:
+        out.write(struct.pack('<%dH' % len(ents), *ents))
+    return cv
+
+
+def render_ents(f, ents, map_w, crop):
+    im = Image.new('RGB', (map_w * 8, (len(ents) // map_w) * 8))
+    ntx = f.width // 8
+    for i, e in enumerate(ents):
+        t, X, Y = e & 0x3FF, (i % map_w) * 8, (i // map_w) * 8
+        for y in range(8):
+            for x in range(8):
+                im.putpixel((X + x, Y + y), f.palette[f.get((t % ntx) * 8 + x, (t // ntx) * 8 + y)])
+    return im.crop(crop)
+
+
 LEGEND = [  # window start tile, English, palette index of its square and letters
     (0, 'POKéMON CENTER', 3), (12, 'POKé MART', 5), (24, 'POKéMON GYM', 0xF),
     (36, 'BATTLE TENT', 2), (48, 'POKéMON CONTEST', 4)]
@@ -417,8 +507,8 @@ def preview_pair(name, img_en, img_he, zoom=4):
     return im
 
 
-def canvas_image(f, kind):
-    """1x RGB of what the player sees for this file."""
+def canvas_image(f, kind, english=False):
+    """1x RGB of what the player sees for this file (the English file through the English map)."""
     if kind[0] == 'sprite':
         _, sw, sh, n = kind
         return pgfx.compose(f, sw, sh, 1).crop((0, 0, sw * (n or len(pgfx.strips(f, sw, sh))), sh))
@@ -435,6 +525,15 @@ def canvas_image(f, kind):
         _, binpath, mw, crop = kind
         im, _ = pgfx.render_tilemap(f, os.path.join(REPO, binpath), mw, None, 1)
         return im.crop(crop)
+    if kind[0] == 'header':
+        data = gpaths.english(HEADER_MAP)
+        ents = struct.unpack('<%dH' % (len(data) // 2), data) if english else header_map()
+        top = render_ents(f, ents, 32, (0, 0, 240, 32))
+        foot = render_ents(f, ents, 32, (0, 176, 240, 192))
+        im = Image.new('RGB', (240, 52), (255, 255, 255))
+        im.paste(top, (0, 0))
+        im.paste(foot, (0, 36))
+        return im
     return pgfx.to_image(f, 1)
 
 
@@ -473,6 +572,7 @@ job('graphics/pokenav/condition/graph.png', ('tilemap', 'graphics/pokenav/condit
 job('graphics/pokenav/condition/cancel.png', ('plain',), job_condition_cancel)
 job('graphics/pokenav/hns/radio/ui_tiles.png', ('tilemap', RADIO_MAP, 32, (16, 8, 240, 56)), job_radio)
 job('graphics/pokenav/region_map/city_zoom_text.png', ('ribbon',), job_city_zoom)
+job('graphics/pokenav/hns/header.png', ('header',), job_header)
 
 
 def main(filters):
@@ -488,7 +588,7 @@ def main(filters):
         work.save(dst)
         n = verify(path, orig, dst)
         name = path.replace('graphics/pokenav/', '')
-        pair = preview_pair(name, canvas_image(orig, kind), canvas_image(work, kind))
+        pair = preview_pair(name, canvas_image(orig, kind, english=True), canvas_image(work, kind))
         pair.save(os.path.join(OUT, 'pv_' + name.replace('/', '__')))
         report.append((path, n))
         print('%-50s %5d px changed' % (path, n))

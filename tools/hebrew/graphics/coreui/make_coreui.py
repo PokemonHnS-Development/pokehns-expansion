@@ -515,6 +515,15 @@ def _(p):
         assert 2 + heb.width(bm) <= x1, (w, heb.width(bm))
         draw(c, bm, 2, 0, 0x02, shadow=0x06, clip=(0, x1, 0, 7))
         scatter_tiles(p, tiles, c)
+    # The SKILLS page's R and L tabs, "[R] IVS" (tiles 219-223) and "[L] EVS" (235-239), both on row 6
+    # of page_skills.bin: the button and the acronym stay, without the English plural S, as the
+    # text's ערכי IV and נקודות EV. The S is x 31-37 of each strip (ink 0x02, shadow 0x06; the V ends
+    # at x 30), on the tab colour 0x27.
+    for strip in ([219, 220, 221, 222, 223], [235, 236, 237, 238, 239]):
+        c = gather_tiles(p, [strip])
+        assert all(c.get(x, y) not in (0x02, 0x06) for y in range(8) for x in range(38, 40)), strip
+        clear_where(c, 31, 37, 0, 7, lambda v: v in (0x02, 0x06), 0x27)
+        scatter_tiles(p, [strip], c)
     # small "EXP" beside the experience bar (tiles 96-97): 5-row letters, rows 1-3 0x27, 4-5 0x28
     tiles = [[96, 97]]
     c = gather_tiles(p, tiles)
