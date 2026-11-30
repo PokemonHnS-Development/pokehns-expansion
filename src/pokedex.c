@@ -4394,7 +4394,13 @@ static u8* ConvertMonHeightToImperialString(u32 height)
     heightString[index++] = EXT_CTRL_CODE_CLEAR_TO;
     if (feet / 10 == 0)
     {
+#if TEXT_RTL
+        // Mirrored, the inch mark (put first below) is drawn at the clear-to point, so one digit
+        // of feet keeps the two-digit point and its marks line up with every other height's.
+        heightString[index++] = INCHES_IN_FOOT;
+#else
         heightString[index++] = INCHES_IN_ONE_AND_HALF_FOOT;
+#endif
         heightString[index++] = feet + CHAR_0;
     }
     else
@@ -4420,13 +4426,41 @@ static u8* ConvertMonHeightToImperialString(u32 height)
     return heightString;
 }
 
+#if TEXT_RTL
+// Strings in the Hebrew build, so the units can be translated; the English build keeps the bytes.
+static const u8 sText_MetresUnit[] = _("m");
+static const u8 sText_KilogramsUnit[] = _("kg");
+static const u8 sText_PoundsUnit[] = _("lbs");
+// The number before a unit takes at most 6 bytes in metric ("999.9 ") and 7 in imperial ("2204.4 ").
+STATIC_ASSERT(6 + sizeof(sText_MetresUnit) <= WEIGHT_HEIGHT_STR_MEM, MetresUnitFits);
+STATIC_ASSERT(6 + sizeof(sText_KilogramsUnit) <= WEIGHT_HEIGHT_STR_MEM, KilogramsUnitFits);
+STATIC_ASSERT(7 + sizeof(sText_PoundsUnit) <= WEIGHT_HEIGHT_STR_MEM, PoundsUnitFits);
+
+// Mirrored, a measurement is drawn leftwards from its label. The spacers that right-align a short
+// number in English would stand between the label and the number, so they are dropped: every number
+// then ends next to the label, the decimal points line up as English's do, and the unit follows.
+static u32 DropLeadingSpacers(u8 *str, u32 length)
+{
+    u32 start = 0;
+
+    while (start < length && str[start] == CHAR_SPACER)
+        start++;
+    memmove(str, &str[start], length - start);
+    return length - start;
+}
+#endif
+
 static u8* ConvertMonHeightToMetricString(u32 height)
 {
     u32 index = 0;
     u8* heightString = ConvertMeasurementToMetricString(height, &index);
 
+#if TEXT_RTL
+    StringCopy(&heightString[index], sText_MetresUnit);
+#else
     heightString[index++] = CHAR_m;
     heightString[index++] = EOS;
+#endif
     return heightString;
 }
 
@@ -4477,14 +4511,16 @@ static u8* ConvertMonWeightToImperialString(u32 weight)
     weightString[index++] = CHAR_DEC_SEPARATOR;
     weightString[index++] = (lbs / 10) + CHAR_0;
     weightString[index++] = CHAR_SPACE;
+#if TEXT_RTL
+    index = DropLeadingSpacers(weightString, index);
+    StringCopy(&weightString[index], sText_PoundsUnit);
+#else
     weightString[index++] = CHAR_l;
     weightString[index++] = CHAR_b;
     weightString[index++] = CHAR_s;
-    // Right-to-left text would draw a trailing period at the far end of the number.
-#if !TEXT_RTL
     weightString[index++] = CHAR_PERIOD;
-#endif
     weightString[index++] = EOS;
+#endif
 
     return weightString;
 }
@@ -4494,13 +4530,14 @@ static u8* ConvertMonWeightToMetricString(u32 weight)
     u32 index = 0;
     u8* weightString = ConvertMeasurementToMetricString(weight, &index);
 
+#if TEXT_RTL
+    StringCopy(&weightString[index], sText_KilogramsUnit);
+#else
     weightString[index++] = CHAR_k;
     weightString[index++] = CHAR_g;
-    // Right-to-left text would draw a trailing period at the far end of the number.
-#if !TEXT_RTL
     weightString[index++] = CHAR_PERIOD;
-#endif
     weightString[index++] = EOS;
+#endif
     return weightString;
 }
 
@@ -4538,6 +4575,9 @@ static u8* ConvertMeasurementToMetricString(u32 num, u32* index)
     string[(*index)++] = CHAR_DEC_SEPARATOR;
     string[(*index)++] = CHAR_0 + ((num % 1000) % 100) % 10;
     string[(*index)++] = CHAR_SPACE;
+#if TEXT_RTL
+    *index = DropLeadingSpacers(string, *index);
+#endif
 
     return string;
 }
