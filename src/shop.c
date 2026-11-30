@@ -381,7 +381,13 @@ static u16 GetBPCostForItem(u16 itemId)
 
 static void PrintBPAmountInMoneyBox(u8 windowId, u32 bp, u8 speed)
 {
+#if TEXT_RTL
+    // No leading spacers: in a line with the Hebrew unit they are drawn after the number, at the
+    // box's right edge, so a short amount would stand away from it. Right-align the digits instead.
+    u8 *ptr = ConvertIntToDecimalStringN(gStringVar1, bp, STR_CONV_MODE_LEFT_ALIGN, 4);
+#else
     u8 *ptr = ConvertIntToDecimalStringN(gStringVar1, bp, STR_CONV_MODE_RIGHT_ALIGN, 4);
+#endif
     u8 x;
     StringCopy(ptr, gText_BP);
     x = GetStringRightAlignXOffset(FONT_NORMAL, gStringVar1, 80);
