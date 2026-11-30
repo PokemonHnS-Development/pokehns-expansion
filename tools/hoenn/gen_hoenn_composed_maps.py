@@ -24,6 +24,11 @@ After the ops, a map's "elevations" ([{"from": 4, "to": 3}, ...]) move every blo
 elevation to another, and "clear_collision" ([[x, y], ...]) clears collision on cells, as
 in patches (2.2-18: the mockup painter copies whatever elevation its most-voted block had,
 so RIVERLANDS came out with stray elevation-4 grass the player couldn't step onto).
+An underwater map may name its "surface" ({"layout": L, "no_surfacing": {"0x216": "0x2a9", ...}},
+2.2-20): Dive and surfacing keep your x, y, so every walkable block whose metatile is a
+key there is swapped for its no-surfacing twin wherever the surface block above isn't
+open water (collision, land or a waterfall), and the surface's MB_DEEP_WATER (dive)
+tiles must all sit over a walkable block that can surface (checked).
 Any op or legend entry may take "src": LAYOUT_X to copy from another layout with the same
 primary tileset; its blocks must be primary metatiles, or that layout must also share the
 secondary tileset (checked).
@@ -45,7 +50,7 @@ A patch changes blocks of an existing layout in place:
                                                            or from "src"
 Re-runs give the same files. Check the result with tools/hoenn/render_layout.py.
 """
-import json, os, struct
+import json, os, re, struct
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..")
 P = lambda *a: os.path.join(ROOT, *a)
@@ -71,6 +76,28 @@ def read_blocks(lay):
 
 def write_blocks(lay, blocks):
     open(P(lay["blockdata_filepath"]), "wb").write(struct.pack("<%dH" % len(blocks), *blocks))
+
+
+def surface_water(lay):
+    """For a layout: is each block open water you can surface into (no collision, a
+    surfable behaviour other than a waterfall), and is it a dive spot (MB_DEEP_WATER)."""
+    import render_layout as R
+    names = re.findall(r"^\s*(MB_\w+),", open(P("include/constants/metatile_behaviors.h")).read(), re.M)
+    surfable = set(re.findall(r"\[(MB_\w+)\]\s*=[^\n]*TILE_FLAG_SURFABLE", open(P("src/metatile_behavior.c")).read()))
+    surfable.discard("MB_WATERFALL")
+    sets = R.tileset_sources()
+    nprim = 512 if lay.get("layout_version") == "emerald" else PRIMARY_METATILES
+
+    def attrs(ts):
+        d = open(P(re.sub(r"metatiles\.bin$", "metatile_attributes.bin", sets[ts]["metatiles"])), "rb").read()
+        return struct.unpack("<%dH" % (len(d) // 2), d)
+    pa, sa = attrs(lay["primary_tileset"]), attrs(lay["secondary_tileset"])
+    out = []
+    for b in read_blocks(lay):
+        m = b & 0x3FF
+        beh = names[(pa[m] if m < nprim else sa[m - nprim]) & 0xFF]
+        out.append((not b & COLLISION and beh in surfable, beh == "MB_DEEP_WATER"))
+    return out
 
 
 def build(name, m, lays):
@@ -131,6 +158,18 @@ def build(name, m, lays):
         out = [(b & 0x0FFF) | (e["to"] << 12) if b >> 12 == e["from"] else b for b in out]
     for x, y in m.get("clear_collision", []):  # as in patches (2.2-18)
         out[y * w + x] &= ~COLLISION
+    if "surface" in m:  # an underwater map under a surface map of the same size (2.2-20)
+        sl = lays[m["surface"]["layout"]]
+        assert (sl["width"], sl["height"]) == (w, h), (name, "surface size")
+        swap = {int(k, 16): int(v, 16) for k, v in m["surface"]["no_surfacing"].items()}
+        can = set(int(v, 16) for v in m["surface"].get("can_surface", m["surface"]["no_surfacing"].keys()))
+        above = surface_water(sl)
+        for i, b in enumerate(out):
+            if not b & COLLISION and b & 0x3FF in swap and not above[i][0]:
+                out[i] = (b & ~0x3FF) | swap[b & 0x3FF]
+        bad = [(i % w, i // w) for i, (_, dive) in enumerate(above)
+               if dive and (out[i] & COLLISION or out[i] & 0x3FF not in can)]
+        assert not bad, (name, "dive spots over rock or a no-surfacing block", bad[:8])
     write_blocks(lay, out)
     if isinstance(m["border"], dict):  # {"blocks": [TL, TR, BL, BR]} as hex block values (2.2-13)
         border = [int(v, 16) for v in m["border"]["blocks"]]

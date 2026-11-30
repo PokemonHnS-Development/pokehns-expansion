@@ -16481,6 +16481,18 @@
       "layout_version": "emerald"
     },
     {
+      "id": "LAYOUT_PANGEA_DEEP_HOENN",
+      "name": "Pangea_Deep_hoenn_Layout",
+      "width": 64,
+      "height": 56,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_Underwater",
+      "border_filepath": "data/layouts/Pangea_Deep_hoenn/border.bin",
+      "blockdata_filepath": "data/layouts/Pangea_Deep_hoenn/map.bin",
+      "game_version": "hns",
+      "layout_version": "emerald"
+    },
+    {
       "id": "LAYOUT_CELADON_CITY_FLORISTS_HOUSE_HOENN",
       "name": "CeladonCity_FloristsHouse_hoenn_Layout",
       "width": 13,

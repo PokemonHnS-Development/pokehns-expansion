@@ -667,8 +667,25 @@
     {"cells": [[37, 35]], "from": [78, 14]},
     {"cells": [[34, 30], [35, 30], [36, 30], [37, 30]], "from": [78, 15]},
     {"_": "the island's top: an inner corner where its two sand blocks meet", "src": "LAYOUT_ROUTE105", "cells": [[37, 28]], "from": [13, 46]},
-    {"_": "and an inner corner at its bottom", "src": "LAYOUT_ROUTE105", "cells": [[37, 36]], "from": [7, 22]}
+    {"_": "and an inner corner at its bottom", "src": "LAYOUT_ROUTE105", "cells": [[37, 36]], "from": [7, 22]},
+    {"_": "2.2-20: the deep patch where you Dive to THE DEEP, over its seaweed bed (Route 124's rounded deep-water pieces)", "at": [34, 41], "grid": [
+     ".DDDD.",
+     "DddddD",
+     "DddddD",
+     ".DDDD."],
+     "legend": {"D": {"src": "LAYOUT_ROUTE124", "from": [10, 3]}, "d": {"src": "LAYOUT_ROUTE124", "from": [10, 4]}}},
+    {"_": "and a small one over THE DEEP's east trench, which no other way reaches", "at": [59, 13], "grid": ["DD", "DD", "DD"],
+     "legend": {"D": {"src": "LAYOUT_ROUTE124", "from": [10, 3]}}}
    ]
+  },
+  "Pangea_Deep_hoenn": {
+   "_": "2.2-20: THE DEEP, the seabed under THE SHORE (same coordinates: Dive and surfacing keep your x, y). The base is the 2.2-05 mockup (deep.json, painted from Underwater Routes 124/126/127).",
+   "source": "LAYOUT_UNDERWATER_ROUTE124",
+   "layout": "LAYOUT_PANGEA_DEEP_HOENN",
+   "base": "data/hoenn/pangea/mockups/deep.bin",
+   "border": "source",
+   "ops": [],
+   "surface": {"layout": "LAYOUT_PANGEA_SHORE_HOENN", "no_surfacing": {"0x216": "0x2a9", "0x201": "0x281"}}
   }
 
  },
