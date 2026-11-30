@@ -778,8 +778,8 @@ Lane B's `## 2.0 part NN` sections go below this line, at the end of the file.
 - PEWTER MUSEUM 1F on a weekend after beating BROCK: Onix beside him.
 
 ### 2.1-36e (RYAN's rants, Bryan's own)
-- **2.2, unmarried men:** the fifth rant, after vacation jokes: 21 boxes, ends with the "twice divorced" heckle and "give it a rest for a decade". Every box was read in the emulator. An older save keeps its rant counter, so its rotation may shift by one (harmless).
-- After the first meeting RYAN's talks are "lock in", coffee and sushi, the stationary bike, vacation jokes, unmarried men (2.2), then back to "lock in". The five 36c rants are gone. **A save made before this part** keeps its rant counter, so it may start the rotation anywhere (harmless).
+- **2.2, unmarried men:** the fifth rant, after vacation jokes: 21 boxes, ends with the "twice divorced" heckle and "give it a rest for a decade". **2.2, showers:** the sixth rant, after unmarried men: 22 boxes, ends with "your enemy is the real world". Every box of both was read in the emulator. An older save keeps its rant counter, so its rotation may shift by one (harmless).
+- After the first meeting RYAN's talks are "lock in", coffee and sushi, the stationary bike, vacation jokes, unmarried men, showers (2.2), then back to "lock in". The five 36c rants are gone. **A save made before this part** keeps its rant counter, so it may start the rotation anywhere (harmless).
 - **Check the Mandarin** of all four against `hoenn-docs/2.1-ryan.md`, and whether the swear (tā māde) is okay for the game.
 
 ### 2.1-36f (moved spots)
@@ -789,7 +789,7 @@ Lane B's `## 2.0 part NN` sections go below this line, at the end of the file.
 
 ### 2.1-30 (RYAN; redone in 2.1-36c: Mandarin only, no LIBRARIAN)
 - Take the ferry to the BATTLE FRONTIER on each weekday (or change the day at a wall clock) and find RYAN in that day's lobby: SUN TOWER, MON FACTORY, TUE PIKE, WED ARENA, THU PALACE, FRI DOME, SAT PYRAMID. No other lobby has him, and THE LIBRARIAN is gone everywhere (TOWER tested).
-- First talk: his introduction. Then each talk is the next rant (since 2.1-36e: Bryan's three, see above), then back to the start. Each one opens with "Wǒ kěyǐ shuō yí jù ma?" and ends with "Hǎo, wǒ shuō wán le." (introduction and the first two rants tested).
+- First talk: his introduction. Then each talk is the next rant (since 2.1-36e: Bryan's three, see above), then back to the start. Each one opens with "Wǒ kěyǐ shuō yí jù ma?" and ends with "Zhè jiù shì Dào." ("Such is the Dao.", since Nov 30; it was "Hǎo, wǒ shuō wán le.") (introduction and the first two rants tested).
 - **Check the Mandarin** against `hoenn-docs/2.1-ryan.md` (hanzi, pinyin and English): wording, tones, and whether it sounds like him.
 - Read every pinyin line on your screen: the 14 new toned vowels (ā ǎ ē ě ī ǐ ō ǒ ū ǔ ǖ ǘ ǚ ǜ) next to the old ones (á à é è í ì ó ò ú ù).
 - MAY's call after meeting RYAN (BRENDAN saw you there and got a rant of his own).
