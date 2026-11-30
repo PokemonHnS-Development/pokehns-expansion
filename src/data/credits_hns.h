@@ -69,7 +69,7 @@ enum
 // Category headers
 
 static const u8 sCreditsText_EmptyString[]                     = _("");
-static const u8 sCreditsText_PkmnHnS[]                         = _("פוקימון HEART & SOUL");
+static const u8 sCreditsText_PkmnHnS[]                         = _("פוקימון הארט אנד סול");
 static const u8 sCreditsText_LeadDeveloper[]                   = _("מפתח מוביל");
 static const u8 sCreditsText_LilDill[]                         = _("LIL DILL");
 static const u8 sCreditsText_Assets[]                          = _("מקורות המשאבים");
