@@ -1,0 +1,9 @@
+# 0 BP at the vitamins clerk: the not-enough line ('אין לך מספיק נקודות קרב.').
+# Save: st_l6.sav (saves/r10/stores).
+start saves/st_l6.sav
+include _base.txt
+setbp 0
+visit MAP_BATTLE_FRONTIER_EXCHANGE_SERVICE_CORNER_HNS
+clerk 9 5 vn
+buywait vn_buy
+buy vn_b8 8 0 NO

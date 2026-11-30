@@ -1,0 +1,8 @@
+# The BP box with a balance of 999 at the Exchange Service Corner's vitamins clerk: right-aligned at
+# every length. Save: st_l6.sav (saves/r10/stores).
+start saves/st_l6.sav
+include _base.txt
+setbp 999
+visit MAP_BATTLE_FRONTIER_EXCHANGE_SERVICE_CORNER_HNS
+clerk 9 5 v999
+buywait v999_buy

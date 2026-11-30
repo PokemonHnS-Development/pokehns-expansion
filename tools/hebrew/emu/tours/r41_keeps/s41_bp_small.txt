@@ -1,0 +1,11 @@
+# The Exchange Service Corner's balls clerk with 7 BP: the BP box right-aligned with a short balance,
+# and a 1-BP purchase ('זה יעלה 1 נ”ק.'). Save: st_l6.sav (saves/r10/stores).
+start saves/st_l6.sav
+include _base.txt
+setbp 7
+visit MAP_BATTLE_FRONTIER_EXCHANGE_SERVICE_CORNER_HNS
+clerk 7 5 x01_hi
+buywait x01_buy
+buy x01_b0 0 0 YES
+press B
+chat x01_bye
