@@ -584,9 +584,9 @@ static const struct MenuAction MultichoiceList_ForcedStartMenu[] =
 
 static const struct MenuAction MultichoiceList_FrontierGamblerBet[] =
 {
-    {COMPOUND_STRING("5BP")},
-    {COMPOUND_STRING("10BP")},
-    {COMPOUND_STRING("15BP")},
+    {COMPOUND_STRING("5 נ”ק")},
+    {COMPOUND_STRING("10 נ”ק")},
+    {COMPOUND_STRING("15 נ”ק")},
     {gText_Exit},
 };
 
