@@ -229,6 +229,7 @@
   "FLAG_HIDE_BRINEYS_HOUSE_MR_BRINEY": "remapped: was 0 (no-op)",
   "FLAG_HIDE_BRINEYS_HOUSE_PEEKO": "remapped: was 0 (no-op)",
   "FLAG_HIDE_CAVE_OF_ORIGIN_B1F_WALLACE": "remapped: was 0 (no-op)",
+  "FLAG_HIDE_CELEBI": "kept 0x3f",
   "FLAG_HIDE_CERULEAN_GYM_TRAINERS": "kept 0xb7",
   "FLAG_HIDE_CHAMPIONS_ROOM_BIRCH": "remapped: was 0 (no-op)",
   "FLAG_HIDE_CHAMPIONS_ROOM_RIVAL": "remapped: was 0 (no-op)",
