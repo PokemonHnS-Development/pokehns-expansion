@@ -2163,6 +2163,12 @@ u8 CreateNPCTrainerPartyFromTrainer(struct Pokemon *party, const struct Trainer 
             u8 ev = GetCurrentTrainerEVs();
             for (i = 0; i < monsCount; i++)
             {
+#if IS_HNS
+                // Hoenn & Seek 2.1.1: the setting raises EVs but never lowers a trainer's own
+                // build (leaders, Elite Fours, elites, Red...: tools/hoenn/gen_trainer_builds.py).
+                HoennApplyTrainerEvSetting(&party[i], ev);
+                continue;
+#endif
                 SetMonData(&party[i], MON_DATA_HP_EV, &ev);
                 SetMonData(&party[i], MON_DATA_SPEED_EV, &ev);
                 if (GetMonData(&party[i], MON_DATA_ATK) > GetMonData(&party[i], MON_DATA_SPATK))

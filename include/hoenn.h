@@ -33,6 +33,8 @@ u32 HoennGymAceLevel(void);
 u32 HoennScaledAce(u32 ladder); // 2.1-02: HOENN_LADDER_* (constants/hoenn_events_2_1.h)
 #define HOENN_SCALED_WILD_GAP 8 // scripted wild battles: gym-ace level - 8 (60-70, 77 after Wallace)
 u8 HoennScaleTrainerMonLevel(const struct Trainer *trainer, u8 level);
+struct Pokemon;
+void HoennApplyTrainerEvSetting(struct Pokemon *mon, u8 ev); // 2.1.1
 void HoennSetupScaledWildBattle(void);
 u16 HoennGetStampCount(void);
 bool32 HoennIsPetalburgGymDoor(u8 metatileBehavior); // 1.1 fix: Petalburg Gym's room doors (src/hoenn_specials.c)
@@ -111,6 +113,9 @@ void HoennSilverStarterUpdate(void);
 u16 HoennSilverStarterSpecies(void);
 u16 HoennSilverStarterForScript(void); // specialvar
 extern const u8 HoennSeek_EventScript_SilverStarter[];
+// 2.1.1: every Pokémon object talks (src/hoenn_specials.c)
+extern const u8 HoennSeek_EventScript_OWMon[];
+const u8 *HoennMonTalkScript(u8 objectEventId, const u8 *script);
 // 2.1-12: the friend trainers (src/hoenn_friends.c)
 struct Trainer;
 bool32 HoennIsFriendTrainer(const struct Trainer *trainer);

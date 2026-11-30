@@ -144,8 +144,9 @@ def coverage(h, w, obj):
     """Bool array [h][w]: player tiles from which `obj` can be alive."""
     x, y = int(obj["x"]), int(obj["y"])
     rx, ry = int(obj.get("movement_range_x", 0) or 0), int(obj.get("movement_range_y", 0) or 0)
-    if not obj.get("movement_type", "").startswith(("MOVEMENT_TYPE_WANDER", "MOVEMENT_TYPE_WALK")):
-        rx = ry = 0
+    mt = obj.get("movement_type", "")
+    if not mt.startswith(("MOVEMENT_TYPE_WANDER", "MOVEMENT_TYPE_WALK")) or "IN_PLACE" in mt:
+        rx = ry = 0  # walking in place (2.1.1) stays on its tile
     c = np.zeros((h, w), dtype=bool)
     x0, x1 = max(0, x - rx - WIN_RIGHT), min(w - 1, x + rx + WIN_LEFT)
     y0, y1 = max(0, y - ry - WIN_DOWN), min(h - 1, y + ry + WIN_UP)

@@ -14,7 +14,6 @@ Maps checked: 877. Over budget: 59 (all recorded in `data/hoenn/screen_baseline.
 | LilycoveCity_ContestHall_hoenn | 19 ⚠ | 15 ⚠ | (17, 17) |
 | LittlerootTown_BrendansHouse_2F | 15 ⚠ | 15 ⚠ | (7, 1) |
 | LittlerootTown_MaysHouse_2F | 15 ⚠ | 15 ⚠ | (1, 1) |
-| SaffronCity_FightingDojoVIP_hns | 17 ⚠ | 15 ⚠ | (31, 11) |
 | SecretBase_BlueCave1 | 15 ⚠ | 15 ⚠ | (5, 1) |
 | SecretBase_BlueCave2 | 15 ⚠ | 15 ⚠ | (2, 1) |
 | SecretBase_BlueCave3 | 15 ⚠ | 15 ⚠ | (1, 1) |
@@ -42,11 +41,11 @@ Maps checked: 877. Over budget: 59 (all recorded in `data/hoenn/screen_baseline.
 | ContestHall_hns | 15 ⚠ | 14 ⚠ | (2, 0) |
 | MtChimney | 18 ⚠ | 6 | (21, 16) |
 | Route116 | 18 ⚠ | 5 | (28, 8) |
+| SaffronCity_FightingDojoVIP_hns | 16 ⚠ | 14 ⚠ | (31, 11) |
 | SecretBase_Tree3 | 14 ⚠ | 14 ⚠ | (1, 1) |
 | SecretBase_YellowCave2 | 14 ⚠ | 14 ⚠ | (1, 1) |
 | VermilionCity_hns | 18 ⚠ | 9 | (51, 7) |
 | SafariZoneGate_hns | 17 ⚠ | 12 ⚠ | (14, 14) |
-| SlowpokeWell_B1F_hns | 15 ⚠ | 13 ⚠ | (13, 7) |
 | TestMap1_hns | 13 | 13 ⚠ | (20, 9) |
 | BattleFrontier_BattlePyramidFloor_hns | 16 ⚠ | 1 | (0, 0) |
 | CliffEdgeCave_hns | 16 ⚠ | 10 ⚠ | (17, 21) |
@@ -54,6 +53,7 @@ Maps checked: 877. Over budget: 59 (all recorded in `data/hoenn/screen_baseline.
 | NewSinjoh_hns | 15 ⚠ | 12 ⚠ | (20, 23) |
 | Route123 | 16 ⚠ | 7 | (17, 9) |
 | SlateportCity | 16 ⚠ | 5 | (23, 28) |
+| SlowpokeWell_B1F_hns | 14 ⚠ | 12 ⚠ | (13, 7) |
 | VioletCity_hns | 16 ⚠ | 10 ⚠ | (38, 39) |
 | BurnedTower_B1F_hns | 13 | 11 ⚠ | (15, 6) |
 | CeladonCity_GameCorner_hns | 11 | 11 ⚠ | (9, 2) |
@@ -62,7 +62,7 @@ Maps checked: 877. Over budget: 59 (all recorded in `data/hoenn/screen_baseline.
 | LilycoveCity_ContestLobby_hoenn | 14 ⚠ | 11 ⚠ | (9, 1) |
 | Route117 | 15 ⚠ | 6 | (41, 7) |
 | TrainerHill_Courtyard_hns | 15 ⚠ | 8 | (21, 21) |
-| EcruteakCity_hns | 13 | 10 ⚠ | (43, 31) |
+| EcruteakCity_hns | 13 | 10 ⚠ | (26, 45) |
 | LilycoveCity_ContestLobby_hns | 14 ⚠ | 10 ⚠ | (16, 2) |
 | Route19_hns | 14 ⚠ | 4 | (7, 11) |
 | RuinsOfAlph_Outside_hns | 14 ⚠ | 6 | (23, 23) |
@@ -91,4 +91,4 @@ Maps checked: 877. Over budget: 59 (all recorded in `data/hoenn/screen_baseline.
 | Route15_hns | 9 | 9 | (38, 5) |
 | UnionRoom_hns | 9 | 9 | (2, 2) |
 | Route39_hns | 13 | 8 | (21, 24) |
-| WhirlIslands_B1F_hns | 13 | 8 | (19, 57) |
+| MauvilleCity | 12 | 8 | (13, 7) |

@@ -448,6 +448,9 @@ static const u8 *GetInteractedObjectEventScript(struct MapPosition *position, u8
         script = GetObjectEventScriptPointerByObjectEventId(objectEventId);
 
     script = GetRamScript(gSpecialVar_LastTalked, script);
+#if IS_HNS
+    script = HoennMonTalkScript(objectEventId, script); // Hoenn & Seek 2.1.1: Pokémon say their name
+#endif
     return script;
 }
 
