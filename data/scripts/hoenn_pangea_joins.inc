@@ -64,3 +64,73 @@ PangeaJoin_Pangea_Forest_hoenn_38_59::
 	warp MAP_PANGEA_EDGE_HOENN, 29, 1
 	waitstate
 	end
+
+PangeaJoin_Pangea_Edge_hoenn_63_26::
+	warp MAP_PANGEA_RIVERLANDS_HOENN, 1, 24
+	waitstate
+	end
+
+PangeaJoin_Pangea_Edge_hoenn_63_27::
+	warp MAP_PANGEA_RIVERLANDS_HOENN, 1, 25
+	waitstate
+	end
+
+PangeaJoin_Pangea_Edge_hoenn_63_28::
+	warp MAP_PANGEA_RIVERLANDS_HOENN, 1, 26
+	waitstate
+	end
+
+PangeaJoin_Pangea_Edge_hoenn_63_29::
+	warp MAP_PANGEA_RIVERLANDS_HOENN, 1, 27
+	waitstate
+	end
+
+PangeaJoin_Pangea_Edge_hoenn_63_30::
+	warp MAP_PANGEA_RIVERLANDS_HOENN, 1, 28
+	waitstate
+	end
+
+PangeaJoin_Pangea_Edge_hoenn_63_31::
+	warp MAP_PANGEA_RIVERLANDS_HOENN, 1, 29
+	waitstate
+	end
+
+PangeaJoin_Pangea_Edge_hoenn_63_32::
+	warp MAP_PANGEA_RIVERLANDS_HOENN, 1, 30
+	waitstate
+	end
+
+PangeaJoin_Pangea_Riverlands_hoenn_0_24::
+	warp MAP_PANGEA_EDGE_HOENN, 62, 26
+	waitstate
+	end
+
+PangeaJoin_Pangea_Riverlands_hoenn_0_25::
+	warp MAP_PANGEA_EDGE_HOENN, 62, 27
+	waitstate
+	end
+
+PangeaJoin_Pangea_Riverlands_hoenn_0_26::
+	warp MAP_PANGEA_EDGE_HOENN, 62, 28
+	waitstate
+	end
+
+PangeaJoin_Pangea_Riverlands_hoenn_0_27::
+	warp MAP_PANGEA_EDGE_HOENN, 62, 29
+	waitstate
+	end
+
+PangeaJoin_Pangea_Riverlands_hoenn_0_28::
+	warp MAP_PANGEA_EDGE_HOENN, 62, 30
+	waitstate
+	end
+
+PangeaJoin_Pangea_Riverlands_hoenn_0_29::
+	warp MAP_PANGEA_EDGE_HOENN, 62, 31
+	waitstate
+	end
+
+PangeaJoin_Pangea_Riverlands_hoenn_0_30::
+	warp MAP_PANGEA_EDGE_HOENN, 62, 32
+	waitstate
+	end

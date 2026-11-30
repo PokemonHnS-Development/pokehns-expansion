@@ -20,6 +20,10 @@ blocks copied (metatile, collision and elevation) from the map's "source" layout
 A map may name a "base": a .bin of exactly width x height blocks (a 2.2 biome mockup,
 data/hoenn/pangea/mockups/<biome>.bin) that fills every cell before the ops run, so the
 ops only hand-finish it (2.2-12).
+After the ops, a map's "elevations" ([{"from": 4, "to": 3}, ...]) move every block at one
+elevation to another, and "clear_collision" ([[x, y], ...]) clears collision on cells, as
+in patches (2.2-18: the mockup painter copies whatever elevation its most-voted block had,
+so RIVERLANDS came out with stray elevation-4 grass the player couldn't step onto).
 Any op or legend entry may take "src": LAYOUT_X to copy from another layout with the same
 primary tileset; its blocks must be primary metatiles, or that layout must also share the
 secondary tileset (checked).
@@ -123,6 +127,10 @@ def build(name, m, lays):
                 out[(y0 + j) * w + x0 + i] = g(sx + i % pw, sy + j % ph)
     missing = [(i % w, i // w) for i, b in enumerate(out) if b is None]
     assert not missing, (name, "unpainted cells", missing[:8])
+    for e in m.get("elevations", []):  # {"from": 4, "to": 3}: every block at one elevation moved to another (2.2-18)
+        out = [(b & 0x0FFF) | (e["to"] << 12) if b >> 12 == e["from"] else b for b in out]
+    for x, y in m.get("clear_collision", []):  # as in patches (2.2-18)
+        out[y * w + x] &= ~COLLISION
     write_blocks(lay, out)
     if isinstance(m["border"], dict):  # {"blocks": [TL, TR, BL, BR]} as hex block values (2.2-13)
         border = [int(v, 16) for v in m["border"]["blocks"]]

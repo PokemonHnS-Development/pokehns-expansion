@@ -16457,6 +16457,18 @@
       "layout_version": "hns"
     },
     {
+      "id": "LAYOUT_PANGEA_RIVERLANDS_HOENN",
+      "name": "Pangea_Riverlands_hoenn_Layout",
+      "width": 64,
+      "height": 56,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_Fortree",
+      "border_filepath": "data/layouts/Pangea_Riverlands_hoenn/border.bin",
+      "blockdata_filepath": "data/layouts/Pangea_Riverlands_hoenn/map.bin",
+      "game_version": "hns",
+      "layout_version": "emerald"
+    },
+    {
       "id": "LAYOUT_CELADON_CITY_FLORISTS_HOUSE_HOENN",
       "name": "CeladonCity_FloristsHouse_hoenn_Layout",
       "width": 13,

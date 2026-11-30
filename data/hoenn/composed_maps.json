@@ -638,7 +638,23 @@
     {"_": "... and bottom", "cells": [[15, 12], [44, 44]], "from": [28, 20]},
     {"_": "a tree whose bottom-left was a trunk piece", "cells": [[18, 27]], "from": [35, 19]}
    ]
+  },
+  "Pangea_Riverlands_hoenn": {
+   "_": "2.2-18: RIVERLANDS, Pangea's jungle river east of THE EDGE. The base is the 2.2-05 mockup (riverlands.json, painted from Route 119); the ops hand-finish it.",
+   "source": "LAYOUT_ROUTE119",
+   "layout": "LAYOUT_PANGEA_RIVERLANDS_HOENN",
+   "base": "data/hoenn/pangea/mockups/riverlands.bin",
+   "border": "source",
+   "ops": [
+    {"_": "the sand path ends on a small beach into the river (Route 119's beach pieces), not a chipped notch", "cells": [[17, 46]], "from": [14, 104]},
+    {"cells": [[16, 47]], "from": [10, 106]},
+    {"cells": [[17, 47]], "from": [14, 106]},
+    {"cells": [[17, 48]], "from": [16, 107]}
+   ],
+   "elevations": [{"_": "the painter took Route 119's elevation-4 grass (by its bridges) for some meadow cells, and the bluff's top; all of it is ground level here", "from": 4, "to": 3}],
+   "clear_collision": [[30, 7]]
   }
+
  },
  "patches": [
   {"_": "Route 46: clear the tree between the big tall-grass patch and the pocket below the cave (a cut tree stands at (20,33))", "layout": "LAYOUT_ROUTE46_HNS", "cells": [[20, 33], [21, 33], [20, 34], [21, 34]], "from": [22, 34]},

@@ -3,14 +3,14 @@
   "name": "Pangea_Edge_hoenn",
   "layout": "LAYOUT_PANGEA_EDGE_HOENN",
   "music": "MUS_HG_ROUTE42",
-  "region_map_section": "MAPSEC_ILEX_FOREST",
+  "region_map_section": "MAPSEC_PANGEA_EDGE",
   "requires_flash": false,
   "weather": "WEATHER_NONE",
   "map_type": "MAP_TYPE_ROUTE",
   "allow_cycling": true,
   "allow_escaping": false,
   "allow_running": true,
-  "show_map_name": false,
+  "show_map_name": true,
   "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
   "connections": null,
   "game_version": "hns",
@@ -61,6 +61,69 @@
       "var": "VAR_TEMP_0",
       "var_value": "0",
       "script": "PangeaJoin_Pangea_Edge_hoenn_29_0"
+    },
+    {
+      "type": "trigger",
+      "x": 63,
+      "y": 26,
+      "elevation": 0,
+      "var": "VAR_TEMP_0",
+      "var_value": "0",
+      "script": "PangeaJoin_Pangea_Edge_hoenn_63_26"
+    },
+    {
+      "type": "trigger",
+      "x": 63,
+      "y": 27,
+      "elevation": 0,
+      "var": "VAR_TEMP_0",
+      "var_value": "0",
+      "script": "PangeaJoin_Pangea_Edge_hoenn_63_27"
+    },
+    {
+      "type": "trigger",
+      "x": 63,
+      "y": 28,
+      "elevation": 0,
+      "var": "VAR_TEMP_0",
+      "var_value": "0",
+      "script": "PangeaJoin_Pangea_Edge_hoenn_63_28"
+    },
+    {
+      "type": "trigger",
+      "x": 63,
+      "y": 29,
+      "elevation": 0,
+      "var": "VAR_TEMP_0",
+      "var_value": "0",
+      "script": "PangeaJoin_Pangea_Edge_hoenn_63_29"
+    },
+    {
+      "type": "trigger",
+      "x": 63,
+      "y": 30,
+      "elevation": 0,
+      "var": "VAR_TEMP_0",
+      "var_value": "0",
+      "script": "PangeaJoin_Pangea_Edge_hoenn_63_30"
+    },
+    {
+      "type": "trigger",
+      "x": 63,
+      "y": 31,
+      "elevation": 0,
+      "var": "VAR_TEMP_0",
+      "var_value": "0",
+      "script": "PangeaJoin_Pangea_Edge_hoenn_63_31"
+    },
+    {
+      "type": "trigger",
+      "x": 63,
+      "y": 32,
+      "elevation": 0,
+      "var": "VAR_TEMP_0",
+      "var_value": "0",
+      "script": "PangeaJoin_Pangea_Edge_hoenn_63_32"
     }
   ],
   "bg_events": []
