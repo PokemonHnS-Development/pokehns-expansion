@@ -45,7 +45,7 @@ GoldenrodDeptStore_Text_4FBugCatcher:
 
 GoldenrodDeptStore_Text_4FGameboyKid:
     .string "היו שמועות שחלק מהפוקימונים\n"
-    .string "מתפתחים רק בהחלפה בכבל קישור.\p"
+    .string "מתפתחים רק בהחלפה בכבל קישור משחק.\p"
     .string "פפף…\p"
     .string "איזה מידע שגוי.\p"
     .string "אני מכיר כמה מהפוקימונים האלה:\n"
