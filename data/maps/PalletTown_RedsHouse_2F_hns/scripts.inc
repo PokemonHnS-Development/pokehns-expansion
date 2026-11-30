@@ -10,7 +10,7 @@ PalletTown_RedsHouse_2F_EventScript_PC::
 	end
 
 RedsHouse_Text_NES:
-	.string "{PLAYER} שיחק בקונסולה.\p"
+	.string "{PLAYER} שיחק עם הקונסולה.\p"
 	.string "כדאי לזוז - אין זמן לבזבז!$"
 
 RedsHouse_Text_PC:
