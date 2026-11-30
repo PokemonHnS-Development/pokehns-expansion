@@ -2653,6 +2653,47 @@ static const u8 *const sScrollableMultichoiceOptions[][MAX_SCROLL_MULTI_LENGTH] 
         gText_ExchangeService,
         gText_Exit
     },
+#if TEXT_RTL
+    // The price column starts 7 px nearer the move names than in English, so a price with its
+    // Hebrew unit keeps the list at English's 14 tiles, clear of the move description box.
+    [SCROLL_MULTI_BF_MOVE_TUTOR_1] =
+    {
+        COMPOUND_STRING("SOFTBOILED{CLEAR_TO 0x47}16BP"),
+        COMPOUND_STRING("SEISMIC TOSS{CLEAR_TO 0x47}24BP"),
+        COMPOUND_STRING("DREAM EATER{CLEAR_TO 0x47}24BP"),
+        COMPOUND_STRING("MEGA PUNCH{CLEAR_TO 0x47}24BP"),
+        COMPOUND_STRING("MEGA KICK{CLEAR_TO 0x47}48BP"),
+        COMPOUND_STRING("BODY SLAM{CLEAR_TO 0x47}48BP"),
+        COMPOUND_STRING("ROCK SLIDE{CLEAR_TO 0x47}48BP"),
+        COMPOUND_STRING("COUNTER{CLEAR_TO 0x47}48BP"),
+        COMPOUND_STRING("THUNDER WAVE{CLEAR_TO 0x47}48BP"),
+        COMPOUND_STRING("SWORDS DANCE{CLEAR_TO 0x47}48BP"),
+        gText_Exit
+    },
+    [SCROLL_MULTI_BF_MOVE_TUTOR_2] =
+    {
+        COMPOUND_STRING("DEFENSE CURL{CLEAR_TO 0x47}16BP"),
+        COMPOUND_STRING("SNORE{CLEAR_TO 0x47}24BP"),
+        COMPOUND_STRING("MUD-SLAP{CLEAR_TO 0x47}24BP"),
+        COMPOUND_STRING("SWIFT{CLEAR_TO 0x47}24BP"),
+        COMPOUND_STRING("ICY WIND{CLEAR_TO 0x47}24BP"),
+        COMPOUND_STRING("ENDURE{CLEAR_TO 0x47}48BP"),
+        COMPOUND_STRING("PSYCH UP{CLEAR_TO 0x47}48BP"),
+        COMPOUND_STRING("ICE PUNCH{CLEAR_TO 0x47}48BP"),
+        COMPOUND_STRING("THUNDERPUNCH{CLEAR_TO 0x47}48BP"),
+        COMPOUND_STRING("FIRE PUNCH{CLEAR_TO 0x47}48BP"),
+        gText_Exit
+    },
+#if IS_HNS
+        [SCROLL_MULTI_BF_MOVE_TUTOR_3] =
+    {
+        COMPOUND_STRING("FRENZY PLANT{CLEAR_TO 0x47}64BP"),
+        COMPOUND_STRING("BLAST BURN{CLEAR_TO 0x47}64BP"),
+        COMPOUND_STRING("HYDRO CANNON{CLEAR_TO 0x47}64BP"),
+        gText_Exit
+    },
+#endif
+#else
     [SCROLL_MULTI_BF_MOVE_TUTOR_1] =
     {
         COMPOUND_STRING("ביצה רכה{CLEAR_TO 0x4E}16BP"),
@@ -2689,6 +2730,7 @@ static const u8 *const sScrollableMultichoiceOptions[][MAX_SCROLL_MULTI_LENGTH] 
         COMPOUND_STRING("תותח מים{CLEAR_TO 0x4E}64BP"),
         gText_Exit
     },
+#endif
 #endif
     [SCROLL_MULTI_SS_TIDAL_DESTINATION] =
     {
