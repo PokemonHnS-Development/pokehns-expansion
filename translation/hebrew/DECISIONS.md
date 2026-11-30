@@ -6,9 +6,9 @@ Each entry is one open question from the review of the first release candidate: 
 |---|---|---|---|
 | [K1](#k1) | Battle text after את: the wild/opposing suffix is indefinite (טירניטר פראי), so lines such as Intimidate read … | C. Make all four suffix strings definite (" הפראי"/" היריב") and the l… | changed |
 | [K2](#k2) | The trainer ID label is the Latin glyph pair {ID}{NO} (IDNo) on the summary and trainer card, a style decision… | B. Hebrew short form "מס' " | changed |
-| [K3](#k3) | POKéGEAR is written in Latin letters in dialogue and menus, consistently; the glossary has no Hebrew form. | B. פוקיגיר everywhere text is drawn | changed |
+| [K3](#k3) | POKéGEAR is written in Latin letters in dialogue and menus, consistently; the glossary has no Hebrew form. | B. פוקיגיר everywhere text is drawn | changed; its header-art keep superseded by [Q189](#q189) |
 | [K4](#k4) | Naming screen: switching to the Hebrew page keeps the cursor column, so the cursor does not start on א. | A. Mirror the column when the swap crosses between the RTL page and an… | changed |
-| [K5](#k5) | Cosmetic: the fainted tag fills its pill edge to edge; the descender of ק in a summary nickname touches the fr… | B. Fix each at its source, under TEXT_RTL or in Hebrew assets | changed |
+| [K5](#k5) | Cosmetic: the fainted tag fills its pill edge to edge; the descender of ק in a summary nickname touches the fr… | B. Fix each at its source, under TEXT_RTL or in Hebrew assets | changed; its item (3) superseded by [Q186](#q186) |
 | [K6](#k6) | Berry names come from the FireRed fork and mix the words גרגר, פרי, פירות and תות, as FireRed does; CHESTO is … | B. Unify to פרי / פירות, and fix the CHESTO and IAPAPA stems | changed |
 | [Q2](#q2) | STRUGGLE in prose is written without quotation marks ('להשתמש במאבק'), following B30_01. | (a) Bare in dialogue, as now. Write the rule into STYLE.md §3, scoped … | changed |
 | [Q5](#q5) | Brandon's nickname 'the chief' is rendered as 'הבוס', used the same way in both the attendant's and Brandon's … | (a) Keep 'הבוס' | no change |
@@ -80,7 +80,7 @@ Each entry is one open question from the review of the first release candidate: 
 | [Q138](#q138) | The brief says a ROM nobody has played by hand is not committed, but 0.1, 0.2 and every 1.0 update were committed with hand play declared as not tested. | B. Publish to the private builds repository, with hand play always declared in the release notes | no change |
 | [Q139](#q139) | Psychic is פסיכי in the type, the PSYCHIC and PSYCHO names, the items and the prose; FireRed now writes על-חושי. | A. The על-חושי family everywhere (owner's decision); names too wide for their lists are shortened, and PSYCHIC SURGE and SEED take the noun על-חוש as their siblings do; the plates redrawn in narrower glyphs | changed; its noun על-חוש superseded by [Q185](#q185) |
 | [Q140](#q140) | Which naming and wording conventions of the owner's FireRed translation (PR #2) should H&S follow? | B. Follow them; keep H&S's form only where an H&S limit or a FireRed slip stands in the way, each keep listed | changed; its הנתון superseded by [Q160](#q160) |
-| [Q141](#q141) | Hoenn names left in Latin inside Hebrew strings until a Hoenn-names pass (Q106), MR. STONE in the H&S PokéGear contact data, and the Latin left after them | C. Rows for every Hoenn name a Hebrew string uses, FireRed's form first, a common word translated (MT. PYRE הר המוקד); the cartridge titles in Hebrew letters (רובי, ספיר, אמרלד), rows for the e-Reader and Ash-Greninja, GLACIA גלסיה | changed |
+| [Q141](#q141) | Hoenn names left in Latin inside Hebrew strings until a Hoenn-names pass (Q106), MR. STONE in the H&S PokéGear contact data, and the Latin left after them | C. Rows for every Hoenn name a Hebrew string uses, FireRed's form first, a common word translated (MT. PYRE הר המוקד); the cartridge titles in Hebrew letters (רובי, ספיר, אמרלד), rows for the e-Reader and Ash-Greninja, GLACIA גלסיה | changed; its GB and game-title keeps superseded by [Q188](#q188) |
 | [Q142](#q142) | The contest APPEAL is רושם on the hearts' label, in the judge's results and from the MC, but הופעה in the turn lines, the move descriptions and the Easy Chat word; one English sentence was translated both ways. | A. הופעה everywhere the game names the contest appeal | changed |
 | [Q143](#q143) | The Kanto radio upgrade is שדרוג רדיו in the Lavender hint, כרטיס ההרחבה in the gift line and שדרוג כרטיס הרחבה from the music director. | A. The gift line as its English, שדרוג הרדיו; the music director keeps his EXPN CARD, כרטיס הרחבה | changed |
 | [Q144](#q144) | A count from a placeholder reads '1 פוקימונים' at 1: Elm's Pokédex rating, the field healing line ('ב-1 נקודות') and Steven's plate count. | A. A label and a colon, or a sentence the count does not govern | changed |
@@ -114,8 +114,8 @@ Each entry is one open question from the review of the first release candidate: 
 | [Q172](#q172) | Two early lines translate an English idiom word for word: a watched pot, a good Samaritan. | A. Plain Hebrew: 'כשמסתכלים על השעון, הזמן לא זז', 'צדיק' | changed |
 | [Q173](#q173) | The owner: what are עקידה and פעמן, is there a better name? And FLUFFY's פרוותי is fine too. | BIND לפיתה, METRONOME מטרונום (move and item), FLUFFY back to פרוותי | changed |
 | [Q174](#q174) | The owner: when B turns down a new move, the game does not ask 'לוותר על הלמידה?' with yes and no. English Heart & Soul does not ask either (P_ASK_MOVE_CONFIRMATION is FALSE). | A. The box in the Hebrew build only (the option follows TEXT_RTL), and every prompt says 'לוותר על לימוד {move}' | changed |
-| [Q175](#q175) | The Berry Tag prints the size as '2.0cm' in Latin letters with the default metric units; the imperial line reads אינץ'. | A. ס”מ under TEXT_RTL, as the imperial line (an engine commit picked onto he/renderer, and a text commit) | changed |
-| [Q176](#q176) | English words drawn into art players see: town signs, the title's PRESS START, the Game Corner, the minigames, the trade menu's Lv., the Pokérus tag. | A. Draw them in the game's own Hebrew words; keep the logos, the hardware logo, A-Z, VU, the boot splash names, the Frontier Pass tab and the version label | changed |
+| [Q175](#q175) | The Berry Tag prints the size as '2.0cm' in Latin letters with the default metric units; the imperial line reads אינץ'. | A. ס”מ under TEXT_RTL, as the imperial line (an engine commit picked onto he/renderer, and a text commit) | changed; its Pokédex note superseded by [Q186](#q186) |
+| [Q176](#q176) | English words drawn into art players see: town signs, the title's PRESS START, the Game Corner, the minigames, the trade menu's Lv., the Pokérus tag. | A. Draw them in the game's own Hebrew words; keep the logos, the hardware logo, A-Z, VU, the boot splash names, the Frontier Pass tab and the version label | changed; its PokéGear header and POWERED BY keeps superseded by [Q189](#q189) |
 | [Q177](#q177) | The ability names Q165 left for the owner: which still read wrong after היכולת or in the Ability Capsule's line? | A. NO GUARD חוסר הגנה, DOWNLOAD הורדת מידע; the adjective phrases, GUARD and VEIL families, CLOUD NINE and the rest kept | changed |
 | [Q178](#q178) | RETURN חזרה and DOUBLE TEAM רואה כפול read as 'used back' and 'used sees-double' after ב. | A. החזרת טובה and כפילים, each kept apart from FireRed with its reason | changed |
 | [Q179](#q179) | Battle lines in written register (נתוניו, השיב, לקדמותם) and the stats word in the Pokédex line after a catch. | A. 'הנתונים של X', 'חזרו לרגיל', 'המידע על X נוסף'; no line break English lacks | changed |
@@ -125,6 +125,11 @@ Each entry is one open question from the review of the first release candidate: 
 | [Q183](#q183) | The gym sign read ןוכא, the Jump banners' final nun read as a 1, and the sign glows lit English letters over the Hebrew signs at night. | A. A box mem, the dash pixel, the banners' metrics, the glows redrawn from the Hebrew signs; the other art folders keep their art | changed |
 | [Q184](#q184) | After a RetroArch save state the game came back on a white screen of lists that read as scrambled: the battle debug menu, laid out in English order. | A. Mirror the debug menu's screen in the Hebrew build; the menu stays on, as in English | changed |
 | [Q185](#q185) | The owner: 'לא קרן על-חוש אלא קרן על-חושית'. Nine Psychic names used the noun על-חוש (PSYBEAM, PSYWAVE, PSYCHO SHIFT, PSYSTRIKE, PSYSHIELD BASH, PSYBLADE, PSYCHIC SURGE, PSYCHIC SEED, PSYCHIC TERA SHARD). | A. The adjective agreeing with the head noun in all nine: קרן על-חושית, גל על-חושי, הסטה על-חושית, מכה על-חושית, חבטה על-חושית, להב על-חושי, נחשול על-חושי, זרע על-חושי, שבר טרה על-חושי (owner's decision) | changed |
+| [Q186](#q186) | The Pokédex printed its height and weight units in Latin (0.5 m, 7.9 kg, 518.1 lbs; unknown ???.? m). | A. מ', ק”ג, ליב' after the number, which ends next to its label so the decimal points line up as in English; the unknown values the same way; one-digit feet aligned (owner's decision) | changed |
+| [Q187](#q187) | The owner: Battle Points printed as Latin BP (prices, balances, the BP marts' label) and the challenge menu's multipliers x1.0, x1.5, x5, x50!. | A. נ”ק after the number with a space (נקודות קרב where no number is attached), the tutor price column and the marts' balance under TEXT_RTL, the label redrawn; פי N with '.0' dropped (owner's decision) | changed |
+| [Q188](#q188) | The owner: translate what was kept in English: the GB PLAYER, the GBA Game Link cable, the GBA kid, the NES and the game's own name in dialogue and menus; the credits staff names offered and kept. | A. Hebrew for all of them, FireRed's term where it has one | changed |
+| [Q189](#q189) | The owner: the words still drawn in English in pictures players see, the PokéGear title and footer 'POKéMON GEAR', the boot screen's 'POWERED BY' and the summary SKILLS tabs '[R] IVS' / '[L] EVS'. | A. פוקיגיר in the title bar and its footer, מבוסס על at boot, the tabs as IV and EV (owner's decision) | changed |
+| [Q190](#q190) | The credits print the 39 Game Freak and Nintendo staff names in Latin; FireRed writes its staff names in Hebrew letters. | A. Keep them as written (the owner's keep) | no change |
 
 ## K1
 
@@ -222,6 +227,8 @@ The risk is minimal: 5 string literals and no code, label, flag or script change
 
 ## K3
 
+*Superseded in part by [Q189](#q189):* the owner decided that the PokéGear's title bar and its footer are drawn as פוקיגיר; the POKéDEX logo stays. The analysis below is kept as it was.
+
 **Question.** POKéGEAR is written in Latin letters in dialogue and menus, consistently; the glossary has no Hebrew form.
 
 *Source:* TESTING.md known issue
@@ -258,6 +265,8 @@ The risk is minimal: 5 string literals and no code, label, flag or script change
 **Chosen:** A. It is the mirror image of the stock rule: column n means the n-th key from the reading start on every page. A full cycle returns to א, and the change is small and confined to TEXT_RTL.
 
 ## K5
+
+*Item (3) superseded by [Q186](#q186):* the unknown measures are no longer written unit-first; they read ???.? מ' and end where a measured number ends. The analysis below is kept as it was.
 
 **Question.** Cosmetic: the fainted tag fills its pill edge to edge; the descender of ק in a summary nickname touches the frame; the unknown height and weight placeholders show the unit before the question marks; the Pokédex list stat panel keeps the English left-to-right layout (the labels are Hebrew).
 
@@ -1956,6 +1965,8 @@ Not copied, because they belong to FireRed's renderer, not to its naming: digits
 
 ## Q141
 
+*Superseded in part by [Q188](#q188):* the owner decided that GB (the GB PLAYER, נגן גיים בוי) and the game's own title (הארט אנד סול) are Hebrew; the other keeps below stand. The analysis below is kept as it was.
+
 **Question.** Q106 left the Hoenn names in Latin inside Hebrew strings "until a Hoenn-names pass is decided": PETALBURG, RUSTBORO, DEWFORD, SLATEPORT, the Hoenn gym leaders and the rest. HANDOFF section 8.1 left the name of the H&S PokéGear contact MR. STONE (`src/pokenav_match_call_data.c:193`) in Latin, behind the `KEPT_LATIN` reason "Emerald PokéNav contacts". drift printed 127 `w LATIN` lines. Should the Hoenn names get glossary rows and Hebrew text, and in which forms? And the Latin left after them: the cartridge titles Ruby, Sapphire and Emerald, the e-Reader and Ash-Greninja?
 
 *Source:* Q106 option C and HANDOFF section 8.1. The owner delegated the decision to the project; the plan was reviewed adversarially before it was applied, and the review changed one name (MT. PYRE). The first pass left five questions open for the owner; the owner delegated them as well, and they were decided by the project, with FireRed's convention as the default (Q140).
@@ -2873,6 +2884,8 @@ Seen on screen on the clip ROM beside rc30 and English, with no clip record: the
 
 ## Q175
 
+*Superseded in part by [Q186](#q186):* the Pokédex units are Hebrew too (מ', ק”ג, ליב'). The analysis below is kept as it was.
+
 **Question.** The Berry Tag prints the size as '2.0cm', in Latin letters, with the default metric units, while the same line's imperial branch reads אינץ'.
 
 *Source:* round 37's search for English still on screen (the live string capture and the static trace both found it).
@@ -2894,6 +2907,8 @@ Seen on screen on the clip ROM beside rc30 and English, with no clip record: the
 *Changed:* `src/berry_tag_screen.c` (engine and text)
 
 ## Q176
+
+*Superseded in part by [Q189](#q189):* the owner decided that the PokéGear header and the boot screen's POWERED BY are drawn in Hebrew (פוקיגיר, מבוסס על); the other keeps below stand. The analysis below is kept as it was.
 
 **Question.** Round 37's search found English words drawn into art that players see: on town buildings, in the Game Corner, on the title screen, in the minigames, on the trade menu and on the summary screen's Pokérus tag. Which are drawn in Hebrew, and which stay?
 
@@ -3205,6 +3220,170 @@ Not seen: the contest list and PSYCHIC SEED in PC storage's held-item field (wid
 *Changed:* `src/data/moves_info.h`, `src/data/abilities.h`, `src/data/items.h`, `src/data/easy_chat/easy_chat_words_by_letter_rtl.h`, `tools/hebrew/data/namecheck_allow.json`, `tools/hebrew/audit.py`, `tools/hebrew/data/budgets.json`, `tools/hebrew/glossary_widths.py`, `tools/hebrew/tests/test_audit.py`
 
 *Glossary:* `MOVE_PSYBEAM`, `MOVE_PSYWAVE`, `MOVE_PSYCHO_SHIFT`, `MOVE_PSYSTRIKE`, `MOVE_PSYSHIELD_BASH`, `MOVE_PSYBLADE`, `ABILITY_PSYCHIC_SURGE`, `ITEM_PSYCHIC_SEED`, `ITEM_PSYCHIC_TERA_SHARD` (and their plurals); notes of `MOVE_PSYSHOCK`, `MOVE_DOUBLE_IRON_BASH`, `MOVE_POWER_SHIFT`, `MOVE_ESPER_WING`
+
+## Q186
+
+**Question.** The Pokédex INFO page printed its height and weight units in Latin letters ('גובה 0.5 m', 'משק' 7.9 kg', and with the imperial option 'משק' 518.1 lbs'), and an unknown species '???.? m' and '???.? kg'. The owner asked for these in Hebrew. Which words, and where do the number and the unit stand in the mirrored box?
+
+*Source:* the owner, round 41 (the Pokédex height and weight units and the unknown-value placeholders, among the words kept in English so far); round 40's search for English still on screen.
+
+**Analysis.**
+- Sites. The known values are built from `CHAR_` bytes in `src/pokedex.c` (`ConvertMonHeightToMetricString`, `ConvertMonWeightToMetricString`, `ConvertMonWeightToImperialString`, through `ConvertMeasurementToMetricString` or its imperial twin); the unknown values are `gText_UnkHeightMetric`, `gText_UnkWeight` and `gText_UnkWeightMetric` (`src/strings.c`); `gText_UnkHeight` and the imperial height use only the marks ' and ”. `PrintMonMeasurements` prints them for the HGSS Pokédex, the only one H&S builds (`POKEDEX_PLUS_HGSS`), on the INFO page of every entry and on the page after a first catch. No other screen prints these units: the size page, the area page and the search's order words have none. `pokemon_size_record.c` shares the height builder, but its specials are called only from FRLG and Emerald maps that the H&S build leaves out. The unused `gText_EmptyWeight` held 'lbs.' in the ROM; it takes ליב' too, so no Latin unit is left.
+- Words. מ' and ק”ג, as FireRed's Pokédex (`gText_Meters`, and `gText_Lbs`, which labels its weight in kilograms); ליב' for pounds, the option text's word (בליברות, `src/option_menu.c`). פאונד does not fit: '2094.4 פאונד' is 64 px where the box has 57. The imperial height keeps ' and ”: they are the marks for feet and inches, not Latin letters, and Hebrew writes 21'04” so.
+- Layout. English pads a short number with spacers on its left, so on every page the number ends at x 205 and the unit starts at x 210, and an unknown '???.?' fills the same places (all 482 list entries, metric and imperial, measured on the English ROM). Mirrored, the spacers came first and stood between the label and the number, and the unknown strings had no spacers: 1.0 ended '0.5 m' at x 195, '14.5 m' at x 201, '950.0 kg' and every unknown value at x 207, so the decimal points did not line up. The Hebrew build drops the leading spacers: every number ends next to its label, at x 207 on all 482 pages (206 when it ends in 1, whose ink is a column narrower), so the decimal points line up as in English, and its unit follows after a space ('0.5 מ'', '950.0 ק”ג'). The unknowns are written with their question marks reversed ('?.??? מ''), so they read ???.? and end at the same x. A gap one spacer wider would put '2094.4 ליב'' (55 px) on the box's red edge.
+- One-digit feet cleared to 18 px and two-digit feet to 12; English draws the inch mark last, so its marks line up. Mirrored, the inch mark is drawn first, at that point, so 0'08” stood 6 px left of 47'07” and of the unknown ??'??” (461 of 482 pages in 1.0). Under `TEXT_RTL` one-digit feet clear to 12 too: the inch mark ends at x 195 on all 482 pages.
+- Widths (`textwidth.py`, FONT_NORMAL): מ' 10, ק”ג 17, ליב' 19 px (m 6, kg 12, lbs 16); the widest values '950.0 ק”ג' and '?.??? ק”ג' 47 px, '2094.4 ליב'' and '?.???? ליב'' 55 px. The value is printed at logical x 31 in window 0, mirrored around 240, so it ends at x 209; the box is white from x 152 to 236 and the labels start at x 211 (משק') and 212 (גובה): 57 px. On screen the widest metric value starts at x 162 and the widest imperial one at x 154, 3 to 5 blank columns from the label, as 1.0's three-digit weights already were. The longest string is 11 bytes of the 16 the builders allocate; a static assert holds each unit to what is left.
+- The unit strings are new `_()` strings under `TEXT_RTL` in `src/pokedex.c`, an engine commit with the English letters in them, picked onto `he/renderer`; the Hebrew is a text commit. Until the pick is there, `drift.py` reports `STRUCTURE` for `src/pokedex.c`.
+
+| Option | How | Risk |
+|---|---|---|
+| A. Hebrew units after the number, the number ending next to its label, the unknowns reversed to match; one-digit feet cleared as two-digit | engine commit (unit strings, leading spacers dropped, feet clear-to; picked onto `he/renderer`), text commits (`src/pokedex.c`, `src/strings.c`) | The value sits 3 to 5 px from its label, as 1.0's widest values did; the widest imperial value leaves 2 px to the box's edge |
+| B. Hebrew units only, the spacers kept | text and a smaller engine change | The numbers end at three places by their length (x 195, 201 and 207), so their decimal points do not line up, as in 1.0 |
+| C. The unit in a fixed column at the left, the number ending next to the label | spacers moved between number and unit | A gap between a short number and its unit ('0.5      מ'') |
+| D. Keep m, kg and lbs | no change | Against the owner's decision |
+
+**Chosen:** A, the owner's decision. It supersedes Q175's note that the Pokédex keeps Latin m, kg and lbs, and K5's item (3), the unknown measures written unit-first. Seen on screen on the clip build of `he/fix-r41` beside 1.0 and English, with 0 clip records (`<private>/scratch/screens/r41/apply/`, `dexsweep.py info` on `r2dex_mixed.sav`): the INFO page of all 482 list entries (478 caught, 4 seen) in metric and in imperial, every page different from 1.0 only inside the value area (x 162-208 metric, x 154-208 imperial, y 65-91); the numbers end at x 207 (206 for a final 1) and the imperial heights at x 195 on every page. Of the 2,061 release-tour shots, the five that show the page (`menu_pokedex_entry_info`, `battle_catch_dexpage`, `bv_full_dexpage`, `bv_full2_dexpage`, `chr_c1_dexpage`) differ from 1.0, only inside x 167-208, y 65-90. English build of the pick: 4 bytes differ, two allocation-site line numbers of `src/pokedex.c`, and `nm -S` lists the same symbols and sizes (`<private>/scratch/screens/r41/apply/engproof/PROOF.md`).
+
+*Changed:* `src/pokedex.c` (engine and text), `src/strings.c`, `tools/hebrew/status_report.py`
+
+*Glossary:* `TERM_UNIT_METRE`, `TERM_UNIT_KILOGRAM`, `TERM_UNIT_POUND`, and the Berry Tag's `TERM_UNIT_CENTIMETRE` and `TERM_UNIT_INCH` (Q175)
+
+## Q187
+
+**Question.** The owner's decision, round 41: what was kept in English is now Hebrew. Here: Battle Points, printed as Latin BP after every price and balance at the Battle Frontier and the Trainer Hill, and drawn as BP on the BP marts' label; and the New Game challenge menu's multipliers x1.0, x1.5, x2.0, x0.0 and x5, x10, x50!. Which Hebrew, and does it fit?
+
+*Source:* the owner, round 41 (in chat; the wording נ”ק after the number, and 'פי N' with '.0' dropped); round 40's study of every keep (bp-sentences, bp-amounts, bp-label-art, challenge-multipliers), re-checked against the tree and on screen in round 41.
+
+**Analysis.**
+- English prints BP in 61 strings and one picture: `src/strings.c` (`gText_Var1AndYouWantedVar2BP`, `gText_YouWantedVar1ThatllBeVar2BP`, `gText_YouDontHaveEnoughBP`, `gText_BP`, `gText_NumBP`), the gambler's bets (`src/data/script_menu.h`), 23 move-tutor rows and 30 Exchange Service Corner rows (`src/field_specials.c`), and `graphics/shop/bp.png`. No dialogue line writes BP: where English spells out Battle Points, Hebrew already says נקודות קרב (`TERM_BATTLE_POINTS`, Q33). Only `drift.py`'s and `checkunits.py`'s `LATIN_OK` and `KEPT_LATIN` kept it, and the multipliers; no decision did.
+- BP is נ”ק, נקודות קרב, as HP is נ”ח and PP נ”כ (STYLE §3), after the number with a space: '256 נ”ק'. The abbreviation reads right at every count: a vitamin or a ball costs 1 BP (`battle_frontier_exchange_corner.h`), and '1 נקודות קרב' would not (Q144). A line with no number attached writes the words: 'אין לך מספיק נקודות קרב.'.
+- Where a player meets it: the 13 BP marts (seven at the Exchange Service Corner, six in the Trainer Hill courtyard): the price column, the BP box, the quantity box, the two purchase questions and the not-enough line; the move tutors' lists (Lounge 7, the Fighting Dojo's VIP room, the Trainer Hill courtyard) and the BP box beside them; the gambler's bets in Lounge 3. Not reachable: the trainer card's BP row, printed only on an Emerald card (`src/trainer_card.c`, `CARD_TYPE_EMERALD`; H&S cards are `CARD_TYPE_HNS`), and the Exchange Corner scroll lists, which only the Emerald map selects. They change too, so no BP is left and it leaves the Latin allowlists.
+- The BP marts' box pads the balance to four digits with spacers before it (`STR_CONV_MODE_RIGHT_ALIGN`, `PrintBPAmountInMoneyBox`, `src/shop.c`). In a line with no Hebrew ('   6BP') they stay on the left; in a line with the Hebrew unit they are drawn after the number, at the box's right edge, so 6 BP stood 18 px off it (seen on screen). Under `TEXT_RTL` the box converts the balance without them and right-aligns it by its width, as the price column does; the English build compiles the unchanged `#else`. The Lounges' BP box is mirrored, so its spacers fall on the blank side and the amount stays flush left, as on 1.0.
+- Widths (`textwidth.py`): the balance '9999 נ”ק' 43 px in the 48-px BP box and the 80-px marts' box; the price column, FONT_NARROW, widest '256 נ”ק' 33 px, at least 13 px from the name (בובת צ'ריזארד); the quantity box '×999' and '9999 נ”ק', 12 px apart in 80 px; the questions' rows 125 px at most (קפסולת יכולת, ×999, 9999 נ”ק) in 208 px; the gambler's menu 31 px against יציאה's 26, one tile wider (6), at the same left edge.
+- The tutors' list prints the price at `{CLEAR_TO 0x4E}` (78 px) after the cursor's 8 px. '48 נ”ק' is 31 px against '48BP''s 24, so the widest row grows from 102 to 109 px and the list from 14 tiles to 15; `Task_ShowScrollableMultichoice` then moves it one tile left, onto the right frame of the move's description box (tiles 1-12). On screen the list's frame replaced the box's, and when the list closed the box was left with no right edge. Under `TEXT_RTL` the tutor rows put the price at `{CLEAR_TO 0x47}` (71 px): the widest row is 102 px, as in English, the list keeps its 14 tiles and its place, and the widest Hebrew name (מחול חרבות, 56 px) ends 15 px before the price. The engine commit puts the `TEXT_RTL` branch, with the English rows at the new column, before the existing rows, which become its `#else`; it is picked onto `he/renderer`, and a text commit then writes the Hebrew rows into the branch and upstream's rows into the `#else`, as `he/renderer` has them.
+- The label: a 32x16 sprite over the BP box's top-left corner (`AddBPLabelObject`, `src/money.c`). נ”ק in the MONEY label's letters, colours and outline (`shop/money.png`'s כסף), its plate from x 3 as the English one, so the tag keeps its place on the frame's corner; `side/do_shopbp.py`. The label shows the abbreviation the amounts beside it print, as the English BP over '9999BP'.
+- The multipliers: the Expensive row's descriptions say פי ('הכול יקר פי 5 מהרגיל!'). 'פי 1', 'פי 1.5', 'פי 2', 'פי 0' and 'פי 5', 'פי 10', 'פי 50!': '.0' is dropped, since three 28-px 'פי 1.0'-style items would leave 3 px between them in the 94 px from x 104 to 198. With the drop the rows are 66 and 63-73 px, so `GetMiddleX` leaves 10 to 15 px between items, against the 3-px space inside each. The '!' now ends the item on the left. The value is the selection index, so gameplay does not change.
+
+| Option | How | Risk |
+|---|---|---|
+| A. נ”ק after the number, the tutor price column and the marts' balance under `TEXT_RTL`, the label redrawn; פי N | Strings in `src/strings.c`, `src/data/script_menu.h`, `src/field_specials.c`, `src/challenge_menu.c`; two engine commits (the tutor rows, the balance) and a graphics commit (the label), all picked | Three picks for `he/renderer` |
+| B. As A, without the engine commits | Strings only | The tutor list covers the description box's right frame and leaves it without one; a short balance stands off the box's right edge |
+| C. Keep BP and x | No change | English on screens every post-game player uses |
+
+**Chosen:** A, the owner's decision. It supersedes `KEPT_LATIN`'s BP amounts and multipliers and drops BP from `LATIN_OK`. Seen on screen on the clip build of `he/fix-r41` beside 1.0 and English, with 0 clip records (`<private>/scratch/screens/r41/apply/`): the seven Exchange Service Corner marts and two of the Trainer Hill courtyard's (every row, the label, the BP box, the quantity box, both questions and the not-enough line; 228 of 282 shots differ from 1.0, each in the BP text or label); balances of 0, 5, 7, 99, 999 and 9999 in the marts' box, flush right as in English; 156 Ability Patches, the widest quantity box and question ('זה יעלה 9984 נ”ק.'); the three tutor lists, the BP box, the price question and the not-enough line in Lounge 7, the VIP room and the courtyard, the list in its English place beside a whole description box (30 of 136 shots differ); the gambler's bets and BP box (35 of 313); the challenge menu's EXP. MULTIPLIER and ULTRA EXPENSIVE rows at every value, in the new game and in the mid-game viewer (77 release-tour shots: `ncm_newgame_challenge` 57, `ncm_viewer_midgame` 14, `chr_00_newgame_a` 4, `chr_00_newgame_hc` 2, each different from 1.0 only in the menu). Built with `TEXT_RTL` FALSE on `he/renderer`, the tutor pick changes only one allocation-site line number (`src/field_specials.c:2754`, now `:2796`), the balance pick only three (`src/shop.c:1187`, `:1234`, `:1235`), and the label pick only `gShopMenuBP_Gfx` (72 to 76 bytes) and the librfu literal that moves with it (`<private>/scratch/screens/r41/apply/engproof/PROOF.md`; the group's own proof: `<private>/scratch/screens/r41/bp_mult/engproof/PROOF.md`).
+
+*Changed:* `src/strings.c`, `src/data/script_menu.h`, `src/field_specials.c` (engine and text), `src/shop.c` (engine), `src/challenge_menu.c`, `graphics/shop/bp.png`, `tools/hebrew/graphics/side/{do_shopbp,finalize}.py`, `tools/hebrew/graphics/README.md`, `tools/hebrew/drift.py` and `tools/hebrew/checkunits.py` (`LATIN_OK`: BP), `tools/hebrew/status_report.py` (`KEPT_LATIN`), `tools/hebrew/tests/test_status_report.py`, `translation/hebrew/STYLE.md` (§3, §4)
+
+*Glossary:* `TERM_BP`
+
+## Q188
+
+**Question.** The owner: translate what was kept in English. In dialogue and menus:
+- the GB PLAYER item and its on/off lines;
+- the 'GBA Game Link cable' lines;
+- the Violet Trainer School 'GBA kid' line;
+- the 'played with the NES' lines;
+- the game's own name, 'Heart & Soul', 'HEART & SOUL' and 'HnS'. The title-screen logo stays.
+
+The 39 credits staff names were offered and not chosen: they stay as written (the owner's keep, [Q190](#q190)).
+
+*Source:* the owner, round 41.
+
+**Analysis.**
+- Sites: every Hebrew string with GB, GBA, NES, HnS, HEART, SOUL, Heart or Soul (`git grep -nw`, kept to lines with Hebrew).
+  - items.h:7801 and strings.c:1279-1280;
+  - cable_club.inc:13, :17, :21, :433, :466;
+  - contest_hall.inc:1705, :1711, :1731, :1739, :1752;
+  - BattleTowerLobby_hns:1382;
+  - cable_club_frlg.inc:1696 (not built; changed so that GBA can leave `LATIN_OK`);
+  - TrainerSchool_hns:64;
+  - NewBarkTown_PlayersHouse_2F_hns:86 and PalletTown_RedsHouse_2F_hns:13;
+  - credits_hns.h:72, help_window.h:39, option_menu.c:331.
+  - The English-only copies are in dead or unbuilt labels and stay.
+  - One line with no Latin takes the new cable term: the Goldenrod Department Store 4F Game Boy kid (GoldenrodCity_DepartmentStore_4F_hns:48), whose bare כבל קישור is also the name of the LINKING CORD, the trade evolution item.
+- Words:
+  - GB is Game Boy, in Hebrew letters as Q85's גיים בוי אדוונס: נגן גיים בוי, and נגן הגיים בוי in the lines that say 'The GB Player', as the EXP. SHARE's lines say חולק הניסיון הופעל (strings.c:1265).
+  - The cable is FireRed's כבל קישור משחק (FireRed cable_club.inc:1303, strings.c:511), plural כבלי קישור משחק. GBA is dropped, as FireRed drops it. Each line keeps its own ב; FireRed's בעזרת is wider and would not fit contest_hall.inc:1731. The two lines that say 'the Game Link cable' keep the definite כבל הקישור (strings.c:1056, berry_fix_program.c:54).
+  - The twin, standing by the two Game Boy kids, says 'אני לא מילדי הגיים בוי אדוונס'.
+  - NES: '{PLAYER} שיחק בקונסולה'. FireRed's line drops the brand too ('{PLAYER} שיחק עם הקונסולה', FireRed PalletTown_PlayersHouse_2F/text.inc:2); the line keeps the ב it had.
+  - The title is הארט אנד סול, in Hebrew letters as FireRed writes פוקימון פייר רד. HnS is written out, and the prefix attaches (בהארט אנד סול).
+- Widths (textwidth.py):
+  - every cable line is 7 px narrower;
+  - the Goldenrod line is 194 of 200;
+  - the twin's row 1 is 180 of 208;
+  - NES is 124 of 200 at a 7-letter name;
+  - the item is 47 of 88 in the bag and 12 of 19 bytes;
+  - the on/off lines are 93 and 86 px;
+  - the help row is 136 of 208 (FONT_SMALL);
+  - the option row is 86 of 200;
+  - the credits title is 103 px, the same 20 glyphs.
+- Tools:
+  - drift's `LATIN_OK` loses GBA, HnS, NES, HEART, SOUL, Heart and Soul; checkunits' copy loses GBA and HnS;
+  - `KEPT_LATIN` for help_window.h keeps IV only;
+  - drift's `w LATIN` lines go from 8 to 5.
+- Glossary: ITEM_GB_PLAYER changed; TERM_TITLE_HEART_AND_SOUL and TERM_GAME_LINK_CABLE added.
+
+| Option | How | Risk |
+|---|---|---|
+| A. Hebrew for all of them, FireRed's term where it has one | glossary, 13 string files, `LATIN_OK`, `KEPT_LATIN` | none found; text only |
+| B. Keep the Latin | no change | against the owner's decision |
+
+**Chosen:** A, the owner's decision. It supersedes Q141's keeps of GB and of the game's own title. Seen on screen on the clip build of `he/fix-r41` beside 1.0 and English, with 0 clip records (`<private>/scratch/screens/r41/apply/`, `tools/hebrew/emu/tours/r41_keeps/`):
+- the bag, the USE grid and both lines, from the bag and through SELECT;
+- the Battle Frontier cable club menu and the wireless club explanation, reached the player's way;
+- the two consoles, the twin and the Goldenrod Game Boy kid;
+- the link warning window and both cable club menus;
+- the battle-background option;
+- credits page 1, after the Hall of Fame;
+- every changed dialogue label in the sweep, also with a 7-letter name: 15 labels, OK on the three ROMs, 69 pages on the new ROM and on 1.0 (93 in English), with the default name and with 'MMMMMMM'.
+
+Of the 2,061 release-tour shots, these lines change only the 10 that show the GB PLAYER's name (`bv_expshare` 4, `menu_bag` 2, `pbi_keyitems` 4) and the battle-background option's row (`menu_options_battle_03`). The English build does not change: no engine or graphics commit.
+
+*Changed:* the 13 files above, `tools/hebrew/drift.py`, `tools/hebrew/checkunits.py`, `tools/hebrew/status_report.py`.
+
+*Glossary:* `ITEM_GB_PLAYER`, `TERM_TITLE_HEART_AND_SOUL`, `TERM_GAME_LINK_CABLE`.
+
+## Q189
+
+**Question.** The owner: the words still drawn in English in pictures players see are Hebrew too: the PokéGear's title bar and its footer 'POKéMON GEAR' (פוקיגיר), the boot screen's 'POWERED BY' (מבוסס על) and the summary SKILLS page's tabs '[R] IVS' and '[L] EVS' (IV and EV). How is each drawn?
+
+*Source:* the owner, round 41; round 40's study of the art keeps (pokegear-header, powered-by, and the summary tabs in its list for the owner), re-checked against the tree and on screen in round 41.
+
+**Analysis.**
+- Sites. Three pictures carry these words: `graphics/pokenav/hns/header.png` with its map `header.bin` (the title bar and the footer that slides up when the map, call list, radio or condition screen opens; `gPokenavHeader_Gfx` and `_Tilemap`, `src/pokenav_main_menu.c`), `graphics/expansion_intro/powered_by.png` with `powered_by.bin` (the boot screen after the copyright, `src/expansion_intro.c`), and `graphics/summary_screen/hns/tiles.png` tiles 219-223 and 235-239, placed only by row 6 of `page_skills.bin`. No other PokéGear picture draws the name; FireRed Hebrew has no such picture.
+- The title: פוקיגיר, K3's word and the start menu's, in the PokéGear family's bold letters cut to the English capitals' 13 rows, white on the bar, from the English left edge (x 16-54; English x 16-110); qof's tail takes rows 19-21, above the stripe. The English title's letter tiles repeat between map columns, so it could not be redrawn in place: `header.bin` points the seven columns the Hebrew word does not need (map rows 0-2, columns 7-13) at the bar's plain tiles, and each letter tile is then used once.
+- The footer: the same word in the 1-px letters of the PokéGear's other Hebrew labels, with the bar's drop shadow, right-aligned to the English right edge (x 197-228; English x 169-228). Its tiles are used once each.
+- POWERED BY: מבוסס על, in the 5-row letters of the title screen's לוחצים (Q176), 2 px between letters and 6 px for the space, 54 px wide, centred where the English was (x 93-146; English x 79-160, 82 px). Wider 5-row sets (W5_7, W6_7) distort samekh and mem. The English map drew one letter tile twice and used the black tile as the space, so row 4 of `powered_by.bin` gives each column its own tile. The project names under it (PRET, RHH, POKEEMERALD, EXPANSION) stay.
+- The tabs: only the English plural S is erased to the tab colour. The text keeps the acronyms (ערכי IV, נקודות EV; IV and EV are on drift's `LATIN_OK`) but never adds the English plural; the button caps and the letters keep their English pixels and places.
+- Q176 changed only pixels. Two of these pictures also change their tilemaps, each only in the word's own rows; the scripts draw both files from the English ones and check the pixel rules (`pokegear/heb_pokegear.py`, `side/do_poweredby.py`, `coreui/make_coreui.py`; `tools/hebrew/graphics/README.md`).
+- The English build. The pictures are redrawn in place, as every label since round 19, so the English build of `he/renderer`, and an upstream merge of `he/main`, shows פוקיגיר and מבוסס על, as it already shows לוחצים START. Built with `TEXT_RTL` FALSE, only the five redrawn graphics symbols change size and the content changes only in them, in ROM pointers that move with them, two address-derived constants, and the boot task's section-anchor offsets (the same size and calls). A byte-identical English build would need copies of the pictures selected under `TEXT_RTL`, as `src/naming_screen.c` selects its keyboard art, unlike every other redrawn label.
+- Kept as art: the POKéDEX logo; the title screen's Pokémon logo and its HEART & SOUL banner (`title_screen/hns/pokemon_logo.png`, `emerald_version.png`); the boot screen's project logos and the copyright and company splash; GAME BOY on the berry-fix screen; the Pokédex name search's `A-Z`; `VU`; the Frontier Pass's TRAINER CARD tab; the version label `v2.0.6`; the tabs' IV, EV and button caps.
+
+| Option | How | Risk |
+|---|---|---|
+| A. פוקיגיר in the title bar and its footer, מבוסס על at boot, the tabs as IV and EV | three graphics commits (two with their tilemap), picked onto `he/renderer`; the scripts | The English build shows the Hebrew pictures, as it already does for the other redrawn labels |
+| B. Keep them (K3, Q176) | No change | Against the owner's decision |
+
+**Chosen:** A, the owner's decision. It supersedes K3's header-art keep and Q176's keeps of the PokéGear header and POWERED BY. Seen on screen on the clip build of `he/fix-r41` beside 1.0 and English, with 0 clip records (`<private>/scratch/screens/r41/apply/`): the PokéGear's main menu, map, phone, radio and condition screens (release tours `menu_pokegear`, 44 shots, and `cardgear_condsearch`, 4), each different from 1.0 only in the title (x 16-110, y 5-21) or the footer (x 169-229, y 148-158); the summary's SKILLS page and its EV and IV views (`menu_party` 3, `pbi_vitamins` 5), only at x 183-228, y 48-55; the boot screen (`tools/hebrew/emu/tours/r41_keeps/k41_boot_poweredby.txt`), different from 1.0 only at x 79-160, y 33-38, where 1.0 equals English. English proof: `<private>/scratch/screens/r41/apply/engproof/PROOF.md` (and the group's own, with tours on the two English builds: `<private>/scratch/screens/r41/art/engproof/PROOF.md`).
+
+*Changed:* `graphics/pokenav/hns/header.png`, `graphics/pokenav/hns/header.bin`, `graphics/expansion_intro/powered_by.png`, `graphics/expansion_intro/powered_by.bin`, `graphics/summary_screen/hns/tiles.png`, `tools/hebrew/graphics/pokegear/heb_pokegear.py`, `tools/hebrew/graphics/coreui/make_coreui.py`, `tools/hebrew/graphics/side/{do_poweredby,finalize}.py`, `tools/hebrew/graphics/README.md`
+
+*Glossary:* the note of `NAME_POKÉGEAR`
+
+## Q190
+
+**Question.** The credits print the 39 Game Freak and Nintendo staff names in Latin letters (Satoshi Tajiri, Ken Sugimori, Satoru Iwata, …), on the pages from the programmers to the executive producers. FireRed's credits write its staff names in Hebrew letters. Should H&S?
+
+*Source:* round 40's study of the keeps (credits-staff), offered to the owner in round 41 with the rest of the words kept in English.
+
+**Analysis.** The names are `src/data/credits_hns.h:327-446`, printed after every Hall of Fame. FireRed transliterates every staff name (pokefirered-heb `src/strings.c:1081-1131`) and keeps only NOA and NCL in Latin; its forms cover 37 of the 39, and the transliteration rules give the other two. The widest would be 109 px of 240. The H&S role headers are already Hebrew; the community handles and fan projects beside them stay as their owners write them (Q141).
+
+| Option | How | Risk |
+|---|---|---|
+| A. Keep the names as written | No change | Latin names on the credits pages under Hebrew headers |
+| B. FireRed's forms | 39 glossary rows and 39 strings | Not the owner's choice |
+
+**Chosen:** A, the owner's keep: offered the names with the other words of round 41 ([Q186](#q186)-[Q189](#q189)), the owner did not choose them. `KEPT_LATIN`'s reason for `src/data/credits_hns.h` (the names of people, teams and organisations, and the game titles) stands.
 
 ## Proposed names
 

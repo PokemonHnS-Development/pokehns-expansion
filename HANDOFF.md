@@ -30,7 +30,7 @@ fresh clone.
 | [`tools/hebrew/release/README.md`](tools/hebrew/release/README.md) | the release scripts; [`REVIEW.md`](tools/hebrew/release/REVIEW.md) there is the screenshot review |
 | [`tools/hebrew/testmsgs/README.md`](tools/hebrew/testmsgs/README.md) | the Hebrew battle-test message table |
 | [`translation/hebrew/STYLE.md`](translation/hebrew/STYLE.md) | the binding style rules |
-| [`translation/hebrew/DECISIONS.md`](translation/hebrew/DECISIONS.md) | 115 recorded decisions, up to Q185, and the names review |
+| [`translation/hebrew/DECISIONS.md`](translation/hebrew/DECISIONS.md) | 120 recorded decisions, up to Q190, and the names review |
 | [`translation/hebrew/transliteration_rules.md`](translation/hebrew/transliteration_rules.md) | how names are transliterated |
 | [`translation/hebrew/STATUS.md`](translation/hebrew/STATUS.md) | per-file state (generated) |
 | [`translation/hebrew/glossary.csv`](translation/hebrew/glossary.csv) | every name and fixed term |
@@ -256,6 +256,8 @@ drift prints `708 files, 0 FAIL`.
 
 **Picked (round 40).** `c1d5598038` (on `he/fix-r40`), on `he/renderer` as `6212937dfc` with its source's patch-id: the Easy Chat ABC keyboard lists after the PSYWAVE rename, which moves from ayin to gimel (`DECISIONS.md` Q185; engine data compiled only under `TEXT_RTL`). Its tree is the one proven in a scratch clone: built with `TEXT_RTL` FALSE, the English ROM is byte for byte the same before and after the pick (SHA-1 `59f3383a…`), and `nm -S` lists the same symbols and sizes (`<private>/scratch/screens/r40/apply/engproof/PROOF.md`).
 
+**To be picked (round 41).** Seven commits of `he/fix-r41`, in this order (`DECISIONS.md` Q186, Q187, Q189): the engine commits `f2cdb3141a` (the Pokédex units as `TEXT_RTL` strings, the leading spacers dropped, one-digit feet aligned), `ca19e4222c` (the move tutor lists' price column under `TEXT_RTL`) and `37ca59a437` (the BP marts' balance right-aligned under `TEXT_RTL`), then the graphics commits `493cc11eba` (the BP label, with `side/do_shopbp.py`), `1f4af73b46` (the PokéGear title and footer, `header.png` and `header.bin`), `ba740c4773` (POWERED BY, `powered_by.png` and `.bin`, with `side/do_poweredby.py`) and `46b0906dba` (the summary's R and L tabs). Cherry-picked onto `6212937dfc` in a scratch clone, each applies without conflict and keeps its source's patch-id (`54ff716c24`, `b205d760d5`, `2fdc281e5f`, `b3100468e5`, `62473288c1`, `5a2545d7d7`), except the tutor commit's, which differs only in two context lines that are Hebrew on `he/main` and English on `he/renderer`; without context (`git show -U0`) the two are the same patch (`ea13ef3692`). Built with `TEXT_RTL` FALSE after each pick: the units pick changes 4 bytes, the line numbers of two allocation-site strings (`src/pokedex.c:4431` to `:4465`, `:4505` to `:4542`), the tutor pick 2 (`src/field_specials.c:2754` to `:2796`) and the balance pick 6 (`src/shop.c:1187`, `:1234` and `:1235`, each 6 lines on); `nm -S` is the same after each. After the four graphics picks no symbol is added or removed; only the six redrawn graphics change size (`gShopMenuBP_Gfx`, `gPokenavHeader_Gfx` and `gPokenavHeader_Tilemap`, `sBgTiles_PoweredBy`, `sBgMap_PoweredBy`, `gSummaryScreen_Gfx`), and content changes only in them, in ROM pointers that move with them, in two address-derived constants (librfu's `rfu_MBOOT_CHILD_inheritanceLinkStatus` literal and `FieldMoveShowMonOutdoorsEffect_LoadGfx`'s, -0x30) and in the boot task's section-anchor offsets (`Task_HandleExpansionIntro`: the same size and the same calls in the same order) (`<private>/scratch/screens/r41/apply/engproof/PROOF.md`). Drift of the branch against the clone with all seven picks prints `708 files, 0 FAIL`; against `he/renderer` without them it prints 3 FAIL, `STRUCTURE` in `src/pokedex.c`, `src/field_specials.c` and `src/shop.c`, and CI's `audit` job fails the same way on the branch until the picks are on `he/renderer`, as in rounds 25 and 32-33.
+
 **Checking a pick with an English build.** Build `he/renderer` before and after the picks with
 `TEXT_RTL` set to FALSE (`include/config/text.h:20`, in a scratch worktree) and `make hns`, and
 compare the two English ROMs. When a picked graphic is compressed and its size changes, every
@@ -323,7 +325,7 @@ Reference machine: Apple Silicon, macOS.
 | libpng, pkg-config | Homebrew libpng 1.6.58 | `brew install libpng pkg-config`; Linux: `libpng-dev` |
 | GNU make | macOS ships 3.81 | 3.81 builds fine but has no `-O` (section 6.1) |
 | git | any | the build refuses to run without git history (section 6.1) |
-| Python 3 | 3.9 or newer: the 235 tool tests pass on 3.9.6 and 3.11.9 (199 also on 3.14.7 at `1124d9661d`), and all 248 scripts under `tools/hebrew` compile with every warning turned into an error on 3.9.6, 3.11.9 and 3.14.7 (`he/main` `1124d9661d`; CI: Ubuntu 26.04's python3) | standard library only, except the picture tools |
+| Python 3 | 3.9 or newer: the 236 tool tests pass on 3.9.6 and 3.11.9 (199 also on 3.14.7 at `1124d9661d`), and all 248 scripts under `tools/hebrew` compile with every warning turned into an error on 3.9.6, 3.11.9 and 3.14.7 (`he/main` `1124d9661d`; CI: Ubuntu 26.04's python3) | standard library only, except the picture tools |
 | Pillow | 12.2.0 | `python3 -m pip install Pillow`. Needed by `fontcells.py`, `tools/hebrew/graphics/`, the font previews and the review-sheet scripts; the harness writes PNGs itself |
 | numpy | any recent | only `tools/hebrew/inventory/` |
 | cmake | 4.4.3 | only for building mGBA for the harness |
@@ -585,11 +587,14 @@ Every live file is already in Hebrew. New work is therefore one of three things:
   (`STYLE.md` §5);
 - braille;
 - Latin literals that code compares (the Odd Egg names, the mystery-gift sample code).
-- art: the PokéGear header and the POKéDEX logo (K3), GAME BOY on the berry-fix screen (a
-  hardware logo), the Pokédex name search's `A-Z` row (`STYLE.md` §9), `VU` on the cry meter,
-  `POWERED BY` and the copyright and company splash (names, as the credits keep them), the
-  Frontier Pass's `TRAINER CARD` tab (3-pixel rows; `side/fpcard.py`) and the version label
-  `v2.0.6` (`DECISIONS.md` Q176).
+- art: the POKéDEX logo (K3), the title screen's Pokémon logo and its HEART & SOUL banner, GAME BOY
+  on the berry-fix screen (a hardware logo), the Pokédex name search's `A-Z` row (`STYLE.md` §9),
+  `VU` on the cry meter, the copyright and company splash and the project logos under מבוסס על at
+  boot (names, as the credits keep them), the summary SKILLS tabs' `IV` and `EV` (the acronyms the
+  text keeps), the Frontier Pass's `TRAINER CARD` tab (3-pixel rows; `side/fpcard.py`) and the
+  version label `v2.0.6` (`DECISIONS.md` Q176, Q189);
+- the credits' staff names, community handles and fan projects, as their owners write them (the
+  staff names are the owner's keep, `DECISIONS.md` Q190).
 
 `status_report.py:22-45` (`KEPT_LATIN`) lists the deliberate Latin per file.
 
@@ -659,6 +664,11 @@ The glossary wins for names, STYLE.md for everything else (`STYLE.md:3-4`). In s
   - the Hoenn names, FireRed's form first and the rules otherwise (MT. PYRE הר המוקד, GLACIA גלסיה),
     and the other games' titles in Hebrew letters, רובי, ספיר, אמרלד; the gem words אודם, ספיר, ברקת
     stay for the gems and Easy Chat (Q141);
+  - what earlier rounds kept in English is Hebrew (the owner's word, round 41): the Pokédex units
+    מ', ק”ג, ליב' after the number (Q186); BP נ”ק after the number, נקודות קרב with no number, and
+    the multipliers פי N (Q187); GB PLAYER נגן גיים בוי, the Game Link cable כבל קישור משחק and the
+    game's own title הארט אנד סול (Q188); the PokéGear title פוקיגיר, POWERED BY מבוסס על and the
+    summary tabs IV and EV (Q189). The credits' staff names stay as written (Q190).
 
 ### 3.3 Width: what the renderer does and how to measure
 
@@ -839,9 +849,9 @@ git -C <main worktree> merge --no-ff he/fix-<topic> -m "Merge he/fix-<topic>: <w
 **Files**
 
 - `translation/hebrew/glossary.csv`: columns `kind,constant,english,firered_hebrew,proposed_hebrew,status,notes`;
-  7,133 rows, with CRLF line ends. The tools read `proposed_hebrew`.
-  - Status `inherited` (1,890) comes from the FireRed fork.
-  - Status `proposed` (5,243) is new and has not been checked against an official Hebrew source.
+  7,141 rows, with CRLF line ends. The tools read `proposed_hebrew`.
+  - Status `inherited` (1,892) comes from the FireRed fork.
+  - Status `proposed` (5,249) is new and has not been checked against an official Hebrew source.
     It includes the 25 inherited rows that round 20 renamed after FireRed's newer names (Q139,
     Q140) and PSYWAVE, renamed in round 40 (Q185); their `firered_hebrew` column still holds the
     form they were first taken from.
@@ -859,7 +869,7 @@ Keep families together; `python3 tools/hebrew/translit_stats.py 'EON$'` lists th
 **Renaming or adding a name** is a checklist; no tool propagates a rename:
 
 1. Commit `glossary.csv` alone, **before** any text that uses the name.
-2. `python3 tools/hebrew/namecheck.py --all --warnings` should print `rows 7133, still empty 0,
+2. `python3 tools/hebrew/namecheck.py --all --warnings` should print `rows 7141, still empty 0,
    problems 0` and `warnings 0, allowlisted 53`; then run `python3 tools/hebrew/glossary_widths.py`
    (today `1 over budget`: the EXEGGUTOR-A healthbox name, 49 px against 48, decided in Q129).
    A move or ability rename also changes its Easy Chat word: run `gen_ec_order.py` and `gen_ec_letters.py`,
@@ -955,7 +965,7 @@ Apply a decision in this order:
 | whole tree | `audit.py --baseline ../pokehns-en` | WIDTH, LINES, BUFFER, BYTES, TERMINATOR, CHARSET | 28 s |
 | glossary | `namecheck.py --all --warnings` | byte limits, final letters, duplicates; warnings for FireRed differences, transliteration slips, two-way names | instant |
 | generated data | `gen_dex_alpha.py`, `gen_ec_order.py`, `gen_ec_letters.py`, `flag_gates.py`, each `--check` | a stale A–Z order, Easy Chat list or live-label list | instant |
-| tool tests | `python3 -m unittest discover -s tools/hebrew/tests` | the tools themselves (235 tests) | 16 s |
+| tool tests | `python3 -m unittest discover -s tools/hebrew/tests` | the tools themselves (236 tests) | 16 s |
 | game logic | `make check BUILD=hns` + `check_tests.py` | a test that passes upstream but fails in Hebrew | about 4 min at `-j12` in the release worktree (rc5, rc20: `make_check.log` created to last written; 15 hydra runners), 13 to 20 min in CI |
 | screens | `hns.py tour` (71 tours) | crashes, timeouts, wrong typed bytes; screenshots for review | about 3 min |
 | glyphs outside windows | `hns.py tour --clip`, `sweep.py` on the clip ROM | every glyph drawn outside its window | about 2.5 min: 6,611 labels in 150 s on rc21's clip ROM (191 s with a cold cache) |
@@ -990,10 +1000,10 @@ python3 tools/hebrew/audit.py --baseline ../pokehns-en --report build/hebrew/aud
 #    line 1 of the report: audit ...: 39083 strings (24864 translated)   (the same as CI)
 # 3. glossary (hebrew.yml:59-60), here with ../pokefirered-heb present (HNS_FIRERED, section 1.3)
 python3 tools/hebrew/namecheck.py --all --warnings
-#    rows 7133, still empty 0, problems 0
+#    rows 7141, still empty 0, problems 0
 #    warnings 0, allowlisted 53
 #    CI checks out no FireRed tree, so it prints the skipped variant (run 43102206527):
-#    rows 7133, still empty 0, problems 0 / WARN FRSYNC skipped: ... / warnings 1, allowlisted 27
+#    rows 7141, still empty 0, problems 0 / WARN FRSYNC skipped: ... / warnings 1, allowlisted 27
 # 4. generated data (hebrew.yml:62-71)
 python3 tools/hebrew/gen_dex_alpha.py --check     # gen_dex_alpha: 1080 entries, the TEXT_RTL list is up to date
 python3 tools/hebrew/gen_ec_order.py --check      # gen_ec_order: 18 groups, the header is up to date
@@ -1001,7 +1011,7 @@ python3 tools/hebrew/gen_ec_letters.py --check    # gen_ec_letters: 23 lists, th
 python3 tools/hebrew/flag_gates.py --check        # total: live 6585, flag_off 451, not_built 147 / no change
 # 5. tool tests (hebrew.yml:73-74)
 python3 -m unittest discover -s tools/hebrew/tests
-#    Ran 235 tests ... OK   (no skip with tools/preproc built, ../pokehns-en/pokehns.gba present,
+#    Ran 236 tests ... OK   (no skip with tools/preproc built, ../pokehns-en/pokehns.gba present,
 #                            devkitARM's arm-none-eabi-gcc and a host cc; tools/hebrew/README.md)
 # not in CI: item plurals
 python3 tools/hebrew/plurals.py                   # items 902, stackable 693, problems 0
@@ -1564,7 +1574,7 @@ there is one). Engine fixes exist twice: the commit merged into `he/main`, and i
 | drift `STRUCTURE label order A vs B` | | blocks moved or merged | restore the English block order | — |
 | drift `E TOKENS <label>: ['{PLAYER}'] -> []` | | a placeholder was dropped or reordered | keep English order. Droppable: `{POKE} {PKMN} {POKEBLOCK} {ID} {NO} {PK}`; `{B_BUFF1..3}` may swap with each other | `43e43941b4`, `dbf3d07e01`, `43acd4d4e3` |
 | drift `E TERMINATOR`, `E CHARSET <label>: €`, `SHRUNK` | | `$` lost or added; a character the charmap cannot encode; the file is under 60% of the English bytes | restore the `$`; use the charmap form; restore the file | — |
-| drift `w PAGES 2 -> 1`, `w LATIN`, `w GLYPHPAIR`, `w UNTRANSLATED` | | warnings only | `\p` changes only when a page would not fit; translate the Latin or confirm it is on `LATIN_OK` (`drift.py:54-66`); for `GLYPHPAIR`, write the Hebrew word for the token (`{POKEBLOCK}` is פוקיבלוק, glossary `TERM_POKEBLOCK`) | `9e27347605` (the `GLYPHPAIR` warning), `a233fe427a` (the Safari menu) |
+| drift `w PAGES 2 -> 1`, `w LATIN`, `w GLYPHPAIR`, `w UNTRANSLATED` | | warnings only | `\p` changes only when a page would not fit; translate the Latin or confirm it is on `LATIN_OK` (`drift.py:54-65`); for `GLYPHPAIR`, write the Hebrew word for the token (`{POKEBLOCK}` is פוקיבלוק, glossary `TERM_POKEBLOCK`) | `9e27347605` (the `GLYPHPAIR` warning), `a233fe427a` (the Safari menu) |
 | drift flattened `#if/#else` string branches | | an old drift could not parse literals split by preprocessor lines | translate every branch; drift parses them now | `98e5af4a55` (parser), `c3aa635b6a` (text restored) |
 | drift `STRUCTURE` on `src/data/pokemon/pokedex_orders.h` only | `git log he/renderer -- src/data/pokemon/pokedex_orders.h` | the regenerated A–Z order is engine data and is not on `he/renderer` yet | cherry-pick the `pokedex_orders.h` commit onto `he/renderer` | `f47c725548` (on `he/renderer`) |
 | audit `E ... WIDTH 278 > 200 ... (prompt line)` | `textwidth.py` | the line is too wide; a line ending in `\l`/`\p` gets 200 px | `wrap.py`, or shorter wording | `57ba9f052e` (prompt budget) |
@@ -1651,7 +1661,7 @@ EOF
 | `ב20-` for ב-20 | | a hyphen before a digit always started a number run | a hyphen right after a Hebrew letter is the prefix hyphen | `f91641668d` (`4394a1648c`) |
 | words around `{PAUSE}` or placeholders reversed; `?s nickname'TYPHLOSION` | | the run ended at the pause or placeholder bytes | runs continue over them | `a1c5d26885`, `976f20ffb7` |
 | `[R] Press`, `(AUTORUN (SURF` misplaced | | an icon ended the run; brackets were mirrored inside it | icons count as Latin; a closing bracket stays with its opener | `1b4b8a2857` |
-| `.21.2 kg` | | a trailing neutral period goes to the far end | period dropped under `TEXT_RTL`; unknown measures written unit-first | `df74d3cfae` (`5e93dbf3b3`), `b456e3a263`, `e38401e5c4` |
+| `.21.2 kg` | | a trailing neutral period goes to the far end | period dropped under `TEXT_RTL`; the units are Hebrew strings after the number, which ends next to its label (no leading spacers), and the unknown measures are written with the question marks reversed (DECISIONS.md Q186) | `df74d3cfae` (`5e93dbf3b3`), `b456e3a263`, `e38401e5c4`, `f2cdb3141a`, `2f50a349b3`, `c78ae35d63` |
 | healthbox name backwards | | a gender `{COLOR}` made the sprite reorder give up (`src/text.c:1518-1521`) | colours travel with their glyphs | `c34d22d99f` |
 | HP `56/` + `/ 56` pulled apart | | in-place mirroring of a segment with no Hebrew | such segments keep the English layout | `d6ed5b874c` |
 | `פוקיבולs`; berry name eaten in a shop | | English grammar in C (a plural `s`; cutting the last 6 bytes) | singular under `TEXT_RTL`; drop the first word instead | `578a2e5181` (`655c46a6dc`), `18af1160af` (`2d02edb827`) |
@@ -1794,11 +1804,11 @@ rc24's shipped `TESTING.md` byte for byte, and the old list still exits 1
 
 ### 8.2 Content gaps and decisions
 
-- **Latin left inside Hebrew strings.** drift prints 8 `w LATIN` lines (127 before round 23), all
-  kept on purpose: the credits' team name Johto Redrawn, and XS, XL and GB, which the glossary keeps
-  in the EXP. CANDY and GB PLAYER names. Also kept:
-  - the words of `LATIN_OK` (`tools/hebrew/drift.py:54-66`): button names, the game's own title, the
-    credits' NOA;
+- **Latin left inside Hebrew strings.** drift prints 5 `w LATIN` lines (127 before round 23), all
+  kept on purpose: the credits' team name Johto Redrawn, and XS and XL, which the glossary keeps in
+  the EXP. CANDY names. Also kept:
+  - the words of `LATIN_OK` (`tools/hebrew/drift.py:54-65`): button names, acronyms such as HP, IV and
+    EV, and the credits' NOA;
   - IV in the help windows (`src/data/help_window.h`);
   - the Odd Egg name list the game compares with the player's name;
   - the save-type name on the no-flash screen;
@@ -1907,7 +1917,7 @@ rc24's shipped `TESTING.md` byte for byte, and the old list still exits 1
 - **The radio's Pokédex Show** wraps two place names across its lines (הר / הנזר in the
   Typhlosion-H entry, נהרות / היסואי in Basculegion's). Accepted: the ticker breaks between words,
   nothing clips, and 1.0 and English split at the same places.
-- **Proposed names.** The 5,243 `proposed` glossary rows were never checked against an official
+- **Proposed names.** The 5,249 `proposed` glossary rows were never checked against an official
   Hebrew source. `namecheck.py --warnings` checks them for consistency with FireRed and for
   transliteration slips (Q140); the roughly 3,000 rows translated by meaning stay `proposed` until
   a native speaker reads them.
@@ -2034,7 +2044,7 @@ Earlier passes: round 20 corrected the audit's example finding (section 4.2:
 section 7. Round 19 corrected six line references: `RELEASE ?= 0` is at `Makefile:69`, `KEPT_LATIN`
 at `status_report.py:22-48`, the Hebrew count at `status_report.py:82`, the sweep's path guard at
 `sweep.py:391-396`, `walk_tree` (now at `audit.py:461-481`) and `LoadSaveblockObjEventScripts` at
-`src/overworld.c:592-600`. Every text tool has tests: 235 tests in 28 files under
+`src/overworld.c:592-600`. Every text tool has tests: 236 tests in 28 files under
 `tools/hebrew/tests`, with small committed fixtures in `tools/hebrew/tests/data/`. Add a row here
 when a document and the tree disagree, and fix it in a docs-only commit.
 
@@ -2484,6 +2494,14 @@ is the build of the merge (below). Scratch in `<private>/scratch/screens/r25/`, 
   repository, its three assets with the SHA-256 of the files in `<builds>` `20a8d79`; PR #39 open
   with head `he/main`; CI as in section 0.
 
+**Verified in round 41** (`he/fix-r41`, not yet merged; four designs, each re-read by a second reader who tried to reject it, then applied together and checked on the branch's clip build beside 1.0's and English; scratch in `<private>/scratch/screens/r41/`, the integrated run in `apply/`):
+
+- **The Pokédex units (Q186).** The INFO page of all 482 list entries, metric and imperial (`dexsweep.py info`): every number ends at x 207 (206 for a final 1) and every imperial height at x 195; each page differs from 1.0 only in the value area; 0 clip records.
+- **BP and the multipliers (Q187).** The nine BP marts of the store tours, the marts' box at balances 0, 5, 7, 99, 999 and 9999 (flush right as in English), 156 Ability Patches, the tutor lists in their English place beside a whole description box, the gambler, and the challenge menu's rows at every value in the new game and the viewer; 0 clip records.
+- **Dialogue (Q188).** The GB PLAYER in the bag, its USE grid and both lines from the bag and through SELECT; the Battle Frontier cable club menu and wireless club, the player's way; the two consoles, the twin and the Goldenrod Game Boy kid; the link warning and both cable club menus; the battle-background option; credits page 1 after the Hall of Fame; the 15 changed labels in the sweep with a 7-letter name, 69 pages as 1.0 (93 in English); 0 clip records.
+- **Pictures (Q189).** The PokéGear title and footer, POWERED BY at boot and the summary's R and L tabs, each different from 1.0 only inside its picture.
+- **The branch.** `make hns` and the clip build; 71 release tours OK, 0 clipped, 149 of the 2,061 shots different from 1.0 and each explained (the Pokédex page 5, the challenge menu 77, the GB PLAYER 10, the option 1, the PokéGear and the summary tabs 56); `make check` as 1.0 (5,074 results, 1,899 failing, all known upstream failures); the audit 0 errors, 70 warnings and 97 suppressed, 39,110 strings (24,884 translated); namecheck 7,141 rows, 0 problems; 236 tool tests OK on 3.9.6 and 3.11.9; `rom_sweep.py --min-words 1` 6,811 English runs against 1.0's 6,816 (the gambler's three bets, `gText_BP`, `gText_NumBP` and the unused weight's `lbs.` gone; an unchanged Emerald-only label, `MossdeepCity_House1_Text_HmmYourPokemon`, is now listed as a run of its own).
+
 **Verified in round 40** (`he/fix-r40`, merged as `2a12115a7e`; three finders, each proposal re-read by a second reader who tried to reject it, then an independent check of the branch; scratch in `<private>/scratch/screens/r40/`):
 
 - **The names (Q185).** The nine Psychic names in the used-move line (both sides, trainer and wild, 12-letter nicknames), the FIGHT cells and info windows, the summary, the move relearner, the Easy Chat MOVE group and ABC lists, PSYCHIC SURGE's pop-up, PSYCHIC SEED's bag row and count lines, and PSYCHIC TERA SHARD held in PC storage's panel (`tours/r40_names/`), each beside 1.0 and English; 0 clip records.
@@ -2546,6 +2564,14 @@ is the build of the merge (below). Scratch in `<private>/scratch/screens/r25/`, 
   kept), RETURN and DOUBLE TEAM in Q178. Open for the owner: round 33's list (female trainer classes, ROCKET GRUNT,
   ANTIDOTE, ETHER, NUGGET, SODA POP, the nature IMPISH), and Kurt's plural lines, which a script change
   (`bufferitemnameplural`) would let read 'הכנתי לך {STR_VAR_1}' (Q181).
+- Of round 41: the seven picks are proven in a scratch clone only, not on `he/renderer`, so CI's `audit` job fails on
+  the branch until they are there. Shown forced, not reached: the cable club's RECORD CORNER row, the first-time
+  wireless explanation and the contest hall's link lines (their flags or receptionist are not in H&S play). Measured,
+  not shown: the trainer card's BP row and the Exchange Corner scroll lists (Emerald only). The dead size-record
+  sentences (`src/pokemon_size_record.c`) would print the Hebrew metric unit inside English sentences; nothing in H&S
+  reaches them. A native read of ליב', הארט אנד סול, מבוסס על and '{PLAYER} שיחק בקונסולה' (FireRed says 'שיחק עם
+  הקונסולה'). A real link and real hardware. Upstream PR #39's description still lists the PokéGear logo and the game's
+  title as kept and counts 118 images and 9 tilemaps; it is public text, for the owner to edit.
 - Of round 40: the contest list with the renamed Psychic moves and PSYCHIC SEED in PC storage's held-item field were
   measured, not shown. The move relearner was shown with each move in a real learnset: `relpoke` (the method of
   `tours/r20_names/n20_relearner.txt`) changed the move under the cursor but left the list's names as they were, on
