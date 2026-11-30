@@ -576,10 +576,10 @@ static const u8 *const sChoices_LevelCap[] = {
 };
 
 static const u8 *const sChoices_ExpMult[] = {
-    COMPOUND_STRING("x1.0"),
-    COMPOUND_STRING("x1.5"),
-    COMPOUND_STRING("x2.0"),
-    COMPOUND_STRING("x0.0"),
+    COMPOUND_STRING("פי 1"),
+    COMPOUND_STRING("פי 1.5"),
+    COMPOUND_STRING("פי 2"),
+    COMPOUND_STRING("פי 0"),
 };
 
 static const u8 *const sChoices_TrainerIVs[] = {
@@ -608,9 +608,9 @@ static const u8 *const sChoices_PkmnCenter[] = {
 
 static const u8 *const sChoices_Expensive[] = {
     COMPOUND_STRING("כבוי"),
-    COMPOUND_STRING("x5"),
-    COMPOUND_STRING("x10"),
-    COMPOUND_STRING("x50!"),
+    COMPOUND_STRING("פי 5"),
+    COMPOUND_STRING("פי 10"),
+    COMPOUND_STRING("פי 50!"),
 };
 
 static const u8 *const sChoices_EvoLimit[] = {
