@@ -1702,13 +1702,13 @@ LilycoveCity_ContestLobby_Text_PlayerAt4PCounterUseGMode:
 	.string "לפחות שחקן אחד נרשם דרך\n"
 	.string "דלפק הקבלה ל-4 שחקנים.\p"
 	.string "צריכים להיות ארבעה שחקנים\n"
-	.string "מחוברים בכבל קישור של GBA.\p"
+	.string "מחוברים בכבל קישור משחק.\p"
 	.string "כשארבעת השחקנים מוכנים, בחרו בבקשה\n"
 	.string "במצב G (מצב גלובלי) והירשמו שוב.$"
 
 LilycoveCity_ContestLobby_Text_ExplainLinkContest:
 	.string "זו תחרות לשניים עד ארבעה שחקנים\n"
-	.string "במתאם אלחוט או בכבל קישור של GBA.\p"
+	.string "במתאם אלחוט או בכבל קישור משחק.\p"
 	.string "קודם כל, כל משתתף בוחר את\n"
 	.string "המצב שבו הוא רוצה להשתתף.\p"
 	.string "יש שני מצבים שונים.\p"
@@ -1728,7 +1728,7 @@ LilycoveCity_ContestLobby_Text_ExplainEMode:
 	.string "לכל שחקן צריכה להיות מחסנית של\n"
 	.string "פוקימון אמרלד.\p"
 	.string "השחקנים צריכים להיות מחוברים זה לזה\n"
-	.string "במתאמי אלחוט או בכבלי קישור של GBA.\p"
+	.string "במתאמי אלחוט או בכבלי קישור משחק.\p"
 	.string "אם יש פחות מארבעה שחקנים, מאמנים\n"
 	.string "מהאולם ישלימו את ההרכב ל-4 שחקנים.\p"
 	.string "שימו לב: מצב E אינו זמין\n"
@@ -1736,7 +1736,7 @@ LilycoveCity_ContestLobby_Text_ExplainEMode:
 
 LilycoveCity_ContestLobby_Text_ExplainGMode:
 	.string "מצב G (מצב גלובלי) מיועד לארבעה\n"
-	.string "שחקנים המחוברים בכבלי קישור של GBA.\p"
+	.string "שחקנים המחוברים בכבלי קישור משחק.\p"
 	.string "לכל שחקן צריכה להיות מחסנית של\n"
 	.string "פוקימון אמרלד, רובי או ספיר.\p"
 	.string "התחרות מתחילה אחרי שכל השחקנים\n"
@@ -1749,7 +1749,7 @@ LilycoveCity_ContestLobby_Text_NoWirelessAdapterInGMode:
 	.string "מצב G לא עובד\n"
 	.string "עם מתאמי אלחוט.\p"
 	.string "בחרו במצב E או נסו שוב\n"
-	.string "עם כבל קישור של GBA.$"
+	.string "עם כבל קישור משחק.$"
 
 LilycoveCity_ContestLobby_Text_WhichContestMode:
 	.string "באיזה מצב תחרות תרצה\n"
