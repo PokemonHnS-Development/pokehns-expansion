@@ -38,7 +38,8 @@ Pangea_Ruins_hoenn_Movement_StepBack:
 Pangea_Ruins_hoenn_Text_HeartGateShut:
 	.string "Eleven marks are carved into the\n"
 	.string "statues on either side of the way.\p"
-	.string "{STR_VAR_1} of them glow faintly.\p"
+	.string "A faint light has reached\n"
+	.string "{STR_VAR_1} of them.\p"
 	.string "A pressure pushes back from the\n"
 	.string "east, as if the land beyond is\l"
 	.string "waiting for you to see the rest.$"
