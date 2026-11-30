@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Hoenn & Seek 2.2-07: Pangea's vignettes and scene streaming, from data to the ROM.
+"""Hoenn & Seek 2.2-07/08: Pangea's vignettes, scene streaming and behaviours, from data to the ROM.
 
     tools/hoenn/gen_hoenn_pangea.py [--check]
 
@@ -23,11 +23,35 @@ its biomes' files). A file names its map, its zones and its vignettes:
        "anchor": [x, y],                 members are placed nearest to it first
        "area": [x0, y0, x1, y1],         ...on free tiles inside it
        "members": [{"species": "SPECIES_GLOOM", "count": 1,
-                    "behaviour": "wander", "role": "leader",
+                    "behaviour": "patrol", "role": "leader",
+                    "range": 2,          optional: wander / graze range
+                    "path": [[x, y], ...],  patrol, swim_laps
                     "water": false}],    true: placed on surf water, not land
+       "path": [[x, y], ...],            optional: a path shared by its members
+       "perches": [[x, y], ...],         fly: two or more
        "line": "..."}                    the vignette's text (2.2-09 shows it)
     ]
   }
+
+Behaviours (2.2-08; src/hoenn_pangea_behaviour.c explains them). The engine runs
+idle (look around), sleep (face down), wander and swim (wander on water). The
+rest are driven every frame:
+  graze      stays within "range" (2) of its tile: looks about, nibbles, steps;
+  follow     single file behind the vignette's "role": "leader" (the first
+             follower trails the leader, each next one the follower before it);
+  patrol     walks "path" (each point in line with the next, every tile between
+             free), pausing at each; starts on one of its points;
+  swim_laps  the same on water, without pausing; with no "path" it gets a 2x2 to
+             4x3 ring of free water near the anchor. Walkers of one path start on
+             different points and all go the same way round; two on a
+             two-point path would meet head on, so that's refused;
+  fly        sits on one of the vignette's "perches" and flies to another (over
+             anything but objects); a perch on a tree or rock is drawn at
+             elevation 3;
+  chase      runs after the vignette's "role": "target" (or its first member
+             that doesn't chase), which scampers off when caught.
+A vignette's area may reach at most AREA_SLACK tiles past its zone, so a walker
+never leaves the tiles the neighbour rule keeps loaded.
 
 Zones must cover the whole map, one zone per tile (the zone you're in is
 looked up from your tile). Two zones are NEIGHBOURS when an object in one can
@@ -47,10 +71,14 @@ Checks (the run stops on any):
     day/night Pokémon do);
   - the screen budget (check_screens.count_map: objects, palettes and 2.2-03's
     sprite tiles), counting the map's fixed objects and every member;
-  - every member found a tile.
+  - every member found a tile;
+  - every behaviour has what it needs (leader, target, path, perches), and every
+    path point is on its ground, in its area and in line with the next.
 
 Writes:
-  - src/data/hoenn_pangea_vignettes.h: members, zones and the map table;
+  - src/data/hoenn_pangea_vignettes.h: members (with behaviour, partner and
+    path), vignettes (areas), waypoints (paths and perches; one copy of each),
+    zones and the map table;
   - each streamed map's map.json: its pool, the objects running
     HoennSeek_EventScript_PangeaSlot, filling the map up to 64 templates (the
     engine reads the count from the ROM header, so the slots must be there). Fixed objects are kept first, in
@@ -72,13 +100,24 @@ TEMPLATES = 64
 # The engine's spawn window around the player (TrySpawnObjectEvents): x - 9 .. x + 10,
 # y - 7 .. y + 9; plus two tiles for a wanderer and one for the step being taken.
 NEAR_X, NEAR_Y = 10 + 3, 9 + 3
-MOVEMENT = {   # behaviour -> (movement type, range). 2.2-08 replaces these with real behaviours.
-    "wander": ("MOVEMENT_TYPE_WANDER_AROUND", 1),
-    "graze": ("MOVEMENT_TYPE_LOOK_AROUND", 0),
-    "idle": ("MOVEMENT_TYPE_LOOK_AROUND", 0),
-    "sleep": ("MOVEMENT_TYPE_FACE_DOWN", 0),
-    "swim": ("MOVEMENT_TYPE_WANDER_AROUND", 1),
+# behaviour -> (C enum, movement type, default range). ENGINE behaviours use the
+# engine's own movement types; the rest are driven by src/hoenn_pangea_behaviour.c
+# (2.2-08), which explains them, and spawn with MOVEMENT_TYPE_NONE.
+BEHAVIOURS = {
+    "idle":      ("HOENN_PANGEA_BEH_ENGINE", "MOVEMENT_TYPE_LOOK_AROUND", 0),
+    "sleep":     ("HOENN_PANGEA_BEH_ENGINE", "MOVEMENT_TYPE_FACE_DOWN", 0),
+    "wander":    ("HOENN_PANGEA_BEH_ENGINE", "MOVEMENT_TYPE_WANDER_AROUND", 1),
+    "swim":      ("HOENN_PANGEA_BEH_ENGINE", "MOVEMENT_TYPE_WANDER_AROUND", 1),
+    "graze":     ("HOENN_PANGEA_BEH_GRAZE", "MOVEMENT_TYPE_NONE", 2),
+    "follow":    ("HOENN_PANGEA_BEH_FOLLOW", "MOVEMENT_TYPE_NONE", 0),
+    "patrol":    ("HOENN_PANGEA_BEH_PATROL", "MOVEMENT_TYPE_NONE", 0),
+    "swim_laps": ("HOENN_PANGEA_BEH_SWIM_LAPS", "MOVEMENT_TYPE_NONE", 0),
+    "fly":       ("HOENN_PANGEA_BEH_FLY", "MOVEMENT_TYPE_NONE", 0),
+    "chase":     ("HOENN_PANGEA_BEH_CHASE", "MOVEMENT_TYPE_NONE", 0),
 }
+# How far past its zone a vignette's area may reach: driven members roam their
+# whole area, and NEAR_X/NEAR_Y's slack is three tiles.
+AREA_SLACK = 2
 # An object is hidden while its flag is set. HnS sets FLAG_DAY_POKEMON at night and
 # FLAG_NIGHT_POKEMON by day (UpdateTimeOfDay, src/overworld.c), so a day-only member
 # takes FLAG_DAY_POKEMON and a night-only one FLAG_NIGHT_POKEMON.
@@ -111,33 +150,141 @@ def is_slot(o):
     return o.get("script") == SLOT_SCRIPT
 
 
+def free_tile(c, x, y, water, taken):
+    col, elev, beh = c.get((x, y), (1, 0, 0))
+    if col or (x, y) in taken["fixed"]:
+        return False
+    return beh in WATER if water else beh in LAND
+
+
+def straight(m, spec, path, c, water, taken):
+    """Waypoints in the area, on the right ground, each in line with the next
+    (same row or column, every tile between free), so a greedy step reaches it."""
+    x0, y0, x1, y1 = spec["area"]
+    for i, (x, y) in enumerate(path):
+        if not (x0 <= x <= x1 and y0 <= y <= y1) or not free_tile(c, x, y, water, taken):
+            die(f"{m}: vignette {spec['key']}: waypoint ({x},{y}) is outside the area or not free {'water' if water else 'land'}")
+        nx, ny = path[(i + 1) % len(path)]
+        if nx != x and ny != y:
+            die(f"{m}: vignette {spec['key']}: waypoints ({x},{y}) and ({nx},{ny}) aren't in a line")
+        for k in range(1, max(abs(nx - x), abs(ny - y))):
+            tx, ty = x + k * ((nx > x) - (nx < x)), y + k * ((ny > y) - (ny < y))
+            if not free_tile(c, tx, ty, water, taken):
+                die(f"{m}: vignette {spec['key']}: ({tx},{ty}) between waypoints isn't free")
+
+
+def auto_lap(m, spec, c, taken):
+    """The biggest rectangle of free water around the anchor (4x3 down to 2x2)."""
+    x0, y0, x1, y1 = spec["area"]
+    ax, ay = spec["anchor"]
+    best = None
+    for w, h in ((4, 3), (3, 3), (4, 2), (3, 2), (2, 2)):
+        for ly in range(y0, y1 - h + 2):
+            for lx in range(x0, x1 - w + 2):
+                ring = [(x, ly) for x in range(lx, lx + w)] + [(lx + w - 1, y) for y in range(ly + 1, ly + h)] + \
+                       [(x, ly + h - 1) for x in range(lx + w - 2, lx - 1, -1)] + [(lx, y) for y in range(ly + h - 2, ly, -1)]
+                if all(free_tile(c, x, y, True, taken) for x, y in ring):
+                    d = (lx + w / 2 - ax) ** 2 + (ly + h / 2 - ay) ** 2
+                    if best is None or d < best[0]:
+                        best = (d, [(lx, ly), (lx + w - 1, ly), (lx + w - 1, ly + h - 1), (lx, ly + h - 1)])
+        if best:
+            return best[1]
+    die(f"{m}: vignette {spec['key']}: no 2x2 ring of free water for its laps; give it a \"path\"")
+
+
 def place(spec, m, c, taken):
     """Members of one vignette, each a dict ready for the header."""
     x0, y0, x1, y1 = spec["area"]
     ax, ay = spec["anchor"]
     out = []
-    for mem in spec["members"]:
-        want_water = mem.get("water", False)
-        for _ in range(mem.get("count", 1)):
+    flat = [mem for mem in spec["members"] for _ in range(mem.get("count", 1))]
+    roles = [mem.get("role") for mem in flat]
+    last_in_line = None  # followers walk in single file: each trails the one before
+    for idx, mem in enumerate(flat):
+        beh = mem.get("behaviour", "idle")
+        if beh not in BEHAVIOURS:
+            die(f"{m}: vignette {spec['key']}: unknown behaviour {beh}")
+        enum, mv, rng = BEHAVIOURS[beh]
+        rng = mem.get("range", rng)
+        want_water = mem.get("water", beh in ("swim", "swim_laps"))
+        partner, path = 0xFF, []
+        if beh == "follow":
+            if "leader" not in roles:
+                die(f"{m}: vignette {spec['key']}: a follower needs a member with \"role\": \"leader\"")
+            partner = roles.index("leader") if last_in_line is None else last_in_line
+            last_in_line = idx
+        elif beh == "chase":
+            partner = roles.index("target") if "target" in roles else \
+                next((i for i, o in enumerate(flat) if o.get("behaviour") != "chase"), None)
+            if partner is None:
+                die(f"{m}: vignette {spec['key']}: a chaser needs someone to chase (\"role\": \"target\")")
+        elif beh in ("patrol", "swim_laps"):
+            path = [tuple(p) for p in mem.get("path", spec.get("path", []))]
+            if not path:
+                if beh == "patrol":
+                    die(f"{m}: vignette {spec['key']}: a patrol needs a \"path\"")
+                path = auto_lap(m, spec, c, taken)
+            straight(m, spec, path, c, want_water, taken)
+            if len(path) == 2 and sum(1 for o in flat if o.get("behaviour") == beh
+                                      and [tuple(p) for p in o.get("path", spec.get("path", []))] == path) > 1:
+                die(f"{m}: vignette {spec['key']}: two {beh} members on a two-point path would meet head on; "
+                    "give them a loop of three or more points")
+        elif beh == "fly":
+            path = [tuple(p) for p in spec.get("perches", [])]
+            if len(path) < 2:
+                die(f"{m}: vignette {spec['key']}: a flier needs two or more \"perches\"")
+            zx = spec["_zone_rect"]
+            for x, y in path:
+                if not (zx[0] - AREA_SLACK <= x <= zx[2] + AREA_SLACK and zx[1] - AREA_SLACK <= y <= zx[3] + AREA_SLACK):
+                    die(f"{m}: vignette {spec['key']}: perch ({x},{y}) is too far outside its zone")
+        # Patrollers, swimmers and fliers start on one of their own points (the
+        # k-th member of that behaviour on the k-th point); the rest go nearest the anchor.
+        if path:
+            k = sum(1 for o in out if o["behaviour"] == enum)
+            cands = path[k % len(path):] + path[:k % len(path)]
+            spot = next(((x, y) for x, y in cands if (x, y) not in taken["members"] and (x, y) not in taken["fixed"]), None)
+            if spot is None:
+                die(f"{m}: vignette {spec['key']}: more {beh} members than free points")
+            x, y = spot
+            elev = c.get((x, y), (0, 3, 0))[1]
+            if beh in ("patrol", "swim_laps"):
+                # Its own start first, so every walker of a shared path goes the
+                # same way round instead of heading for each other's points.
+                i = path.index(spot)
+                path = path[i:] + path[:i]
+        else:
             spots = []
             for y in range(y0, y1 + 1):
                 for x in range(x0, x1 + 1):
-                    col, elev, beh = c.get((x, y), (1, 0, 0))
-                    if col or (x, y) in taken["fixed"]:
-                        continue
-                    if (beh in WATER) != want_water or (not want_water and beh not in LAND):
+                    if not free_tile(c, x, y, want_water, taken):
                         continue
                     if any(max(abs(x - px), abs(y - py)) < 2 for px, py in taken["members"]):
                         continue
-                    spots.append(((x - ax) ** 2 + (y - ay) ** 2, y, x, elev))
+                    spots.append(((x - ax) ** 2 + (y - ay) ** 2, y, x, c[x, y][1]))
             if not spots:
                 die(f"{m}: vignette {spec['key']}: no free tile left for {mem['species']}")
             _, y, x, elev = min(spots)
-            taken["members"].add((x, y))
-            mv, rng = MOVEMENT.get(mem.get("behaviour", "idle"), MOVEMENT["idle"])
-            out.append({"species": mem["species"], "x": x, "y": y, "elevation": elev, "movement": mv,
-                        "range": rng, "flag": TIME_FLAG[spec.get("time", "always")], "vignette": spec["key"]})
+        if beh == "fly" and elev == 0:
+            elev = 3  # a perch on a tree or rock: drawn as on the ground around it
+        taken["members"].add((x, y))
+        out.append({"species": mem["species"], "x": x, "y": y, "elevation": elev, "movement": mv,
+                    "range": rng, "flag": TIME_FLAG[spec.get("time", "always")], "vignette": spec["key"],
+                    "behaviour": enum, "partner": partner, "path": path, "area": spec["area"]})
     return out
+
+
+def roam(mem):
+    """How far a member can stray from its tile, for the screen check."""
+    if mem["behaviour"] == "HOENN_PANGEA_BEH_ENGINE":
+        return mem["range"]
+    if mem["behaviour"] == "HOENN_PANGEA_BEH_GRAZE":
+        return mem["range"]
+    pts = mem["path"] or []
+    x0, y0, x1, y1 = mem["area"]
+    if pts:
+        x0, y0 = min(p[0] for p in pts), min(p[1] for p in pts)
+        x1, y1 = max(p[0] for p in pts), max(p[1] for p in pts)
+    return max(abs(mem["x"] - x0), abs(mem["x"] - x1), abs(mem["y"] - y0), abs(mem["y"] - y1))
 
 
 def near(a, b):
@@ -183,6 +330,12 @@ def build(path):
         keys.add(spec["key"])
         if spec["zone"] not in zi:
             die(f"{name}: vignette {spec['key']}: no zone {spec['zone']}")
+        zr = zones[zi[spec["zone"]]]["rect"]
+        ax0, ay0, ax1, ay1 = spec["area"]
+        if ax0 < zr[0] - AREA_SLACK or ay0 < zr[1] - AREA_SLACK or ax1 > zr[2] + AREA_SLACK or ay1 > zr[3] + AREA_SLACK:
+            die(f"{name}: vignette {spec['key']}: its area reaches more than {AREA_SLACK} tiles past zone {spec['zone']} "
+                "(streaming only loads a zone's neighbours, and its members roam the whole area)")
+        spec["_zone_rect"] = zr
         by_zone[zi[spec["zone"]]] += place(spec, name, c, taken)
     if sum(len(z) for z in by_zone) > 512:
         die(f"{name}: more than 512 Pokémon (the runtime's member bitmap)")
@@ -195,7 +348,7 @@ def build(path):
     synth = dict(m)
     synth["object_events"] = fixed + [
         {"graphics_id": f"OBJ_EVENT_GFX_MON_BASE+{mem['species']}", "x": mem["x"], "y": mem["y"],
-         "movement_type": mem["movement"], "movement_range_x": mem["range"], "movement_range_y": mem["range"],
+         "movement_type": "MOVEMENT_TYPE_WANDER_AROUND", "movement_range_x": roam(mem), "movement_range_y": roam(mem),
          # check_screens.count_map(m, "night") leaves out objects flagged NIGHT_FLAG
          # (its "day" DAY_FLAG), so hand it the flag of the half each member is hidden
          # in, to have its labels match ours.
@@ -209,7 +362,8 @@ def build(path):
         if o > check_screens.OBJECT_BUDGET or pal > check_screens.PALETTE_BUDGET or t > check_screens.TILE_BUDGET:
             hide = check_screens.NIGHT_FLAG if scen == "night" else check_screens.DAY_FLAG
             seen = sorted({ob["graphics_id"].split("+")[-1] for ob in synth["object_events"]
-                           if ob["flag"] != hide and abs(int(ob["x"]) - at[0]) <= 12 and abs(int(ob["y"]) - at[1]) <= 11})
+                           if ob["flag"] != hide and abs(int(ob["x"]) - at[0]) <= 12 + int(ob.get("movement_range_x", 0))
+                           and abs(int(ob["y"]) - at[1]) <= 11 + int(ob.get("movement_range_y", 0))})
             die(f"{name} ({scen}): a screen needs {o} objects / {pal} palettes / {t} tiles at {at} "
                 f"(budget {check_screens.OBJECT_BUDGET} / {check_screens.PALETTE_BUDGET} / {check_screens.TILE_BUDGET}); "
                 f"near it: {', '.join(seen)}")
@@ -225,14 +379,45 @@ def build(path):
 
 def header(maps):
     L = ["// Generated by tools/hoenn/gen_hoenn_pangea.py from data/hoenn/pangea/vignettes/*.json. Do not edit.",
-         "// Included by src/hoenn_pangea_stream.c, which explains the tables.", ""]
+         "// Included by src/hoenn_pangea_stream.c; the structs are in include/hoenn_pangea.h.", ""]
     for mp in maps:
         sym = mp["name"].replace("_hoenn", "")
+        flat = [mem for zm in mp["by_zone"] for mem in zm]
+        # Vignettes in member order (a vignette's members are together: one zone each).
+        vig, vfirst = [], {}
+        for i, mem in enumerate(flat):
+            if mem["vignette"] not in vfirst:
+                vfirst[mem["vignette"]] = (len(vig), i)
+                vig.append([mem["vignette"], mem["area"], i, 0])
+            vig[vfirst[mem["vignette"]][0]][3] += 1
+        waypoints = []
         L.append(f"static const struct HoennPangeaMember sPangeaMembers_{sym}[] = {{")
-        for zi, zm in enumerate(mp["by_zone"]):
-            for mem in zm:
-                L.append(f"    {{OBJ_EVENT_GFX_MON_BASE + {mem['species']}, {mem['x']}, {mem['y']}, {mem['elevation']}, "
-                         f"{mem['movement']}, {mem['range']}, {mem['flag']}}}, // {mp['zones'][zi]['key']}: {mem['vignette']}")
+        zone_of = [zi for zi, zm in enumerate(mp["by_zone"]) for _ in zm]
+        for i, mem in enumerate(flat):
+            vi, first = vfirst[mem["vignette"]]
+            partner = mem["partner"]
+            plen, pstart = len(mem["path"]), 0
+            if plen:
+                key = list(mem["path"])
+                # Members of a vignette sharing a path share its waypoints.
+                for k in range(len(waypoints) - plen + 1):
+                    if waypoints[k:k + plen] == key:
+                        pstart = k
+                        break
+                else:
+                    pstart = len(waypoints)
+                    waypoints += key
+            L.append(f"    {{OBJ_EVENT_GFX_MON_BASE + {mem['species']}, {mem['x']}, {mem['y']}, {mem['elevation']}, "
+                     f"{mem['movement']}, {mem['range']}, {mem['behaviour']}, {mem['flag']}, {vi}, "
+                     f"{'HOENN_PANGEA_NO_PARTNER' if partner == 0xFF else partner}, {plen}, {pstart}}}, "
+                     f"// {mp['zones'][zone_of[i]]['key']}: {mem['vignette']}")
+        L.append("};")
+        L.append(f"static const struct HoennPangeaVignette sPangeaVignettes_{sym}[] = {{")
+        for key, (x0, y0, x1, y1), first, count in vig:
+            L.append(f"    {{{x0}, {y0}, {x1}, {y1}, {first}, {count}}}, // {key}")
+        L.append("};")
+        L.append(f"static const u8 sPangeaWaypoints_{sym}[][2] = {{")
+        L.append("    " + (", ".join(f"{{{x}, {y}}}" for x, y in waypoints) or "{0, 0}") + ",")
         L.append("};")
         L.append(f"static const struct HoennPangeaZone sPangeaZones_{sym}[] = {{")
         first = 0
@@ -246,7 +431,8 @@ def header(maps):
     L.append("static const struct HoennPangeaStreamMap sPangeaStreamMaps[] = {")
     for mp in maps:
         sym = mp["name"].replace("_hoenn", "")
-        L.append(f"    {{{mp['id']}, sPangeaZones_{sym}, sPangeaMembers_{sym}, ARRAY_COUNT(sPangeaZones_{sym}), {mp['first_slot']}}},")
+        L.append(f"    {{{mp['id']}, sPangeaZones_{sym}, sPangeaMembers_{sym}, sPangeaVignettes_{sym}, sPangeaWaypoints_{sym}, "
+                 f"ARRAY_COUNT(sPangeaZones_{sym}), {mp['first_slot']}}},")
     L.append("};")
     return "\n".join(L) + "\n"
 

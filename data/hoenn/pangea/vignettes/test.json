@@ -1,5 +1,5 @@
 {
-  "comment": "2.2-07's streaming test map (Route 119's layout, reached only by debug warp). Five zones of 28 rows and more Pokémon than the pool holds at once. Remove once a real biome streams (2.2-18). Its pool is cut to 36 slots, fewer than its 50 Pokémon, so walking its length has to free and refill slots.",
+  "comment": "2.2-07's streaming test map (Route 119's layout, reached only by debug warp), with every 2.2-08 behaviour on show. Five zones of 28 rows and more Pokémon than the pool holds: its pool is cut to 36 slots, so walking its length has to free and refill slots. Remove once a real biome streams (2.2-18).",
   "map": "Pangea_Test_hoenn",
   "pool": 36,
   "zones": [
@@ -67,8 +67,22 @@
       "members": [
         {
           "species": "SPECIES_ZIGZAGOON",
-          "count": 3,
-          "behaviour": "wander"
+          "behaviour": "patrol",
+          "path": [
+            [
+              31,
+              9
+            ],
+            [
+              31,
+              22
+            ]
+          ]
+        },
+        {
+          "species": "SPECIES_ZIGZAGOON",
+          "count": 2,
+          "behaviour": "graze"
         }
       ]
     },
@@ -90,7 +104,7 @@
         {
           "species": "SPECIES_ODDISH",
           "count": 3,
-          "behaviour": "wander"
+          "behaviour": "graze"
         }
       ]
     },
@@ -120,60 +134,54 @@
       "zone": "INSTITUTE",
       "time": "day",
       "anchor": [
-        21,
-        40
+        18,
+        38
       ],
       "area": [
         16,
         36,
-        30,
-        46
+        22,
+        42
       ],
       "members": [
         {
           "species": "SPECIES_AZUMARILL",
-          "behaviour": "swim",
+          "behaviour": "swim_laps",
           "role": "leader",
-          "water": true
+          "path": [
+            [
+              16,
+              36
+            ],
+            [
+              20,
+              36
+            ],
+            [
+              20,
+              40
+            ],
+            [
+              16,
+              40
+            ]
+          ]
         },
         {
           "species": "SPECIES_MARILL",
           "count": 2,
-          "behaviour": "swim",
+          "behaviour": "follow",
           "water": true
         }
       ]
     },
     {
-      "key": "SURSKIT_SKATERS",
-      "zone": "INSTITUTE",
-      "time": "always",
-      "anchor": [
-        28,
-        50
-      ],
-      "area": [
-        22,
-        46,
-        35,
-        55
-      ],
-      "members": [
-        {
-          "species": "SPECIES_SURSKIT",
-          "count": 3,
-          "behaviour": "swim",
-          "water": true
-        }
-      ]
-    },
-    {
-      "key": "LINOONE_RUN",
+      "key": "LINOONE_TAG",
       "zone": "INSTITUTE",
       "time": "day",
       "anchor": [
         10,
-        46
+        44
       ],
       "area": [
         5,
@@ -184,8 +192,17 @@
       "members": [
         {
           "species": "SPECIES_LINOONE",
-          "count": 3,
-          "behaviour": "wander"
+          "behaviour": "chase"
+        },
+        {
+          "species": "SPECIES_LINOONE",
+          "behaviour": "wander",
+          "role": "target",
+          "range": 2
+        },
+        {
+          "species": "SPECIES_LINOONE",
+          "behaviour": "graze"
         }
       ]
     },
@@ -195,19 +212,37 @@
       "time": "night",
       "anchor": [
         10,
-        46
+        44
       ],
       "area": [
         5,
-        38,
+        32,
         15,
         54
+      ],
+      "perches": [
+        [
+          6,
+          36
+        ],
+        [
+          12,
+          40
+        ],
+        [
+          8,
+          50
+        ],
+        [
+          13,
+          46
+        ]
       ],
       "members": [
         {
           "species": "SPECIES_HOOTHOOT",
           "count": 3,
-          "behaviour": "idle"
+          "behaviour": "fly"
         }
       ]
     },
@@ -228,13 +263,45 @@
       "members": [
         {
           "species": "SPECIES_NUZLEAF",
-          "behaviour": "wander",
-          "role": "leader"
+          "behaviour": "patrol",
+          "role": "leader",
+          "path": [
+            [
+              14,
+              56
+            ],
+            [
+              14,
+              65
+            ]
+          ]
         },
         {
           "species": "SPECIES_SEEDOT",
           "count": 3,
-          "behaviour": "wander"
+          "behaviour": "follow"
+        }
+      ]
+    },
+    {
+      "key": "SHROOMISH_NAP",
+      "zone": "MEADOW",
+      "time": "day",
+      "anchor": [
+        28,
+        62
+      ],
+      "area": [
+        22,
+        58,
+        36,
+        66
+      ],
+      "members": [
+        {
+          "species": "SPECIES_SHROOMISH",
+          "count": 2,
+          "behaviour": "sleep"
         }
       ]
     },
@@ -252,11 +319,29 @@
         20,
         70
       ],
+      "perches": [
+        [
+          10,
+          57
+        ],
+        [
+          16,
+          60
+        ],
+        [
+          12,
+          66
+        ],
+        [
+          18,
+          57
+        ]
+      ],
       "members": [
         {
           "species": "SPECIES_VOLBEAT",
           "count": 4,
-          "behaviour": "wander"
+          "behaviour": "fly"
         }
       ]
     },
@@ -270,16 +355,19 @@
       ],
       "area": [
         20,
-        56,
+        58,
         34,
         76
       ],
       "members": [
         {
           "species": "SPECIES_LOTAD",
-          "count": 3,
-          "behaviour": "swim",
-          "water": true
+          "count": 2,
+          "behaviour": "swim_laps"
+        },
+        {
+          "species": "SPECIES_LOTAD",
+          "behaviour": "swim"
         }
       ]
     },
@@ -289,7 +377,7 @@
       "time": "always",
       "anchor": [
         16,
-        100
+        104
       ],
       "area": [
         4,
@@ -300,9 +388,31 @@
       "members": [
         {
           "species": "SPECIES_SURSKIT",
-          "count": 4,
-          "behaviour": "swim",
-          "water": true
+          "count": 2,
+          "behaviour": "swim_laps",
+          "path": [
+            [
+              10,
+              107
+            ],
+            [
+              19,
+              107
+            ],
+            [
+              19,
+              109
+            ],
+            [
+              10,
+              109
+            ]
+          ]
+        },
+        {
+          "species": "SPECIES_SURSKIT",
+          "count": 2,
+          "behaviour": "swim"
         }
       ]
     },
@@ -324,12 +434,12 @@
         {
           "species": "SPECIES_ZIGZAGOON",
           "count": 3,
-          "behaviour": "wander"
+          "behaviour": "graze"
         }
       ]
     },
     {
-      "key": "POOCHYENA_PACK",
+      "key": "POOCHYENA_TAG",
       "zone": "PONDS",
       "time": "night",
       "anchor": [
@@ -345,8 +455,17 @@
       "members": [
         {
           "species": "SPECIES_POOCHYENA",
-          "count": 3,
-          "behaviour": "wander"
+          "behaviour": "chase"
+        },
+        {
+          "species": "SPECIES_POOCHYENA",
+          "behaviour": "wander",
+          "role": "target",
+          "range": 2
+        },
+        {
+          "species": "SPECIES_POOCHYENA",
+          "behaviour": "graze"
         }
       ]
     },
@@ -378,7 +497,7 @@
       "time": "day",
       "anchor": [
         22,
-        122
+        119
       ],
       "area": [
         10,
@@ -389,13 +508,23 @@
       "members": [
         {
           "species": "SPECIES_GLOOM",
-          "behaviour": "graze",
-          "role": "leader"
+          "behaviour": "patrol",
+          "role": "leader",
+          "path": [
+            [
+              12,
+              119
+            ],
+            [
+              34,
+              119
+            ]
+          ]
         },
         {
           "species": "SPECIES_ODDISH",
           "count": 3,
-          "behaviour": "graze"
+          "behaviour": "follow"
         }
       ]
     },
@@ -413,15 +542,33 @@
         36,
         134
       ],
+      "perches": [
+        [
+          14,
+          117
+        ],
+        [
+          30,
+          117
+        ],
+        [
+          22,
+          130
+        ],
+        [
+          33,
+          124
+        ]
+      ],
       "members": [
         {
           "species": "SPECIES_HOOTHOOT",
           "count": 2,
-          "behaviour": "idle"
+          "behaviour": "fly"
         },
         {
           "species": "SPECIES_NOCTOWL",
-          "behaviour": "idle"
+          "behaviour": "fly"
         }
       ]
     }

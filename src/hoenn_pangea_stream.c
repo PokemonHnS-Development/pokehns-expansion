@@ -38,6 +38,9 @@
 // so the engine hides the half that isn't out. Both halves hold slots; the
 // generator counts them together.
 //
+// Behaviours (2.2-08). After streaming, the same frame hook runs
+// src/hoenn_pangea_behaviour.c over the members that are out.
+//
 // Loading a map. HoennPangeaOnMapLoad (src/hoenn_pangea.c) calls
 // HoennPangeaStreamOnMapLoad after the ROM templates are loaded and before objects
 // spawn, so the first frame already has the right Pokémon.
@@ -45,6 +48,7 @@
 #include "event_data.h"
 #include "event_object_movement.h"
 #include "hoenn.h"
+#include "hoenn_pangea.h"
 #include "constants/event_objects.h"
 #include "constants/event_object_movement.h"
 #include "constants/flags.h"
@@ -53,32 +57,6 @@
 #include "constants/trainer_types.h"
 
 #if IS_HNS
-
-struct HoennPangeaMember
-{
-    u16 graphicsId;
-    u8 x, y;
-    u8 elevation;
-    u8 movementType;
-    u8 range;
-    u16 flagId;      // 0, FLAG_DAY_POKEMON (day only) or FLAG_NIGHT_POKEMON (night only)
-};
-
-struct HoennPangeaZone
-{
-    u8 x0, y0, x1, y1;   // inclusive, in map tiles
-    u16 first, count;    // its members: members[first .. first + count - 1]
-    u32 neighbours;      // a bit per zone of the same map
-};
-
-struct HoennPangeaStreamMap
-{
-    u16 mapId;           // MAP_GROUP << 8 | MAP_NUM, as the MAP_* constants
-    const struct HoennPangeaZone *zones;
-    const struct HoennPangeaMember *members;
-    u8 zoneCount;
-    u8 firstSlot;        // the first pool slot's template index (after the fixed objects)
-};
 
 #include "data/hoenn_pangea_vignettes.h"
 
@@ -127,6 +105,7 @@ static u32 ZoneOfMember(const struct HoennPangeaStreamMap *map, u32 member)
 
 static void EmptySlot(struct ObjectEventTemplate *t)
 {
+    HoennPangeaBehaviourReset(t - gSaveBlock1Ptr->objectEventTemplates);
     t->graphicsId = OBJ_EVENT_GFX_MON_BASE + SPECIES_NONE;
     t->kind = OBJ_KIND_NORMAL;
     t->x = t->y = 0;
@@ -142,6 +121,7 @@ static void EmptySlot(struct ObjectEventTemplate *t)
 
 static void FillSlot(struct ObjectEventTemplate *t, const struct HoennPangeaMember *m, u32 member)
 {
+    HoennPangeaBehaviourReset(t - gSaveBlock1Ptr->objectEventTemplates);
     t->graphicsId = m->graphicsId;
     t->kind = OBJ_KIND_NORMAL;
     t->x = m->x;
@@ -209,6 +189,13 @@ static void Stream(const struct HoennPangeaStreamMap *map, u32 zone, bool32 spaw
     }
 }
 
+static void ResetAllBehaviours(void)
+{
+    u32 i;
+    for (i = 0; i < OBJECT_EVENT_TEMPLATES_COUNT; i++)
+        HoennPangeaBehaviourReset(i);
+}
+
 static void Update(bool32 spawned)
 {
     const struct HoennPangeaStreamMap *map = sStreamMap;
@@ -232,6 +219,7 @@ void HoennPangeaStreamOnMapLoad(void)
     if (sStreamMap == NULL)
         return;
     FlagSet(FLAG_HOENN_PANGEA_POOL_EMPTY);
+    ResetAllBehaviours();
     sStreamZone = NO_ZONE;
     sStreamX = sStreamY = -1;
     Update(FALSE); // nothing has spawned yet
@@ -250,10 +238,12 @@ void HoennPangeaStreamUpdate(void)
             return;
         }
         sStreamMap = map;
+        ResetAllBehaviours();
         sStreamZone = NO_ZONE;
         sStreamX = sStreamY = -1;
     }
     Update(TRUE);
+    HoennPangeaBehaviourUpdate(sStreamMap); // 2.2-08: the members that move on their own
 }
 
 #endif // IS_HNS
