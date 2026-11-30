@@ -133,6 +133,60 @@
       "var": "VAR_TEMP_0",
       "var_value": "0",
       "script": "PangeaJoin_Pangea_Highlands_hoenn_31_0"
+    },
+    {
+      "type": "trigger",
+      "x": 26,
+      "y": 57,
+      "elevation": 0,
+      "var": "VAR_TEMP_0",
+      "var_value": "0",
+      "script": "PangeaJoin_Pangea_Highlands_hoenn_26_57"
+    },
+    {
+      "type": "trigger",
+      "x": 27,
+      "y": 57,
+      "elevation": 0,
+      "var": "VAR_TEMP_0",
+      "var_value": "0",
+      "script": "PangeaJoin_Pangea_Highlands_hoenn_27_57"
+    },
+    {
+      "type": "trigger",
+      "x": 28,
+      "y": 57,
+      "elevation": 0,
+      "var": "VAR_TEMP_0",
+      "var_value": "0",
+      "script": "PangeaJoin_Pangea_Highlands_hoenn_28_57"
+    },
+    {
+      "type": "trigger",
+      "x": 29,
+      "y": 57,
+      "elevation": 0,
+      "var": "VAR_TEMP_0",
+      "var_value": "0",
+      "script": "PangeaJoin_Pangea_Highlands_hoenn_29_57"
+    },
+    {
+      "type": "trigger",
+      "x": 30,
+      "y": 57,
+      "elevation": 0,
+      "var": "VAR_TEMP_0",
+      "var_value": "0",
+      "script": "PangeaJoin_Pangea_Highlands_hoenn_30_57"
+    },
+    {
+      "type": "trigger",
+      "x": 31,
+      "y": 57,
+      "elevation": 0,
+      "var": "VAR_TEMP_0",
+      "var_value": "0",
+      "script": "PangeaJoin_Pangea_Highlands_hoenn_31_57"
     }
   ],
   "bg_events": []

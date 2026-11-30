@@ -715,6 +715,14 @@
      "legend": {"D": {"src": "LAYOUT_ROUTE124", "from": [10, 3]}}}
    ]
   },
+  "Pangea_Caverns_hoenn": {
+   "_": "2.2-21: CAVERNS, the dark caves under the HIGHLANDS, between OLD FOREST and SUNKEN RUINS. The base is the 2.2-05 mockup (caverns.json, painted from Dark Cave and Union Cave 1F); gaps north (HIGHLANDS), west (OLD FOREST) and east (SUNKEN RUINS).",
+   "source": "LAYOUT_DARK_CAVE_SOUTH_SIDE_HNS", "layout": "LAYOUT_PANGEA_CAVERNS_HOENN", "base": "data/hoenn/pangea/mockups/caverns.bin", "border": "source",
+   "ops": [
+    {"_": "inside corners the painter drew as a straight wall: floor to the north-west (Dark Cave's 2a4)", "cells": [[10, 10], [62, 10], [48, 14], [60, 20], [10, 26], [44, 26], [42, 28], [26, 32], [58, 32], [56, 34], [44, 38], [12, 40], [42, 40], [58, 44], [56, 46], [54, 48], [40, 50], [52, 50], [38, 52], [50, 52], [36, 54]], "from": [7, 12]},
+    {"_": "and floor to the south-east (Dark Cave's 29b), so the rim turns down into the wall instead of overhanging it", "cells": [[5, 3], [49, 3], [3, 5], [25, 5], [47, 5], [15, 11], [13, 13], [7, 19], [13, 29], [45, 29], [7, 35], [35, 35], [5, 37], [31, 37], [3, 39], [13, 41], [47, 43]], "from": [43, 5]}
+   ]
+  },
   "Pangea_Deep_hoenn": {
    "_": "2.2-20: THE DEEP, the seabed under THE SHORE (same coordinates: Dive and surfacing keep your x, y). The base is the 2.2-05 mockup (deep.json, painted from Underwater Routes 124/126/127).",
    "source": "LAYOUT_UNDERWATER_ROUTE124",

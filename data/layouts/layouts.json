@@ -16541,6 +16541,18 @@
       "layout_version": "emerald"
     },
     {
+      "id": "LAYOUT_PANGEA_CAVERNS_HOENN",
+      "name": "Pangea_Caverns_hoenn_Layout",
+      "width": 64,
+      "height": 56,
+      "primary_tileset": "gTileset_Johto_General_Hns",
+      "secondary_tileset": "gTileset_Cave_Default_Hns",
+      "border_filepath": "data/layouts/Pangea_Caverns_hoenn/border.bin",
+      "blockdata_filepath": "data/layouts/Pangea_Caverns_hoenn/map.bin",
+      "game_version": "hns",
+      "layout_version": "hns"
+    },
+    {
       "id": "LAYOUT_CELADON_CITY_FLORISTS_HOUSE_HOENN",
       "name": "CeladonCity_FloristsHouse_hoenn_Layout",
       "width": 13,

@@ -354,3 +354,103 @@ PangeaJoin_Pangea_Frost_hoenn_39_55::
 	warp MAP_PANGEA_HIGHLANDS_HOENN, 31, 1
 	waitstate
 	end
+
+PangeaJoin_Pangea_Forest_hoenn_65_22::
+	warp MAP_PANGEA_CAVERNS_HOENN, 1, 22
+	waitstate
+	end
+
+PangeaJoin_Pangea_Forest_hoenn_65_23::
+	warp MAP_PANGEA_CAVERNS_HOENN, 1, 23
+	waitstate
+	end
+
+PangeaJoin_Pangea_Forest_hoenn_65_24::
+	warp MAP_PANGEA_CAVERNS_HOENN, 1, 24
+	waitstate
+	end
+
+PangeaJoin_Pangea_Forest_hoenn_65_25::
+	warp MAP_PANGEA_CAVERNS_HOENN, 1, 25
+	waitstate
+	end
+
+PangeaJoin_Pangea_Caverns_hoenn_0_22::
+	warp MAP_PANGEA_FOREST_HOENN, 64, 22
+	waitstate
+	end
+
+PangeaJoin_Pangea_Caverns_hoenn_0_23::
+	warp MAP_PANGEA_FOREST_HOENN, 64, 23
+	waitstate
+	end
+
+PangeaJoin_Pangea_Caverns_hoenn_0_24::
+	warp MAP_PANGEA_FOREST_HOENN, 64, 24
+	waitstate
+	end
+
+PangeaJoin_Pangea_Caverns_hoenn_0_25::
+	warp MAP_PANGEA_FOREST_HOENN, 64, 25
+	waitstate
+	end
+
+PangeaJoin_Pangea_Highlands_hoenn_26_57::
+	warp MAP_PANGEA_CAVERNS_HOENN, 28, 1
+	waitstate
+	end
+
+PangeaJoin_Pangea_Highlands_hoenn_27_57::
+	warp MAP_PANGEA_CAVERNS_HOENN, 29, 1
+	waitstate
+	end
+
+PangeaJoin_Pangea_Highlands_hoenn_28_57::
+	warp MAP_PANGEA_CAVERNS_HOENN, 30, 1
+	waitstate
+	end
+
+PangeaJoin_Pangea_Highlands_hoenn_29_57::
+	warp MAP_PANGEA_CAVERNS_HOENN, 31, 1
+	waitstate
+	end
+
+PangeaJoin_Pangea_Highlands_hoenn_30_57::
+	warp MAP_PANGEA_CAVERNS_HOENN, 32, 1
+	waitstate
+	end
+
+PangeaJoin_Pangea_Highlands_hoenn_31_57::
+	warp MAP_PANGEA_CAVERNS_HOENN, 33, 1
+	waitstate
+	end
+
+PangeaJoin_Pangea_Caverns_hoenn_28_0::
+	warp MAP_PANGEA_HIGHLANDS_HOENN, 26, 56
+	waitstate
+	end
+
+PangeaJoin_Pangea_Caverns_hoenn_29_0::
+	warp MAP_PANGEA_HIGHLANDS_HOENN, 27, 56
+	waitstate
+	end
+
+PangeaJoin_Pangea_Caverns_hoenn_30_0::
+	warp MAP_PANGEA_HIGHLANDS_HOENN, 28, 56
+	waitstate
+	end
+
+PangeaJoin_Pangea_Caverns_hoenn_31_0::
+	warp MAP_PANGEA_HIGHLANDS_HOENN, 29, 56
+	waitstate
+	end
+
+PangeaJoin_Pangea_Caverns_hoenn_32_0::
+	warp MAP_PANGEA_HIGHLANDS_HOENN, 30, 56
+	waitstate
+	end
+
+PangeaJoin_Pangea_Caverns_hoenn_33_0::
+	warp MAP_PANGEA_HIGHLANDS_HOENN, 31, 56
+	waitstate
+	end

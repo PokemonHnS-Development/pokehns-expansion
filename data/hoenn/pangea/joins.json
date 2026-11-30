@@ -12,6 +12,8 @@
   {"a": ["Pangea_Riverlands_hoenn", "E"], "b": ["Pangea_Shore_hoenn", "W"], "part": "2.2-19"},
   {"a": ["Pangea_Highlands_hoenn", "E"], "b": ["Pangea_Dunes_hoenn", "W"], "part": "2.2-15"},
   {"a": ["Pangea_Ember_hoenn", "E"], "b": ["Pangea_Highlands_hoenn", "W"], "part": "2.2-16"},
-  {"a": ["Pangea_Highlands_hoenn", "N"], "b": ["Pangea_Frost_hoenn", "S"], "part": "2.2-17"}
+  {"a": ["Pangea_Highlands_hoenn", "N"], "b": ["Pangea_Frost_hoenn", "S"], "part": "2.2-17"},
+  {"a": ["Pangea_Forest_hoenn", "E"], "b": ["Pangea_Caverns_hoenn", "W"], "part": "2.2-21"},
+  {"a": ["Pangea_Highlands_hoenn", "S"], "b": ["Pangea_Caverns_hoenn", "N"], "part": "2.2-21"}
  ]
 }

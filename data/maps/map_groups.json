@@ -1856,13 +1856,14 @@
     "Route41_Lagoon_hoenn",
     "Pangea_Edge_hoenn",
     "Pangea_Forest_hoenn",
-    "Pangea_Riverlands_hoenn",
-    "Pangea_Shore_hoenn",
-    "Pangea_Deep_hoenn",
     "Pangea_Highlands_hoenn",
     "Pangea_Dunes_hoenn",
     "Pangea_Ember_hoenn",
     "Pangea_Frost_hoenn",
+    "Pangea_Riverlands_hoenn",
+    "Pangea_Shore_hoenn",
+    "Pangea_Deep_hoenn",
+    "Pangea_Caverns_hoenn",
     "Pangea_Test_hoenn"
   ]
 }
