@@ -2569,8 +2569,7 @@ is the build of the merge (below). Scratch in `<private>/scratch/screens/r25/`, 
   wireless explanation and the contest hall's link lines (their flags or receptionist are not in H&S play). Measured,
   not shown: the trainer card's BP row and the Exchange Corner scroll lists (Emerald only). The dead size-record
   sentences (`src/pokemon_size_record.c`) would print the Hebrew metric unit inside English sentences; nothing in H&S
-  reaches them. A native read of ליב', הארט אנד סול, מבוסס על and '{PLAYER} שיחק בקונסולה' (FireRed says 'שיחק עם
-  הקונסולה'). A real link and real hardware. Upstream PR #39's description still lists the PokéGear logo and the game's
+  reaches them. A native read of ליב', הארט אנד סול and מבוסס על. A real link and real hardware. Upstream PR #39's description still lists the PokéGear logo and the game's
   title as kept and counts 118 images and 9 tilemaps; it is public text, for the owner to edit.
 - Of round 40: the contest list with the renamed Psychic moves and PSYCHIC SEED in PC storage's held-item field were
   measured, not shown. The move relearner was shown with each move in a real learnset: `relpoke` (the method of
