@@ -1379,7 +1379,7 @@ BattleFrontier_BattleTowerLobby_Text_ExplainMultiLinkRules_hns:
 	.string "מצב קרב מרובה בקישור מיועד\n"
 	.string "לשני חברים שמתמודדים יחד.\p"
 	.string "אתה והחבר שלך צריכים להיות מחוברים\n"
-	.string "במתאמי אלחוט או בכבל קישור של GBA.\p"
+	.string "במתאמי אלחוט או בכבל קישור משחק.\p"
 	.string "צריך לבחור שני פוקימונים\n"
 	.string "בדלפק הרישום.\p"
 	.string "הפוקימונים האלה צריכים להיות\n"
