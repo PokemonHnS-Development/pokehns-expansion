@@ -408,6 +408,7 @@ extern const u8 Debug_EventScript_PrintTimeOfDay[];
 extern const u8 Debug_EventScript_TellTheTime[];
 extern const u8 Debug_EventScript_FakeRTCNotEnabled[];
 extern const u8 HoennDebug_EventScript_TimeWeather[]; // Hoenn & Seek (data/scripts/hoenn_debug.inc)
+extern const u8 HoennDebug_EventScript_PangeaUnlock[]; // Hoenn & Seek 2.2-11 (data/scripts/hoenn_pangea_lane_a.inc)
 
 extern const u8 Debug_BerryPestsDisabled[];
 extern const u8 Debug_BerryWeedsDisabled[];
@@ -573,6 +574,7 @@ static const struct DebugMenuOption sDebugMenu_Actions_Utilities[] =
     { COMPOUND_STRING("Font Test…"),        DebugAction_ExecuteScript, Debug_EventScript_FontTest },
     { COMPOUND_STRING("Time Functions…"),   DebugAction_OpenSubMenu, sDebugMenu_Actions_TimeMenu, },
     { COMPOUND_STRING("H&S time & weather…"), DebugAction_ExecuteScript, HoennDebug_EventScript_TimeWeather }, // Hoenn & Seek
+    { COMPOUND_STRING("H&S Pangea unlock"), DebugAction_ExecuteScript, HoennDebug_EventScript_PangeaUnlock }, // Hoenn & Seek 2.2-11
     { COMPOUND_STRING("Watch credits…"),    DebugAction_Util_WatchCredits },
     { COMPOUND_STRING("Cheat start"),       DebugAction_Util_CheatStart },
     { COMPOUND_STRING("Berry Functions…"),  DebugAction_OpenSubMenu, sDebugMenu_Actions_BerryFunctions },

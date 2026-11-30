@@ -17,6 +17,10 @@
 //     TODAY, then its rumor or found line (re-flowed: the message-box line
 //     breaks become plain ones, so nothing waits for a button). B: back.
 //   - B on the list goes back to the main menu with the cursor on JOURNAL.
+//   - 2.2-11: once the final Red is beaten, a fifth tab, PANGEA, lists the
+//     five unlock conditions and (after the first visit) the twelve biomes,
+//     ticked when done. Its rows are ids from HOENN_PANGEA_ROW_COND up, which
+//     no journal entry reaches; src/hoenn_pangea_lane_a.c names and fills them.
 //
 // Substructs: POKENAV_SUBSTRUCT_JOURNAL (the tab, the rows, the input
 // handler) and POKENAV_SUBSTRUCT_JOURNAL_GFX (windows and tilemaps), freed by
@@ -43,6 +47,8 @@
 #if IS_HNS
 
 #define TAB_COUNT       (HOENN_JOURNAL_PAGE_COUNT + 1)
+#define PAGE_PANGEA     (HOENN_JOURNAL_PAGE_TODAY + 1) // 2.2-11: the last tab, once the final Red is beaten
+#define IS_PANGEA_ROW(e) ((e) >= HOENN_PANGEA_ROW_COND && (e) != ROW_NOTHING)
 #define ROW_NOTHING     0xFF // the empty TODAY's one row
 #define CHECK_TILE_TOP  0x5000 // BG3 palette 5, tiles 0 and 1 (check.png)
 #define CHECK_TILE_NONE 0x5002 // the list's own blank fill tile
@@ -110,13 +116,19 @@ static const u16 sJournalCheck_Pal[] = INCBIN_U16("graphics/pokenav/hns/journal/
 static const u32 sJournalCheck_Gfx[] = INCBIN_U32("graphics/pokenav/hns/journal/check.4bpp.smol");
 
 // TODAY first, then the regions in the journal's own order.
-static const u8 sTabs[TAB_COUNT] =
+static const u8 sTabs[TAB_COUNT + 1] =
 {
     HOENN_JOURNAL_PAGE_TODAY,
     HOENN_JOURNAL_PAGE_JOHTO,
     HOENN_JOURNAL_PAGE_KANTO,
     HOENN_JOURNAL_PAGE_HOENN,
+    PAGE_PANGEA,
 };
+
+static u32 TabCount(void)
+{
+    return TAB_COUNT + (HoennPangeaJournalShown() ? 1 : 0);
+}
 
 static const u8 sText_Found[] = _("Found {STR_VAR_1} of {STR_VAR_2}");
 static const u8 sText_OnToday[] = _("On today: {STR_VAR_2}");
@@ -228,7 +240,12 @@ void FreeJournalSubstruct1(void)
 static void BuildTabRows(struct Pokenav_Journal *journal)
 {
     u8 entries[HOENN_JOURNAL_ENTRIES];
-    u32 i, n = HoennJournalPageEntries(sTabs[journal->tab], entries);
+    u32 i, n;
+
+    if (sTabs[journal->tab] == PAGE_PANGEA)
+        n = HoennPangeaJournalRows(entries);
+    else
+        n = HoennJournalPageEntries(sTabs[journal->tab], entries);
 
     for (i = 0; i < n; i++)
         journal->rows[i].item.mon.data = entries[i];
@@ -260,9 +277,9 @@ static u32 HandleJournalInput(struct Pokenav_Journal *journal)
     if (JOY_NEW(L_BUTTON | R_BUTTON))
     {
         if (JOY_NEW(R_BUTTON))
-            journal->tab = (journal->tab + 1) % TAB_COUNT;
+            journal->tab = (journal->tab + 1) % TabCount();
         else
-            journal->tab = (journal->tab + TAB_COUNT - 1) % TAB_COUNT;
+            journal->tab = (journal->tab + TabCount() - 1) % TabCount();
         BuildTabRows(journal);
         return JOURNAL_FUNC_TAB;
     }
@@ -443,6 +460,8 @@ static void BufferJournalRow(struct PokenavListItem *item, u8 *dest)
 
     if (entry == ROW_NOTHING)
         name = sText_NothingToday;
+    else if (IS_PANGEA_ROW(entry))
+        name = HoennPangeaJournalRowName(entry, gStringVar3);
     else if (HoennJournalEntryState(entry) == HOENN_JOURNAL_NOT_HEARD)
         name = sText_Unread;
     else
@@ -457,7 +476,12 @@ static void DrawJournalRowCheck(u16 windowId, u32 index, u32 tileOffset)
     struct Pokenav_Journal *journal = GetSubstructPtr(POKENAV_SUBSTRUCT_JOURNAL);
     u16 *tilemap = GetBgTilemapBuffer(GetWindowAttribute(windowId, WINDOW_BG));
     u32 entry = journal->rows[index].item.mon.data;
-    bool32 found = (entry != ROW_NOTHING && HoennJournalEntryState(entry) == HOENN_JOURNAL_FOUND);
+    bool32 found;
+
+    if (IS_PANGEA_ROW(entry))
+        found = HoennPangeaJournalRowDone(entry);
+    else
+        found = (entry != ROW_NOTHING && HoennJournalEntryState(entry) == HOENN_JOURNAL_FOUND);
 
     tilemap += tileOffset * 64 + 0x1D;
     tilemap[0] = found ? CHECK_TILE_TOP : CHECK_TILE_NONE;
@@ -475,13 +499,22 @@ static void PrintTabInfo(struct Pokenav_JournalGfx *gfx)
 {
     struct Pokenav_Journal *journal = GetSubstructPtr(POKENAV_SUBSTRUCT_JOURNAL);
     u32 page = sTabs[journal->tab], found, total;
-    const u8 *name = HoennJournalPageName(page);
+    const u8 *name = (page == PAGE_PANGEA) ? HoennPangeaJournalTabName() : HoennJournalPageName(page);
 
     FillWindowPixelBuffer(gfx->tabWindowId, PIXEL_FILL(1));
     AddTextPrinterParameterized(gfx->tabWindowId, FONT_NARROW, name, GetStringCenterAlignXOffset(FONT_NARROW, name, 88), 1, TEXT_SKIP_DRAW, NULL);
     CopyWindowToVram(gfx->tabWindowId, COPYWIN_FULL);
 
     FillWindowPixelBuffer(gfx->infoWindowId, PIXEL_FILL(1));
+    if (page == PAGE_PANGEA)
+    {
+        HoennPangeaJournalInfo(gStringVar4, gStringVar3);
+        PrintInfoLine(gfx->infoWindowId, gStringVar4, 1);
+        PrintInfoLine(gfx->infoWindowId, gStringVar3, 17);
+        PrintInfoLine(gfx->infoWindowId, sText_Tabs, 49);
+        CopyWindowToVram(gfx->infoWindowId, COPYWIN_FULL);
+        return;
+    }
     HoennJournalPageCounts(page, &found, &total);
     ConvertIntToDecimalStringN(gStringVar1, found, STR_CONV_MODE_LEFT_ALIGN, 3);
     ConvertIntToDecimalStringN(gStringVar2, total, STR_CONV_MODE_LEFT_ALIGN, 3);
@@ -530,6 +563,16 @@ static void PrintEntry(struct Pokenav_JournalGfx *gfx)
     const u8 *when = NULL;
 
     FillWindowPixelBuffer(gfx->entryWindowId, PIXEL_FILL(1));
+    if (IS_PANGEA_ROW(entry))
+    {
+        // The text first: filling its counts uses STR_VAR_1/2, which the
+        // name (a map section's, into STR_VAR_3) doesn't touch.
+        const u8 *text = HoennPangeaJournalRowText(entry);
+        line = PrintEntryLines(gfx->entryWindowId, HoennPangeaJournalRowName(entry, gStringVar3), line, sEntryNameColors);
+        PrintEntryLines(gfx->entryWindowId, text, line, sEntryTextColors);
+        CopyWindowToVram(gfx->entryWindowId, COPYWIN_GFX);
+        return;
+    }
     if (HoennJournalEntryState(entry) != HOENN_JOURNAL_NOT_HEARD)
         line = PrintEntryLines(gfx->entryWindowId, HoennJournalEntryName(entry), line, sEntryNameColors);
     if (sTabs[journal->tab] == HOENN_JOURNAL_PAGE_TODAY)

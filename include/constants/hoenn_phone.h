@@ -105,7 +105,7 @@
 // ---- Hoenn & Seek 2.2, Pangea (hoenn-docs/lanes/2.2-lanes.md) ----
 #define HOENN_CALL_22_LANE_A_FIRST 160
 #define HOENN_CALL_22_LANE_A_LAST  179
-// (2.2 lane A's calls)
+#define HOENN_CALL_PANGEA_ELM (HOENN_CALL_22_LANE_A_FIRST + 0) // 2.2-11: ELM, KURT felt the ILEX shrine stir (all five unlock conditions)
 
 #define HOENN_CALL_22_LANE_B_FIRST 180
 #define HOENN_CALL_22_LANE_B_LAST  199

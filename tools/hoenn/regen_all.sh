@@ -84,7 +84,7 @@ done
 # still has a source and the one-of-a-kind ones only have their event. It
 # rewrites hoenn-docs/living-dex.md and stops the run if the check fails.
 echo "== living_dex"
-python3 tools/hoenn/living_dex.py --report hoenn-docs/living-dex.md
+python3 tools/hoenn/living_dex.py --report hoenn-docs/living-dex.md --scope-header src/data/hoenn_pangea_dex_scope.h
 
 # 2.2-04: Pangea's species groups. Reads the in-scope list living_dex.py just
 # wrote, so it runs after it; stops the run if a species is missing or doubled.
