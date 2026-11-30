@@ -106,6 +106,10 @@
 // every map load, so an empty slot never spawns. Never cleared.
 #define FLAG_HOENN_PANGEA_POOL_EMPTY (HOENN_22_LANE_A_FLAGS + 0x00)
 
+// ---- 2.2-22: SUNKEN RUINS (data/maps/Pangea_Ruins_hoenn/scripts.inc) -------
+// The heart's gate has shown its "all eleven marks glow" line (once).
+#define FLAG_HOENN_PANGEA_GATE_OPENED (HOENN_22_LANE_A_FLAGS + 0x01)
+
 // ==== Lane B (2.2) ==========================================================
 // (2.2 lane B's flags and vars go here: HOENN_22_LANE_B_FLAGS + n,
 //  HOENN_22_LANE_B_DAILY + n, HOENN_22_LANE_B_VARS + n)

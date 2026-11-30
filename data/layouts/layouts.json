@@ -16553,6 +16553,18 @@
       "layout_version": "hns"
     },
     {
+      "id": "LAYOUT_PANGEA_RUINS_HOENN",
+      "name": "Pangea_Ruins_hoenn_Layout",
+      "width": 64,
+      "height": 56,
+      "primary_tileset": "gTileset_Johto_NorthEast_Hns",
+      "secondary_tileset": "gTileset_RuinsOfAlph_Outside_Hns",
+      "border_filepath": "data/layouts/Pangea_Ruins_hoenn/border.bin",
+      "blockdata_filepath": "data/layouts/Pangea_Ruins_hoenn/map.bin",
+      "game_version": "hns",
+      "layout_version": "hns"
+    },
+    {
       "id": "LAYOUT_CELADON_CITY_FLORISTS_HOUSE_HOENN",
       "name": "CeladonCity_FloristsHouse_hoenn_Layout",
       "width": 13,
