@@ -97,6 +97,9 @@ bool32 HoennPangeaJournalRowDone(u32 row);
 const u8 *HoennPangeaJournalRowName(u32 row, u8 *dest);
 const u8 *HoennPangeaJournalRowText(u32 row);
 void HoennPangeaJournalInfo(u8 *ready, u8 *seen);
+void HoennPangeaRollCredits(void);         // 2.2-30, special: save (wake at VAR_0x8004's HOENN_PANGEA_WAKE_*), then the credits
+u8 HoennCreditsPageCount(void);            // 2.2-30, src/credits_hns.c: Hoenn & Seek's pages before HnS's (0 unless rolled from THE HEART)
+const u8 *HoennCreditsLine(u8 page, u8 line, bool8 *isTitle);
 // 2.1-21 to 23: fan-favorite chains (src/hoenn_fan_chains.c)
 void HoennUpdateFanChains(void);
 bool32 HoennChainCallDue(u32 chain, u16 callFlag);

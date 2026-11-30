@@ -11,6 +11,7 @@
 HoennSeek_EventScript_PhoneEvent22LaneA::
 	switch VAR_0x8004
 	case HOENN_CALL_PANGEA_ELM, HoennSeek_EventScript_CallPangeaElm @ 2.2-11
+	case HOENN_CALL_PANGEA_MAY, HoennSeek_EventScript_CallPangeaMay @ 2.2-30 (hoenn_pangea_claude.inc)
 	goto HoennSeek_EventScript_PhoneEvent22LaneB @ lane B's 2.2 calls (hoenn_pangea_lane_b.inc)
 
 @ ---------------------------------------------------------------- 2.2-07 streaming

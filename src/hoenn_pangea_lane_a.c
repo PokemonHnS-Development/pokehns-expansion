@@ -30,8 +30,22 @@
 // - Getting out (plan 3.7): Fly, Teleport, Dig and Escape Rope check
 //   IsPangeaMapSec (include/hoenn.h) at their own call sites; CELEBI at THE
 //   EDGE is the way home.
+// - The finale (2.2-30, plan 5.9): CLAUDE in THE HEART gives the message, then
+//   `special HoennPangeaRollCredits` saves the game with the continue warp set
+//   to where you'll wake (VAR_0x8004: the ILEX shrine, or beside CLAUDE for a
+//   replay), as GameClear does for HnS's own ending, and starts HnS's credits
+//   (src/credits_hns.c). sRollingFromHeart makes that engine print Hoenn &
+//   Seek's pages first (data/hoenn/credits.json -> tools/hoenn/gen_hoenn_credits.py
+//   -> src/data/hoenn_credits.h); the credits end in a soft reset, which clears
+//   it with the rest of EWRAM, and Continue lands you at the warp. The shrine's
+//   wake-up line runs from Ilex Forest's frame table on FLAG_HOENN_PANGEA_WAKING.
 #include "global.h"
 #include "battle_setup.h"
+#include "credits.h"
+#include "load_save.h"
+#include "main.h"
+#include "overworld.h"
+#include "save.h"
 #include "event_data.h"
 #include "hoenn.h"
 #include "pokedex.h"
@@ -41,6 +55,7 @@
 #include "constants/hoenn_journal.h"
 #include "constants/hoenn_phone.h"
 #include "constants/opponents.h"
+#include "constants/maps.h"
 #include "string_util.h"
 
 #if IS_HNS
@@ -250,6 +265,45 @@ u16 HoennPangeaHeartGate(void)
     return count == HOENN_PANGEA_BIOME_COUNT - 1;
 }
 
+// ---- 2.2-30: the credits ---------------------------------------------------
+#include "data/hoenn_credits.h"
+
+static EWRAM_DATA bool8 sRollingFromHeart = FALSE;
+
+// src/overworld.c defines it without a header declaration (GameClear uses the heal-location one).
+void SetContinueGameWarp(s8 mapGroup, s8 mapNum, s8 warpId, s8 x, s8 y);
+
+u8 HoennCreditsPageCount(void)
+{
+    return sRollingFromHeart ? HOENN_CREDITS_PAGE_COUNT : 0;
+}
+
+const u8 *HoennCreditsLine(u8 page, u8 line, bool8 *isTitle)
+{
+    *isTitle = (sHoennCreditsTitles[page] >> line) & 1;
+    return sHoennCreditsPages[page][line];
+}
+
+void HoennPangeaRollCredits(void)
+{
+    if (gSpecialVar_0x8004 == HOENN_PANGEA_WAKE_HEART)
+    {
+        // beside CLAUDE, on the tile you talk to it from
+        SetContinueGameWarp(MAP_GROUP(MAP_PANGEA_HEART_HOENN), MAP_NUM(MAP_PANGEA_HEART_HOENN), WARP_ID_NONE, 23, 23);
+    }
+    else
+    {
+        // in front of the ILEX shrine, where CELEBI's scenes start and end
+        SetContinueGameWarp(MAP_GROUP(MAP_ILEX_FOREST_HNS), MAP_NUM(MAP_ILEX_FOREST_HNS), WARP_ID_NONE, 32, 37);
+        FlagSet(FLAG_HOENN_PANGEA_WAKING);
+    }
+    SetContinueGameWarpStatus();
+    FlagSet(FLAG_HOENN_PANGEA_CREDITS_SEEN);
+    TrySavingData(SAVE_NORMAL);
+    sRollingFromHeart = TRUE;
+    SetMainCallback2(CB2_StartCreditsSequence);
+}
+
 u16 Hoenn22LaneADueCall(void)
 {
     // ELM: KURT felt the ILEX shrine stir, so everything's done (plan 3.9).
@@ -258,6 +312,10 @@ u16 Hoenn22LaneADueCall(void)
     if (!FlagGet(FLAG_HOENN_CALL_PANGEA_ELM) && !FlagGet(FLAG_HOENN_PANGEA_ENTERED)
      && !HoennInPangea() && PangeaUnlocked())
         return HOENN_CALL_PANGEA_ELM;
+    // MAY: back from the heart (plan 3.9). PROF. ELM told PROF. BIRCH, who told her.
+    if (!FlagGet(FLAG_HOENN_CALL_PANGEA_MAY) && FlagGet(FLAG_HOENN_PANGEA_CREDITS_SEEN)
+     && FlagGet(FLAG_HOENN_BM_PHONE) && !HoennInPangea())
+        return HOENN_CALL_PANGEA_MAY;
     return Hoenn22LaneBDueCall(); // lane B's 2.2 calls come next
 }
 
