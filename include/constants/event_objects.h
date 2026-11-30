@@ -587,7 +587,10 @@
 #define OBJ_EVENT_GFX_EXPLORER_BRIDGETTE        548
 #define OBJ_EVENT_GFX_SKYDIVER_AIDAN            549
 #define OBJ_EVENT_GFX_ATHLETE_BROCK             550
-#define NUM_OBJ_EVENT_GFX                        551
+// Hoenn & Seek 2.2: RYAN and DAN (src/data/object_events/hoenn_people_*.h)
+#define OBJ_EVENT_GFX_RYAN                      551
+#define OBJ_EVENT_GFX_DAN                       552
+#define NUM_OBJ_EVENT_GFX                        553
 
 
 // These are dynamic object gfx ids.
@@ -787,6 +790,9 @@
 #define OBJ_EVENT_PAL_TAG_EXPLORER_BRIDGETTE      0x119D
 #define OBJ_EVENT_PAL_TAG_SKYDIVER_AIDAN          0x119E
 #define OBJ_EVENT_PAL_TAG_ATHLETE_BROCK           0x119F
+// Hoenn & Seek 2.2
+#define OBJ_EVENT_PAL_TAG_RYAN                    0x11A0
+#define OBJ_EVENT_PAL_TAG_DAN                     0x11A1
 
 #if OW_FOLLOWERS_POKEBALLS
 // Vanilla
