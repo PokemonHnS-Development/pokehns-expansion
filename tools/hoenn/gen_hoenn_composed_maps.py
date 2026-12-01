@@ -17,6 +17,13 @@ blocks copied (metatile, collision and elevation) from the map's "source" layout
       patch block that lands on even (x, y); an entry with "metatile": "0x1e6" keeps the
       collision and elevation of its "from" block but draws that metatile instead (for
       a piece no layout uses yet, 2.0 part 30a)
+A map may name a "base": a .bin of exactly width x height blocks (a 2.2 biome mockup,
+data/hoenn/pangea/mockups/<biome>.bin) that fills every cell before the ops run, so the
+ops only hand-finish it (2.2-12).
+After the ops, a map's "elevations" ([{"from": 4, "to": 3}, ...]) move every block at one
+elevation to another, and "clear_collision" ([[x, y], ...]) clears collision on cells, as
+in patches (2.2-18: the mockup painter copies whatever elevation its most-voted block had,
+so RIVERLANDS came out with stray elevation-4 grass the player couldn't step onto).
 Any op or legend entry may take "src": LAYOUT_X to copy from another layout with the same
 primary tileset; its blocks must be primary metatiles, or that layout must also share the
 secondary tileset (checked).
@@ -24,7 +31,8 @@ secondary tileset (checked).
 Keeping the rows' and columns' parity between source and destination keeps 2x2
 patterns (trees, checkered grass) lined up. "border" is the 2x2 border's top-left
 block in the source, or "source" for the source layout's own border (2.0 part 28:
-the Ruins' black border has no 2x2 block of its own in the map). Every cell must be painted.
+the Ruins' black border has no 2x2 block of its own in the map), or {"blocks": [TL, TR, BL, BR]}
+with four hex block values (2.2-13: OLD FOREST's canopy, which no 2x2 of Ilex Forest gives). Every cell must be painted.
 
 A patch changes blocks of an existing layout in place:
   {"layout": L, "cells": [[x, y], ...], "from": [sx, sy]}  copies the layout's own block
@@ -71,6 +79,10 @@ def build(name, m, lays):
     lay = lays[m["layout"]]
     w, h = lay["width"], lay["height"]
     out = [None] * (w * h)
+    if "base" in m:
+        d = open(P(m["base"]), "rb").read()
+        assert len(d) == 2 * w * h, (name, "base size", len(d), w, h)
+        out = list(struct.unpack("<%dH" % (w * h), d))
     get = lambda sx, sy: sb[sy * sw + sx]
 
     def getter(op):
@@ -115,8 +127,14 @@ def build(name, m, lays):
                 out[(y0 + j) * w + x0 + i] = g(sx + i % pw, sy + j % ph)
     missing = [(i % w, i // w) for i, b in enumerate(out) if b is None]
     assert not missing, (name, "unpainted cells", missing[:8])
+    for e in m.get("elevations", []):  # {"from": 4, "to": 3}: every block at one elevation moved to another (2.2-18)
+        out = [(b & 0x0FFF) | (e["to"] << 12) if b >> 12 == e["from"] else b for b in out]
+    for x, y in m.get("clear_collision", []):  # as in patches (2.2-18)
+        out[y * w + x] &= ~COLLISION
     write_blocks(lay, out)
-    if m["border"] == "source":
+    if isinstance(m["border"], dict):  # {"blocks": [TL, TR, BL, BR]} as hex block values (2.2-13)
+        border = [int(v, 16) for v in m["border"]["blocks"]]
+    elif m["border"] == "source":
         border = list(struct.unpack("<4H", open(P(src["border_filepath"]), "rb").read()))
     else:
         bx, by = m["border"]

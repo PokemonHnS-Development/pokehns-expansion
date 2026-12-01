@@ -1,0 +1,112 @@
+{
+  "id": "MAP_PANGEA_FOREST_HOENN",
+  "name": "Pangea_Forest_hoenn",
+  "layout": "LAYOUT_PANGEA_FOREST_HOENN",
+  "music": "MUS_HG_UNION_CAVE",
+  "region_map_section": "MAPSEC_PANGEA_FOREST",
+  "requires_flash": false,
+  "weather": "WEATHER_SHADE",
+  "map_type": "MAP_TYPE_ROUTE",
+  "allow_cycling": true,
+  "allow_escaping": false,
+  "allow_running": true,
+  "show_map_name": true,
+  "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
+  "connections": null,
+  "game_version": "hns",
+  "region": "REGION_JOHTO",
+  "object_events": [],
+  "warp_events": [
+    {
+      "x": 34,
+      "y": 57,
+      "elevation": 0,
+      "dest_map": "MAP_ILEX_FOREST_HNS",
+      "dest_warp_id": "0"
+    }
+  ],
+  "coord_events": [
+    {
+      "type": "trigger",
+      "x": 30,
+      "y": 59,
+      "elevation": 0,
+      "var": "VAR_TEMP_0",
+      "var_value": "0",
+      "script": "PangeaJoin_Pangea_Forest_hoenn_30_59"
+    },
+    {
+      "type": "trigger",
+      "x": 31,
+      "y": 59,
+      "elevation": 0,
+      "var": "VAR_TEMP_0",
+      "var_value": "0",
+      "script": "PangeaJoin_Pangea_Forest_hoenn_31_59"
+    },
+    {
+      "type": "trigger",
+      "x": 32,
+      "y": 59,
+      "elevation": 0,
+      "var": "VAR_TEMP_0",
+      "var_value": "0",
+      "script": "PangeaJoin_Pangea_Forest_hoenn_32_59"
+    },
+    {
+      "type": "trigger",
+      "x": 33,
+      "y": 59,
+      "elevation": 0,
+      "var": "VAR_TEMP_0",
+      "var_value": "0",
+      "script": "PangeaJoin_Pangea_Forest_hoenn_33_59"
+    },
+    {
+      "type": "trigger",
+      "x": 34,
+      "y": 59,
+      "elevation": 0,
+      "var": "VAR_TEMP_0",
+      "var_value": "0",
+      "script": "PangeaJoin_Pangea_Forest_hoenn_34_59"
+    },
+    {
+      "type": "trigger",
+      "x": 35,
+      "y": 59,
+      "elevation": 0,
+      "var": "VAR_TEMP_0",
+      "var_value": "0",
+      "script": "PangeaJoin_Pangea_Forest_hoenn_35_59"
+    },
+    {
+      "type": "trigger",
+      "x": 36,
+      "y": 59,
+      "elevation": 0,
+      "var": "VAR_TEMP_0",
+      "var_value": "0",
+      "script": "PangeaJoin_Pangea_Forest_hoenn_36_59"
+    },
+    {
+      "type": "trigger",
+      "x": 37,
+      "y": 59,
+      "elevation": 0,
+      "var": "VAR_TEMP_0",
+      "var_value": "0",
+      "script": "PangeaJoin_Pangea_Forest_hoenn_37_59"
+    },
+    {
+      "type": "trigger",
+      "x": 38,
+      "y": 59,
+      "elevation": 0,
+      "var": "VAR_TEMP_0",
+      "var_value": "0",
+      "script": "PangeaJoin_Pangea_Forest_hoenn_38_59"
+    }
+  ],
+  "bg_events": []
+}
