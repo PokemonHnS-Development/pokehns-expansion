@@ -246,6 +246,7 @@ Phase G sizes (38 on, one part at a time; measured on `hoenn` with every lane pa
 | 2.2-26 (vignettes for EMBER PEAKS + FROSTREACH: EMBER grown to 96x74, 72 Pokémon in 26 vignettes on 8 + 5 spots, FROSTREACH's pine edges paired; on top of 2.2-25: +13,200 B release, +13,296 B debug; EWRAM 255,384 B, unchanged) | 32,920,308 / 619 KB | 33,065,524 / 477 KB |
 | 2.2-27 (vignettes for RIVERLANDS, CAVERNS, SUNKEN RUINS + THE HEART: RIVERLANDS grown to 96x74, 183 Pokémon in 60 vignettes; on top of 2.2-26: +20,992 B release, +20,992 B debug; EWRAM 255,384 B, unchanged) | 32,941,300 / 598 KB | 33,086,516 / 456 KB |
 | 2.2-28 (vignettes for THE SHORE + THE DEEP at their own sizes, 71 Pokémon in 26 vignettes; the fossil pool moved to THE DEEP; on top of 2.2-27: +6,272 B release, +6,272 B debug; EWRAM 255,384 B, unchanged) | 32,947,572 / 592 KB | 33,092,788 / 450 KB |
+| 2.2-31 (extras: PANGEA box wallpaper, a shiny of the day per biome, the follower's stare at legends, two TODAY rows; on top of 2.2-28: +3,152 B release, +2,992 B debug; EWRAM 255,392 B, +8 B, alignment) | 32,950,724 / 589 KB | 33,095,780 / 447 KB |
 
 ¹ Release got 12.5 KB *smaller*: flag/var lookups now go through `HoennGetFlagPointer`/`HoennGetVarPointer`, so LTO stops inlining `GetVarPointer` into ~100 callers (`ScrCmd_createmon` alone −1.6 KB). Same behavior. Measured against a fresh 1.0 release build, which matched the 20a row byte for byte.
 
