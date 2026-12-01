@@ -108,6 +108,13 @@ P = lambda *a: os.path.join(ROOT, *a)
 import check_screens  # noqa: E402
 from gen_hoenn_ow_mons import TS, MB, LAND, WATER  # noqa: E402
 
+# THE DEEP's seabed: open floor underwater counts as ground for its Pokémon
+# (only underwater maps use these behaviours). Seaweed is passable but not a
+# place to stand one: it draws over a sprite like long grass.
+SEABED = {MB["MB_NO_SURFACING"]}
+SEAWEED = {MB["MB_SEAWEED"], MB["MB_SEAWEED_NO_SURFACING"]}
+LAND = LAND | SEABED
+
 SLOT_SCRIPT = "HoennSeek_EventScript_PangeaSlot"
 POOL_FLAG = "FLAG_HOENN_PANGEA_POOL_EMPTY"
 TEMPLATES = 64

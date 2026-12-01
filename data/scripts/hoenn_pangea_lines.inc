@@ -49,6 +49,39 @@ HoennSeek_Text_Pangea_Caverns_PARAS_NINCADA_PARASECT::
 HoennSeek_Text_Pangea_Caverns_PARAS_NINCADA_NINCADA::
 	.string "NINJASK watches from up high,\nready to take off.$"
 
+HoennSeek_Text_Pangea_Deep_FOSSIL_POOL_RELICANTH_OMANYTE::
+	.string "OMASTAR is in no hurry to\nbe anywhere.$"
+
+HoennSeek_Text_Pangea_Deep_FOSSIL_POOL_RELICANTH_KABUTO::
+	.string "KABUTOPS pads about, curious\nabout everything.$"
+
+HoennSeek_Text_Pangea_Deep_FOSSIL_POOL_RELICANTH_RELICANTH::
+	.string "RELICANTH sniffs the air, then\ngoes back to exploring.$"
+
+HoennSeek_Text_Pangea_Deep_REMORAID::
+	.string "OCTILLERY is in no hurry to\nbe anywhere.$"
+
+HoennSeek_Text_Pangea_Deep_HORSEA_CHINCHOU_HORSEA::
+	.string "KINGDRA pads about, curious\nabout everything.$"
+
+HoennSeek_Text_Pangea_Deep_HORSEA_CHINCHOU_CHINCHOU::
+	.string "LANTURN sniffs the air, then goes\nback to exploring.$"
+
+HoennSeek_Text_Pangea_Deep_REEF_CLAMPERL_CORSOLA::
+	.string "CORSOLA is in no hurry to\nbe anywhere.$"
+
+HoennSeek_Text_Pangea_Deep_REEF_CLAMPERL_LUVDISC::
+	.string "LUVDISC pads about, curious\nabout everything.$"
+
+HoennSeek_Text_Pangea_Deep_REEF_CLAMPERL_CLAMPERL::
+	.string "HUNTAIL sniffs the air, then goes\nback to exploring.$"
+
+HoennSeek_Text_Pangea_Deep_LUGIA::
+	.string "LUGIA pads about, curious\nabout everything.$"
+
+HoennSeek_Text_Pangea_Deep_KYOGRE::
+	.string "KYOGRE sniffs the air, then goes\nback to exploring.$"
+
 HoennSeek_Text_Pangea_Dunes_LUNATONE_AND_SOLROCK_BALTOY_LUNATONE::
 	.string "LUNATONE pads about, curious\nabout everything.$"
 
@@ -540,6 +573,51 @@ HoennSeek_Text_Pangea_Ruins_MISDREAVUS_SHUPPET_BANETTE::
 
 HoennSeek_Text_Pangea_Ruins_REGIGIGAS::
 	.string "REGIGIGAS is snoring softly.$"
+
+HoennSeek_Text_Pangea_Shore_LATIAS::
+	.string "LATIAS sniffs the air, then goes\nback to exploring.$"
+
+HoennSeek_Text_Pangea_Shore_LATIOS::
+	.string "LATIOS is in no hurry to\nbe anywhere.$"
+
+HoennSeek_Text_Pangea_Shore_EXEGGCUTE_WINGULL_EXEGGUTOR::
+	.string "Wherever EXEGGUTOR goes, the\nlittle ones go too.$"
+
+HoennSeek_Text_Pangea_Shore_EXEGGCUTE_WINGULL_WINGULL::
+	.string "They hop from perch to perch,\nkeeping an eye on you.$"
+
+HoennSeek_Text_Pangea_Shore_ANCIENT_SEABED_CRADILY::
+	.string "CRADILY keeps looking back to\ncheck nobody's been left behind.$"
+
+HoennSeek_Text_Pangea_Shore_ANCIENT_SEABED_ARMALDO::
+	.string "A family out for a walk, with\nARMALDO in front.$"
+
+HoennSeek_Text_Pangea_Shore_SQUIRTLE_TENTACOOL_SQUIRTLE::
+	.string "BLASTOISE swims round and round\nwithout a care.$"
+
+HoennSeek_Text_Pangea_Shore_SQUIRTLE_TENTACOOL_TENTACOOL::
+	.string "Splash! Splash! TENTACRUEL is\nhaving a great time.$"
+
+HoennSeek_Text_Pangea_Shore_STARYU_MANTYKE_STARYU::
+	.string "STARMIE swims round and round\nwithout a care.$"
+
+HoennSeek_Text_Pangea_Shore_STARYU_MANTYKE_MANTYKE::
+	.string "MANTINE watches from up high,\nready to take off.$"
+
+HoennSeek_Text_Pangea_Shore_SHELLDER_KRABBY_SHELLDER::
+	.string "CLOYSTER glides through the water\nin lazy circles.$"
+
+HoennSeek_Text_Pangea_Shore_SHELLDER_KRABBY_KRABBY::
+	.string "KINGLER pads about, curious\nabout everything.$"
+
+HoennSeek_Text_Pangea_Shore_QWILFISH_CARVANHA_WAILMER_QWILFISH::
+	.string "QWILFISH glides through the water\nin lazy circles.$"
+
+HoennSeek_Text_Pangea_Shore_QWILFISH_CARVANHA_WAILMER_CARVANHA::
+	.string "Splash! Splash! SHARPEDO is having\na great time.$"
+
+HoennSeek_Text_Pangea_Shore_QWILFISH_CARVANHA_WAILMER_WAILMER::
+	.string "Splash! Splash! WAILORD is having\na great time.$"
 
 HoennSeek_Text_Pangea_TestB_LAPRAS_FERRY::
 	.string "A LOTAD is riding on its back,\nlooking very pleased with itself.$"

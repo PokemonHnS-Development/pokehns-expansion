@@ -1489,37 +1489,6 @@
    "why": "Staryu: Stars on the beach at night. Mantyke: Open sea."
   },
   {
-   "key": "fossil_pool",
-   "name": "Fossil pool",
-   "biome": "SHORE",
-   "time": "any",
-   "families": 1,
-   "members": [
-    {
-     "species": "SPECIES_OMANYTE",
-     "count": 2,
-     "behaviour": "swim_laps"
-    },
-    {
-     "species": "SPECIES_OMASTAR",
-     "count": 2,
-     "behaviour": "swim_laps"
-    },
-    {
-     "species": "SPECIES_KABUTO",
-     "count": 2,
-     "behaviour": "swim_laps"
-    },
-    {
-     "species": "SPECIES_KABUTOPS",
-     "count": 2,
-     "behaviour": "swim_laps"
-    }
-   ],
-   "tiles": 448,
-   "why": "Pangea is the ancient world: Kanto's fossils alive in a tide pool."
-  },
-  {
    "key": "qwilfish_carvanha_wailmer",
    "name": "Qwilfish + Carvanha + Wailmer",
    "biome": "SHORE",
@@ -1655,6 +1624,42 @@
    "why": "Horsea: Kingdra lives in the deep sea. Chinchou: Lights of the deep sea (2.0 part 25)."
   },
   {
+   "key": "fossil_pool_relicanth",
+   "name": "Fossil pool + Relicanth",
+   "biome": "DEEP",
+   "time": "any",
+   "families": 2,
+   "members": [
+    {
+     "species": "SPECIES_OMANYTE",
+     "count": 2,
+     "behaviour": "swim_laps"
+    },
+    {
+     "species": "SPECIES_OMASTAR",
+     "count": 2,
+     "behaviour": "swim_laps"
+    },
+    {
+     "species": "SPECIES_KABUTO",
+     "count": 2,
+     "behaviour": "swim_laps"
+    },
+    {
+     "species": "SPECIES_KABUTOPS",
+     "count": 2,
+     "behaviour": "swim_laps"
+    },
+    {
+     "species": "SPECIES_RELICANTH",
+     "count": 1,
+     "behaviour": "swim_laps"
+    }
+   ],
+   "tiles": 560,
+   "why": "Fossil pool: Pangea is the ancient world: Kanto's fossils alive on the deep seabed (2.2-28: moved from THE SHORE, which had one group more than it has spots). Relicanth: The ancient fish of the deep."
+  },
+  {
    "key": "reef_clamperl",
    "name": "Reef + Clamperl",
    "biome": "DEEP",
@@ -1691,11 +1696,11 @@
    "why": "Reef: A coral reef with Luvdisc around it. Clamperl: The pearl bed (2.0 part 25b)."
   },
   {
-   "key": "remoraid_relicanth",
-   "name": "Remoraid + Relicanth",
+   "key": "remoraid",
+   "name": "Remoraid",
    "biome": "DEEP",
    "time": "any",
-   "families": 2,
+   "families": 1,
    "members": [
     {
      "species": "SPECIES_REMORAID",
@@ -1706,15 +1711,10 @@
      "species": "SPECIES_OCTILLERY",
      "count": 2,
      "behaviour": "swim_laps"
-    },
-    {
-     "species": "SPECIES_RELICANTH",
-     "count": 1,
-     "behaviour": "swim_laps"
     }
    ],
-   "tiles": 336,
-   "why": "Remoraid: Octillery in the deep sea. Relicanth: The ancient fish of the deep."
+   "tiles": 224,
+   "why": "Octillery in the deep sea."
   },
   {
    "key": "lugia",
