@@ -113,6 +113,13 @@
       "header": {"layout": "LAYOUT_ROUTE115", "x": 40, "y": 520, "scale": 2},
       "icons": [{"species": "machamp", "at": [7, 4]}, {"species": "machop", "at": [2, 9]},
                 {"species": "machoke", "at": [12, 9], "flip": true}]
+    },
+    {
+      "key": "PANGEA", "name": "PANGEA", "set": "HOENN",
+      "base": "forest", "tint": {"hue": 290, "sat": 0.8, "val": 1.0},
+      "header": {"layout": "LAYOUT_PANGEA_HEART_HOENN", "x": 240, "y": 240, "scale": 2},
+      "icons": [{"species": "mew", "at": [7, 4]}, {"species": "celebi", "at": [2, 9]},
+                {"species": "jirachi", "at": [12, 9], "flip": true}]
     }
   ]
 }
