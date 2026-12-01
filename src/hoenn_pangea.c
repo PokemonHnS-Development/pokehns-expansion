@@ -11,8 +11,8 @@
 //   the current biome's FLAG_HOENN_PANGEA_VISITED_<BIOME>. THE HEART (2.2-23)
 //   opens once the other eleven are set; the journal's PANGEA page (2.2-11)
 //   reads the same flags.
-// - 2.2-07's scene streaming starts from the same hook, so all of 2.2 needs
-//   one line in overworld.c.
+// - 2.2-07's scene streaming starts from the same hook (and has one more line
+//   of its own in overworld.c's OverworldBasic, for every frame).
 #include "global.h"
 #include "event_data.h"
 #include "hoenn.h"
@@ -29,6 +29,7 @@ bool32 HoennInPangea(void)
 
 void HoennPangeaOnMapLoad(void)
 {
+    HoennPangeaStreamOnMapLoad(); // 2.2-07 (src/hoenn_pangea_stream.c); not only in Pangea: its test map is a copy of Route 119
     if (!HoennInPangea())
         return;
     FlagSet(FLAG_HOENN_PANGEA_VISITED_FIRST + gMapHeader.regionMapSectionId - HOENN_PANGEA_MAPSEC_FIRST);

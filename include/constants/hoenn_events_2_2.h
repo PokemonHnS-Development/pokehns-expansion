@@ -101,6 +101,11 @@
 // (2.2 lane A's flags and vars go here: HOENN_22_LANE_A_FLAGS + n,
 //  HOENN_22_LANE_A_DAILY + n, HOENN_22_LANE_A_VARS + n)
 
+// ---- 2.2-07: scene streaming (src/hoenn_pangea_stream.c) -----------------
+// A streamed map's empty pool slots take this flag, and the stream sets it on
+// every map load, so an empty slot never spawns. Never cleared.
+#define FLAG_HOENN_PANGEA_POOL_EMPTY (HOENN_22_LANE_A_FLAGS + 0x00)
+
 // ==== Lane B (2.2) ==========================================================
 // (2.2 lane B's flags and vars go here: HOENN_22_LANE_B_FLAGS + n,
 //  HOENN_22_LANE_B_DAILY + n, HOENN_22_LANE_B_VARS + n)
