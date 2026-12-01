@@ -6,7 +6,8 @@ Needs a debug ROM as ~/emu/pt.gba + pt.elf and a mkbase.sh save at ~/emu/pt/base
 (tools/hoenn/emu/mkbase.sh). Walks the test map's length and back and, after each
 leg, reads every pool slot's template and the live objects: the slots must hold
 exactly the members of the zone under the player and its neighbours (from the
-generated src/data/hoenn_pangea_vignettes.h), at their places, and no object may
+generated src/data/hoenn_pangea_vignettes.h), at their places (engine-driven
+ones; 2.2-08's walkers carry their template along), and no object may
 be out for an empty slot. --day also starts the clock at noon, debug-warps into
 the ponds and the woods and walks north. The save-and-continue check is done by
 hand (README).
@@ -26,8 +27,8 @@ SLOTS = len(__import__("json").load(open(ROOT + "/data/maps/Pangea_Test_hoenn/ma
 
 # Members and zones, from the generated header.
 H = open(ROOT + "/src/data/hoenn_pangea_vignettes.h").read()
-members = [(m.group(1), int(m.group(2)), int(m.group(3)), m.group(4)) for m in
-           re.finditer(r"\{OBJ_EVENT_GFX_MON_BASE \+ (SPECIES_\w+), (\d+), (\d+), \d+, \w+, \d+, (\w+)\}", H)]
+members = [(m.group(1), int(m.group(2)), int(m.group(3)), m.group(5), m.group(4)) for m in
+           re.finditer(r"\{OBJ_EVENT_GFX_MON_BASE \+ (SPECIES_\w+), (\d+), (\d+), \d+, \w+, \d+, (\w+), (\w+),", H)]
 zones = [tuple(int(v) for v in m.groups()[:6]) + (int(m.group(7), 16),) for m in
          re.finditer(r"\{(\d+), (\d+), (\d+), (\d+), (\d+), (\d+), 0x([0-9A-F]+)\}", H)]
 SPECIES = {v: k for k, v in pt.resolve(*{m[0] for m in members}).items()}
@@ -74,7 +75,10 @@ def check(state, label):
     for s in slots:
         if s[5]:
             m = members[s[5] - 1]
-            ok &= (s[2], s[3]) == (m[1], m[2])
+            # at its place; a member that moves on its own (2.2-08) takes its
+            # template with it, so only engine-driven members are checked
+            if m[4] == "HOENN_PANGEA_BEH_ENGINE":
+                ok &= (s[2], s[3]) == (m[1], m[2])
         else:
             ok &= s[4] != 0
     by_local = {s[0]: s for s in slots}
