@@ -130,6 +130,57 @@ HoennSeek_Text_Pangea_Edge_NIDORAN_F_RANCH_TAUROS::
 HoennSeek_Text_Pangea_Edge_NIDORAN_F_RANCH_MILTANK::
 	.string "MILTANK doesn't seem to mind you\nat all.$"
 
+HoennSeek_Text_Pangea_Ember_MOLTRES::
+	.string "They hop from perch to perch,\nkeeping an eye on you.$"
+
+HoennSeek_Text_Pangea_Ember_ENTEI::
+	.string "ENTEI pads about, curious\nabout everything.$"
+
+HoennSeek_Text_Pangea_Ember_CHARMANDER_PONYTA_CHARMELEON::
+	.string "Wherever CHARIZARD goes, the\nlittle ones go too.$"
+
+HoennSeek_Text_Pangea_Ember_CHARMANDER_PONYTA_PONYTA::
+	.string "RAPIDASH pads about, curious\nabout everything.$"
+
+HoennSeek_Text_Pangea_Ember_GROWLITHE_CYNDAQUIL_ARCANINE::
+	.string "ARCANINE leads the way. The little\nones do their best to keep up.$"
+
+HoennSeek_Text_Pangea_Ember_GROWLITHE_CYNDAQUIL_QUILAVA::
+	.string "Wherever TYPHLOSION goes, the\nlittle ones go too.$"
+
+HoennSeek_Text_Pangea_Ember_KOFFING_SLUGMA_WEEZING::
+	.string "WEEZING keeps looking back to\ncheck nobody's been left behind.$"
+
+HoennSeek_Text_Pangea_Ember_KOFFING_SLUGMA_MAGCARGO::
+	.string "A family out for a walk, with\nMAGCARGO in front.$"
+
+HoennSeek_Text_Pangea_Ember_NUMEL_TORKOAL_SPINDA_FLAREON_CAMERUPT::
+	.string "CAMERUPT keeps looking back to\ncheck nobody's been left behind.$"
+
+HoennSeek_Text_Pangea_Ember_NUMEL_TORKOAL_SPINDA_FLAREON_TORKOAL::
+	.string "TORKOAL is fast asleep. Best not\nto wake it.$"
+
+HoennSeek_Text_Pangea_Ember_NUMEL_TORKOAL_SPINDA_FLAREON_SPINDA::
+	.string "SPINDA sniffs the air, then goes\nback to exploring.$"
+
+HoennSeek_Text_Pangea_Ember_NUMEL_TORKOAL_SPINDA_FLAREON_FLAREON::
+	.string "FLAREON is in no hurry to\nbe anywhere.$"
+
+HoennSeek_Text_Pangea_Ember_VULPIX_TORCHIC_NINETALES::
+	.string "NINETALES keeps looking back to\ncheck nobody's been left behind.$"
+
+HoennSeek_Text_Pangea_Ember_VULPIX_TORCHIC_COMBUSKEN::
+	.string "A family out for a walk, with\nBLAZIKEN in front.$"
+
+HoennSeek_Text_Pangea_Ember_HOUNDOUR_MAGBY_HOUNDOOM::
+	.string "HOUNDOOM leads the way. The little\nones do their best to keep up.$"
+
+HoennSeek_Text_Pangea_Ember_HOUNDOUR_MAGBY_MAGMAR::
+	.string "Wherever MAGMORTAR goes, the\nlittle ones go too.$"
+
+HoennSeek_Text_Pangea_Ember_GROUDON::
+	.string "GROUDON is snoring softly.$"
+
 HoennSeek_Text_Pangea_Forest_BULBASAUR_HERACROSS_AND_PINSIR_IVYSAUR::
 	.string "Wherever VENUSAUR goes, the little\nones go too.$"
 
@@ -213,6 +264,33 @@ HoennSeek_Text_Pangea_Forest_TANGELA_TREECKO_TANGROWTH::
 
 HoennSeek_Text_Pangea_Forest_TANGELA_TREECKO_GROVYLE::
 	.string "Wherever SCEPTILE goes, the little\nones go too.$"
+
+HoennSeek_Text_Pangea_Frost_SWINUB_DELIBIRD_GLACEON_PILOSWINE::
+	.string "MAMOSWINE leads the way. The\nlittle ones do their best to\lkeep up.$"
+
+HoennSeek_Text_Pangea_Frost_SWINUB_DELIBIRD_GLACEON_DELIBIRD::
+	.string "DELIBIRD watches from up high,\nready to take off.$"
+
+HoennSeek_Text_Pangea_Frost_SWINUB_DELIBIRD_GLACEON_GLACEON::
+	.string "GLACEON is in no hurry to\nbe anywhere.$"
+
+HoennSeek_Text_Pangea_Frost_SNEASEL::
+	.string "A family out for a walk, with\nWEAVILE in front.$"
+
+HoennSeek_Text_Pangea_Frost_ARTICUNO::
+	.string "They hop from perch to perch,\nkeeping an eye on you.$"
+
+HoennSeek_Text_Pangea_Frost_SMOOCHUM_SNORUNT_JYNX::
+	.string "Wherever JYNX goes, the little\nones go too.$"
+
+HoennSeek_Text_Pangea_Frost_SMOOCHUM_SNORUNT_GLALIE::
+	.string "GLALIE keeps looking back to check\nnobody's been left behind.$"
+
+HoennSeek_Text_Pangea_Frost_SEEL_SPHEAL_SEEL::
+	.string "DEWGONG pads about, curious\nabout everything.$"
+
+HoennSeek_Text_Pangea_Frost_SEEL_SPHEAL_SPHEAL::
+	.string "WALREIN sniffs the air, then goes\nback to exploring.$"
 
 HoennSeek_Text_Pangea_Highlands_ZAPDOS::
 	.string "ZAPDOS watches from up high, ready\nto take off.$"

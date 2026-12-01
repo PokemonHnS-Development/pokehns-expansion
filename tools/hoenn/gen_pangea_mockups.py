@@ -23,8 +23,12 @@ Each biome is a file in data/hoenn/pangea/mockups/<biome>.json:
                                                map-wide grid, a source cell's
                                                phase comes from the nearest
                                                listed metatile (Route 50's pines)
-     "detail": ["   v  ", ...]}               optional: full-size rows drawn
+     "detail": ["   v  ", ...],              optional: full-size rows drawn
                                                over it (space = keep)
+     "pairs": [["0x022", "0x023"], ...]}     optional: two-wide pieces (Route
+                                               50's pine edges): after painting,
+                                               the left one goes on even x and
+                                               the right one on odd x
 
 Every block of the sketch is a terrain class. Source blocks get a class too:
 a `marks` entry first, else from the metatile's behaviour and the block's
@@ -111,6 +115,7 @@ class Source:
         if len(pair) != 1:
             sys.exit("mockups: source layouts must share one tileset pair, got %s" % sorted(pair))
         self.layout = layout_ids[0]
+        self.layout_ids = list(layout_ids)
         prim, sec = rows[0]["primary_tileset"], rows[0]["secondary_tileset"]
         self.nprim = 512 if rows[0].get("layout_version") == "emerald" else 640
         self.beh = attributes(prim)[:self.nprim]
@@ -284,7 +289,30 @@ def paint(spec, src):
                 missing[k] += 1
                 b = src.pick(".", nb, None) or 0
             blocks.append(b)
+    fix_pairs(spec, src, w, blocks)
     return w, h, blocks, missing
+
+
+def fix_pairs(spec, src, w, blocks):
+    """A two-wide piece's halves voted one at a time can come out as the same
+    half twice (a row of left trunks under a pine clump); put each on its own
+    column parity instead, with the collision and elevation the source layouts
+    give that metatile most often."""
+    pairs = [(int(a, 16), int(b, 16)) for a, b in spec.get("pairs", [])]
+    if not pairs:
+        return
+    seen = collections.defaultdict(collections.Counter)
+    for lid in src.layout_ids:
+        lay = layout_row(lid)
+        data = open(P(lay["blockdata_filepath"]), "rb").read()
+        for v in struct.unpack("<%dH" % (len(data) // 2), data):
+            seen[v & 0x3ff][v] += 1
+    for i, v in enumerate(blocks):
+        for pair in pairs:
+            if v & 0x3ff in pair:
+                want = pair[(i % w) % 2]
+                if v & 0x3ff != want and seen[want]:
+                    blocks[i] = seen[want].most_common(1)[0][0]
 
 
 def render(src, w, h, blocks, out, scale):

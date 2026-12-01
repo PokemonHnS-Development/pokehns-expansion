@@ -16471,8 +16471,8 @@
     {
       "id": "LAYOUT_PANGEA_EMBER_HOENN",
       "name": "Pangea_Ember_hoenn_Layout",
-      "width": 64,
-      "height": 56,
+      "width": 96,
+      "height": 74,
       "primary_tileset": "gTileset_General",
       "secondary_tileset": "gTileset_Lavaridge",
       "border_filepath": "data/layouts/Pangea_Ember_hoenn/border.bin",

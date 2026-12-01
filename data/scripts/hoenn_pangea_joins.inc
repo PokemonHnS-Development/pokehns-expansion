@@ -285,53 +285,53 @@ PangeaJoin_Pangea_Dunes_hoenn_0_31::
 	waitstate
 	end
 
-PangeaJoin_Pangea_Ember_hoenn_63_30::
+PangeaJoin_Pangea_Ember_hoenn_95_40::
 	warp MAP_PANGEA_HIGHLANDS_HOENN, 1, 30
 	waitstate
 	end
 
-PangeaJoin_Pangea_Ember_hoenn_63_31::
+PangeaJoin_Pangea_Ember_hoenn_95_41::
 	warp MAP_PANGEA_HIGHLANDS_HOENN, 1, 32
 	waitstate
 	end
 
-PangeaJoin_Pangea_Ember_hoenn_63_32::
+PangeaJoin_Pangea_Ember_hoenn_95_42::
 	warp MAP_PANGEA_HIGHLANDS_HOENN, 1, 33
 	waitstate
 	end
 
-PangeaJoin_Pangea_Ember_hoenn_63_33::
+PangeaJoin_Pangea_Ember_hoenn_95_43::
 	warp MAP_PANGEA_HIGHLANDS_HOENN, 1, 35
 	waitstate
 	end
 
 PangeaJoin_Pangea_Highlands_hoenn_0_30::
-	warp MAP_PANGEA_EMBER_HOENN, 62, 30
+	warp MAP_PANGEA_EMBER_HOENN, 94, 40
 	waitstate
 	end
 
 PangeaJoin_Pangea_Highlands_hoenn_0_31::
-	warp MAP_PANGEA_EMBER_HOENN, 62, 31
+	warp MAP_PANGEA_EMBER_HOENN, 94, 41
 	waitstate
 	end
 
 PangeaJoin_Pangea_Highlands_hoenn_0_32::
-	warp MAP_PANGEA_EMBER_HOENN, 62, 31
+	warp MAP_PANGEA_EMBER_HOENN, 94, 41
 	waitstate
 	end
 
 PangeaJoin_Pangea_Highlands_hoenn_0_33::
-	warp MAP_PANGEA_EMBER_HOENN, 62, 32
+	warp MAP_PANGEA_EMBER_HOENN, 94, 42
 	waitstate
 	end
 
 PangeaJoin_Pangea_Highlands_hoenn_0_34::
-	warp MAP_PANGEA_EMBER_HOENN, 62, 32
+	warp MAP_PANGEA_EMBER_HOENN, 94, 42
 	waitstate
 	end
 
 PangeaJoin_Pangea_Highlands_hoenn_0_35::
-	warp MAP_PANGEA_EMBER_HOENN, 62, 33
+	warp MAP_PANGEA_EMBER_HOENN, 94, 43
 	waitstate
 	end
 
