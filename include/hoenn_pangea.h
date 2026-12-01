@@ -96,4 +96,8 @@ void HoennPangeaBehaviourB(const struct HoennPangeaStreamMap *map, struct Object
 void HoennPangeaRide(const struct HoennPangeaStreamMap *map, struct ObjectEvent *obj, const struct HoennPangeaMember *m,
                      struct ObjectEventTemplate *template);
 
+// src/hoenn_pangea_reactions.c (2.2-10)
+void HoennPangeaReactionsReset(void);
+void HoennPangeaReactionsUpdate(const struct HoennPangeaStreamMap *map);
+
 #endif // GUARD_HOENN_PANGEA_H

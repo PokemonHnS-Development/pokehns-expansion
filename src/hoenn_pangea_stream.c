@@ -226,6 +226,7 @@ void HoennPangeaStreamOnMapLoad(void)
         return;
     FlagSet(FLAG_HOENN_PANGEA_POOL_EMPTY);
     ResetAllBehaviours();
+    HoennPangeaReactionsReset(); // 2.2-10: a new visit
     sStreamZone = NO_ZONE;
     sStreamX = sStreamY = -1;
     Update(FALSE); // nothing has spawned yet
@@ -245,11 +246,13 @@ void HoennPangeaStreamUpdate(void)
         }
         sStreamMap = map;
         ResetAllBehaviours();
+        HoennPangeaReactionsReset();
         sStreamZone = NO_ZONE;
         sStreamX = sStreamY = -1;
     }
     Update(TRUE);
     HoennPangeaBehaviourUpdate(sStreamMap); // 2.2-08: the members that move on their own
+    HoennPangeaReactionsUpdate(sStreamMap); // 2.2-10: your follower reacts to them
 }
 
 #endif // IS_HNS
