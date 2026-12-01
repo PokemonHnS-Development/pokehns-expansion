@@ -16507,8 +16507,8 @@
     {
       "id": "LAYOUT_PANGEA_RIVERLANDS_HOENN",
       "name": "Pangea_Riverlands_hoenn_Layout",
-      "width": 64,
-      "height": 56,
+      "width": 96,
+      "height": 74,
       "primary_tileset": "gTileset_General",
       "secondary_tileset": "gTileset_Fortree",
       "border_filepath": "data/layouts/Pangea_Riverlands_hoenn/border.bin",

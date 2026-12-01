@@ -48,10 +48,10 @@ def out_at(member, hour):
 def stand_tile(mapname, area, members):
     m = json.load(open(f"{ROOT}/data/maps/{mapname}/map.json"))
     w, h, c = gp.cells(m["layout"])
-    reach = lay.reachable(c, w, h, (m["warp_events"][0]["x"], m["warp_events"][0]["y"]))
+    reach = lay.reachable(c, w, h, (m["warp_events"][0]["x"], m["warp_events"][0]["y"]), surf=True)
     busy = {(mm["x"], mm["y"]) for mm in members}
     cx, cy = (area[0] + area[2]) // 2, (area[1] + area[3]) // 2
-    cands = [t for t in reach if t not in busy and not (area[0] <= t[0] <= area[2] and area[1] <= t[1] <= area[3])]
+    cands = [t for t in reach if c[t][2] in lay.LAND and t not in busy and not (area[0] <= t[0] <= area[2] and area[1] <= t[1] <= area[3])]
     return min(cands, key=lambda t: (abs(t[0] - cx) + abs(t[1] - cy), t[1] < cy, t))
 
 

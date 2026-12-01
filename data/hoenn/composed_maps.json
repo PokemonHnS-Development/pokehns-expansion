@@ -683,13 +683,12 @@
    "base": "data/hoenn/pangea/mockups/riverlands.bin",
    "border": "source",
    "ops": [
-    {"_": "the sand path ends on a small beach into the river (Route 119's beach pieces), not a chipped notch", "cells": [[17, 46]], "from": [14, 104]},
-    {"cells": [[16, 47]], "from": [10, 106]},
-    {"cells": [[17, 47]], "from": [14, 106]},
-    {"cells": [[17, 48]], "from": [16, 107]}
+    {"_": "the sand path ends on a small beach into the river (Route 119's beach pieces), not a chipped notch (redone at 96x74 in 2.2-27)", "cells": [[25, 60], [25, 61], [25, 62], [25, 63]], "from": [14, 104]},
+    {"cells": [[24, 64]], "from": [10, 106]},
+    {"cells": [[25, 64]], "from": [14, 106]}
    ],
    "elevations": [{"_": "the painter took Route 119's elevation-4 grass (by its bridges) for some meadow cells, and the bluff's top; all of it is ground level here", "from": 4, "to": 3}],
-   "clear_collision": [[30, 7]]
+   "clear_collision": [[44, 9]]
   },
   "Pangea_Shore_hoenn": {
    "_": "2.2-19: THE SHORE, Pangea's beach east of RIVERLANDS. The base is the 2.2-05 mockup (shore.json, painted from Routes 105-107 and Dewford); the ops hand-finish it.",

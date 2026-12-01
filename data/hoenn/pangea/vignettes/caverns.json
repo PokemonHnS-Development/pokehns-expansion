@@ -1,0 +1,651 @@
+{
+  "comment": "CAVERNS's vignettes, drafted by tools/hoenn/gen_pangea_vignette_layout.py from groups.json (8 groups on 6 spots, no two in one view), then hand-checked.",
+  "map": "Pangea_Caverns_hoenn",
+  "zones": [
+    {
+      "key": "Z00",
+      "rect": [
+        0,
+        0,
+        19,
+        14
+      ]
+    },
+    {
+      "key": "Z10",
+      "rect": [
+        20,
+        0,
+        39,
+        14
+      ]
+    },
+    {
+      "key": "Z20",
+      "rect": [
+        40,
+        0,
+        59,
+        14
+      ]
+    },
+    {
+      "key": "Z30",
+      "rect": [
+        60,
+        0,
+        63,
+        14
+      ]
+    },
+    {
+      "key": "Z01",
+      "rect": [
+        0,
+        15,
+        19,
+        29
+      ]
+    },
+    {
+      "key": "Z11",
+      "rect": [
+        20,
+        15,
+        39,
+        29
+      ]
+    },
+    {
+      "key": "Z21",
+      "rect": [
+        40,
+        15,
+        59,
+        29
+      ]
+    },
+    {
+      "key": "Z31",
+      "rect": [
+        60,
+        15,
+        63,
+        29
+      ]
+    },
+    {
+      "key": "Z02",
+      "rect": [
+        0,
+        30,
+        19,
+        44
+      ]
+    },
+    {
+      "key": "Z12",
+      "rect": [
+        20,
+        30,
+        39,
+        44
+      ]
+    },
+    {
+      "key": "Z22",
+      "rect": [
+        40,
+        30,
+        59,
+        44
+      ]
+    },
+    {
+      "key": "Z32",
+      "rect": [
+        60,
+        30,
+        63,
+        44
+      ]
+    },
+    {
+      "key": "Z03",
+      "rect": [
+        0,
+        45,
+        19,
+        55
+      ]
+    },
+    {
+      "key": "Z13",
+      "rect": [
+        20,
+        45,
+        39,
+        55
+      ]
+    },
+    {
+      "key": "Z23",
+      "rect": [
+        40,
+        45,
+        59,
+        55
+      ]
+    },
+    {
+      "key": "Z33",
+      "rect": [
+        60,
+        45,
+        63,
+        55
+      ]
+    }
+  ],
+  "vignettes": [
+    {
+      "key": "ZUBAT_NOSEPASS_ZUBAT",
+      "zone": "Z13",
+      "time": "night",
+      "anchor": [
+        32,
+        52
+      ],
+      "area": [
+        29,
+        49,
+        35,
+        54
+      ],
+      "members": [
+        {
+          "species": "SPECIES_ZUBAT",
+          "behaviour": "fly"
+        },
+        {
+          "species": "SPECIES_GOLBAT",
+          "behaviour": "fly"
+        },
+        {
+          "species": "SPECIES_CROBAT",
+          "behaviour": "fly"
+        }
+      ],
+      "perches": [
+        [
+          30,
+          50
+        ],
+        [
+          34,
+          53
+        ],
+        [
+          34,
+          50
+        ],
+        [
+          30,
+          53
+        ],
+        [
+          32,
+          49
+        ]
+      ],
+      "line": "They hop from perch to perch, keeping an eye on you."
+    },
+    {
+      "key": "ZUBAT_NOSEPASS_PROBOPASS",
+      "zone": "Z13",
+      "time": "night",
+      "anchor": [
+        29,
+        53
+      ],
+      "area": [
+        29,
+        49,
+        35,
+        54
+      ],
+      "members": [
+        {
+          "species": "SPECIES_PROBOPASS",
+          "behaviour": "wander",
+          "role": "leader"
+        },
+        {
+          "species": "SPECIES_NOSEPASS",
+          "behaviour": "follow",
+          "count": 2
+        },
+        {
+          "species": "SPECIES_PROBOPASS",
+          "behaviour": "wander"
+        }
+      ],
+      "line": "Wherever PROBOPASS goes, the little ones go too."
+    },
+    {
+      "key": "PARAS_NINCADA_PARASECT",
+      "zone": "Z13",
+      "time": "day",
+      "anchor": [
+        32,
+        52
+      ],
+      "area": [
+        29,
+        49,
+        35,
+        54
+      ],
+      "members": [
+        {
+          "species": "SPECIES_PARASECT",
+          "behaviour": "graze",
+          "role": "leader"
+        },
+        {
+          "species": "SPECIES_PARAS",
+          "behaviour": "follow"
+        }
+      ],
+      "line": "PARASECT keeps looking back to check nobody's been left behind."
+    },
+    {
+      "key": "PARAS_NINCADA_NINCADA",
+      "zone": "Z13",
+      "time": "day",
+      "anchor": [
+        29,
+        53
+      ],
+      "area": [
+        29,
+        49,
+        35,
+        54
+      ],
+      "members": [
+        {
+          "species": "SPECIES_NINCADA",
+          "behaviour": "wander"
+        },
+        {
+          "species": "SPECIES_NINJASK",
+          "behaviour": "fly",
+          "count": 2
+        },
+        {
+          "species": "SPECIES_SHEDINJA",
+          "behaviour": "wander"
+        }
+      ],
+      "perches": [
+        [
+          30,
+          49
+        ],
+        [
+          34,
+          52
+        ],
+        [
+          34,
+          49
+        ],
+        [
+          30,
+          52
+        ]
+      ],
+      "line": "NINJASK watches from up high, ready to take off."
+    },
+    {
+      "key": "DIGLETT_GEODUDE_DIGLETT",
+      "zone": "Z02",
+      "time": "day",
+      "anchor": [
+        6,
+        43
+      ],
+      "area": [
+        3,
+        40,
+        9,
+        46
+      ],
+      "members": [
+        {
+          "species": "SPECIES_DIGLETT",
+          "behaviour": "pop",
+          "count": 2
+        },
+        {
+          "species": "SPECIES_DUGTRIO",
+          "behaviour": "pop"
+        }
+      ],
+      "line": "Something keeps popping up out of the ground."
+    },
+    {
+      "key": "DIGLETT_GEODUDE_GRAVELER",
+      "zone": "Z02",
+      "time": "day",
+      "anchor": [
+        3,
+        44
+      ],
+      "area": [
+        3,
+        40,
+        9,
+        46
+      ],
+      "members": [
+        {
+          "species": "SPECIES_GRAVELER",
+          "behaviour": "wander",
+          "role": "leader"
+        },
+        {
+          "species": "SPECIES_GEODUDE",
+          "behaviour": "follow",
+          "count": 2
+        },
+        {
+          "species": "SPECIES_GOLEM",
+          "behaviour": "wander"
+        }
+      ],
+      "line": "A family out for a walk, with GOLEM in front."
+    },
+    {
+      "key": "ONIX_ARON_STEELIX",
+      "zone": "Z02",
+      "time": "night",
+      "anchor": [
+        6,
+        43
+      ],
+      "area": [
+        3,
+        40,
+        9,
+        46
+      ],
+      "members": [
+        {
+          "species": "SPECIES_STEELIX",
+          "behaviour": "wander",
+          "role": "leader"
+        },
+        {
+          "species": "SPECIES_ONIX",
+          "behaviour": "follow"
+        }
+      ],
+      "line": "STEELIX leads the way. The little ones do their best to keep up."
+    },
+    {
+      "key": "ONIX_ARON_LAIRON",
+      "zone": "Z02",
+      "time": "night",
+      "anchor": [
+        3,
+        44
+      ],
+      "area": [
+        3,
+        40,
+        9,
+        46
+      ],
+      "members": [
+        {
+          "species": "SPECIES_LAIRON",
+          "behaviour": "wander",
+          "role": "leader"
+        },
+        {
+          "species": "SPECIES_ARON",
+          "behaviour": "follow",
+          "count": 2
+        },
+        {
+          "species": "SPECIES_LAIRON",
+          "behaviour": "wander"
+        },
+        {
+          "species": "SPECIES_AGGRON",
+          "behaviour": "wander"
+        }
+      ],
+      "line": "Wherever AGGRON goes, the little ones go too."
+    },
+    {
+      "key": "MEWTWO",
+      "zone": "Z11",
+      "time": "day",
+      "anchor": [
+        34,
+        29
+      ],
+      "area": [
+        31,
+        26,
+        37,
+        31
+      ],
+      "members": [
+        {
+          "species": "SPECIES_MEWTWO",
+          "behaviour": "wander"
+        }
+      ],
+      "line": "MEWTWO pads about, curious about everything."
+    },
+    {
+      "key": "BELDUM_BONSLY_METANG",
+      "zone": "Z11",
+      "time": "night",
+      "anchor": [
+        34,
+        29
+      ],
+      "area": [
+        31,
+        26,
+        37,
+        31
+      ],
+      "members": [
+        {
+          "species": "SPECIES_METANG",
+          "behaviour": "wander",
+          "role": "leader"
+        },
+        {
+          "species": "SPECIES_BELDUM",
+          "behaviour": "follow"
+        },
+        {
+          "species": "SPECIES_METAGROSS",
+          "behaviour": "wander"
+        }
+      ],
+      "line": "METAGROSS keeps looking back to check nobody's been left behind."
+    },
+    {
+      "key": "BELDUM_BONSLY_SUDOWOODO",
+      "zone": "Z11",
+      "time": "night",
+      "anchor": [
+        31,
+        30
+      ],
+      "area": [
+        31,
+        26,
+        37,
+        31
+      ],
+      "members": [
+        {
+          "species": "SPECIES_SUDOWOODO",
+          "behaviour": "wander",
+          "role": "leader"
+        },
+        {
+          "species": "SPECIES_BONSLY",
+          "behaviour": "follow",
+          "count": 2
+        },
+        {
+          "species": "SPECIES_SUDOWOODO",
+          "behaviour": "wander"
+        }
+      ],
+      "line": "A family out for a walk, with SUDOWOODO in front."
+    },
+    {
+      "key": "WHISMUR_WYNAUT_LOUDRED",
+      "zone": "Z31",
+      "time": "day",
+      "anchor": [
+        60,
+        28
+      ],
+      "area": [
+        58,
+        25,
+        62,
+        31
+      ],
+      "members": [
+        {
+          "species": "SPECIES_LOUDRED",
+          "behaviour": "graze",
+          "role": "leader"
+        },
+        {
+          "species": "SPECIES_WHISMUR",
+          "behaviour": "follow"
+        },
+        {
+          "species": "SPECIES_EXPLOUD",
+          "behaviour": "graze"
+        }
+      ],
+      "line": "EXPLOUD leads the way. The little ones do their best to keep up."
+    },
+    {
+      "key": "WHISMUR_WYNAUT_WOBBUFFET",
+      "zone": "Z31",
+      "time": "day",
+      "anchor": [
+        58,
+        29
+      ],
+      "area": [
+        58,
+        25,
+        62,
+        31
+      ],
+      "members": [
+        {
+          "species": "SPECIES_WOBBUFFET",
+          "behaviour": "wander",
+          "role": "leader"
+        },
+        {
+          "species": "SPECIES_WYNAUT",
+          "behaviour": "follow",
+          "count": 2
+        },
+        {
+          "species": "SPECIES_WOBBUFFET",
+          "behaviour": "wander"
+        }
+      ],
+      "line": "Wherever WOBBUFFET goes, the little ones go too."
+    },
+    {
+      "key": "DUNSPARCE_SABLEYE_MAWILE_DUNSPARCE",
+      "zone": "Z31",
+      "time": "night",
+      "anchor": [
+        60,
+        28
+      ],
+      "area": [
+        58,
+        25,
+        62,
+        31
+      ],
+      "members": [
+        {
+          "species": "SPECIES_DUNSPARCE",
+          "behaviour": "graze",
+          "count": 2
+        }
+      ],
+      "line": "DUNSPARCE is nibbling at the grass, quite at ease."
+    },
+    {
+      "key": "DUNSPARCE_SABLEYE_MAWILE_SABLEYE",
+      "zone": "Z31",
+      "time": "night",
+      "anchor": [
+        58,
+        29
+      ],
+      "area": [
+        58,
+        25,
+        62,
+        31
+      ],
+      "members": [
+        {
+          "species": "SPECIES_SABLEYE",
+          "behaviour": "wander",
+          "count": 2
+        }
+      ],
+      "line": "SABLEYE sniffs the air, then goes back to exploring."
+    },
+    {
+      "key": "DUNSPARCE_SABLEYE_MAWILE_MAWILE",
+      "zone": "Z31",
+      "time": "night",
+      "anchor": [
+        62,
+        29
+      ],
+      "area": [
+        58,
+        25,
+        62,
+        31
+      ],
+      "members": [
+        {
+          "species": "SPECIES_MAWILE",
+          "behaviour": "wander",
+          "count": 3
+        }
+      ],
+      "line": "MAWILE is in no hurry to be anywhere."
+    }
+  ]
+}
