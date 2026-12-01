@@ -49,6 +49,8 @@
 #include "event_object_movement.h"
 #include "hoenn.h"
 #include "hoenn_pangea.h"
+#include "overworld.h"
+#include "rtc.h"
 #include "constants/event_objects.h"
 #include "constants/event_object_movement.h"
 #include "constants/flags.h"
@@ -119,10 +121,33 @@ static void EmptySlot(struct ObjectEventTemplate *t)
     t->filler = 0;
 }
 
-static void FillSlot(struct ObjectEventTemplate *t, const struct HoennPangeaMember *m, u32 member)
+// 2.2-31: the biome's shiny of the day, or -1. One day in SHINY_DAYS a biome
+// has one, a member picked from the generator's list (members alone in their
+// species on their spot, so the shiny's own sprite sheet replaces the normal
+// one instead of adding to it). It follows the game's day count, so it stays
+// the same all day and changes at midnight (on the next map load).
+#define SHINY_DAYS 8
+
+static s32 ShinyMemberToday(const struct HoennPangeaStreamMap *map)
+{
+    u32 h;
+
+    if (map->shinyCount == 0)
+        return -1;
+    RtcCalcLocalTime();
+    h = (u32)gLocalTime.days * 2654435761u ^ (u32)map->mapId * 40503u;
+    h ^= h >> 15;
+    h *= 2246822519u;
+    h ^= h >> 13;
+    if (h % SHINY_DAYS != 0)
+        return -1;
+    return map->shinies[(h / SHINY_DAYS) % map->shinyCount];
+}
+
+static void FillSlot(struct ObjectEventTemplate *t, const struct HoennPangeaMember *m, u32 member, s32 shiny)
 {
     HoennPangeaBehaviourReset(t - gSaveBlock1Ptr->objectEventTemplates);
-    t->graphicsId = m->graphicsId;
+    t->graphicsId = m->graphicsId | ((s32)member == shiny ? OBJ_EVENT_MON_SHINY : 0);
     t->kind = OBJ_KIND_NORMAL;
     t->x = m->x;
     t->y = m->y;
@@ -154,6 +179,7 @@ static void Stream(const struct HoennPangeaStreamMap *map, u32 zone, bool32 spaw
     u32 want = (1u << zone) | map->zones[zone].neighbours;
     u32 slotCount = gMapHeader.events->objectEventCount;
     u32 i, z, next = map->firstSlot;
+    s32 shiny = -2; // not looked up yet (2.2-31)
 
     // 1. Let go of members that aren't wanted; note the ones that stay.
     for (i = map->firstSlot; i < slotCount; i++)
@@ -184,7 +210,9 @@ static void Stream(const struct HoennPangeaStreamMap *map, u32 zone, bool32 spaw
                 next++;
             if (next >= slotCount)
                 return; // can't happen: the generator checks every zone set fits the pool
-            FillSlot(&templates[next], &map->members[i], i);
+            if (shiny == -2)
+                shiny = ShinyMemberToday(map);
+            FillSlot(&templates[next], &map->members[i], i, shiny);
         }
     }
 }
@@ -211,6 +239,23 @@ static void Update(bool32 spawned)
         return;
     sStreamZone = zone;
     Stream(map, zone, spawned);
+}
+
+// 2.2-31: a biome you've visited with a shiny out today (the first, in the
+// stream table's order), or -1. For the journal's TODAY page.
+s32 HoennPangeaShinyBiomeToday(void)
+{
+    u32 i;
+    for (i = 0; i < ARRAY_COUNT(sPangeaStreamMaps); i++)
+    {
+        const struct HoennPangeaStreamMap *map = &sPangeaStreamMaps[i];
+        u32 sec = Overworld_GetMapHeaderByGroupAndId(map->mapId >> 8, map->mapId & 0xFF)->regionMapSectionId;
+        if (sec < HOENN_PANGEA_MAPSEC_FIRST || sec >= HOENN_PANGEA_MAPSEC_FIRST + HOENN_PANGEA_BIOME_COUNT)
+            continue; // the test maps
+        if (FlagGet(FLAG_HOENN_PANGEA_VISITED_FIRST + sec - HOENN_PANGEA_MAPSEC_FIRST) && ShinyMemberToday(map) >= 0)
+            return sec - HOENN_PANGEA_MAPSEC_FIRST;
+    }
+    return -1;
 }
 
 // The stream table of the map you're on, or NULL (2.2-09's talk script reads it).

@@ -154,6 +154,10 @@ static const u8 sText_Cond_Red[] = _("RED at the peak of MT. SILVER,\nafter the 
 static const u8 sText_Cond_Friends[] = _("BRIDGETTE, AIDAN and BROCK beaten\non HARD: {STR_VAR_1} of 3 so far.");
 static const u8 sText_Biome_Seen[] = _("You've walked here.");
 static const u8 sText_Biome_Unseen[] = _("Not seen yet.");
+static const u8 sText_NightName[] = _("PANGEA by night");
+static const u8 sText_Night[] = _("From 8 PM to 6 AM, the day's POKéMON\nsettle down and another group comes\nout on every spot in PANGEA.");
+static const u8 sText_ShinyName[] = _("A shiny in PANGEA");
+static const u8 sText_Shiny[] = _("Word is a shiny POKéMON is out in\n{STR_VAR_1} today. It won't be\nthere tomorrow!");
 static const u8 sText_PangeaReady[] = _("Ready: {STR_VAR_1} of {STR_VAR_2}");
 static const u8 sText_PangeaSeen[] = _("Biomes: {STR_VAR_1} of {STR_VAR_2}");
 
@@ -202,8 +206,23 @@ u32 HoennPangeaJournalRows(u8 *rows)
     return n;
 }
 
+// 2.2-31: the rows TODAY adds once you've been to PANGEA: the night groups,
+// and the biome with a shiny out today (if you've been there).
+u32 HoennPangeaJournalTodayRows(u8 *rows)
+{
+    u32 n = 0;
+    if (!AnyBiomeVisited())
+        return 0;
+    rows[n++] = HOENN_PANGEA_ROW_NIGHT;
+    if (HoennPangeaShinyBiomeToday() >= 0)
+        rows[n++] = HOENN_PANGEA_ROW_SHINY;
+    return n;
+}
+
 bool32 HoennPangeaJournalRowDone(u32 row)
 {
+    if (row >= HOENN_PANGEA_ROW_NIGHT)
+        return FALSE; // TODAY's rows (2.2-31) have no tick
     if (row >= HOENN_PANGEA_ROW_BIOME)
         return FlagGet(FLAG_HOENN_PANGEA_VISITED_FIRST + row - HOENN_PANGEA_ROW_BIOME);
     return CondMet(row - HOENN_PANGEA_ROW_COND);
@@ -213,6 +232,10 @@ bool32 HoennPangeaJournalRowDone(u32 row)
 // they always match what you saw there. `dest` holds it.
 const u8 *HoennPangeaJournalRowName(u32 row, u8 *dest)
 {
+    if (row == HOENN_PANGEA_ROW_NIGHT)
+        return sText_NightName;
+    if (row == HOENN_PANGEA_ROW_SHINY)
+        return sText_ShinyName;
     if (row >= HOENN_PANGEA_ROW_BIOME)
     {
         GetMapNameGeneric(dest, HOENN_PANGEA_MAPSEC_FIRST + row - HOENN_PANGEA_ROW_BIOME);
@@ -224,6 +247,13 @@ const u8 *HoennPangeaJournalRowName(u32 row, u8 *dest)
 // The row's line, with STR_VAR_1/2 filled for the counting conditions.
 const u8 *HoennPangeaJournalRowText(u32 row)
 {
+    if (row == HOENN_PANGEA_ROW_NIGHT)
+        return sText_Night;
+    if (row == HOENN_PANGEA_ROW_SHINY)
+    {
+        GetMapNameGeneric(gStringVar1, HOENN_PANGEA_MAPSEC_FIRST + HoennPangeaShinyBiomeToday());
+        return sText_Shiny;
+    }
     if (row >= HOENN_PANGEA_ROW_BIOME)
         return HoennPangeaJournalRowDone(row) ? sText_Biome_Seen : sText_Biome_Unseen;
     row -= HOENN_PANGEA_ROW_COND;

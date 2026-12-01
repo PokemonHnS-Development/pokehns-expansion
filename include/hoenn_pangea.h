@@ -72,6 +72,8 @@ struct HoennPangeaStreamMap
     const u8 (*waypoints)[2];
     u8 zoneCount;
     u8 firstSlot;        // the first pool slot's template index (after the fixed objects)
+    const u16 *shinies;  // 2.2-31: members that may be the shiny of the day (alone in their species on their spot)
+    u8 shinyCount;
 };
 
 // src/hoenn_pangea_behaviour.c

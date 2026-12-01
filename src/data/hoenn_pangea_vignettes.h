@@ -286,6 +286,9 @@ static const struct HoennPangeaVignette sPangeaVignettes_Pangea_Caverns[] = {
 static const u8 sPangeaWaypoints_Pangea_Caverns[][2] = {
     {30, 50}, {34, 53}, {34, 50}, {30, 53}, {32, 49}, {30, 49}, {34, 52}, {34, 49}, {30, 52},
 };
+static const u16 sPangeaShinies_Pangea_Caverns[] = {
+    0, 1, 2, 3, 8, 9, 10, 24, 25, 28, 29, 30, 35, 36, 37, 38, 43, 44, 45, 48,
+};
 static const struct HoennPangeaZone sPangeaZones_Pangea_Caverns[] = {
     {0, 0, 19, 14, 0, 0, 0x32}, // Z00
     {20, 0, 39, 14, 0, 0, 0x75}, // Z10
@@ -350,6 +353,9 @@ static const struct HoennPangeaVignette sPangeaVignettes_Pangea_Deep[] = {
 };
 static const u8 sPangeaWaypoints_Pangea_Deep[][2] = {
     {0, 0},
+};
+static const u16 sPangeaShinies_Pangea_Deep[] = {
+    0, 1, 6, 12, 13, 14, 19, 24, 25, 26, 27,
 };
 static const struct HoennPangeaZone sPangeaZones_Pangea_Deep[] = {
     {0, 0, 4, 14, 0, 0, 0x32}, // Z00
@@ -422,6 +428,9 @@ static const struct HoennPangeaVignette sPangeaVignettes_Pangea_Dunes[] = {
 };
 static const u8 sPangeaWaypoints_Pangea_Dunes[][2] = {
     {30, 30}, {34, 34}, {34, 30}, {30, 34}, {32, 29}, {32, 35},
+};
+static const u16 sPangeaShinies_Pangea_Dunes[] = {
+    0, 1, 7, 8, 13, 15, 21, 22, 27, 29,
 };
 static const struct HoennPangeaZone sPangeaZones_Pangea_Dunes[] = {
     {0, 0, 19, 14, 0, 7, 0x32}, // Z00
@@ -578,6 +587,9 @@ static const struct HoennPangeaVignette sPangeaVignettes_Pangea_Edge[] = {
 static const u8 sPangeaWaypoints_Pangea_Edge[][2] = {
     {12, 37}, {14, 41}, {14, 37}, {10, 41}, {12, 37}, {14, 41}, {14, 37}, {10, 41}, {12, 36}, {63, 64}, {67, 68}, {67, 64}, {63, 68}, {65, 63},
 };
+static const u16 sPangeaShinies_Pangea_Edge[] = {
+    5, 6, 13, 14, 15, 20, 27, 28, 29, 38, 39, 40, 41, 42, 43, 48, 49, 51, 55, 56, 61, 62, 67, 68, 69, 70, 75, 76, 77, 82, 83, 84, 85, 90, 91, 92,
+};
 static const struct HoennPangeaZone sPangeaZones_Pangea_Edge[] = {
     {0, 0, 19, 14, 0, 0, 0x62}, // Z00
     {20, 0, 39, 14, 0, 0, 0xE5}, // Z10
@@ -674,6 +686,9 @@ static const struct HoennPangeaVignette sPangeaVignettes_Pangea_Ember[] = {
 };
 static const u8 sPangeaWaypoints_Pangea_Ember[][2] = {
     {32, 19}, {36, 23}, {36, 19}, {32, 23}, {50, 42}, {54, 45}, {54, 42}, {50, 45},
+};
+static const u16 sPangeaShinies_Pangea_Ember[] = {
+    0, 1, 2, 3, 4, 9, 10, 15, 17, 23, 24, 25, 30, 31, 36, 37, 38, 43, 44,
 };
 static const struct HoennPangeaZone sPangeaZones_Pangea_Ember[] = {
     {0, 0, 19, 14, 0, 0, 0x62}, // Z00
@@ -836,6 +851,9 @@ static const struct HoennPangeaVignette sPangeaVignettes_Pangea_Forest[] = {
 static const u8 sPangeaWaypoints_Pangea_Forest[][2] = {
     {12, 37}, {16, 41}, {16, 37}, {12, 41}, {12, 37}, {16, 41}, {16, 37}, {12, 41}, {14, 36}, {14, 42}, {42, 36}, {46, 40}, {46, 36}, {42, 40}, {44, 35}, {81, 34}, {83, 38}, {85, 34}, {81, 38}, {69, 57}, {73, 60}, {73, 57}, {69, 60},
 };
+static const u16 sPangeaShinies_Pangea_Forest[] = {
+    4, 5, 6, 7, 8, 9, 15, 28, 29, 30, 36, 38, 39, 42, 43, 44, 49, 50, 55, 56, 57, 62, 69, 70, 71, 76, 78, 80, 83, 84, 85, 86, 91, 92, 97,
+};
 static const struct HoennPangeaZone sPangeaZones_Pangea_Forest[] = {
     {0, 0, 19, 14, 0, 0, 0x62}, // Z00
     {20, 0, 39, 14, 0, 0, 0xE5}, // Z10
@@ -907,6 +925,9 @@ static const struct HoennPangeaVignette sPangeaVignettes_Pangea_Frost[] = {
 static const u8 sPangeaWaypoints_Pangea_Frost[][2] = {
     {10, 9}, {13, 14}, {13, 9}, {9, 13}, {49, 27}, {53, 30}, {53, 27}, {49, 30},
 };
+static const u16 sPangeaShinies_Pangea_Frost[] = {
+    0, 1, 2, 12, 13, 14, 16, 20, 21, 26,
+};
 static const struct HoennPangeaZone sPangeaZones_Pangea_Frost[] = {
     {0, 0, 19, 14, 0, 7, 0x32}, // Z00
     {20, 0, 39, 14, 7, 0, 0x75}, // Z10
@@ -968,6 +989,9 @@ static const struct HoennPangeaVignette sPangeaVignettes_Pangea_Heart[] = {
 };
 static const u8 sPangeaWaypoints_Pangea_Heart[][2] = {
     {45, 10}, {49, 14}, {49, 10}, {45, 14}, {47, 9},
+};
+static const u16 sPangeaShinies_Pangea_Heart[] = {
+    5, 11, 17, 23, 24, 25, 26, 27,
 };
 static const struct HoennPangeaZone sPangeaZones_Pangea_Heart[] = {
     {0, 0, 19, 14, 0, 12, 0x1A}, // Z00
@@ -1071,6 +1095,9 @@ static const struct HoennPangeaVignette sPangeaVignettes_Pangea_Highlands[] = {
 };
 static const u8 sPangeaWaypoints_Pangea_Highlands[][2] = {
     {44, 9}, {47, 13}, {47, 9}, {44, 13}, {15, 22}, {19, 24}, {19, 20}, {15, 24}, {55, 32}, {59, 36}, {59, 32}, {55, 36}, {55, 31}, {59, 35}, {59, 31}, {55, 35}, {82, 30}, {86, 34}, {86, 30}, {82, 34}, {24, 44}, {28, 47}, {28, 44}, {24, 47}, {24, 43}, {28, 46}, {28, 43}, {24, 46}, {23, 44}, {27, 47}, {27, 44}, {23, 47}, {64, 59}, {68, 61}, {68, 59}, {64, 62}, {66, 58}, {66, 63}, {63, 60},
+};
+static const u16 sPangeaShinies_Pangea_Highlands[] = {
+    0, 1, 2, 3, 4, 9, 10, 11, 16, 17, 18, 19, 24, 25, 26, 27, 38, 39, 40, 41, 46, 47, 48, 58, 59, 60,
 };
 static const struct HoennPangeaZone sPangeaZones_Pangea_Highlands[] = {
     {0, 0, 19, 14, 0, 0, 0x62}, // Z00
@@ -1188,6 +1215,9 @@ static const struct HoennPangeaVignette sPangeaVignettes_Pangea_Riverlands[] = {
 static const u8 sPangeaWaypoints_Pangea_Riverlands[][2] = {
     {63, 22}, {66, 22}, {66, 23}, {63, 23}, {64, 22}, {67, 22}, {67, 23}, {64, 23}, {28, 41}, {31, 44}, {32, 41}, {28, 45}, {28, 40}, {31, 43}, {32, 40}, {28, 44}, {30, 40}, {29, 46}, {56, 42}, {60, 45}, {60, 41}, {56, 45}, {55, 40}, {58, 40}, {58, 41}, {55, 41}, {58, 40}, {58, 41}, {55, 41}, {55, 40}, {58, 41}, {55, 41}, {55, 40}, {58, 40}, {56, 40}, {59, 40}, {59, 41}, {56, 41}, {59, 40}, {59, 41}, {56, 41}, {56, 40}, {86, 41}, {89, 45}, {90, 40}, {86, 45}, {18, 68}, {21, 68}, {21, 69}, {18, 69}, {21, 68}, {21, 69}, {18, 69}, {18, 68}, {21, 69}, {18, 69}, {18, 68}, {21, 68}, {64, 64}, {68, 66}, {68, 64}, {66, 66}, {63, 66}, {65, 66}, {65, 68}, {63, 68}, {65, 68}, {63, 68}, {63, 66}, {65, 66}, {65, 66}, {65, 68}, {63, 68}, {63, 66},
 };
+static const u16 sPangeaShinies_Pangea_Riverlands[] = {
+    0, 1, 2, 3, 4, 5, 6, 7, 8, 19, 20, 21, 26, 27, 34, 35, 36, 37, 42, 45, 46, 52, 53, 54, 55, 56, 59, 60,
+};
 static const struct HoennPangeaZone sPangeaZones_Pangea_Riverlands[] = {
     {0, 0, 19, 14, 0, 0, 0x62}, // Z00
     {20, 0, 39, 14, 0, 0, 0xE5}, // Z10
@@ -1284,6 +1314,9 @@ static const struct HoennPangeaVignette sPangeaVignettes_Pangea_Ruins[] = {
 static const u8 sPangeaWaypoints_Pangea_Ruins[][2] = {
     {8, 4}, {12, 7}, {12, 4}, {8, 7}, {10, 4}, {7, 4}, {12, 6}, {11, 4}, {8, 6}, {9, 4}, {10, 8},
 };
+static const u16 sPangeaShinies_Pangea_Ruins[] = {
+    0, 7, 8, 9, 15, 16, 17, 22, 23, 24, 29, 33, 34, 38, 44,
+};
 static const struct HoennPangeaZone sPangeaZones_Pangea_Ruins[] = {
     {0, 0, 19, 14, 0, 10, 0x32}, // Z00
     {20, 0, 39, 14, 10, 0, 0x75}, // Z10
@@ -1367,6 +1400,9 @@ static const struct HoennPangeaVignette sPangeaVignettes_Pangea_Shore[] = {
 };
 static const u8 sPangeaWaypoints_Pangea_Shore[][2] = {
     {15, 20}, {19, 23}, {19, 20}, {15, 24}, {17, 19}, {17, 25}, {44, 34}, {47, 34}, {47, 36}, {44, 36}, {47, 34}, {47, 36}, {44, 36}, {44, 34}, {47, 36}, {44, 36}, {44, 34}, {47, 34}, {43, 31}, {45, 33}, {45, 31}, {43, 35}, {45, 30}, {43, 34}, {20, 43}, {22, 43}, {22, 45}, {20, 45}, {22, 43}, {22, 45}, {20, 45}, {20, 43}, {22, 45}, {20, 45}, {20, 43}, {22, 43},
+};
+static const u16 sPangeaShinies_Pangea_Shore[] = {
+    0, 1, 3, 10, 16, 17, 18, 23, 30, 37, 38, 41, 42,
 };
 static const struct HoennPangeaZone sPangeaZones_Pangea_Shore[] = {
     {0, 0, 6, 11, 0, 0, 0x32}, // Z00
@@ -1459,6 +1495,9 @@ static const struct HoennPangeaVignette sPangeaVignettes_Pangea_Test[] = {
 static const u8 sPangeaWaypoints_Pangea_Test[][2] = {
     {31, 9}, {31, 22}, {16, 36}, {20, 36}, {20, 40}, {16, 40}, {6, 36}, {12, 40}, {8, 50}, {13, 46}, {14, 56}, {14, 65}, {10, 57}, {16, 60}, {12, 66}, {18, 57}, {24, 64}, {27, 64}, {27, 66}, {24, 66}, {27, 64}, {27, 66}, {24, 66}, {24, 64}, {10, 107}, {19, 107}, {19, 109}, {10, 109}, {19, 107}, {19, 109}, {10, 109}, {10, 107}, {12, 119}, {34, 119}, {14, 117}, {30, 117}, {22, 130}, {33, 124},
 };
+static const u16 sPangeaShinies_Pangea_Test[] = {
+    6, 7, 16, 42, 48,
+};
 static const struct HoennPangeaZone sPangeaZones_Pangea_Test[] = {
     {0, 0, 39, 27, 0, 7, 0x2}, // RIVER
     {0, 28, 39, 55, 7, 9, 0x5}, // INSTITUTE
@@ -1496,6 +1535,9 @@ static const struct HoennPangeaVignette sPangeaVignettes_Pangea_TestB[] = {
 static const u8 sPangeaWaypoints_Pangea_TestB[][2] = {
     {15, 17}, {18, 17}, {18, 19}, {15, 19},
 };
+static const u16 sPangeaShinies_Pangea_TestB[] = {
+    0, 1, 5, 11, 12, 13, 14,
+};
 static const struct HoennPangeaZone sPangeaZones_Pangea_TestB[] = {
     {0, 0, 39, 24, 0, 5, 0x2}, // NORTH
     {0, 25, 39, 49, 5, 3, 0x5}, // MID
@@ -1504,18 +1546,18 @@ static const struct HoennPangeaZone sPangeaZones_Pangea_TestB[] = {
 };
 
 static const struct HoennPangeaStreamMap sPangeaStreamMaps[] = {
-    {MAP_PANGEA_CAVERNS_HOENN, sPangeaZones_Pangea_Caverns, sPangeaMembers_Pangea_Caverns, sPangeaVignettes_Pangea_Caverns, sPangeaWaypoints_Pangea_Caverns, ARRAY_COUNT(sPangeaZones_Pangea_Caverns), 0},
-    {MAP_PANGEA_DEEP_HOENN, sPangeaZones_Pangea_Deep, sPangeaMembers_Pangea_Deep, sPangeaVignettes_Pangea_Deep, sPangeaWaypoints_Pangea_Deep, ARRAY_COUNT(sPangeaZones_Pangea_Deep), 0},
-    {MAP_PANGEA_DUNES_HOENN, sPangeaZones_Pangea_Dunes, sPangeaMembers_Pangea_Dunes, sPangeaVignettes_Pangea_Dunes, sPangeaWaypoints_Pangea_Dunes, ARRAY_COUNT(sPangeaZones_Pangea_Dunes), 0},
-    {MAP_PANGEA_EDGE_HOENN, sPangeaZones_Pangea_Edge, sPangeaMembers_Pangea_Edge, sPangeaVignettes_Pangea_Edge, sPangeaWaypoints_Pangea_Edge, ARRAY_COUNT(sPangeaZones_Pangea_Edge), 1},
-    {MAP_PANGEA_EMBER_HOENN, sPangeaZones_Pangea_Ember, sPangeaMembers_Pangea_Ember, sPangeaVignettes_Pangea_Ember, sPangeaWaypoints_Pangea_Ember, ARRAY_COUNT(sPangeaZones_Pangea_Ember), 0},
-    {MAP_PANGEA_FOREST_HOENN, sPangeaZones_Pangea_Forest, sPangeaMembers_Pangea_Forest, sPangeaVignettes_Pangea_Forest, sPangeaWaypoints_Pangea_Forest, ARRAY_COUNT(sPangeaZones_Pangea_Forest), 0},
-    {MAP_PANGEA_FROST_HOENN, sPangeaZones_Pangea_Frost, sPangeaMembers_Pangea_Frost, sPangeaVignettes_Pangea_Frost, sPangeaWaypoints_Pangea_Frost, ARRAY_COUNT(sPangeaZones_Pangea_Frost), 0},
-    {MAP_PANGEA_HEART_HOENN, sPangeaZones_Pangea_Heart, sPangeaMembers_Pangea_Heart, sPangeaVignettes_Pangea_Heart, sPangeaWaypoints_Pangea_Heart, ARRAY_COUNT(sPangeaZones_Pangea_Heart), 1},
-    {MAP_PANGEA_HIGHLANDS_HOENN, sPangeaZones_Pangea_Highlands, sPangeaMembers_Pangea_Highlands, sPangeaVignettes_Pangea_Highlands, sPangeaWaypoints_Pangea_Highlands, ARRAY_COUNT(sPangeaZones_Pangea_Highlands), 0},
-    {MAP_PANGEA_RIVERLANDS_HOENN, sPangeaZones_Pangea_Riverlands, sPangeaMembers_Pangea_Riverlands, sPangeaVignettes_Pangea_Riverlands, sPangeaWaypoints_Pangea_Riverlands, ARRAY_COUNT(sPangeaZones_Pangea_Riverlands), 0},
-    {MAP_PANGEA_RUINS_HOENN, sPangeaZones_Pangea_Ruins, sPangeaMembers_Pangea_Ruins, sPangeaVignettes_Pangea_Ruins, sPangeaWaypoints_Pangea_Ruins, ARRAY_COUNT(sPangeaZones_Pangea_Ruins), 0},
-    {MAP_PANGEA_SHORE_HOENN, sPangeaZones_Pangea_Shore, sPangeaMembers_Pangea_Shore, sPangeaVignettes_Pangea_Shore, sPangeaWaypoints_Pangea_Shore, ARRAY_COUNT(sPangeaZones_Pangea_Shore), 0},
-    {MAP_PANGEA_TEST_HOENN, sPangeaZones_Pangea_Test, sPangeaMembers_Pangea_Test, sPangeaVignettes_Pangea_Test, sPangeaWaypoints_Pangea_Test, ARRAY_COUNT(sPangeaZones_Pangea_Test), 0},
-    {MAP_PANGEA_TESTB_HOENN, sPangeaZones_Pangea_TestB, sPangeaMembers_Pangea_TestB, sPangeaVignettes_Pangea_TestB, sPangeaWaypoints_Pangea_TestB, ARRAY_COUNT(sPangeaZones_Pangea_TestB), 0},
+    {MAP_PANGEA_CAVERNS_HOENN, sPangeaZones_Pangea_Caverns, sPangeaMembers_Pangea_Caverns, sPangeaVignettes_Pangea_Caverns, sPangeaWaypoints_Pangea_Caverns, ARRAY_COUNT(sPangeaZones_Pangea_Caverns), 0, sPangeaShinies_Pangea_Caverns, 20},
+    {MAP_PANGEA_DEEP_HOENN, sPangeaZones_Pangea_Deep, sPangeaMembers_Pangea_Deep, sPangeaVignettes_Pangea_Deep, sPangeaWaypoints_Pangea_Deep, ARRAY_COUNT(sPangeaZones_Pangea_Deep), 0, sPangeaShinies_Pangea_Deep, 11},
+    {MAP_PANGEA_DUNES_HOENN, sPangeaZones_Pangea_Dunes, sPangeaMembers_Pangea_Dunes, sPangeaVignettes_Pangea_Dunes, sPangeaWaypoints_Pangea_Dunes, ARRAY_COUNT(sPangeaZones_Pangea_Dunes), 0, sPangeaShinies_Pangea_Dunes, 10},
+    {MAP_PANGEA_EDGE_HOENN, sPangeaZones_Pangea_Edge, sPangeaMembers_Pangea_Edge, sPangeaVignettes_Pangea_Edge, sPangeaWaypoints_Pangea_Edge, ARRAY_COUNT(sPangeaZones_Pangea_Edge), 1, sPangeaShinies_Pangea_Edge, 36},
+    {MAP_PANGEA_EMBER_HOENN, sPangeaZones_Pangea_Ember, sPangeaMembers_Pangea_Ember, sPangeaVignettes_Pangea_Ember, sPangeaWaypoints_Pangea_Ember, ARRAY_COUNT(sPangeaZones_Pangea_Ember), 0, sPangeaShinies_Pangea_Ember, 19},
+    {MAP_PANGEA_FOREST_HOENN, sPangeaZones_Pangea_Forest, sPangeaMembers_Pangea_Forest, sPangeaVignettes_Pangea_Forest, sPangeaWaypoints_Pangea_Forest, ARRAY_COUNT(sPangeaZones_Pangea_Forest), 0, sPangeaShinies_Pangea_Forest, 35},
+    {MAP_PANGEA_FROST_HOENN, sPangeaZones_Pangea_Frost, sPangeaMembers_Pangea_Frost, sPangeaVignettes_Pangea_Frost, sPangeaWaypoints_Pangea_Frost, ARRAY_COUNT(sPangeaZones_Pangea_Frost), 0, sPangeaShinies_Pangea_Frost, 10},
+    {MAP_PANGEA_HEART_HOENN, sPangeaZones_Pangea_Heart, sPangeaMembers_Pangea_Heart, sPangeaVignettes_Pangea_Heart, sPangeaWaypoints_Pangea_Heart, ARRAY_COUNT(sPangeaZones_Pangea_Heart), 1, sPangeaShinies_Pangea_Heart, 8},
+    {MAP_PANGEA_HIGHLANDS_HOENN, sPangeaZones_Pangea_Highlands, sPangeaMembers_Pangea_Highlands, sPangeaVignettes_Pangea_Highlands, sPangeaWaypoints_Pangea_Highlands, ARRAY_COUNT(sPangeaZones_Pangea_Highlands), 0, sPangeaShinies_Pangea_Highlands, 26},
+    {MAP_PANGEA_RIVERLANDS_HOENN, sPangeaZones_Pangea_Riverlands, sPangeaMembers_Pangea_Riverlands, sPangeaVignettes_Pangea_Riverlands, sPangeaWaypoints_Pangea_Riverlands, ARRAY_COUNT(sPangeaZones_Pangea_Riverlands), 0, sPangeaShinies_Pangea_Riverlands, 28},
+    {MAP_PANGEA_RUINS_HOENN, sPangeaZones_Pangea_Ruins, sPangeaMembers_Pangea_Ruins, sPangeaVignettes_Pangea_Ruins, sPangeaWaypoints_Pangea_Ruins, ARRAY_COUNT(sPangeaZones_Pangea_Ruins), 0, sPangeaShinies_Pangea_Ruins, 15},
+    {MAP_PANGEA_SHORE_HOENN, sPangeaZones_Pangea_Shore, sPangeaMembers_Pangea_Shore, sPangeaVignettes_Pangea_Shore, sPangeaWaypoints_Pangea_Shore, ARRAY_COUNT(sPangeaZones_Pangea_Shore), 0, sPangeaShinies_Pangea_Shore, 13},
+    {MAP_PANGEA_TEST_HOENN, sPangeaZones_Pangea_Test, sPangeaMembers_Pangea_Test, sPangeaVignettes_Pangea_Test, sPangeaWaypoints_Pangea_Test, ARRAY_COUNT(sPangeaZones_Pangea_Test), 0, sPangeaShinies_Pangea_Test, 5},
+    {MAP_PANGEA_TESTB_HOENN, sPangeaZones_Pangea_TestB, sPangeaMembers_Pangea_TestB, sPangeaVignettes_Pangea_TestB, sPangeaWaypoints_Pangea_TestB, ARRAY_COUNT(sPangeaZones_Pangea_TestB), 0, sPangeaShinies_Pangea_TestB, 7},
 };
