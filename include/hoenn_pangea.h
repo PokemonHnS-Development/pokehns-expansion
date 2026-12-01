@@ -18,10 +18,20 @@ enum HoennPangeaBehaviour
     HOENN_PANGEA_BEH_SWIM_LAPS,  // swim a closed path without stopping
     HOENN_PANGEA_BEH_FLY,        // fly between perches, sit a while at each
     HOENN_PANGEA_BEH_CHASE,      // run after a partner; it scampers off when caught
+    // 2.2-09 (src/hoenn_pangea_behaviour_b.c, which explains each one):
+    HOENN_PANGEA_BEH_POP,        // pop up and sink again (Diglett)
+    HOENN_PANGEA_BEH_SPLASH,     // hop on the water with a splash (Magikarp)
+    HOENN_PANGEA_BEH_DOZE,       // asleep, a breath now and then (Snorlax)
+    HOENN_PANGEA_BEH_BOUNCE,     // never stops hopping (Spoink)
+    HOENN_PANGEA_BEH_FACEOFF,    // keep a partner at a distance and bristle (Zangoose and Seviper)
+    HOENN_PANGEA_BEH_PLAY,       // skip round a partner (Plusle and Minun)
+    HOENN_PANGEA_BEH_RIDE,       // ride on a carrier's back (Lotad on Lapras)
     HOENN_PANGEA_BEH_COUNT,
 };
 
 #define HOENN_PANGEA_NO_PARTNER 0xFF
+
+enum { HOENN_PANGEA_SPEED_SLOW, HOENN_PANGEA_SPEED_NORMAL, HOENN_PANGEA_SPEED_FAST };
 
 struct HoennPangeaMember
 {
@@ -33,7 +43,7 @@ struct HoennPangeaMember
     u8 behaviour;        // enum HoennPangeaBehaviour
     u16 flagId;          // 0, FLAG_DAY_POKEMON (day only) or FLAG_NIGHT_POKEMON (night only)
     u16 vignette;        // index into the map's vignettes
-    u8 partner;          // FOLLOW: the one ahead in the line; CHASE: the one chased (member index within the vignette)
+    u8 partner;          // FOLLOW: the one ahead in the line; CHASE: the one chased; FACEOFF, PLAY: the other one; RIDE: the carrier (member index within the vignette)
     u8 pathLen;          // PATROL, SWIM_LAPS: waypoints; FLY: perches
     u16 path;            // first waypoint in the map's waypoint table
 };
@@ -43,6 +53,7 @@ struct HoennPangeaVignette
     u8 x0, y0, x1, y1;   // its area: driven members stay inside (fliers go perch to perch)
     u16 first;           // its members: members[first ..]
     u8 count;
+    const u8 *line;      // what talking to one of them says (2.2-09), or NULL
 };
 
 struct HoennPangeaZone
@@ -66,5 +77,23 @@ struct HoennPangeaStreamMap
 // src/hoenn_pangea_behaviour.c
 void HoennPangeaBehaviourReset(u32 slot);
 void HoennPangeaBehaviourUpdate(const struct HoennPangeaStreamMap *map);
+// ...and what 2.2-09's behaviours build on
+struct ObjectEvent;
+struct ObjectEventTemplate;
+bool32 HoennPangeaClaimTile(s32 x, s32 y);
+bool32 HoennPangeaTryStep(struct ObjectEvent *obj, const struct HoennPangeaVignette *v, u32 dir, u32 speed, bool32 flying);
+bool32 HoennPangeaStepToward(struct ObjectEvent *obj, const struct HoennPangeaVignette *v, s32 tx, s32 ty, u32 speed, bool32 flying);
+struct ObjectEvent *HoennPangeaObjectOfMember(const struct HoennPangeaStreamMap *map, u32 member);
+s32 HoennPangeaDistance(const struct ObjectEvent *obj, s32 x, s32 y);
+u32 HoennPangeaDirectionToward(const struct ObjectEvent *obj, s32 tx, s32 ty);
+
+// src/hoenn_pangea_stream.c
+const struct HoennPangeaStreamMap *HoennPangeaCurrentStreamMap(void);
+
+// src/hoenn_pangea_behaviour_b.c (2.2-09)
+void HoennPangeaBehaviourB(const struct HoennPangeaStreamMap *map, struct ObjectEvent *obj, const struct HoennPangeaMember *m,
+                           const struct HoennPangeaVignette *v, u8 *wait, u8 *step);
+void HoennPangeaRide(const struct HoennPangeaStreamMap *map, struct ObjectEvent *obj, const struct HoennPangeaMember *m,
+                     struct ObjectEventTemplate *template);
 
 #endif // GUARD_HOENN_PANGEA_H

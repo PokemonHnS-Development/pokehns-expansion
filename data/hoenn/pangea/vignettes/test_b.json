@@ -1,0 +1,213 @@
+{
+  "comment": "2.2-09's test map (Route 120's layout, reached only by debug warp): one vignette per 2.2-09 behaviour, each with a line. Lane B's; remove once the biome vignettes (24-26) show every behaviour.",
+  "map": "Pangea_TestB_hoenn",
+  "zones": [
+    {
+      "key": "NORTH",
+      "rect": [
+        0,
+        0,
+        39,
+        24
+      ]
+    },
+    {
+      "key": "MID",
+      "rect": [
+        0,
+        25,
+        39,
+        49
+      ]
+    },
+    {
+      "key": "SOUTH",
+      "rect": [
+        0,
+        50,
+        39,
+        74
+      ]
+    },
+    {
+      "key": "FAR",
+      "rect": [
+        0,
+        75,
+        39,
+        99
+      ]
+    }
+  ],
+  "vignettes": [
+    {
+      "key": "LAPRAS_FERRY",
+      "zone": "NORTH",
+      "time": "always",
+      "anchor": [
+        17,
+        18
+      ],
+      "area": [
+        10,
+        12,
+        25,
+        23
+      ],
+      "members": [
+        {
+          "species": "SPECIES_LAPRAS",
+          "behaviour": "swim_laps",
+          "role": "carrier"
+        },
+        {
+          "species": "SPECIES_LOTAD",
+          "behaviour": "ride"
+        }
+      ],
+      "line": "A LOTAD is riding on its back, looking very pleased with itself."
+    },
+    {
+      "key": "MAGIKARP_SPLASH",
+      "zone": "NORTH",
+      "time": "always",
+      "anchor": [
+        13,
+        14
+      ],
+      "area": [
+        10,
+        12,
+        25,
+        23
+      ],
+      "members": [
+        {
+          "species": "SPECIES_MAGIKARP",
+          "count": 3,
+          "behaviour": "splash"
+        }
+      ],
+      "line": "Splash! Splash! Nothing happens."
+    },
+    {
+      "key": "SNORLAX_NAP",
+      "zone": "MID",
+      "time": "always",
+      "anchor": [
+        24,
+        45
+      ],
+      "area": [
+        18,
+        40,
+        39,
+        49
+      ],
+      "members": [
+        {
+          "species": "SPECIES_SNORLAX",
+          "behaviour": "doze"
+        }
+      ],
+      "line": "It's sound asleep. Its belly rises and falls like a hill breathing."
+    },
+    {
+      "key": "SPOINK_BOUNCE",
+      "zone": "MID",
+      "time": "day",
+      "anchor": [
+        32,
+        45
+      ],
+      "area": [
+        18,
+        40,
+        39,
+        49
+      ],
+      "members": [
+        {
+          "species": "SPECIES_SPOINK",
+          "count": 2,
+          "behaviour": "bounce"
+        }
+      ]
+    },
+    {
+      "key": "DIGLETT_HOLES",
+      "zone": "SOUTH",
+      "time": "day",
+      "anchor": [
+        10,
+        56
+      ],
+      "area": [
+        2,
+        51,
+        22,
+        64
+      ],
+      "members": [
+        {
+          "species": "SPECIES_DIGLETT",
+          "count": 3,
+          "behaviour": "pop"
+        }
+      ],
+      "line": "Its head pokes out of the soil and blinks at you."
+    },
+    {
+      "key": "ZANGOOSE_SEVIPER",
+      "zone": "SOUTH",
+      "time": "night",
+      "anchor": [
+        12,
+        56
+      ],
+      "area": [
+        2,
+        51,
+        22,
+        64
+      ],
+      "members": [
+        {
+          "species": "SPECIES_ZANGOOSE",
+          "behaviour": "faceoff"
+        },
+        {
+          "species": "SPECIES_SEVIPER",
+          "behaviour": "faceoff"
+        }
+      ],
+      "line": "Neither one takes its eyes off the other."
+    },
+    {
+      "key": "PLUSLE_MINUN",
+      "zone": "FAR",
+      "time": "always",
+      "anchor": [
+        20,
+        90
+      ],
+      "area": [
+        8,
+        84,
+        34,
+        96
+      ],
+      "members": [
+        {
+          "species": "SPECIES_PLUSLE",
+          "behaviour": "play"
+        },
+        {
+          "species": "SPECIES_MINUN",
+          "behaviour": "play"
+        }
+      ],
+      "line": "The two of them crackle with little sparks as they skip around each other."
+    }
+  ]
+}

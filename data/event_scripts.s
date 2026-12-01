@@ -341,6 +341,7 @@ gStdScripts_End::
 	.include "data/maps/Pangea_Heart_hoenn/scripts.inc" @ Hoenn & Seek 2.2-23
 	.include "data/scripts/hoenn_pangea_joins.inc" @ Hoenn & Seek 2.2-13: edge triggers between Pangea maps (generated)
 	.include "data/maps/Pangea_Test_hoenn/scripts.inc" @ Hoenn & Seek 2.2-07 (streaming test map)
+	.include "data/maps/Pangea_TestB_hoenn/scripts.inc" @ Hoenn & Seek 2.2-09 (behaviours B test map)
 	.include "data/maps/LilycoveCity_ContestHall/scripts.inc"
 	.include "data/maps/LilycoveCity_ContestHall_hns/scripts.inc"
 	.include "data/maps/LilycoveCity_PokemonCenter_1F/scripts.inc"
@@ -1140,6 +1141,7 @@ gStdScripts_End::
 	.include "data/scripts/hoenn_pangea_lane_a.inc" @ Hoenn & Seek 2.2 (Pangea), builder lane A
 	.include "data/scripts/hoenn_pangea_claude.inc" @ Hoenn & Seek 2.2-30: CLAUDE, the finale and the credits (lane A)
 	.include "data/scripts/hoenn_pangea_lane_b.inc" @ Hoenn & Seek 2.2 (Pangea), builder lane B
+	.include "data/scripts/hoenn_pangea_lines.inc" @ Hoenn & Seek 2.2-09: what Pangea Pokémon say (generated)
 	.include "data/scripts/hall_of_fame.inc"
 	.include "data/scripts/hall_of_fame_frlg.inc"
 

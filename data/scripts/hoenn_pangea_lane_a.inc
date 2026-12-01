@@ -16,10 +16,23 @@ HoennSeek_EventScript_PhoneEvent22LaneA::
 
 @ ---------------------------------------------------------------- 2.2-07 streaming
 
-@ Every pool slot of a streamed map runs this (src/hoenn_pangea_stream.c). Its
-@ Pokémon calls out; 2.2-09 gives vignettes their lines.
+@ Every pool slot of a streamed map runs this (src/hoenn_pangea_stream.c).
+@ 2.2-09: the Pokémon turns to you (not a sleeper), calls out, and its
+@ vignette's line follows if it has one (HoennSeek_PangeaTalk,
+@ src/hoenn_pangea_behaviour_b.c).
 HoennSeek_EventScript_PangeaSlot::
-	goto HoennSeek_EventScript_TrainerFollower
+	lock
+	callnative HoennSeek_PangeaTalk
+	goto_if_eq VAR_0x8004, FALSE, HoennSeek_EventScript_PangeaSlotLine
+	special HoennOWMonCry
+	waitmoncry
+HoennSeek_EventScript_PangeaSlotLine:
+	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_PangeaSlotEnd
+	callstd MSGBOX_DEFAULT
+	closemessage
+HoennSeek_EventScript_PangeaSlotEnd:
+	release
+	end
 
 @ ---------------------------------------------------------------- 2.2-11 the way in and out
 
