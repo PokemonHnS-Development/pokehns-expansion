@@ -5,6 +5,7 @@ Gate_NationalPark_EventScript_Attendant::
 	lockall
 	faceplayer
 	goto_if_set FLAG_DAILY_BUG_CONTEST_COMPLETED, Gate_NationalPark_EventScript_AttendantAlreadyPlayed
+	call HoennSeek_EventScript_BugContestDay @ Hoenn & Seek 2.1.3: TUE, THU and SAT only
 	msgbox Route35NationalParkGate_Text_OfficerAskToParticipate, MSGBOX_YESNO
 	goto_if_eq VAR_RESULT, TRUE, Gate_NationalPark_EventScript_AttendantStart
 	msgbox Route35NationalParkGate_Text_TakePartInFuture, MSGBOX_DEFAULT
@@ -36,6 +37,7 @@ Gate_NationalPark_EventScript_AttendantStart::
 	call_if_eq VAR_FACING, DIR_NORTH, Gate_NationalPark_EventScript_AttendantEnterBot
 	playse SE_EXIT
 	clearflag FLAG_HIDE_BUG_CONTEST_ATTENDANT_SIDE
+	setflag FLAG_DAILY_BUG_CONTEST_COMPLETED @ Hoenn & Seek 2.1.3: once a contest day
 	special EnterBugContestMode
 	setflag FLAG_DISABLE_EXP_GAIN
 	setvar VAR_BUG_CONTEST_STATE, 1
@@ -55,6 +57,7 @@ Gate_NationalPark_EventScript_OnlyOneMon::
 	call_if_eq VAR_FACING, DIR_NORTH, Gate_NationalPark_EventScript_AttendantEnterBot
 	playse SE_EXIT
 	clearflag FLAG_HIDE_BUG_CONTEST_ATTENDANT_SIDE
+	setflag FLAG_DAILY_BUG_CONTEST_COMPLETED @ Hoenn & Seek 2.1.3: once a contest day
 	special EnterBugContestMode
 	setflag FLAG_DISABLE_EXP_GAIN
 	setvar VAR_BUG_CONTEST_STATE, 1
@@ -115,6 +118,7 @@ Gate_NationalPark_EventScript_BAttendant::
 	lockall
 	faceplayer
 	goto_if_set FLAG_DAILY_BUG_CONTEST_COMPLETED, Gate_NationalPark_EventScript_AttendantAlreadyPlayed
+	call HoennSeek_EventScript_BugContestDay @ Hoenn & Seek 2.1.3: TUE, THU and SAT only
 	msgbox Route35NationalParkGate_Text_OfficerAskToParticipate, MSGBOX_YESNO
 	goto_if_eq VAR_RESULT, TRUE, Gate_NationalPark_EventScript_BAttendantStart
 	msgbox Route35NationalParkGate_Text_TakePartInFuture, MSGBOX_DEFAULT
@@ -145,6 +149,7 @@ Gate_NationalPark_EventScript_BAttendantStart::
 	call_if_eq VAR_FACING, DIR_EAST, Gate_NationalPark_EventScript_AttendantBEnterTop
 	call_if_eq VAR_FACING, DIR_NORTH, Gate_NationalPark_EventScript_AttendantBEnterBot
 	playse SE_EXIT
+	setflag FLAG_DAILY_BUG_CONTEST_COMPLETED @ Hoenn & Seek 2.1.3: once a contest day
 	special EnterBugContestMode
 	setflag FLAG_DISABLE_EXP_GAIN
 	setflag FLAG_HIDE_BUG_CONTEST_ATTENDANT_SIDE
@@ -164,6 +169,7 @@ Gate_NationalPark_EventScript_OnlyOneMonB::
 	call_if_eq VAR_FACING, DIR_EAST, Gate_NationalPark_EventScript_AttendantBEnterTop
 	call_if_eq VAR_FACING, DIR_NORTH, Gate_NationalPark_EventScript_AttendantBEnterBot
 	playse SE_EXIT
+	setflag FLAG_DAILY_BUG_CONTEST_COMPLETED @ Hoenn & Seek 2.1.3: once a contest day
 	special EnterBugContestMode
 	setflag FLAG_DISABLE_EXP_GAIN
 	setflag FLAG_HIDE_BUG_CONTEST_ATTENDANT_SIDE
