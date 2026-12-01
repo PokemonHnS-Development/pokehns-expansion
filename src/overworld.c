@@ -1757,6 +1757,13 @@ void UpdateTimeOfDay(void)
     RtcCalcLocalTime();
     hours = sHoursOverride ? sHoursOverride : gLocalTime.hours;
     minutes = sHoursOverride ? 0 : gLocalTime.minutes;
+#if IS_HNS
+    if (!sHoursOverride && HoennPangeaForcedHour() >= 0) // Hoenn & Seek 2.2-32: CELEBI's day and night in PANGEA
+    {
+        hours = HoennPangeaForcedHour();
+        minutes = 0;
+    }
+#endif
 
     if (IsBetweenHours(hours, MORNING_HOUR_BEGIN, MORNING_HOUR_MIDDLE)) // night->morning
     {

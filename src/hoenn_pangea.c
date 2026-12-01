@@ -30,6 +30,7 @@ bool32 HoennInPangea(void)
 void HoennPangeaOnMapLoad(void)
 {
     HoennPangeaStreamOnMapLoad(); // 2.2-07 (src/hoenn_pangea_stream.c); not only in Pangea: its test map is a copy of Route 119
+    HoennPangeaTimeOnMapLoad(); // 2.2-32 (src/hoenn_pangea_lane_b.c): CELEBI's day and night
     if (!HoennInPangea())
         return;
     FlagSet(FLAG_HOENN_PANGEA_VISITED_FIRST + gMapHeader.regionMapSectionId - HOENN_PANGEA_MAPSEC_FIRST);
