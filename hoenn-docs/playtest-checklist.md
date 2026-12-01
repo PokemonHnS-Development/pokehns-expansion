@@ -866,3 +866,10 @@ Lane B's `## 2.0 part NN` sections go below this line, at the end of the file.
 - [ ] **Party limit:** with a full party, a limit lower than your party size won't take (failure sound); deposit Pokémon first.
 - [ ] **Known, not bugs:** the RARE CANDY option only matters on a new game; a Nuzlocke can't be started after beating RED at Mt. Silver; turning on the randomizer leaves the Pokémon you already have as they are.
 
+
+
+## 2.1.3 — Bryan's notes (Dec 1)
+- [ ] **Azalea:** ETHAN or LYRA no longer walk up on arrival; they're out once KURT is back from the SLOWPOKE WELL, until you beat BUGSY.
+- [ ] **Berries:** a picked tree is full again after about 3 hours (SITRUS and LUM about 12). Does that feel right?
+- [ ] **Mom:** at most one gift call a day, and berries at most once a week. Her one-time gifts (SUPER POTION ... MASTER BALL, the dolls) still come, one a day at most.
+- [ ] **Bug-Catching Contest:** only on TUESDAY, THURSDAY and SATURDAY, once each day; other days the attendant says when to come back. (Tested in the emulator: MONDAY refused, TUESDAY entered, then "Today's Contest is over".)
