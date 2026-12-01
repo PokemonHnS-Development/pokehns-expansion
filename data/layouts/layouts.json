@@ -16447,8 +16447,8 @@
     {
       "id": "LAYOUT_PANGEA_HIGHLANDS_HOENN",
       "name": "Pangea_Highlands_hoenn_Layout",
-      "width": 64,
-      "height": 58,
+      "width": 96,
+      "height": 74,
       "primary_tileset": "gTileset_General",
       "secondary_tileset": "gTileset_Fallarbor",
       "border_filepath": "data/layouts/Pangea_Highlands_hoenn/border.bin",

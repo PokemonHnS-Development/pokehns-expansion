@@ -307,6 +307,7 @@ def build(biome, dry):
     # vignettes
     vigs = []
     used_lines = {}
+    used_perches = {}
     for g in groups:
         sx, sy = spots[at[g["key"]]]
         water_ok = count_near(c, sx, sy, AREA, WATER) >= 6
@@ -343,14 +344,21 @@ def build(biome, dry):
                 mx, my = (area[0] + area[2]) // 2, (area[1] + area[3]) // 2
                 corners = [(area[0] + 1, area[1] + 1), (area[2] - 1, area[3] - 1), (area[2] - 1, area[1] + 1), (area[0] + 1, area[3] - 1),
                            (mx, area[1]), (mx, area[3]), (area[0], my), (area[2], my)]
-                corners = corners[:max(4, sum(1 for x in members if x["behaviour"] == "fly") + 2)]
+                # Several flocks on one spot each get perches of their own: the
+                # generator counts a flock's perches as taken by its flyers.
+                taken_perches = used_perches.setdefault(tuple(area), set())
+                want = max(4, sum(x.get("count", 1) for x in members if x["behaviour"] == "fly") + 2)
                 perches = []
                 for cx, cy in corners:
+                    if len(perches) >= want:
+                        break
                     best = min(((x, y) for y in range(area[1], area[3] + 1) for x in range(area[0], area[2] + 1)
-                                if gp.free_tile(c, x, y, False, {"fixed": fixed})),
+                                if gp.free_tile(c, x, y, False, {"fixed": fixed}) and (x, y) not in taken_perches
+                                and (x, y) not in perches),
                                key=lambda t: (t[0] - cx) ** 2 + (t[1] - cy) ** 2, default=None)
-                    if best and best not in perches:
+                    if best:
                         perches.append(best)
+                taken_perches.update(perches)
                 v["perches"] = [list(p) for p in perches]
             v["line"] = line_for(members, used_lines)
             vigs.append(v)
