@@ -7,7 +7,8 @@
 //
 // - Hoenn21LaneBDueCall(): lane B's PokéGear event calls. The chain is
 //   GetDueEventCall (src/hoenn_phone.c) → ... → HoennLaneBDueCall (2.0's last)
-//   → Hoenn21LaneADueCall → Hoenn21LaneBDueCall. Add one `if` per call, in the
+//   → Hoenn21LaneADueCall → Hoenn21LaneBDueCall → 2.2's Hoenn22LaneADueCall →
+//   Hoenn22LaneBDueCall. Add one `if` per call, in the
 //   order they should ring; IDs come from lane B's 2.1 range in constants/hoenn_phone.h.
 // - 2.1-34: Teleport to your secret base (below; plan section 17).
 // - 2.1-21 to 23: fan-favorite chains: src/hoenn_fan_chains.c (run from the weekend update).
@@ -127,7 +128,7 @@ u16 Hoenn21LaneBDueCall(void)
     // 2.1-30: May watched RYAN's broadcast (BRENDAN found it first).
     if (FlagGet(FLAG_HOENN_BM_PHONE) && FlagGet(FLAG_HOENN_RYAN_MET) && !FlagGet(FLAG_HOENN_CALL_RYAN))
         return HOENN_CALL_RYAN;
-    return HOENN_CALL_NONE; // the end of the chain
+    return Hoenn22LaneADueCall(); // 2.2's calls come next (src/hoenn_pangea_lane_a.c)
 }
 
 // ---------------------------------------------------------------------------

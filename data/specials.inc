@@ -856,3 +856,13 @@ gSpecials::
 	def_special HoennChainStepDone
 	def_special HoennRyanMet @ 2.1-30
 	@ (end of 2.1 lane B's specials)
+
+	@ Hoenn & Seek 2.2 (Pangea), shared (2.2-01 on)
+	def_special HoennPangeaVisitedCount @ 2.2-01
+	@ (end of 2.2's shared specials)
+
+	@ Hoenn & Seek 2.2, builder lane A: lane A's 2.2 specials go here
+	@ (end of 2.2 lane A's specials)
+
+	@ Hoenn & Seek 2.2, builder lane B: lane B's 2.2 specials go here
+	@ (end of 2.2 lane B's specials)
