@@ -1004,7 +1004,7 @@ HoennSeek_Text_JournalRyanRunsRumor::
 	.string "A man at the BATTLE FRONTIER only\nspeaks Mandarin, and he has a lot\lto say. He's in a different\lbuilding each day.$"
 
 HoennSeek_Text_JournalRyanRunsFoundText::
-	.string "RYAN only speaks Mandarin. He\nalways asks if he can say one\lthing, then says a lot more:\llocking in, coffee, PIZZA,\lbikes, jokes, divorce, showers...$"
+	.string "RYAN only speaks Mandarin. He\nalways asks if he can say one\lthing, then says a lot more:\llocking in, coffee, PIZZA, bikes,\ljokes, divorce, showers...$"
 
 HoennSeek_Text_JournalFriendBridgetteHint::
 	.string "An explorer?$"
