@@ -51,6 +51,8 @@
 #include "event_data.h"
 #include "move.h"
 #include "pokemon.h"
+#include "random.h"
+#include "rtc.h"
 #include "hoenn.h"
 #include "script.h"
 #include "string_util.h"
@@ -430,6 +432,52 @@ u16 HoennFriendHasNameLine(void)
     return ScriptFriend()->nameLines[PlayerNameKind()] != NULL;
 }
 
+// BRIDGETTE's first meeting (Brock, Dec 2): her late friends said they'd be
+// here by STR_VAR_1 ("2:15 PM", a round five minutes, 20 minutes to 3 hours
+// before the game's clock) and it's been STR_VAR_2 ("an hour and 23 minutes",
+// the real difference from that time to now).
+static u8 *WriteClockTime(u8 *dst, u32 minuteOfDay)
+{
+    u32 hours = minuteOfDay / 60, minutes = minuteOfDay % 60;
+    u32 hours12 = hours % 12 == 0 ? 12 : hours % 12;
+
+    dst = ConvertIntToDecimalStringN(dst, hours12, STR_CONV_MODE_LEFT_ALIGN, 2);
+    *dst++ = CHAR_COLON;
+    dst = ConvertIntToDecimalStringN(dst, minutes, STR_CONV_MODE_LEADING_ZEROS, 2);
+    return StringCopy(dst, hours < 12 ? COMPOUND_STRING(" AM") : COMPOUND_STRING(" PM"));
+}
+
+static void BufferBridgetteWait(void)
+{
+    u32 now, promised, waited, hours, minutes;
+    u8 *ptr;
+
+    RtcCalcLocalTime();
+    now = gLocalTime.hours * 60 + gLocalTime.minutes;
+    promised = (now + 24 * 60 - 20 - Random() % 161) % (24 * 60);
+    promised -= promised % 5;
+    waited = (now + 24 * 60 - promised) % (24 * 60);
+    WriteClockTime(gStringVar1, promised);
+
+    hours = waited / 60;
+    minutes = waited % 60;
+    ptr = gStringVar2;
+    if (hours == 1)
+        ptr = StringCopy(ptr, COMPOUND_STRING("an hour"));
+    else if (hours > 1)
+    {
+        ptr = ConvertIntToDecimalStringN(ptr, hours, STR_CONV_MODE_LEFT_ALIGN, 1);
+        ptr = StringCopy(ptr, COMPOUND_STRING(" hours"));
+    }
+    if (hours != 0 && minutes != 0)
+        ptr = StringCopy(ptr, COMPOUND_STRING(" and "));
+    if (minutes != 0)
+    {
+        ptr = ConvertIntToDecimalStringN(ptr, minutes, STR_CONV_MODE_LEFT_ALIGN, 2);
+        ptr = StringCopy(ptr, minutes == 1 ? COMPOUND_STRING(" minute") : COMPOUND_STRING(" minutes"));
+    }
+}
+
 // callnative HoennSeek_FriendText, .byte HOENN_FRIEND_TEXT_*: data[0] = that
 // line of friend VAR_0x8004 (for callstd MSGBOX_*, like the hint NPCs).
 void HoennSeek_FriendText(struct ScriptContext *ctx)
@@ -438,6 +486,8 @@ void HoennSeek_FriendText(struct ScriptContext *ctx)
     const struct HoennFriend *f = ScriptFriend();
     const u8 *text;
 
+    if (which == HOENN_FRIEND_TEXT_MEET && VarGet(VAR_0x8004) == HOENN_FRIEND_BRIDGETTE)
+        BufferBridgetteWait();
     if (which == HOENN_FRIEND_TEXT_NAME)
         text = f->nameLines[PlayerNameKind()];
     else if (which == HOENN_FRIEND_TEXT_AGAIN && f->bestFriendFlag != 0 && FlagGet(f->bestFriendFlag))
