@@ -7,6 +7,7 @@
 // top out HOENN_GYM_TRAINER_GAP levels below the leader.
 #include "global.h"
 #include "data.h"
+#include "pokemon.h"
 #include "event_data.h"
 #include "hoenn.h"
 #include "hoenn_caps.h"
@@ -225,3 +226,25 @@ void HoennSetupScaledWildBattle(void)
     CreateScriptedWildMon(VarGet(VAR_0x8004), HoennGymAceLevel() - HOENN_SCALED_WILD_GAP, ITEM_NONE);
 }
 #endif
+
+// 2.1.1: Heart & Soul's TRAINER EVs setting (SCALE / HARD / EXTREM) used to overwrite
+// every trainer Pokémon's EVs: X in HP, Speed, the higher attack and the higher
+// defence. Trainers with a build of their own (gen_trainer_builds.py: 252 in the
+// attacking stat, 128 in Speed or HP...) lost it, so SCALE could make a leader weaker
+// than with the setting OFF. Now each stat gets the higher of the two: a Pokémon with no
+// build gets exactly what it got before, and a built one is never weaker for the setting.
+void HoennApplyTrainerEvSetting(struct Pokemon *mon, u8 ev)
+{
+    u32 attack = GetMonData(mon, MON_DATA_ATK) > GetMonData(mon, MON_DATA_SPATK) ? MON_DATA_ATK_EV : MON_DATA_SPATK_EV;
+    u32 defence = GetMonData(mon, MON_DATA_DEF) > GetMonData(mon, MON_DATA_SPDEF) ? MON_DATA_DEF_EV : MON_DATA_SPDEF_EV;
+    const u32 stats[] = {MON_DATA_HP_EV, MON_DATA_SPEED_EV, attack, defence};
+    u32 i;
+
+    for (i = 0; i < ARRAY_COUNT(stats); i++)
+    {
+        u8 cur = GetMonData(mon, stats[i]);
+        if (cur < ev)
+            SetMonData(mon, stats[i], &ev);
+    }
+    CalculateMonStats(mon);
+}

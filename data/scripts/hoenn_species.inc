@@ -419,7 +419,9 @@ HoennSeek_EventScript_ParkGotClaw:
 
 HoennSeek_EventScript_ParkScizor::
 	lock
-	playmoncry SPECIES_SCIZOR, CRY_MODE_NORMAL
+	special HoennOWMonCry
+	callnative HoennSeek_MonTalkText
+	callstd MSGBOX_DEFAULT
 	waitmoncry
 	release
 	end

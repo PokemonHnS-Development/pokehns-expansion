@@ -28,9 +28,11 @@ Reads data/hoenn/gym_rugs.json. Each entry names a map and a list of ops, applie
     orn {x, y, h?}          the wall ornament on column x was copied by insert_col: fill x and
                             x+1 with the wall of column x-1, then draw the ornament once, half a
                             block right, so it sits over the room's new middle.
-    nine {src, dst, b, mode?}  9-slice a rug: the b-pixel border keeps its size and the middle
-                            is stretched ("scale", the default) or tiled ("repeat"). src/dst are
-                            [x, y, w, h] in blocks, or in pixels with "px": true.
+    nine {src, dst, b, mode?, layer?}  9-slice a rug: the b-pixel border keeps its size and the
+                            middle is stretched ("scale", the default) or tiled ("repeat"). src/dst
+                            are [x, y, w, h] in blocks, or in pixels with "px": true. "layer": "src"
+                            (nine and paste) gives the dst blocks the src block's layer type, for a
+                            rug drawn over a block whose second layer is the top one (2.1.1).
     paste {src, dst}        copy pixels ([x, y, w, h] and [x, y], blocks or "px").
 
 Both layers of each block are edited as palette indices (a pixel keeps its palette), so the
@@ -424,6 +426,7 @@ def main():
         W, H = lay["width"], lay["height"]
         blocks = layout_blocks(lay, f"{ORIG}/{lid}.bin")
         orig_canvas = Canvas(ts, blocks, W, H)
+        orig_blocks, OW_ = list(blocks), W
 
         # --- block ops ---
         moved = {}  # (kind, index) -> original x
@@ -501,8 +504,22 @@ def main():
         ref = Canvas(ts, blocks, W, H)
         cur = Canvas(ts, blocks, W, H)
         pixel_ops = [op for op in g["ops"] if op["op"] in ("orn", "nine", "paste")]
+        layer_over = {}  # (bx, by) -> layer type bits, from ops with "layer": "src" (2.1.1)
         for op in pixel_ops:
             src_canvas = orig_canvas if op.get("from") == "orig" else ref
+            if op.get("layer") == "src" and op["op"] in ("nine", "paste"):
+                # The dst blocks take the src's layer type: a rug drawn onto a NORMAL block
+                # (its second layer is the top one, over sprites) would cover whoever stands
+                # on it (Violet's grown row over Noctowl, Bryan, 2.1.1).
+                sx, sy = box(op, "src")[:2]
+                sb = (orig_blocks if op.get("from") == "orig" else blocks)
+                sw_ = (OW_ if op.get("from") == "orig" else W)
+                lt = ts.attribute(sb[(sy // 16) * sw_ + sx // 16] & 0x3FF) & 0xF000
+                dx, dy, dw, dh = box(op, "dst") if op["op"] == "nine" else \
+                    ((op["dst"] if op.get("px") else [c * 16 for c in op["dst"]]) + box(op, "src")[2:])
+                for by_ in range(dy // 16, (dy + dh - 1) // 16 + 1):
+                    for bx_ in range(dx // 16, (dx + dw - 1) // 16 + 1):
+                        layer_over[(bx_, by_)] = lt
             if op["op"] == "orn":
                 x, y, h = op["x"], op["y"], op.get("h", 1)
                 wall = ref.crop((x - 1) * 16, y * 16, 16, h * 16)
@@ -542,7 +559,10 @@ def main():
                     if img == ref.block(bx, by):
                         continue
                     b = blocks[by * W + bx]
-                    mid = tiler.metatile(img, ts.attribute(b & 0x3FF), f"{g['map']} ({bx},{by})")
+                    attr = ts.attribute(b & 0x3FF)
+                    if (bx, by) in layer_over:
+                        attr = (attr & 0x0FFF) | layer_over[(bx, by)]
+                    mid = tiler.metatile(img, attr, f"{g['map']} ({bx},{by})")
                     blocks[by * W + bx] = (b & 0xFC00) | mid
 
         open(P(lay["blockdata_filepath"]), "wb").write(struct.pack("<%dH" % len(blocks), *blocks))

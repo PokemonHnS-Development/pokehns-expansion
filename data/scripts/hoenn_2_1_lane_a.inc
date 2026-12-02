@@ -1061,6 +1061,14 @@ HoennSeek_EventScript_Route29Demo::
 	applymovement LOCALID_HOENN_ROUTE29_NEIGHBOR, HoennSeek_Movement_NeighborRunUp
 	waitmovement 0
 	msgbox HoennSeek_Text_R29Hello, MSGBOX_DEFAULT
+	goto_if_lt VAR_0x8009, 19, HoennSeek_EventScript_Route29DemoInGrass @ rows 15-17 are tall grass already
+	msgbox HoennSeek_Text_R29ToGrass, MSGBOX_DEFAULT
+	closemessage
+	call_if_eq VAR_0x8009, 19, HoennSeek_EventScript_Route29ToGrass19
+	call_if_eq VAR_0x8009, 20, HoennSeek_EventScript_Route29ToGrass20
+	call_if_eq VAR_0x8009, 21, HoennSeek_EventScript_Route29ToGrass21
+HoennSeek_EventScript_Route29DemoInGrass:
+	msgbox HoennSeek_Text_R29Watch, MSGBOX_DEFAULT
 	closemessage
 	setvar VAR_0x8004, SPECIES_SENTRET
 	gettimeofday
@@ -1087,6 +1095,74 @@ HoennSeek_EventScript_Route29DemoNotYet:
 HoennSeek_EventScript_Route29DemoNight:
 	setvar VAR_0x8004, SPECIES_HOOTHOOT
 	return
+
+@ 2.1.1 (Bryan): from the path (rows 19-21) they lead you into the tall grass at
+@ (12-13, 22) first: six steps west along your row, then down. They walk ahead of you.
+HoennSeek_EventScript_Route29ToGrass19:
+	applymovement LOCALID_HOENN_ROUTE29_NEIGHBOR, HoennSeek_Movement_NeighborToGrass19
+	applymovement OBJ_EVENT_ID_PLAYER, HoennSeek_Movement_PlayerToGrass19
+	waitmovement 0
+	return
+HoennSeek_EventScript_Route29ToGrass20:
+	applymovement LOCALID_HOENN_ROUTE29_NEIGHBOR, HoennSeek_Movement_NeighborToGrass20
+	applymovement OBJ_EVENT_ID_PLAYER, HoennSeek_Movement_PlayerToGrass20
+	waitmovement 0
+	return
+HoennSeek_EventScript_Route29ToGrass21:
+	applymovement LOCALID_HOENN_ROUTE29_NEIGHBOR, HoennSeek_Movement_NeighborToGrass21
+	applymovement OBJ_EVENT_ID_PLAYER, HoennSeek_Movement_PlayerToGrass21
+	waitmovement 0
+	return
+HoennSeek_Movement_NeighborToGrass19:
+	walk_down
+HoennSeek_Movement_NeighborToGrass20:
+	walk_down
+HoennSeek_Movement_NeighborToGrass21:
+	walk_left
+	walk_left
+	walk_left
+	walk_left
+	walk_left
+	walk_left
+	walk_down
+	face_right
+	step_end
+HoennSeek_Movement_PlayerToGrass19:
+	delay_16
+	walk_left
+	walk_down
+	walk_down
+	walk_left
+	walk_left
+	walk_left
+	walk_left
+	walk_left
+	walk_down
+	face_left
+	step_end
+HoennSeek_Movement_PlayerToGrass20:
+	delay_16
+	walk_left
+	walk_down
+	walk_left
+	walk_left
+	walk_left
+	walk_left
+	walk_left
+	walk_down
+	face_left
+	step_end
+HoennSeek_Movement_PlayerToGrass21:
+	delay_16
+	walk_left
+	walk_left
+	walk_left
+	walk_left
+	walk_left
+	walk_left
+	walk_down
+	face_left
+	step_end
 
 HoennSeek_Movement_NeighborRunUp: @ x 11 -> 18, beside you
 	walk_fast_right
@@ -1204,7 +1280,13 @@ HoennSeek_Text_R29Hello:
 	.string "PROF. ELM won't stop talking\l"
 	.string "about it.\p"
 	.string "Hey, you haven't caught a POKéMON\n"
-	.string "yet, right? I'll show you how.\p"
+	.string "yet, right? I'll show you how.$"
+
+HoennSeek_Text_R29ToGrass:
+	.string "Wild POKéMON hide in tall grass.\n"
+	.string "Come on, there's some over here!$"
+
+HoennSeek_Text_R29Watch:
 	.string "Watch me and MARILL!$"
 
 HoennSeek_Text_R29After:

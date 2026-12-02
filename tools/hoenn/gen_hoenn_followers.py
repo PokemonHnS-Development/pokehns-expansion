@@ -139,6 +139,12 @@ def sight_tiles(objs):
     return out
 
 
+def _keep_clear(cells):
+    """2.1.1: the sides of PCs, shelves, TVs... (check_blockers.INTERACT_MB)."""
+    import check_blockers
+    return check_blockers.keep_clear(cells)
+
+
 def choose_tile(name, m, cells, objs, trainer):
     tx, ty = int(trainer["x"]), int(trainer["y"])
     fdx, fdy = DIRS[facing(trainer)]
@@ -177,6 +183,8 @@ def choose_tile(name, m, cells, objs, trainer):
             reason = "elevation %d" % c[1]
         elif xy in taken or xy in fronts:
             reason = "taken"
+        elif xy in _keep_clear(cells):
+            reason = "in front of furniture you use (a PC, shelf, TV...)"
         elif any(cells.get((xy[0] + a, xy[1] + b), (0, 0, 0))[2] in FORCED for a, b in DIRS.values()):
             reason = "next to a forced-move tile"
         elif xy in sight:

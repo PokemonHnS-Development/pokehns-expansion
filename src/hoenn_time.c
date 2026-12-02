@@ -183,6 +183,16 @@ void HoennBufferWeekdayName(void)
     StringCopy(gStringVar1, sWeekdayNames[GetDayOfWeek()]);
 }
 
+// 2.1.3: specialvar VAR_RESULT, HoennIsBugContestDay: TRUE on TUESDAY, THURSDAY
+// and SATURDAY (HeartGold and SoulSilver's contest days); today's name in STR_VAR_1.
+u16 HoennIsBugContestDay(void)
+{
+    u32 day = GetDayOfWeek();
+
+    HoennBufferWeekdayName();
+    return day == HOENN_TUESDAY || day == HOENN_THURSDAY || day == HOENN_SATURDAY;
+}
+
 // Part 3: today's short name ("MON ") at dest, for the start-menu clock.
 // Returns the end of the string, so the time can be written right after it.
 u8 *HoennWriteWeekdayAbbrev(u8 *dest)
