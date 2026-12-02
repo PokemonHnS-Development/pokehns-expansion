@@ -46,6 +46,7 @@ sys.path.insert(0, HERE)
 import check_screens as CS          # noqa: E402  (budgets, map list, counting)
 import gen_hoenn_followers as F     # noqa: E402  (grid, floor rules, sight lines)
 import gen_hoenn_ow_mons as OW      # noqa: E402  (which metatiles draw on their top layer)
+import check_blockers as CB         # noqa: E402  (furniture you use by facing it, 2.1.1)
 
 ROOT = os.path.normpath(os.path.join(HERE, "..", ".."))
 P = lambda *a: os.path.join(ROOT, *a)
@@ -183,6 +184,7 @@ class Room:
                 fx, fy = DIRS[F.facing(o)]
                 b.add((x + fx, y + fy))  # where you stand to talk to them
         b |= F.sight_tiles(self.objs)
+        b |= CB.keep_clear(self.cells)  # 2.1.1: never in front of a PC, shelf, TV...
         return b
 
     def reach(self, extra):
@@ -261,6 +263,19 @@ def screen_counts(m):
 
 
 # ---------------------------------------------------------------- placing
+
+def animated(movement, folder, xy):
+    """2.1.1 (Bryan): placed Pokémon move. A standing pet becomes one that walks or jogs
+    in place facing the same way, or looks around; which one comes from a hash of the
+    map and tile, so the generator's own random picks (and so every placement) stay the
+    same as before."""
+    if not movement.startswith("MOVEMENT_TYPE_FACE_"):
+        return movement
+    face = movement[len("MOVEMENT_TYPE_FACE_"):]
+    k = zlib.crc32(("%s:%d,%d" % (folder, xy[0], xy[1])).encode()) % 3
+    return ["MOVEMENT_TYPE_WALK_IN_PLACE_" + face, "MOVEMENT_TYPE_JOG_IN_PLACE_" + face,
+            "MOVEMENT_TYPE_LOOK_AROUND"][k]
+
 
 def pet_object(species, xy, elev, flag, movement):
     return {
@@ -353,15 +368,29 @@ class Placer:
         r.blocked |= {(xy[0] + a, xy[1] + b) for a in (-1, 0, 1) for b in (-1, 0, 1)}
         return True
 
+    def pet_flag(self, owner):
+        """The owner's flag, unless the map's own scripts show or hide the owner in front
+        of you (addobject/removeobject of their local ID): Mr. POKéMON's house swaps him
+        for a copy once the egg is handed over, and a pet with that flag popped in beside
+        him (Bryan, 2.1.1). Such a pet is there the whole time. Owners whose flag only
+        changes between visits keep sharing it with their pet."""
+        flag, lid = owner.get("flag", "0"), owner.get("local_id")
+        f = P("data/maps", self.folder, "scripts.inc")
+        if flag not in ("0", "") and lid and os.path.exists(f) and \
+                re.search(r"^\s*(addobject|removeobject)\s+" + re.escape(lid) + r"\b", open(f, errors="replace").read(), re.M):
+            return "0"
+        return flag
+
     def with_owner(self, owner, species_list):
         elev = int(owner.get("elevation", 0))
         ox, oy = int(owner["x"]), int(owner["y"])
         for species in species_list:
             for xy in beside(owner):
                 face = toward(xy, (ox, oy))
-                movement = self.rng.choice(["MOVEMENT_TYPE_FACE_" + face, "MOVEMENT_TYPE_FACE_" + face,
-                                            "MOVEMENT_TYPE_WALK_IN_PLACE_" + face, "MOVEMENT_TYPE_LOOK_AROUND"])
-                if self.try_place(species, xy, elev, owner.get("flag", "0"), movement):
+                movement = animated(self.rng.choice(["MOVEMENT_TYPE_FACE_" + face, "MOVEMENT_TYPE_FACE_" + face,
+                                                     "MOVEMENT_TYPE_WALK_IN_PLACE_" + face, "MOVEMENT_TYPE_LOOK_AROUND"]),
+                                    self.folder, xy)
+                if self.try_place(species, xy, elev, self.pet_flag(owner), movement):
                     return True
         return False
 
@@ -388,8 +417,8 @@ class Placer:
         tiles = sorted(xy for xy in self.room.cells)
         self.rng.shuffle(tiles)
         for xy in tiles:
-            mv = self.rng.choice(["MOVEMENT_TYPE_FACE_DOWN", "MOVEMENT_TYPE_LOOK_AROUND",
-                                  "MOVEMENT_TYPE_WALK_IN_PLACE_DOWN"])
+            mv = animated(self.rng.choice(["MOVEMENT_TYPE_FACE_DOWN", "MOVEMENT_TYPE_LOOK_AROUND",
+                                           "MOVEMENT_TYPE_WALK_IN_PLACE_DOWN"]), self.folder, xy)
             if self.try_place(sp, xy, elev, "0", mv):
                 return
 

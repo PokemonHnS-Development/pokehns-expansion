@@ -147,6 +147,10 @@ bool8 Mom_CheckForGiftPurchase(u32 newBalance, u32 oldBalance, bool8 isAutomatic
 
     if (FlagGet(FLAG_MOM_HAS_GIFT))
         return FALSE;
+#if IS_HNS
+    if (FlagGet(FLAG_HOENN_DAILY_MOM_GIFT)) // Hoenn & Seek 2.1.3: one gift a day
+        return FALSE;
+#endif
 
     if (Mom_CheckSequentialGifts(newBalance, &purchasedItem))
     {
@@ -193,6 +197,9 @@ bool8 Mom_CheckForGiftPurchase(u32 newBalance, u32 oldBalance, bool8 isAutomatic
         VarSet(VAR_MOM_GIFT_ITEM, purchasedItem);
         VarSet(VAR_MOM_GIFT_QUANTITY, isDecoration ? 0 : quantity);
         FlagSet(FLAG_MOM_HAS_GIFT);
+#if IS_HNS
+        FlagSet(FLAG_HOENN_DAILY_MOM_GIFT);
+#endif
 
         return TRUE;
     }
@@ -205,6 +212,10 @@ bool8 Mom_CheckForGiftPurchase(u32 newBalance, u32 oldBalance, bool8 isAutomatic
         VarSet(VAR_MOM_GIFT_ITEM, purchasedItem);
         VarSet(VAR_MOM_GIFT_QUANTITY, quantity);
         FlagSet(FLAG_MOM_HAS_GIFT);
+#if IS_HNS
+        FlagSet(FLAG_HOENN_DAILY_MOM_GIFT);
+        FlagSet(FLAG_HOENN_WEEKLY_MOM_BERRIES);
+#endif
 
         return TRUE;
     }
@@ -238,6 +249,10 @@ static bool8 Mom_CheckRandomBerries(u32 newBalance, u32 oldBalance, u16 *purchas
 {
     struct MomSavingsData *mom = &gSaveBlock1Ptr->momSavings;
 
+#if IS_HNS
+    if (FlagGet(FLAG_HOENN_WEEKLY_MOM_BERRIES)) // Hoenn & Seek 2.1.3: berries once a week
+        return FALSE;
+#endif
     u32 newTier = newBalance / MOM_RANDOM_THRESHOLD;
     u32 oldTier = oldBalance / MOM_RANDOM_THRESHOLD;
 

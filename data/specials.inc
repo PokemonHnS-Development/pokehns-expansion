@@ -848,6 +848,7 @@ gSpecials::
 	def_special HoennEvMove
 	def_special HoennEvClear
 	def_special HoennTutorClear
+	def_special HoennIsBugContestDay @ 2.1.3 (hoenn_time.c)
 	@ (end of 2.1 lane A's specials)
 
 	@ Hoenn & Seek 2.1, builder lane B: lane B's 2.1 specials go here
@@ -856,3 +857,19 @@ gSpecials::
 	def_special HoennChainStepDone
 	def_special HoennRyanMet @ 2.1-30
 	@ (end of 2.1 lane B's specials)
+
+	@ Hoenn & Seek 2.2 (Pangea), shared (2.2-01 on)
+	def_special HoennPangeaVisitedCount @ 2.2-01
+	@ (end of 2.2's shared specials)
+
+	@ Hoenn & Seek 2.2, builder lane A: lane A's 2.2 specials go here
+	def_special HoennPangeaHeartGate @ 2.2-22
+	def_special HoennPangeaUnlockState @ 2.2-11
+	def_special HoennPangeaDebugUnlock @ 2.2-11
+	def_special HoennPangeaRollCredits @ 2.2-30
+	@ (end of 2.2 lane A's specials)
+
+	@ Hoenn & Seek 2.2, builder lane B: lane B's 2.2 specials go here
+	def_special HoennPangeaIsNight @ 2.2-38
+	def_special HoennPangeaFlipTime @ 2.2-38
+	@ (end of 2.2 lane B's specials)

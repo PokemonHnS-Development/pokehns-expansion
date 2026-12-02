@@ -1,0 +1,576 @@
+{
+  "comment": "2.2-07's streaming test map (Route 119's layout, reached only by debug warp), with every 2.2-08 behaviour on show. Five zones of 28 rows and more Pokémon than the pool holds: its pool is cut to 36 slots, so walking its length has to free and refill slots. Remove once a real biome streams (2.2-18).",
+  "map": "Pangea_Test_hoenn",
+  "pool": 36,
+  "zones": [
+    {
+      "key": "RIVER",
+      "rect": [
+        0,
+        0,
+        39,
+        27
+      ]
+    },
+    {
+      "key": "INSTITUTE",
+      "rect": [
+        0,
+        28,
+        39,
+        55
+      ]
+    },
+    {
+      "key": "MEADOW",
+      "rect": [
+        0,
+        56,
+        39,
+        83
+      ]
+    },
+    {
+      "key": "PONDS",
+      "rect": [
+        0,
+        84,
+        39,
+        111
+      ]
+    },
+    {
+      "key": "WOODS",
+      "rect": [
+        0,
+        112,
+        39,
+        139
+      ]
+    }
+  ],
+  "vignettes": [
+    {
+      "key": "ZIGZAGOON_PATH",
+      "zone": "RIVER",
+      "time": "day",
+      "anchor": [
+        31,
+        14
+      ],
+      "area": [
+        27,
+        7,
+        37,
+        24
+      ],
+      "members": [
+        {
+          "species": "SPECIES_ZIGZAGOON",
+          "behaviour": "patrol",
+          "path": [
+            [
+              31,
+              9
+            ],
+            [
+              31,
+              22
+            ]
+          ]
+        },
+        {
+          "species": "SPECIES_ZIGZAGOON",
+          "count": 2,
+          "behaviour": "graze"
+        }
+      ]
+    },
+    {
+      "key": "ODDISH_NIGHT",
+      "zone": "RIVER",
+      "time": "night",
+      "anchor": [
+        9,
+        19
+      ],
+      "area": [
+        5,
+        15,
+        14,
+        23
+      ],
+      "members": [
+        {
+          "species": "SPECIES_ODDISH",
+          "count": 3,
+          "behaviour": "graze"
+        }
+      ]
+    },
+    {
+      "key": "KECLEON_HIDING",
+      "zone": "RIVER",
+      "time": "always",
+      "anchor": [
+        25,
+        5
+      ],
+      "area": [
+        20,
+        3,
+        30,
+        8
+      ],
+      "members": [
+        {
+          "species": "SPECIES_KECLEON",
+          "behaviour": "idle"
+        }
+      ]
+    },
+    {
+      "key": "MARILL_FAMILY",
+      "zone": "INSTITUTE",
+      "time": "day",
+      "anchor": [
+        18,
+        38
+      ],
+      "area": [
+        16,
+        36,
+        22,
+        42
+      ],
+      "members": [
+        {
+          "species": "SPECIES_AZUMARILL",
+          "behaviour": "swim_laps",
+          "role": "leader",
+          "path": [
+            [
+              16,
+              36
+            ],
+            [
+              20,
+              36
+            ],
+            [
+              20,
+              40
+            ],
+            [
+              16,
+              40
+            ]
+          ]
+        },
+        {
+          "species": "SPECIES_MARILL",
+          "count": 2,
+          "behaviour": "follow",
+          "water": true
+        }
+      ]
+    },
+    {
+      "key": "LINOONE_TAG",
+      "zone": "INSTITUTE",
+      "time": "day",
+      "anchor": [
+        10,
+        44
+      ],
+      "area": [
+        5,
+        38,
+        15,
+        54
+      ],
+      "members": [
+        {
+          "species": "SPECIES_LINOONE",
+          "behaviour": "chase"
+        },
+        {
+          "species": "SPECIES_LINOONE",
+          "behaviour": "wander",
+          "role": "target",
+          "range": 2
+        },
+        {
+          "species": "SPECIES_LINOONE",
+          "behaviour": "graze"
+        }
+      ]
+    },
+    {
+      "key": "HOOTHOOT_WATCH",
+      "zone": "INSTITUTE",
+      "time": "night",
+      "anchor": [
+        10,
+        44
+      ],
+      "area": [
+        5,
+        32,
+        15,
+        54
+      ],
+      "perches": [
+        [
+          6,
+          36
+        ],
+        [
+          12,
+          40
+        ],
+        [
+          8,
+          50
+        ],
+        [
+          13,
+          46
+        ]
+      ],
+      "members": [
+        {
+          "species": "SPECIES_HOOTHOOT",
+          "count": 3,
+          "behaviour": "fly"
+        }
+      ]
+    },
+    {
+      "key": "SEEDOT_LINE",
+      "zone": "MEADOW",
+      "time": "day",
+      "anchor": [
+        14,
+        60
+      ],
+      "area": [
+        8,
+        55,
+        20,
+        70
+      ],
+      "members": [
+        {
+          "species": "SPECIES_NUZLEAF",
+          "behaviour": "patrol",
+          "role": "leader",
+          "path": [
+            [
+              14,
+              56
+            ],
+            [
+              14,
+              65
+            ]
+          ]
+        },
+        {
+          "species": "SPECIES_SEEDOT",
+          "count": 3,
+          "behaviour": "follow"
+        }
+      ]
+    },
+    {
+      "key": "SHROOMISH_NAP",
+      "zone": "MEADOW",
+      "time": "day",
+      "anchor": [
+        28,
+        62
+      ],
+      "area": [
+        22,
+        58,
+        36,
+        66
+      ],
+      "members": [
+        {
+          "species": "SPECIES_SHROOMISH",
+          "count": 2,
+          "behaviour": "sleep"
+        }
+      ]
+    },
+    {
+      "key": "FIREFLIES",
+      "zone": "MEADOW",
+      "time": "night",
+      "anchor": [
+        14,
+        60
+      ],
+      "area": [
+        8,
+        55,
+        20,
+        70
+      ],
+      "perches": [
+        [
+          10,
+          57
+        ],
+        [
+          16,
+          60
+        ],
+        [
+          12,
+          66
+        ],
+        [
+          18,
+          57
+        ]
+      ],
+      "members": [
+        {
+          "species": "SPECIES_VOLBEAT",
+          "count": 4,
+          "behaviour": "fly"
+        }
+      ]
+    },
+    {
+      "key": "LOTAD_RIVER",
+      "zone": "MEADOW",
+      "time": "always",
+      "anchor": [
+        26,
+        64
+      ],
+      "area": [
+        20,
+        58,
+        34,
+        76
+      ],
+      "members": [
+        {
+          "species": "SPECIES_LOTAD",
+          "count": 2,
+          "behaviour": "swim_laps"
+        },
+        {
+          "species": "SPECIES_LOTAD",
+          "behaviour": "swim"
+        }
+      ]
+    },
+    {
+      "key": "SURSKIT_LAKE",
+      "zone": "PONDS",
+      "time": "always",
+      "anchor": [
+        16,
+        104
+      ],
+      "area": [
+        4,
+        92,
+        25,
+        111
+      ],
+      "members": [
+        {
+          "species": "SPECIES_SURSKIT",
+          "count": 2,
+          "behaviour": "swim_laps",
+          "path": [
+            [
+              10,
+              107
+            ],
+            [
+              19,
+              107
+            ],
+            [
+              19,
+              109
+            ],
+            [
+              10,
+              109
+            ]
+          ]
+        },
+        {
+          "species": "SPECIES_SURSKIT",
+          "count": 2,
+          "behaviour": "swim"
+        }
+      ]
+    },
+    {
+      "key": "ZIGZAGOON_PACK",
+      "zone": "PONDS",
+      "time": "day",
+      "anchor": [
+        29,
+        98
+      ],
+      "area": [
+        25,
+        86,
+        36,
+        110
+      ],
+      "members": [
+        {
+          "species": "SPECIES_ZIGZAGOON",
+          "count": 3,
+          "behaviour": "graze"
+        }
+      ]
+    },
+    {
+      "key": "POOCHYENA_TAG",
+      "zone": "PONDS",
+      "time": "night",
+      "anchor": [
+        29,
+        98
+      ],
+      "area": [
+        25,
+        86,
+        36,
+        110
+      ],
+      "members": [
+        {
+          "species": "SPECIES_POOCHYENA",
+          "behaviour": "chase"
+        },
+        {
+          "species": "SPECIES_POOCHYENA",
+          "behaviour": "wander",
+          "role": "target",
+          "range": 2
+        },
+        {
+          "species": "SPECIES_POOCHYENA",
+          "behaviour": "graze"
+        }
+      ]
+    },
+    {
+      "key": "SHROOMISH_RING",
+      "zone": "PONDS",
+      "time": "day",
+      "anchor": [
+        8,
+        88
+      ],
+      "area": [
+        2,
+        84,
+        14,
+        96
+      ],
+      "members": [
+        {
+          "species": "SPECIES_SHROOMISH",
+          "count": 3,
+          "behaviour": "sleep"
+        }
+      ]
+    },
+    {
+      "key": "GLOOM_GARDEN",
+      "zone": "WOODS",
+      "time": "day",
+      "anchor": [
+        22,
+        119
+      ],
+      "area": [
+        10,
+        113,
+        36,
+        134
+      ],
+      "members": [
+        {
+          "species": "SPECIES_GLOOM",
+          "behaviour": "patrol",
+          "role": "leader",
+          "path": [
+            [
+              12,
+              119
+            ],
+            [
+              34,
+              119
+            ]
+          ]
+        },
+        {
+          "species": "SPECIES_ODDISH",
+          "count": 3,
+          "behaviour": "follow"
+        }
+      ]
+    },
+    {
+      "key": "HOOTHOOT_WOODS",
+      "zone": "WOODS",
+      "time": "night",
+      "anchor": [
+        22,
+        122
+      ],
+      "area": [
+        10,
+        113,
+        36,
+        134
+      ],
+      "perches": [
+        [
+          14,
+          117
+        ],
+        [
+          30,
+          117
+        ],
+        [
+          22,
+          130
+        ],
+        [
+          33,
+          124
+        ]
+      ],
+      "members": [
+        {
+          "species": "SPECIES_HOOTHOOT",
+          "count": 2,
+          "behaviour": "fly"
+        },
+        {
+          "species": "SPECIES_NOCTOWL",
+          "behaviour": "fly"
+        }
+      ]
+    }
+  ]
+}

@@ -45,3 +45,8 @@ used=$(python3 -c "import sys;b=open(sys.argv[1],'rb').read();print(len(b.rstrip
 echo "ROM:   $ROM  sha1 $(sha1sum "$ROM" | cut -d' ' -f1)"
 echo "Used:  $used / 33554432 bytes ($(( (33554432-used)/1024 )) KB free)"
 echo "Patch: $OUT"
+if grep -Eq '^#define HOENN_PLAYTEST_[A-Z_]+ +TRUE' include/config/hoenn_playtest.h; then
+  echo "WARNING: playtest build. Switches still on in include/config/hoenn_playtest.h:" >&2
+  grep -E '^#define HOENN_PLAYTEST_[A-Z_]+ +TRUE' include/config/hoenn_playtest.h | sed 's/^/  /' >&2
+  echo "Turn them off before a public release." >&2
+fi

@@ -56,11 +56,11 @@
       "flag": "0"
     },
     {
-      "graphics_id": "OBJ_EVENT_GFX_MON_BASE+SPECIES_NUMEL",
-      "x": 9,
-      "y": 6,
+      "graphics_id": "OBJ_EVENT_GFX_MON_BASE+SPECIES_MAKUHITA",
+      "x": 5,
+      "y": 3,
       "elevation": 3,
-      "movement_type": "MOVEMENT_TYPE_WALK_IN_PLACE_UP",
+      "movement_type": "MOVEMENT_TYPE_JOG_IN_PLACE_LEFT",
       "movement_range_x": 0,
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",

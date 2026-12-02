@@ -11,6 +11,13 @@ This appends the sections used by kept Hoenn maps (data/hoenn/maps.json) to
 the end of "hns_map_sections" and marks them "in_hns" in "map_sections", so
 HnS's own values don't move. Appended sections sit after JOHTO_MAPSEC_END, so
 GetRegionForSectionId() returns REGION_HOENN for them. Idempotent.
+
+2.2-01: Pangea's twelve biome sections (data/hoenn/pangea/biomes.json) are kept
+after every Hoenn section: they're taken out first, the Hoenn sections are
+appended, then Pangea's go back on the end in biomes.json's order. So a Hoenn
+map added later never moves a Pangea section, and HOENN_MAPSEC_FIRST..LAST stays
+a range of Hoenn sections only (IsHoennMapSec is FALSE in Pangea; use
+IsPangeaMapSec). Pangea's sections have no place on any region map (x/y 0).
 """
 import json, os
 ROOT = os.path.normpath(os.path.join(os.path.dirname(__file__), "..", ".."))
@@ -18,6 +25,11 @@ P = os.path.join(ROOT, "src/data/region_map/region_map_sections.json")
 
 def main():
     d = json.load(open(P))
+    biomes = json.load(open(os.path.join(ROOT, "data/hoenn/pangea/biomes.json")))["biomes"]
+    for b in biomes:
+        if len(b["name"]) > 16:
+            raise SystemExit(f"{b['key']}: name longer than 16 characters")
+    d["hns_map_sections"] = [s for s in d["hns_map_sections"] if not s.get("pangea")]
     kept = json.load(open(os.path.join(ROOT, "data/hoenn/maps.json")))["items"]
     used = {json.load(open(os.path.join(ROOT, f"data/maps/{m}/map.json")))["region_map_section"] for m in kept}
     hns_ids = {s["id"] for s in d["hns_map_sections"]}
@@ -30,6 +42,9 @@ def main():
             entry["hoenn"] = True
             d["hns_map_sections"].append(entry)
             added.append(s["id"])
+    for b in biomes:
+        d["hns_map_sections"].append({"id": b["mapsec"], "name": b["name"], "x": 0, "y": 0,
+                                      "width": 1, "height": 1, "pangea": True})
     missing = sorted(u for u in used if u not in by_id and u not in hns_ids)
     if missing:
         raise SystemExit(f"unknown sections: {missing}")
@@ -47,8 +62,12 @@ def main():
                 "// Hoenn map sections appended after HnS's own (contiguous), plus the\n"
                 "// Hoenn sections HnS already listed before Pallet Town.\n"
                 f"#define HOENN_MAPSEC_FIRST {hoenn[0]}\n#define HOENN_MAPSEC_LAST  {hoenn[-1]}\n"
-                "#define HOENN_SHARED_MAPSECS " + ", ".join(shared) + "\n#endif\n")
-    print(f"appended {len(added)} Hoenn sections; HnS sections now {total} (MAPSEC_NONE = {total + 1})")
+                "#define HOENN_SHARED_MAPSECS " + ", ".join(shared) + "\n"
+                "// 2.2 (Pangea): one section per biome, after every Hoenn section, in\n"
+                "// data/hoenn/pangea/biomes.json's order (HOENN_PANGEA_* + FIRST).\n"
+                f"#define HOENN_PANGEA_MAPSEC_FIRST {biomes[0]['mapsec']}\n"
+                f"#define HOENN_PANGEA_MAPSEC_LAST  {biomes[-1]['mapsec']}\n#endif\n")
+    print(f"appended {len(added)} Hoenn sections and {len(biomes)} Pangea sections; HnS sections now {total} (MAPSEC_NONE = {total + 1})")
 
 if __name__ == "__main__":
     main()

@@ -555,6 +555,7 @@ extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_AlolaOak_hn
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_ExplorerBridgette;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_SkydiverAidan;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_AthleteBrock;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Claude; // Hoenn & Seek 2.2-30
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Ryan;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Dan;
 
@@ -1085,6 +1086,7 @@ const struct ObjectEventGraphicsInfo *const gObjectEventGraphicsInfoPointers[NUM
     [OBJ_EVENT_GFX_EXPLORER_BRIDGETTE] =    &gObjectEventGraphicsInfo_ExplorerBridgette,
     [OBJ_EVENT_GFX_SKYDIVER_AIDAN] =        &gObjectEventGraphicsInfo_SkydiverAidan,
     [OBJ_EVENT_GFX_ATHLETE_BROCK] =         &gObjectEventGraphicsInfo_AthleteBrock,
+    [OBJ_EVENT_GFX_CLAUDE] =                &gObjectEventGraphicsInfo_Claude, // Hoenn & Seek 2.2-30
     [OBJ_EVENT_GFX_RYAN] =                  &gObjectEventGraphicsInfo_Ryan, // Hoenn & Seek 2.2
     [OBJ_EVENT_GFX_DAN] =                   &gObjectEventGraphicsInfo_Dan,
     // HnS protagonists

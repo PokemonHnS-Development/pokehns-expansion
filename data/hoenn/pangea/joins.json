@@ -1,0 +1,22 @@
+{
+ "_comment": [
+  "Hoenn & Seek 2.2: the ways between Pangea's biome maps (plan section 4.1). Read by tools/hoenn/gen_pangea_joins.py.",
+  "Each join names two map edges (N, S, E, W). The tool finds each edge's gap (the passable tiles on the map's outermost row",
+  "or column), puts a trigger on every gap tile and pairs the two gaps tile for tile (stretched when their widths differ).",
+  "Stepping onto a gap tile warps you to its partner on the other map, one step in from that map's edge.",
+  "A join is added in the part that builds the second of its two maps."
+ ],
+ "joins": [
+  {"a": ["Pangea_Edge_hoenn", "N"], "b": ["Pangea_Forest_hoenn", "S"], "part": "2.2-13"},
+  {"a": ["Pangea_Edge_hoenn", "E"], "b": ["Pangea_Riverlands_hoenn", "W"], "part": "2.2-18"},
+  {"a": ["Pangea_Riverlands_hoenn", "E"], "b": ["Pangea_Shore_hoenn", "W"], "part": "2.2-19"},
+  {"a": ["Pangea_Highlands_hoenn", "E"], "b": ["Pangea_Dunes_hoenn", "W"], "part": "2.2-15"},
+  {"a": ["Pangea_Ember_hoenn", "E"], "b": ["Pangea_Highlands_hoenn", "W"], "part": "2.2-16"},
+  {"a": ["Pangea_Highlands_hoenn", "N"], "b": ["Pangea_Frost_hoenn", "S"], "part": "2.2-17"},
+  {"a": ["Pangea_Forest_hoenn", "E"], "b": ["Pangea_Caverns_hoenn", "W"], "part": "2.2-21"},
+  {"a": ["Pangea_Highlands_hoenn", "S"], "b": ["Pangea_Caverns_hoenn", "N"], "part": "2.2-21"},
+  {"a": ["Pangea_Caverns_hoenn", "E"], "b": ["Pangea_Ruins_hoenn", "W"], "part": "2.2-22"},
+  {"a": ["Pangea_Ruins_hoenn", "S"], "b": ["Pangea_Shore_hoenn", "N"], "part": "2.2-22"},
+  {"a": ["Pangea_Ruins_hoenn", "E"], "b": ["Pangea_Heart_hoenn", "W"], "part": "2.2-23"}
+ ]
+}

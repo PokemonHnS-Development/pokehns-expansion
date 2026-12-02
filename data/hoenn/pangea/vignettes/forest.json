@@ -1,0 +1,1210 @@
+{
+  "comment": "FOREST's vignettes, drafted by tools/hoenn/gen_pangea_vignette_layout.py from groups.json (14 groups on 8 spots, no two in one view), then hand-checked.",
+  "map": "Pangea_Forest_hoenn",
+  "zones": [
+    {
+      "key": "Z00",
+      "rect": [
+        0,
+        0,
+        19,
+        14
+      ]
+    },
+    {
+      "key": "Z10",
+      "rect": [
+        20,
+        0,
+        39,
+        14
+      ]
+    },
+    {
+      "key": "Z20",
+      "rect": [
+        40,
+        0,
+        59,
+        14
+      ]
+    },
+    {
+      "key": "Z30",
+      "rect": [
+        60,
+        0,
+        79,
+        14
+      ]
+    },
+    {
+      "key": "Z40",
+      "rect": [
+        80,
+        0,
+        95,
+        14
+      ]
+    },
+    {
+      "key": "Z01",
+      "rect": [
+        0,
+        15,
+        19,
+        29
+      ]
+    },
+    {
+      "key": "Z11",
+      "rect": [
+        20,
+        15,
+        39,
+        29
+      ]
+    },
+    {
+      "key": "Z21",
+      "rect": [
+        40,
+        15,
+        59,
+        29
+      ]
+    },
+    {
+      "key": "Z31",
+      "rect": [
+        60,
+        15,
+        79,
+        29
+      ]
+    },
+    {
+      "key": "Z41",
+      "rect": [
+        80,
+        15,
+        95,
+        29
+      ]
+    },
+    {
+      "key": "Z02",
+      "rect": [
+        0,
+        30,
+        19,
+        44
+      ]
+    },
+    {
+      "key": "Z12",
+      "rect": [
+        20,
+        30,
+        39,
+        44
+      ]
+    },
+    {
+      "key": "Z22",
+      "rect": [
+        40,
+        30,
+        59,
+        44
+      ]
+    },
+    {
+      "key": "Z32",
+      "rect": [
+        60,
+        30,
+        79,
+        44
+      ]
+    },
+    {
+      "key": "Z42",
+      "rect": [
+        80,
+        30,
+        95,
+        44
+      ]
+    },
+    {
+      "key": "Z03",
+      "rect": [
+        0,
+        45,
+        19,
+        59
+      ]
+    },
+    {
+      "key": "Z13",
+      "rect": [
+        20,
+        45,
+        39,
+        59
+      ]
+    },
+    {
+      "key": "Z23",
+      "rect": [
+        40,
+        45,
+        59,
+        59
+      ]
+    },
+    {
+      "key": "Z33",
+      "rect": [
+        60,
+        45,
+        79,
+        59
+      ]
+    },
+    {
+      "key": "Z43",
+      "rect": [
+        80,
+        45,
+        95,
+        59
+      ]
+    },
+    {
+      "key": "Z04",
+      "rect": [
+        0,
+        60,
+        19,
+        73
+      ]
+    },
+    {
+      "key": "Z14",
+      "rect": [
+        20,
+        60,
+        39,
+        73
+      ]
+    },
+    {
+      "key": "Z24",
+      "rect": [
+        40,
+        60,
+        59,
+        73
+      ]
+    },
+    {
+      "key": "Z34",
+      "rect": [
+        60,
+        60,
+        79,
+        73
+      ]
+    },
+    {
+      "key": "Z44",
+      "rect": [
+        80,
+        60,
+        95,
+        73
+      ]
+    }
+  ],
+  "vignettes": [
+    {
+      "key": "BULBASAUR_HERACROSS_AND_PINSIR_IVYSAUR",
+      "zone": "Z20",
+      "time": "day",
+      "anchor": [
+        40,
+        14
+      ],
+      "area": [
+        38,
+        11,
+        43,
+        16
+      ],
+      "members": [
+        {
+          "species": "SPECIES_IVYSAUR",
+          "behaviour": "graze",
+          "role": "leader"
+        },
+        {
+          "species": "SPECIES_BULBASAUR",
+          "behaviour": "follow",
+          "count": 2
+        },
+        {
+          "species": "SPECIES_IVYSAUR",
+          "behaviour": "graze"
+        },
+        {
+          "species": "SPECIES_VENUSAUR",
+          "behaviour": "graze"
+        }
+      ],
+      "line": "Wherever VENUSAUR goes, the little ones go too."
+    },
+    {
+      "key": "BULBASAUR_HERACROSS_AND_PINSIR_HERACROSS",
+      "zone": "Z20",
+      "time": "day",
+      "anchor": [
+        38,
+        15
+      ],
+      "area": [
+        38,
+        11,
+        43,
+        16
+      ],
+      "members": [
+        {
+          "species": "SPECIES_HERACROSS",
+          "behaviour": "faceoff"
+        },
+        {
+          "species": "SPECIES_PINSIR",
+          "behaviour": "faceoff"
+        }
+      ],
+      "line": "These two aren't about to back down."
+    },
+    {
+      "key": "CATERPIE_LEDYBA_METAPOD",
+      "zone": "Z02",
+      "time": "day",
+      "anchor": [
+        14,
+        39
+      ],
+      "area": [
+        11,
+        36,
+        17,
+        42
+      ],
+      "members": [
+        {
+          "species": "SPECIES_METAPOD",
+          "behaviour": "wander",
+          "role": "leader"
+        },
+        {
+          "species": "SPECIES_CATERPIE",
+          "behaviour": "follow"
+        },
+        {
+          "species": "SPECIES_BUTTERFREE",
+          "behaviour": "fly"
+        }
+      ],
+      "perches": [
+        [
+          12,
+          37
+        ],
+        [
+          16,
+          41
+        ],
+        [
+          16,
+          37
+        ],
+        [
+          12,
+          41
+        ]
+      ],
+      "line": "BUTTERFREE keeps looking back to check nobody's been left behind."
+    },
+    {
+      "key": "CATERPIE_LEDYBA_LEDYBA",
+      "zone": "Z02",
+      "time": "day",
+      "anchor": [
+        11,
+        40
+      ],
+      "area": [
+        11,
+        36,
+        17,
+        42
+      ],
+      "members": [
+        {
+          "species": "SPECIES_LEDYBA",
+          "behaviour": "fly",
+          "count": 2
+        },
+        {
+          "species": "SPECIES_LEDIAN",
+          "behaviour": "fly",
+          "count": 2
+        }
+      ],
+      "perches": [
+        [
+          12,
+          37
+        ],
+        [
+          16,
+          41
+        ],
+        [
+          16,
+          37
+        ],
+        [
+          12,
+          41
+        ],
+        [
+          14,
+          36
+        ],
+        [
+          14,
+          42
+        ]
+      ],
+      "line": "They hop from perch to perch, keeping an eye on you."
+    },
+    {
+      "key": "WEEDLE_VENONAT_KAKUNA",
+      "zone": "Z20",
+      "time": "night",
+      "anchor": [
+        40,
+        14
+      ],
+      "area": [
+        38,
+        11,
+        43,
+        16
+      ],
+      "members": [
+        {
+          "species": "SPECIES_KAKUNA",
+          "behaviour": "wander",
+          "role": "leader"
+        },
+        {
+          "species": "SPECIES_WEEDLE",
+          "behaviour": "follow"
+        },
+        {
+          "species": "SPECIES_BEEDRILL",
+          "behaviour": "wander"
+        }
+      ],
+      "line": "A family out for a walk, with BEEDRILL in front."
+    },
+    {
+      "key": "WEEDLE_VENONAT_VENOMOTH",
+      "zone": "Z20",
+      "time": "night",
+      "anchor": [
+        38,
+        15
+      ],
+      "area": [
+        38,
+        11,
+        43,
+        16
+      ],
+      "members": [
+        {
+          "species": "SPECIES_VENOMOTH",
+          "behaviour": "wander",
+          "role": "leader"
+        },
+        {
+          "species": "SPECIES_VENONAT",
+          "behaviour": "follow",
+          "count": 2
+        },
+        {
+          "species": "SPECIES_VENOMOTH",
+          "behaviour": "wander"
+        }
+      ],
+      "line": "VENOMOTH leads the way. The little ones do their best to keep up."
+    },
+    {
+      "key": "ODDISH_LEAFEON_GLOOM",
+      "zone": "Z02",
+      "time": "night",
+      "anchor": [
+        14,
+        39
+      ],
+      "area": [
+        11,
+        36,
+        17,
+        42
+      ],
+      "members": [
+        {
+          "species": "SPECIES_GLOOM",
+          "behaviour": "graze",
+          "role": "leader"
+        },
+        {
+          "species": "SPECIES_ODDISH",
+          "behaviour": "follow"
+        },
+        {
+          "species": "SPECIES_GLOOM",
+          "behaviour": "graze"
+        },
+        {
+          "species": "SPECIES_VILEPLUME",
+          "behaviour": "graze"
+        },
+        {
+          "species": "SPECIES_BELLOSSOM",
+          "behaviour": "graze"
+        }
+      ],
+      "line": "Wherever VILEPLUME goes, the little ones go too."
+    },
+    {
+      "key": "ODDISH_LEAFEON_LEAFEON",
+      "zone": "Z02",
+      "time": "night",
+      "anchor": [
+        11,
+        40
+      ],
+      "area": [
+        11,
+        36,
+        17,
+        42
+      ],
+      "members": [
+        {
+          "species": "SPECIES_LEAFEON",
+          "behaviour": "graze",
+          "count": 2
+        }
+      ],
+      "line": "LEAFEON is nibbling at the grass, quite at ease."
+    },
+    {
+      "key": "BELLSPROUT_SPINARAK_WEEPINBELL",
+      "zone": "Z14",
+      "time": "night",
+      "anchor": [
+        38,
+        68
+      ],
+      "area": [
+        35,
+        65,
+        41,
+        71
+      ],
+      "members": [
+        {
+          "species": "SPECIES_WEEPINBELL",
+          "behaviour": "graze",
+          "role": "leader"
+        },
+        {
+          "species": "SPECIES_BELLSPROUT",
+          "behaviour": "follow"
+        },
+        {
+          "species": "SPECIES_VICTREEBEL",
+          "behaviour": "graze"
+        }
+      ],
+      "line": "VICTREEBEL keeps looking back to check nobody's been left behind."
+    },
+    {
+      "key": "BELLSPROUT_SPINARAK_ARIADOS",
+      "zone": "Z14",
+      "time": "night",
+      "anchor": [
+        35,
+        69
+      ],
+      "area": [
+        35,
+        65,
+        41,
+        71
+      ],
+      "members": [
+        {
+          "species": "SPECIES_ARIADOS",
+          "behaviour": "wander",
+          "role": "leader"
+        },
+        {
+          "species": "SPECIES_SPINARAK",
+          "behaviour": "follow",
+          "count": 2
+        },
+        {
+          "species": "SPECIES_ARIADOS",
+          "behaviour": "wander"
+        }
+      ],
+      "line": "A family out for a walk, with ARIADOS in front."
+    },
+    {
+      "key": "TANGELA_TREECKO_TANGROWTH",
+      "zone": "Z14",
+      "time": "day",
+      "anchor": [
+        38,
+        68
+      ],
+      "area": [
+        35,
+        65,
+        41,
+        71
+      ],
+      "members": [
+        {
+          "species": "SPECIES_TANGROWTH",
+          "behaviour": "graze",
+          "role": "leader"
+        },
+        {
+          "species": "SPECIES_TANGELA",
+          "behaviour": "follow"
+        }
+      ],
+      "line": "TANGROWTH leads the way. The little ones do their best to keep up."
+    },
+    {
+      "key": "TANGELA_TREECKO_GROVYLE",
+      "zone": "Z14",
+      "time": "day",
+      "anchor": [
+        35,
+        69
+      ],
+      "area": [
+        35,
+        65,
+        41,
+        71
+      ],
+      "members": [
+        {
+          "species": "SPECIES_GROVYLE",
+          "behaviour": "graze",
+          "role": "leader"
+        },
+        {
+          "species": "SPECIES_TREECKO",
+          "behaviour": "follow",
+          "count": 2
+        },
+        {
+          "species": "SPECIES_GROVYLE",
+          "behaviour": "graze"
+        },
+        {
+          "species": "SPECIES_SCEPTILE",
+          "behaviour": "graze"
+        }
+      ],
+      "line": "Wherever SCEPTILE goes, the little ones go too."
+    },
+    {
+      "key": "SCYTHER_WURMPLE_SCYTHER",
+      "zone": "Z33",
+      "time": "day",
+      "anchor": [
+        71,
+        59
+      ],
+      "area": [
+        68,
+        56,
+        74,
+        61
+      ],
+      "members": [
+        {
+          "species": "SPECIES_SCYTHER",
+          "behaviour": "fly"
+        },
+        {
+          "species": "SPECIES_SCIZOR",
+          "behaviour": "wander"
+        }
+      ],
+      "perches": [
+        [
+          69,
+          57
+        ],
+        [
+          73,
+          60
+        ],
+        [
+          73,
+          57
+        ],
+        [
+          69,
+          60
+        ]
+      ],
+      "line": "SCIZOR watches from up high, ready to take off."
+    },
+    {
+      "key": "SCYTHER_WURMPLE_SILCOON",
+      "zone": "Z33",
+      "time": "day",
+      "anchor": [
+        68,
+        60
+      ],
+      "area": [
+        68,
+        56,
+        74,
+        61
+      ],
+      "members": [
+        {
+          "species": "SPECIES_SILCOON",
+          "behaviour": "wander",
+          "role": "leader"
+        },
+        {
+          "species": "SPECIES_WURMPLE",
+          "behaviour": "follow",
+          "count": 2
+        },
+        {
+          "species": "SPECIES_SILCOON",
+          "behaviour": "wander"
+        },
+        {
+          "species": "SPECIES_BEAUTIFLY",
+          "behaviour": "fly"
+        }
+      ],
+      "perches": [
+        [
+          69,
+          57
+        ],
+        [
+          73,
+          60
+        ],
+        [
+          73,
+          57
+        ],
+        [
+          69,
+          60
+        ]
+      ],
+      "line": "BEAUTIFLY keeps looking back to check nobody's been left behind."
+    },
+    {
+      "key": "CHIKORITA_CASCOON_BAYLEEF",
+      "zone": "Z33",
+      "time": "night",
+      "anchor": [
+        71,
+        59
+      ],
+      "area": [
+        68,
+        56,
+        74,
+        61
+      ],
+      "members": [
+        {
+          "species": "SPECIES_BAYLEEF",
+          "behaviour": "graze",
+          "role": "leader"
+        },
+        {
+          "species": "SPECIES_CHIKORITA",
+          "behaviour": "follow"
+        },
+        {
+          "species": "SPECIES_BAYLEEF",
+          "behaviour": "graze"
+        },
+        {
+          "species": "SPECIES_MEGANIUM",
+          "behaviour": "graze"
+        }
+      ],
+      "line": "A family out for a walk, with MEGANIUM in front."
+    },
+    {
+      "key": "CHIKORITA_CASCOON_CASCOON",
+      "zone": "Z33",
+      "time": "night",
+      "anchor": [
+        68,
+        60
+      ],
+      "area": [
+        68,
+        56,
+        74,
+        61
+      ],
+      "members": [
+        {
+          "species": "SPECIES_CASCOON",
+          "behaviour": "wander",
+          "count": 2
+        },
+        {
+          "species": "SPECIES_DUSTOX",
+          "behaviour": "wander"
+        }
+      ],
+      "line": "DUSTOX pads about, curious about everything."
+    },
+    {
+      "key": "HOPPIP_SUNKERN_HOPPIP",
+      "zone": "Z22",
+      "time": "day",
+      "anchor": [
+        44,
+        38
+      ],
+      "area": [
+        41,
+        35,
+        47,
+        41
+      ],
+      "members": [
+        {
+          "species": "SPECIES_HOPPIP",
+          "behaviour": "fly"
+        },
+        {
+          "species": "SPECIES_SKIPLOOM",
+          "behaviour": "fly"
+        },
+        {
+          "species": "SPECIES_JUMPLUFF",
+          "behaviour": "fly"
+        }
+      ],
+      "perches": [
+        [
+          42,
+          36
+        ],
+        [
+          46,
+          40
+        ],
+        [
+          46,
+          36
+        ],
+        [
+          42,
+          40
+        ],
+        [
+          44,
+          35
+        ]
+      ],
+      "line": "The flock never stays in one place for long."
+    },
+    {
+      "key": "HOPPIP_SUNKERN_SUNFLORA",
+      "zone": "Z22",
+      "time": "day",
+      "anchor": [
+        41,
+        39
+      ],
+      "area": [
+        41,
+        35,
+        47,
+        41
+      ],
+      "members": [
+        {
+          "species": "SPECIES_SUNFLORA",
+          "behaviour": "graze",
+          "role": "leader"
+        },
+        {
+          "species": "SPECIES_SUNKERN",
+          "behaviour": "follow",
+          "count": 2
+        },
+        {
+          "species": "SPECIES_SUNFLORA",
+          "behaviour": "graze"
+        }
+      ],
+      "line": "SUNFLORA leads the way. The little ones do their best to keep up."
+    },
+    {
+      "key": "PINECO_SEEDOT_FORRETRESS",
+      "zone": "Z22",
+      "time": "night",
+      "anchor": [
+        44,
+        38
+      ],
+      "area": [
+        41,
+        35,
+        47,
+        41
+      ],
+      "members": [
+        {
+          "species": "SPECIES_FORRETRESS",
+          "behaviour": "wander",
+          "role": "leader"
+        },
+        {
+          "species": "SPECIES_PINECO",
+          "behaviour": "follow"
+        }
+      ],
+      "line": "Wherever FORRETRESS goes, the little ones go too."
+    },
+    {
+      "key": "PINECO_SEEDOT_NUZLEAF",
+      "zone": "Z22",
+      "time": "night",
+      "anchor": [
+        41,
+        39
+      ],
+      "area": [
+        41,
+        35,
+        47,
+        41
+      ],
+      "members": [
+        {
+          "species": "SPECIES_NUZLEAF",
+          "behaviour": "graze",
+          "role": "leader"
+        },
+        {
+          "species": "SPECIES_SEEDOT",
+          "behaviour": "follow",
+          "count": 2
+        },
+        {
+          "species": "SPECIES_NUZLEAF",
+          "behaviour": "graze"
+        },
+        {
+          "species": "SPECIES_SHIFTRY",
+          "behaviour": "graze"
+        }
+      ],
+      "line": "SHIFTRY keeps looking back to check nobody's been left behind."
+    },
+    {
+      "key": "TEDDIURSA_SHROOMISH_URSARING",
+      "zone": "Z30",
+      "time": "day",
+      "anchor": [
+        67,
+        13
+      ],
+      "area": [
+        64,
+        10,
+        70,
+        16
+      ],
+      "members": [
+        {
+          "species": "SPECIES_URSARING",
+          "behaviour": "graze",
+          "role": "leader"
+        },
+        {
+          "species": "SPECIES_TEDDIURSA",
+          "behaviour": "follow"
+        },
+        {
+          "species": "SPECIES_URSARING",
+          "behaviour": "graze"
+        }
+      ],
+      "line": "A family out for a walk, with URSARING in front."
+    },
+    {
+      "key": "TEDDIURSA_SHROOMISH_BRELOOM",
+      "zone": "Z30",
+      "time": "day",
+      "anchor": [
+        64,
+        14
+      ],
+      "area": [
+        64,
+        10,
+        70,
+        16
+      ],
+      "members": [
+        {
+          "species": "SPECIES_BRELOOM",
+          "behaviour": "graze",
+          "role": "leader"
+        },
+        {
+          "species": "SPECIES_SHROOMISH",
+          "behaviour": "follow",
+          "count": 2
+        },
+        {
+          "species": "SPECIES_BRELOOM",
+          "behaviour": "graze"
+        }
+      ],
+      "line": "BRELOOM leads the way. The little ones do their best to keep up."
+    },
+    {
+      "key": "STANTLER_GULPIN_STANTLER",
+      "zone": "Z30",
+      "time": "night",
+      "anchor": [
+        67,
+        13
+      ],
+      "area": [
+        64,
+        10,
+        70,
+        16
+      ],
+      "members": [
+        {
+          "species": "SPECIES_STANTLER",
+          "behaviour": "graze",
+          "count": 2
+        }
+      ],
+      "line": "STANTLER doesn't seem to mind you at all."
+    },
+    {
+      "key": "STANTLER_GULPIN_SWALOT",
+      "zone": "Z30",
+      "time": "night",
+      "anchor": [
+        64,
+        14
+      ],
+      "area": [
+        64,
+        10,
+        70,
+        16
+      ],
+      "members": [
+        {
+          "species": "SPECIES_SWALOT",
+          "behaviour": "wander",
+          "role": "leader"
+        },
+        {
+          "species": "SPECIES_GULPIN",
+          "behaviour": "follow",
+          "count": 3
+        },
+        {
+          "species": "SPECIES_SWALOT",
+          "behaviour": "wander"
+        }
+      ],
+      "line": "Wherever SWALOT goes, the little ones go too."
+    },
+    {
+      "key": "POOCHYENA_SLAKOTH_MIGHTYENA",
+      "zone": "Z42",
+      "time": "day",
+      "anchor": [
+        83,
+        36
+      ],
+      "area": [
+        80,
+        33,
+        86,
+        39
+      ],
+      "members": [
+        {
+          "species": "SPECIES_MIGHTYENA",
+          "behaviour": "wander",
+          "role": "leader"
+        },
+        {
+          "species": "SPECIES_POOCHYENA",
+          "behaviour": "follow"
+        }
+      ],
+      "line": "MIGHTYENA keeps looking back to check nobody's been left behind."
+    },
+    {
+      "key": "POOCHYENA_SLAKOTH_SLAKOTH",
+      "zone": "Z42",
+      "time": "day",
+      "anchor": [
+        80,
+        37
+      ],
+      "area": [
+        80,
+        33,
+        86,
+        39
+      ],
+      "members": [
+        {
+          "species": "SPECIES_SLAKOTH",
+          "behaviour": "doze",
+          "count": 2
+        },
+        {
+          "species": "SPECIES_VIGOROTH",
+          "behaviour": "wander",
+          "count": 2
+        },
+        {
+          "species": "SPECIES_SLAKING",
+          "behaviour": "doze"
+        }
+      ],
+      "line": "SLAKING is fast asleep. Best not to wake it."
+    },
+    {
+      "key": "TROPIUS_BUDEW_TROPIUS",
+      "zone": "Z42",
+      "time": "night",
+      "anchor": [
+        83,
+        36
+      ],
+      "area": [
+        80,
+        33,
+        86,
+        39
+      ],
+      "members": [
+        {
+          "species": "SPECIES_TROPIUS",
+          "behaviour": "fly",
+          "count": 2
+        }
+      ],
+      "perches": [
+        [
+          81,
+          34
+        ],
+        [
+          83,
+          38
+        ],
+        [
+          85,
+          34
+        ],
+        [
+          81,
+          38
+        ]
+      ],
+      "line": "They hop from perch to perch, keeping an eye on you."
+    },
+    {
+      "key": "TROPIUS_BUDEW_ROSELIA",
+      "zone": "Z42",
+      "time": "night",
+      "anchor": [
+        80,
+        37
+      ],
+      "area": [
+        80,
+        33,
+        86,
+        39
+      ],
+      "members": [
+        {
+          "species": "SPECIES_ROSELIA",
+          "behaviour": "graze",
+          "role": "leader"
+        },
+        {
+          "species": "SPECIES_BUDEW",
+          "behaviour": "follow",
+          "count": 2
+        },
+        {
+          "species": "SPECIES_ROSELIA",
+          "behaviour": "graze"
+        },
+        {
+          "species": "SPECIES_ROSERADE",
+          "behaviour": "graze"
+        }
+      ],
+      "line": "A family out for a walk, with ROSERADE in front."
+    }
+  ]
+}

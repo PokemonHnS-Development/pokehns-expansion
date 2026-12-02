@@ -2171,9 +2171,10 @@ static u8 GetBerryCountByBerryTreeId(u8 id)
 static u16 GetStageDurationByBerryType(u8 berry)
 {
 #if IS_HNS
+    // Hoenn & Seek 2.1.3: an hour a stage, four for SITRUS and LUM (HnS had 6 and 24 minutes)
     if (berry == ITEM_TO_BERRY(ITEM_LUM_BERRY) || berry == ITEM_TO_BERRY(ITEM_SITRUS_BERRY))
-        return 12 * 2;
-    return 3 * 2;
+        return 4 * 60;
+    return 60;
 #else
     return GetBerryInfo(berry)->growthDuration * 60 / (OW_BERRY_SIX_STAGES ? 6 : 4);
 #endif

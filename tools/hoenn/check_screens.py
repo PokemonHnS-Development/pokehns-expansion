@@ -15,6 +15,16 @@ tile the player can stand on and counts what can be loaded at once:
             palettes (OBJ_EVENT_PAL_TAG_NPC_1, ...); every Pokémon object
             brings its own (its species, plus its shiny / female variants), so
             Pokémon are what fills this budget.
+  tiles     sprite tile memory (2.2-03). OBJ VRAM holds 1,024 tiles; a
+            Pokémon object loads its species' whole overworld sheet once per
+            graphicsId and every object of that species shares it (112 tiles
+            for most 32x32 species, 144 for an 8-frame one, 448 for a 64x64
+            legendary); an NPC allocates one frame of its own (16 tiles for a
+            16x32 sprite). ow_sheets.py has the sizes and the reasoning.
+            Measured in the emulator (2.2-03, see RESERVED_TILES): the player,
+            the follower, weather, field effects and the text arrow take up to
+            the reserve, so a map's objects may use TILE_BUDGET. What counts
+            is the number of *different* species on screen, and big ones most.
 
 The window is the engine's own: an object spawns while it is inside
 x in [player - 9, player + 10], y in [player - 7, player + 9]
@@ -51,6 +61,9 @@ import json, os, re, struct, sys
 
 import numpy as np
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import ow_sheets  # noqa: E402  (2.2-03: per-object tile costs)
+
 ROOT = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
 P = lambda *a: os.path.join(ROOT, *a)
 
@@ -64,6 +77,70 @@ RESERVED_OBJECTS = 3
 RESERVED_PALETTES = 7
 OBJECT_BUDGET = OBJECT_SLOTS - RESERVED_OBJECTS      # 13
 PALETTE_BUDGET = PALETTE_SLOTS - RESERVED_PALETTES   # 9
+# Sprite tiles (2.2-03). OBJ VRAM is TOTAL_OBJ_TILE_COUNT = 1,024 tiles.
+# RESERVED_TILES: tiles in use with no map object on screen, the worst case
+# measured in the emulator (hoenn-docs/screens.md, "Tile memory"): the player
+# on the bike or surfing, a 32x32 follower with the biggest sheet (144), the
+# worst weather, grass/shadow/ripple field effects and the text box arrow.
+# A 64x64 follower (448 tiles) doesn't fit in that: scenes that need room hide
+# the follower (FLAG_TEMP_HIDE_FOLLOWER, as 27b's Unown rings do).
+TILE_SLOTS = 1024
+# RESERVED_TILES: tiles in use with no map object on screen, from the emulator
+# (2.2-03, hoenn-docs/screens.md "Tile memory"): the worst scene measured was
+# Mt. Chimney's ash, 262 tiles = player ~20 + a 32x32 follower's sheet (112)
+# + the ash sprites (128) + field effects. The biggest 32x32 follower sheet is
+# 144 (+32), grass, emotes and the bike add a few dozen: ~330, rounded up.
+# A 64x64 follower (448 tiles: Lugia, Ho-Oh, Rayquaza...) doesn't fit in that:
+# a crowded scene hides the follower (FLAG_TEMP_HIDE_FOLLOWER, as 27b does).
+RESERVED_TILES = 352
+# Tiles are allocated in contiguous runs (AllocSpriteTiles), so a 112-tile
+# sheet can fail with more than 112 tiles free in pieces: keep a margin.
+TILE_MARGIN = 32
+TILE_BUDGET = TILE_SLOTS - RESERVED_TILES - TILE_MARGIN
+
+# What the report says about tile memory (the measurements behind the numbers).
+TILE_NOTES = [
+    "OBJ VRAM holds **1,024 tiles**. `tools/hoenn/ow_sheets.py` explains what each object costs and writes "
+    "`data/hoenn/ow_sheet_tiles.json` (every species' sheet):",
+    "",
+    "- **A Pokémon object loads its species' whole overworld sheet once** (every frame, plus one frame of padding), "
+    "shared by every object with the same graphicsId: **112 tiles** for most 32x32 species (6 frames), "
+    "**144** for the 8-frame ones (Absol, Zangoose, Seviper, Sneasel, Staryu, Cubone, Kingler...), "
+    "**448** for a 64x64 one (Lugia, Ho-Oh, Kyogre, Groudon, Rayquaza, Dialga, Palkia, Giratina, Regigigas, Arceus). "
+    "Wailord, Snorlax and Steelix are 32x32 in this build.",
+    "- **Shiny and FEMALE objects load their own copy** (the tile tag is the whole graphicsId), even when the picture is the same.",
+    "- **An NPC allocates one frame of its own** (8 or 16 tiles), never shared.",
+    "- So what costs is **the number of different species on screen**: a Pidgeot with five Pidgey is 224 tiles, five different birds 560.",
+    "",
+    "Measured in the emulator (2.2-03; each Pokémon's loaded range matched the table exactly):",
+    "",
+    "| Scene | Tiles in use | Map objects | Everything else |",
+    "|---|---|---|---|",
+    "| Birch's lab (indoors, no weather) | 158 | 24 | 134 |",
+    "| Mt. Silver summit (snow) | 150 | 0 | 150 |",
+    "| Olivine port (rain) | 198 | 32 | 166 |",
+    "| Lake of Rage (thunderstorm) | 326 | 176 | 150 |",
+    "| Seafoam secret cave (fog) | 198 | 0 | 198 |",
+    "| Route 111 desert (sandstorm) | 352 | 144 | 208 |",
+    "| Route 41, surfing in the storm, text box open | 446 | 240 | 206 |",
+    "| Underwater Route 124 (Dive, bubbles) | 198 | 0 | 198 |",
+    "| Violet City at night (town lights) | 274 | 144 | 130 |",
+    "| Route 29, walking in tall grass | 315 | 136 | 179 |",
+    "| **Mt. Chimney (volcanic ash)** | 270 | 8 | **262** |",
+    "",
+    "\"Everything else\" is the player, the follower (a 112-tile Lapras in every scene), weather and field effects. "
+    "Weather sprites: ash 128 tiles, sandstorm 80, rain 48. The reserve is the ash scene with the biggest 32x32 follower "
+    "(+32) and room for grass, emotes and the bike: **352**, plus a **32-tile margin** because sheets need one contiguous run.",
+    "",
+    "**What happens past the budget** (checked on screens the table says are over): on Poni Island (928 predicted) "
+    "1,024 − 926 tiles were left in pieces of at most 98, so the player's follower never appeared (at a quiet spot of the same island it does); in the Bug-Catching "
+    "Contest the largest free run was 78 tiles. The first thing to vanish is whichever sheet loads last: usually the "
+    "follower, or a Pokémon walking into view.",
+    "",
+    "**For Pangea (2.2):** a screen fits about **five 32x32 species**, or **one 64x64 legendary and one 32x32 species**. "
+    "Groups of one species are nearly free after the first. A 64x64 follower (448) doesn't fit the reserve: "
+    "Pangea's streaming (2.2-07) has to hide the follower where a zone needs the room, or keep big-follower zones light.",
+]
 
 # The engine's window around the player (see the header).
 WIN_LEFT, WIN_RIGHT, WIN_UP, WIN_DOWN = 9, 10, 7, 9
@@ -144,8 +221,9 @@ def coverage(h, w, obj):
     """Bool array [h][w]: player tiles from which `obj` can be alive."""
     x, y = int(obj["x"]), int(obj["y"])
     rx, ry = int(obj.get("movement_range_x", 0) or 0), int(obj.get("movement_range_y", 0) or 0)
-    if not obj.get("movement_type", "").startswith(("MOVEMENT_TYPE_WANDER", "MOVEMENT_TYPE_WALK")):
-        rx = ry = 0
+    mt = obj.get("movement_type", "")
+    if not mt.startswith(("MOVEMENT_TYPE_WANDER", "MOVEMENT_TYPE_WALK")) or "IN_PLACE" in mt:
+        rx = ry = 0  # walking in place (2.1.1) stays on its tile
     c = np.zeros((h, w), dtype=bool)
     x0, x1 = max(0, x - rx - WIN_RIGHT), min(w - 1, x + rx + WIN_LEFT)
     y0, y1 = max(0, y - ry - WIN_DOWN), min(h - 1, y + ry + WIN_UP)
@@ -163,6 +241,10 @@ def count_map(m, scenario):
     for o in m.get("object_events", []):
         if o.get("type") == "clone" or "graphics_id" not in o:
             continue
+        # 2.2-07's pool slots hold nothing in map.json; gen_hoenn_pangea.py checks
+        # the Pokémon that stream into them, with this same function.
+        if o.get("script") == "HoennSeek_EventScript_PangeaSlot":
+            continue
         if o.get("flag") == hidden:
             continue
         objs.append(o)
@@ -171,8 +253,10 @@ def count_map(m, scenario):
         groups.setdefault((int(o["x"]), int(o["y"])), []).append(o)
 
     objects = np.zeros((h, w), dtype=np.int32)
+    tiles = np.zeros((h, w), dtype=np.int32)
     tag_cover = {}   # palette -> where a single (ungrouped) object needs it
-    multi = []       # (coverage, palettes) of tiles shared by several objects
+    sheet_cover = {} # Pokémon sheet -> (tiles, where a single object needs it)
+    multi = []       # (coverage, palettes, members) of tiles shared by several objects
     for tile, members in groups.items():
         cov = coverage(h, w, max(members, key=lambda o: int(o.get("movement_range_x", 0) or 0)))
         objects += cov
@@ -180,24 +264,44 @@ def count_map(m, scenario):
         if len(members) == 1:
             t = tags.pop()
             tag_cover[t] = tag_cover.get(t, np.zeros((h, w), dtype=bool)) | cov
+            key, n = ow_sheets.object_cost(members[0]["graphics_id"])
+            if key is None:
+                tiles += cov * n  # an NPC: its own frame
+            else:
+                sheet_cover[key] = (n, sheet_cover.get(key, (n, np.zeros((h, w), dtype=bool)))[1] | cov)
         else:
-            multi.append((cov, tags))
+            multi.append((cov, tags, members))
     palettes = np.zeros((h, w), dtype=np.int32)
     for cov in tag_cover.values():
         palettes += cov
-    for cov, tags in multi:
+    for n, cov in sheet_cover.values():
+        tiles += cov * n
+    for cov, tags, members in multi:
         shared = np.zeros((h, w), dtype=bool)
         for t in tags:
             if t in tag_cover:
                 shared |= tag_cover[t]
         palettes += cov & ~shared
+        # One member at a time: the dearest one, free where its sheet is
+        # already loaded for another object.
+        worst = np.zeros((h, w), dtype=np.int32)
+        for o in members:
+            key, n = ow_sheets.object_cost(o["graphics_id"])
+            cost = np.full((h, w), n, dtype=np.int32)
+            if key in sheet_cover:
+                cost[sheet_cover[key][1]] = 0
+            worst = np.maximum(worst, cost)
+        tiles += cov * worst
 
     objects[~can] = 0
     palettes[~can] = 0
+    tiles[~can] = 0
     if not can.any():
-        return 0, 0, None
+        return 0, 0, 0, None, None
     worst = np.unravel_index(np.argmax(objects * 100 + palettes), objects.shape)
-    return int(objects.max()), int(palettes.max()), (int(worst[1]), int(worst[0]))
+    worst_t = np.unravel_index(np.argmax(tiles), tiles.shape)
+    return (int(objects.max()), int(palettes.max()), int(tiles.max()),
+            (int(worst[1]), int(worst[0])), (int(worst_t[1]), int(worst_t[0])))
 
 
 def check(only=None):
@@ -210,47 +314,70 @@ def check(only=None):
         res = [count_map(m, s) for s in ("day", "night")]
         o = max(r[0] for r in res)
         p = max(r[1] for r in res)
-        at = max(res, key=lambda r: (r[0], r[1]))[2]
-        rows[folder] = (o, p, at)
+        t = max(r[2] for r in res)
+        at = max(res, key=lambda r: (r[0], r[1]))[3]
+        at_t = max(res, key=lambda r: r[2])[4]
+        rows[folder] = (o, p, t, at, at_t)
     return rows
 
 
 # ---------------------------------------------------------------- output
 
-def over(o, p):
-    return o > OBJECT_BUDGET or p > PALETTE_BUDGET
+def over(o, p, t=0):
+    return o > OBJECT_BUDGET or p > PALETTE_BUDGET or t > TILE_BUDGET
+
+
+def _mark(v, budget):
+    return f"{v}{' ⚠' if v > budget else ''}"
 
 
 def failures(rows, baseline):
+    """Maps over a budget that aren't baselined, or are worse than their baseline.
+
+    Baselines from 2.1-03 are [objects, palettes]; 2.2-03 adds tiles as a third
+    number. A baseline without one only allows the tile budget."""
     bad = []
-    for folder, (o, p, at) in sorted(rows.items()):
-        if not over(o, p):
+    for folder, (o, p, t, at, at_t) in sorted(rows.items()):
+        if t > TILE_BUDGET and not over(o, p):
+            at = at_t
+        if not over(o, p, t):
             continue
         b = baseline.get(folder)
+        bt = b[2] if b and len(b) > 2 else TILE_BUDGET
         if b is None:
-            bad.append(f"{folder}: {o} objects / {p} palettes near {at} (budget {OBJECT_BUDGET} / {PALETTE_BUDGET})")
-        elif o > max(b[0], OBJECT_BUDGET) or p > max(b[1], PALETTE_BUDGET):
-            bad.append(f"{folder}: {o} objects / {p} palettes near {at}, worse than its baseline {b[0]} / {b[1]}")
+            bad.append(f"{folder}: {o} objects / {p} palettes / {t} tiles near {at} "
+                       f"(budget {OBJECT_BUDGET} / {PALETTE_BUDGET} / {TILE_BUDGET})")
+        elif o > max(b[0], OBJECT_BUDGET) or p > max(b[1], PALETTE_BUDGET) or t > max(bt, TILE_BUDGET):
+            bad.append(f"{folder}: {o} objects / {p} palettes / {t} tiles near {at}, "
+                       f"worse than its baseline {b[0]} / {b[1]} / {bt}")
     return bad
 
 
 def report(rows, baseline, path):
+    n_over = sum(1 for r in rows.values() if over(*r[:3]))
     lines = ["# Screen check", "",
-             "Generated by `tools/hoenn/check_screens.py --report` (2.1-03; its header explains the counting).",
-             f"Budgets per screen: **{OBJECT_BUDGET} map objects** (16 slots − player, follower, one scripted object) "
-             f"and **{PALETTE_BUDGET} sprite palettes** for them (16 − {RESERVED_PALETTES} measured in the emulator).",
-             f"Maps checked: {len(rows)}. Over budget: {sum(1 for r in rows.values() if over(r[0], r[1]))} "
+             "Generated by `tools/hoenn/check_screens.py --report` (2.1-03, tiles since 2.2-03; its header explains the counting).",
+             f"Budgets per screen: **{OBJECT_BUDGET} map objects** (16 slots − player, follower, one scripted object), "
+             f"**{PALETTE_BUDGET} sprite palettes** for them (16 − {RESERVED_PALETTES} measured in the emulator) "
+             f"and **{TILE_BUDGET} sprite tiles** ({TILE_SLOTS} − {RESERVED_TILES} reserved − {TILE_MARGIN} margin, measured in the emulator).",
+             f"Maps checked: {len(rows)}. Over budget: {n_over} "
              f"(all recorded in `data/hoenn/screen_baseline.json`, so only new crowding fails the check).", "",
+             "## Tile memory (2.2-03)", ""] + TILE_NOTES + ["",
              "## Over budget (worst screen per map)", "",
-             "| Map | Objects | Palettes | Worst tile |", "|---|---|---|---|"]
-    for folder, (o, p, at) in sorted(rows.items(), key=lambda kv: (-max(kv[1][0] - OBJECT_BUDGET, kv[1][1] - PALETTE_BUDGET), kv[0])):
-        if over(o, p):
-            lines.append(f"| {folder} | {o}{' ⚠' if o > OBJECT_BUDGET else ''} | {p}{' ⚠' if p > PALETTE_BUDGET else ''} | {at} |")
-    lines += ["", "## Busiest screens within budget (top 20)", "",
-              "| Map | Objects | Palettes | Worst tile |", "|---|---|---|---|"]
-    ok = sorted(((f, r) for f, r in rows.items() if not over(r[0], r[1])), key=lambda kv: (-kv[1][1], -kv[1][0], kv[0]))
-    for folder, (o, p, at) in ok[:20]:
-        lines.append(f"| {folder} | {o} | {p} | {at} |")
+             "| Map | Objects | Palettes | Tiles | Busiest spot (objects, tiles) |", "|---|---|---|---|---|"]
+    def excess(r):
+        o, p, t = r[:3]
+        return max(o - OBJECT_BUDGET, p - PALETTE_BUDGET, (t - TILE_BUDGET) / 64)
+    for folder, (o, p, t, at, at_t) in sorted(rows.items(), key=lambda kv: (-excess(kv[1]), kv[0])):
+        if over(o, p, t):
+            lines.append(f"| {folder} | {_mark(o, OBJECT_BUDGET)} | {_mark(p, PALETTE_BUDGET)} | {_mark(t, TILE_BUDGET)} | {at}, {at_t} |")
+    lines += ["", "## Busiest screens within budget (top 20 by palettes, then top 20 by tiles)", "",
+              "| Map | Objects | Palettes | Tiles | Busiest spot (objects, tiles) |", "|---|---|---|---|---|"]
+    ok = [(f, r) for f, r in rows.items() if not over(*r[:3])]
+    by_pal = sorted(ok, key=lambda kv: (-kv[1][1], -kv[1][0], kv[0]))[:20]
+    by_tiles = [kv for kv in sorted(ok, key=lambda kv: (-kv[1][2], kv[0])) if kv not in by_pal][:20]
+    for folder, (o, p, t, at, at_t) in by_pal + by_tiles:
+        lines.append(f"| {folder} | {o} | {p} | {t} | {at}, {at_t} |")
     text = "\n".join(lines) + "\n"
     if not os.path.exists(path) or open(path).read() != text:
         open(path, "w").write(text)
@@ -271,10 +398,10 @@ def main(argv=None):
         print("check_screens: --update-baseline needs every map (no map names)", file=sys.stderr)
         return 1
     if update:
-        data = {"_comment": ["Generated by tools/hoenn/check_screens.py --update-baseline (2.1-03).",
-                             "Maps already over the screen budget when the checker was added: [objects, palettes].",
+        data = {"_comment": ["Generated by tools/hoenn/check_screens.py --update-baseline (2.1-03, tiles since 2.2-03).",
+                             "Maps already over the screen budget when the checker was added: [objects, palettes, tiles].",
                              "The check only fails if one of these gets worse, or another map goes over."],
-                "maps": {f: [o, p] for f, (o, p, _) in sorted(rows.items()) if over(o, p)}}
+                "maps": {f: [o, p, t] for f, (o, p, t, _, _) in sorted(rows.items()) if over(o, p, t)}}
         text = json.dumps(data, indent=1) + "\n"
         if not os.path.exists(BASELINE) or open(BASELINE).read() != text:
             open(BASELINE, "w").write(text)
@@ -283,7 +410,7 @@ def main(argv=None):
         report(rows, baseline, rep)
     bad = failures(rows, baseline)
     if not quiet:
-        n = sum(1 for r in rows.values() if over(r[0], r[1]))
+        n = sum(1 for r in rows.values() if over(*r[:3]))
         print(f"screens: {len(rows)} maps, {n} over budget (baselined), {len(bad)} failing")
     for b in bad:
         print("check_screens: " + b, file=sys.stderr)

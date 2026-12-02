@@ -1,4 +1,5 @@
 #include "global.h"
+#include "hoenn.h" // Hoenn & Seek 2.2-11: IsPangeaMapSec
 #include "item_use.h"
 #include "battle.h"
 #include "battle_anim.h"
@@ -1128,7 +1129,7 @@ bool8 CanUseDigOrEscapeRopeOnCurMap(void)
     if (!CheckFollowerNPCFlag(FOLLOWER_NPC_FLAG_CAN_LEAVE_ROUTE))
         return FALSE;
 
-    if (gMapHeader.allowEscaping)
+    if (gMapHeader.allowEscaping && !IsPangeaMapSec(gMapHeader.regionMapSectionId)) // Hoenn & Seek 2.2-11: no Dig or Escape Rope out of Pangea
         return TRUE;
     else
         return FALSE;
