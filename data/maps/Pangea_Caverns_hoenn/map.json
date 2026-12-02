@@ -1,0 +1,121 @@
+{
+  "id": "MAP_PANGEA_CAVERNS_HOENN",
+  "name": "Pangea_Caverns_hoenn",
+  "layout": "LAYOUT_PANGEA_CAVERNS_HOENN",
+  "music": "MUS_HG_UNION_CAVE",
+  "region_map_section": "MAPSEC_PANGEA_CAVERNS",
+  "requires_flash": true,
+  "weather": "WEATHER_NONE",
+  "map_type": "MAP_TYPE_UNDERGROUND",
+  "allow_cycling": true,
+  "allow_escaping": true,
+  "allow_running": true,
+  "show_map_name": true,
+  "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
+  "connections": null,
+  "game_version": "hns",
+  "region": "REGION_JOHTO",
+  "object_events": [],
+  "warp_events": [
+    {
+      "x": 30,
+      "y": 49,
+      "elevation": 0,
+      "dest_map": "MAP_ILEX_FOREST_HNS",
+      "dest_warp_id": "0"
+    }
+  ],
+  "coord_events": [
+    {
+      "type": "trigger",
+      "x": 0,
+      "y": 22,
+      "elevation": 0,
+      "var": "VAR_TEMP_0",
+      "var_value": "0",
+      "script": "PangeaJoin_Pangea_Caverns_hoenn_0_22"
+    },
+    {
+      "type": "trigger",
+      "x": 0,
+      "y": 23,
+      "elevation": 0,
+      "var": "VAR_TEMP_0",
+      "var_value": "0",
+      "script": "PangeaJoin_Pangea_Caverns_hoenn_0_23"
+    },
+    {
+      "type": "trigger",
+      "x": 0,
+      "y": 24,
+      "elevation": 0,
+      "var": "VAR_TEMP_0",
+      "var_value": "0",
+      "script": "PangeaJoin_Pangea_Caverns_hoenn_0_24"
+    },
+    {
+      "type": "trigger",
+      "x": 0,
+      "y": 25,
+      "elevation": 0,
+      "var": "VAR_TEMP_0",
+      "var_value": "0",
+      "script": "PangeaJoin_Pangea_Caverns_hoenn_0_25"
+    },
+    {
+      "type": "trigger",
+      "x": 28,
+      "y": 0,
+      "elevation": 0,
+      "var": "VAR_TEMP_0",
+      "var_value": "0",
+      "script": "PangeaJoin_Pangea_Caverns_hoenn_28_0"
+    },
+    {
+      "type": "trigger",
+      "x": 29,
+      "y": 0,
+      "elevation": 0,
+      "var": "VAR_TEMP_0",
+      "var_value": "0",
+      "script": "PangeaJoin_Pangea_Caverns_hoenn_29_0"
+    },
+    {
+      "type": "trigger",
+      "x": 30,
+      "y": 0,
+      "elevation": 0,
+      "var": "VAR_TEMP_0",
+      "var_value": "0",
+      "script": "PangeaJoin_Pangea_Caverns_hoenn_30_0"
+    },
+    {
+      "type": "trigger",
+      "x": 31,
+      "y": 0,
+      "elevation": 0,
+      "var": "VAR_TEMP_0",
+      "var_value": "0",
+      "script": "PangeaJoin_Pangea_Caverns_hoenn_31_0"
+    },
+    {
+      "type": "trigger",
+      "x": 32,
+      "y": 0,
+      "elevation": 0,
+      "var": "VAR_TEMP_0",
+      "var_value": "0",
+      "script": "PangeaJoin_Pangea_Caverns_hoenn_32_0"
+    },
+    {
+      "type": "trigger",
+      "x": 33,
+      "y": 0,
+      "elevation": 0,
+      "var": "VAR_TEMP_0",
+      "var_value": "0",
+      "script": "PangeaJoin_Pangea_Caverns_hoenn_33_0"
+    }
+  ],
+  "bg_events": []
+}

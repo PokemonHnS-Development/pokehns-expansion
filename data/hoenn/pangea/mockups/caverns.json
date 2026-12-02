@@ -1,9 +1,9 @@
 {
  "_comment": [
   "Hoenn & Seek 2.2-05 mockup: CAVERNS (working name), under the HIGHLANDS, between OLD FOREST and SUNKEN RUINS.",
-  "East gap (rows 26-29) to SUNKEN RUINS, south gap (cols 26-29) toward OLD FOREST, west wall toward OLD FOREST through a",
-  "tunnel added in the map part; the HIGHLANDS ladder comes down in the north. An underground lake, a smaller pool in the south-west,",
-  "rock pillars between the chambers. Dark: Flash."
+  "North gap (cols 28-33) to the HIGHLANDS' south valley, west gap (rows 22-25) to OLD FOREST, east gap (rows 24-29) to SUNKEN RUINS.",
+  "2.2-21: the draft's south gap was closed and the north and west gaps opened, so the gaps meet the neighbours' (plan 4.1's ring).",
+  "An underground lake, a smaller pool in the south-west, rock pillars between the chambers. Dark: Flash."
  ],
  "source": [
   "LAYOUT_DARK_CAVE_SOUTH_SIDE_HNS",
@@ -36,8 +36,8 @@
  },
  "rest": "x",
  "rows": [
-  "################################",
-  "################################",
+  "##############...###############",
+  "##############...###############",
   "###.......####.....######...####",
   "##.........##.......####.....###",
   "##...###.............####......#",
@@ -47,8 +47,8 @@
   "####......~~~~~~~~~~~..####...##",
   "#####....~~~~~~~~~~~~....##...##",
   "####.....~~~~~~~~~~~.......#####",
-  "###......~~~~~~~~~~.........####",
-  "##...#....~~~~~~~~....###.......",
+  ".........~~~~~~~~~~.........####",
+  ".....#....~~~~~~~~....###.......",
   "##..###....~~~~~.....####.......",
   "##..####...........######.......",
   "###...#......####...###......###",
@@ -63,7 +63,7 @@
   "#####....~~~~~~.....##....######",
   "######......~~.....####..#######",
   "########..........##############",
-  "#############..#################"
+  "################################"
  ],
  "coarse": 2
 }

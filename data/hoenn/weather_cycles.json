@@ -15,6 +15,7 @@
     "desert and Route 113's ash (their own zones), Safari Zones, and Alola."
   ],
   "groups": [
+    {"name": "Pangea: HIGHLANDS (2.2-14, fog some days)", "weather": "FOG_HORIZONTAL", "offset": 2, "maps": ["Pangea_Highlands_hoenn"]},
     {"name": "Pangea: OLD FOREST (2.2-13, light rain some days)", "weather": "RAIN", "offset": 0, "maps": ["Pangea_Forest_hoenn"]},
     {"name": "Pangea: RIVERLANDS (2.2-18, rain one day in four; clear otherwise, so vignettes keep the 48 sprite tiles rain costs)", "weather": "RAIN", "offset": 1, "maps": ["Pangea_Riverlands_hoenn"]},
     {"name": "Johto: Route 33 (rainy, like HGSS)", "weather": "RAIN",     "offset": 1, "maps": ["Route33_hns"]},

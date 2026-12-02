@@ -6,8 +6,9 @@ draws the neighbour with the current map's tiles, 2.0 part 14). Every way betwee
 biomes is a row (or column) of coord triggers on the map's outermost row (or column),
 as the Tidal Strait does, but generated from data/hoenn/pangea/joins.json.
 
-For each join side the tool finds the gap: the passable tiles (no collision) on that
-edge. The two gaps are paired tile for tile, stretched when their widths differ
+For each join side the tool finds the gap: the tiles on that edge you can walk to from
+the map's warp 0 (its arrival point), following collision and elevation (2.2-16: a terrace
+top that reaches the edge is passable but out of reach, and must not get a trigger). The two gaps are paired tile for tile, stretched when their widths differ
 (tile i of a gap of n goes to tile round(i * (m - 1) / (n - 1)) of a gap of m), and each
 trigger warps to its partner one step in from the other map's edge, so you arrive
 facing inward and off that map's triggers. The arrival tile must be passable (checked).
@@ -40,10 +41,32 @@ def edge_tiles(w, h, side):
             "W": [(0, y) for y in range(h)], "E": [(w - 1, y) for y in range(h)]}[side]
 
 
+def reachable(m, w, h, b):
+    """Tiles you can walk to from warp 0: no collision, and a step between two set
+    elevations (1-14) only when they're equal or the 1/3 water-land pair."""
+    passable = lambda x, y: not (b[y * w + x] >> 10) & 3
+    el = lambda x, y: b[y * w + x] >> 12
+    def step_ok(a, c):
+        ea, ec = el(*a), el(*c)
+        return ea in (0, 15) or ec in (0, 15) or ea == ec or {ea, ec} == {1, 3}
+    w0 = m["warp_events"][0]
+    start = (w0["x"], w0["y"])
+    seen, todo = {start}, [start]
+    while todo:
+        x, y = todo.pop()
+        for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+            n = (x + dx, y + dy)
+            if 0 <= n[0] < w and 0 <= n[1] < h and n not in seen and passable(*n) and step_ok((x, y), n):
+                seen.add(n)
+                todo.append(n)
+    return seen
+
+
 def gap(name, side, cache):
     m, w, h, b = cache[name]
     passable = lambda x, y: not (b[y * w + x] >> 10) & 3
-    tiles = [t for t in edge_tiles(w, h, side) if passable(*t)]
+    reach = reachable(m, w, h, b)
+    tiles = [t for t in edge_tiles(w, h, side) if t in reach]
     if not tiles:
         sys.exit(f"gen_pangea_joins: {name} has no gap on its {side} edge")
     dx, dy = INWARD[side]

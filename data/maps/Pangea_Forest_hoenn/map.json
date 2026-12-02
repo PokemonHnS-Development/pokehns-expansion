@@ -106,6 +106,42 @@
       "var": "VAR_TEMP_0",
       "var_value": "0",
       "script": "PangeaJoin_Pangea_Forest_hoenn_38_59"
+    },
+    {
+      "type": "trigger",
+      "x": 65,
+      "y": 22,
+      "elevation": 0,
+      "var": "VAR_TEMP_0",
+      "var_value": "0",
+      "script": "PangeaJoin_Pangea_Forest_hoenn_65_22"
+    },
+    {
+      "type": "trigger",
+      "x": 65,
+      "y": 23,
+      "elevation": 0,
+      "var": "VAR_TEMP_0",
+      "var_value": "0",
+      "script": "PangeaJoin_Pangea_Forest_hoenn_65_23"
+    },
+    {
+      "type": "trigger",
+      "x": 65,
+      "y": 24,
+      "elevation": 0,
+      "var": "VAR_TEMP_0",
+      "var_value": "0",
+      "script": "PangeaJoin_Pangea_Forest_hoenn_65_24"
+    },
+    {
+      "type": "trigger",
+      "x": 65,
+      "y": 25,
+      "elevation": 0,
+      "var": "VAR_TEMP_0",
+      "var_value": "0",
+      "script": "PangeaJoin_Pangea_Forest_hoenn_65_25"
     }
   ],
   "bg_events": []

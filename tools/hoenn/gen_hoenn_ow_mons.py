@@ -118,6 +118,10 @@ def ground_metatiles():
     ground metatiles with the collision bit set."""
     walk, blocked = {}, {}
     for l in LAYOUTS.values():
+        # 2.2's Pangea maps are painted from these layouts' blocks (gen_pangea_mockups.py), with
+        # out-of-reach terrace tops left passable; counting them would move Route 114's mons.
+        if l["id"].startswith("LAYOUT_PANGEA_"):
+            continue
         if "blockdata_filepath" not in l or l.get("layout_version", "emerald") != "emerald" or not os.path.exists(P(l["blockdata_filepath"])):
             continue
         if l["primary_tileset"] not in TS or l["secondary_tileset"] not in TS:

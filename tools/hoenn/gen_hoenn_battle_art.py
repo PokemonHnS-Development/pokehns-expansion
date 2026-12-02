@@ -243,6 +243,8 @@ def main():
 
     import gen_hoenn_battle_bgs as B  # map constants and rule lookup, shared with part 20a's generator
     kept = json.load(open(P("data/hoenn/maps.json")))["items"]
+    # Hoenn & Seek's own maps (*_hoenn) by exact name too, as gen_hoenn_battle_bgs.py does (2.2-15: DUNE SEA).
+    kept = list(kept) + [d for d in os.listdir(P("data/maps")) if d.endswith("_hoenn")]
     rows = []
     for rule in art["maps"]:
         for name in sorted(kept):

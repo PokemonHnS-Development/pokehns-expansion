@@ -2,7 +2,8 @@
  "_comment": [
   "Hoenn & Seek 2.2-05 mockup: DUNE SEA (working name), the desert east of the HIGHLANDS.",
   "West gap (rows 26-31) to the HIGHLANDS. Open sand with dunes of deep sand (footprints, Trapinch country), loose boulders,",
-  "and canyon walls all round. Sandstorm."
+  "and canyon walls all round. Sandstorm.",
+  "2.2-15: the boulder at sketch (24,4) touched the north wall and painted as two bottom halves, so it moved down a row."
  ],
  "source": [
   "LAYOUT_ROUTE111",
@@ -129,8 +130,8 @@
   "RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR",
   "RRRRRRRRR.......RRRRRRRRRRRRRRRR",
   "RRRRRR.....sss......RRRRRR..RRRR",
-  "RRRRR...sssssss.........b....RRR",
-  "RRRR....ssssssss.............RRR",
+  "RRRRR...sssssss..............RRR",
+  "RRRR....ssssssss........b....RRR",
   "RRR......sssss...b......ss...RRR",
   "RRR..b..................ssss..RR",
   "RR..............b......sssssss.R",
