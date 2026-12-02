@@ -596,7 +596,7 @@ static const struct SpritePalette sObjectEventSpritePalettes[] = {
     {gObjectEventPal_Kris_hns, OBJ_EVENT_PAL_TAG_KRIS_HNS},
     {gObjectEventPal_KrisReflection_hns, OBJ_EVENT_PAL_TAG_KRIS_REFLECTION_HNS},
     {gObjectEventPal_AlolaOak_hns, OBJ_EVENT_PAL_TAG_ALOLA_OAK_HNS},
-    {gObjectEventPal_ExplorerBridgette, OBJ_EVENT_PAL_TAG_EXPLORER_BRIDGETTE}, // Hoenn & Seek 2.1-13
+    {gObjectEventPal_HypeBeastBridgette, OBJ_EVENT_PAL_TAG_HYPE_BEAST_BRIDGETTE}, // Hoenn & Seek 2.1-13
     {gObjectEventPal_SkydiverAidan, OBJ_EVENT_PAL_TAG_SKYDIVER_AIDAN},
     {gObjectEventPal_AthleteBrock, OBJ_EVENT_PAL_TAG_ATHLETE_BROCK},
     {gObjectEventPal_Claude, OBJ_EVENT_PAL_TAG_CLAUDE}, // Hoenn & Seek 2.2-30

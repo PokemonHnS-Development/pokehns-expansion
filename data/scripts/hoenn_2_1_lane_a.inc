@@ -662,24 +662,28 @@ HoennSeek_Text_TypeSteel:
 HoennSeek_Text_TypeFairy:
 	.string "FAIRY$"
 
-@ ---- EXPLORER BRIDGETTE (Route 111) ----
+@ ---- HYPE BEAST BRIDGETTE (Lilycove City, by the DEPT. STORE door) ----
+@ Brock (Dec 2): she was an explorer from SINNOH by the DESERT RUINS; now she's
+@ from LILYCOVE and hangs out by the DEPT. STORE. Same team, same voice: Brock
+@ asked to keep his wording, so his jokes stay word for word. Dec 2 later: "just
+@ a normal Gen Z person", so no sneakers or slang-heavy hype, only the setting
+@ bits changed. The class is still HYPE BEAST (one line to rename).
 HoennSeek_Text_BridgetteMeet::
-	.string "Oh! Hi. Sorry, the wind out here eats\n"
-	.string "every single sound.\p"
-	.string "I'm BRIDGETTE. I flew in from SINNOH for\n"
-	.string "these ruins, which sounds cooler than\l"
-	.string "it is.\p"
-	.string "They hum at night, by the way. I've been\n"
-	.string "mapping them for weeks. I'm totally\l"
-	.string "normal about it.$"
+	.string "Oh! Hi, sorry. I was on my POKéGEAR.\p"
+	.string "Name's BRIDGETTE. I'm from SINNOH,\n"
+	.string "which is quite far away.\p"
+	.string "I'm waiting for my friends, who said\n"
+	.string "they'd be here by {STR_VAR_1}.\p"
+	.string "It's been {STR_VAR_2}.\n"
+	.string "I'm sure they're on their way.$"
 
 HoennSeek_Text_BridgetteNameAidan::
 	.string "Wait, your name's {PLAYER}? My boyfriend's\n"
 	.string "named AIDAN too! He's a total chud.$"
 
 HoennSeek_Text_BridgetteNameBridget::
-	.string "{PLAYER}? Hey, that's my name! Minus the\n"
-	.string "TTE. Knockoff energy, but I respect it.$"
+	.string "{PLAYER}? Hey, that's my name! Total\n"
+	.string "knockoff energy, but I respect it.$"
 
 HoennSeek_Text_BridgetteAgain::
 	.string "Oh hey, you again. Honestly the highlight\n"
@@ -687,10 +691,9 @@ HoennSeek_Text_BridgetteAgain::
 	.string "Wanna battle?$"
 
 HoennSeek_Text_BridgetteStronger::
-	.string "Okay, so I may have been training instead\n"
-	.string "of mapping. Don't tell anyone.\p"
-	.string "My team's way stronger now. Like, scary.\n"
-	.string "Wanna see?$"
+	.string "I locked in and been grindmaxxing\n"
+	.string "my team.\p"
+	.string "My team got mad aura now, wanna see?$"
 
 HoennSeek_Text_BridgetteAsk::
 	.string "You look like you could take me. Wanna\n"
@@ -700,13 +703,12 @@ HoennSeek_Text_BridgetteGo::
 	.string "Okay, let's go! No hard feelings if I win!$"
 
 HoennSeek_Text_BridgetteDefeat::
-	.string "No, because how did you even do that?$"
+	.string "AHHHHHHHHHHHHH! I'm crashing out!!!!!!!$"
 
 HoennSeek_Text_BridgetteWon::
-	.string "That was so fun. I'm gonna replay it in my\n"
-	.string "head all night.\p"
-	.string "Come back tomorrow. I'll have a\n"
-	.string "new strategy.$"
+	.string "That was so fun. I'm gonna replay that\n"
+	.string "in my head all night.\p"
+	.string "Come back tomorrow, we go again.$"
 
 HoennSeek_Text_BridgetteRan::
 	.string "You ran? In front of me? That's chud\n"
@@ -715,18 +717,17 @@ HoennSeek_Text_BridgetteRan::
 	.string "I didn't see that.$"
 
 HoennSeek_Text_BridgetteDecline::
-	.string "That's fine. I'll just be here. Alone. In a\n"
-	.string "desert. It's fine.$"
+	.string "What? Why?\p"
+	.string "Did I give you the ick or something?$"
 
 HoennSeek_Text_BridgetteToday::
-	.string "I'm battled out for today. The ruins need\n"
-	.string "me. Come back tomorrow.$"
+	.string "I'm all battled out for today.\p"
+	.string "Gotta get out and touch some grass,\n"
+	.string "fr fr.$"
 
 HoennSeek_Text_BridgetteHardWon::
-	.string "Everyone at full strength and you STILL\n"
-	.string "won? Fire.\p"
-	.string "I'm putting this in my field notes. In pen.\n"
-	.string "That's how serious this is.$"
+	.string "Wow, I just got mogged.\p"
+	.string "You got me beat, fr fr.$"
 
 @ ---- SKYDIVER AIDAN (Route 119, the ledge above the Weather Institute) ----
 HoennSeek_Text_AidanMeet::
