@@ -94,8 +94,10 @@ def name(sp):
     return gg.display(sp).upper() if hasattr(gg, "display") else sp[8:]
 
 
-def reachable(c, w, h, start):
-    """Tiles you can walk to from `start` (collision and elevation, as gen_pangea_joins)."""
+def reachable(c, w, h, start, surf=False):
+    """Tiles you can walk to from `start` (collision and elevation, as gen_pangea_joins).
+    With `surf`, water counts too (RIVERLANDS' east bank is across the river);
+    stepping onto or off water ignores elevation, as in the game."""
     seen = {start}
     q = deque([start])
     while q:
@@ -105,9 +107,10 @@ def reachable(c, w, h, start):
             if not (0 <= nx < w and 0 <= ny < h) or (nx, ny) in seen:
                 continue
             col, e1, beh = c[nx, ny]
-            if col or beh not in LAND:
+            wet = surf and beh in WATER
+            if col or (beh not in LAND and not wet):
                 continue
-            if e0 not in (0, 15) and e1 not in (0, 15) and e0 != e1:
+            if not wet and c[x, y][2] not in WATER and e0 not in (0, 15) and e1 not in (0, 15) and e0 != e1:
                 continue
             seen.add((nx, ny))
             q.append((nx, ny))
@@ -129,7 +132,12 @@ def apart(a, b, rb=AREA):
 def pick_spots(c, w, h, reach, need_water, keep_clear=()):
     """As many spots as fit, on reachable open land, no two in one view; the
     packing with the most spots wins, then the one with the most wet spots."""
-    land = [t for t in sorted(reach) if 3 <= t[0] < w - 3 and 3 <= t[1] < h - 3 and count_near(c, *t, AREA, LAND) >= 34]
+    # Open land, or (for maps with water groups) a stretch of bank: half
+    # land for the walkers, a good share of water for the swimmers.
+    def ok(t):
+        nl = count_near(c, *t, AREA, LAND)
+        return nl >= 34 or (need_water and nl >= 18 and count_near(c, *t, AREA, WATER) >= 16)
+    land = [t for t in sorted(reach) if c[t][2] in LAND and 3 <= t[0] < w - 3 and 3 <= t[1] < h - 3 and ok(t)]
     wetset = {t for t in land if count_near(c, *t, AREA, WATER) >= 10}
     rng = random.Random(24)
     best = []
@@ -176,6 +184,14 @@ def family_split(group, fam):
     return list(out.values()), pair, ferry
 
 
+# Species that only ever swim (fish and the like): never put on land, and
+# their groups go to the wettest spots. Water/Ground fish (BARBOACH) count.
+SWIMMERS = {"SPECIES_" + n for n in (
+    "MAGIKARP GOLDEEN SEAKING FEEBAS MILOTIC BARBOACH WHISCASH LAPRAS HORSEA SEADRA KINGDRA TENTACOOL TENTACRUEL "
+    "CHINCHOU LANTURN REMORAID OCTILLERY QWILFISH MANTINE MANTYKE CARVANHA SHARPEDO WAILMER WAILORD RELICANTH LUVDISC "
+    "CLAMPERL HUNTAIL GOREBYSS FINNEON LUMINEON STARYU STARMIE SHELLDER CLOYSTER SEEL DEWGONG KYOGRE").split()}
+
+
 def vignette_members(fam_members, water_ok):
     """Generator members for one family, with roles."""
     out = []
@@ -192,7 +208,7 @@ def vignette_members(fam_members, water_ok):
                 mem["behaviour"] = "pop"
             elif b == "patrol":
                 mem["behaviour"] = "wander"
-            elif b == "swim_laps":
+            elif b == "swim_laps" or (m["species"] in SWIMMERS and b not in ("splash", "ferry") and water_ok):
                 mem["behaviour"] = "swim_laps" if water_ok else "wander"
                 if water_ok:
                     mem["water"] = True
@@ -250,11 +266,11 @@ def build(biome, dry):
     m = json.load(open(P("data/maps", mapname, "map.json")))
     w, h, c = gp.cells(m["layout"])
     wx, wy = m["warp_events"][0]["x"], m["warp_events"][0]["y"]
-    reach = reachable(c, w, h, (wx, wy))
+    reach = reachable(c, w, h, (wx, wy), surf=True)
     fixed = {(o["x"], o["y"]) for o in m.get("object_events", []) if not gp.is_slot(o)}
 
     def needs_water(g):
-        return any(x["behaviour"] in ("swim_laps", "splash", "ferry") for x in g["members"])
+        return any(x["behaviour"] in ("swim_laps", "splash", "ferry") or x["species"] in SWIMMERS for x in g["members"])
 
     # Spots, then who goes where: a spot holds one group by day and one by night.
     nwet = sum(1 for g in groups if needs_water(g))
@@ -264,6 +280,11 @@ def build(biome, dry):
     spots = pick_spots(c, w, h, reach - fixed, nwet, mons)
     S = len(spots)
     wet_spot = [count_near(c, *t, AREA, WATER) >= 10 for t in spots]
+    wetness = [count_near(c, *t, AREA, WATER) for t in spots]
+
+    def water_need(g):
+        return sum(x.get("count", 1) for x in g["members"]
+                   if x["behaviour"] in ("swim_laps", "splash", "ferry") or x["species"] in SWIMMERS)
     day = [g for g in groups if g["time"] == "day"]
     night = [g for g in groups if g["time"] == "night"]
     anyt = [g for g in groups if g["time"] not in ("day", "night")]
@@ -290,8 +311,10 @@ def build(biome, dry):
         if len(mine) > len(free):
             sys.exit(f"{biome}: {len(mine)} {side} groups but only {len(free)} free spots on {mapname} "
                      f"({w}x{h}); the map needs to grow")
-        for g in sorted(mine, key=lambda g: not needs_water(g)):
-            pick = next((i for i in free if wet_spot[i] == needs_water(g)), free[0])
+        for g in sorted(mine, key=lambda g: -water_need(g)):
+            # the wettest free spot for the group that needs the most water,
+            # the driest for a group with none
+            pick = max(free, key=lambda i: wetness[i] if needs_water(g) else -wetness[i])
             free.remove(pick)
             at[g["key"]] = pick
     # zones: a grid
@@ -315,6 +338,10 @@ def build(biome, dry):
         area = [max(1, sx - AREA, zr[0] - 2), max(1, sy - AREA, zr[1] - 2),
                 min(w - 2, sx + AREA, zr[2] + 2), min(h - 2, sy + AREA, zr[3] + 2)]
         fams, pair, ferry = family_split({"members": trim(g["members"])}, fam)
+        laps_left = 3  # swimmers going round, for the whole group
+        # and room on the water at all: about one swimmer per four water tiles
+        wet_left = max(1, sum(1 for yy in range(area[1], area[3] + 1) for xx in range(area[0], area[2] + 1)
+                              if c[xx, yy][0] == 0 and c[xx, yy][2] in WATER) // 4)
         parts = [vignette_members(f, water_ok) for f in fams]
         if pair:
             sps = frozenset(x["species"] for x in pair)
@@ -333,6 +360,38 @@ def build(biome, dry):
                              ("anchor", [min(max(sx + ox, area[0]), area[2]), min(max(sy + oy, area[1]), area[3])]),
                              ("area", area)])
             # merge counts back to the file's compact form
+            # A spot's water holds about three swimmers going round; the
+            # rest wander the bank instead.
+            laps = [x for x in members if x["behaviour"] == "swim_laps" and x.get("role") != "carrier"]
+            keep, laps_left = laps[:laps_left], max(0, laps_left - len(laps))
+            for x in laps[len(keep):]:
+                if x["species"] in SWIMMERS:  # a fish splashes about instead
+                    x["behaviour"] = "splash"
+                else:
+                    x["behaviour"] = "wander"
+                x.pop("water", None)
+            # Every species keeps one; only extra copies give way. A fish copy
+            # with no room is left out, anyone else walks the bank.
+            wet = lambda x: (x.get("water") or x["behaviour"] in ("splash", "ferry", "swim_laps")) \
+                and x.get("role") != "carrier" and x["behaviour"] != "ride"
+            firsts, seen_sp = set(), set()
+            for i, x in enumerate(members):
+                if x["species"] not in seen_sp:
+                    seen_sp.add(x["species"])
+                    firsts.add(i)
+            wet_left -= sum(1 for i in firsts if wet(members[i]))
+            kept = []
+            for i, x in enumerate(members):
+                if i not in firsts and wet(x):
+                    if wet_left <= 0:
+                        if x["species"] in SWIMMERS:
+                            continue
+                        x["behaviour"] = "wander"
+                        x.pop("water", None)
+                    else:
+                        wet_left -= 1
+                kept.append(x)
+            members = kept
             merged = []
             for mem in members:
                 if merged and {k2: v2 for k2, v2 in merged[-1].items() if k2 != "count"} == mem:

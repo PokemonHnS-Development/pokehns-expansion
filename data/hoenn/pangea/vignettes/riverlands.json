@@ -1,0 +1,910 @@
+{
+  "comment": "RIVERLANDS's vignettes, drafted by tools/hoenn/gen_pangea_vignette_layout.py from groups.json (11 groups on 9 spots, no two in one view), then hand-checked.",
+  "map": "Pangea_Riverlands_hoenn",
+  "zones": [
+    {
+      "key": "Z00",
+      "rect": [
+        0,
+        0,
+        19,
+        14
+      ]
+    },
+    {
+      "key": "Z10",
+      "rect": [
+        20,
+        0,
+        39,
+        14
+      ]
+    },
+    {
+      "key": "Z20",
+      "rect": [
+        40,
+        0,
+        59,
+        14
+      ]
+    },
+    {
+      "key": "Z30",
+      "rect": [
+        60,
+        0,
+        79,
+        14
+      ]
+    },
+    {
+      "key": "Z40",
+      "rect": [
+        80,
+        0,
+        95,
+        14
+      ]
+    },
+    {
+      "key": "Z01",
+      "rect": [
+        0,
+        15,
+        19,
+        29
+      ]
+    },
+    {
+      "key": "Z11",
+      "rect": [
+        20,
+        15,
+        39,
+        29
+      ]
+    },
+    {
+      "key": "Z21",
+      "rect": [
+        40,
+        15,
+        59,
+        29
+      ]
+    },
+    {
+      "key": "Z31",
+      "rect": [
+        60,
+        15,
+        79,
+        29
+      ]
+    },
+    {
+      "key": "Z41",
+      "rect": [
+        80,
+        15,
+        95,
+        29
+      ]
+    },
+    {
+      "key": "Z02",
+      "rect": [
+        0,
+        30,
+        19,
+        44
+      ]
+    },
+    {
+      "key": "Z12",
+      "rect": [
+        20,
+        30,
+        39,
+        44
+      ]
+    },
+    {
+      "key": "Z22",
+      "rect": [
+        40,
+        30,
+        59,
+        44
+      ]
+    },
+    {
+      "key": "Z32",
+      "rect": [
+        60,
+        30,
+        79,
+        44
+      ]
+    },
+    {
+      "key": "Z42",
+      "rect": [
+        80,
+        30,
+        95,
+        44
+      ]
+    },
+    {
+      "key": "Z03",
+      "rect": [
+        0,
+        45,
+        19,
+        59
+      ]
+    },
+    {
+      "key": "Z13",
+      "rect": [
+        20,
+        45,
+        39,
+        59
+      ]
+    },
+    {
+      "key": "Z23",
+      "rect": [
+        40,
+        45,
+        59,
+        59
+      ]
+    },
+    {
+      "key": "Z33",
+      "rect": [
+        60,
+        45,
+        79,
+        59
+      ]
+    },
+    {
+      "key": "Z43",
+      "rect": [
+        80,
+        45,
+        95,
+        59
+      ]
+    },
+    {
+      "key": "Z04",
+      "rect": [
+        0,
+        60,
+        19,
+        73
+      ]
+    },
+    {
+      "key": "Z14",
+      "rect": [
+        20,
+        60,
+        39,
+        73
+      ]
+    },
+    {
+      "key": "Z24",
+      "rect": [
+        40,
+        60,
+        59,
+        73
+      ]
+    },
+    {
+      "key": "Z34",
+      "rect": [
+        60,
+        60,
+        79,
+        73
+      ]
+    },
+    {
+      "key": "Z44",
+      "rect": [
+        80,
+        60,
+        95,
+        73
+      ]
+    }
+  ],
+  "vignettes": [
+    {
+      "key": "PSYDUCK_SLOWPOKE_PSYDUCK",
+      "zone": "Z04",
+      "time": "day",
+      "anchor": [
+        19,
+        66
+      ],
+      "area": [
+        16,
+        63,
+        21,
+        69
+      ],
+      "members": [
+        {
+          "species": "SPECIES_PSYDUCK",
+          "behaviour": "swim_laps",
+          "water": true
+        },
+        {
+          "species": "SPECIES_GOLDUCK",
+          "behaviour": "swim_laps",
+          "water": true
+        }
+      ],
+      "line": "GOLDUCK swims round and round without a care."
+    },
+    {
+      "key": "PSYDUCK_SLOWPOKE_SLOWPOKE",
+      "zone": "Z04",
+      "time": "day",
+      "anchor": [
+        16,
+        67
+      ],
+      "area": [
+        16,
+        63,
+        21,
+        69
+      ],
+      "members": [
+        {
+          "species": "SPECIES_SLOWPOKE",
+          "behaviour": "doze"
+        },
+        {
+          "species": "SPECIES_SLOWBRO",
+          "behaviour": "doze",
+          "count": 2
+        },
+        {
+          "species": "SPECIES_SLOWKING",
+          "behaviour": "swim_laps",
+          "water": true
+        },
+        {
+          "species": "SPECIES_SLOWKING",
+          "behaviour": "wander"
+        }
+      ],
+      "line": "SLOWBRO is fast asleep. Best not to wake it."
+    },
+    {
+      "key": "POLIWAG_VAPOREON_POLIWAG",
+      "zone": "Z04",
+      "time": "night",
+      "anchor": [
+        19,
+        66
+      ],
+      "area": [
+        16,
+        63,
+        21,
+        69
+      ],
+      "members": [
+        {
+          "species": "SPECIES_POLIWAG",
+          "behaviour": "swim_laps",
+          "water": true
+        },
+        {
+          "species": "SPECIES_POLIWHIRL",
+          "behaviour": "swim_laps",
+          "water": true,
+          "count": 2
+        },
+        {
+          "species": "SPECIES_POLIWRATH",
+          "behaviour": "wander"
+        },
+        {
+          "species": "SPECIES_POLITOED",
+          "behaviour": "wander"
+        }
+      ],
+      "line": "POLIWRATH glides through the water in lazy circles."
+    },
+    {
+      "key": "POLIWAG_VAPOREON_VAPOREON",
+      "zone": "Z04",
+      "time": "night",
+      "anchor": [
+        16,
+        67
+      ],
+      "area": [
+        16,
+        63,
+        21,
+        69
+      ],
+      "members": [
+        {
+          "species": "SPECIES_VAPOREON",
+          "behaviour": "wander",
+          "count": 2
+        }
+      ],
+      "line": "VAPOREON pads about, curious about everything."
+    },
+    {
+      "key": "FARFETCHD_TOTODILE_FARFETCHD",
+      "zone": "Z22",
+      "time": "day",
+      "anchor": [
+        58,
+        43
+      ],
+      "area": [
+        55,
+        40,
+        61,
+        46
+      ],
+      "members": [
+        {
+          "species": "SPECIES_FARFETCHD",
+          "behaviour": "fly",
+          "count": 2
+        }
+      ],
+      "perches": [
+        [
+          56,
+          42
+        ],
+        [
+          60,
+          45
+        ],
+        [
+          60,
+          41
+        ],
+        [
+          56,
+          45
+        ]
+      ],
+      "line": "They hop from perch to perch, keeping an eye on you."
+    },
+    {
+      "key": "FARFETCHD_TOTODILE_TOTODILE",
+      "zone": "Z22",
+      "time": "day",
+      "anchor": [
+        55,
+        44
+      ],
+      "area": [
+        55,
+        40,
+        61,
+        46
+      ],
+      "members": [
+        {
+          "species": "SPECIES_TOTODILE",
+          "behaviour": "swim_laps",
+          "water": true,
+          "count": 2
+        },
+        {
+          "species": "SPECIES_CROCONAW",
+          "behaviour": "swim_laps",
+          "water": true
+        },
+        {
+          "species": "SPECIES_CROCONAW",
+          "behaviour": "wander"
+        },
+        {
+          "species": "SPECIES_FERALIGATR",
+          "behaviour": "wander"
+        }
+      ],
+      "line": "FERALIGATR swims round and round without a care."
+    },
+    {
+      "key": "GOLDEEN_MUDKIP_GOLDEEN",
+      "zone": "Z22",
+      "time": "night",
+      "anchor": [
+        58,
+        43
+      ],
+      "area": [
+        55,
+        40,
+        61,
+        46
+      ],
+      "members": [
+        {
+          "species": "SPECIES_GOLDEEN",
+          "behaviour": "swim_laps",
+          "water": true
+        },
+        {
+          "species": "SPECIES_SEAKING",
+          "behaviour": "swim_laps",
+          "water": true
+        }
+      ],
+      "line": "SEAKING glides through the water in lazy circles."
+    },
+    {
+      "key": "GOLDEEN_MUDKIP_MUDKIP",
+      "zone": "Z22",
+      "time": "night",
+      "anchor": [
+        55,
+        44
+      ],
+      "area": [
+        55,
+        40,
+        61,
+        46
+      ],
+      "members": [
+        {
+          "species": "SPECIES_MUDKIP",
+          "behaviour": "swim_laps",
+          "water": true
+        },
+        {
+          "species": "SPECIES_MUDKIP",
+          "behaviour": "wander"
+        },
+        {
+          "species": "SPECIES_MARSHTOMP",
+          "behaviour": "wander",
+          "count": 2
+        },
+        {
+          "species": "SPECIES_SWAMPERT",
+          "behaviour": "wander"
+        }
+      ],
+      "line": "SWAMPERT swims round and round without a care."
+    },
+    {
+      "key": "MAGIKARP_AZURILL_MAGIKARP",
+      "zone": "Z34",
+      "time": "day",
+      "anchor": [
+        66,
+        66
+      ],
+      "area": [
+        63,
+        63,
+        69,
+        69
+      ],
+      "members": [
+        {
+          "species": "SPECIES_MAGIKARP",
+          "behaviour": "splash",
+          "count": 3
+        },
+        {
+          "species": "SPECIES_GYARADOS",
+          "behaviour": "fly"
+        }
+      ],
+      "perches": [
+        [
+          64,
+          64
+        ],
+        [
+          68,
+          66
+        ],
+        [
+          68,
+          64
+        ],
+        [
+          66,
+          66
+        ]
+      ],
+      "line": "Splash! Splash! GYARADOS is having a great time."
+    },
+    {
+      "key": "MAGIKARP_AZURILL_AZURILL",
+      "zone": "Z34",
+      "time": "day",
+      "anchor": [
+        63,
+        67
+      ],
+      "area": [
+        63,
+        63,
+        69,
+        69
+      ],
+      "members": [
+        {
+          "species": "SPECIES_AZURILL",
+          "behaviour": "wander"
+        },
+        {
+          "species": "SPECIES_MARILL",
+          "behaviour": "swim_laps",
+          "water": true
+        },
+        {
+          "species": "SPECIES_AZUMARILL",
+          "behaviour": "swim_laps",
+          "water": true
+        }
+      ],
+      "line": "AZUMARILL glides through the water in lazy circles."
+    },
+    {
+      "key": "LAPRAS_FERRY_LOMBRE",
+      "zone": "Z31",
+      "time": "night",
+      "anchor": [
+        66,
+        20
+      ],
+      "area": [
+        63,
+        17,
+        69,
+        23
+      ],
+      "members": [
+        {
+          "species": "SPECIES_LOMBRE",
+          "behaviour": "graze"
+        },
+        {
+          "species": "SPECIES_LUDICOLO",
+          "behaviour": "graze"
+        }
+      ],
+      "line": "LUDICOLO is nibbling at the grass, quite at ease."
+    },
+    {
+      "key": "LAPRAS_FERRY_LAPRAS",
+      "zone": "Z31",
+      "time": "night",
+      "anchor": [
+        63,
+        21
+      ],
+      "area": [
+        63,
+        17,
+        69,
+        23
+      ],
+      "members": [
+        {
+          "species": "SPECIES_LAPRAS",
+          "behaviour": "swim_laps",
+          "water": true,
+          "role": "carrier"
+        },
+        {
+          "species": "SPECIES_LOTAD",
+          "behaviour": "ride"
+        }
+      ],
+      "line": "LAPRAS gives the little ones a ride."
+    },
+    {
+      "key": "DRATINI_YANMA_DRAGONAIR",
+      "zone": "Z12",
+      "time": "day",
+      "anchor": [
+        30,
+        43
+      ],
+      "area": [
+        27,
+        40,
+        33,
+        46
+      ],
+      "members": [
+        {
+          "species": "SPECIES_DRAGONAIR",
+          "behaviour": "wander",
+          "role": "leader"
+        },
+        {
+          "species": "SPECIES_DRATINI",
+          "behaviour": "follow"
+        },
+        {
+          "species": "SPECIES_DRAGONITE",
+          "behaviour": "fly"
+        }
+      ],
+      "perches": [
+        [
+          28,
+          41
+        ],
+        [
+          31,
+          44
+        ],
+        [
+          32,
+          41
+        ],
+        [
+          28,
+          45
+        ]
+      ],
+      "line": "Wherever DRAGONITE goes, the little ones go too."
+    },
+    {
+      "key": "DRATINI_YANMA_YANMA",
+      "zone": "Z12",
+      "time": "day",
+      "anchor": [
+        27,
+        44
+      ],
+      "area": [
+        27,
+        40,
+        33,
+        46
+      ],
+      "members": [
+        {
+          "species": "SPECIES_YANMA",
+          "behaviour": "fly",
+          "count": 2
+        },
+        {
+          "species": "SPECIES_YANMEGA",
+          "behaviour": "fly",
+          "count": 2
+        }
+      ],
+      "perches": [
+        [
+          28,
+          40
+        ],
+        [
+          31,
+          43
+        ],
+        [
+          32,
+          40
+        ],
+        [
+          28,
+          44
+        ],
+        [
+          30,
+          40
+        ],
+        [
+          29,
+          46
+        ]
+      ],
+      "line": "YANMEGA watches from up high, ready to take off."
+    },
+    {
+      "key": "WOOPER_SURSKIT_WOOPER",
+      "zone": "Z42",
+      "time": "day",
+      "anchor": [
+        88,
+        43
+      ],
+      "area": [
+        85,
+        40,
+        91,
+        46
+      ],
+      "members": [
+        {
+          "species": "SPECIES_WOOPER",
+          "behaviour": "wander"
+        },
+        {
+          "species": "SPECIES_QUAGSIRE",
+          "behaviour": "wander",
+          "count": 2
+        }
+      ],
+      "line": "QUAGSIRE sniffs the air, then goes back to exploring."
+    },
+    {
+      "key": "WOOPER_SURSKIT_SURSKIT",
+      "zone": "Z42",
+      "time": "day",
+      "anchor": [
+        85,
+        44
+      ],
+      "area": [
+        85,
+        40,
+        91,
+        46
+      ],
+      "members": [
+        {
+          "species": "SPECIES_SURSKIT",
+          "behaviour": "wander",
+          "count": 2
+        },
+        {
+          "species": "SPECIES_MASQUERAIN",
+          "behaviour": "fly",
+          "count": 2
+        }
+      ],
+      "perches": [
+        [
+          86,
+          41
+        ],
+        [
+          89,
+          45
+        ],
+        [
+          90,
+          40
+        ],
+        [
+          86,
+          45
+        ]
+      ],
+      "line": "The flock never stays in one place for long."
+    },
+    {
+      "key": "SUICUNE",
+      "zone": "Z42",
+      "time": "night",
+      "anchor": [
+        88,
+        43
+      ],
+      "area": [
+        85,
+        40,
+        91,
+        46
+      ],
+      "members": [
+        {
+          "species": "SPECIES_SUICUNE",
+          "behaviour": "wander"
+        }
+      ],
+      "line": "SUICUNE is in no hurry to be anywhere."
+    },
+    {
+      "key": "BARBOACH",
+      "zone": "Z31",
+      "time": "day",
+      "anchor": [
+        66,
+        20
+      ],
+      "area": [
+        63,
+        17,
+        69,
+        23
+      ],
+      "members": [
+        {
+          "species": "SPECIES_BARBOACH",
+          "behaviour": "swim_laps",
+          "water": true
+        },
+        {
+          "species": "SPECIES_WHISCASH",
+          "behaviour": "splash"
+        }
+      ],
+      "line": "Splash! Splash! WHISCASH is having a great time."
+    },
+    {
+      "key": "CORPHISH_FEEBAS_CORPHISH",
+      "zone": "Z34",
+      "time": "night",
+      "anchor": [
+        66,
+        66
+      ],
+      "area": [
+        63,
+        63,
+        69,
+        69
+      ],
+      "members": [
+        {
+          "species": "SPECIES_CORPHISH",
+          "behaviour": "swim_laps",
+          "water": true
+        },
+        {
+          "species": "SPECIES_CRAWDAUNT",
+          "behaviour": "swim_laps",
+          "water": true,
+          "count": 2
+        }
+      ],
+      "line": "CRAWDAUNT swims round and round without a care."
+    },
+    {
+      "key": "CORPHISH_FEEBAS_FEEBAS",
+      "zone": "Z34",
+      "time": "night",
+      "anchor": [
+        63,
+        67
+      ],
+      "area": [
+        63,
+        63,
+        69,
+        69
+      ],
+      "members": [
+        {
+          "species": "SPECIES_FEEBAS",
+          "behaviour": "splash"
+        },
+        {
+          "species": "SPECIES_MILOTIC",
+          "behaviour": "splash"
+        }
+      ],
+      "line": "Splash! Splash! MILOTIC is having a great time."
+    }
+  ]
+}
