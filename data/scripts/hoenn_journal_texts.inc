@@ -1013,7 +1013,7 @@ HoennSeek_Text_JournalFriendBridgetteTitle::
 	.string "BRIDGETTE$"
 
 HoennSeek_Text_JournalFriendBridgetteRumor::
-	.string "A girl from HOENN stands outside\nthe LILYCOVE DEPT. STORE on her\lPOKéGEAR, waiting for friends who\lare always late. She battles\lanyone who stops to talk.$"
+	.string "A girl from SINNOH stands outside\nthe LILYCOVE DEPT. STORE on her\lPOKéGEAR, waiting for friends who\lare always late. She battles\lanyone who stops to talk.$"
 
 HoennSeek_Text_JournalFriendBridgetteFoundText::
 	.string "BRIDGETTE, still waiting on her\nfriends outside the LILYCOVE DEPT.\lSTORE. One battle a day, then\lshe's off to touch some grass,\lfr fr.$"

@@ -433,7 +433,7 @@
      "found": [{"flag": "FLAG_HOENN_RYAN_MET"}],
      "heard": {"lines": ["STORY_RYAN_J", "STORY_RYAN_H"]}},
     {"key": "FRIEND_BRIDGETTE", "page": "hoenn", "hint": "Still waiting?", "title": "BRIDGETTE",
-     "rumor": "A girl from HOENN stands outside the LILYCOVE DEPT. STORE on her POKéGEAR, waiting for friends who are always late. She battles anyone who stops to talk.",
+     "rumor": "A girl from SINNOH stands outside the LILYCOVE DEPT. STORE on her POKéGEAR, waiting for friends who are always late. She battles anyone who stops to talk.",
      "found_text": "BRIDGETTE, still waiting on her friends outside the LILYCOVE DEPT. STORE. One battle a day, then she's off to touch some grass, fr fr.",
      "found": [{"flag": "FLAG_HOENN_MET_BRIDGETTE"}],
      "heard": {},

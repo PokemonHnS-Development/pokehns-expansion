@@ -670,7 +670,7 @@ HoennSeek_Text_TypeFairy:
 @ bits changed. The class is still HYPE BEAST (one line to rename).
 HoennSeek_Text_BridgetteMeet::
 	.string "Oh! Hi, sorry. I was on my POKéGEAR.\p"
-	.string "Name's BRIDGETTE. I'm from HOENN,\n"
+	.string "Name's BRIDGETTE. I'm from SINNOH,\n"
 	.string "which is quite far away.\p"
 	.string "I'm waiting for my friends, who said\n"
 	.string "they'd be here by {STR_VAR_1}.\p"
