@@ -1,0 +1,440 @@
+{
+  "comment": "FROST's vignettes, drafted by tools/hoenn/gen_pangea_vignette_layout.py from groups.json (5 groups on 5 spots, no two in one view), then hand-checked.",
+  "map": "Pangea_Frost_hoenn",
+  "zones": [
+    {
+      "key": "Z00",
+      "rect": [
+        0,
+        0,
+        19,
+        14
+      ]
+    },
+    {
+      "key": "Z10",
+      "rect": [
+        20,
+        0,
+        39,
+        14
+      ]
+    },
+    {
+      "key": "Z20",
+      "rect": [
+        40,
+        0,
+        59,
+        14
+      ]
+    },
+    {
+      "key": "Z30",
+      "rect": [
+        60,
+        0,
+        63,
+        14
+      ]
+    },
+    {
+      "key": "Z01",
+      "rect": [
+        0,
+        15,
+        19,
+        29
+      ]
+    },
+    {
+      "key": "Z11",
+      "rect": [
+        20,
+        15,
+        39,
+        29
+      ]
+    },
+    {
+      "key": "Z21",
+      "rect": [
+        40,
+        15,
+        59,
+        29
+      ]
+    },
+    {
+      "key": "Z31",
+      "rect": [
+        60,
+        15,
+        63,
+        29
+      ]
+    },
+    {
+      "key": "Z02",
+      "rect": [
+        0,
+        30,
+        19,
+        44
+      ]
+    },
+    {
+      "key": "Z12",
+      "rect": [
+        20,
+        30,
+        39,
+        44
+      ]
+    },
+    {
+      "key": "Z22",
+      "rect": [
+        40,
+        30,
+        59,
+        44
+      ]
+    },
+    {
+      "key": "Z32",
+      "rect": [
+        60,
+        30,
+        63,
+        44
+      ]
+    },
+    {
+      "key": "Z03",
+      "rect": [
+        0,
+        45,
+        19,
+        55
+      ]
+    },
+    {
+      "key": "Z13",
+      "rect": [
+        20,
+        45,
+        39,
+        55
+      ]
+    },
+    {
+      "key": "Z23",
+      "rect": [
+        40,
+        45,
+        59,
+        55
+      ]
+    },
+    {
+      "key": "Z33",
+      "rect": [
+        60,
+        45,
+        63,
+        55
+      ]
+    }
+  ],
+  "vignettes": [
+    {
+      "key": "SEEL_SPHEAL_SEEL",
+      "zone": "Z13",
+      "time": "always",
+      "anchor": [
+        37,
+        52
+      ],
+      "area": [
+        34,
+        49,
+        40,
+        54
+      ],
+      "members": [
+        {
+          "species": "SPECIES_SEEL",
+          "behaviour": "wander"
+        },
+        {
+          "species": "SPECIES_DEWGONG",
+          "behaviour": "wander"
+        }
+      ],
+      "line": "DEWGONG pads about, curious about everything."
+    },
+    {
+      "key": "SEEL_SPHEAL_SPHEAL",
+      "zone": "Z13",
+      "time": "always",
+      "anchor": [
+        34,
+        53
+      ],
+      "area": [
+        34,
+        49,
+        40,
+        54
+      ],
+      "members": [
+        {
+          "species": "SPECIES_SPHEAL",
+          "behaviour": "wander",
+          "count": 2
+        },
+        {
+          "species": "SPECIES_SEALEO",
+          "behaviour": "wander",
+          "count": 2
+        },
+        {
+          "species": "SPECIES_WALREIN",
+          "behaviour": "wander"
+        }
+      ],
+      "line": "WALREIN sniffs the air, then goes back to exploring."
+    },
+    {
+      "key": "SMOOCHUM_SNORUNT_JYNX",
+      "zone": "Z02",
+      "time": "always",
+      "anchor": [
+        11,
+        38
+      ],
+      "area": [
+        8,
+        35,
+        14,
+        41
+      ],
+      "members": [
+        {
+          "species": "SPECIES_JYNX",
+          "behaviour": "wander",
+          "role": "leader"
+        },
+        {
+          "species": "SPECIES_SMOOCHUM",
+          "behaviour": "follow"
+        }
+      ],
+      "line": "Wherever JYNX goes, the little ones go too."
+    },
+    {
+      "key": "SMOOCHUM_SNORUNT_GLALIE",
+      "zone": "Z02",
+      "time": "always",
+      "anchor": [
+        8,
+        39
+      ],
+      "area": [
+        8,
+        35,
+        14,
+        41
+      ],
+      "members": [
+        {
+          "species": "SPECIES_GLALIE",
+          "behaviour": "wander",
+          "role": "leader"
+        },
+        {
+          "species": "SPECIES_SNORUNT",
+          "behaviour": "follow"
+        },
+        {
+          "species": "SPECIES_GLALIE",
+          "behaviour": "wander"
+        },
+        {
+          "species": "SPECIES_FROSLASS",
+          "behaviour": "wander",
+          "count": 2
+        }
+      ],
+      "line": "GLALIE keeps looking back to check nobody's been left behind."
+    },
+    {
+      "key": "ARTICUNO",
+      "zone": "Z21",
+      "time": "always",
+      "anchor": [
+        51,
+        29
+      ],
+      "area": [
+        48,
+        26,
+        54,
+        31
+      ],
+      "members": [
+        {
+          "species": "SPECIES_ARTICUNO",
+          "behaviour": "fly"
+        }
+      ],
+      "perches": [
+        [
+          49,
+          27
+        ],
+        [
+          53,
+          30
+        ],
+        [
+          53,
+          27
+        ],
+        [
+          49,
+          30
+        ]
+      ],
+      "line": "They hop from perch to perch, keeping an eye on you."
+    },
+    {
+      "key": "SNEASEL",
+      "zone": "Z20",
+      "time": "night",
+      "anchor": [
+        47,
+        6
+      ],
+      "area": [
+        44,
+        3,
+        50,
+        9
+      ],
+      "members": [
+        {
+          "species": "SPECIES_WEAVILE",
+          "behaviour": "wander",
+          "role": "leader"
+        },
+        {
+          "species": "SPECIES_SNEASEL",
+          "behaviour": "follow",
+          "count": 3
+        },
+        {
+          "species": "SPECIES_WEAVILE",
+          "behaviour": "wander"
+        }
+      ],
+      "line": "A family out for a walk, with WEAVILE in front."
+    },
+    {
+      "key": "SWINUB_DELIBIRD_GLACEON_PILOSWINE",
+      "zone": "Z00",
+      "time": "always",
+      "anchor": [
+        11,
+        11
+      ],
+      "area": [
+        8,
+        8,
+        14,
+        14
+      ],
+      "members": [
+        {
+          "species": "SPECIES_PILOSWINE",
+          "behaviour": "wander",
+          "role": "leader"
+        },
+        {
+          "species": "SPECIES_SWINUB",
+          "behaviour": "follow"
+        },
+        {
+          "species": "SPECIES_MAMOSWINE",
+          "behaviour": "wander"
+        }
+      ],
+      "line": "MAMOSWINE leads the way. The little ones do their best to keep up."
+    },
+    {
+      "key": "SWINUB_DELIBIRD_GLACEON_DELIBIRD",
+      "zone": "Z00",
+      "time": "always",
+      "anchor": [
+        8,
+        12
+      ],
+      "area": [
+        8,
+        8,
+        14,
+        14
+      ],
+      "members": [
+        {
+          "species": "SPECIES_DELIBIRD",
+          "behaviour": "fly",
+          "count": 2
+        }
+      ],
+      "perches": [
+        [
+          10,
+          9
+        ],
+        [
+          13,
+          14
+        ],
+        [
+          13,
+          9
+        ],
+        [
+          9,
+          13
+        ]
+      ],
+      "line": "DELIBIRD watches from up high, ready to take off."
+    },
+    {
+      "key": "SWINUB_DELIBIRD_GLACEON_GLACEON",
+      "zone": "Z00",
+      "time": "always",
+      "anchor": [
+        14,
+        12
+      ],
+      "area": [
+        8,
+        8,
+        14,
+        14
+      ],
+      "members": [
+        {
+          "species": "SPECIES_GLACEON",
+          "behaviour": "wander",
+          "count": 2
+        }
+      ],
+      "line": "GLACEON is in no hurry to be anywhere."
+    }
+  ]
+}
