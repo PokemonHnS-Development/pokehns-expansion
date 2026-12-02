@@ -878,3 +878,10 @@ Lane B's `## 2.0 part NN` sections go below this line, at the end of the file.
 - [ ] An older save (2.1.3) continues on this build with its boxes, dex and flags as they were (the save layout didn't change; not tried on a real save).
 - [ ] The Melemele island house has a GROWLITHE and a SPEAROW (checked in the emulator), and the Ula'ula house's NOIVERN, the Tapus and REGIELEKI/REGIDRAGO at Sinjoh still appear and battle (only the overworld sprites were checked).
 - [ ] The randomizer (challenge setting) never gives a Gen 5–9 Pokémon other than the kept ones; MAVIS's EVENT MOVE list has no V-CREATE.
+
+## 2.3 P1 — a journal row per gym leader (Dec 2)
+- [ ] On a weekend, a beaten leader's GYM GUIDE line turns that leader's row from ??? to "Where's <LEADER>?" (checked for FALKNER), and the row shows on TODAY until you meet them.
+- [ ] Talking to the leader at the weekend spot marks the row found with where they go (checked for FALKNER at CHERRYGROVE). Try a Kanto and a Hoenn leader, and TATE & LIZA.
+- [ ] CHUCK's and ERIKA's rows (no gym guide) show as heard once you've beaten them; MAY's weekend call makes NORMAN's row heard.
+- [ ] The dolls from ELM, OAK and BIRCH now need every leader on their page met; check one page completes.
+
