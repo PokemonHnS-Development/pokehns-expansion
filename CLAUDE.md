@@ -254,6 +254,7 @@ Phase G sizes (38 on, one part at a time; measured on `hoenn` with every lane pa
 | 2.2 review (reviewer: CELEBI's flip ends on the first map outside, Pokémon kept off every join and landing tile, 3 spots moved; on `hoenn-2.2` with every 2.2 part merged: no size change, the fixes only move data; EWRAM 255,392 B) | 32,951,316 / 588 KB | 33,096,404 / 447 KB |
 | `hoenn` merged in (2.1.1–2.1.3: talking Pokémon, playtest switches, Bryan's Dec 1 notes; reviewer, Dec 2): +2,320 B release, +2,320 B debug; EWRAM 255,456 B release / 255,488 B debug (97.45 %) | 32,953,636 / 586 KB | 33,098,724 / 445 KB |
 | RYAN and DAN's sprites (#188) and RYAN's last two rants (#201), merged by the reviewer (Dec 2; RYAN/DAN take object graphics 552–553 after CLAUDE's 551): +8,080 B release, +8,096 B debug; EWRAM 255,456 B (97.45 %, unchanged) | 32,961,716 / 578 KB | 33,106,820 / 437 KB |
+| RYAN's "we all die someday" rant (Bryan's text, Dec 1; the seventh rant, after showers): +1,376 B release, +1,360 B debug over #201 | 32,963,092 / 577 KB | 33,108,180 / 435 KB |
 
 **2.2 rows (on `hoenn` after 2.1 shipped; Pangea lanes keep their own tables):**
 
