@@ -84,6 +84,19 @@ u16 HoennPangeaVisitedCount(void);      // 2.2-01: specialvar, biomes visited (T
 u16 Hoenn22LaneADueCall(void);          // src/hoenn_pangea_lane_a.c (2.2-01)
 u16 Hoenn22LaneBDueCall(void);          // src/hoenn_pangea_lane_b.c (2.2-01)
 u16 HoennPangeaHeartGate(void);          // src/hoenn_pangea_lane_a.c (2.2-22): specialvar, the heart's gate is open; STR_VAR_1 = biomes visited
+// 2.2-11, src/hoenn_pangea_lane_a.c: the unlock (bit n = HOENN_PANGEA_COND_n) and the journal's PANGEA tab
+#define HOENN_PANGEA_ROW_COND  0xE0 // journal row ids of the PANGEA tab: the five conditions,
+#define HOENN_PANGEA_ROW_BIOME 0xE8 // then the twelve biomes (entry ids stay below 0xE0)
+u32 HoennPangeaUnlockMask(void);
+u16 HoennPangeaUnlockState(void);          // specialvar: conditions met (5 = open)
+void HoennPangeaDebugUnlock(void);         // special (debug menu)
+bool32 HoennPangeaJournalShown(void);
+const u8 *HoennPangeaJournalTabName(void);
+u32 HoennPangeaJournalRows(u8 *rows);
+bool32 HoennPangeaJournalRowDone(u32 row);
+const u8 *HoennPangeaJournalRowName(u32 row, u8 *dest);
+const u8 *HoennPangeaJournalRowText(u32 row);
+void HoennPangeaJournalInfo(u8 *ready, u8 *seen);
 // 2.1-21 to 23: fan-favorite chains (src/hoenn_fan_chains.c)
 void HoennUpdateFanChains(void);
 bool32 HoennChainCallDue(u32 chain, u16 callFlag);

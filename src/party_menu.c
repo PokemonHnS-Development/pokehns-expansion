@@ -4356,7 +4356,7 @@ bool32 SetUpFieldMove_Fly(void)
     if (!CheckFollowerNPCFlag(FOLLOWER_NPC_FLAG_CAN_LEAVE_ROUTE))
         return FALSE;
 
-    if (Overworld_MapTypeAllowsTeleportAndFly(gMapHeader.mapType) == TRUE)
+    if (Overworld_MapTypeAllowsTeleportAndFly(gMapHeader.mapType) == TRUE && !IsPangeaMapSec(gMapHeader.regionMapSectionId)) // Hoenn & Seek 2.2-11: no Fly out of Pangea
         return TRUE;
     else
         return FALSE;

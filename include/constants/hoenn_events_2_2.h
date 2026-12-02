@@ -110,6 +110,20 @@
 // The heart's gate has shown its "all eleven marks glow" line (once).
 #define FLAG_HOENN_PANGEA_GATE_OPENED (HOENN_22_LANE_A_FLAGS + 0x01)
 
+// ---- 2.2-11: the unlock, the way in and out (src/hoenn_pangea_lane_a.c) ----
+// HoennPangeaUnlockState's five conditions, in the order the journal's PANGEA
+// tab lists them (bit n of HoennPangeaUnlockMask).
+#define HOENN_PANGEA_COND_CHAMPION 0 // the story's end: champion of all three leagues
+#define HOENN_PANGEA_COND_DEX      1 // every in-scope species caught (living_dex.py's 416)
+#define HOENN_PANGEA_COND_JOURNAL  2 // every JOHTO, KANTO and HOENN journal entry found
+#define HOENN_PANGEA_COND_RED      3 // the final Red (TRAINER_RED_POSTOBC_HNS)
+#define HOENN_PANGEA_COND_FRIENDS  4 // BRIDGETTE, AIDAN and BROCK beaten on HARD
+#define HOENN_PANGEA_COND_COUNT    5
+#define FLAG_HOENN_PANGEA_ENTERED     (HOENN_22_LANE_A_FLAGS + 0x02) // CELEBI has taken you once (the long shrine scene)
+#define FLAG_HOENN_PANGEA_ARRIVING    (HOENN_22_LANE_A_FLAGS + 0x03) // set by the shrine, cleared by THE EDGE's landing scene
+#define FLAG_HOENN_CALL_PANGEA_ELM    (HOENN_22_LANE_A_FLAGS + 0x04) // ELM's call: everything's done (call 160)
+#define FLAG_HOENN_PANGEA_DEBUG_UNLOCK (HOENN_22_LANE_A_FLAGS + 0x05) // debug menu only: every condition counts as met
+
 // ==== Lane B (2.2) ==========================================================
 // (2.2 lane B's flags and vars go here: HOENN_22_LANE_B_FLAGS + n,
 //  HOENN_22_LANE_B_DAILY + n, HOENN_22_LANE_B_VARS + n)
