@@ -972,9 +972,9 @@ static const struct HoennPangeaMember sPangeaMembers_Pangea_Heart[] = {
     {OBJ_EVENT_GFX_MON_BASE + SPECIES_TOGETIC, 45, 10, 3, MOVEMENT_TYPE_NONE, 0, HOENN_PANGEA_BEH_FLY, FLAG_NIGHT_POKEMON, 3, HOENN_PANGEA_NO_PARTNER, 5, 0}, // Z20: TOGEPI
     {OBJ_EVENT_GFX_MON_BASE + SPECIES_TOGETIC, 49, 14, 3, MOVEMENT_TYPE_NONE, 0, HOENN_PANGEA_BEH_FLY, FLAG_NIGHT_POKEMON, 3, HOENN_PANGEA_NO_PARTNER, 5, 0}, // Z20: TOGEPI
     {OBJ_EVENT_GFX_MON_BASE + SPECIES_TOGEKISS, 49, 10, 3, MOVEMENT_TYPE_NONE, 0, HOENN_PANGEA_BEH_FLY, FLAG_NIGHT_POKEMON, 3, HOENN_PANGEA_NO_PARTNER, 5, 0}, // Z20: TOGEPI
-    {OBJ_EVENT_GFX_MON_BASE + SPECIES_MEW, 14, 37, 3, MOVEMENT_TYPE_WANDER_AROUND, 1, HOENN_PANGEA_BEH_ENGINE, FLAG_DAY_POKEMON, 4, HOENN_PANGEA_NO_PARTNER, 0, 0}, // Z02: MEW
-    {OBJ_EVENT_GFX_MON_BASE + SPECIES_JIRACHI, 14, 37, 3, MOVEMENT_TYPE_NONE, 0, HOENN_PANGEA_BEH_DOZE, FLAG_NIGHT_POKEMON, 5, HOENN_PANGEA_NO_PARTNER, 0, 0}, // Z02: JIRACHI
-    {OBJ_EVENT_GFX_MON_BASE + SPECIES_CELEBI, 41, 36, 3, MOVEMENT_TYPE_NONE, 2, HOENN_PANGEA_BEH_GRAZE, FLAG_DAY_POKEMON, 6, HOENN_PANGEA_NO_PARTNER, 0, 0}, // Z22: CELEBI
+    {OBJ_EVENT_GFX_MON_BASE + SPECIES_CELEBI, 21, 18, 3, MOVEMENT_TYPE_LOOK_AROUND, 0, HOENN_PANGEA_BEH_ENGINE, 0, 4, HOENN_PANGEA_NO_PARTNER, 0, 0}, // Z11: CELEBI
+    {OBJ_EVENT_GFX_MON_BASE + SPECIES_MEW, 14, 37, 3, MOVEMENT_TYPE_WANDER_AROUND, 1, HOENN_PANGEA_BEH_ENGINE, FLAG_DAY_POKEMON, 5, HOENN_PANGEA_NO_PARTNER, 0, 0}, // Z02: MEW
+    {OBJ_EVENT_GFX_MON_BASE + SPECIES_JIRACHI, 14, 37, 3, MOVEMENT_TYPE_NONE, 0, HOENN_PANGEA_BEH_DOZE, FLAG_NIGHT_POKEMON, 6, HOENN_PANGEA_NO_PARTNER, 0, 0}, // Z02: JIRACHI
     {OBJ_EVENT_GFX_MON_BASE + SPECIES_DEOXYS_ATTACK, 41, 36, 3, MOVEMENT_TYPE_WANDER_AROUND, 1, HOENN_PANGEA_BEH_ENGINE, FLAG_NIGHT_POKEMON, 7, HOENN_PANGEA_NO_PARTNER, 0, 0}, // Z22: DEOXYS_ATTACK
 };
 static const struct HoennPangeaVignette sPangeaVignettes_Pangea_Heart[] = {
@@ -982,9 +982,9 @@ static const struct HoennPangeaVignette sPangeaVignettes_Pangea_Heart[] = {
     {11, 7, 17, 13, 6, 6, HoennSeek_Text_Pangea_Heart_HAPPINY}, // HAPPINY
     {44, 9, 50, 15, 12, 6, HoennSeek_Text_Pangea_Heart_PORYGON}, // PORYGON
     {44, 9, 50, 15, 18, 6, HoennSeek_Text_Pangea_Heart_TOGEPI}, // TOGEPI
-    {11, 34, 17, 40, 24, 1, HoennSeek_Text_Pangea_Heart_MEW}, // MEW
-    {11, 34, 17, 40, 25, 1, HoennSeek_Text_Pangea_Heart_JIRACHI}, // JIRACHI
-    {38, 33, 44, 39, 26, 1, HoennSeek_Text_Pangea_Heart_CELEBI}, // CELEBI
+    {19, 18, 24, 20, 24, 1, HoennSeek_Text_Pangea_Heart_CELEBI}, // CELEBI
+    {11, 34, 17, 40, 25, 1, HoennSeek_Text_Pangea_Heart_MEW}, // MEW
+    {11, 34, 17, 40, 26, 1, HoennSeek_Text_Pangea_Heart_JIRACHI}, // JIRACHI
     {38, 33, 44, 39, 27, 1, HoennSeek_Text_Pangea_Heart_DEOXYS_ATTACK}, // DEOXYS_ATTACK
 };
 static const u8 sPangeaWaypoints_Pangea_Heart[][2] = {
@@ -998,11 +998,11 @@ static const struct HoennPangeaZone sPangeaZones_Pangea_Heart[] = {
     {20, 0, 39, 14, 12, 0, 0x3D}, // Z10
     {40, 0, 55, 14, 12, 12, 0x32}, // Z20
     {0, 15, 19, 29, 24, 0, 0xD3}, // Z01
-    {20, 15, 39, 29, 24, 0, 0x1EF}, // Z11
-    {40, 15, 55, 29, 24, 0, 0x196}, // Z21
-    {0, 30, 19, 41, 24, 2, 0x98}, // Z02
-    {20, 30, 39, 41, 26, 0, 0x178}, // Z12
-    {40, 30, 55, 41, 26, 2, 0xB0}, // Z22
+    {20, 15, 39, 29, 24, 1, 0x1EF}, // Z11
+    {40, 15, 55, 29, 25, 0, 0x196}, // Z21
+    {0, 30, 19, 41, 25, 2, 0x98}, // Z02
+    {20, 30, 39, 41, 27, 0, 0x178}, // Z12
+    {40, 30, 55, 41, 27, 1, 0xB0}, // Z22
 };
 
 static const struct HoennPangeaMember sPangeaMembers_Pangea_Highlands[] = {

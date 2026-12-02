@@ -267,25 +267,25 @@
     },
     {
       "key": "CELEBI",
-      "zone": "Z22",
-      "time": "day",
+      "zone": "Z11",
+      "time": "always",
       "anchor": [
-        41,
-        36
+        21,
+        18
       ],
       "area": [
-        38,
-        33,
-        44,
-        39
+        19,
+        18,
+        24,
+        20
       ],
       "members": [
         {
           "species": "SPECIES_CELEBI",
-          "behaviour": "graze"
+          "behaviour": "idle"
         }
       ],
-      "line": "CELEBI is nibbling at the grass, quite at ease."
+      "line": "CELEBI hovers by the spring."
     },
     {
       "key": "JIRACHI",

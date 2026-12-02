@@ -137,4 +137,14 @@
 // (2.2 lane B's flags and vars go here: HOENN_22_LANE_B_FLAGS + n,
 //  HOENN_22_LANE_B_DAILY + n, HOENN_22_LANE_B_VARS + n)
 
+// ---- 2.2-32: CELEBI turns PANGEA's day to night (src/hoenn_pangea_lane_b.c) --
+// THE HEART's CELEBI can flip PANGEA between day and night. The flip only
+// changes how the hour looks inside PANGEA (UpdateTimeOfDay asks
+// HoennPangeaForcedHour); the real clock, daily resets and the rest of the
+// world are untouched, and leaving PANGEA clears it.
+#define VAR_HOENN_PANGEA_TIME   (HOENN_22_LANE_B_VARS + 0x00)
+#define HOENN_PANGEA_TIME_REAL  0 // the real clock
+#define HOENN_PANGEA_TIME_DAY   1 // day (shown as 1 PM)
+#define HOENN_PANGEA_TIME_NIGHT 2 // night (shown as 10 PM)
+
 #endif // GUARD_CONSTANTS_HOENN_EVENTS_2_2_H

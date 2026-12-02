@@ -322,6 +322,8 @@ void HoennPangeaRide(const struct HoennPangeaStreamMap *map, struct ObjectEvent 
 // you unless it's asleep, one that's underground pops up, and its vignette's
 // line goes in data[0] for `callstd MSGBOX_DEFAULT` (VAR_RESULT TRUE, as the
 // hint NPCs do). VAR_0x8004 is FALSE for a sleeper, which doesn't cry.
+// VAR_0x8005 is TRUE for THE HEART's CELEBI (2.2-32), whose talk asks about
+// day and night instead (HoennSeek_EventScript_PangeaTimeCelebi).
 void HoennSeek_PangeaTalk(struct ScriptContext *ctx)
 {
     const struct HoennPangeaStreamMap *map = HoennPangeaCurrentStreamMap();
@@ -332,6 +334,7 @@ void HoennSeek_PangeaTalk(struct ScriptContext *ctx)
 
     gSpecialVar_Result = FALSE;
     gSpecialVar_0x8004 = TRUE;
+    gSpecialVar_0x8005 = FALSE; // 2.2-32: TRUE for THE HEART's CELEBI, which can flip day and night
     if (map == NULL)
         return;
     for (i = map->firstSlot; i < count; i++)
@@ -339,6 +342,7 @@ void HoennSeek_PangeaTalk(struct ScriptContext *ctx)
             m = &map->members[templates[i].filler - 1];
     if (m == NULL)
         return;
+    gSpecialVar_0x8005 = HoennPangeaIsTimeCelebi(m->graphicsId);
     if (!TryGetObjectEventIdByLocalIdAndMap(gSpecialVar_LastTalked, gSaveBlock1Ptr->location.mapNum,
                                             gSaveBlock1Ptr->location.mapGroup, &id))
     {

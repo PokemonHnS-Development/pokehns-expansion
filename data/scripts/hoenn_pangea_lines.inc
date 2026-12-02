@@ -385,14 +385,14 @@ HoennSeek_Text_Pangea_Heart_PORYGON::
 HoennSeek_Text_Pangea_Heart_TOGEPI::
 	.string "They hop from perch to perch,\nkeeping an eye on you.$"
 
+HoennSeek_Text_Pangea_Heart_CELEBI::
+	.string "CELEBI hovers by the spring.$"
+
 HoennSeek_Text_Pangea_Heart_MEW::
 	.string "MEW sniffs the air, then goes back\nto exploring.$"
 
 HoennSeek_Text_Pangea_Heart_JIRACHI::
 	.string "JIRACHI is fast asleep. Best not\nto wake it.$"
-
-HoennSeek_Text_Pangea_Heart_CELEBI::
-	.string "CELEBI is nibbling at the grass,\nquite at ease.$"
 
 HoennSeek_Text_Pangea_Heart_DEOXYS_ATTACK::
 	.string "DEOXYS ATTACK is in no hurry to\nbe anywhere.$"
