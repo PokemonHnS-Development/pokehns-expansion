@@ -41,7 +41,7 @@ for m in re.finditer(r"\{OBJ_EVENT_GFX_MON_BASE \+ (SPECIES_\w+), (\d+), (\d+), 
                         partner=None if partner == "HOENN_PANGEA_NO_PARTNER" else int(partner),
                         plen=int(plen), path=int(path)))
 vigs = []
-for m in re.finditer(r"\{(\d+), (\d+), (\d+), (\d+), (\d+), (\d+)\}, // (\w+)", H.split("sPangeaVignettes_")[1]):
+for m in re.finditer(r"\{(\d+), (\d+), (\d+), (\d+), (\d+), (\d+)(?:, \w+)?\}, // (\w+)", H.split("sPangeaVignettes_")[1]):
     vigs.append(dict(area=tuple(int(v) for v in m.groups()[:4]), first=int(m.group(5)), count=int(m.group(6)), key=m.group(7)))
 wp_text = H.split("sPangeaWaypoints_")[1].split("};")[0]
 waypoints = [(int(a), int(b)) for a, b in re.findall(r"\{(\d+), (\d+)\}", wp_text)]

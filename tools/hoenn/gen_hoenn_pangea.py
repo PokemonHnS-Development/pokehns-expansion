@@ -29,7 +29,8 @@ its biomes' files). A file names its map, its zones and its vignettes:
                     "water": false}],    true: placed on surf water, not land
        "path": [[x, y], ...],            optional: a path shared by its members
        "perches": [[x, y], ...],         fly: two or more
-       "line": "..."}                    the vignette's text (2.2-09 shows it)
+       "line": "..."}                    what talking to one of them says (2.2-09); a
+                                         string, or a list of strings (one box each)
     ]
   }
 
@@ -50,6 +51,19 @@ rest are driven every frame:
              elevation 3;
   chase      runs after the vignette's "role": "target" (or its first member
              that doesn't chase), which scampers off when caught.
+2.2-09 adds (src/hoenn_pangea_behaviour_b.c explains them):
+  pop        underground a while, then up for a look (Diglett), within "range" (1);
+  splash     hops on the water, now and then swims a tile (Magikarp; "water"
+             by default), within "range" (1);
+  doze       asleep, breathing; wakes now and then (Snorlax); doesn't turn to
+             you or cry when you talk to it;
+  bounce     hops without stopping, jumping a tile now and then (Spoink),
+             within "range" (2);
+  faceoff    a pair that keeps two or three tiles apart and bristles: two
+             members, each faceoff, each the other's partner;
+  play       the same pair skipping round each other (Plusle and Minun);
+  ride       sits on the back of the vignette's "role": "carrier" (which
+             should swim_laps), on its tile: Lotad on Lapras.
 A vignette's area may reach at most AREA_SLACK tiles past its zone, so a walker
 never leaves the tiles the neighbour rule keeps loaded.
 
@@ -114,7 +128,16 @@ BEHAVIOURS = {
     "swim_laps": ("HOENN_PANGEA_BEH_SWIM_LAPS", "MOVEMENT_TYPE_NONE", 0),
     "fly":       ("HOENN_PANGEA_BEH_FLY", "MOVEMENT_TYPE_NONE", 0),
     "chase":     ("HOENN_PANGEA_BEH_CHASE", "MOVEMENT_TYPE_NONE", 0),
+    # 2.2-09
+    "pop":       ("HOENN_PANGEA_BEH_POP", "MOVEMENT_TYPE_NONE", 1),
+    "splash":    ("HOENN_PANGEA_BEH_SPLASH", "MOVEMENT_TYPE_NONE", 1),
+    "doze":      ("HOENN_PANGEA_BEH_DOZE", "MOVEMENT_TYPE_NONE", 0),
+    "bounce":    ("HOENN_PANGEA_BEH_BOUNCE", "MOVEMENT_TYPE_NONE", 2),
+    "faceoff":   ("HOENN_PANGEA_BEH_FACEOFF", "MOVEMENT_TYPE_NONE", 0),
+    "play":      ("HOENN_PANGEA_BEH_PLAY", "MOVEMENT_TYPE_NONE", 0),
+    "ride":      ("HOENN_PANGEA_BEH_RIDE", "MOVEMENT_TYPE_NONE", 0),
 }
+PAIRED = ("faceoff", "play")
 # How far past its zone a vignette's area may reach: driven members roam their
 # whole area, and NEAR_X/NEAR_Y's slack is three tiles.
 AREA_SLACK = 2
@@ -206,7 +229,7 @@ def place(spec, m, c, taken):
             die(f"{m}: vignette {spec['key']}: unknown behaviour {beh}")
         enum, mv, rng = BEHAVIOURS[beh]
         rng = mem.get("range", rng)
-        want_water = mem.get("water", beh in ("swim", "swim_laps"))
+        want_water = mem.get("water", beh in ("swim", "swim_laps", "splash"))
         partner, path = 0xFF, []
         if beh == "follow":
             if "leader" not in roles:
@@ -218,6 +241,19 @@ def place(spec, m, c, taken):
                 next((i for i, o in enumerate(flat) if o.get("behaviour") != "chase"), None)
             if partner is None:
                 die(f"{m}: vignette {spec['key']}: a chaser needs someone to chase (\"role\": \"target\")")
+        elif beh in PAIRED:
+            pair = [i for i, o in enumerate(flat) if o.get("behaviour") == beh]
+            if len(pair) != 2:
+                die(f"{m}: vignette {spec['key']}: {beh} needs exactly two members with it, found {len(pair)}")
+            partner = pair[1] if idx == pair[0] else pair[0]
+        elif beh == "ride":
+            if "carrier" not in roles:
+                die(f"{m}: vignette {spec['key']}: a rider needs a member with \"role\": \"carrier\"")
+            partner = roles.index("carrier")
+            if partner > idx:
+                die(f"{m}: vignette {spec['key']}: list the carrier before its rider")
+            if flat[partner].get("behaviour") not in ("swim_laps", "patrol"):
+                die(f"{m}: vignette {spec['key']}: a carrier swims laps or patrols")
         elif beh in ("patrol", "swim_laps"):
             path = [tuple(p) for p in mem.get("path", spec.get("path", []))]
             if not path:
@@ -239,7 +275,10 @@ def place(spec, m, c, taken):
                     die(f"{m}: vignette {spec['key']}: perch ({x},{y}) is too far outside its zone")
         # Patrollers, swimmers and fliers start on one of their own points (the
         # k-th member of that behaviour on the k-th point); the rest go nearest the anchor.
-        if path:
+        if beh == "ride":
+            # On its carrier's back: the same tile, never anyone else's.
+            x, y, elev = out[partner]["x"], out[partner]["y"], out[partner]["elevation"]
+        elif path:
             k = sum(1 for o in out if o["behaviour"] == enum)
             cands = path[k % len(path):] + path[:k % len(path)]
             spot = next(((x, y) for x, y in cands if (x, y) not in taken["members"] and (x, y) not in taken["fixed"]), None)
@@ -269,7 +308,8 @@ def place(spec, m, c, taken):
         taken["members"].add((x, y))
         out.append({"species": mem["species"], "x": x, "y": y, "elevation": elev, "movement": mv,
                     "range": rng, "flag": TIME_FLAG[spec.get("time", "always")], "vignette": spec["key"],
-                    "behaviour": enum, "partner": partner, "path": path, "area": spec["area"]})
+                    "behaviour": enum, "partner": partner, "path": path, "area": spec["area"],
+                    "line": spec.get("line")})
     return out
 
 
@@ -377,6 +417,26 @@ def build(path):
             "map": m, "mpath": mpath, "worst": worst, "pool": pool}
 
 
+def line_label(mapname, key):
+    return f"HoennSeek_Text_Pangea_{mapname.replace('_hoenn', '').replace('Pangea_', '')}_{key}"
+
+
+def lines_inc(maps):
+    """data/scripts/hoenn_pangea_lines.inc: every vignette's line (2.2-09)."""
+    from gen_hoenn_hints import wrap
+    L = ["@ Generated by tools/hoenn/gen_hoenn_pangea.py from data/hoenn/pangea/vignettes/*.json. Do not edit.",
+         "@ What talking to a Pangea Pokémon says: one line per vignette (src/hoenn_pangea_behaviour_b.c).", ""]
+    for mp in maps:
+        seen = set()
+        for mem in (mem for zm in mp["by_zone"] for mem in zm):
+            if mem["line"] and mem["vignette"] not in seen:
+                seen.add(mem["vignette"])
+                L.append(f"{line_label(mp['name'], mem['vignette'])}::")
+                L.append(f'\t.string "{wrap(mem["line"])}$"')
+                L.append("")
+    return "\n".join(L) + "\n"
+
+
 def header(maps):
     L = ["// Generated by tools/hoenn/gen_hoenn_pangea.py from data/hoenn/pangea/vignettes/*.json. Do not edit.",
          "// Included by src/hoenn_pangea_stream.c; the structs are in include/hoenn_pangea.h.", ""]
@@ -388,7 +448,7 @@ def header(maps):
         for i, mem in enumerate(flat):
             if mem["vignette"] not in vfirst:
                 vfirst[mem["vignette"]] = (len(vig), i)
-                vig.append([mem["vignette"], mem["area"], i, 0])
+                vig.append([mem["vignette"], mem["area"], i, 0, mem["line"]])
             vig[vfirst[mem["vignette"]][0]][3] += 1
         waypoints = []
         L.append(f"static const struct HoennPangeaMember sPangeaMembers_{sym}[] = {{")
@@ -413,8 +473,9 @@ def header(maps):
                      f"// {mp['zones'][zone_of[i]]['key']}: {mem['vignette']}")
         L.append("};")
         L.append(f"static const struct HoennPangeaVignette sPangeaVignettes_{sym}[] = {{")
-        for key, (x0, y0, x1, y1), first, count in vig:
-            L.append(f"    {{{x0}, {y0}, {x1}, {y1}, {first}, {count}}}, // {key}")
+        for key, (x0, y0, x1, y1), first, count, line in vig:
+            text = line_label(mp["name"], key) if line else "NULL"
+            L.append(f"    {{{x0}, {y0}, {x1}, {y1}, {first}, {count}, {text}}}, // {key}")
         L.append("};")
         L.append(f"static const u8 sPangeaWaypoints_{sym}[][2] = {{")
         L.append("    " + (", ".join(f"{{{x}, {y}}}" for x, y in waypoints) or "{0, 0}") + ",")
@@ -428,6 +489,8 @@ def header(maps):
             first += len(mp["by_zone"][zi])
         L.append("};")
         L.append("")
+    externs = sorted({line_label(mp["name"], mem["vignette"]) for mp in maps for zm in mp["by_zone"] for mem in zm if mem["line"]})
+    L[3:3] = [f"extern const u8 {e}[];" for e in externs] + ([""] if externs else [])
     L.append("static const struct HoennPangeaStreamMap sPangeaStreamMaps[] = {")
     for mp in maps:
         sym = mp["name"].replace("_hoenn", "")
@@ -440,7 +503,8 @@ def header(maps):
 def main():
     check = "--check" in sys.argv
     maps = [build(f) for f in sorted(glob.glob(P("data/hoenn/pangea/vignettes/*.json")))]
-    out = {P("src/data/hoenn_pangea_vignettes.h"): header(maps)}
+    out = {P("src/data/hoenn_pangea_vignettes.h"): header(maps),
+           P("data/scripts/hoenn_pangea_lines.inc"): lines_inc(maps)}
     for mp in maps:
         out[mp["mpath"]] = json.dumps(mp["map"], indent=2, ensure_ascii=False) + "\n"
     changed = [p for p, t in out.items() if not os.path.exists(p) or open(p, encoding="utf-8").read() != t]

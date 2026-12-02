@@ -213,6 +213,12 @@ static void Update(bool32 spawned)
     Stream(map, zone, spawned);
 }
 
+// The stream table of the map you're on, or NULL (2.2-09's talk script reads it).
+const struct HoennPangeaStreamMap *HoennPangeaCurrentStreamMap(void)
+{
+    return FindStreamMap();
+}
+
 void HoennPangeaStreamOnMapLoad(void)
 {
     sStreamMap = FindStreamMap();

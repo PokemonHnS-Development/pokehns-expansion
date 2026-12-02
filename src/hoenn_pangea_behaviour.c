@@ -140,6 +140,37 @@ static void Delta(u32 dir, s32 *dx, s32 *dy)
 
 // One step in `dir` if the tile is in the area and free. `flying` only minds
 // other objects and you, not the ground.
+// Tiles stepped onto this frame (2.2-09). A step given now starts moving the object
+// (and its currentCoords) only when the objects update later in the frame, so until
+// then another member would see the tile as free and both would walk onto it.
+#define MAX_CLAIMS 8
+static EWRAM_DATA u8 sClaimed[MAX_CLAIMS][2] = {0};
+static EWRAM_DATA u8 sClaimCount = 0;
+
+static bool32 Claimed(s32 x, s32 y)
+{
+    u32 i;
+
+    for (i = 0; i < sClaimCount; i++)
+        if (sClaimed[i][0] == x && sClaimed[i][1] == y)
+            return TRUE;
+    return FALSE;
+}
+
+// FALSE if another member is stepping onto (x, y) this frame; otherwise claims it.
+bool32 HoennPangeaClaimTile(s32 x, s32 y)
+{
+    if (Claimed(x, y))
+        return FALSE;
+    if (sClaimCount < MAX_CLAIMS)
+    {
+        sClaimed[sClaimCount][0] = x;
+        sClaimed[sClaimCount][1] = y;
+        sClaimCount++;
+    }
+    return TRUE;
+}
+
 static bool32 TryStep(struct ObjectEvent *obj, const struct HoennPangeaVignette *v, u32 dir, u32 speed, bool32 flying)
 {
     s32 dx, dy, x, y;
@@ -152,6 +183,8 @@ static bool32 TryStep(struct ObjectEvent *obj, const struct HoennPangeaVignette 
         return FALSE;
     collision = GetCollisionAtCoords(obj, obj->currentCoords.x + dx, obj->currentCoords.y + dy, dir);
     if (flying ? collision == COLLISION_OBJECT_EVENT : collision != COLLISION_NONE)
+        return FALSE;
+    if (!HoennPangeaClaimTile(x, y))
         return FALSE;
     ObjectEventSetHeldMovement(obj, WalkAction(dir, speed));
     return TRUE;
@@ -385,6 +418,7 @@ void HoennPangeaBehaviourUpdate(const struct HoennPangeaStreamMap *map)
 
     if (ArePlayerFieldControlsLocked())
         return;
+    sClaimCount = 0;
     FindObjects(map->firstSlot, count);
     for (slot = map->firstSlot; slot < count; slot++)
     {
@@ -406,6 +440,13 @@ void HoennPangeaBehaviourUpdate(const struct HoennPangeaStreamMap *map)
             continue;
         }
         obj = ObjectOfSlot(slot);
+        if (m->behaviour == HOENN_PANGEA_BEH_RIDE)
+        {
+            // 2.2-09: a rider moves with its carrier every frame.
+            if (obj != NULL)
+                HoennPangeaRide(map, obj, m, &templates[slot]);
+            continue;
+        }
         if (obj != NULL)
         {
             // The template goes where the object goes (as 30b's stampede does):
@@ -432,8 +473,35 @@ void HoennPangeaBehaviourUpdate(const struct HoennPangeaStreamMap *map)
         case HOENN_PANGEA_BEH_SWIM_LAPS: Patrol(map, obj, m, v, slot, TRUE); break;
         case HOENN_PANGEA_BEH_FLY:       Fly(map, obj, m, v, slot); break;
         case HOENN_PANGEA_BEH_CHASE:     Chase(map, obj, m, v, slot); break;
+        default: HoennPangeaBehaviourB(map, obj, m, v, &sWait[slot], &sStep[slot]); break; // 2.2-09
         }
     }
+}
+
+// What 2.2-09's behaviours (src/hoenn_pangea_behaviour_b.c) build on.
+bool32 HoennPangeaTryStep(struct ObjectEvent *obj, const struct HoennPangeaVignette *v, u32 dir, u32 speed, bool32 flying)
+{
+    return TryStep(obj, v, dir, speed, flying);
+}
+
+bool32 HoennPangeaStepToward(struct ObjectEvent *obj, const struct HoennPangeaVignette *v, s32 tx, s32 ty, u32 speed, bool32 flying)
+{
+    return StepToward(obj, v, tx, ty, speed, flying);
+}
+
+struct ObjectEvent *HoennPangeaObjectOfMember(const struct HoennPangeaStreamMap *map, u32 member)
+{
+    return ObjectOfMember(map, member);
+}
+
+s32 HoennPangeaDistance(const struct ObjectEvent *obj, s32 x, s32 y)
+{
+    return Distance(obj, x, y);
+}
+
+u32 HoennPangeaDirectionToward(const struct ObjectEvent *obj, s32 tx, s32 ty)
+{
+    return DirectionToward(obj, tx, ty);
 }
 
 #endif // IS_HNS
