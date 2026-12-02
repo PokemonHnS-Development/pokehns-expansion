@@ -59,6 +59,7 @@ GENERATORS=(
     gen_hoenn_wallpapers     # box wallpapers: pictures and tables (2.1-33)
     gen_hoenn_radio          # radio segments (2.1-02)
     gen_hoenn_pangea         # Pangea vignettes + streamed maps' pools (2.2-07; after ow_sheets)
+    gen_hoenn_credits        # Hoenn & Seek's credits pages (2.2-30)
 )
 
 # What changed, by content: `git status` also lists the battle-art .pal files

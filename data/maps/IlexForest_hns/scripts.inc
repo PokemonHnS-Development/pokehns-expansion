@@ -1,9 +1,11 @@
 IlexForest_hns_MapScripts::
 	map_script MAP_SCRIPT_ON_TRANSITION, IlexForest_OnTransition
 	map_script MAP_SCRIPT_ON_RESUME, SetTimeEncounters
+	map_script MAP_SCRIPT_ON_FRAME_TABLE, HoennSeek_IlexForest_PangeaFrameTable @ Hoenn & Seek 2.2-30
 	.byte 0
 
 IlexForest_OnTransition: 
+	call HoennSeek_EventScript_PangeaWakeArm @ Hoenn & Seek 2.2-30: waking after the credits
 	call_if_eq VAR_ILEX_FOREST_FARFETCHD, 1, IlexForest_EventScript_ReenterWhenFarfetchdLeaving
 	call_if_eq VAR_ILEX_FOREST_FARFETCHD, 2, IlexForest_EventScript_ReenterDuringCutScene
 	callnative SetTimeBasedEncounters

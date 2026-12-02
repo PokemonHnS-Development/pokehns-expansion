@@ -1,0 +1,35 @@
+{
+  "comment": [
+    "Hoenn & Seek 2.2-30: the credits pages that roll after CLAUDE's scene in THE HEART, before",
+    "HnS's own pages (src/credits_hns.c). tools/hoenn/gen_hoenn_credits.py writes",
+    "src/data/hoenn_credits.h from this file; run it (or regen_all.sh) after editing.",
+    "Each page has at most 5 lines; a line is a string, or {\"title\": text} for a red heading.",
+    "\"\" is a blank line. A 'pairs' page takes a title and a list of names and is split into",
+    "as many pages as it needs, two names to a line. Every line must fit the 240 px screen.",
+    "The chain of credit (README.md: Heart & Soul, RHH and everyone they credit) is kept:",
+    "HnS's own pages follow these, and CREDITS.md's contributors and resources are below.",
+    "Names are drafts for the 2.2-33 dialogue pass (who is credited, and how, is Bryan's call)."
+  ],
+  "pages": [
+    [{"title": "POKéMON HOENN & SEEK"}, "", "HOENN, open after EMERALD,", "in a POKéMON HEART & SOUL world"],
+    [{"title": "Created by"}, "BRYAN"],
+    [{"title": "Built with"}, "CLAUDE", "", {"title": "Playtested by"}, "BRYAN"],
+    [{"title": "HOENN"}, "POKéMON EMERALD", "GAME FREAK", "", "pokeemerald - pret"],
+    [{"title": "Built on"}, "POKéMON HEART & SOUL", "LIL DILL and the HnS team", "pokeemerald-expansion", "ROM HACKING HIDEOUT"],
+    [{"title": "Mega overworld sprites"}, "princess-phoenix", "larryturbo", "kidkatt"],
+    [{"title": "Resources"}, "Sugimori Palettes and Sprites", "DS Style Gen VI Sprites", "Gen VII and Beyond Sprites", "Icons from POKéMON GAIA"],
+    [{"title": "Resources"}, "Data Files", "Complete FireRed Upgrade", "pokeemerald - pret"],
+    {"pairs": "Expansion contributors", "names": [
+      "AgustinGDLV", "Alex", "Bassoonian", "DizzyEggg", "ghoulslash", "hedara90", "Martin Griffin",
+      "Pawkkie", "Philipp AUER", "tertu", "psf", "wiz1989", "PCG", "kittenchilly", "ExpoSeed",
+      "Linathan", "Eduardo Quezada", "khbsd", "Cafe", "agsmgmaster64", "Ruby", "mudskipper13",
+      "surskitty", "grintoul", "bassforte123", "iriv24", "Bivurnum", "Emilia Daelman", "RavePossum",
+      "Zatsu", "poetahto", "lordraindance2", "Pablo Pena", "tustin2121", "Phantonomy", "Enrico Drago",
+      "Pyredrid", "mv", "Avara", "Doesnty", "FosterProgramming", "Squeetz", "ghostyboyy97", "Marky",
+      "MandL27", "cawtds", "Frank DeBlasio", "leo60228", "shachar700", "Eva", "amiosi", "mrdollsteak",
+      "TheXaman", "ZnogyroP", "luckytyphlosion", "Josh", "Gamer2020", "SonikkuA-DatH", "Jaizu",
+      "Kildemal", "Skeli", "Josh Hufford", "Kasenn", "SabataLunar", "PacFire", "ChrispyChris27",
+      "LogicalLlama", "KnightGallade", "luuma", "Emma", "gammel2013", "blusunrize"]},
+    ["", {"title": "Thank you for playing!"}]
+  ]
+}
