@@ -161,6 +161,7 @@ static const u8 sGenericMulchDesc[]   = _("A fertilizer that\n"
 
 #if IS_HNS
 STATIC_ASSERT(ITEM_HM09 == ITEM_HM09_SLOT, HoennHM09Slot) // Hoenn & Seek
+STATIC_ASSERT(ITEM_HM10 == ITEM_HM10_SLOT, HoennHM10Slot) // Hoenn & Seek 2.3 P13
 #endif
 
 const struct ItemInfo gItemsInfo[] =
@@ -13755,6 +13756,21 @@ const struct ItemInfo gItemsInfo[] =
             "Dives underwater\n"
             "the 1st turn, then\n"
             "attacks next turn."),
+        .importance = 1,
+        .pocket = POCKET_TM_HM,
+        .type = ITEM_USE_PARTY_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_TMHM,
+    },
+
+    // Hoenn & Seek 2.3 P13: HM10 Teleport (SABRINA gives it after her gym)
+    [ITEM_HM_TELEPORT] =
+    {
+        .name = ITEM_NAME("HM10"),
+        .price = 0,
+        .description = COMPOUND_STRING(
+            "Warps the user to\n"
+            "the last POKéMON\n"
+            "CENTER visited."),
         .importance = 1,
         .pocket = POCKET_TM_HM,
         .type = ITEM_USE_PARTY_MENU,

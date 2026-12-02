@@ -878,3 +878,8 @@ Lane B's `## 2.0 part NN` sections go below this line, at the end of the file.
 - [ ] An older save (2.1.3) continues on this build with its boxes, dex and flags as they were (the save layout didn't change; not tried on a real save).
 - [ ] The Melemele island house has a GROWLITHE and a SPEAROW (checked in the emulator), and the Ula'ula house's NOIVERN, the Tapus and REGIELEKI/REGIDRAGO at Sinjoh still appear and battle (only the overworld sprites were checked).
 - [ ] The randomizer (challenge setting) never gives a Gen 5–9 Pokémon other than the kept ones; MAVIS's EVENT MOVE list has no V-CREATE.
+
+## 2.3 P13 — HM10 TELEPORT (Dec 2)
+- [ ] SABRINA gives HM10 after SKILL SWAP when you win the MARSHBADGE (emulator-checked on a debug save), and on a save that beat her before 2.3 she gives it the next time you talk to her (checked), then only her usual line.
+- [ ] Teach HM10 to a TELEPORT learner (ABRA, KADABRA, RALTS...) from the bag; non-learners say NOT ABLE (checked with a KADABRA). Then use TELEPORT from the party menu: it goes to the last POKéMON CENTER, or asks about your SECRET BASE (2.1-34).
+- [ ] The bag shows "HM10 TELEPORT" (two digits) next to HM01–HM09, which still show one digit.

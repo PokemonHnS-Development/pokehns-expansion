@@ -108,7 +108,8 @@
     F(ROCK_SMASH) \
     F(WATERFALL) \
     F(WHIRLPOOL) \
-    F(DIVE) /* Hoenn & Seek: HM09 */
+    F(DIVE) /* Hoenn & Seek: HM09 */ \
+    F(TELEPORT) /* Hoenn & Seek 2.3 P13: HM10 */
 
 #else
 

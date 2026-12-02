@@ -43,6 +43,7 @@ SaffronCity_Gym_EventScript_Sabrina::
 	msgbox SaffronCity_Gym_Text_Sabrina_GiveTM, MSGBOX_DEFAULT
 	giveitem ITEM_TM_SKILL_SWAP
 	msgbox SaffronCity_Gym_Text_Sabrina_ExplainTM, MSGBOX_DEFAULT
+	call HoennSeek_EventScript_SabrinaHM10 @ Hoenn & Seek 2.3 P13
 	setflag FLAG_BADGE13_GET
 	setflag FLAG_DEFEATED_SAFFRON_GYM
 	addvar VAR_NUM_BADGES, 1
@@ -54,6 +55,7 @@ SaffronCity_Gym_EventScript_Sabrina::
 	end
 
 SaffronCity_Gym_EventScript_Sabrina_Defeated::
+	call HoennSeek_EventScript_SabrinaHM10Late @ Hoenn & Seek 2.3 P13
 	msgbox SaffronCity_Gym_Text_SabrinaPostBattle, MSGBOX_DEFAULT
 	closemessage
 	release
