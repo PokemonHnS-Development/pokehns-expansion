@@ -77,6 +77,10 @@ Placement: a member goes on a free tile inside its vignette's area, nearest the
 anchor first: no collision, a land metatile (or surf water for "water"), not a
 warp, not a fixed object's tile, and two tiles from every other member (so
 wanderers don't block each other). Deterministic.
+Joins (2.2 review): no member starts on, or ranges over, a join trigger, a
+tile a join lands you on, or a tile next to either. A vignette's area is cut
+back to leave them out, and a wanderer's range shrinks until its box does too
+(see join_keep_clear).
 
 Checks (the run stops on any):
   - every zone + its neighbours fits the map's pool (64 minus its fixed objects),
@@ -98,7 +102,7 @@ Writes:
     engine reads the count from the ROM header, so the slots must be there). Fixed objects are kept first, in
     order; re-runs replace the pool, so they give the same file.
 """
-import glob, json, os, struct, sys
+import glob, json, os, re, struct, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -291,6 +295,8 @@ def place(spec, m, c, all_taken):
             for x, y in path:
                 if not (zx[0] - AREA_SLACK <= x <= zx[2] + AREA_SLACK and zx[1] - AREA_SLACK <= y <= zx[3] + AREA_SLACK):
                     die(f"{m}: vignette {spec['key']}: perch ({x},{y}) is too far outside its zone")
+                if (x, y) in spec["_keep"]:
+                    die(f"{m}: vignette {spec['key']}: perch ({x},{y}) is on or next to a join")
         # Patrollers, swimmers and fliers start on one of their own points (the
         # k-th member of that behaviour on the k-th point); the rest go nearest the anchor.
         if beh == "ride":
@@ -325,6 +331,8 @@ def place(spec, m, c, all_taken):
             elev = 3  # a perch on a tree or rock: drawn as on the ground around it
         taken["members"].add((x, y))
         all_taken["members"][time].add((x, y))
+        if enum in RANGED:
+            rng = clear_range(x, y, rng, spec["_keep"])
         out.append({"species": mem["species"], "x": x, "y": y, "elevation": elev, "movement": mv,
                     "range": rng, "flag": TIME_FLAG[spec.get("time", "always")], "vignette": spec["key"],
                     "behaviour": enum, "partner": partner, "path": path, "area": spec["area"],
@@ -359,6 +367,48 @@ def near(a, b):
     return dx <= NEAR_X and dy <= NEAR_Y
 
 
+def join_keep_clear(m):
+    """Review fix (2.2 review): the tiles of a map's joins that Pokémon must keep
+    off, so a member never stands on, or wanders over, a gap you walk through:
+    every join trigger (gen_pangea_joins.py), every tile a join from another map
+    lands you on, and one tile around each. Without it FROSTREACH's SEEL family
+    blocked its south gap and WYNAUT, MUNCHLAX and SNORLAX sat on landing tiles."""
+    keep = {(int(e["x"]), int(e["y"])) for e in m.get("coord_events", [])
+            if str(e.get("script", "")).startswith("PangeaJoin_")}
+    inc = P("data/scripts/hoenn_pangea_joins.inc")
+    if os.path.exists(inc):
+        for mp, x, y in re.findall(r"\twarp (MAP_\w+), (\d+), (\d+)", open(inc).read()):
+            if mp == m["id"]:
+                keep.add((int(x), int(y)))
+    return {(x + dx, y + dy) for x, y in keep for dx in (-1, 0, 1) for dy in (-1, 0, 1)}
+
+
+def clip_area(m, spec, keep):
+    """Shrink a vignette's area, one side at a time, until no keep-clear tile is
+    in it (each time the side that loses the fewest tiles)."""
+    x0, y0, x1, y1 = spec["area"]
+    while True:
+        inside = [(x, y) for x, y in keep if x0 <= x <= x1 and y0 <= y <= y1]
+        if not inside:
+            break
+        x, y = inside[0]
+        cuts = [((x - x0 + 1) * (y1 - y0 + 1), (x + 1, y0, x1, y1)),
+                ((x1 - x + 1) * (y1 - y0 + 1), (x0, y0, x - 1, y1)),
+                ((y - y0 + 1) * (x1 - x0 + 1), (x0, y + 1, x1, y1)),
+                ((y1 - y + 1) * (x1 - x0 + 1), (x0, y0, x1, y - 1))]
+        x0, y0, x1, y1 = min(cuts)[1]
+        if x0 > x1 or y0 > y1:
+            die(f"{m}: vignette {spec['key']}: nothing of its area is left clear of the joins")
+    spec["area"] = [x0, y0, x1, y1]
+
+
+def clear_range(x, y, rng, keep):
+    """The largest range <= rng whose box around (x, y) holds no keep-clear tile."""
+    while rng > 0 and any(abs(kx - x) <= rng and abs(ky - y) <= rng for kx, ky in keep):
+        rng -= 1
+    return rng
+
+
 def build(path):
     v = json.load(open(path))
     name = v["map"]
@@ -387,6 +437,8 @@ def build(path):
     taken = {"fixed": {(int(o["x"]), int(o["y"])) for o in fixed} |
                       {(int(wp["x"]), int(wp["y"])) for wp in m.get("warp_events", [])},
              "members": {t: set() for t in CLASH}}
+    keep = join_keep_clear(m)
+    taken["fixed"] |= keep
     keys = set()
     by_zone = [[] for _ in zones]
     for spec in v["vignettes"]:
@@ -401,6 +453,8 @@ def build(path):
             die(f"{name}: vignette {spec['key']}: its area reaches more than {AREA_SLACK} tiles past zone {spec['zone']} "
                 "(streaming only loads a zone's neighbours, and its members roam the whole area)")
         spec["_zone_rect"] = zr
+        clip_area(name, spec, keep)
+        spec["_keep"] = keep
         by_zone[zi[spec["zone"]]] += place(spec, name, c, taken)
     if sum(len(z) for z in by_zone) > 512:
         die(f"{name}: more than 512 Pokémon (the runtime's member bitmap)")
@@ -505,7 +559,7 @@ def header(maps):
         L.append(f"static const u8 sPangeaWaypoints_{sym}[][2] = {{")
         L.append("    " + (", ".join(f"{{{x}, {y}}}" for x, y in waypoints) or "{0, 0}") + ",")
         L.append("};")
-        # 2.2-31: members that may be the biome's shiny of the day. A shiny object
+        # 2.2-37: members that may be the biome's shiny of the day. A shiny object
         # loads its own sprite sheet, so only a member whose species nothing else
         # on its spot shows at the same hours (same area; a day-only and a
         # night-only member never meet) can be one without costing tiles.

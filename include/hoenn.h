@@ -81,19 +81,19 @@ void HoennPangeaStreamOnMapLoad(void); // 2.2-07, src/hoenn_pangea_stream.c
 void HoennPangeaStreamUpdate(void);
 bool32 HoennInPangea(void);             // 2.2-01: the current map is a Pangea biome map
 u16 HoennPangeaVisitedCount(void);      // 2.2-01: specialvar, biomes visited (THE HEART counts too)
-s32 HoennPangeaForcedHour(void);        // 2.2-32: the hour CELEBI's flip shows in PANGEA, or -1
-void HoennPangeaTimeOnMapLoad(void);    // 2.2-32: leaving PANGEA clears the flip
-bool32 HoennPangeaIsTimeCelebi(u16 graphicsId); // 2.2-32: THE HEART's CELEBI
+s32 HoennPangeaForcedHour(void);        // 2.2-38: the hour CELEBI's flip shows in PANGEA, or -1
+void HoennPangeaTimeOnMapLoad(void);    // 2.2-38: leaving PANGEA clears the flip
+bool32 HoennPangeaIsTimeCelebi(u16 graphicsId); // 2.2-38: THE HEART's CELEBI
 u16 Hoenn22LaneADueCall(void);          // src/hoenn_pangea_lane_a.c (2.2-01)
 u16 Hoenn22LaneBDueCall(void);          // src/hoenn_pangea_lane_b.c (2.2-01)
 u16 HoennPangeaHeartGate(void);          // src/hoenn_pangea_lane_a.c (2.2-22): specialvar, the heart's gate is open; STR_VAR_1 = biomes visited
 // 2.2-11, src/hoenn_pangea_lane_a.c: the unlock (bit n = HOENN_PANGEA_COND_n) and the journal's PANGEA tab
 #define HOENN_PANGEA_ROW_COND  0xE0 // journal row ids of the PANGEA tab: the five conditions,
 #define HOENN_PANGEA_ROW_BIOME 0xE8 // then the twelve biomes (entry ids stay below 0xE0)
-#define HOENN_PANGEA_ROW_NIGHT 0xF4 // 2.2-31, TODAY rows: Pangea by night,
+#define HOENN_PANGEA_ROW_NIGHT 0xF4 // 2.2-37, TODAY rows: Pangea by night,
 #define HOENN_PANGEA_ROW_SHINY 0xF5 // and where today's shiny is
-u32 HoennPangeaJournalTodayRows(u8 *rows);   // 2.2-31: TODAY's Pangea rows
-s32 HoennPangeaShinyBiomeToday(void);        // 2.2-31, src/hoenn_pangea_stream.c: a visited biome with a shiny out today, or -1
+u32 HoennPangeaJournalTodayRows(u8 *rows);   // 2.2-37: TODAY's Pangea rows
+s32 HoennPangeaShinyBiomeToday(void);        // 2.2-37, src/hoenn_pangea_stream.c: a visited biome with a shiny out today, or -1
 u32 HoennPangeaUnlockMask(void);
 u16 HoennPangeaUnlockState(void);          // specialvar: conditions met (5 = open)
 void HoennPangeaDebugUnlock(void);         // special (debug menu)

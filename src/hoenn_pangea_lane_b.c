@@ -11,7 +11,7 @@
 //   the order they should ring; IDs come from lane B's 2.2 range in
 //   constants/hoenn_phone.h. A call by Brendan or May checks FLAG_HOENN_BM_PHONE
 //   itself (2.1-15's note).
-// - 2.2-32, CELEBI's day and night: THE HEART's CELEBI (the vignette CELEBI in
+// - 2.2-38, CELEBI's day and night: THE HEART's CELEBI (the vignette CELEBI in
 //   data/hoenn/pangea/vignettes/heart.json, out day and night) flips PANGEA
 //   between day and night when you ask it. VAR_HOENN_PANGEA_TIME holds the
 //   flip; HoennPangeaForcedHour, called from UpdateTimeOfDay (src/overworld.c,
@@ -40,7 +40,7 @@ u16 Hoenn22LaneBDueCall(void)
     return HOENN_CALL_NONE; // the end of the chain
 }
 
-// ---------------------------------------------------------------- 2.2-32
+// ---------------------------------------------------------------- 2.2-38
 
 #define FORCED_DAY_HOUR   13 // the middle of HnS's day (10 AM to 6 PM)
 #define FORCED_NIGHT_HOUR 22 // the middle of its night (7 PM to 6 AM)
@@ -62,8 +62,12 @@ void HoennPangeaTimeOnMapLoad(void)
 {
     if (!HoennInPangea())
     {
+        if (VarGet(VAR_HOENN_PANGEA_TIME) == HOENN_PANGEA_TIME_REAL)
+            return;
         VarSet(VAR_HOENN_PANGEA_TIME, HOENN_PANGEA_TIME_REAL);
-        return;
+        // Review fix: recompute the time now, or the first map outside keeps
+        // PANGEA's flipped FLAG_DAY/NIGHT_POKEMON and tint for its objects
+        // (gTimeOfDay was only updated later, after they had spawned).
     }
     UpdateTimeOfDay();
 }

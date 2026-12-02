@@ -206,7 +206,7 @@ u32 HoennPangeaJournalRows(u8 *rows)
     return n;
 }
 
-// 2.2-31: the rows TODAY adds once you've been to PANGEA: the night groups,
+// 2.2-37: the rows TODAY adds once you've been to PANGEA: the night groups,
 // and the biome with a shiny out today (if you've been there).
 u32 HoennPangeaJournalTodayRows(u8 *rows)
 {
@@ -222,7 +222,7 @@ u32 HoennPangeaJournalTodayRows(u8 *rows)
 bool32 HoennPangeaJournalRowDone(u32 row)
 {
     if (row >= HOENN_PANGEA_ROW_NIGHT)
-        return FALSE; // TODAY's rows (2.2-31) have no tick
+        return FALSE; // TODAY's rows (2.2-37) have no tick
     if (row >= HOENN_PANGEA_ROW_BIOME)
         return FlagGet(FLAG_HOENN_PANGEA_VISITED_FIRST + row - HOENN_PANGEA_ROW_BIOME);
     return CondMet(row - HOENN_PANGEA_ROW_COND);

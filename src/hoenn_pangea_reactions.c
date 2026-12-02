@@ -22,7 +22,7 @@
 // only if it's free (not dozing, underground, riding, or mid-step). Everything
 // else waits: 2.2-08's behaviour pass skips while your controls are locked.
 //
-// The stare (2.2-31). Between reactions, while you stand still with a
+// The stare (2.2-37). Between reactions, while you stand still with a
 // legendary or mythical member within STARE_DISTANCE that's out, your follower
 // keeps facing it: it turns as the legend moves, and lets go when you walk on.
 //
@@ -50,7 +50,7 @@
 #if IS_HNS
 
 #define REACT_DISTANCE 3
-#define STARE_DISTANCE 7 // 2.2-31: about a screen's half-width
+#define STARE_DISTANCE 7 // 2.2-37: about a screen's half-width
 #define MAX_VIGNETTES  64 // per map; the generator's maps have far fewer
 
 enum
@@ -315,7 +315,7 @@ void HoennPangeaReactionsUpdate(const struct HoennPangeaStreamMap *map)
         if (obj == NULL || obj->invisible)
             continue;
         d = HoennPangeaDistance(obj, px, py);
-        // 2.2-31: the nearest legend in sight, reacted to or not.
+        // 2.2-37: the nearest legend in sight, reacted to or not.
         if (d < stareD && IsLegend(map->members[id - 1].graphicsId & OBJ_EVENT_MON_SPECIES_MASK))
         {
             stareD = d;
@@ -334,7 +334,7 @@ void HoennPangeaReactionsUpdate(const struct HoennPangeaStreamMap *map)
     }
     if (best == NULL)
     {
-        // 2.2-31: nothing new to react to; keep an eye on the legend.
+        // 2.2-37: nothing new to react to; keep an eye on the legend.
         if (stare != NULL)
         {
             u32 dir = HoennPangeaDirectionToward(follower, stare->currentCoords.x - MAP_OFFSET, stare->currentCoords.y - MAP_OFFSET);

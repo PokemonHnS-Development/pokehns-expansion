@@ -869,6 +869,6 @@ gSpecials::
 	@ (end of 2.2 lane A's specials)
 
 	@ Hoenn & Seek 2.2, builder lane B: lane B's 2.2 specials go here
-	def_special HoennPangeaIsNight @ 2.2-32
-	def_special HoennPangeaFlipTime @ 2.2-32
+	def_special HoennPangeaIsNight @ 2.2-38
+	def_special HoennPangeaFlipTime @ 2.2-38
 	@ (end of 2.2 lane B's specials)

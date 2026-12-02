@@ -1,4 +1,4 @@
-"""2.2-31 emulator test: each biome's shiny of the day.
+"""2.2-37 emulator test: each biome's shiny of the day.
 
     cd ~/emu && python3 <repo>/tools/hoenn/emu/pangea_extras_test/shiny_test.py OUT_DIR [DAYS]
 

@@ -33,17 +33,20 @@ SLOTS = len(__import__("json").load(open(ROOT + "/data/maps/Pangea_Test_hoenn/ma
 BEH = ["ENGINE", "GRAZE", "FOLLOW", "PATROL", "SWIM_LAPS", "FLY", "CHASE"]
 
 H = open(ROOT + "/src/data/hoenn_pangea_vignettes.h").read()
+# The header holds every streamed map: read only the test map's tables.
+def _table(kind):
+    return H.split(f"sPangea{kind}_Pangea_Test[]")[1].split("};")[0]
 members = []
 for m in re.finditer(r"\{OBJ_EVENT_GFX_MON_BASE \+ (SPECIES_\w+), (\d+), (\d+), \d+, \w+, (\d+), "
-                     r"HOENN_PANGEA_BEH_(\w+), \w+, (\d+), (\w+), (\d+), (\d+)\}", H):
+                     r"HOENN_PANGEA_BEH_(\w+), \w+, (\d+), (\w+), (\d+), (\d+)\}", _table("Members")):
     sp, x, y, rng, beh, vig, partner, plen, path = m.groups()
     members.append(dict(species=sp[8:], x=int(x), y=int(y), range=int(rng), beh=beh, vig=int(vig),
                         partner=None if partner == "HOENN_PANGEA_NO_PARTNER" else int(partner),
                         plen=int(plen), path=int(path)))
 vigs = []
-for m in re.finditer(r"\{(\d+), (\d+), (\d+), (\d+), (\d+), (\d+)(?:, \w+)?\}, // (\w+)", H.split("sPangeaVignettes_")[1]):
+for m in re.finditer(r"\{(\d+), (\d+), (\d+), (\d+), (\d+), (\d+)(?:, \w+)?\}, // (\w+)", _table("Vignettes")):
     vigs.append(dict(area=tuple(int(v) for v in m.groups()[:4]), first=int(m.group(5)), count=int(m.group(6)), key=m.group(7)))
-wp_text = H.split("sPangeaWaypoints_")[1].split("};")[0]
+wp_text = _table("Waypoints")
 waypoints = [(int(a), int(b)) for a, b in re.findall(r"\{(\d+), (\d+)\}", wp_text)]
 
 SCENES = [  # label, hour, vignettes to watch

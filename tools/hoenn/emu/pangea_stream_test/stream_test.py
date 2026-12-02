@@ -27,6 +27,11 @@ SLOTS = len(__import__("json").load(open(ROOT + "/data/maps/Pangea_Test_hoenn/ma
 
 # Members and zones, from the generated header.
 H = open(ROOT + "/src/data/hoenn_pangea_vignettes.h").read()
+# The header holds every streamed map (each biome since 2.2-12 on): keep only
+# the test map's members and zones, or the indices are off.
+def _table(kind):
+    return re.search(r"s%s_Pangea_Test\[\][^{]*\{(.*?)\n\};" % kind, H, re.S).group(1)
+H = _table("PangeaMembers") + "\n" + _table("PangeaZones")
 members = [(m.group(1), int(m.group(2)), int(m.group(3)), m.group(5), m.group(4)) for m in
            re.finditer(r"\{OBJ_EVENT_GFX_MON_BASE \+ (SPECIES_\w+), (\d+), (\d+), \d+, \w+, \d+, (\w+), (\w+),", H)]
 zones = [tuple(int(v) for v in m.groups()[:6]) + (int(m.group(7), 16),) for m in

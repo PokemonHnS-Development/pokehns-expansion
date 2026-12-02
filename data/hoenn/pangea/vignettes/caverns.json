@@ -517,16 +517,16 @@
     },
     {
       "key": "WHISMUR_WYNAUT_LOUDRED",
-      "zone": "Z31",
+      "zone": "Z21",
       "time": "day",
       "anchor": [
-        60,
+        57,
         28
       ],
       "area": [
-        58,
+        55,
         25,
-        62,
+        59,
         31
       ],
       "members": [
@@ -548,16 +548,16 @@
     },
     {
       "key": "WHISMUR_WYNAUT_WOBBUFFET",
-      "zone": "Z31",
+      "zone": "Z21",
       "time": "day",
       "anchor": [
-        58,
+        55,
         29
       ],
       "area": [
-        58,
+        55,
         25,
-        62,
+        59,
         31
       ],
       "members": [
@@ -580,16 +580,16 @@
     },
     {
       "key": "DUNSPARCE_SABLEYE_MAWILE_DUNSPARCE",
-      "zone": "Z31",
+      "zone": "Z21",
       "time": "night",
       "anchor": [
-        60,
+        57,
         28
       ],
       "area": [
-        58,
+        55,
         25,
-        62,
+        59,
         31
       ],
       "members": [
@@ -603,16 +603,16 @@
     },
     {
       "key": "DUNSPARCE_SABLEYE_MAWILE_SABLEYE",
-      "zone": "Z31",
+      "zone": "Z21",
       "time": "night",
       "anchor": [
-        58,
+        55,
         29
       ],
       "area": [
-        58,
+        55,
         25,
-        62,
+        59,
         31
       ],
       "members": [
@@ -626,16 +626,16 @@
     },
     {
       "key": "DUNSPARCE_SABLEYE_MAWILE_MAWILE",
-      "zone": "Z31",
+      "zone": "Z21",
       "time": "night",
       "anchor": [
-        62,
+        59,
         29
       ],
       "area": [
-        58,
+        55,
         25,
-        62,
+        59,
         31
       ],
       "members": [

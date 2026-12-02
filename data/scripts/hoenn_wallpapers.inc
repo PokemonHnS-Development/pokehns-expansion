@@ -1,6 +1,6 @@
 @ ==== 2.1-33: box wallpapers ====
 @ The scene that unlocks an AWARDS wallpaper (a fan-favorite chain's last step,
-@ a friend's battle; 2.2-31: the heart's gate, for PANGEA) calls this; it names each newly unlocked one once.
+@ a friend's battle; 2.2-37: the heart's gate, for PANGEA) calls this; it names each newly unlocked one once.
 @ The rules are in src/hoenn_wallpapers.c.
 
 HoennSeek_EventScript_WallpaperNews::

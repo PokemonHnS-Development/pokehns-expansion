@@ -1,4 +1,4 @@
-"""2.2-31 emulator test: the TODAY rows and the PANGEA wallpaper (screenshots).
+"""2.2-37 emulator test: the TODAY rows and the PANGEA wallpaper (screenshots).
 
     cd ~/emu && python3 <repo>/tools/hoenn/emu/pangea_extras_test/journal_wallpaper_test.py OUT_DIR DAY
 
