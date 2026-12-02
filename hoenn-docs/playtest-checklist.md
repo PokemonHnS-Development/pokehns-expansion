@@ -913,5 +913,9 @@ Lane B's `## 2.0 part NN` sections go below this line, at the end of the file.
 - [ ] 2.2-37 extras: open the heart's gate and check the wallpaper news, then put PANGEA on a box (PC, HOENN set). In PANGEA, stand still near a legend (ARTICUNO, ZAPDOS, ENTEI, MEW...) and watch your follower turn to keep facing it as it moves. On a day the journal's TODAY page shows "A shiny in PANGEA", find the shiny in that biome (it's one of a kind on its spot) and check its colours and that nothing else on screen goes missing. "PANGEA by night" is on TODAY once you've been to THE EDGE.
 - [ ] 2.2-38 CELEBI's day and night: on THE HEART's island, talk to CELEBI by the spring and say YES. Check the screen turns to night (or day) after the white flash, the other groups come out (MEW's spot shows JIRACHI at night), and talking again brings the clock's time back. Save and Continue while flipped (it should stay flipped), then leave PANGEA and check Ilex and Johto show the real time.
 
+### 2.2 sweep and pre-pass (2.2-31, 32)
+- [ ] Follow Brock's route in `2.2-prepass.md` (2.2-32b) on a real save. Claude's run covered the unlock with the real conditions, every join walked, the gate, the finale, the credits, the wake-up and both calls, not battles, menus or saving inside PANGEA.
+- [ ] The heart's gate with an unannounced AWARDS wallpaper (a chain or a friend win you haven't heard the news for): every new wallpaper is named, then PANGEA.
+
 ### 2.2 RYAN and DAN sprites (Nov 30)
 - RYAN in any Frontier lobby (his weekday's) and DAN at the PEWTER MUSEUM 2F use their own sprites: RYAN bald with black glasses and headphones, brown work shirt over a white T-shirt; DAN in a black cap, olive work shirt over a grey T-shirt. Standing, turning to talk and the colours were checked in the emulator (Tower and Arena lobbies, the museum). Neither walks in the game, so their walking frames were only checked on the mockup sheet.

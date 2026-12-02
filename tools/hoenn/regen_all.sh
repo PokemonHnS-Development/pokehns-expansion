@@ -92,6 +92,12 @@ python3 tools/hoenn/living_dex.py --report hoenn-docs/living-dex.md --scope-head
 echo "== gen_hoenn_pangea_groups"
 python3 tools/hoenn/gen_hoenn_pangea_groups.py
 
+# 2.2-31 (sweep): every in-scope species is in some PANGEA vignette, in its
+# group's biome, at its group's time, with a line, where you can walk up to it.
+# Stops the run if not.
+echo "== check_pangea_coverage"
+python3 tools/hoenn/check_pangea_coverage.py
+
 # Part 38: every Hoenn & Seek text fits the message box (216 px) and no box ends
 # on a one-word line. Stops the run if anything is found.
 echo "== text_audit"
