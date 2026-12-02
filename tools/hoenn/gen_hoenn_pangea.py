@@ -505,6 +505,19 @@ def header(maps):
         L.append(f"static const u8 sPangeaWaypoints_{sym}[][2] = {{")
         L.append("    " + (", ".join(f"{{{x}, {y}}}" for x, y in waypoints) or "{0, 0}") + ",")
         L.append("};")
+        # 2.2-31: members that may be the biome's shiny of the day. A shiny object
+        # loads its own sprite sheet, so only a member whose species nothing else
+        # on its spot shows at the same hours (same area; a day-only and a
+        # night-only member never meet) can be one without costing tiles.
+        def meet(a, b):
+            return a["flag"] == "0" or b["flag"] == "0" or a["flag"] == b["flag"]
+        shinies = [i for i, mem in enumerate(flat)
+                   if not any(j != i and o["species"] == mem["species"] and tuple(o["area"]) == tuple(mem["area"])
+                              and meet(o, mem) for j, o in enumerate(flat))]
+        mp["shiny_count"] = len(shinies)
+        L.append(f"static const u16 sPangeaShinies_{sym}[] = {{")
+        L.append("    " + (", ".join(str(i) for i in shinies) or "0") + ",")
+        L.append("};")
         L.append(f"static const struct HoennPangeaZone sPangeaZones_{sym}[] = {{")
         first = 0
         for zi, z in enumerate(mp["zones"]):
@@ -520,7 +533,7 @@ def header(maps):
     for mp in maps:
         sym = mp["name"].replace("_hoenn", "")
         L.append(f"    {{{mp['id']}, sPangeaZones_{sym}, sPangeaMembers_{sym}, sPangeaVignettes_{sym}, sPangeaWaypoints_{sym}, "
-                 f"ARRAY_COUNT(sPangeaZones_{sym}), {mp['first_slot']}}},")
+                 f"ARRAY_COUNT(sPangeaZones_{sym}), {mp['first_slot']}, sPangeaShinies_{sym}, {mp['shiny_count']}}},")
     L.append("};")
     return "\n".join(L) + "\n"
 

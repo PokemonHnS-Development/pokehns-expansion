@@ -246,6 +246,9 @@ static void BuildTabRows(struct Pokenav_Journal *journal)
         n = HoennPangeaJournalRows(entries);
     else
         n = HoennJournalPageEntries(sTabs[journal->tab], entries);
+    // 2.2-31: PANGEA's rows on TODAY (after the journal's own).
+    if (sTabs[journal->tab] == HOENN_JOURNAL_PAGE_TODAY && n + 2 <= HOENN_JOURNAL_ENTRIES)
+        n += HoennPangeaJournalTodayRows(entries + n);
 
     for (i = 0; i < n; i++)
         journal->rows[i].item.mon.data = entries[i];
@@ -522,6 +525,10 @@ static void PrintTabInfo(struct Pokenav_JournalGfx *gfx)
     {
         HoennBufferWeekdayName(); // STR_VAR_1 (TODAY is the calendar's day; night-only rows use the night's)
         PrintInfoLine(gfx->infoWindowId, gStringVar1, 1);
+        {
+            u8 extra[2];
+            total += HoennPangeaJournalTodayRows(extra); // 2.2-31
+        }
         ConvertIntToDecimalStringN(gStringVar2, total, STR_CONV_MODE_LEFT_ALIGN, 3);
         StringExpandPlaceholders(gStringVar4, sText_OnToday);
     }

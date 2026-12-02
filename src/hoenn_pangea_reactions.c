@@ -22,6 +22,10 @@
 // only if it's free (not dozing, underground, riding, or mid-step). Everything
 // else waits: 2.2-08's behaviour pass skips while your controls are locked.
 //
+// The stare (2.2-31). Between reactions, while you stand still with a
+// legendary or mythical member within STARE_DISTANCE that's out, your follower
+// keeps facing it: it turns as the legend moves, and lets go when you walk on.
+//
 // Hook: HoennPangeaStreamUpdate calls HoennPangeaReactionsUpdate after the
 // behaviours; HoennPangeaStreamOnMapLoad calls HoennPangeaReactionsReset.
 #include "global.h"
@@ -46,6 +50,7 @@
 #if IS_HNS
 
 #define REACT_DISTANCE 3
+#define STARE_DISTANCE 7 // 2.2-31: about a screen's half-width
 #define MAX_VIGNETTES  64 // per map; the generator's maps have far fewer
 
 enum
@@ -274,7 +279,8 @@ void HoennPangeaReactionsUpdate(const struct HoennPangeaStreamMap *map)
     struct ObjectEventTemplate *templates = gSaveBlock1Ptr->objectEventTemplates;
     struct ObjectEvent *player, *follower, *best = NULL;
     u32 slot, count = gMapHeader.events->objectEventCount, followerSpecies, bestVig = 0, bestMember = 0;
-    s32 px, py, bestD = REACT_DISTANCE + 1;
+    s32 px, py, bestD = REACT_DISTANCE + 1, stareD = STARE_DISTANCE + 1;
+    struct ObjectEvent *stare = NULL;
     u8 emotion, hops, kind;
 
     if (map == NULL || sBusy || ArePlayerFieldControlsLocked())
@@ -305,13 +311,19 @@ void HoennPangeaReactionsUpdate(const struct HoennPangeaStreamMap *map)
 
         if (id == 0)
             continue;
-        vig = map->members[id - 1].vignette;
-        if (vig >= MAX_VIGNETTES || (sReacted[vig / 8] & (1 << (vig % 8))))
-            continue;
         obj = HoennPangeaObjectOfMember(map, id - 1);
         if (obj == NULL || obj->invisible)
             continue;
         d = HoennPangeaDistance(obj, px, py);
+        // 2.2-31: the nearest legend in sight, reacted to or not.
+        if (d < stareD && IsLegend(map->members[id - 1].graphicsId & OBJ_EVENT_MON_SPECIES_MASK))
+        {
+            stareD = d;
+            stare = obj;
+        }
+        vig = map->members[id - 1].vignette;
+        if (vig >= MAX_VIGNETTES || (sReacted[vig / 8] & (1 << (vig % 8))))
+            continue;
         if (d < bestD)
         {
             bestD = d;
@@ -321,7 +333,16 @@ void HoennPangeaReactionsUpdate(const struct HoennPangeaStreamMap *map)
         }
     }
     if (best == NULL)
+    {
+        // 2.2-31: nothing new to react to; keep an eye on the legend.
+        if (stare != NULL)
+        {
+            u32 dir = HoennPangeaDirectionToward(follower, stare->currentCoords.x - MAP_OFFSET, stare->currentCoords.y - MAP_OFFSET);
+            if (follower->facingDirection != dir)
+                ObjectEventTurn(follower, dir);
+        }
         return;
+    }
     sReacted[bestVig / 8] |= 1 << (bestVig % 8);
     kind = PickReaction(followerSpecies, map->members[bestMember].graphicsId & OBJ_EVENT_MON_SPECIES_MASK, &emotion, &hops);
     gHoennPangeaLastReaction = (bestVig << 8) | kind;

@@ -23,6 +23,7 @@ Pangea_Ruins_hoenn_EventScript_HeartGateOpen::
 	setflag FLAG_HOENN_PANGEA_GATE_OPENED
 	msgbox Pangea_Ruins_hoenn_Text_HeartGateOpens, MSGBOX_DEFAULT
 	closemessage
+	call HoennSeek_EventScript_WallpaperNews @ 2.2-31: the PANGEA box wallpaper
 Pangea_Ruins_hoenn_EventScript_HeartGateEnd:
 	releaseall
 	end

@@ -12,6 +12,7 @@
 // shown once something in it is unlocked:
 //   ONIX, STARMIE, PIDGEOT  BROCK's, MISTY's and BLUE's weekend chains done
 //   GARCHOMP, SALAMENCE, MACHAMP  first win over BRIDGETTE, AIDAN, BROCK (the friends)
+//   PANGEA   (in HOENN, 2.2-31) the heart's gate in SUNKEN RUINS opened
 //   FRIENDS  WALDA's wallpaper moves here from the set list, so the set menu
 //            stays at seven rows (the most the menu window fits).
 // Every wallpaper's menu ID is MENU_FOREST + its wallpaper ID, so the storage
@@ -26,6 +27,7 @@
 #include "pokemon_storage_system.h"
 #include "string_util.h"
 #include "constants/hoenn_events_2_1.h"
+#include "constants/hoenn_events_2_2.h"
 #include "constants/hoenn_wallpapers.h"
 
 #if IS_HNS
@@ -34,6 +36,9 @@
 #include "data/hoenn_wallpapers.h"
 
 #define WALLPAPER_FRIENDS_ID 16 // Emerald's WALLPAPER_FRIENDS (src/data/wallpapers.h keeps that enum private)
+
+static const u8 sText_Awards[] = _("AWARDS");
+static const u8 sText_Hoenn[] = _("HOENN");
 
 STATIC_ASSERT(HOENN_WALLPAPER_COUNT <= 16, HoennWallpaperNewsFitsAVar);
 
@@ -55,6 +60,9 @@ bool32 HoennWallpaperUnlocked(u32 wallpaper)
         return VarGet(VAR_HOENN_FRIEND_LV_AIDAN) != 0 || FlagGet(FLAG_HOENN_HARD_BEAT_AIDAN);
     case HOENN_WALLPAPER_MACHAMP:
         return VarGet(VAR_HOENN_FRIEND_LV_BROCK) != 0 || FlagGet(FLAG_HOENN_HARD_BEAT_BROCK);
+    // 2.2-31: HOENN's fifth, once the heart's gate in SUNKEN RUINS has opened.
+    case HOENN_WALLPAPER_PANGEA:
+        return FlagGet(FLAG_HOENN_PANGEA_GATE_OPENED);
     default:
         return TRUE;
     }
@@ -85,8 +93,8 @@ bool32 HoennWallpaperSetShown(u32 set)
 }
 
 // specialvar VAR_RESULT, HoennWallpaperTakeNews: TRUE (and the wallpaper's
-// name in STR_VAR_1) for the first unlocked award not announced yet, which is
-// then marked announced.
+// name in STR_VAR_1, its set in STR_VAR_2) for the first unlocked award (or
+// PANGEA, 2.2-31) not announced yet, which is then marked announced.
 u16 HoennWallpaperTakeNews(void)
 {
     u32 i, news = VarGet(VAR_HOENN_WALLPAPER_NEWS);
@@ -100,10 +108,11 @@ u16 HoennWallpaperTakeNews(void)
             u32 k;
             for (k = 0; k < sHoennWallpaperSetSizes[HOENN_WALLPAPER_SET_AWARDS]; k++)
                 award |= (sHoennWallpaperSets[HOENN_WALLPAPER_SET_AWARDS][k] == id);
-            if (!award)
+            if (!award && id != HOENN_WALLPAPER_PANGEA)
                 continue;
             VarSet(VAR_HOENN_WALLPAPER_NEWS, news | (1 << i));
             StringCopy(gStringVar1, sHoennWallpaperNames[i]);
+            StringCopy(gStringVar2, award ? sText_Awards : sText_Hoenn);
             return TRUE;
         }
     }
