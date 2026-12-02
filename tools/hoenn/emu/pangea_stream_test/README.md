@@ -21,3 +21,6 @@ Save and continue (by hand, Nov 29: passed): from the state the walk ends in
 then a new run with `load st_flash.sav`, `wait 300`, START ×6, A, A continues on
 the test map. `check()` on that state matched (19 of 19), and walking on to the
 institute (30 of 30) and the meadow (36 of 36) streamed as before.
+
+## join_test.py (2.2 review)
+Steps onto every `PangeaJoin_*` edge trigger of every Pangea map from inside it and checks the landing map, the tile, and that land meets land and water meets water. Run from `~/emu`: `python3 join_test.py [MAP...]`; the last line is "N triggers, M bad".
