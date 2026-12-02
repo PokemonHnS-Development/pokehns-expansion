@@ -483,7 +483,7 @@ const struct TrainerClass gTrainerClasses[TRAINER_CLASS_COUNT] =
     [TRAINER_CLASS_DEVELOPER_HNS] =        { _("DEVELOPER"), 50, BALL_MASTER},
     [TRAINER_CLASS_PYRAMID_KING_HNS] =     { _("PYRAMID KING") },
     // Hoenn & Seek 2.1-12: the friend trainers (prize money only, so a generous rate)
-    [TRAINER_CLASS_EXPLORER] =             { _("EXPLORER"), 25 },
+    [TRAINER_CLASS_HYPE_BEAST] =           { _("HYPE BEAST"), 25 },
     [TRAINER_CLASS_SKYDIVER] =             { _("SKYDIVER"), 25 },
     [TRAINER_CLASS_ATHLETE] =              { _("ATHLETE"), 25 },
 };

@@ -624,8 +624,11 @@ Lane B's `## 2.0 part NN` sections go below this line, at the end of the file.
 - [ ] **Victory Road 1F:** QUINCY and KATELYNN can both spot you at once and start a 6 + 6 double (seen in the emulator). Keep it, or move one of them?
 - [ ] **Teams:** drafts by Claude (no type theme). Swap anything you'd like in `data/hoenn/trainer_parties.party`.
 
-### 2.1-12 (friend trainers: EXPLORER BRIDGETTE)
-- [ ] **Finding her:** Route 111, by the Desert Ruins, at (31,88). Is that out of the way enough, or too hidden? (Her sprite and battle pic are 2.1-01's placeholder repaints since 2.1-13.)
+### 2.1-12 (friend trainers: BRIDGETTE; a HYPE BEAST since Dec 2)
+- [ ] **Finding her:** since Brock's Dec 2 rework she's a girl from SINNOH standing in LILYCOVE at (28,7), right of the DEPT. STORE door, waiting on her friends (she was an explorer at Route 111 (31,88) by the Desert Ruins). Talk from (28,8) facing up. Does the spot work, and does she block anyone? (Her sprite and battle pic are still 2.1-01's explorer placeholder repaints; Brock is drawing her real ones.)
+- [ ] **Her new lines (Dec 2):** Brock's own text (POKéGEAR, grindmaxxing, "I'm crashing out!", the ick, touch some grass, mogged). Battle class reads HYPE BEAST. Read every box once; the defeat line is long, check it fits the battle box.
+- [ ] **Her clock line:** the first meeting says her friends "said they'd be here by" a time 20 minutes to 3 hours before the game's clock, and "It's been" the real gap since. Meet her once just after midnight to see it wrap back to the night before.
+- [ ] **STEALTH ROCK fix (Dec 2):** let her SWAMPERT set STEALTH ROCK and win anyway. The win should say "You defeated HYPE BEAST BRIDGETTE!" (before the fix it said COOLTRAINER WILTON). Worth watching in any long trainer battle with rotation animations.
 - [ ] **First meeting:** her introduction, then "How about a battle?" YES/NO; NO gets its own line. (Emulator-tested.)
 - [ ] **Name lines:** a player named AIDAN (any case) hears about her boyfriend; BRIDGET gets "that's my name!" Only at the first meeting. (Emulator-tested with AIDAN.)
 - [ ] **Levels:** her Garchomp is your progress level (85 after Wallace, 87 after Brendan & May, 90 after Red), the rest a level or two below. Is she a fair fight at each point? (Emulator-tested: Lv 54 lead on the debug save.)
