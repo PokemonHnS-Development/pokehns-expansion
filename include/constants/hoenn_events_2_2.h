@@ -39,6 +39,10 @@
 #define HOENN_22_FLAGS_SHARED_COUNT  0x40
 
 // ---- Daily and weekly flags (2.1's spare halves) ------------------------
+// Taken by 2.1.3 on `hoenn` (merged in the 2.2 review): lane A daily +0 is
+// FLAG_HOENN_DAILY_MOM_GIFT and lane A weekly +0 FLAG_HOENN_WEEKLY_MOM_BERRIES
+// (hoenn_events_2_1.h, HOENN_21_DAILY/WEEKLY_SPARE + 0). They shipped in 2.1.3
+// saves, so they keep their numbers: lane A's first free daily and weekly is +1.
 #define HOENN_22_LANE_A_DAILY        (HOENN_21_DAILY_FLAGS_START + 0x20) // 12
 #define HOENN_22_LANE_A_DAILY_COUNT  12
 #define HOENN_22_LANE_B_DAILY        (HOENN_21_DAILY_FLAGS_START + 0x2C) // 12

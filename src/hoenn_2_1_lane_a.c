@@ -288,6 +288,9 @@ static bool32 NeighborTownOut(u32 town)
         return kanto == 8 || FlagGet(FLAG_HOENN_NEIGHBOR_STAYED); // they work there afterwards
     if (FlagGet(FLAG_HOENN_NEIGHBOR_TOWN_FIRST + town))
         return FALSE;
+    // 2.1.3: Azalea's first visit has its own scenes (the well, KURT), so they wait until KURT is back home
+    if (town == HOENN_NEIGHBOR_TOWN_AZALEA && VarGet(VAR_AZALEA_TOWN_STATE) < 4)
+        return FALSE;
     if (town < ARRAY_COUNT(sNeighborTownBadgesBelow))
         return CountFlags(FLAG_BADGE01_GET, 8) < sNeighborTownBadgesBelow[town];
     return FlagGet(FLAG_SYS_GAME_CLEAR) && kanto < 8;

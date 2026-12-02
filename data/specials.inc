@@ -848,6 +848,7 @@ gSpecials::
 	def_special HoennEvMove
 	def_special HoennEvClear
 	def_special HoennTutorClear
+	def_special HoennIsBugContestDay @ 2.1.3 (hoenn_time.c)
 	@ (end of 2.1 lane A's specials)
 
 	@ Hoenn & Seek 2.1, builder lane B: lane B's 2.1 specials go here

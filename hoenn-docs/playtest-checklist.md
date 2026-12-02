@@ -852,6 +852,28 @@ Lane B's `## 2.0 part NN` sections go below this line, at the end of the file.
 - **MAVIS (Fallarbor move relearner's house):** EGG MOVE for a BIG PEARL, EVENT MOVE for 3 STAR PIECES (Raikou/Entei/Suicune, Pikachu, Rayquaza, Jirachi, Celebi, Victini...). Check the item is taken only after a move is learned (not on giving up or on a Pokémon with nothing to learn), and that Emerald's relearner beside her still works as before.
 - **MAVIS, Aidan's event moves:** every list was opened in the emulator (Nov 29): Mew, Blissey, Salamence (also IRON DEFENSE from Bagon's line), Hypno, Kangaskhan (WISH learned, three STAR PIECES taken), Lickilicky, Wailord, Mewtwo, the three birds, Lunatone, Magmortar, Electivire, Vileplume, Delcatty, Gardevoir, Bagon, Raikou, Entei, Suicune, Jirachi, Celebi, Victini. Altaria has nothing (FALSE SWIPE is learnable another way). ETHAN or LYRA's MAVIS call rang after the mediums call, with flags poked; check it rings on a real first arrival in Hoenn.
 
+## 2.1.1 — Bryan's playtest fixes
+- [ ] **Talking to Pokémon:** any Pokémon in a town, route, house or gym (followers too) plays its cry and says a line built from its name ("PIDGEY: Gey! Gey!"). Do the lines read well? Any species whose line looks odd?
+- [ ] **Movement:** pets and Pokémon that used to stand still now walk or jog in place or look around. Anything that looks wrong moving (a sleeping-looking Pokémon jogging)?
+- [ ] **Nothing in the way:** PCs, shop shelves, bookshelves, TVs and region maps can all be used (26 pets moved; Violet's Pikachu was on the PC's tile).
+- [ ] **Mr. POKéMON's house:** the Growlithe is there before and after he hands over the egg.
+- [ ] **Route 29 demo:** from the path, LYRA/ETHAN lead you into the tall grass at the bottom left before the catch; from the grass strip above, it starts where you are.
+- [ ] **Violet Gym:** Noctowl stands on the green rug, not under it.
+- [ ] **TRAINER EVs setting:** OFF says only gym leaders and other key trainers have EVs. On SCALE/HARD/EXTREM, a leader's or elite's Pokémon keeps its own EVs where they're higher than the setting's.
+
+## 2.1.2 — Playtest build: settings unlocked
+- [ ] **Changing settings mid-game:** at any PC, CHALLENGES lets every setting go both ways (randomizer on, Nuzlocke on, level cap on, PARTY LIMIT, POKéCENTER off...). After SAVE, does the game behave as set (randomized wild Pokémon on the next route, no healing at Centers)?
+- [ ] **Party limit:** with a full party, a limit lower than your party size won't take (failure sound); deposit Pokémon first.
+- [ ] **Known, not bugs:** the RARE CANDY option only matters on a new game; a Nuzlocke can't be started after beating RED at Mt. Silver; turning on the randomizer leaves the Pokémon you already have as they are.
+
+
+
+## 2.1.3 — Bryan's notes (Dec 1)
+- [ ] **Azalea:** ETHAN or LYRA no longer walk up on arrival; they're out once KURT is back from the SLOWPOKE WELL, until you beat BUGSY.
+- [ ] **Berries:** a picked tree is full again after about 3 hours (SITRUS and LUM about 12). Does that feel right?
+- [ ] **Mom:** at most one gift call a day, and berries at most once a week. Her one-time gifts (SUPER POTION ... MASTER BALL, the dolls) still come, one a day at most.
+- [ ] **Bug-Catching Contest:** only on TUESDAY, THURSDAY and SATURDAY, once each day; other days the attendant says when to come back. (Tested in the emulator: MONDAY refused, TUESDAY entered, then "Today's Contest is over".)
+
 ## 2.2 (Pangea)
 
 ### 2.2 lane A

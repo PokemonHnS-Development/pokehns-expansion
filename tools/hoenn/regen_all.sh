@@ -103,6 +103,11 @@ python3 tools/hoenn/text_audit.py
 echo "== check_screens"
 python3 tools/hoenn/check_screens.py --report hoenn-docs/screens.md
 
+# 2.1.1: no Pokémon object we placed stands where you'd use a PC, shelf, TV,
+# sign or person (Bryan found one in front of Violet's PC). Stops the run.
+echo "== check_blockers"
+python3 tools/hoenn/check_blockers.py
+
 # And the key-item pocket (2.1-04): fails when the key items a player can hold
 # come within 5 slots of the pocket's size. Rewrites hoenn-docs/key-items.md.
 echo "== key_item_audit"
