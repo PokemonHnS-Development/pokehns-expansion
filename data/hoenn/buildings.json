@@ -916,7 +916,7 @@
           "y": 9,
           "facing": "right",
           "text": [
-            "Every morning our PIKIPEK wakes the whole house, right at sunrise.",
+            "Every morning our SPEAROW wakes the whole house, right at sunrise.",
             "No need for an alarm clock on MELEMELE!"
           ],
           "hints": [
@@ -929,18 +929,18 @@
           "x": 8,
           "y": 12,
           "facing": "up",
-          "text": "ROCKRUFF and I are going to do the island challenge together when I'm older!"
+          "text": "GROWLITHE and I are going to do the island challenge together when I'm older!"
         },
         {
           "type": "mon",
-          "species": "ROCKRUFF",
+          "species": "GROWLITHE",
           "x": 4,
           "y": 12,
           "facing": "wander"
         },
         {
           "type": "mon",
-          "species": "PIKIPEK",
+          "species": "SPEAROW",
           "x": 12,
           "y": 12,
           "facing": "look"
