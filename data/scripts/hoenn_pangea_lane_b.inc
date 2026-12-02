@@ -11,7 +11,7 @@ HoennSeek_EventScript_PhoneEvent22LaneB::
 	releaseall @ no call matched: the end of the chain
 	end
 
-@ ---------------------------------------------------------------- 2.2-32 CELEBI's day and night
+@ ---------------------------------------------------------------- 2.2-38 CELEBI's day and night
 
 @ THE HEART's CELEBI (a streamed member, the vignette CELEBI in
 @ data/hoenn/pangea/vignettes/heart.json; HoennSeek_EventScript_PangeaSlot

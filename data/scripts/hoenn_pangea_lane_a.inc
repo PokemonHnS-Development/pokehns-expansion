@@ -23,7 +23,7 @@ HoennSeek_EventScript_PhoneEvent22LaneA::
 HoennSeek_EventScript_PangeaSlot::
 	lock
 	callnative HoennSeek_PangeaTalk
-	goto_if_eq VAR_0x8005, TRUE, HoennSeek_EventScript_PangeaTimeCelebi @ 2.2-32 (hoenn_pangea_lane_b.inc)
+	goto_if_eq VAR_0x8005, TRUE, HoennSeek_EventScript_PangeaTimeCelebi @ 2.2-38 (hoenn_pangea_lane_b.inc)
 	goto_if_eq VAR_0x8004, FALSE, HoennSeek_EventScript_PangeaSlotLine
 	special HoennOWMonCry
 	waitmoncry

@@ -1,4 +1,4 @@
-"""2.2-31 emulator test: your follower keeps its eyes on a nearby legend.
+"""2.2-37 emulator test: your follower keeps its eyes on a nearby legend.
 
     cd ~/emu && python3 <repo>/tools/hoenn/emu/pangea_extras_test/stare_test.py OUT_DIR
 

@@ -1,4 +1,4 @@
-"""2.2-32 emulator test: THE HEART's CELEBI flips PANGEA between day and night.
+"""2.2-38 emulator test: THE HEART's CELEBI flips PANGEA between day and night.
 
     cd ~/emu && python3 <repo>/tools/hoenn/emu/pangea_extras_test/celebi_time_test.py OUT_DIR
 

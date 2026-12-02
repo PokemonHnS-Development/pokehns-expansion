@@ -1758,7 +1758,7 @@ void UpdateTimeOfDay(void)
     hours = sHoursOverride ? sHoursOverride : gLocalTime.hours;
     minutes = sHoursOverride ? 0 : gLocalTime.minutes;
 #if IS_HNS
-    if (!sHoursOverride && HoennPangeaForcedHour() >= 0) // Hoenn & Seek 2.2-32: CELEBI's day and night in PANGEA
+    if (!sHoursOverride && HoennPangeaForcedHour() >= 0) // Hoenn & Seek 2.2-38: CELEBI's day and night in PANGEA
     {
         hours = HoennPangeaForcedHour();
         minutes = 0;

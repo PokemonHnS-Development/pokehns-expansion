@@ -121,7 +121,7 @@ static void EmptySlot(struct ObjectEventTemplate *t)
     t->filler = 0;
 }
 
-// 2.2-31: the biome's shiny of the day, or -1. One day in SHINY_DAYS a biome
+// 2.2-37: the biome's shiny of the day, or -1. One day in SHINY_DAYS a biome
 // has one, a member picked from the generator's list (members alone in their
 // species on their spot, so the shiny's own sprite sheet replaces the normal
 // one instead of adding to it). It follows the game's day count, so it stays
@@ -179,7 +179,7 @@ static void Stream(const struct HoennPangeaStreamMap *map, u32 zone, bool32 spaw
     u32 want = (1u << zone) | map->zones[zone].neighbours;
     u32 slotCount = gMapHeader.events->objectEventCount;
     u32 i, z, next = map->firstSlot;
-    s32 shiny = -2; // not looked up yet (2.2-31)
+    s32 shiny = -2; // not looked up yet (2.2-37)
 
     // 1. Let go of members that aren't wanted; note the ones that stay.
     for (i = map->firstSlot; i < slotCount; i++)
@@ -241,7 +241,7 @@ static void Update(bool32 spawned)
     Stream(map, zone, spawned);
 }
 
-// 2.2-31: a biome you've visited with a shiny out today (the first, in the
+// 2.2-37: a biome you've visited with a shiny out today (the first, in the
 // stream table's order), or -1. For the journal's TODAY page.
 s32 HoennPangeaShinyBiomeToday(void)
 {

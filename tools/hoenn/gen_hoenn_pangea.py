@@ -505,7 +505,7 @@ def header(maps):
         L.append(f"static const u8 sPangeaWaypoints_{sym}[][2] = {{")
         L.append("    " + (", ".join(f"{{{x}, {y}}}" for x, y in waypoints) or "{0, 0}") + ",")
         L.append("};")
-        # 2.2-31: members that may be the biome's shiny of the day. A shiny object
+        # 2.2-37: members that may be the biome's shiny of the day. A shiny object
         # loads its own sprite sheet, so only a member whose species nothing else
         # on its spot shows at the same hours (same area; a day-only and a
         # night-only member never meet) can be one without costing tiles.
