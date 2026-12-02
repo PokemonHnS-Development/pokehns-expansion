@@ -253,6 +253,7 @@ Phase G sizes (38 on, one part at a time; measured on `hoenn` with every lane pa
 | 2.2-38 (CELEBI's day and night: THE HEART's CELEBI flips PANGEA between day and night; on top of 2.2-37: +592 B release, +624 B debug; EWRAM 255,392 B, unchanged) | 32,951,316 / 588 KB | 33,096,404 / 447 KB |
 | 2.2 review (reviewer: CELEBI's flip ends on the first map outside, Pokémon kept off every join and landing tile, 3 spots moved; on `hoenn-2.2` with every 2.2 part merged: no size change, the fixes only move data; EWRAM 255,392 B) | 32,951,316 / 588 KB | 33,096,404 / 447 KB |
 | `hoenn` merged in (2.1.1–2.1.3: talking Pokémon, playtest switches, Bryan's Dec 1 notes; reviewer, Dec 2): +2,320 B release, +2,320 B debug; EWRAM 255,456 B release / 255,488 B debug (97.45 %) | 32,953,636 / 586 KB | 33,098,724 / 445 KB |
+| RYAN and DAN's sprites (#188) and RYAN's last two rants (#201), merged by the reviewer (Dec 2; RYAN/DAN take object graphics 552–553 after CLAUDE's 551): +8,080 B release, +8,096 B debug; EWRAM 255,456 B (97.45 %, unchanged) | 32,961,716 / 578 KB | 33,106,820 / 437 KB |
 
 **2.2 rows (on `hoenn` after 2.1 shipped; Pangea lanes keep their own tables):**
 
