@@ -252,6 +252,7 @@ Phase G sizes (38 on, one part at a time; measured on `hoenn` with every lane pa
 | 2.2-37 (extras: PANGEA box wallpaper, a shiny of the day per biome, the follower's stare at legends, two TODAY rows; on top of 2.2-28: +3,152 B release, +2,992 B debug; EWRAM 255,392 B, +8 B, alignment) | 32,950,724 / 589 KB | 33,095,780 / 447 KB |
 | 2.2-38 (CELEBI's day and night: THE HEART's CELEBI flips PANGEA between day and night; on top of 2.2-37: +592 B release, +624 B debug; EWRAM 255,392 B, unchanged) | 32,951,316 / 588 KB | 33,096,404 / 447 KB |
 | 2.2 review (reviewer: CELEBI's flip ends on the first map outside, Pokémon kept off every join and landing tile, 3 spots moved; on `hoenn-2.2` with every 2.2 part merged: no size change, the fixes only move data; EWRAM 255,392 B) | 32,951,316 / 588 KB | 33,096,404 / 447 KB |
+| `hoenn` merged in (2.1.1–2.1.3: talking Pokémon, playtest switches, Bryan's Dec 1 notes; reviewer, Dec 2): +2,320 B release, +2,320 B debug; EWRAM 255,456 B release / 255,488 B debug (97.45 %) | 32,953,636 / 586 KB | 33,098,724 / 445 KB |
 
 ¹ Release got 12.5 KB *smaller*: flag/var lookups now go through `HoennGetFlagPointer`/`HoennGetVarPointer`, so LTO stops inlining `GetVarPointer` into ~100 callers (`ScrCmd_createmon` alone −1.6 KB). Same behavior. Measured against a fresh 1.0 release build, which matched the 20a row byte for byte.
 
