@@ -625,8 +625,8 @@ Lane B's `## 2.0 part NN` sections go below this line, at the end of the file.
 - [ ] **Teams:** drafts by Claude (no type theme). Swap anything you'd like in `data/hoenn/trainer_parties.party`.
 
 ### 2.1-12 (friend trainers: BRIDGETTE; a HYPE BEAST since Dec 2)
-- [ ] **Finding her:** since Brock's Dec 2 rework she's a hype beast in Lilycove City at (28,7), right of the DEPT. STORE door, first in line for a drop (she was an explorer at Route 111 (31,88) by the Desert Ruins). Talk from (28,8) facing up. Does the spot work, and does she block anyone? (Her sprite and battle pic are still 2.1-01's explorer placeholder repaints; Brock is drawing her real ones.)
-- [ ] **Her new lines (Dec 2):** Brock's wording kept, explorer bits swapped (camping for a SWAMPERT collab sneaker, "the drop needs me", "posting this on my story"). Battle class reads HYPE BEAST. Read every box once.
+- [ ] **Finding her:** since Brock's Dec 2 rework she's a regular LILYCOVE girl at (28,7), right of the DEPT. STORE door, waiting on her friends (she was an explorer at Route 111 (31,88) by the Desert Ruins). Talk from (28,8) facing up. Does the spot work, and does she block anyone? (Her sprite and battle pic are still 2.1-01's explorer placeholder repaints; Brock is drawing her real ones.)
+- [ ] **Her new lines (Dec 2):** Brock's wording kept, explorer bits swapped (friends two hours late, homework, phone on two percent, "I'm posting this"). Battle class reads HYPE BEAST. Read every box once.
 - [ ] **STEALTH ROCK fix (Dec 2):** let her SWAMPERT set STEALTH ROCK and win anyway. The win should say "You defeated HYPE BEAST BRIDGETTE!" (before the fix it said COOLTRAINER WILTON). Worth watching in any long trainer battle with rotation animations.
 - [ ] **First meeting:** her introduction, then "How about a battle?" YES/NO; NO gets its own line. (Emulator-tested.)
 - [ ] **Name lines:** a player named AIDAN (any case) hears about her boyfriend; BRIDGET gets "that's my name!" Only at the first meeting. (Emulator-tested with AIDAN.)

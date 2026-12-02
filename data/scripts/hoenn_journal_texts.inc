@@ -1007,16 +1007,16 @@ HoennSeek_Text_JournalRyanRunsFoundText::
 	.string "RYAN only speaks Mandarin. He\nalways asks if he can say one\lthing, then says a lot more:\llocking in, coffee, PIZZA, bikes,\ljokes, divorce, showers...$"
 
 HoennSeek_Text_JournalFriendBridgetteHint::
-	.string "A hype beast?$"
+	.string "Just hanging out?$"
 
 HoennSeek_Text_JournalFriendBridgetteTitle::
-	.string "BRIDGETTE in line$"
+	.string "BRIDGETTE$"
 
 HoennSeek_Text_JournalFriendBridgetteRumor::
-	.string "A hype beast from LILYCOVE camps\noutside the DEPT. STORE for every\ldrop. She battles anyone who\lfinds her.$"
+	.string "A girl from LILYCOVE hangs out by\nthe DEPT. STORE, waiting on\lfriends who are always late. She\lbattles anyone who stops to talk.$"
 
 HoennSeek_Text_JournalFriendBridgetteFoundText::
-	.string "BRIDGETTE, the hype beast outside\nthe LILYCOVE DEPT. STORE. One\lbattle a day, if you're up for it.$"
+	.string "BRIDGETTE, hanging out by the\nLILYCOVE DEPT. STORE. One battle a\lday, if you're up for it.$"
 
 HoennSeek_Text_JournalFriendBridgetteWhen::
 	.string "Once a day, outside the LILYCOVE\nDEPT. STORE.$"
