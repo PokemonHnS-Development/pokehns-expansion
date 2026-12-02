@@ -14,8 +14,7 @@ HoennSeek_EventScript_PhoneEvent21LaneB::
 	case HOENN_CALL_MISTY_CHAIN, HoennSeek_EventScript_CallMistyChain @ 2.1-22
 	case HOENN_CALL_BLUE_CHAIN, HoennSeek_EventScript_CallBlueChain @ 2.1-23
 	case HOENN_CALL_RYAN, HoennSeek_EventScript_CallRyan @ 2.1-30
-	releaseall @ no call matched: the end of the chain
-	end
+	goto HoennSeek_EventScript_PhoneEvent22LaneA @ 2.2's calls (hoenn_pangea_lane_a.inc)
 
 @ ---------------------------------------------------------------- 2.1-34: Teleport to your secret base
 @ Design: src/hoenn_2_1_lane_b.c. Teleport from the party menu runs this once

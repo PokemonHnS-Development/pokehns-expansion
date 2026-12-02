@@ -615,7 +615,212 @@
     {"_": "potted plants: tops", "cells": [[1, 3], [8, 3]], "from": [10, 7]},
     {"_": "potted plants: bottoms", "cells": [[1, 4], [8, 4]], "from": [10, 8]}
    ]
+  },
+  "Pangea_Edge_hoenn": {
+   "_": "2.2-12: THE EDGE, Pangea's meadow where CELEBI lands. The whole map is the 2.2-05 mockup (data/hoenn/pangea/mockups/edge.json, painted from Route 43, Route 42 and the Lake of Rage by tools/hoenn/gen_pangea_mockups.py); ops hand-finish it.",
+   "source": "LAYOUT_ROUTE43_HNS",
+   "layout": "LAYOUT_PANGEA_EDGE_HOENN",
+   "base": "data/hoenn/pangea/mockups/edge.bin",
+   "border": "source",
+   "ops": []
+  },
+  "Pangea_Highlands_hoenn": {
+   "_": "2.2-14: HIGHLANDS, the mountain at the centre of Pangea's ring. The base is the 2.2-05 mockup (highlands.json, painted from Routes 114 and 115; the valley north and the west and east passes were cut down to the meadow in 2.2-14). The terraces stay out of reach (sky ledges for the vignettes).",
+   "source": "LAYOUT_ROUTE114",
+   "layout": "LAYOUT_PANGEA_HIGHLANDS_HOENN",
+   "base": "data/hoenn/pangea/mockups/highlands.bin",
+   "border": {"_": "plain mountain rock (Route 114's border is trees)", "blocks": ["0x641", "0x641", "0x641", "0x641"]},
+   "ops": [
+    {"_": "the north valley's east wall: a west-facing cliff edge (the painter left the terrace top flat against the grass; cells redone when 2.2-25 grew the map to 96x74)", "at": [48, 0, 1, 12], "from": [33, 32], "tile": [1, 1]},
+    {"_": "the west pass's north side: a south cliff face over the grass", "at": [0, 29, 6, 1], "src": "LAYOUT_ROUTE115", "from": [20, 41], "tile": [1, 1]},
+    {"_": "south cliff faces where the painter put a row of corner pieces (teeth) above the grass", "at": [49, 17, 4, 1], "src": "LAYOUT_ROUTE115", "from": [20, 41], "tile": [1, 1]},
+    {"_": "... and one step lower down the terraces, and two more ledges", "cells": [[55, 19], [57, 21], [58, 21], [63, 39], [64, 39]], "src": "LAYOUT_ROUTE115", "from": [20, 41]}
+   ]
+  },
+  "Pangea_Dunes_hoenn": {
+   "_": "2.2-15: DUNE SEA, the desert east of the HIGHLANDS. The base is the 2.2-05 mockup (dunes.json, painted from Route 111's desert; a boulder moved off the north wall in 2.2-15): open sand, deep-sand drifts, loose boulders, canyon walls all round, one gap west to the HIGHLANDS. Route 111's border is plain rock already.",
+   "source": "LAYOUT_ROUTE111",
+   "layout": "LAYOUT_PANGEA_DUNES_HOENN",
+   "base": "data/hoenn/pangea/mockups/dunes.bin",
+   "border": "source",
+   "ops": []
+  },
+  "Pangea_Ember_hoenn": {
+   "_": "2.2-16: EMBER PEAKS, the volcano west of the HIGHLANDS. The base is the 2.2-05 mockup (ember.json, painted from Mt. Chimney): a lava crater at the top (its south edge meets the floor flat, as Mt. Chimney's does), rock terraces and outcrops, ash trees on the lower slopes; one gap, east, to the HIGHLANDS. Mt. Chimney's border is plain rock.",
+   "source": "LAYOUT_MT_CHIMNEY",
+   "layout": "LAYOUT_PANGEA_EMBER_HOENN",
+   "base": "data/hoenn/pangea/mockups/ember.bin",
+   "border": "source",
+   "ops": []
+  },
+  "Pangea_Frost_hoenn": {
+   "_": "2.2-17: FROSTREACH, the snowfield north of the HIGHLANDS. The base is the 2.2-05 mockup (frost.json, painted from Route 50): snow-laden pines all round, a frozen lake in the north-west, a packed-snow path winding south, snowy tall grass; one gap, south, to the HIGHLANDS. Route 50's border is a pine.",
+   "source": "LAYOUT_ROUTE50_HNS",
+   "layout": "LAYOUT_PANGEA_FROST_HOENN",
+   "base": "data/hoenn/pangea/mockups/frost.bin",
+   "border": "source",
+   "ops": []
+  },
+  "Pangea_Forest_hoenn": {
+   "_": "2.2-13: OLD FOREST, Pangea's canopy north of THE EDGE. The base is the 2.2-05 mockup (forest.json, painted from Ilex Forest); the ops fix what the painter got wrong.",
+   "source": "LAYOUT_ILEX_FOREST_HNS",
+   "layout": "LAYOUT_PANGEA_FOREST_HOENN",
+   "base": "data/hoenn/pangea/mockups/forest.bin",
+   "border": {"_": "tree middles side by side: an unbroken canopy (Ilex's own border is rock)", "blocks": ["0x691", "0x691", "0x699", "0x699"]},
+   "ops": [
+    {"_": "ponds' top-right corners (cells redone when 2.2-24 grew the map to 96x74)", "cells": [[29, 12], [68, 52]], "from": [34, 17]},
+    {"_": "ponds' left banks on their last water row", "cells": [[18, 17], [57, 55]], "from": [26, 18]},
+    {"_": "a stray south-bank tile right of the bottom pond", "cells": [[69, 54]], "from": [26, 16]},
+    {"_": "a rock in each pond, as Ilex's ponds have: top", "cells": [[22, 13], [64, 53]], "from": [28, 19]},
+    {"_": "... and bottom", "cells": [[22, 14], [64, 54]], "from": [28, 20]},
+    {"_": "a tree whose bottom-left was a trunk piece", "cells": [[27, 33]], "from": [35, 19]}
+   ]
+  },
+  "Pangea_Riverlands_hoenn": {
+   "_": "2.2-18: RIVERLANDS, Pangea's jungle river east of THE EDGE. The base is the 2.2-05 mockup (riverlands.json, painted from Route 119); the ops hand-finish it.",
+   "source": "LAYOUT_ROUTE119",
+   "layout": "LAYOUT_PANGEA_RIVERLANDS_HOENN",
+   "base": "data/hoenn/pangea/mockups/riverlands.bin",
+   "border": "source",
+   "ops": [
+    {"_": "the sand path ends on a small beach into the river (Route 119's beach pieces), not a chipped notch (redone at 96x74 in 2.2-27)", "cells": [[25, 60], [25, 61], [25, 62], [25, 63]], "from": [14, 104]},
+    {"cells": [[24, 64]], "from": [10, 106]},
+    {"cells": [[25, 64]], "from": [14, 106]}
+   ],
+   "elevations": [{"_": "the painter took Route 119's elevation-4 grass (by its bridges) for some meadow cells, and the bluff's top; all of it is ground level here", "from": 4, "to": 3}],
+   "clear_collision": [[44, 9]]
+  },
+  "Pangea_Shore_hoenn": {
+   "_": "2.2-19: THE SHORE, Pangea's beach east of RIVERLANDS. The base is the 2.2-05 mockup (shore.json, painted from Routes 105-107 and Dewford); the ops hand-finish it.",
+   "source": "LAYOUT_ROUTE106",
+   "layout": "LAYOUT_PANGEA_SHORE_HOENN",
+   "base": "data/hoenn/pangea/mockups/shore.bin",
+   "border": "source",
+   "ops": [
+    {"_": "the headland's rock meets the trees with plain rock, not the step corners the painter picked", "cells": [[48, 2], [49, 2], [50, 2], [46, 4], [52, 0]], "from": [33, 14]},
+    {"_": "the beach under the headland ends in one straight edge", "cells": [[54, 10]], "from": [66, 14]},
+    {"_": "the island's clump: no lone treetop above it, and every tree in its bottom row ends in a trunk", "cells": [[37, 29]], "from": [51, 12]},
+    {"cells": [[37, 35]], "from": [78, 14]},
+    {"cells": [[34, 30], [35, 30], [36, 30], [37, 30]], "from": [78, 15]},
+    {"_": "the island's top: an inner corner where its two sand blocks meet", "src": "LAYOUT_ROUTE105", "cells": [[37, 28]], "from": [13, 46]},
+    {"_": "and an inner corner at its bottom", "src": "LAYOUT_ROUTE105", "cells": [[37, 36]], "from": [7, 22]},
+    {"_": "2.2-20: the deep patch where you Dive to THE DEEP, over its seaweed bed (Route 124's rounded deep-water pieces)", "at": [34, 41], "grid": [
+     ".DDDD.",
+     "DddddD",
+     "DddddD",
+     ".DDDD."],
+     "legend": {"D": {"src": "LAYOUT_ROUTE124", "from": [10, 3]}, "d": {"src": "LAYOUT_ROUTE124", "from": [10, 4]}}},
+    {"_": "and a small one over THE DEEP's east trench, which no other way reaches", "at": [59, 13], "grid": ["DD", "DD", "DD"],
+     "legend": {"D": {"src": "LAYOUT_ROUTE124", "from": [10, 3]}}}
+   ]
+  },
+  "Pangea_Caverns_hoenn": {
+   "_": "2.2-21: CAVERNS, the dark caves under the HIGHLANDS, between OLD FOREST and SUNKEN RUINS. The base is the 2.2-05 mockup (caverns.json, painted from Dark Cave and Union Cave 1F); gaps north (HIGHLANDS), west (OLD FOREST) and east (SUNKEN RUINS).",
+   "source": "LAYOUT_DARK_CAVE_SOUTH_SIDE_HNS", "layout": "LAYOUT_PANGEA_CAVERNS_HOENN", "base": "data/hoenn/pangea/mockups/caverns.bin", "border": "source",
+   "ops": [
+    {"_": "inside corners the painter drew as a straight wall: floor to the north-west (Dark Cave's 2a4)", "cells": [[10, 10], [62, 10], [48, 14], [60, 20], [10, 26], [44, 26], [42, 28], [26, 32], [58, 32], [56, 34], [44, 38], [12, 40], [42, 40], [58, 44], [56, 46], [54, 48], [40, 50], [52, 50], [38, 52], [50, 52], [36, 54]], "from": [7, 12]},
+    {"_": "and floor to the south-east (Dark Cave's 29b), so the rim turns down into the wall instead of overhanging it", "cells": [[5, 3], [49, 3], [3, 5], [25, 5], [47, 5], [15, 11], [13, 13], [7, 19], [13, 29], [45, 29], [7, 35], [35, 35], [5, 37], [31, 37], [3, 39], [13, 41], [47, 43]], "from": [43, 5]}
+   ]
+  },
+  "Pangea_Ruins_hoenn": {
+   "_": "2.2-22: SUNKEN RUINS, the flooded basin east of CAVERNS, with the heart's gate. The base is the 2.2-05 mockup (ruins.json, painted from the Ruins of Alph); the ops add the ruin chambers, their statues and the gate, drawn over sand with the metatiles from data/hoenn/pangea/metatiles.json.",
+   "source": "LAYOUT_RUINS_OF_ALPH_OUTSIDE_HNS",
+   "layout": "LAYOUT_PANGEA_RUINS_HOENN",
+   "base": "data/hoenn/pangea/mockups/ruins.bin",
+   "border": "source",
+   "ops": [
+    {"_": "a sealed ruin chamber (Ruins of Alph's) on the north shore, a statue beside its door", "at": [37, 4], "grid": ["abc ", "def ", "ghiS", "jkls"], "legend": {"a": {"from": [4, 20], "metatile": "0x33a"}, "b": {"from": [5, 20], "metatile": "0x33b"}, "c": {"from": [6, 20], "metatile": "0x33c"}, "d": {"from": [4, 21], "metatile": "0x33d"}, "e": {"from": [5, 21], "metatile": "0x33e"}, "f": {"from": [6, 21], "metatile": "0x33f"}, "g": {"from": [4, 22], "metatile": "0x340"}, "h": {"from": [5, 22], "metatile": "0x341"}, "i": {"from": [6, 22], "metatile": "0x342"}, "j": {"from": [4, 23]}, "k": {"from": [4, 23], "metatile": "0x32f"}, "l": {"from": [6, 23]}, "S": {"from": [8, 22], "metatile": "0x330"}, "s": {"from": [8, 23]}}},
+    {"_": "one on the south-west sand", "at": [6, 34], "grid": ["abc ", "def ", "ghiS", "jkls"], "legend": {"a": {"from": [4, 20], "metatile": "0x33a"}, "b": {"from": [5, 20], "metatile": "0x33b"}, "c": {"from": [6, 20], "metatile": "0x33c"}, "d": {"from": [4, 21], "metatile": "0x33d"}, "e": {"from": [5, 21], "metatile": "0x33e"}, "f": {"from": [6, 21], "metatile": "0x33f"}, "g": {"from": [4, 22], "metatile": "0x340"}, "h": {"from": [5, 22], "metatile": "0x341"}, "i": {"from": [6, 22], "metatile": "0x342"}, "j": {"from": [4, 23]}, "k": {"from": [4, 23], "metatile": "0x32f"}, "l": {"from": [6, 23]}, "S": {"from": [8, 22], "metatile": "0x330"}, "s": {"from": [8, 23]}}},
+    {"_": "one in the south-east, under the meadow", "at": [40, 42], "grid": ["abc ", "def ", "ghiS", "jkls"], "legend": {"a": {"from": [4, 20], "metatile": "0x33a"}, "b": {"from": [5, 20], "metatile": "0x33b"}, "c": {"from": [6, 20], "metatile": "0x33c"}, "d": {"from": [4, 21], "metatile": "0x33d"}, "e": {"from": [5, 21], "metatile": "0x33e"}, "f": {"from": [6, 21], "metatile": "0x33f"}, "g": {"from": [4, 22], "metatile": "0x340"}, "h": {"from": [5, 22], "metatile": "0x341"}, "i": {"from": [6, 22], "metatile": "0x342"}, "j": {"from": [4, 23]}, "k": {"from": [4, 23], "metatile": "0x32f"}, "l": {"from": [6, 23]}, "S": {"from": [8, 22], "metatile": "0x330"}, "s": {"from": [8, 23]}}},
+    {"_": "the heart's gate: two statues flank a two-tile doorway in the east gap (rows 28-29); data/maps/Pangea_Ruins_hoenn/scripts.inc keeps it shut", "at": [61, 26], "grid": ["S", "s", " ", " ", "S", "s"], "legend": {"a": {"from": [4, 20], "metatile": "0x33a"}, "b": {"from": [5, 20], "metatile": "0x33b"}, "c": {"from": [6, 20], "metatile": "0x33c"}, "d": {"from": [4, 21], "metatile": "0x33d"}, "e": {"from": [5, 21], "metatile": "0x33e"}, "f": {"from": [6, 21], "metatile": "0x33f"}, "g": {"from": [4, 22], "metatile": "0x340"}, "h": {"from": [5, 22], "metatile": "0x341"}, "i": {"from": [6, 22], "metatile": "0x342"}, "j": {"from": [4, 23]}, "k": {"from": [4, 23], "metatile": "0x32f"}, "l": {"from": [6, 23]}, "S": {"from": [8, 22], "metatile": "0x330"}, "s": {"from": [8, 23]}}}
+   ]
+  },
+  "Pangea_Heart_hoenn": {
+   "_": "2.2-23: THE HEART, Pangea's garden at the centre, east of SUNKEN RUINS' gate. The base is the 2.2-05 mockup (heart.json, painted from Faraway Island's inside and Route 119).",
+   "source": "LAYOUT_FARAWAY_ISLAND_INTERIOR", "layout": "LAYOUT_PANGEA_HEART_HOENN", "base": "data/hoenn/pangea/mockups/heart.bin", "border": "source",
+   "ops": [
+    {"_": "2.2-30b: the grander garden (Aidan, Nov 30): a sand processional way from the gate (Route 119's sand pieces), seven standing stones (Route 120's) round a ring of flowers where CLAUDE waits, reflecting pools (Route 120's puddles)", "at": [0, 0],
+     "grid": [
+      "                                                        ",
+      "                                                        ",
+      "                                                        ",
+      "                                                        ",
+      "                                   tt                   ",
+      "                                   TT                   ",
+      "                     ff            uu                   ",
+      "                    fff                    qe           ",
+      "           ff                              zc           ",
+      "            fff                                         ",
+      "             f                                          ",
+      "                                                        ",
+      "                                              f         ",
+      "                                              ff        ",
+      "                           AB                  f        ",
+      "                      AB   CD    AB                     ",
+      "                    qeCD         CD                     ",
+      "                    zc              ,, t                ",
+      "                                    ,,,T                ",
+      "     79                   fffff        u                ",
+      "   785589           AB  ff fff ff   AB             tt   ",
+      "  75522559      f   CD f ff   ff f  CD             TT   ",
+      " 7553  1559   f ff     ff       ff                 uu   ",
+      "8553    156  ff  788889         ff                      ",
+      "223      459    7552223ff       ff                      ",
+      "         1559  7553    f ff   ff f                      ",
+      "          15588553      ff fff ff  AB t                 ",
+      "  ff       125523   ABt   fffff    CD T                 ",
+      "  fff        13   ffCDT               u                 ",
+      "                      u AB                              ",
+      "                        CD  ,,AB                        ",
+      "                           ,,,CD                        ",
+      "                                                        ",
+      "                                              qe        ",
+      "                                              zc        ",
+      "                                                        ",
+      "                                        ff f            ",
+      "                 fff                     fff            ",
+      "                  ff                                    ",
+      "                                                        ",
+      "                                                        ",
+      "                                                        "
+     ],
+     "legend": {
+      ",": {"src": "LAYOUT_ROUTE119", "from": [34, 10]},
+      "1": {"src": "LAYOUT_ROUTE119", "from": [25, 35]},
+      "2": {"src": "LAYOUT_ROUTE119", "from": [34, 8]},
+      "3": {"src": "LAYOUT_ROUTE119", "from": [37, 8]},
+      "4": {"src": "LAYOUT_ROUTE119", "from": [30, 9]},
+      "5": {"src": "LAYOUT_ROUTE119", "from": [31, 8]},
+      "6": {"src": "LAYOUT_ROUTE119", "from": [33, 9]},
+      "7": {"src": "LAYOUT_ROUTE119", "from": [31, 7]},
+      "8": {"src": "LAYOUT_ROUTE119", "from": [32, 7]},
+      "9": {"src": "LAYOUT_ROUTE119", "from": [37, 7]},
+      "A": {"src": "LAYOUT_ROUTE120", "from": [3, 50]},
+      "B": {"src": "LAYOUT_ROUTE120", "from": [4, 50]},
+      "C": {"src": "LAYOUT_ROUTE120", "from": [3, 51]},
+      "D": {"src": "LAYOUT_ROUTE120", "from": [4, 51]},
+      "T": {"src": "LAYOUT_ROUTE120", "from": [8, 21]},
+      "c": {"src": "LAYOUT_ROUTE120", "from": [5, 24]},
+      "e": {"src": "LAYOUT_ROUTE120", "from": [5, 23]},
+      "f": {"src": "LAYOUT_ROUTE119", "from": [17, 82]},
+      "q": {"src": "LAYOUT_ROUTE120", "from": [4, 23]},
+      "t": {"src": "LAYOUT_ROUTE120", "from": [0, 28]},
+      "u": {"src": "LAYOUT_ROUTE120", "from": [2, 21]},
+      "z": {"src": "LAYOUT_ROUTE120", "from": [4, 24]}
+     }}
+   ],
+   "elevations": [{"_": "as in RIVERLANDS: the painter took Route 119's elevation-4 grass (by its bridges) for a few cells; all of it is ground level here", "from": 4, "to": 3}]
+  },
+  "Pangea_Deep_hoenn": {
+   "_": "2.2-20: THE DEEP, the seabed under THE SHORE (same coordinates: Dive and surfacing keep your x, y). The base is the 2.2-05 mockup (deep.json, painted from Underwater Routes 124/126/127).",
+   "source": "LAYOUT_UNDERWATER_ROUTE124",
+   "layout": "LAYOUT_PANGEA_DEEP_HOENN",
+   "base": "data/hoenn/pangea/mockups/deep.bin",
+   "border": "source",
+   "ops": [],
+   "surface": {"layout": "LAYOUT_PANGEA_SHORE_HOENN", "no_surfacing": {"0x216": "0x2a9", "0x201": "0x281"}}
   }
+
  },
  "patches": [
   {"_": "Route 46: clear the tree between the big tall-grass patch and the pocket below the cave (a cut tree stands at (20,33))", "layout": "LAYOUT_ROUTE46_HNS", "cells": [[20, 33], [21, 33], [20, 34], [21, 34]], "from": [22, 34]},

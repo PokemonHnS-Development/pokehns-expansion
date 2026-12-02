@@ -1,0 +1,71 @@
+{
+ "_comment": [
+  "Hoenn & Seek 2.2-22: metatiles Pangea's maps need that no tileset has (tools/hoenn/gen_pangea_metatiles.py explains the format).",
+  "0x33a-0x342: the Ruins of Alph chamber (roof and wall rows) over sand instead of the plateau's rock, for SUNKEN RUINS."
+ ],
+ "metatiles": [
+  {
+   "tileset": "ruins_of_alph_outside_hns",
+   "primary": "johto_north_east_hns",
+   "slot": "0x33a",
+   "copy": "0x316",
+   "ground": "0x0d9"
+  },
+  {
+   "tileset": "ruins_of_alph_outside_hns",
+   "primary": "johto_north_east_hns",
+   "slot": "0x33b",
+   "copy": "0x317",
+   "ground": "0x0d9"
+  },
+  {
+   "tileset": "ruins_of_alph_outside_hns",
+   "primary": "johto_north_east_hns",
+   "slot": "0x33c",
+   "copy": "0x324",
+   "ground": "0x0d9"
+  },
+  {
+   "tileset": "ruins_of_alph_outside_hns",
+   "primary": "johto_north_east_hns",
+   "slot": "0x33d",
+   "copy": "0x31e",
+   "ground": "0x0d9"
+  },
+  {
+   "tileset": "ruins_of_alph_outside_hns",
+   "primary": "johto_north_east_hns",
+   "slot": "0x33e",
+   "copy": "0x31f",
+   "ground": "0x0d9"
+  },
+  {
+   "tileset": "ruins_of_alph_outside_hns",
+   "primary": "johto_north_east_hns",
+   "slot": "0x33f",
+   "copy": "0x32c",
+   "ground": "0x0d9"
+  },
+  {
+   "tileset": "ruins_of_alph_outside_hns",
+   "primary": "johto_north_east_hns",
+   "slot": "0x340",
+   "copy": "0x326",
+   "ground": "0x0d9"
+  },
+  {
+   "tileset": "ruins_of_alph_outside_hns",
+   "primary": "johto_north_east_hns",
+   "slot": "0x341",
+   "copy": "0x327",
+   "ground": "0x0d9"
+  },
+  {
+   "tileset": "ruins_of_alph_outside_hns",
+   "primary": "johto_north_east_hns",
+   "slot": "0x342",
+   "copy": "0x325",
+   "ground": "0x0d9"
+  }
+ ]
+}

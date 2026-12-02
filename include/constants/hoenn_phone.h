@@ -102,4 +102,14 @@
 #define HOENN_CALL_BLUE_CHAIN  (HOENN_CALL_21_LANE_B_FIRST + 3) // 2.1-23: Brendan, Blue went home
 #define HOENN_CALL_RYAN        (HOENN_CALL_21_LANE_B_FIRST + 4) // 2.1-30: May, you were on RYAN's broadcast
 
+// ---- Hoenn & Seek 2.2, Pangea (hoenn-docs/lanes/2.2-lanes.md) ----
+#define HOENN_CALL_22_LANE_A_FIRST 160
+#define HOENN_CALL_22_LANE_A_LAST  179
+#define HOENN_CALL_PANGEA_ELM (HOENN_CALL_22_LANE_A_FIRST + 0) // 2.2-11: ELM, KURT felt the ILEX shrine stir (all five unlock conditions)
+#define HOENN_CALL_PANGEA_MAY (HOENN_CALL_22_LANE_A_FIRST + 1) // 2.2-30: MAY, after your first return from the heart (BIRCH heard it from ELM)
+
+#define HOENN_CALL_22_LANE_B_FIRST 180
+#define HOENN_CALL_22_LANE_B_LAST  199
+// (2.2 lane B's calls)
+
 #endif // GUARD_CONSTANTS_HOENN_PHONE_H

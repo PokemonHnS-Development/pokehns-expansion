@@ -1,0 +1,641 @@
+{
+  "comment": "RUINS's vignettes, drafted by tools/hoenn/gen_pangea_vignette_layout.py from groups.json (8 groups on 5 spots, no two in one view), then hand-checked.",
+  "map": "Pangea_Ruins_hoenn",
+  "zones": [
+    {
+      "key": "Z00",
+      "rect": [
+        0,
+        0,
+        19,
+        14
+      ]
+    },
+    {
+      "key": "Z10",
+      "rect": [
+        20,
+        0,
+        39,
+        14
+      ]
+    },
+    {
+      "key": "Z20",
+      "rect": [
+        40,
+        0,
+        59,
+        14
+      ]
+    },
+    {
+      "key": "Z30",
+      "rect": [
+        60,
+        0,
+        63,
+        14
+      ]
+    },
+    {
+      "key": "Z01",
+      "rect": [
+        0,
+        15,
+        19,
+        29
+      ]
+    },
+    {
+      "key": "Z11",
+      "rect": [
+        20,
+        15,
+        39,
+        29
+      ]
+    },
+    {
+      "key": "Z21",
+      "rect": [
+        40,
+        15,
+        59,
+        29
+      ]
+    },
+    {
+      "key": "Z31",
+      "rect": [
+        60,
+        15,
+        63,
+        29
+      ]
+    },
+    {
+      "key": "Z02",
+      "rect": [
+        0,
+        30,
+        19,
+        44
+      ]
+    },
+    {
+      "key": "Z12",
+      "rect": [
+        20,
+        30,
+        39,
+        44
+      ]
+    },
+    {
+      "key": "Z22",
+      "rect": [
+        40,
+        30,
+        59,
+        44
+      ]
+    },
+    {
+      "key": "Z32",
+      "rect": [
+        60,
+        30,
+        63,
+        44
+      ]
+    },
+    {
+      "key": "Z03",
+      "rect": [
+        0,
+        45,
+        19,
+        55
+      ]
+    },
+    {
+      "key": "Z13",
+      "rect": [
+        20,
+        45,
+        39,
+        55
+      ]
+    },
+    {
+      "key": "Z23",
+      "rect": [
+        40,
+        45,
+        59,
+        55
+      ]
+    },
+    {
+      "key": "Z33",
+      "rect": [
+        60,
+        45,
+        63,
+        55
+      ]
+    }
+  ],
+  "vignettes": [
+    {
+      "key": "ABRA",
+      "zone": "Z01",
+      "time": "day",
+      "anchor": [
+        12,
+        28
+      ],
+      "area": [
+        9,
+        25,
+        15,
+        31
+      ],
+      "members": [
+        {
+          "species": "SPECIES_KADABRA",
+          "behaviour": "wander",
+          "role": "leader"
+        },
+        {
+          "species": "SPECIES_ABRA",
+          "behaviour": "follow",
+          "count": 3
+        },
+        {
+          "species": "SPECIES_KADABRA",
+          "behaviour": "wander"
+        },
+        {
+          "species": "SPECIES_ALAKAZAM",
+          "behaviour": "wander"
+        }
+      ],
+      "line": "Wherever ALAKAZAM goes, the little ones go too."
+    },
+    {
+      "key": "GRIMER_GASTLY_MUK",
+      "zone": "Z01",
+      "time": "night",
+      "anchor": [
+        12,
+        28
+      ],
+      "area": [
+        9,
+        25,
+        15,
+        31
+      ],
+      "members": [
+        {
+          "species": "SPECIES_MUK",
+          "behaviour": "wander",
+          "role": "leader"
+        },
+        {
+          "species": "SPECIES_GRIMER",
+          "behaviour": "follow"
+        }
+      ],
+      "line": "MUK keeps looking back to check nobody's been left behind."
+    },
+    {
+      "key": "GRIMER_GASTLY_HAUNTER",
+      "zone": "Z01",
+      "time": "night",
+      "anchor": [
+        9,
+        29
+      ],
+      "area": [
+        9,
+        25,
+        15,
+        31
+      ],
+      "members": [
+        {
+          "species": "SPECIES_HAUNTER",
+          "behaviour": "wander",
+          "role": "leader"
+        },
+        {
+          "species": "SPECIES_GASTLY",
+          "behaviour": "follow",
+          "count": 2
+        },
+        {
+          "species": "SPECIES_HAUNTER",
+          "behaviour": "wander"
+        },
+        {
+          "species": "SPECIES_GENGAR",
+          "behaviour": "wander"
+        }
+      ],
+      "line": "A family out for a walk, with GENGAR in front."
+    },
+    {
+      "key": "DROWZEE_DUSKULL_HYPNO",
+      "zone": "Z22",
+      "time": "night",
+      "anchor": [
+        50,
+        44
+      ],
+      "area": [
+        47,
+        41,
+        53,
+        46
+      ],
+      "members": [
+        {
+          "species": "SPECIES_HYPNO",
+          "behaviour": "wander",
+          "role": "leader"
+        },
+        {
+          "species": "SPECIES_DROWZEE",
+          "behaviour": "follow"
+        }
+      ],
+      "line": "HYPNO leads the way. The little ones do their best to keep up."
+    },
+    {
+      "key": "DROWZEE_DUSKULL_DUSCLOPS",
+      "zone": "Z22",
+      "time": "night",
+      "anchor": [
+        47,
+        45
+      ],
+      "area": [
+        47,
+        41,
+        53,
+        46
+      ],
+      "members": [
+        {
+          "species": "SPECIES_DUSCLOPS",
+          "behaviour": "wander",
+          "role": "leader"
+        },
+        {
+          "species": "SPECIES_DUSKULL",
+          "behaviour": "follow",
+          "count": 2
+        },
+        {
+          "species": "SPECIES_DUSCLOPS",
+          "behaviour": "wander"
+        },
+        {
+          "species": "SPECIES_DUSKNOIR",
+          "behaviour": "wander"
+        }
+      ],
+      "line": "Wherever DUSKNOIR goes, the little ones go too."
+    },
+    {
+      "key": "NATU_MURKROW_NATU",
+      "zone": "Z00",
+      "time": "night",
+      "anchor": [
+        10,
+        5
+      ],
+      "area": [
+        7,
+        2,
+        13,
+        8
+      ],
+      "members": [
+        {
+          "species": "SPECIES_NATU",
+          "behaviour": "fly"
+        },
+        {
+          "species": "SPECIES_XATU",
+          "behaviour": "fly",
+          "count": 2
+        }
+      ],
+      "perches": [
+        [
+          8,
+          4
+        ],
+        [
+          12,
+          7
+        ],
+        [
+          12,
+          4
+        ],
+        [
+          8,
+          7
+        ],
+        [
+          10,
+          4
+        ]
+      ],
+      "line": "They hop from perch to perch, keeping an eye on you."
+    },
+    {
+      "key": "NATU_MURKROW_MURKROW",
+      "zone": "Z00",
+      "time": "night",
+      "anchor": [
+        7,
+        6
+      ],
+      "area": [
+        7,
+        2,
+        13,
+        8
+      ],
+      "members": [
+        {
+          "species": "SPECIES_MURKROW",
+          "behaviour": "fly",
+          "count": 2
+        },
+        {
+          "species": "SPECIES_HONCHKROW",
+          "behaviour": "fly",
+          "count": 2
+        }
+      ],
+      "perches": [
+        [
+          7,
+          4
+        ],
+        [
+          12,
+          6
+        ],
+        [
+          11,
+          4
+        ],
+        [
+          8,
+          6
+        ],
+        [
+          9,
+          4
+        ],
+        [
+          10,
+          8
+        ]
+      ],
+      "line": "HONCHKROW watches from up high, ready to take off."
+    },
+    {
+      "key": "MISDREAVUS_SHUPPET_MISMAGIUS",
+      "zone": "Z13",
+      "time": "night",
+      "anchor": [
+        21,
+        51
+      ],
+      "area": [
+        18,
+        48,
+        24,
+        54
+      ],
+      "members": [
+        {
+          "species": "SPECIES_MISMAGIUS",
+          "behaviour": "wander",
+          "role": "leader"
+        },
+        {
+          "species": "SPECIES_MISDREAVUS",
+          "behaviour": "follow"
+        },
+        {
+          "species": "SPECIES_MISMAGIUS",
+          "behaviour": "wander"
+        }
+      ],
+      "line": "MISMAGIUS keeps looking back to check nobody's been left behind."
+    },
+    {
+      "key": "MISDREAVUS_SHUPPET_BANETTE",
+      "zone": "Z13",
+      "time": "night",
+      "anchor": [
+        18,
+        52
+      ],
+      "area": [
+        18,
+        48,
+        24,
+        54
+      ],
+      "members": [
+        {
+          "species": "SPECIES_BANETTE",
+          "behaviour": "wander",
+          "role": "leader"
+        },
+        {
+          "species": "SPECIES_SHUPPET",
+          "behaviour": "follow",
+          "count": 2
+        },
+        {
+          "species": "SPECIES_BANETTE",
+          "behaviour": "wander"
+        }
+      ],
+      "line": "A family out for a walk, with BANETTE in front."
+    },
+    {
+      "key": "UNOWN_SMEARGLE_CHINGLING_UNOWN",
+      "zone": "Z22",
+      "time": "day",
+      "anchor": [
+        50,
+        44
+      ],
+      "area": [
+        47,
+        41,
+        53,
+        46
+      ],
+      "members": [
+        {
+          "species": "SPECIES_UNOWN",
+          "behaviour": "wander",
+          "count": 3
+        }
+      ],
+      "line": "UNOWN pads about, curious about everything."
+    },
+    {
+      "key": "UNOWN_SMEARGLE_CHINGLING_SMEARGLE",
+      "zone": "Z22",
+      "time": "day",
+      "anchor": [
+        47,
+        45
+      ],
+      "area": [
+        47,
+        41,
+        53,
+        46
+      ],
+      "members": [
+        {
+          "species": "SPECIES_SMEARGLE",
+          "behaviour": "graze"
+        }
+      ],
+      "line": "SMEARGLE is nibbling at the grass, quite at ease."
+    },
+    {
+      "key": "UNOWN_SMEARGLE_CHINGLING_CHIMECHO",
+      "zone": "Z22",
+      "time": "day",
+      "anchor": [
+        53,
+        45
+      ],
+      "area": [
+        47,
+        41,
+        53,
+        46
+      ],
+      "members": [
+        {
+          "species": "SPECIES_CHIMECHO",
+          "behaviour": "wander",
+          "role": "leader"
+        },
+        {
+          "species": "SPECIES_CHINGLING",
+          "behaviour": "follow",
+          "count": 2
+        }
+      ],
+      "line": "CHIMECHO leads the way. The little ones do their best to keep up."
+    },
+    {
+      "key": "REGI_TRIO_REGIROCK",
+      "zone": "Z00",
+      "time": "day",
+      "anchor": [
+        10,
+        5
+      ],
+      "area": [
+        7,
+        2,
+        13,
+        8
+      ],
+      "members": [
+        {
+          "species": "SPECIES_REGIROCK",
+          "behaviour": "doze"
+        }
+      ],
+      "line": "REGIROCK is fast asleep. Best not to wake it."
+    },
+    {
+      "key": "REGI_TRIO_REGICE",
+      "zone": "Z00",
+      "time": "day",
+      "anchor": [
+        7,
+        6
+      ],
+      "area": [
+        7,
+        2,
+        13,
+        8
+      ],
+      "members": [
+        {
+          "species": "SPECIES_REGICE",
+          "behaviour": "doze"
+        }
+      ],
+      "line": "REGICE is snoring softly."
+    },
+    {
+      "key": "REGI_TRIO_REGISTEEL",
+      "zone": "Z00",
+      "time": "day",
+      "anchor": [
+        13,
+        6
+      ],
+      "area": [
+        7,
+        2,
+        13,
+        8
+      ],
+      "members": [
+        {
+          "species": "SPECIES_REGISTEEL",
+          "behaviour": "doze"
+        }
+      ],
+      "line": "REGISTEEL is fast asleep. Best not to wake it."
+    },
+    {
+      "key": "REGIGIGAS",
+      "zone": "Z13",
+      "time": "day",
+      "anchor": [
+        21,
+        51
+      ],
+      "area": [
+        18,
+        48,
+        24,
+        54
+      ],
+      "members": [
+        {
+          "species": "SPECIES_REGIGIGAS",
+          "behaviour": "doze"
+        }
+      ],
+      "line": "REGIGIGAS is snoring softly."
+    }
+  ]
+}

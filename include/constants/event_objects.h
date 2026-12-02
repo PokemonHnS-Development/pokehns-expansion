@@ -587,7 +587,9 @@
 #define OBJ_EVENT_GFX_EXPLORER_BRIDGETTE        548
 #define OBJ_EVENT_GFX_SKYDIVER_AIDAN            549
 #define OBJ_EVENT_GFX_ATHLETE_BROCK             550
-#define NUM_OBJ_EVENT_GFX                        551
+// Hoenn & Seek 2.2-30: CLAUDE in THE HEART (src/data/object_events/hoenn_claude*.h)
+#define OBJ_EVENT_GFX_CLAUDE                    551
+#define NUM_OBJ_EVENT_GFX                        552
 
 
 // These are dynamic object gfx ids.
@@ -787,6 +789,8 @@
 #define OBJ_EVENT_PAL_TAG_EXPLORER_BRIDGETTE      0x119D
 #define OBJ_EVENT_PAL_TAG_SKYDIVER_AIDAN          0x119E
 #define OBJ_EVENT_PAL_TAG_ATHLETE_BROCK           0x119F
+// Hoenn & Seek 2.2-30: CLAUDE is a light, so the night tint leaves its palette alone (BLEND_IMMUNE_FLAG, include/palette.h)
+#define OBJ_EVENT_PAL_TAG_CLAUDE                  (0x11A0 | (1 << 15))
 
 #if OW_FOLLOWERS_POKEBALLS
 // Vanilla

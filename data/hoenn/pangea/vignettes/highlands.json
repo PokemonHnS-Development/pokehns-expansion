@@ -1,0 +1,1031 @@
+{
+  "comment": "HIGHLANDS's vignettes, drafted by tools/hoenn/gen_pangea_vignette_layout.py from groups.json (13 groups on 7 spots, no two in one view), then hand-checked.",
+  "map": "Pangea_Highlands_hoenn",
+  "zones": [
+    {
+      "key": "Z00",
+      "rect": [
+        0,
+        0,
+        19,
+        14
+      ]
+    },
+    {
+      "key": "Z10",
+      "rect": [
+        20,
+        0,
+        39,
+        14
+      ]
+    },
+    {
+      "key": "Z20",
+      "rect": [
+        40,
+        0,
+        59,
+        14
+      ]
+    },
+    {
+      "key": "Z30",
+      "rect": [
+        60,
+        0,
+        79,
+        14
+      ]
+    },
+    {
+      "key": "Z40",
+      "rect": [
+        80,
+        0,
+        95,
+        14
+      ]
+    },
+    {
+      "key": "Z01",
+      "rect": [
+        0,
+        15,
+        19,
+        29
+      ]
+    },
+    {
+      "key": "Z11",
+      "rect": [
+        20,
+        15,
+        39,
+        29
+      ]
+    },
+    {
+      "key": "Z21",
+      "rect": [
+        40,
+        15,
+        59,
+        29
+      ]
+    },
+    {
+      "key": "Z31",
+      "rect": [
+        60,
+        15,
+        79,
+        29
+      ]
+    },
+    {
+      "key": "Z41",
+      "rect": [
+        80,
+        15,
+        95,
+        29
+      ]
+    },
+    {
+      "key": "Z02",
+      "rect": [
+        0,
+        30,
+        19,
+        44
+      ]
+    },
+    {
+      "key": "Z12",
+      "rect": [
+        20,
+        30,
+        39,
+        44
+      ]
+    },
+    {
+      "key": "Z22",
+      "rect": [
+        40,
+        30,
+        59,
+        44
+      ]
+    },
+    {
+      "key": "Z32",
+      "rect": [
+        60,
+        30,
+        79,
+        44
+      ]
+    },
+    {
+      "key": "Z42",
+      "rect": [
+        80,
+        30,
+        95,
+        44
+      ]
+    },
+    {
+      "key": "Z03",
+      "rect": [
+        0,
+        45,
+        19,
+        59
+      ]
+    },
+    {
+      "key": "Z13",
+      "rect": [
+        20,
+        45,
+        39,
+        59
+      ]
+    },
+    {
+      "key": "Z23",
+      "rect": [
+        40,
+        45,
+        59,
+        59
+      ]
+    },
+    {
+      "key": "Z33",
+      "rect": [
+        60,
+        45,
+        79,
+        59
+      ]
+    },
+    {
+      "key": "Z43",
+      "rect": [
+        80,
+        45,
+        95,
+        59
+      ]
+    },
+    {
+      "key": "Z04",
+      "rect": [
+        0,
+        60,
+        19,
+        73
+      ]
+    },
+    {
+      "key": "Z14",
+      "rect": [
+        20,
+        60,
+        39,
+        73
+      ]
+    },
+    {
+      "key": "Z24",
+      "rect": [
+        40,
+        60,
+        59,
+        73
+      ]
+    },
+    {
+      "key": "Z34",
+      "rect": [
+        60,
+        60,
+        79,
+        73
+      ]
+    },
+    {
+      "key": "Z44",
+      "rect": [
+        80,
+        60,
+        95,
+        73
+      ]
+    }
+  ],
+  "vignettes": [
+    {
+      "key": "SPEAROW_BAGON_SPEAROW",
+      "zone": "Z22",
+      "time": "day",
+      "anchor": [
+        57,
+        34
+      ],
+      "area": [
+        54,
+        31,
+        60,
+        37
+      ],
+      "members": [
+        {
+          "species": "SPECIES_SPEAROW",
+          "behaviour": "fly"
+        },
+        {
+          "species": "SPECIES_FEAROW",
+          "behaviour": "fly"
+        }
+      ],
+      "perches": [
+        [
+          55,
+          32
+        ],
+        [
+          59,
+          36
+        ],
+        [
+          59,
+          32
+        ],
+        [
+          55,
+          36
+        ]
+      ],
+      "line": "They hop from perch to perch, keeping an eye on you."
+    },
+    {
+      "key": "SPEAROW_BAGON_SHELGON",
+      "zone": "Z22",
+      "time": "day",
+      "anchor": [
+        54,
+        35
+      ],
+      "area": [
+        54,
+        31,
+        60,
+        37
+      ],
+      "members": [
+        {
+          "species": "SPECIES_SHELGON",
+          "behaviour": "wander",
+          "role": "leader"
+        },
+        {
+          "species": "SPECIES_BAGON",
+          "behaviour": "follow",
+          "count": 2
+        },
+        {
+          "species": "SPECIES_SHELGON",
+          "behaviour": "wander"
+        },
+        {
+          "species": "SPECIES_SALAMENCE",
+          "behaviour": "fly"
+        }
+      ],
+      "perches": [
+        [
+          55,
+          31
+        ],
+        [
+          59,
+          35
+        ],
+        [
+          59,
+          31
+        ],
+        [
+          55,
+          35
+        ]
+      ],
+      "line": "Wherever SALAMENCE goes, the little ones go too."
+    },
+    {
+      "key": "MANKEY_MACHOP_PRIMEAPE",
+      "zone": "Z22",
+      "time": "night",
+      "anchor": [
+        57,
+        34
+      ],
+      "area": [
+        54,
+        31,
+        60,
+        37
+      ],
+      "members": [
+        {
+          "species": "SPECIES_PRIMEAPE",
+          "behaviour": "wander",
+          "role": "leader"
+        },
+        {
+          "species": "SPECIES_MANKEY",
+          "behaviour": "follow"
+        }
+      ],
+      "line": "PRIMEAPE keeps looking back to check nobody's been left behind."
+    },
+    {
+      "key": "MANKEY_MACHOP_MACHOKE",
+      "zone": "Z22",
+      "time": "night",
+      "anchor": [
+        54,
+        35
+      ],
+      "area": [
+        54,
+        31,
+        60,
+        37
+      ],
+      "members": [
+        {
+          "species": "SPECIES_MACHOKE",
+          "behaviour": "wander",
+          "role": "leader"
+        },
+        {
+          "species": "SPECIES_MACHOP",
+          "behaviour": "follow",
+          "count": 2
+        },
+        {
+          "species": "SPECIES_MACHOKE",
+          "behaviour": "wander"
+        },
+        {
+          "species": "SPECIES_MACHAMP",
+          "behaviour": "wander"
+        }
+      ],
+      "line": "A family out for a walk, with MACHAMP in front."
+    },
+    {
+      "key": "MAGNEMITE_SPOINK_MAGNETON",
+      "zone": "Z14",
+      "time": "day",
+      "anchor": [
+        39,
+        68
+      ],
+      "area": [
+        36,
+        65,
+        41,
+        71
+      ],
+      "members": [
+        {
+          "species": "SPECIES_MAGNETON",
+          "behaviour": "wander",
+          "role": "leader"
+        },
+        {
+          "species": "SPECIES_MAGNEMITE",
+          "behaviour": "follow"
+        },
+        {
+          "species": "SPECIES_MAGNEZONE",
+          "behaviour": "wander"
+        }
+      ],
+      "line": "MAGNEZONE leads the way. The little ones do their best to keep up."
+    },
+    {
+      "key": "MAGNEMITE_SPOINK_SPOINK",
+      "zone": "Z14",
+      "time": "day",
+      "anchor": [
+        36,
+        69
+      ],
+      "area": [
+        36,
+        65,
+        41,
+        71
+      ],
+      "members": [
+        {
+          "species": "SPECIES_SPOINK",
+          "behaviour": "bounce",
+          "count": 2
+        },
+        {
+          "species": "SPECIES_GRUMPIG",
+          "behaviour": "bounce",
+          "count": 2
+        }
+      ],
+      "line": "GRUMPIG just can't keep still."
+    },
+    {
+      "key": "TYROGUE_JOLTEON_HITMONLEE",
+      "zone": "Z14",
+      "time": "night",
+      "anchor": [
+        39,
+        68
+      ],
+      "area": [
+        36,
+        65,
+        41,
+        71
+      ],
+      "members": [
+        {
+          "species": "SPECIES_HITMONLEE",
+          "behaviour": "wander",
+          "role": "leader"
+        },
+        {
+          "species": "SPECIES_TYROGUE",
+          "behaviour": "follow"
+        },
+        {
+          "species": "SPECIES_HITMONCHAN",
+          "behaviour": "wander"
+        },
+        {
+          "species": "SPECIES_HITMONTOP",
+          "behaviour": "wander",
+          "count": 2
+        }
+      ],
+      "line": "Wherever HITMONLEE goes, the little ones go too."
+    },
+    {
+      "key": "TYROGUE_JOLTEON_JOLTEON",
+      "zone": "Z14",
+      "time": "night",
+      "anchor": [
+        36,
+        69
+      ],
+      "area": [
+        36,
+        65,
+        41,
+        71
+      ],
+      "members": [
+        {
+          "species": "SPECIES_JOLTEON",
+          "behaviour": "wander",
+          "count": 2
+        }
+      ],
+      "line": "JOLTEON pads about, curious about everything."
+    },
+    {
+      "key": "ELEKID_MEDITITE_ELECTABUZZ",
+      "zone": "Z13",
+      "time": "day",
+      "anchor": [
+        26,
+        45
+      ],
+      "area": [
+        23,
+        43,
+        29,
+        48
+      ],
+      "members": [
+        {
+          "species": "SPECIES_ELECTABUZZ",
+          "behaviour": "wander",
+          "role": "leader"
+        },
+        {
+          "species": "SPECIES_ELEKID",
+          "behaviour": "follow"
+        },
+        {
+          "species": "SPECIES_ELECTIVIRE",
+          "behaviour": "wander"
+        }
+      ],
+      "line": "ELECTIVIRE keeps looking back to check nobody's been left behind."
+    },
+    {
+      "key": "ELEKID_MEDITITE_MEDICHAM",
+      "zone": "Z13",
+      "time": "day",
+      "anchor": [
+        23,
+        46
+      ],
+      "area": [
+        23,
+        43,
+        29,
+        48
+      ],
+      "members": [
+        {
+          "species": "SPECIES_MEDICHAM",
+          "behaviour": "wander",
+          "role": "leader"
+        },
+        {
+          "species": "SPECIES_MEDITITE",
+          "behaviour": "follow",
+          "count": 2
+        },
+        {
+          "species": "SPECIES_MEDICHAM",
+          "behaviour": "wander"
+        }
+      ],
+      "line": "A family out for a walk, with MEDICHAM in front."
+    },
+    {
+      "key": "AERODACTYL_SHUCKLE_SKARMORY_CASTFORM_NORMAL_AERODACTYL",
+      "zone": "Z13",
+      "time": "night",
+      "anchor": [
+        26,
+        45
+      ],
+      "area": [
+        23,
+        43,
+        29,
+        48
+      ],
+      "members": [
+        {
+          "species": "SPECIES_AERODACTYL",
+          "behaviour": "fly",
+          "count": 2
+        }
+      ],
+      "perches": [
+        [
+          24,
+          44
+        ],
+        [
+          28,
+          47
+        ],
+        [
+          28,
+          44
+        ],
+        [
+          24,
+          47
+        ]
+      ],
+      "line": "AERODACTYL watches from up high, ready to take off."
+    },
+    {
+      "key": "AERODACTYL_SHUCKLE_SKARMORY_CASTFORM_NORMAL_SHUCKLE",
+      "zone": "Z13",
+      "time": "night",
+      "anchor": [
+        23,
+        46
+      ],
+      "area": [
+        23,
+        43,
+        29,
+        48
+      ],
+      "members": [
+        {
+          "species": "SPECIES_SHUCKLE",
+          "behaviour": "doze",
+          "count": 2
+        }
+      ],
+      "line": "SHUCKLE is fast asleep. Best not to wake it."
+    },
+    {
+      "key": "AERODACTYL_SHUCKLE_SKARMORY_CASTFORM_NORMAL_SKARMORY",
+      "zone": "Z13",
+      "time": "night",
+      "anchor": [
+        29,
+        46
+      ],
+      "area": [
+        23,
+        43,
+        29,
+        48
+      ],
+      "members": [
+        {
+          "species": "SPECIES_SKARMORY",
+          "behaviour": "fly",
+          "count": 2
+        }
+      ],
+      "perches": [
+        [
+          24,
+          43
+        ],
+        [
+          28,
+          46
+        ],
+        [
+          28,
+          43
+        ],
+        [
+          24,
+          46
+        ]
+      ],
+      "line": "The flock never stays in one place for long."
+    },
+    {
+      "key": "AERODACTYL_SHUCKLE_SKARMORY_CASTFORM_NORMAL_CASTFORM_NORMAL",
+      "zone": "Z13",
+      "time": "night",
+      "anchor": [
+        26,
+        48
+      ],
+      "area": [
+        23,
+        43,
+        29,
+        48
+      ],
+      "members": [
+        {
+          "species": "SPECIES_CASTFORM_NORMAL",
+          "behaviour": "fly"
+        }
+      ],
+      "perches": [
+        [
+          23,
+          44
+        ],
+        [
+          27,
+          47
+        ],
+        [
+          27,
+          44
+        ],
+        [
+          23,
+          47
+        ]
+      ],
+      "line": "They hop from perch to perch, keeping an eye on you."
+    },
+    {
+      "key": "ZAPDOS",
+      "zone": "Z20",
+      "time": "day",
+      "anchor": [
+        46,
+        11
+      ],
+      "area": [
+        43,
+        8,
+        49,
+        14
+      ],
+      "members": [
+        {
+          "species": "SPECIES_ZAPDOS",
+          "behaviour": "fly"
+        }
+      ],
+      "perches": [
+        [
+          44,
+          9
+        ],
+        [
+          47,
+          13
+        ],
+        [
+          47,
+          9
+        ],
+        [
+          44,
+          13
+        ]
+      ],
+      "line": "ZAPDOS watches from up high, ready to take off."
+    },
+    {
+      "key": "RAIKOU",
+      "zone": "Z20",
+      "time": "night",
+      "anchor": [
+        46,
+        11
+      ],
+      "area": [
+        43,
+        8,
+        49,
+        14
+      ],
+      "members": [
+        {
+          "species": "SPECIES_RAIKOU",
+          "behaviour": "wander"
+        }
+      ],
+      "line": "RAIKOU sniffs the air, then goes back to exploring."
+    },
+    {
+      "key": "LARVITAR_MAKUHITA_PUPITAR",
+      "zone": "Z42",
+      "time": "day",
+      "anchor": [
+        84,
+        32
+      ],
+      "area": [
+        81,
+        29,
+        87,
+        35
+      ],
+      "members": [
+        {
+          "species": "SPECIES_PUPITAR",
+          "behaviour": "wander",
+          "role": "leader"
+        },
+        {
+          "species": "SPECIES_LARVITAR",
+          "behaviour": "follow"
+        },
+        {
+          "species": "SPECIES_TYRANITAR",
+          "behaviour": "wander"
+        }
+      ],
+      "line": "TYRANITAR leads the way. The little ones do their best to keep up."
+    },
+    {
+      "key": "LARVITAR_MAKUHITA_HARIYAMA",
+      "zone": "Z42",
+      "time": "day",
+      "anchor": [
+        81,
+        33
+      ],
+      "area": [
+        81,
+        29,
+        87,
+        35
+      ],
+      "members": [
+        {
+          "species": "SPECIES_HARIYAMA",
+          "behaviour": "wander",
+          "role": "leader"
+        },
+        {
+          "species": "SPECIES_MAKUHITA",
+          "behaviour": "follow",
+          "count": 2
+        },
+        {
+          "species": "SPECIES_HARIYAMA",
+          "behaviour": "wander"
+        }
+      ],
+      "line": "Wherever HARIYAMA goes, the little ones go too."
+    },
+    {
+      "key": "HO_OH",
+      "zone": "Z42",
+      "time": "night",
+      "anchor": [
+        84,
+        32
+      ],
+      "area": [
+        81,
+        29,
+        87,
+        35
+      ],
+      "members": [
+        {
+          "species": "SPECIES_HO_OH",
+          "behaviour": "fly"
+        }
+      ],
+      "perches": [
+        [
+          82,
+          30
+        ],
+        [
+          86,
+          34
+        ],
+        [
+          86,
+          30
+        ],
+        [
+          82,
+          34
+        ]
+      ],
+      "line": "The flock never stays in one place for long."
+    },
+    {
+      "key": "SWABLU_ZANGOOSE_AND_SEVIPER_SWABLU",
+      "zone": "Z34",
+      "time": "day",
+      "anchor": [
+        66,
+        60
+      ],
+      "area": [
+        63,
+        58,
+        69,
+        63
+      ],
+      "members": [
+        {
+          "species": "SPECIES_SWABLU",
+          "behaviour": "fly",
+          "count": 3
+        },
+        {
+          "species": "SPECIES_ALTARIA",
+          "behaviour": "fly",
+          "count": 2
+        }
+      ],
+      "perches": [
+        [
+          64,
+          59
+        ],
+        [
+          68,
+          61
+        ],
+        [
+          68,
+          59
+        ],
+        [
+          64,
+          62
+        ],
+        [
+          66,
+          58
+        ],
+        [
+          66,
+          63
+        ],
+        [
+          63,
+          60
+        ]
+      ],
+      "line": "They hop from perch to perch, keeping an eye on you."
+    },
+    {
+      "key": "SWABLU_ZANGOOSE_AND_SEVIPER_ZANGOOSE",
+      "zone": "Z34",
+      "time": "day",
+      "anchor": [
+        63,
+        61
+      ],
+      "area": [
+        63,
+        58,
+        69,
+        63
+      ],
+      "members": [
+        {
+          "species": "SPECIES_ZANGOOSE",
+          "behaviour": "faceoff"
+        },
+        {
+          "species": "SPECIES_SEVIPER",
+          "behaviour": "faceoff"
+        }
+      ],
+      "line": "These two aren't about to back down."
+    },
+    {
+      "key": "ABSOL",
+      "zone": "Z34",
+      "time": "night",
+      "anchor": [
+        66,
+        60
+      ],
+      "area": [
+        63,
+        58,
+        69,
+        63
+      ],
+      "members": [
+        {
+          "species": "SPECIES_ABSOL",
+          "behaviour": "wander"
+        }
+      ],
+      "line": "ABSOL is in no hurry to be anywhere."
+    },
+    {
+      "key": "RAYQUAZA",
+      "zone": "Z01",
+      "time": "day",
+      "anchor": [
+        17,
+        22
+      ],
+      "area": [
+        14,
+        19,
+        20,
+        25
+      ],
+      "members": [
+        {
+          "species": "SPECIES_RAYQUAZA",
+          "behaviour": "fly"
+        }
+      ],
+      "perches": [
+        [
+          15,
+          22
+        ],
+        [
+          19,
+          24
+        ],
+        [
+          19,
+          20
+        ],
+        [
+          15,
+          24
+        ]
+      ],
+      "line": "RAYQUAZA watches from up high, ready to take off."
+    }
+  ]
+}

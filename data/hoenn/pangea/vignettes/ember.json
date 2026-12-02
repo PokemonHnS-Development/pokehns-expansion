@@ -1,0 +1,741 @@
+{
+  "comment": "EMBER's vignettes, drafted by tools/hoenn/gen_pangea_vignette_layout.py from groups.json (9 groups on 8 spots, no two in one view), then hand-checked.",
+  "map": "Pangea_Ember_hoenn",
+  "zones": [
+    {
+      "key": "Z00",
+      "rect": [
+        0,
+        0,
+        19,
+        14
+      ]
+    },
+    {
+      "key": "Z10",
+      "rect": [
+        20,
+        0,
+        39,
+        14
+      ]
+    },
+    {
+      "key": "Z20",
+      "rect": [
+        40,
+        0,
+        59,
+        14
+      ]
+    },
+    {
+      "key": "Z30",
+      "rect": [
+        60,
+        0,
+        79,
+        14
+      ]
+    },
+    {
+      "key": "Z40",
+      "rect": [
+        80,
+        0,
+        95,
+        14
+      ]
+    },
+    {
+      "key": "Z01",
+      "rect": [
+        0,
+        15,
+        19,
+        29
+      ]
+    },
+    {
+      "key": "Z11",
+      "rect": [
+        20,
+        15,
+        39,
+        29
+      ]
+    },
+    {
+      "key": "Z21",
+      "rect": [
+        40,
+        15,
+        59,
+        29
+      ]
+    },
+    {
+      "key": "Z31",
+      "rect": [
+        60,
+        15,
+        79,
+        29
+      ]
+    },
+    {
+      "key": "Z41",
+      "rect": [
+        80,
+        15,
+        95,
+        29
+      ]
+    },
+    {
+      "key": "Z02",
+      "rect": [
+        0,
+        30,
+        19,
+        44
+      ]
+    },
+    {
+      "key": "Z12",
+      "rect": [
+        20,
+        30,
+        39,
+        44
+      ]
+    },
+    {
+      "key": "Z22",
+      "rect": [
+        40,
+        30,
+        59,
+        44
+      ]
+    },
+    {
+      "key": "Z32",
+      "rect": [
+        60,
+        30,
+        79,
+        44
+      ]
+    },
+    {
+      "key": "Z42",
+      "rect": [
+        80,
+        30,
+        95,
+        44
+      ]
+    },
+    {
+      "key": "Z03",
+      "rect": [
+        0,
+        45,
+        19,
+        59
+      ]
+    },
+    {
+      "key": "Z13",
+      "rect": [
+        20,
+        45,
+        39,
+        59
+      ]
+    },
+    {
+      "key": "Z23",
+      "rect": [
+        40,
+        45,
+        59,
+        59
+      ]
+    },
+    {
+      "key": "Z33",
+      "rect": [
+        60,
+        45,
+        79,
+        59
+      ]
+    },
+    {
+      "key": "Z43",
+      "rect": [
+        80,
+        45,
+        95,
+        59
+      ]
+    },
+    {
+      "key": "Z04",
+      "rect": [
+        0,
+        60,
+        19,
+        73
+      ]
+    },
+    {
+      "key": "Z14",
+      "rect": [
+        20,
+        60,
+        39,
+        73
+      ]
+    },
+    {
+      "key": "Z24",
+      "rect": [
+        40,
+        60,
+        59,
+        73
+      ]
+    },
+    {
+      "key": "Z34",
+      "rect": [
+        60,
+        60,
+        79,
+        73
+      ]
+    },
+    {
+      "key": "Z44",
+      "rect": [
+        80,
+        60,
+        95,
+        73
+      ]
+    }
+  ],
+  "vignettes": [
+    {
+      "key": "CHARMANDER_PONYTA_CHARMELEON",
+      "zone": "Z22",
+      "time": "day",
+      "anchor": [
+        52,
+        44
+      ],
+      "area": [
+        49,
+        41,
+        55,
+        46
+      ],
+      "members": [
+        {
+          "species": "SPECIES_CHARMELEON",
+          "behaviour": "wander",
+          "role": "leader"
+        },
+        {
+          "species": "SPECIES_CHARMANDER",
+          "behaviour": "follow"
+        },
+        {
+          "species": "SPECIES_CHARIZARD",
+          "behaviour": "fly"
+        }
+      ],
+      "perches": [
+        [
+          50,
+          42
+        ],
+        [
+          54,
+          45
+        ],
+        [
+          54,
+          42
+        ],
+        [
+          50,
+          45
+        ]
+      ],
+      "line": "Wherever CHARIZARD goes, the little ones go too."
+    },
+    {
+      "key": "CHARMANDER_PONYTA_PONYTA",
+      "zone": "Z22",
+      "time": "day",
+      "anchor": [
+        49,
+        45
+      ],
+      "area": [
+        49,
+        41,
+        55,
+        46
+      ],
+      "members": [
+        {
+          "species": "SPECIES_PONYTA",
+          "behaviour": "wander",
+          "count": 2
+        },
+        {
+          "species": "SPECIES_RAPIDASH",
+          "behaviour": "wander",
+          "count": 2
+        }
+      ],
+      "line": "RAPIDASH pads about, curious about everything."
+    },
+    {
+      "key": "VULPIX_TORCHIC_NINETALES",
+      "zone": "Z24",
+      "time": "day",
+      "anchor": [
+        57,
+        67
+      ],
+      "area": [
+        54,
+        64,
+        60,
+        70
+      ],
+      "members": [
+        {
+          "species": "SPECIES_NINETALES",
+          "behaviour": "wander",
+          "role": "leader"
+        },
+        {
+          "species": "SPECIES_VULPIX",
+          "behaviour": "follow"
+        }
+      ],
+      "line": "NINETALES keeps looking back to check nobody's been left behind."
+    },
+    {
+      "key": "VULPIX_TORCHIC_COMBUSKEN",
+      "zone": "Z24",
+      "time": "day",
+      "anchor": [
+        54,
+        68
+      ],
+      "area": [
+        54,
+        64,
+        60,
+        70
+      ],
+      "members": [
+        {
+          "species": "SPECIES_COMBUSKEN",
+          "behaviour": "wander",
+          "role": "leader"
+        },
+        {
+          "species": "SPECIES_TORCHIC",
+          "behaviour": "follow",
+          "count": 2
+        },
+        {
+          "species": "SPECIES_COMBUSKEN",
+          "behaviour": "wander"
+        },
+        {
+          "species": "SPECIES_BLAZIKEN",
+          "behaviour": "wander"
+        }
+      ],
+      "line": "A family out for a walk, with BLAZIKEN in front."
+    },
+    {
+      "key": "GROWLITHE_CYNDAQUIL_ARCANINE",
+      "zone": "Z22",
+      "time": "night",
+      "anchor": [
+        52,
+        44
+      ],
+      "area": [
+        49,
+        41,
+        55,
+        46
+      ],
+      "members": [
+        {
+          "species": "SPECIES_ARCANINE",
+          "behaviour": "wander",
+          "role": "leader"
+        },
+        {
+          "species": "SPECIES_GROWLITHE",
+          "behaviour": "follow"
+        }
+      ],
+      "line": "ARCANINE leads the way. The little ones do their best to keep up."
+    },
+    {
+      "key": "GROWLITHE_CYNDAQUIL_QUILAVA",
+      "zone": "Z22",
+      "time": "night",
+      "anchor": [
+        49,
+        45
+      ],
+      "area": [
+        49,
+        41,
+        55,
+        46
+      ],
+      "members": [
+        {
+          "species": "SPECIES_QUILAVA",
+          "behaviour": "wander",
+          "role": "leader"
+        },
+        {
+          "species": "SPECIES_CYNDAQUIL",
+          "behaviour": "follow",
+          "count": 2
+        },
+        {
+          "species": "SPECIES_QUILAVA",
+          "behaviour": "wander"
+        },
+        {
+          "species": "SPECIES_TYPHLOSION",
+          "behaviour": "wander"
+        }
+      ],
+      "line": "Wherever TYPHLOSION goes, the little ones go too."
+    },
+    {
+      "key": "KOFFING_SLUGMA_WEEZING",
+      "zone": "Z32",
+      "time": "day",
+      "anchor": [
+        78,
+        39
+      ],
+      "area": [
+        75,
+        36,
+        81,
+        42
+      ],
+      "members": [
+        {
+          "species": "SPECIES_WEEZING",
+          "behaviour": "wander",
+          "role": "leader"
+        },
+        {
+          "species": "SPECIES_KOFFING",
+          "behaviour": "follow"
+        },
+        {
+          "species": "SPECIES_WEEZING",
+          "behaviour": "wander"
+        }
+      ],
+      "line": "WEEZING keeps looking back to check nobody's been left behind."
+    },
+    {
+      "key": "KOFFING_SLUGMA_MAGCARGO",
+      "zone": "Z32",
+      "time": "day",
+      "anchor": [
+        75,
+        40
+      ],
+      "area": [
+        75,
+        36,
+        81,
+        42
+      ],
+      "members": [
+        {
+          "species": "SPECIES_MAGCARGO",
+          "behaviour": "wander",
+          "role": "leader"
+        },
+        {
+          "species": "SPECIES_SLUGMA",
+          "behaviour": "follow",
+          "count": 2
+        },
+        {
+          "species": "SPECIES_MAGCARGO",
+          "behaviour": "wander"
+        }
+      ],
+      "line": "A family out for a walk, with MAGCARGO in front."
+    },
+    {
+      "key": "HOUNDOUR_MAGBY_HOUNDOOM",
+      "zone": "Z24",
+      "time": "night",
+      "anchor": [
+        57,
+        67
+      ],
+      "area": [
+        54,
+        64,
+        60,
+        70
+      ],
+      "members": [
+        {
+          "species": "SPECIES_HOUNDOOM",
+          "behaviour": "wander",
+          "role": "leader"
+        },
+        {
+          "species": "SPECIES_HOUNDOUR",
+          "behaviour": "follow"
+        }
+      ],
+      "line": "HOUNDOOM leads the way. The little ones do their best to keep up."
+    },
+    {
+      "key": "HOUNDOUR_MAGBY_MAGMAR",
+      "zone": "Z24",
+      "time": "night",
+      "anchor": [
+        54,
+        68
+      ],
+      "area": [
+        54,
+        64,
+        60,
+        70
+      ],
+      "members": [
+        {
+          "species": "SPECIES_MAGMAR",
+          "behaviour": "wander",
+          "role": "leader"
+        },
+        {
+          "species": "SPECIES_MAGBY",
+          "behaviour": "follow",
+          "count": 2
+        },
+        {
+          "species": "SPECIES_MAGMAR",
+          "behaviour": "wander"
+        },
+        {
+          "species": "SPECIES_MAGMORTAR",
+          "behaviour": "wander"
+        }
+      ],
+      "line": "Wherever MAGMORTAR goes, the little ones go too."
+    },
+    {
+      "key": "NUMEL_TORKOAL_SPINDA_FLAREON_CAMERUPT",
+      "zone": "Z32",
+      "time": "night",
+      "anchor": [
+        78,
+        39
+      ],
+      "area": [
+        75,
+        36,
+        81,
+        42
+      ],
+      "members": [
+        {
+          "species": "SPECIES_CAMERUPT",
+          "behaviour": "wander",
+          "role": "leader"
+        },
+        {
+          "species": "SPECIES_NUMEL",
+          "behaviour": "follow"
+        }
+      ],
+      "line": "CAMERUPT keeps looking back to check nobody's been left behind."
+    },
+    {
+      "key": "NUMEL_TORKOAL_SPINDA_FLAREON_TORKOAL",
+      "zone": "Z32",
+      "time": "night",
+      "anchor": [
+        75,
+        40
+      ],
+      "area": [
+        75,
+        36,
+        81,
+        42
+      ],
+      "members": [
+        {
+          "species": "SPECIES_TORKOAL",
+          "behaviour": "doze"
+        }
+      ],
+      "line": "TORKOAL is fast asleep. Best not to wake it."
+    },
+    {
+      "key": "NUMEL_TORKOAL_SPINDA_FLAREON_SPINDA",
+      "zone": "Z32",
+      "time": "night",
+      "anchor": [
+        81,
+        40
+      ],
+      "area": [
+        75,
+        36,
+        81,
+        42
+      ],
+      "members": [
+        {
+          "species": "SPECIES_SPINDA",
+          "behaviour": "wander",
+          "count": 2
+        }
+      ],
+      "line": "SPINDA sniffs the air, then goes back to exploring."
+    },
+    {
+      "key": "NUMEL_TORKOAL_SPINDA_FLAREON_FLAREON",
+      "zone": "Z32",
+      "time": "night",
+      "anchor": [
+        78,
+        42
+      ],
+      "area": [
+        75,
+        36,
+        81,
+        42
+      ],
+      "members": [
+        {
+          "species": "SPECIES_FLAREON",
+          "behaviour": "wander",
+          "count": 2
+        }
+      ],
+      "line": "FLAREON is in no hurry to be anywhere."
+    },
+    {
+      "key": "MOLTRES",
+      "zone": "Z11",
+      "time": "day",
+      "anchor": [
+        34,
+        21
+      ],
+      "area": [
+        31,
+        18,
+        37,
+        24
+      ],
+      "members": [
+        {
+          "species": "SPECIES_MOLTRES",
+          "behaviour": "fly"
+        }
+      ],
+      "perches": [
+        [
+          32,
+          19
+        ],
+        [
+          36,
+          23
+        ],
+        [
+          36,
+          19
+        ],
+        [
+          32,
+          23
+        ]
+      ],
+      "line": "They hop from perch to perch, keeping an eye on you."
+    },
+    {
+      "key": "ENTEI",
+      "zone": "Z11",
+      "time": "night",
+      "anchor": [
+        34,
+        21
+      ],
+      "area": [
+        31,
+        18,
+        37,
+        24
+      ],
+      "members": [
+        {
+          "species": "SPECIES_ENTEI",
+          "behaviour": "wander"
+        }
+      ],
+      "line": "ENTEI pads about, curious about everything."
+    },
+    {
+      "key": "GROUDON",
+      "zone": "Z44",
+      "time": "day",
+      "anchor": [
+        83,
+        62
+      ],
+      "area": [
+        80,
+        59,
+        86,
+        65
+      ],
+      "members": [
+        {
+          "species": "SPECIES_GROUDON",
+          "behaviour": "doze"
+        }
+      ],
+      "line": "GROUDON is snoring softly."
+    }
+  ]
+}
