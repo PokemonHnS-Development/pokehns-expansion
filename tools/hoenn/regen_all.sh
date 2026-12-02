@@ -32,6 +32,7 @@ GENERATORS=(
     gen_hoenn_strait         # Tidal Strait maps, Route 41 rocks
     gen_hoenn_base_entrances # Johto/Kanto base entrance metatiles (before spots)
     gen_hoenn_base_spots     # secret base spots, chamber-bases
+    gen_pangea_metatiles     # 2.2 extra metatiles for Pangea maps (before the composed maps that draw them)
     gen_pangea_mockups       # 2.2 biome mockups (their .bin is the base of each Pangea map; before composed maps)
     gen_hoenn_composed_maps  # maps and patches painted from other layouts
     gen_pangea_joins         # edge triggers between Pangea maps (2.2-13; after the composed maps)

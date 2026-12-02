@@ -862,6 +862,7 @@ gSpecials::
 	@ (end of 2.2's shared specials)
 
 	@ Hoenn & Seek 2.2, builder lane A: lane A's 2.2 specials go here
+	def_special HoennPangeaHeartGate @ 2.2-22
 	@ (end of 2.2 lane A's specials)
 
 	@ Hoenn & Seek 2.2, builder lane B: lane B's 2.2 specials go here

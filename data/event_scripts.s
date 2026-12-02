@@ -337,6 +337,7 @@ gStdScripts_End::
 	.include "data/maps/Pangea_Shore_hoenn/scripts.inc" @ Hoenn & Seek 2.2-19
 	.include "data/maps/Pangea_Deep_hoenn/scripts.inc" @ Hoenn & Seek 2.2-20
 	.include "data/maps/Pangea_Caverns_hoenn/scripts.inc" @ Hoenn & Seek 2.2-21
+	.include "data/maps/Pangea_Ruins_hoenn/scripts.inc" @ Hoenn & Seek 2.2-22
 	.include "data/scripts/hoenn_pangea_joins.inc" @ Hoenn & Seek 2.2-13: edge triggers between Pangea maps (generated)
 	.include "data/maps/Pangea_Test_hoenn/scripts.inc" @ Hoenn & Seek 2.2-07 (streaming test map)
 	.include "data/maps/LilycoveCity_ContestHall/scripts.inc"

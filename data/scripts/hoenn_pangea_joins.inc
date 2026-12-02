@@ -454,3 +454,133 @@ PangeaJoin_Pangea_Caverns_hoenn_33_0::
 	warp MAP_PANGEA_HIGHLANDS_HOENN, 31, 56
 	waitstate
 	end
+
+PangeaJoin_Pangea_Caverns_hoenn_63_24::
+	warp MAP_PANGEA_RUINS_HOENN, 1, 26
+	waitstate
+	end
+
+PangeaJoin_Pangea_Caverns_hoenn_63_25::
+	warp MAP_PANGEA_RUINS_HOENN, 1, 27
+	waitstate
+	end
+
+PangeaJoin_Pangea_Caverns_hoenn_63_26::
+	warp MAP_PANGEA_RUINS_HOENN, 1, 27
+	waitstate
+	end
+
+PangeaJoin_Pangea_Caverns_hoenn_63_27::
+	warp MAP_PANGEA_RUINS_HOENN, 1, 28
+	waitstate
+	end
+
+PangeaJoin_Pangea_Caverns_hoenn_63_28::
+	warp MAP_PANGEA_RUINS_HOENN, 1, 28
+	waitstate
+	end
+
+PangeaJoin_Pangea_Caverns_hoenn_63_29::
+	warp MAP_PANGEA_RUINS_HOENN, 1, 29
+	waitstate
+	end
+
+PangeaJoin_Pangea_Ruins_hoenn_0_26::
+	warp MAP_PANGEA_CAVERNS_HOENN, 62, 24
+	waitstate
+	end
+
+PangeaJoin_Pangea_Ruins_hoenn_0_27::
+	warp MAP_PANGEA_CAVERNS_HOENN, 62, 26
+	waitstate
+	end
+
+PangeaJoin_Pangea_Ruins_hoenn_0_28::
+	warp MAP_PANGEA_CAVERNS_HOENN, 62, 27
+	waitstate
+	end
+
+PangeaJoin_Pangea_Ruins_hoenn_0_29::
+	warp MAP_PANGEA_CAVERNS_HOENN, 62, 29
+	waitstate
+	end
+
+PangeaJoin_Pangea_Ruins_hoenn_26_55::
+	warp MAP_PANGEA_SHORE_HOENN, 26, 1
+	waitstate
+	end
+
+PangeaJoin_Pangea_Ruins_hoenn_27_55::
+	warp MAP_PANGEA_SHORE_HOENN, 27, 1
+	waitstate
+	end
+
+PangeaJoin_Pangea_Ruins_hoenn_28_55::
+	warp MAP_PANGEA_SHORE_HOENN, 28, 1
+	waitstate
+	end
+
+PangeaJoin_Pangea_Ruins_hoenn_29_55::
+	warp MAP_PANGEA_SHORE_HOENN, 29, 1
+	waitstate
+	end
+
+PangeaJoin_Pangea_Ruins_hoenn_30_55::
+	warp MAP_PANGEA_SHORE_HOENN, 30, 1
+	waitstate
+	end
+
+PangeaJoin_Pangea_Ruins_hoenn_31_55::
+	warp MAP_PANGEA_SHORE_HOENN, 31, 1
+	waitstate
+	end
+
+PangeaJoin_Pangea_Ruins_hoenn_32_55::
+	warp MAP_PANGEA_SHORE_HOENN, 32, 1
+	waitstate
+	end
+
+PangeaJoin_Pangea_Ruins_hoenn_33_55::
+	warp MAP_PANGEA_SHORE_HOENN, 33, 1
+	waitstate
+	end
+
+PangeaJoin_Pangea_Shore_hoenn_26_0::
+	warp MAP_PANGEA_RUINS_HOENN, 26, 54
+	waitstate
+	end
+
+PangeaJoin_Pangea_Shore_hoenn_27_0::
+	warp MAP_PANGEA_RUINS_HOENN, 27, 54
+	waitstate
+	end
+
+PangeaJoin_Pangea_Shore_hoenn_28_0::
+	warp MAP_PANGEA_RUINS_HOENN, 28, 54
+	waitstate
+	end
+
+PangeaJoin_Pangea_Shore_hoenn_29_0::
+	warp MAP_PANGEA_RUINS_HOENN, 29, 54
+	waitstate
+	end
+
+PangeaJoin_Pangea_Shore_hoenn_30_0::
+	warp MAP_PANGEA_RUINS_HOENN, 30, 54
+	waitstate
+	end
+
+PangeaJoin_Pangea_Shore_hoenn_31_0::
+	warp MAP_PANGEA_RUINS_HOENN, 31, 54
+	waitstate
+	end
+
+PangeaJoin_Pangea_Shore_hoenn_32_0::
+	warp MAP_PANGEA_RUINS_HOENN, 32, 54
+	waitstate
+	end
+
+PangeaJoin_Pangea_Shore_hoenn_33_0::
+	warp MAP_PANGEA_RUINS_HOENN, 33, 54
+	waitstate
+	end
