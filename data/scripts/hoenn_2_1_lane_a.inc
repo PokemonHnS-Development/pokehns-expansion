@@ -662,16 +662,20 @@ HoennSeek_Text_TypeSteel:
 HoennSeek_Text_TypeFairy:
 	.string "FAIRY$"
 
-@ ---- EXPLORER BRIDGETTE (Route 111) ----
+@ ---- HYPE BEAST BRIDGETTE (Lilycove City, first in line at the DEPT. STORE) ----
+@ Brock (Dec 2): she was an explorer from SINNOH by the DESERT RUINS; now she's
+@ a LILYCOVE hype beast camped outside the DEPT. STORE for the next drop. Same
+@ team, same voice: Brock asked to keep his wording, so each line is his with
+@ only the explorer bits swapped (ruins -> the drop, field notes -> her story).
 HoennSeek_Text_BridgetteMeet::
-	.string "Oh! Hi. Sorry, the wind out here eats\n"
-	.string "every single sound.\p"
-	.string "I'm BRIDGETTE. I flew in from SINNOH for\n"
-	.string "these ruins, which sounds cooler than\l"
-	.string "it is.\p"
-	.string "They hum at night, by the way. I've been\n"
-	.string "mapping them for weeks. I'm totally\l"
-	.string "normal about it.$"
+	.string "Oh! Hi. Sorry, the line's behind me.\n"
+	.string "I've been here since 4 AM.\p"
+	.string "I'm BRIDGETTE. LILYCOVE born and raised.\n"
+	.string "I'm camping out for a sneaker drop,\l"
+	.string "which sounds cooler than it is.\p"
+	.string "It's a SWAMPERT collab, by the way. Two\n"
+	.string "hundred pairs. I'm copping two. I'm\l"
+	.string "totally normal about it.$"
 
 HoennSeek_Text_BridgetteNameAidan::
 	.string "Wait, your name's {PLAYER}? My boyfriend's\n"
@@ -688,7 +692,7 @@ HoennSeek_Text_BridgetteAgain::
 
 HoennSeek_Text_BridgetteStronger::
 	.string "Okay, so I may have been training instead\n"
-	.string "of mapping. Don't tell anyone.\p"
+	.string "of refreshing the drop. Don't tell anyone.\p"
 	.string "My team's way stronger now. Like, scary.\n"
 	.string "Wanna see?$"
 
@@ -697,7 +701,8 @@ HoennSeek_Text_BridgetteAsk::
 	.string "find out?$"
 
 HoennSeek_Text_BridgetteGo::
-	.string "Okay, let's go! No hard feelings if I win!$"
+	.string "Okay, let's go! No hard feelings if I win!\n"
+	.string "Just don't scuff the sneakers.$"
 
 HoennSeek_Text_BridgetteDefeat::
 	.string "No, because how did you even do that?$"
@@ -706,7 +711,7 @@ HoennSeek_Text_BridgetteWon::
 	.string "That was so fun. I'm gonna replay it in my\n"
 	.string "head all night.\p"
 	.string "Come back tomorrow. I'll have a\n"
-	.string "new strategy.$"
+	.string "new strategy. And a new fit.$"
 
 HoennSeek_Text_BridgetteRan::
 	.string "You ran? In front of me? That's chud\n"
@@ -715,17 +720,17 @@ HoennSeek_Text_BridgetteRan::
 	.string "I didn't see that.$"
 
 HoennSeek_Text_BridgetteDecline::
-	.string "That's fine. I'll just be here. Alone. In a\n"
-	.string "desert. It's fine.$"
+	.string "That's fine. I'll just be here. Alone. In\n"
+	.string "a line. It's fine.$"
 
 HoennSeek_Text_BridgetteToday::
-	.string "I'm battled out for today. The ruins need\n"
+	.string "I'm battled out for today. The drop needs\n"
 	.string "me. Come back tomorrow.$"
 
 HoennSeek_Text_BridgetteHardWon::
 	.string "Everyone at full strength and you STILL\n"
 	.string "won? Fire.\p"
-	.string "I'm putting this in my field notes. In pen.\n"
+	.string "I'm posting this on my story. Pinned.\n"
 	.string "That's how serious this is.$"
 
 @ ---- SKYDIVER AIDAN (Route 119, the ledge above the Weather Institute) ----

@@ -1007,19 +1007,19 @@ HoennSeek_Text_JournalRyanRunsFoundText::
 	.string "RYAN only speaks Mandarin. He\nalways asks if he can say one\lthing, then says a lot more:\llocking in, coffee, PIZZA, bikes,\ljokes, divorce, showers...$"
 
 HoennSeek_Text_JournalFriendBridgetteHint::
-	.string "An explorer?$"
+	.string "A hype beast?$"
 
 HoennSeek_Text_JournalFriendBridgetteTitle::
-	.string "EXPLORER BRIDGETTE$"
+	.string "BRIDGETTE in line$"
 
 HoennSeek_Text_JournalFriendBridgetteRumor::
-	.string "An explorer from SINNOH camps in\nthe ROUTE 111 desert, right by the\lDESERT RUINS. She battles anyone\lwho finds her.$"
+	.string "A hype beast from LILYCOVE camps\noutside the DEPT. STORE for every\ldrop. She battles anyone who\lfinds her.$"
 
 HoennSeek_Text_JournalFriendBridgetteFoundText::
-	.string "BRIDGETTE, the explorer by the\nDESERT RUINS. One battle a day, if\lyou're up for it.$"
+	.string "BRIDGETTE, the hype beast outside\nthe LILYCOVE DEPT. STORE. One\lbattle a day, if you're up for it.$"
 
 HoennSeek_Text_JournalFriendBridgetteWhen::
-	.string "Once a day, by the DESERT RUINS.$"
+	.string "Once a day, outside the LILYCOVE\nDEPT. STORE.$"
 
 HoennSeek_Text_JournalFriendAidanHint::
 	.string "A skydiver?$"

@@ -1,8 +1,9 @@
 // Hoenn & Seek 2.1-12/14: the friend trainers (2.1 plan section 10; lane A).
 //
 // Bryan's three friends are Easter eggs: out-of-the-way trainers you can
-// battle once a day, for prize money only. EXPLORER BRIDGETTE (Route 111, by
-// the Desert Ruins), SKYDIVER AIDAN (Route 119's ledge above the Weather
+// battle once a day, for prize money only. HYPE BEAST BRIDGETTE (Lilycove,
+// first in line outside the DEPT. STORE; an explorer by the Desert Ruins until
+// Brock's Dec 2 rework), SKYDIVER AIDAN (Route 119's ledge above the Weather
 // Institute) and ATHLETE BROCK (the north end of Route 115's beach) share one
 // script, HoennSeek_EventScript_FriendTalk (data/scripts/hoenn_2_1_lane_a.inc);
 // everything that differs between them is in sFriends.
@@ -10,7 +11,7 @@
 // - IDs: Emerald's unused trainer slots, renamed in data/hoenn/trainer_parties.party
 //   (like DAMIAN): BRIDGETTE is TRAINER_KAYLEE, AIDAN TRAINER_DUDLEY, BROCK
 //   TRAINER_TERRY. gen_hoenn_ids.py's LATE_TRAINERS gives them the last Hoenn
-//   IDs, so no 2.0 trainer moved. Classes EXPLORER / SKYDIVER / ATHLETE are new
+//   IDs, so no 2.0 trainer moved. Classes HYPE BEAST / SKYDIVER / ATHLETE are new
 //   (include/constants/trainers.h, src/battle_main.c).
 // - Levels: the top-90 ladder (HoennScaledAce(HOENN_LADDER_TOP_90): your
 //   progress cap, 87 after Brendan & May, 90 after Red), gaps kept;
