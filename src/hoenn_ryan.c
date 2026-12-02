@@ -6,8 +6,8 @@
 //   Chinese characters; the 14 toned vowels it lacked are drawn by
 //   tools/hoenn/gen_hoenn_pinyin_glyphs.py). Every talk opens the same way,
 //   "Wǒ kěyǐ shuō yí jù ma?" (我可以说一句吗？ "Can I say something?"), and he
-//   says a lot more than one thing, then "Hǎo, wǒ shuō wán le." (好，我说完了。
-//   "Okay, I'm done."). Nobody translates him. The hanzi and English of every
+//   says a lot more than one thing, then "Zhè jiù shì Dào." (这就是道。
+//   "Such is the Dao."; Bryan, Nov 30). Nobody translates him. The hanzi and English of every
 //   line are in hoenn-docs/2.1-ryan.md.
 //
 // Where he is
@@ -23,9 +23,9 @@
 // `callstd MSGBOX_DEFAULT`, like the hint NPCs)
 //   The first meeting is its own text (HoennRyanMet ends it). After that his
 //   rants take turns (VAR_HOENN_RYAN_TURN): lock in, coffee and sushi, the
-//   stationary bike, vacation jokes. Bryan writes every rant himself (2.1-36e, Nov 29); the
-//   five earlier ones were retired. The texts are in
-//   data/scripts/hoenn_2_1_lane_b.inc's 2.1-30 section.
+//   stationary bike, vacation jokes, unmarried men, showers (2.2). Bryan writes
+//   every rant himself (2.1-36e, Nov 29); the five earlier ones were retired.
+//   The texts are in data/scripts/hoenn_2_1_lane_b.inc's 2.1-30 section.
 #include "global.h"
 #include "event_data.h"
 #include "hoenn.h"
@@ -78,6 +78,8 @@ extern const u8 HoennSeek_Text_RyanLockIn[];
 extern const u8 HoennSeek_Text_RyanCoffeeSushi[];
 extern const u8 HoennSeek_Text_RyanBike[];
 extern const u8 HoennSeek_Text_RyanVacationJokes[];
+extern const u8 HoennSeek_Text_RyanUnmarriedMen[];
+extern const u8 HoennSeek_Text_RyanShowers[];
 
 static const u8 *const sRants[] =
 {
@@ -85,6 +87,8 @@ static const u8 *const sRants[] =
     HoennSeek_Text_RyanCoffeeSushi,
     HoennSeek_Text_RyanBike,
     HoennSeek_Text_RyanVacationJokes,
+    HoennSeek_Text_RyanUnmarriedMen,
+    HoennSeek_Text_RyanShowers,
 };
 
 static u32 Today(void)
