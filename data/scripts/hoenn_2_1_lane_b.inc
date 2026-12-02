@@ -792,7 +792,14 @@ HoennSeek_EventScript_Ryan::
 	faceplayer
 	goto_if_unset FLAG_HOENN_RYAN_MET, HoennSeek_EventScript_RyanFirst
 	callnative HoennSeek_RyanLine
+@ A rant is a few texts in a row (the message buffer, gStringVar4, holds
+@ 1,000 bytes, and a long rant is more). HoennSeek_RyanPart hands out the next
+@ one, sets its speaker (the crowd's line in the movie rant gets a name box)
+@ and leaves VAR_0x8004 TRUE while more follow.
+HoennSeek_EventScript_RyanPart:
+	callnative HoennSeek_RyanPart
 	callstd MSGBOX_DEFAULT
+	goto_if_eq VAR_0x8004, TRUE, HoennSeek_EventScript_RyanPart
 	release
 	end
 
@@ -850,7 +857,9 @@ HoennSeek_Text_RyanLockIn::
 	.string "diào de língtóu.\p"
 	.string "Nǐ shì Shìjiè Wǔbǎi Qiáng gōngsī\n"
 	.string "zhàng shang de liǎng fēn qián,\l"
-	.string "tāmen yìdiǎnr dōu bú zàihu nǐ.\p"
+	.string "tāmen yìdiǎnr dōu bú zàihu nǐ.$"
+
+HoennSeek_Text_RyanLockIn2::
 	.string "Gěi wǒ gǎocuò! Zhè bèizi, měi ge rén\n"
 	.string "dōu huì dédào zìjǐ yīng dé de.\p"
 	.string "Zhǐyào nǔlì,\n"
@@ -944,7 +953,9 @@ HoennSeek_Text_RyanVacationJokes::
 	.string "Yǒu ge rén diǎn tiěbǎnshāo wàimài.\p"
 	.string "Dì-yī cì yuēhuì, tiěbǎnshāo shīfu\n"
 	.string "tài lìhai le, nán de yǒudiǎnr pà.\l"
-	.string "Ránhòu nǚ de gēn shīfu zǒu le.\p"
+	.string "Ránhòu nǚ de gēn shīfu zǒu le.$"
+
+HoennSeek_Text_RyanVacationJokes2::
 	.string "Yí ge jiè le yǐn de rén,\n"
 	.string "zhǐ hē wú jiǔjīng de xǐshǒuyè.\p"
 	.string "Zìzhùcān de “wù wàng nǐ zhōng yǒu\n"
@@ -980,7 +991,9 @@ HoennSeek_Text_RyanUnmarriedMen::
 	.string "zìjǐ jié guo hūn, nǐ jiù shì huàirén.\p"
 	.string "Dàn nǐ bǎ méi jié guo hūn de nà ge,\n"
 	.string "gēn yí ge sìshí suì lí guo hūn de\l"
-	.string "nán de bǐ yì bǐ…\p"
+	.string "nán de bǐ yì bǐ…$"
+
+HoennSeek_Text_RyanUnmarriedMen2::
 	.string "Wǒ juéde wǒ gèng xiǎng gēn lí guo\n"
 	.string "hūn de nà ge hē bēi píjiǔ.\p"
 	.string "Yīnwèi lìng yí ge yǒudiǎnr bú duìjìn.\n"
@@ -1030,7 +1043,9 @@ HoennSeek_Text_RyanShowers::
 	.string "de dònggǎn dānchē, chū yì shēn dà\l"
 	.string "hàn, ránhòu jiù zài hàn lǐ mèn dào\l"
 	.string "wǎnshang shíyī diǎn.\p"
-	.string "Nǐ yǐwéi wǒ shì shéi, Qiáobùsī ma?\p"
+	.string "Nǐ yǐwéi wǒ shì shéi, Qiáobùsī ma?$"
+
+HoennSeek_Text_RyanShowers2::
 	.string "Wǒ shēnbiān yǒu rén, wǒ shì zhēn de\n"
 	.string "xīwàng tāmen duì wǒ yǒu hǎo\l"
 	.string "yìnxiàng de.\p"
@@ -1088,7 +1103,9 @@ HoennSeek_Text_RyanDeath::
 	.string "shìjiè jiù chóngqǐ yí cì.\p"
 	.string "Suǒyǐ xià cì nǐ wèile fā yì fēng\n"
 	.string "yóujiàn yālì hěn dà de shíhou,\l"
-	.string "jìzhù: nǐ huì sǐ.\p"
+	.string "jìzhù: nǐ huì sǐ.$"
+
+HoennSeek_Text_RyanDeath2::
 	.string "Nǐ lǎobǎn huì sǐ. Nǐ suǒyǒu de kèhù\n"
 	.string "dōu huì sǐ.\p"
 	.string "Nǐ xiànzài zuò de yíqiè, liǎng dài rén\n"
@@ -1105,6 +1122,82 @@ HoennSeek_Text_RyanDeath::
 	.string "xiōngdi. Shì xǐjù, wǒ měi yì fēnzhōng\l"
 	.string "dōu hěn xiǎngshòu.\p"
 	.string "Zhè jiù shì Dào.$"
+
+@ The movie rant (2.2): box 17 is someone in the crowd, so it's three texts.
+@ HoennSeek_RyanLine sets VAR_0x8004 to 1 after part one.
+HoennSeek_Text_RyanMovie::
+	.string "Wǒ kěyǐ shuō yí jù ma?\p"
+	.string "Yǒu ge gēmenr pǎo lái gēn wǒ shuō: “Wǒ\n"
+	.string "yǐwéi Nuǎnnuǎn Nèihán Guāng shì xǐjù,\l"
+	.string "jiéguǒ bǎ wǒ de dì yī cì yuēhuì huǐ le.”\p"
+	.string "Wǒ bù néng zài lái yí cì le. Wǒ bù néng\n"
+	.string "dāng nà ge gěi nǚshēng kàn le yí bù hǎo\l"
+	.string "diànyǐng, jiéguǒ bǎ yuēhuì gǎozá de rén.\p"
+	.string "Yīnggāi méishì ba. Wǒ zhǐ néng xiāngxìn\n"
+	.string "tā yìngzhe tóupí kàn wán le, ránhòu\l"
+	.string "shuō: “Zhè diànyǐng búcuò. Xièxie nǐ dài\l"
+	.string "wǒ lái.”\p"
+	.string "Ránhòu yòu yǒu ge gēmenr gēn wǒ shuō:\n"
+	.string "“Wǒ péngyou ràng wǒ tuījiàn diànyǐng,\l"
+	.string "wǒ shuō Dēngtǎ. Dì èr tiān tā qì sǐ le,\l"
+	.string "yīnwèi nà shì yuēhuì.”\p"
+	.string "Shuō zhēn de? Shénjīng diǎnxíng de rén\n"
+	.string "hái hǎo ma? Dēngtǎ shì hěn bàng de\l"
+	.string "yuēhuì diànyǐng. Tā gěi nǐmen liáotiān\l"
+	.string "de huàtí a!\p"
+	.string "Bù kāi wánxiào, jiù shì zhège shùjù ràng\n"
+	.string "wǒ juéde wǒ nǎozi li yǒu diǎnr fēngkuáng\l"
+	.string "de dōngxi. Yīnwèi duì wǒ lái shuō, zhè\l"
+	.string "gēnběn bú shì wèntí!$"
+
+HoennSeek_Text_RyanMovie2::
+	.string "“Kěnéng shì měirényú nà chǎng xì. Hái\n"
+	.string "yǒu fàngpì.” Hǎo, suǒyǐ nǐ xiǎng shuō\l"
+	.string "shénme? “Yuēhuì kàn bù héshì.”\p"
+	.string "Nǐ… tā mā de… Nǐ zhīdào shénme ràng wǒ\n"
+	.string "huǒdà ma? Nǐmen dōu shì wúshénlùnzhě!\l"
+	.string "Ránhòu yòu shuō: “Fàngpì? Yuēhuì de\l"
+	.string "shíhou? Huì shānghài wǒmen cuìruò\l"
+	.string "de gǎnqíng!”\p"
+	.string "Nǐmen nà tào “nǎxiē diànyǐng néng gēn\n"
+	.string "nǚshēng yìqǐ kàn” de guīju, shuō zhēn\l"
+	.string "de, cái shì yànnǚ!\p"
+	.string "Ránhòu nǐmen shuō wǒ yànnǚ, jiù yīnwèi\n"
+	.string "wǒ bù zhīdào Nèilì Tàiluò Luósī 1924\l"
+	.string "nián yíng le Huái’émíng zhōuzhǎng\l"
+	.string "xuǎnjǔ, xiōngdì!\p"
+	.string "Wǒ yào fēng le! Gēn wǒ yìqǐ kàn diànyǐng\n"
+	.string "de měi ge rén, wǒ dōu xiāngxìn tāmen shì\l"
+	.string "chéngniánrén. Tāmen zìjǐ de shì zìjǐ\l"
+	.string "néng gǎodìng.\p"
+	.string "Nǐ zhīdào wǒ kàn guo duōshao yǒu\n"
+	.string "chuángxì de diànyǐng ma? Wǒ shísì suì\l"
+	.string "de shíhou gēn wǒ bà mā zuò zài shāfā\l"
+	.string "shang kàn de! Wǒ tā mā de\l"
+	.string "bú zàihu, xiōngdì!$"
+
+HoennSeek_Text_RyanMovie3::
+	.string "Chéngniánrén kàn huòjiǎng de R jí\n"
+	.string "diànyǐng, chuángxì de shíhou hái wǔ\l"
+	.string "yǎnjing? Jiù tā mā de kàn diànyǐng! Nà\l"
+	.string "bú shì zhēn de! Nà shì diànyǐng!\p"
+	.string "Nǐ bù xiāngxìn nǐ yuēhuì de nà ge rén,\n"
+	.string "kěnéng huì àishang de rén, kěnéng huì\l"
+	.string "yìqǐ chéngjiā de rén, shì yí ge yǒu zìjǐ\l"
+	.string "xiǎngfǎ de zhēn rén.\p"
+	.string "Nǐ yǐwéi zhǐ yǒu nǐ shì zhēn rén! Nǐ\n"
+	.string "kànzhe rénkǒu tǒngjì shuō: “Hāi, zhè\l"
+	.string "bù diànyǐng bú shìhé tāmen kàn!”$"
+
+HoennSeek_Text_RyanMovieCrowd::
+	.string "Tā fāfēng de shíhou kàn qǐlai hǎo\n"
+	.string "shòu a.$"
+
+HoennSeek_Text_RyanMovieEnd::
+	.string "Wǒ de tiān. Zhè shì biérén duì wǒ shuō\n"
+	.string "guo de zuì hǎotīng de huà.\p"
+	.string "Zhè jiù shì Dào.$"
+
 
 @ ---- May's call (2.1-30): BRENDAN saw you meet RYAN
 HoennSeek_Text_CallRyan:

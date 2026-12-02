@@ -24,11 +24,13 @@
 //   The first meeting is its own text (HoennRyanMet ends it). After that his
 //   rants take turns (VAR_HOENN_RYAN_TURN): lock in, coffee and sushi, the
 //   stationary bike, vacation jokes, unmarried men, showers (2.2), we all die
-//   someday (2.2). Bryan writes
-//   every rant himself (2.1-36e, Nov 29); the five earlier ones were retired.
+//   someday (2.2), the movie take (2.2: box 17 is someone in the crowd, so
+//   HoennSeek_RyanLine sets VAR_0x8004 and the script plays the rest).
+//   Bryan writes every rant himself (2.1-36e, Nov 29); the five earlier ones were retired.
 //   The texts are in data/scripts/hoenn_2_1_lane_b.inc's 2.1-30 section.
 #include "global.h"
 #include "event_data.h"
+#include "field_name_box.h"
 #include "hoenn.h"
 #include "rtc.h"
 #include "script.h"
@@ -74,25 +76,51 @@ static const u16 sHideFlags[RYAN_FACILITY_COUNT] =
     [RYAN_PYRAMID] = FLAG_HOENN_RYAN_HIDE_PYRAMID,
 };
 
-// His rants, in the order they come.
+// His rants, in the order they come. Each is a NULL-ended list of texts,
+// played one after another: the field message buffer (gStringVar4) holds
+// 1,000 bytes, so a long rant is split at a box break (two-byte toned
+// letters make the pinyin longer than it looks).
 extern const u8 HoennSeek_Text_RyanLockIn[];
+extern const u8 HoennSeek_Text_RyanLockIn2[];
 extern const u8 HoennSeek_Text_RyanCoffeeSushi[];
 extern const u8 HoennSeek_Text_RyanBike[];
 extern const u8 HoennSeek_Text_RyanVacationJokes[];
+extern const u8 HoennSeek_Text_RyanVacationJokes2[];
 extern const u8 HoennSeek_Text_RyanUnmarriedMen[];
+extern const u8 HoennSeek_Text_RyanUnmarriedMen2[];
 extern const u8 HoennSeek_Text_RyanShowers[];
+extern const u8 HoennSeek_Text_RyanShowers2[];
 extern const u8 HoennSeek_Text_RyanDeath[];
+extern const u8 HoennSeek_Text_RyanDeath2[];
+extern const u8 HoennSeek_Text_RyanMovie[];
+extern const u8 HoennSeek_Text_RyanMovie2[];
+extern const u8 HoennSeek_Text_RyanMovie3[];
+extern const u8 HoennSeek_Text_RyanMovieCrowd[];
+extern const u8 HoennSeek_Text_RyanMovieEnd[];
 
-static const u8 *const sRants[] =
+static const u8 *const sRantLockIn[] = {HoennSeek_Text_RyanLockIn, HoennSeek_Text_RyanLockIn2, NULL};
+static const u8 *const sRantCoffeeSushi[] = {HoennSeek_Text_RyanCoffeeSushi, NULL};
+static const u8 *const sRantBike[] = {HoennSeek_Text_RyanBike, NULL};
+static const u8 *const sRantVacationJokes[] = {HoennSeek_Text_RyanVacationJokes, HoennSeek_Text_RyanVacationJokes2, NULL};
+static const u8 *const sRantUnmarriedMen[] = {HoennSeek_Text_RyanUnmarriedMen, HoennSeek_Text_RyanUnmarriedMen2, NULL};
+static const u8 *const sRantShowers[] = {HoennSeek_Text_RyanShowers, HoennSeek_Text_RyanShowers2, NULL};
+static const u8 *const sRantDeath[] = {HoennSeek_Text_RyanDeath, HoennSeek_Text_RyanDeath2, NULL};
+static const u8 *const sRantMovie[] = {HoennSeek_Text_RyanMovie, HoennSeek_Text_RyanMovie2, HoennSeek_Text_RyanMovie3, HoennSeek_Text_RyanMovieCrowd, HoennSeek_Text_RyanMovieEnd, NULL};
+
+static const u8 *const *const sRants[] =
 {
-    HoennSeek_Text_RyanLockIn,
-    HoennSeek_Text_RyanCoffeeSushi,
-    HoennSeek_Text_RyanBike,
-    HoennSeek_Text_RyanVacationJokes,
-    HoennSeek_Text_RyanUnmarriedMen,
-    HoennSeek_Text_RyanShowers,
-    HoennSeek_Text_RyanDeath,
+    sRantLockIn,
+    sRantCoffeeSushi,
+    sRantBike,
+    sRantVacationJokes,
+    sRantUnmarriedMen,
+    sRantShowers,
+    sRantDeath,
+    sRantMovie,
 };
+
+// The movie rant's box 17 is someone in the crowd (Bryan, Dec 2).
+static const u8 sNameAudience[] = _("AUDIENCE");
 
 static u32 Today(void)
 {
@@ -115,13 +143,27 @@ void HoennUpdateRyan(void)
     }
 }
 
-// callnative HoennSeek_RyanLine: the next rant (once you've met him).
+// callnative HoennSeek_RyanLine: picks the next rant (once you've met him);
+// HoennSeek_RyanPart then plays it.
 void HoennSeek_RyanLine(struct ScriptContext *ctx)
 {
     u16 turn = VarGet(VAR_HOENN_RYAN_TURN);
 
     VarSet(VAR_HOENN_RYAN_TURN, turn + 1);
-    ctx->data[0] = (u32)sRants[turn % ARRAY_COUNT(sRants)];
+    gSpecialVar_0x8005 = turn % ARRAY_COUNT(sRants); // which rant
+    gSpecialVar_0x8006 = 0;                           // which part of it
+}
+
+// callnative HoennSeek_RyanPart: the next text of the rant (in data[0], for
+// callstd MSGBOX_DEFAULT), its speaker, and VAR_0x8004 TRUE if more follow.
+void HoennSeek_RyanPart(struct ScriptContext *ctx)
+{
+    const u8 *const *rant = sRants[gSpecialVar_0x8005];
+    const u8 *text = rant[gSpecialVar_0x8006++];
+
+    ctx->data[0] = (u32)text;
+    gSpeakerName = (text == HoennSeek_Text_RyanMovieCrowd) ? sNameAudience : NULL;
+    gSpecialVar_0x8004 = (rant[gSpecialVar_0x8006] != NULL);
 }
 
 // special HoennRyanMet: the end of the first meeting.
