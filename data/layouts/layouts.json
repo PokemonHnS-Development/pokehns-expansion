@@ -16469,6 +16469,18 @@
       "layout_version": "emerald"
     },
     {
+      "id": "LAYOUT_PANGEA_SHORE_HOENN",
+      "name": "Pangea_Shore_hoenn_Layout",
+      "width": 64,
+      "height": 56,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_Dewford",
+      "border_filepath": "data/layouts/Pangea_Shore_hoenn/border.bin",
+      "blockdata_filepath": "data/layouts/Pangea_Shore_hoenn/map.bin",
+      "game_version": "hns",
+      "layout_version": "emerald"
+    },
+    {
       "id": "LAYOUT_CELADON_CITY_FLORISTS_HOUSE_HOENN",
       "name": "CeladonCity_FloristsHouse_hoenn_Layout",
       "width": 13,
