@@ -43,7 +43,7 @@ P = lambda *a: os.path.join(ROOT, *a)
 import gen_hoenn_pangea as gp  # noqa: E402
 import gen_hoenn_pangea_groups as gg  # noqa: E402
 import check_screens as cs  # noqa: E402
-from gen_hoenn_ow_mons import LAND, WATER  # noqa: E402
+from gen_hoenn_pangea import LAND, WATER, SEAWEED  # noqa: E402  (LAND includes THE DEEP's seabed)
 
 MAPS = {"EDGE": "Pangea_Edge_hoenn", "FOREST": "Pangea_Forest_hoenn", "RIVERLANDS": "Pangea_Riverlands_hoenn",
         "SHORE": "Pangea_Shore_hoenn", "DEEP": "Pangea_Deep_hoenn", "CAVERNS": "Pangea_Caverns_hoenn",
@@ -108,7 +108,7 @@ def reachable(c, w, h, start, surf=False):
                 continue
             col, e1, beh = c[nx, ny]
             wet = surf and beh in WATER
-            if col or (beh not in LAND and not wet):
+            if col or (beh not in LAND and beh not in SEAWEED and not wet):
                 continue
             if not wet and c[x, y][2] not in WATER and e0 not in (0, 15) and e1 not in (0, 15) and e0 != e1:
                 continue
@@ -317,12 +317,32 @@ def build(biome, dry):
             pick = max(free, key=lambda i: wetness[i] if needs_water(g) else -wetness[i])
             free.remove(pick)
             at[g["key"]] = pick
-    # zones: a grid
-    zones = []
-    for zy in range(0, h, ZONE_H):
-        for zx in range(0, w, ZONE_W):
-            zones.append({"key": f"Z{zx // ZONE_W}{zy // ZONE_H}",
-                          "rect": [zx, zy, min(w, zx + ZONE_W) - 1, min(h, zy + ZONE_H) - 1]})
+    # zones: a grid, shifted so the used spots' areas lose least to it (an
+    # area may only reach 2 tiles past its zone), within 32 zones
+    def grid(ox, oy):
+        xs = sorted({0} | {x for x in range(ox, w, ZONE_W) if x > 0})
+        ys = sorted({0} | {y for y in range(oy, h, ZONE_H) if y > 0})
+        out = []
+        for j, zy in enumerate(ys):
+            for i, zx in enumerate(xs):
+                x1 = (xs[i + 1] if i + 1 < len(xs) else w) - 1
+                y1 = (ys[j + 1] if j + 1 < len(ys) else h) - 1
+                out.append({"key": f"Z{i}{j}", "rect": [zx, zy, x1, y1]})
+        return out
+
+    def clipped(zs):
+        lost = 0
+        for i in set(at.values()):
+            sx, sy = spots[i]
+            z = next(z["rect"] for z in zs if z["rect"][0] <= sx <= z["rect"][2] and z["rect"][1] <= sy <= z["rect"][3])
+            lost += max(0, z[0] - 2 - (sx - AREA)) + max(0, sx + AREA - z[2] - 2) + \
+                max(0, z[1] - 2 - (sy - AREA)) + max(0, sy + AREA - z[3] - 2)
+        return lost
+
+    zones = min((grid(ox, oy) for oy in range(0, ZONE_H) for ox in range(0, ZONE_W)
+                 if len(grid(ox, oy)) <= 32 and min(r["rect"][2] - r["rect"][0] for r in grid(ox, oy)) >= 4
+                 and min(r["rect"][3] - r["rect"][1] for r in grid(ox, oy)) >= 4),
+                key=lambda zs: (clipped(zs), len(zs)))
 
     def zone_of(x, y):
         return next(z for z in zones if z["rect"][0] <= x <= z["rect"][2] and z["rect"][1] <= y <= z["rect"][3])

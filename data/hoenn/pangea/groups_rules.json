@@ -172,8 +172,8 @@
     "SPECIES_OMANYTE",
     "SPECIES_KABUTO"
    ],
-   "biome": "SHORE",
-   "why": "Pangea is the ancient world: Kanto's fossils alive in a tide pool."
+   "biome": "DEEP",
+   "why": "Pangea is the ancient world: Kanto's fossils alive on the deep seabed (2.2-28: moved from THE SHORE, which had one group more than it has spots)."
   },
   {
    "name": "Ancient seabed",

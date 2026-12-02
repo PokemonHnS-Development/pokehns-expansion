@@ -1,0 +1,626 @@
+{
+  "comment": "SHORE's vignettes, drafted by tools/hoenn/gen_pangea_vignette_layout.py from groups.json (8 groups on 4 spots, no two in one view), then hand-checked.",
+  "map": "Pangea_Shore_hoenn",
+  "zones": [
+    {
+      "key": "Z00",
+      "rect": [
+        0,
+        0,
+        6,
+        11
+      ]
+    },
+    {
+      "key": "Z10",
+      "rect": [
+        7,
+        0,
+        26,
+        11
+      ]
+    },
+    {
+      "key": "Z20",
+      "rect": [
+        27,
+        0,
+        46,
+        11
+      ]
+    },
+    {
+      "key": "Z30",
+      "rect": [
+        47,
+        0,
+        63,
+        11
+      ]
+    },
+    {
+      "key": "Z01",
+      "rect": [
+        0,
+        12,
+        6,
+        26
+      ]
+    },
+    {
+      "key": "Z11",
+      "rect": [
+        7,
+        12,
+        26,
+        26
+      ]
+    },
+    {
+      "key": "Z21",
+      "rect": [
+        27,
+        12,
+        46,
+        26
+      ]
+    },
+    {
+      "key": "Z31",
+      "rect": [
+        47,
+        12,
+        63,
+        26
+      ]
+    },
+    {
+      "key": "Z02",
+      "rect": [
+        0,
+        27,
+        6,
+        41
+      ]
+    },
+    {
+      "key": "Z12",
+      "rect": [
+        7,
+        27,
+        26,
+        41
+      ]
+    },
+    {
+      "key": "Z22",
+      "rect": [
+        27,
+        27,
+        46,
+        41
+      ]
+    },
+    {
+      "key": "Z32",
+      "rect": [
+        47,
+        27,
+        63,
+        41
+      ]
+    },
+    {
+      "key": "Z03",
+      "rect": [
+        0,
+        42,
+        6,
+        55
+      ]
+    },
+    {
+      "key": "Z13",
+      "rect": [
+        7,
+        42,
+        26,
+        55
+      ]
+    },
+    {
+      "key": "Z23",
+      "rect": [
+        27,
+        42,
+        46,
+        55
+      ]
+    },
+    {
+      "key": "Z33",
+      "rect": [
+        47,
+        42,
+        63,
+        55
+      ]
+    }
+  ],
+  "vignettes": [
+    {
+      "key": "SQUIRTLE_TENTACOOL_SQUIRTLE",
+      "zone": "Z22",
+      "time": "day",
+      "anchor": [
+        45,
+        33
+      ],
+      "area": [
+        42,
+        30,
+        48,
+        36
+      ],
+      "members": [
+        {
+          "species": "SPECIES_SQUIRTLE",
+          "behaviour": "swim_laps",
+          "water": true
+        },
+        {
+          "species": "SPECIES_WARTORTLE",
+          "behaviour": "swim_laps",
+          "water": true
+        },
+        {
+          "species": "SPECIES_BLASTOISE",
+          "behaviour": "swim_laps",
+          "water": true
+        }
+      ],
+      "line": "BLASTOISE swims round and round without a care."
+    },
+    {
+      "key": "SQUIRTLE_TENTACOOL_TENTACOOL",
+      "zone": "Z22",
+      "time": "day",
+      "anchor": [
+        42,
+        34
+      ],
+      "area": [
+        42,
+        30,
+        48,
+        36
+      ],
+      "members": [
+        {
+          "species": "SPECIES_TENTACOOL",
+          "behaviour": "splash",
+          "count": 2
+        },
+        {
+          "species": "SPECIES_TENTACRUEL",
+          "behaviour": "splash",
+          "count": 2
+        }
+      ],
+      "line": "Splash! Splash! TENTACRUEL is having a great time."
+    },
+    {
+      "key": "SHELLDER_KRABBY_SHELLDER",
+      "zone": "Z13",
+      "time": "day",
+      "anchor": [
+        19,
+        45
+      ],
+      "area": [
+        16,
+        42,
+        22,
+        48
+      ],
+      "members": [
+        {
+          "species": "SPECIES_SHELLDER",
+          "behaviour": "swim_laps",
+          "water": true
+        },
+        {
+          "species": "SPECIES_CLOYSTER",
+          "behaviour": "swim_laps",
+          "water": true,
+          "count": 2
+        }
+      ],
+      "line": "CLOYSTER glides through the water in lazy circles."
+    },
+    {
+      "key": "SHELLDER_KRABBY_KRABBY",
+      "zone": "Z13",
+      "time": "day",
+      "anchor": [
+        16,
+        46
+      ],
+      "area": [
+        16,
+        42,
+        22,
+        48
+      ],
+      "members": [
+        {
+          "species": "SPECIES_KRABBY",
+          "behaviour": "wander",
+          "count": 2
+        },
+        {
+          "species": "SPECIES_KINGLER",
+          "behaviour": "wander",
+          "count": 2
+        }
+      ],
+      "line": "KINGLER pads about, curious about everything."
+    },
+    {
+      "key": "EXEGGCUTE_WINGULL_EXEGGUTOR",
+      "zone": "Z11",
+      "time": "day",
+      "anchor": [
+        17,
+        22
+      ],
+      "area": [
+        14,
+        19,
+        20,
+        25
+      ],
+      "members": [
+        {
+          "species": "SPECIES_EXEGGUTOR",
+          "behaviour": "graze",
+          "role": "leader"
+        },
+        {
+          "species": "SPECIES_EXEGGCUTE",
+          "behaviour": "follow"
+        },
+        {
+          "species": "SPECIES_EXEGGUTOR",
+          "behaviour": "graze"
+        }
+      ],
+      "line": "Wherever EXEGGUTOR goes, the little ones go too."
+    },
+    {
+      "key": "EXEGGCUTE_WINGULL_WINGULL",
+      "zone": "Z11",
+      "time": "day",
+      "anchor": [
+        14,
+        23
+      ],
+      "area": [
+        14,
+        19,
+        20,
+        25
+      ],
+      "members": [
+        {
+          "species": "SPECIES_WINGULL",
+          "behaviour": "fly",
+          "count": 2
+        },
+        {
+          "species": "SPECIES_PELIPPER",
+          "behaviour": "fly",
+          "count": 2
+        }
+      ],
+      "perches": [
+        [
+          15,
+          20
+        ],
+        [
+          19,
+          23
+        ],
+        [
+          19,
+          20
+        ],
+        [
+          15,
+          24
+        ],
+        [
+          17,
+          19
+        ],
+        [
+          17,
+          25
+        ]
+      ],
+      "line": "They hop from perch to perch, keeping an eye on you."
+    },
+    {
+      "key": "STARYU_MANTYKE_STARYU",
+      "zone": "Z22",
+      "time": "night",
+      "anchor": [
+        45,
+        33
+      ],
+      "area": [
+        42,
+        30,
+        48,
+        36
+      ],
+      "members": [
+        {
+          "species": "SPECIES_STARYU",
+          "behaviour": "swim_laps",
+          "water": true
+        },
+        {
+          "species": "SPECIES_STARMIE",
+          "behaviour": "swim_laps",
+          "water": true,
+          "count": 2
+        }
+      ],
+      "line": "STARMIE swims round and round without a care."
+    },
+    {
+      "key": "STARYU_MANTYKE_MANTYKE",
+      "zone": "Z22",
+      "time": "night",
+      "anchor": [
+        42,
+        34
+      ],
+      "area": [
+        42,
+        30,
+        48,
+        36
+      ],
+      "members": [
+        {
+          "species": "SPECIES_MANTYKE",
+          "behaviour": "fly",
+          "count": 2
+        },
+        {
+          "species": "SPECIES_MANTINE",
+          "behaviour": "fly",
+          "count": 2
+        }
+      ],
+      "perches": [
+        [
+          43,
+          31
+        ],
+        [
+          45,
+          33
+        ],
+        [
+          45,
+          31
+        ],
+        [
+          43,
+          35
+        ],
+        [
+          45,
+          30
+        ],
+        [
+          43,
+          34
+        ]
+      ],
+      "line": "MANTINE watches from up high, ready to take off."
+    },
+    {
+      "key": "QWILFISH_CARVANHA_WAILMER_QWILFISH",
+      "zone": "Z13",
+      "time": "night",
+      "anchor": [
+        19,
+        45
+      ],
+      "area": [
+        16,
+        42,
+        22,
+        48
+      ],
+      "members": [
+        {
+          "species": "SPECIES_QWILFISH",
+          "behaviour": "swim_laps",
+          "water": true
+        }
+      ],
+      "line": "QWILFISH glides through the water in lazy circles."
+    },
+    {
+      "key": "QWILFISH_CARVANHA_WAILMER_CARVANHA",
+      "zone": "Z13",
+      "time": "night",
+      "anchor": [
+        16,
+        46
+      ],
+      "area": [
+        16,
+        42,
+        22,
+        48
+      ],
+      "members": [
+        {
+          "species": "SPECIES_CARVANHA",
+          "behaviour": "swim_laps",
+          "water": true
+        },
+        {
+          "species": "SPECIES_SHARPEDO",
+          "behaviour": "swim_laps",
+          "water": true
+        },
+        {
+          "species": "SPECIES_SHARPEDO",
+          "behaviour": "splash"
+        }
+      ],
+      "line": "Splash! Splash! SHARPEDO is having a great time."
+    },
+    {
+      "key": "QWILFISH_CARVANHA_WAILMER_WAILMER",
+      "zone": "Z13",
+      "time": "night",
+      "anchor": [
+        22,
+        46
+      ],
+      "area": [
+        16,
+        42,
+        22,
+        48
+      ],
+      "members": [
+        {
+          "species": "SPECIES_WAILMER",
+          "behaviour": "splash"
+        },
+        {
+          "species": "SPECIES_WAILORD",
+          "behaviour": "splash"
+        }
+      ],
+      "line": "Splash! Splash! WAILORD is having a great time."
+    },
+    {
+      "key": "ANCIENT_SEABED_CRADILY",
+      "zone": "Z11",
+      "time": "night",
+      "anchor": [
+        17,
+        22
+      ],
+      "area": [
+        14,
+        19,
+        20,
+        25
+      ],
+      "members": [
+        {
+          "species": "SPECIES_CRADILY",
+          "behaviour": "graze",
+          "role": "leader"
+        },
+        {
+          "species": "SPECIES_LILEEP",
+          "behaviour": "follow"
+        },
+        {
+          "species": "SPECIES_CRADILY",
+          "behaviour": "graze"
+        }
+      ],
+      "line": "CRADILY keeps looking back to check nobody's been left behind."
+    },
+    {
+      "key": "ANCIENT_SEABED_ARMALDO",
+      "zone": "Z11",
+      "time": "night",
+      "anchor": [
+        14,
+        23
+      ],
+      "area": [
+        14,
+        19,
+        20,
+        25
+      ],
+      "members": [
+        {
+          "species": "SPECIES_ARMALDO",
+          "behaviour": "wander",
+          "role": "leader"
+        },
+        {
+          "species": "SPECIES_ANORITH",
+          "behaviour": "follow",
+          "count": 2
+        },
+        {
+          "species": "SPECIES_ARMALDO",
+          "behaviour": "wander"
+        }
+      ],
+      "line": "A family out for a walk, with ARMALDO in front."
+    },
+    {
+      "key": "LATIAS",
+      "zone": "Z20",
+      "time": "day",
+      "anchor": [
+        43,
+        10
+      ],
+      "area": [
+        40,
+        7,
+        46,
+        13
+      ],
+      "members": [
+        {
+          "species": "SPECIES_LATIAS",
+          "behaviour": "wander"
+        }
+      ],
+      "line": "LATIAS sniffs the air, then goes back to exploring."
+    },
+    {
+      "key": "LATIOS",
+      "zone": "Z20",
+      "time": "night",
+      "anchor": [
+        43,
+        10
+      ],
+      "area": [
+        40,
+        7,
+        46,
+        13
+      ],
+      "members": [
+        {
+          "species": "SPECIES_LATIOS",
+          "behaviour": "wander"
+        }
+      ],
+      "line": "LATIOS is in no hurry to be anywhere."
+    }
+  ]
+}
