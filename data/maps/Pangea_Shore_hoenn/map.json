@@ -12,7 +12,13 @@
   "allow_running": true,
   "show_map_name": true,
   "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
-  "connections": null,
+  "connections": [
+    {
+      "map": "MAP_PANGEA_DEEP_HOENN",
+      "offset": 0,
+      "direction": "dive"
+    }
+  ],
   "game_version": "hns",
   "region": "REGION_JOHTO",
   "object_events": [],
