@@ -12,6 +12,7 @@ HoennSeek_EventScript_WallpaperNews::
 	waitmessage
 	waitbuttonpress
 	closemessage
+	goto HoennSeek_EventScript_WallpaperNews @ 2.2-32: then the next one, so two unlocked together are both announced
 HoennSeek_EventScript_WallpaperNewsEnd:
 	return
 
