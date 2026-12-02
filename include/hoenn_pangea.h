@@ -53,6 +53,7 @@ struct HoennPangeaVignette
     u8 x0, y0, x1, y1;   // its area: driven members stay inside (fliers go perch to perch)
     u16 first;           // its members: members[first ..]
     u8 count;
+    u8 group;            // its species group (2.2-04), numbered per map: a group's vignettes share a spot (2.2 review: follower reactions)
     const u8 *line;      // what talking to one of them says (2.2-09), or NULL
 };
 
@@ -74,6 +75,7 @@ struct HoennPangeaStreamMap
     u8 firstSlot;        // the first pool slot's template index (after the fixed objects)
     const u16 *shinies;  // 2.2-37: members that may be the shiny of the day (alone in their species on their spot)
     u8 shinyCount;
+    u8 vignetteCount;    // 2.2 review: the reactions mark a whole group at once
 };
 
 // src/hoenn_pangea_behaviour.c
