@@ -668,12 +668,12 @@
    "base": "data/hoenn/pangea/mockups/forest.bin",
    "border": {"_": "tree middles side by side: an unbroken canopy (Ilex's own border is rock)", "blocks": ["0x691", "0x691", "0x699", "0x699"]},
    "ops": [
-    {"_": "ponds' top-right corners", "cells": [[20, 10], [47, 42]], "from": [34, 17]},
-    {"_": "ponds' left banks on their last water row", "cells": [[12, 13], [39, 45]], "from": [26, 18]},
-    {"_": "a stray south-bank tile right of the top pond", "cells": [[21, 12]], "from": [26, 16]},
-    {"_": "a rock in each pond, as Ilex's ponds have: top", "cells": [[15, 11], [44, 43]], "from": [28, 19]},
-    {"_": "... and bottom", "cells": [[15, 12], [44, 44]], "from": [28, 20]},
-    {"_": "a tree whose bottom-left was a trunk piece", "cells": [[18, 27]], "from": [35, 19]}
+    {"_": "ponds' top-right corners (cells redone when 2.2-24 grew the map to 96x74)", "cells": [[29, 12], [68, 52]], "from": [34, 17]},
+    {"_": "ponds' left banks on their last water row", "cells": [[18, 17], [57, 55]], "from": [26, 18]},
+    {"_": "a stray south-bank tile right of the bottom pond", "cells": [[69, 54]], "from": [26, 16]},
+    {"_": "a rock in each pond, as Ilex's ponds have: top", "cells": [[22, 13], [64, 53]], "from": [28, 19]},
+    {"_": "... and bottom", "cells": [[22, 14], [64, 54]], "from": [28, 20]},
+    {"_": "a tree whose bottom-left was a trunk piece", "cells": [[27, 33]], "from": [35, 19]}
    ]
   },
   "Pangea_Riverlands_hoenn": {

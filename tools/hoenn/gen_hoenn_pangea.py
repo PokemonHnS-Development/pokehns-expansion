@@ -138,6 +138,9 @@ BEHAVIOURS = {
     "ride":      ("HOENN_PANGEA_BEH_RIDE", "MOVEMENT_TYPE_NONE", 0),
 }
 PAIRED = ("faceoff", "play")
+# Behaviours that stay within `range` of their own tile (the rest roam their path or area).
+RANGED = ("HOENN_PANGEA_BEH_ENGINE", "HOENN_PANGEA_BEH_GRAZE", "HOENN_PANGEA_BEH_POP", "HOENN_PANGEA_BEH_SPLASH",
+          "HOENN_PANGEA_BEH_BOUNCE", "HOENN_PANGEA_BEH_DOZE")
 # How far past its zone a vignette's area may reach: driven members roam their
 # whole area, and NEAR_X/NEAR_Y's slack is three tiles.
 AREA_SLACK = 2
@@ -215,8 +218,16 @@ def auto_lap(m, spec, c, taken):
     die(f"{m}: vignette {spec['key']}: no 2x2 ring of free water for its laps; give it a \"path\"")
 
 
-def place(spec, m, c, taken):
+# Day-only and night-only Pokémon are never out together (the other half's
+# objects are hidden), so they only keep clear of their own half and of the
+# "always" ones (2.2-24: a spot can then hold a day group and a night group).
+CLASH = {"always": ("always", "day", "night"), "day": ("always", "day"), "night": ("always", "night")}
+
+def place(spec, m, c, all_taken):
     """Members of one vignette, each a dict ready for the header."""
+    time = spec.get("time", "always")
+    taken = {"fixed": all_taken["fixed"],
+             "members": set().union(*(all_taken["members"][t] for t in CLASH[time]))}
     x0, y0, x1, y1 = spec["area"]
     ax, ay = spec["anchor"]
     out = []
@@ -306,6 +317,7 @@ def place(spec, m, c, taken):
         if beh == "fly" and elev == 0:
             elev = 3  # a perch on a tree or rock: drawn as on the ground around it
         taken["members"].add((x, y))
+        all_taken["members"][time].add((x, y))
         out.append({"species": mem["species"], "x": x, "y": y, "elevation": elev, "movement": mv,
                     "range": rng, "flag": TIME_FLAG[spec.get("time", "always")], "vignette": spec["key"],
                     "behaviour": enum, "partner": partner, "path": path, "area": spec["area"],
@@ -314,17 +326,23 @@ def place(spec, m, c, taken):
 
 
 def roam(mem):
-    """How far a member can stray from its tile, for the screen check."""
-    if mem["behaviour"] == "HOENN_PANGEA_BEH_ENGINE":
-        return mem["range"]
-    if mem["behaviour"] == "HOENN_PANGEA_BEH_GRAZE":
-        return mem["range"]
+    """The box a member can be anywhere in, for the screen check: (x0, y0, x1, y1)."""
+    x, y = mem["x"], mem["y"]
+    if mem["behaviour"] in RANGED:
+        r = mem["range"]
+        return x - r, y - r, x + r, y + r
     pts = mem["path"] or []
-    x0, y0, x1, y1 = mem["area"]
     if pts:
-        x0, y0 = min(p[0] for p in pts), min(p[1] for p in pts)
-        x1, y1 = max(p[0] for p in pts), max(p[1] for p in pts)
-    return max(abs(mem["x"] - x0), abs(mem["x"] - x1), abs(mem["y"] - y0), abs(mem["y"] - y1))
+        return (min(p[0] for p in pts), min(p[1] for p in pts), max(p[0] for p in pts), max(p[1] for p in pts))
+    return tuple(mem["area"])
+
+
+def roam_object(mem):
+    """check_screens counts a wanderer as its tile +- its range: a box around its
+    roam box's middle covers that box exactly (a tile over when it's even)."""
+    x0, y0, x1, y1 = roam(mem)
+    return {"x": (x0 + x1) // 2, "y": (y0 + y1) // 2,
+            "movement_range_x": (x1 - x0 + 1) // 2, "movement_range_y": (y1 - y0 + 1) // 2}
 
 
 def near(a, b):
@@ -361,7 +379,7 @@ def build(path):
     zi = {z["key"]: i for i, z in enumerate(zones)}
     taken = {"fixed": {(int(o["x"]), int(o["y"])) for o in fixed} |
                       {(int(wp["x"]), int(wp["y"])) for wp in m.get("warp_events", [])},
-             "members": set()}
+             "members": {t: set() for t in CLASH}}
     keys = set()
     by_zone = [[] for _ in zones]
     for spec in v["vignettes"]:
@@ -387,8 +405,8 @@ def build(path):
     # Screen budget: everything a tile can see is loaded, so count it all at once.
     synth = dict(m)
     synth["object_events"] = fixed + [
-        {"graphics_id": f"OBJ_EVENT_GFX_MON_BASE+{mem['species']}", "x": mem["x"], "y": mem["y"],
-         "movement_type": "MOVEMENT_TYPE_WANDER_AROUND", "movement_range_x": roam(mem), "movement_range_y": roam(mem),
+        {"graphics_id": f"OBJ_EVENT_GFX_MON_BASE+{mem['species']}", **roam_object(mem),
+         "movement_type": "MOVEMENT_TYPE_WANDER_AROUND",
          # check_screens.count_map(m, "night") leaves out objects flagged NIGHT_FLAG
          # (its "day" DAY_FLAG), so hand it the flag of the half each member is hidden
          # in, to have its labels match ours.

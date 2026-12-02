@@ -108,7 +108,7 @@ HoennSeek_EventScript_PangeaGo:
 	fadescreenswapbuffers FADE_TO_WHITE
 	call HoennSeek_EventScript_PangeaCelebiAway
 	setflag FLAG_HOENN_PANGEA_ARRIVING
-	warpwhitefade MAP_PANGEA_EDGE_HOENN, 27, 47
+	warpwhitefade MAP_PANGEA_EDGE_HOENN, 41, 62
 	waitstate
 	releaseall
 	end
