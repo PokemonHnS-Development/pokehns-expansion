@@ -631,10 +631,10 @@
    "base": "data/hoenn/pangea/mockups/highlands.bin",
    "border": {"_": "plain mountain rock (Route 114's border is trees)", "blocks": ["0x641", "0x641", "0x641", "0x641"]},
    "ops": [
-    {"_": "the north valley's east wall: a west-facing cliff edge (the painter left the terrace top flat against the grass)", "at": [32, 0, 1, 10], "from": [33, 32], "tile": [1, 1]},
-    {"_": "the west pass's north side: a south cliff face over the grass", "at": [0, 23, 4, 1], "src": "LAYOUT_ROUTE115", "from": [20, 41], "tile": [1, 1]},
-    {"_": "a south cliff face where the painter put a row of corner pieces (teeth) above the tall grass", "at": [33, 13, 4, 1], "src": "LAYOUT_ROUTE115", "from": [20, 41], "tile": [1, 1]},
-    {"_": "... and one step lower down the terraces", "cells": [[37, 15]], "src": "LAYOUT_ROUTE115", "from": [20, 41]}
+    {"_": "the north valley's east wall: a west-facing cliff edge (the painter left the terrace top flat against the grass; cells redone when 2.2-25 grew the map to 96x74)", "at": [48, 0, 1, 12], "from": [33, 32], "tile": [1, 1]},
+    {"_": "the west pass's north side: a south cliff face over the grass", "at": [0, 29, 6, 1], "src": "LAYOUT_ROUTE115", "from": [20, 41], "tile": [1, 1]},
+    {"_": "south cliff faces where the painter put a row of corner pieces (teeth) above the grass", "at": [49, 17, 4, 1], "src": "LAYOUT_ROUTE115", "from": [20, 41], "tile": [1, 1]},
+    {"_": "... and one step lower down the terraces, and two more ledges", "cells": [[55, 19], [57, 21], [58, 21], [63, 39], [64, 39]], "src": "LAYOUT_ROUTE115", "from": [20, 41]}
    ]
   },
   "Pangea_Dunes_hoenn": {

@@ -1,0 +1,498 @@
+{
+  "comment": "DUNES's vignettes, drafted by tools/hoenn/gen_pangea_vignette_layout.py from groups.json (5 groups on 6 spots, no two in one view), then hand-checked.",
+  "map": "Pangea_Dunes_hoenn",
+  "zones": [
+    {
+      "key": "Z00",
+      "rect": [
+        0,
+        0,
+        19,
+        14
+      ]
+    },
+    {
+      "key": "Z10",
+      "rect": [
+        20,
+        0,
+        39,
+        14
+      ]
+    },
+    {
+      "key": "Z20",
+      "rect": [
+        40,
+        0,
+        59,
+        14
+      ]
+    },
+    {
+      "key": "Z30",
+      "rect": [
+        60,
+        0,
+        63,
+        14
+      ]
+    },
+    {
+      "key": "Z01",
+      "rect": [
+        0,
+        15,
+        19,
+        29
+      ]
+    },
+    {
+      "key": "Z11",
+      "rect": [
+        20,
+        15,
+        39,
+        29
+      ]
+    },
+    {
+      "key": "Z21",
+      "rect": [
+        40,
+        15,
+        59,
+        29
+      ]
+    },
+    {
+      "key": "Z31",
+      "rect": [
+        60,
+        15,
+        63,
+        29
+      ]
+    },
+    {
+      "key": "Z02",
+      "rect": [
+        0,
+        30,
+        19,
+        44
+      ]
+    },
+    {
+      "key": "Z12",
+      "rect": [
+        20,
+        30,
+        39,
+        44
+      ]
+    },
+    {
+      "key": "Z22",
+      "rect": [
+        40,
+        30,
+        59,
+        44
+      ]
+    },
+    {
+      "key": "Z32",
+      "rect": [
+        60,
+        30,
+        63,
+        44
+      ]
+    },
+    {
+      "key": "Z03",
+      "rect": [
+        0,
+        45,
+        19,
+        59
+      ]
+    },
+    {
+      "key": "Z13",
+      "rect": [
+        20,
+        45,
+        39,
+        59
+      ]
+    },
+    {
+      "key": "Z23",
+      "rect": [
+        40,
+        45,
+        59,
+        59
+      ]
+    },
+    {
+      "key": "Z33",
+      "rect": [
+        60,
+        45,
+        63,
+        59
+      ]
+    }
+  ],
+  "vignettes": [
+    {
+      "key": "EKANS_RHYHORN_ARBOK",
+      "zone": "Z22",
+      "time": "always",
+      "anchor": [
+        58,
+        33
+      ],
+      "area": [
+        55,
+        30,
+        61,
+        36
+      ],
+      "members": [
+        {
+          "species": "SPECIES_ARBOK",
+          "behaviour": "wander",
+          "role": "leader"
+        },
+        {
+          "species": "SPECIES_EKANS",
+          "behaviour": "follow"
+        }
+      ],
+      "line": "Wherever ARBOK goes, the little ones go too."
+    },
+    {
+      "key": "EKANS_RHYHORN_RHYDON",
+      "zone": "Z22",
+      "time": "always",
+      "anchor": [
+        55,
+        34
+      ],
+      "area": [
+        55,
+        30,
+        61,
+        36
+      ],
+      "members": [
+        {
+          "species": "SPECIES_RHYDON",
+          "behaviour": "wander",
+          "role": "leader"
+        },
+        {
+          "species": "SPECIES_RHYHORN",
+          "behaviour": "follow",
+          "count": 2
+        },
+        {
+          "species": "SPECIES_RHYDON",
+          "behaviour": "wander"
+        },
+        {
+          "species": "SPECIES_RHYPERIOR",
+          "behaviour": "wander"
+        }
+      ],
+      "line": "RHYPERIOR keeps looking back to check nobody's been left behind."
+    },
+    {
+      "key": "SANDSHREW_TRAPINCH_SANDSLASH",
+      "zone": "Z20",
+      "time": "always",
+      "anchor": [
+        55,
+        9
+      ],
+      "area": [
+        52,
+        6,
+        58,
+        12
+      ],
+      "members": [
+        {
+          "species": "SPECIES_SANDSLASH",
+          "behaviour": "wander",
+          "role": "leader"
+        },
+        {
+          "species": "SPECIES_SANDSHREW",
+          "behaviour": "follow"
+        }
+      ],
+      "line": "A family out for a walk, with SANDSLASH in front."
+    },
+    {
+      "key": "SANDSHREW_TRAPINCH_TRAPINCH",
+      "zone": "Z20",
+      "time": "always",
+      "anchor": [
+        52,
+        10
+      ],
+      "area": [
+        52,
+        6,
+        58,
+        12
+      ],
+      "members": [
+        {
+          "species": "SPECIES_TRAPINCH",
+          "behaviour": "pop",
+          "count": 2
+        },
+        {
+          "species": "SPECIES_VIBRAVA",
+          "behaviour": "wander",
+          "count": 2
+        },
+        {
+          "species": "SPECIES_FLYGON",
+          "behaviour": "wander"
+        }
+      ],
+      "line": "Something keeps popping up out of the ground."
+    },
+    {
+      "key": "CUBONE_GLIGAR_MAROWAK",
+      "zone": "Z12",
+      "time": "always",
+      "anchor": [
+        32,
+        32
+      ],
+      "area": [
+        29,
+        29,
+        35,
+        35
+      ],
+      "members": [
+        {
+          "species": "SPECIES_MAROWAK",
+          "behaviour": "wander",
+          "role": "leader"
+        },
+        {
+          "species": "SPECIES_CUBONE",
+          "behaviour": "follow"
+        },
+        {
+          "species": "SPECIES_MAROWAK",
+          "behaviour": "wander"
+        }
+      ],
+      "line": "MAROWAK leads the way. The little ones do their best to keep up."
+    },
+    {
+      "key": "CUBONE_GLIGAR_GLIGAR",
+      "zone": "Z12",
+      "time": "always",
+      "anchor": [
+        29,
+        33
+      ],
+      "area": [
+        29,
+        29,
+        35,
+        35
+      ],
+      "members": [
+        {
+          "species": "SPECIES_GLIGAR",
+          "behaviour": "fly",
+          "count": 2
+        },
+        {
+          "species": "SPECIES_GLISCOR",
+          "behaviour": "fly",
+          "count": 2
+        }
+      ],
+      "perches": [
+        [
+          30,
+          30
+        ],
+        [
+          34,
+          34
+        ],
+        [
+          34,
+          30
+        ],
+        [
+          30,
+          34
+        ],
+        [
+          32,
+          29
+        ],
+        [
+          32,
+          35
+        ]
+      ],
+      "line": "They hop from perch to perch, keeping an eye on you."
+    },
+    {
+      "key": "PHANPY_CACNEA_DONPHAN",
+      "zone": "Z13",
+      "time": "always",
+      "anchor": [
+        28,
+        55
+      ],
+      "area": [
+        25,
+        52,
+        31,
+        58
+      ],
+      "members": [
+        {
+          "species": "SPECIES_DONPHAN",
+          "behaviour": "wander",
+          "role": "leader"
+        },
+        {
+          "species": "SPECIES_PHANPY",
+          "behaviour": "follow"
+        },
+        {
+          "species": "SPECIES_DONPHAN",
+          "behaviour": "wander"
+        }
+      ],
+      "line": "Wherever DONPHAN goes, the little ones go too."
+    },
+    {
+      "key": "PHANPY_CACNEA_CACTURNE",
+      "zone": "Z13",
+      "time": "always",
+      "anchor": [
+        25,
+        56
+      ],
+      "area": [
+        25,
+        52,
+        31,
+        58
+      ],
+      "members": [
+        {
+          "species": "SPECIES_CACTURNE",
+          "behaviour": "graze",
+          "role": "leader"
+        },
+        {
+          "species": "SPECIES_CACNEA",
+          "behaviour": "follow",
+          "count": 2
+        },
+        {
+          "species": "SPECIES_CACTURNE",
+          "behaviour": "graze"
+        }
+      ],
+      "line": "CACTURNE keeps looking back to check nobody's been left behind."
+    },
+    {
+      "key": "LUNATONE_AND_SOLROCK_BALTOY_LUNATONE",
+      "zone": "Z00",
+      "time": "always",
+      "anchor": [
+        15,
+        9
+      ],
+      "area": [
+        12,
+        6,
+        18,
+        12
+      ],
+      "members": [
+        {
+          "species": "SPECIES_LUNATONE",
+          "behaviour": "wander"
+        }
+      ],
+      "line": "LUNATONE pads about, curious about everything."
+    },
+    {
+      "key": "LUNATONE_AND_SOLROCK_BALTOY_SOLROCK",
+      "zone": "Z00",
+      "time": "always",
+      "anchor": [
+        12,
+        10
+      ],
+      "area": [
+        12,
+        6,
+        18,
+        12
+      ],
+      "members": [
+        {
+          "species": "SPECIES_SOLROCK",
+          "behaviour": "wander"
+        }
+      ],
+      "line": "SOLROCK sniffs the air, then goes back to exploring."
+    },
+    {
+      "key": "LUNATONE_AND_SOLROCK_BALTOY_CLAYDOL",
+      "zone": "Z00",
+      "time": "always",
+      "anchor": [
+        18,
+        10
+      ],
+      "area": [
+        12,
+        6,
+        18,
+        12
+      ],
+      "members": [
+        {
+          "species": "SPECIES_CLAYDOL",
+          "behaviour": "wander",
+          "role": "leader"
+        },
+        {
+          "species": "SPECIES_BALTOY",
+          "behaviour": "follow",
+          "count": 3
+        },
+        {
+          "species": "SPECIES_CLAYDOL",
+          "behaviour": "wander"
+        }
+      ],
+      "line": "A family out for a walk, with CLAYDOL in front."
+    }
+  ]
+}
