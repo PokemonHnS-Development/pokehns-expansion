@@ -94,6 +94,7 @@ void HoennUpdateLeaderWeekends(void)
     }
     HoennUpdateFanChains(); // 2.1-21: a chain step can move a leader off their spot
     HoennUpdateRyan();      // 2.1-30: RYAN is in the lobby of today's run
+    HoennUpdateFestivals(); // 2.3 P6: today's festivals are out
 }
 
 // TRUE while any leader is at their weekend spot (May's call).
@@ -127,6 +128,21 @@ u16 Hoenn21LaneBDueCall(void)
     // 2.1-30: May watched RYAN's broadcast (BRENDAN found it first).
     if (FlagGet(FLAG_HOENN_BM_PHONE) && FlagGet(FLAG_HOENN_RYAN_MET) && !FlagGet(FLAG_HOENN_CALL_RYAN))
         return HOENN_CALL_RYAN;
+    // 2.3 P9a: May heard WHITNEY's radio show (she listens to JOHTO's stations from Kanto).
+    if (FlagGet(FLAG_HOENN_BM_PHONE) && HoennChainCallDue(HOENN_CHAIN_WHITNEY, FLAG_HOENN_CALL_WHITNEY_CHAIN))
+        return HOENN_CALL_WHITNEY_CHAIN;
+    // 2.3 P9b: Brendan heard about MORTY's dance from a KIMONO GIRL touring KANTO.
+    if (FlagGet(FLAG_HOENN_BM_PHONE) && HoennChainCallDue(HOENN_CHAIN_MORTY, FLAG_HOENN_CALL_MORTY_CHAIN))
+        return HOENN_CALL_MORTY_CHAIN;
+    // 2.3 P9c: May heard SABRINA's letter story from the GOLDENROD station master.
+    if (FlagGet(FLAG_HOENN_BM_PHONE) && HoennChainCallDue(HOENN_CHAIN_SABRINA, FLAG_HOENN_CALL_SABRINA_CHAIN))
+        return HOENN_CALL_SABRINA_CHAIN;
+    // 2.3 P9d: May was in the audience for JUAN's contest.
+    if (FlagGet(FLAG_HOENN_BM_PHONE) && HoennChainCallDue(HOENN_CHAIN_JUAN, FLAG_HOENN_CALL_JUAN_CHAIN))
+        return HOENN_CALL_JUAN_CHAIN;
+    // 2.3 P6: Brendan's dad took him to Hoenn's festivals as a kid.
+    if (FlagGet(FLAG_HOENN_BM_PHONE) && FlagGet(FLAG_VISITED_SLATEPORT_CITY) && !FlagGet(FLAG_HOENN_CALL_FESTIVALS))
+        return HOENN_CALL_FESTIVALS;
     return HOENN_CALL_NONE; // the end of the chain
 }
 

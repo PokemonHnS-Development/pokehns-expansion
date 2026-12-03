@@ -871,10 +871,107 @@ Lane B's `## 2.0 part NN` sections go below this line, at the end of the file.
 ## 2.1.3 — Bryan's notes (Dec 1)
 - [ ] **Azalea:** ETHAN or LYRA no longer walk up on arrival; they're out once KURT is back from the SLOWPOKE WELL, until you beat BUGSY.
 - [ ] **Berries:** a picked tree is full again after about 3 hours (SITRUS and LUM about 12). Does that feel right?
-- [ ] **Mom:** at most one gift call a day, and berries at most once a week. Her one-time gifts (SUPER POTION ... MASTER BALL, the dolls) still come, one a day at most.
+- [x] ~~**Mom:** at most one gift call a day, and berries at most once a week.~~ Replaced by 2.1.4 below.
 - [ ] **Bug-Catching Contest:** only on TUESDAY, THURSDAY and SATURDAY, once each day; other days the attendant says when to come back. (Tested in the emulator: MONDAY refused, TUESDAY entered, then "Today's Contest is over".)
+
+## 2.1.4 — Mom shops in bulk (Brock, Dec 3)
+- [ ] **How often she calls:** with MOM saving on, berry calls come about once per ₽34,500 she saves from battles (a quarter of prize money goes to her, so roughly ₽138,000 of prize money). Does that feel right late game, and early on?
+- [ ] **Her one-time gifts** come at 15× the savings: 15 SUPER POTIONS (13,500), 15 REPELS (60,000), 15 SILK SCARVES (105,000), her starter doll (150,000, one doll), 15 MOON STONES (225,000), 15 HYPER POTIONS (285,000), 15 LEFTOVERS (450,000), 15 CHOICE BANDS (600,000), the SNORLAX DOLL (750,000, one doll), 10 MASTER BALLS (999,999, her cap: 15 scaled by 999,999 / 1,500,000). Each lands in the PC (dolls in DECORATIONS). Tested in the emulator for SUPER POTION, the starter doll and MASTER BALL.
+- [ ] **Call text** names what she bought ("SUPER POTION ×15!", "PERSIM BERRY ×75!", "CHIKORITA DOLL"). Read in the emulator; check it reads well on hardware.
+- [ ] **An older save** with savings already above a new threshold: she buys the next gift on the next deposit, as before.
 
 ## 2.3 P5 — Gen 5–9 cut (Dec 2)
 - [ ] An older save (2.1.3) continues on this build with its boxes, dex and flags as they were (the save layout didn't change; not tried on a real save).
 - [ ] The Melemele island house has a GROWLITHE and a SPEAROW (checked in the emulator), and the Ula'ula house's NOIVERN, the Tapus and REGIELEKI/REGIDRAGO at Sinjoh still appear and battle (only the overworld sprites were checked).
 - [ ] The randomizer (challenge setting) never gives a Gen 5–9 Pokémon other than the kept ones; MAVIS's EVENT MOVE list has no V-CREATE.
+
+## 2.3 P13 — HM10 TELEPORT (Dec 2)
+- [ ] SABRINA gives HM10 after SKILL SWAP when you win the MARSHBADGE (emulator-checked on a debug save), and on a save that beat her before 2.3 she gives it the next time you talk to her (checked), then only her usual line.
+- [ ] Teach HM10 to a TELEPORT learner (ABRA, KADABRA, RALTS...) from the bag; non-learners say NOT ABLE (checked with a KADABRA). Then use TELEPORT from the party menu: it goes to the last POKéMON CENTER, or asks about your SECRET BASE (2.1-34).
+- [ ] The bag shows "HM10 TELEPORT" (two digits) next to HM01–HM09, which still show one digit.
+## 2.3 P14 — TM93–TM99 (Dec 3)
+- [ ] Goldenrod Dept. Store 5F sells TM94 ZEN HEADBUTT and TM96 SEED BOMB, Celadon 3F TM95 IRON HEAD, TM97 KNOCK OFF and TM99 HEAT WAVE, Lilycove 4F (left clerk) TM93 EARTH POWER and TM98 SUPERPOWER (all seen in the emulator), ₽3000 each.
+- [ ] Buy one, teach it from the bag (checked: KNOCK OFF to MACHAMP; LAPRAS NOT ABLE), and the TM stays in the bag. Do the learners feel right for the other six (e.g. ZEN HEADBUTT to SNORLAX, SEED BOMB to the grass starters, HEAT WAVE to fliers)?
+- [ ] The TM pocket lists TM93–TM99 in order after TM92, with two-digit numbers, and the HMs still read HM01–HM09 after them.
+## 2.3 P1 — a journal row per gym leader (Dec 2)
+- [ ] On a weekend, a beaten leader's GYM GUIDE line turns that leader's row from ??? to "Where's <LEADER>?" (checked for FALKNER), and the row shows on TODAY until you meet them.
+- [ ] Talking to the leader at the weekend spot marks the row found with where they go (checked for FALKNER at CHERRYGROVE). Try a Kanto and a Hoenn leader, and TATE & LIZA.
+- [ ] CHUCK's and ERIKA's rows (no gym guide) show as heard once you've beaten them; MAY's weekend call makes NORMAN's row heard.
+- [ ] The dolls from ELM, OAK and BIRCH now need every leader on their page met; check one page completes.
+
+## 2.3 P10 — post-Emerald Hoenn on display (Dec 3)
+- [ ] TEAM AQUA's rescue crews: ROUTE 109's south islet, ROUTE 124's east island and ROUTE 132's island in the currents (reached by SURF). Each has a line; the ROUTE 132 one takes turns with a line about ARCHIE's quest (after you beat him) and KYOGRE (once caught).
+- [ ] TEAM MAGMA's camp on MT. CHIMNEY's summit: a scientist facing the crater, a grunt by the east wall, one of PROF. BIRCH's aides. The scientist takes turns with lines about MAXIE's quest and GROUDON.
+- [ ] SOOTOPOLIS rebuilding: a worker by the east shore (with lines about JUAN's BADGE and RAYQUAZA), a worker on the west side, a VIGOROTH mover carrying stone (cries when you talk to it).
+- [ ] Do the nine fit where they stand (none blocks a path or a door)? Do the lines read well? (All seen in the emulator.)
+## 2.3 P6 — Festival days (Dec 3)
+- [ ] GOLDENROD on a SATURDAY or SUNDAY by day: the merchant and a shopper stand right of the DEPT. STORE, the stall sells; after 6 PM they're gone (checked in the emulator).
+- [ ] ECRUTEAK on a FRIDAY from 6 PM: three KIMONO GIRLS dance outside the theater where the lass and her EEVEE usually stand; the lead's line raises your lead Pokémon's friendship once a week (checked); the lass and EEVEE are back on other days (checked).
+- [ ] MT. PYRE's summit on a MONDAY night (until dawn on TUESDAY): the keeper and two glowing lanterns; one gift a week, a different one each week (one week checked).
+- [ ] SLATEPORT on a TUESDAY, THURSDAY or SATURDAY between 6 and 10 AM: the fish market on the seafront by the harbor sells (checked); the harbor door stays clear.
+- [ ] Brendan's call about the Hoenn festivals rings once after you've been to SLATEPORT (not tested in the emulator).
+- [ ] PLACES AND PEOPLE reads out today's festivals and marks them heard in the journal; the four journal rows show on TODAY on their days (not tested in the emulator).
+- [ ] The Pokémon Center hint NPCs in GOLDENROD, ECRUTEAK, SLATEPORT and LILYCOVE mention their festival until you've been (not tested).
+## 2.3 P8 — People who react to you (Dec 3)
+- [ ] Talk twice to a town NPC from the list (Pewter's bug catcher, Oldale's girl, Cerulean's boy...): the second talk comments on you or your follower. Talking more takes turns through the lines that fit.
+- [ ] With different followers (a FIRE, a GHOST, a shiny, PIKACHU, EEVEE, MAGIKARP, SNORLAX), the NPC names your Pokémon by its nickname and says something about its type or species.
+- [ ] Weather lines: rain (Cianwood, Lake of Rage), snow, fog, sandstorm, ash and harsh sun where they happen on a react NPC's map (only rain was checked in the emulator).
+- [ ] Time lines in the morning, evening and night; badge lines with 8 and 16 BADGES in Johto/Kanto; HOENN lines with 0, 4, 8 HOENN BADGES and after WALLACE.
+- [ ] SEEKER'S JOURNAL lines at 15 and 50 entries found.
+- [ ] No reaction text runs off its box (names up to 10 letters).
+
+## 2.3 P9a — WHITNEY's weekend chain (Dec 3)
+- [ ] With WHITNEY beaten, on a SATURDAY or SUNDAY: Route 39's spot (the radio invite), the next weekend MOOMOO FARM's barn (her quiz; any answer works, 3 MOOMOO MILK), the next weekend RADIO TOWER 1F (SILK SCARF), then the spot again (MILTANK DOLL to the PC). Played through in the emulator, one weekend per step; do the lines sound like her?
+- [ ] While she's in the barn or the RADIO TOWER, her spot on Route 39 is empty and the GOLDENROD GYM GUIDE says where she is.
+- [ ] Her pool lines after the chain (MILTANK, CLEFAIRY, TAUROS or SNUBBULL following you; BLISSEY or SNORLAX in the party; the other chains, RED, WALLACE) come up in turn on later weekends.
+- [ ] MAY's call about the radio show rings once the chain is done and you have her number (not tested in the emulator).
+- [ ] The journal's Johto page has "WHITNEY on air" (heard after step 1, found after step 4), and it shows on TODAY on weekends. The Johto page now has 25 entries, so the JIRACHI DOLL needs this chain too.
+- [ ] The MILTANK DOLL sits on a desk or mat in a secret base.
+
+## 2.3 P9b — MORTY's weekend chain (Dec 3)
+- [ ] With MORTY beaten, on a SATURDAY or SUNDAY: the DANCE THEATER spot (a new dance about the BURNED TOWER), the next weekend BURNED TOWER 1F (the GASTLY's story, SPELL TAG), the next weekend the dance teacher's house (his lesson, REAPER CLOTH), then the THEATER again (the new ending, GENGAR DOLL to the PC). Played through in the emulator, one weekend per step; do the lines sound like him?
+- [ ] While he's at the tower or the dance teacher's, his THEATER spot is empty and the ECRUTEAK GYM GUIDE says where he is.
+- [ ] His pool lines after the chain (GENGAR, HAUNTER, MISDREAVUS, MISMAGIUS or DUSKNOIR following you; SABLEYE or BANETTE in the party; HO-OH or SUICUNE caught; PHOEBE beaten; WHITNEY's chain, RED, 16 badges, WALLACE) come up in turn on later weekends.
+- [ ] BRENDAN's call about the dance rings once the chain is done and you have his number (not tested in the emulator).
+- [ ] The journal's Johto page has "MORTY's dance" (heard after step 1, found after step 4) and it shows on TODAY on weekends. The Johto page now has 26 entries, so the JIRACHI DOLL needs this chain too.
+- [ ] The GENGAR DOLL sits on a desk or mat in a secret base.
+
+## 2.3 P9c — SABRINA's weekend chain (Dec 3)
+- [ ] With SABRINA beaten, on a SATURDAY or SUNDAY: the SOUL HOUSE spot (a thought of hers from childhood, her first ABRA), the next weekend LAVENDER's RADIO TOWER 1F beside the director (the old tower's ledger, TWISTED SPOON), the next weekend SAFFRON's MAGNET TRAIN station lobby (she won't foresee it and sends a letter instead, ODD INCENSE), then the SOUL HOUSE again (the reply, ABRA DOLL to the PC). Played through in the emulator, one weekend per step; does it sound like her?
+- [ ] While she's at the RADIO TOWER or the station, her SOUL HOUSE spot is empty and the SAFFRON GYM's guide says where she is.
+- [ ] Her pool lines after the chain (ABRA, KADABRA, ALAKAZAM, ESPEON, MR. MIME or GARDEVOIR following you; MEWTWO in the party; DEOXYS caught; MORTY's chain, TATE and LIZA, RED, 16 badges, WALLACE) come up in turn on later weekends.
+- [ ] MAY's call about the letter rings once the chain is done and you have her number (not tested in the emulator).
+- [ ] The journal's Kanto page has "SABRINA's letter" (heard after step 1, found after step 4) and it shows on TODAY on weekends. The Kanto page has one more entry, so the MEW DOLL needs this chain too.
+- [ ] The ABRA DOLL sits on a desk or mat in a secret base.
+
+## 2.3 P9d — JUAN's weekend chain (Dec 3)
+- [ ] With JUAN beaten (8 HOENN badges), on a SATURDAY or SUNDAY: his CONTEST LOBBY spot (he wants to enter a CONTEST once, for WALLACE), the next weekend the LILYCOVE MUSEUM 2F (the CONTEST paintings, PRISM SCALE), the next weekend SOOTOPOLIS's GYM island, reached by SURF (a rehearsal with his LUVDISC, DRAGON SCALE), then the LOBBY again (WALLACE stood up; LUVDISC DOLL to the PC). Played through in the emulator, one weekend per step; does he sound like himself?
+- [ ] The MUSEUM 2F curator's first-visit scene plays before you can reach JUAN on a first visit (seen in the emulator); is that fine, or should JUAN wait downstairs?
+- [ ] While he's at the MUSEUM or on the island, his LOBBY spot is empty and the SOOTOPOLIS GYM guide says where he is.
+- [ ] His pool lines after the chain (MILOTIC, FEEBAS, LUVDISC, KINGDRA, LAPRAS or VAPOREON following you; KYOGRE or RAYQUAZA caught; MISTY's chain, RED, 16 badges, WALLACE) come up in turn on later weekends.
+- [ ] MAY's call about the CONTEST rings once the chain is done and you have her number (not tested in the emulator).
+- [ ] The journal's Hoenn page has "JUAN's CONTEST" (heard after step 1, found after step 4) and it shows on TODAY on weekends. The Hoenn page has one more entry, so the JIRACHI DOLL needs this chain too.
+- [ ] The LUVDISC DOLL sits on a desk or mat in a secret base.
+## 2.3 P2b — 28 Johto secret base spots (Dec 3)
+- [ ] Each new spot shows a closed entrance you can spot from the path: a dark knot on Johto's round trees, a small square recess in rock walls. Spots: Routes 26 (2), 27 (3), 29, 30, 31, 38, 39, 41 (2, Surf), 42 (2), 43, 44, 46, 47 (2), LAKE OF RAGE, UNION CAVE 1F/B1F/B2F, DARK CAVE (both sides, needs Flash), TOHJO FALLS, CLIFF EDGE CAVE, DRAGON'S DEN. (Route 29's tree and Union Cave 1F's wall were tested in the emulator: open, make a base, walk out.)
+- [ ] The open entrances (vine-hung hollow, opened recess) look right on every tileset, day and night; the map renders were checked, not every spot in game.
+- [ ] Moving your base from one new spot to another works, and Teleport's SECRET BASE choice takes you to the new one.
+- [ ] BRENDAN's call rings for a base at a new Johto spot (ETHAN or LYRA's call is gone since the P2a rework).
+
+## 2.3 P2c — 26 Kanto secret base spots (Dec 3)
+- [ ] Each new rock spot shows Hoenn's small square indent; tree spots look like plain trees until opened, as in Hoenn. Spots: Routes 1, 2, 3 (2), 4 (2), 6, 7, 8, 9 (3), 10 (2), 11 (2), 15 (2), 16 (2), 22 (2), MT. MOON (outside, by the flower garden), VICTORY ROAD 1F/B1F/B2F. (Route 1's tree, Route 9's wall and Victory Road 1F were tested in the emulator: open and make a base; Victory Road walked out.)
+- [ ] Every Johto and Kanto entrance (P2b's too) now looks like Hoenn's: opened rocks show the wide dark hollow, opened trees Hoenn's light vines, one strand each side of the trunk. Check they read as a way in on each tileset, day and night.
+- [ ] **Tree bases are Hoenn base trees set into the tree lines** (Brock, Dec 3), one per tree spot, in the region's greens, each in place of a regional tree with open ground in front: Ilex and Viridian Forest (hedge row, clearing), Routes 1, 2, 6, 7, 11 (2), 15 (2), 26 (2), 27, 29, 30, 31, 38, 39, 43, 44 and LAKE OF RAGE. Does each read as part of its tree line with no old tree's tip showing above it, is the path as wide as before, and do the old spots read as ordinary trees again? Walk round each one: its four blocks are solid, the canopy covers nothing you need, and your head draws over the trunk from below. (Routes 1, 30 and Ilex were tested in the emulator: Secret Power, a base made, open on map load.)
+- [ ] Moving out of a tree base (Secret Power at another spot) closes the old tree on both sides of the trunk: no strand left hanging on the right. (Opening by Secret Power and on map load were checked in the emulator on Route 1.)
+- [ ] Walk out of a Route 1 base (TREE3): the exit is bottom-left, behind the bush (not reached in the emulator).
+- [ ] Moving your base between Johto and Kanto spots works, and Teleport's SECRET BASE choice follows it.
+## 2.3 P2a — secret bases start in Ilex Forest (Dec 3)
+- [ ] **ILEX FOREST, after AZALEA's badge:** walking north toward GOLDENROD, ETHAN or LYRA come down to meet you, lead you to the base tree, open it, give you TM43, close it and walk off. Then open it yourself with SECRET POWER. (Emulator-tested with the flags poked, scene and your own SECRET POWER after it.) Does the walk read well, and is the one-tile trigger (25,26) really on your way every time?
+- [ ] Without a free TM slot or with TM43 already, they still show you the tree (different lines).
+- [ ] GOLDENROD: the CAMPER by the DEPT. STORE explains spots and the dolls; he gives TM43 only if you somehow don't have it. Later talks: "found a spot yet?", then a line about his own base once you have one.
+- [ ] Make a base in Johto or Kanto: BRENDAN calls about it (no ETHAN/LYRA call any more). Move it to HOENN later: BRENDAN's Hoenn base call rings then.
+- [ ] **MR. POKéMON's house:** ETHAN or LYRA is there when you bring the EGG, OAK gives them a POKéDEX too, and they leave before MR. POKéMON heals you; then ROUTE 29's catching demo still happens. (Emulator-tested.)
+- [ ] **The errand's lines with ETHAN or LYRA:** ELM's directions say they're going to MR. POKéMON's too, their lab tip and ROUTE 29 greeting match (no more "fieldwork on ROUTE 29"), MR. POKéMON says your friend beat you there, OAK sends you both off, and ELM already heard about both POKéDEXES when you bring the EGG. (Emulator-tested except the lab tip and ROUTE 29 lines.)
+- [ ] **BLACKTHORN:** after CLAIR's badge, before the Johto title, they walk up near the south exit about ROUTE 45 back to NEW BARK. (Emulator-tested from the north at (21,44).) Can you slip past them along the sides? They don't show in VIOLET, AZALEA, GOLDENROD or ECRUTEAK any more.
+- [ ] LILYCOVE DEPT. STORE 5F's doll clerk sells only Hoenn dolls (8); GOLDENROD's Johto and CELADON's Kanto lists are unchanged. (Emulator-tested.)
+- [ ] ROUTE 111's SECRET POWER man: with TM43 he says one short line and walks off; the SLATEPORT TM salesman shows up after.

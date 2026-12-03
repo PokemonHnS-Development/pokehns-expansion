@@ -12,7 +12,8 @@
     "tileset.from = the cave base whose tiles are used; floor/wall/outline = palette 6's colours",
     "2-5, 6-9 and 1 (picked from mockups made with tools/hoenn/render_layout.py: Sky Pillar's",
     "lavender stone and tan parapets, the Sealed Chamber's sand and dark rock).",
-    "johto_kanto_spots (2.0 part 13a): same fields on HnS maps; 'entrance' names a host in base_entrances.json, 'walkable' tiles get collision 0, variants 5-8 (9 is the sites')."
+    "johto_kanto_spots (2.0 part 13a): same fields on HnS maps; 'entrance' names a host in base_entrances.json, 'walkable' tiles get collision 0, variants 5-8 (9 is the sites').",
+    "2.3 P2c (Brock, Dec 3): a tree spot (a hoenn_tree entrance) is a 2x2 Hoenn base tree; x,y is its bottom-left block (the entrance, where the bg event goes), the other three blocks are x+1,y and the row above. All four get collision 1. Like Emerald's tree spots, each one takes the place of the front tree of a tree line (Brock: never narrow a path, leave room in front), so the path is unchanged and there is open ground in front; grounds (TL, TR, BL, BR) names the blocks the base tree is drawn over: the grass where the replaced tree stood. The replaced tree's tip, drawn on the row above (y-2), is cleared by the entrance generator (base_tree_blocks.json's behind), so no old tree shows above the base tree (Brock: no stacked trees). Ilex Forest and Viridian Forest keep standalone trees (in Ilex's hedge row and a Viridian clearing): their forest trees are 3 wide."
   ],
   "chambers": [
     {
@@ -208,16 +209,10 @@
       "name": "ILEX_FOREST",
       "map": "IlexForest_hns",
       "x": 36,
-      "y": 18,
+      "y": 15,
       "entrance": "ILEX_TREE",
       "group": "TREE1",
-      "variant": 5,
-      "walkable": [
-        [
-          36,
-          19
-        ]
-      ]
+      "variant": 5
     },
     {
       "name": "ROUTE45",
@@ -231,7 +226,7 @@
     {
       "name": "VIRIDIAN_FOREST",
       "map": "ViridianForest_hns",
-      "x": 50,
+      "x": 52,
       "y": 65,
       "entrance": "VIRIDIAN_TREE",
       "group": "TREE3",
@@ -245,6 +240,511 @@
       "entrance": "MT_MOON_ROCK",
       "group": "RED_CAVE4",
       "variant": 5
+    },
+    {
+      "name": "ROUTE26_SOUTH",
+      "map": "Route26_hns",
+      "x": 21,
+      "y": 48,
+      "grounds": ["0x08", "0x09", "0x08", "0x09"],
+      "entrance": "ROUTE26_TREE",
+      "group": "TREE1",
+      "variant": 6
+    },
+    {
+      "name": "ROUTE26_NORTH",
+      "map": "Route26_hns",
+      "x": 27,
+      "y": 16,
+      "grounds": ["0x08", "0x09", "0x08", "0x09"],
+      "entrance": "ROUTE26_TREE",
+      "group": "TREE1",
+      "variant": 7
+    },
+    {
+      "name": "ROUTE27_SHORE",
+      "map": "Route27_hns",
+      "x": 78,
+      "y": 17,
+      "grounds": ["0x00", "0x01", "0x00", "0x01"],
+      "entrance": "NBT_TREE",
+      "group": "TREE1",
+      "variant": 8
+    },
+    {
+      "name": "ROUTE27_STAIRS",
+      "map": "Route27_hns",
+      "x": 156,
+      "y": 25,
+      "entrance": "NBT_ROCK",
+      "group": "BROWN_CAVE1",
+      "variant": 5
+    },
+    {
+      "name": "ROUTE27_LEDGE",
+      "map": "Route27_hns",
+      "x": 104,
+      "y": 20,
+      "entrance": "NBT_ROCK",
+      "group": "BROWN_CAVE2",
+      "variant": 5
+    },
+    {
+      "name": "ROUTE29",
+      "map": "Route29_hns",
+      "x": 43,
+      "y": 19,
+      "grounds": ["0x08", "0x09", "0x08", "0x09"],
+      "entrance": "NBT_TREE",
+      "group": "TREE2",
+      "variant": 5
+    },
+    {
+      "name": "ROUTE30",
+      "map": "Route30_hns",
+      "x": 28,
+      "y": 29,
+      "grounds": ["0x08", "0x09", "0x08", "0x09"],
+      "entrance": "CHERRYGROVE_TREE",
+      "group": "TREE2",
+      "variant": 6
+    },
+    {
+      "name": "ROUTE31",
+      "map": "Route31_hns",
+      "x": 34,
+      "y": 9,
+      "grounds": ["0x08", "0x09", "0x08", "0x09"],
+      "entrance": "CHERRYGROVE_TREE",
+      "group": "TREE2",
+      "variant": 7
+    },
+    {
+      "name": "ROUTE38",
+      "map": "Route38_hns",
+      "x": 22,
+      "y": 22,
+      "grounds": ["0x08", "0x09", "0x08", "0x09"],
+      "entrance": "FARMLAND_TREE",
+      "group": "TREE2",
+      "variant": 8
+    },
+    {
+      "name": "ROUTE39",
+      "map": "Route39_hns",
+      "x": 22,
+      "y": 31,
+      "grounds": ["0x00", "0x01", "0x00", "0x01"],
+      "entrance": "FARMLAND_TREE",
+      "group": "SHRUB1",
+      "variant": 5
+    },
+    {
+      "name": "ROUTE41_EAST",
+      "map": "Route41_hns",
+      "x": 39,
+      "y": 74,
+      "entrance": "CIANWOOD_ROCK",
+      "group": "BLUE_CAVE1",
+      "variant": 5
+    },
+    {
+      "name": "ROUTE41_WEST",
+      "map": "Route41_hns",
+      "x": 28,
+      "y": 37,
+      "entrance": "CIANWOOD_ROCK",
+      "group": "BLUE_CAVE2",
+      "variant": 5
+    },
+    {
+      "name": "ROUTE42_EAST",
+      "map": "Route42_hns",
+      "x": 92,
+      "y": 9,
+      "entrance": "MAHOGANY_ROCK",
+      "group": "BROWN_CAVE4",
+      "variant": 5
+    },
+    {
+      "name": "ROUTE42_WEST",
+      "map": "Route42_hns",
+      "x": 41,
+      "y": 14,
+      "entrance": "MAHOGANY_ROCK",
+      "group": "YELLOW_CAVE1",
+      "variant": 5
+    },
+    {
+      "name": "ROUTE43",
+      "map": "Route43_hns",
+      "x": 22,
+      "y": 7,
+      "grounds": ["0x00", "0x01", "0x00", "0x01"],
+      "entrance": "MAHOGANY_TREE",
+      "group": "SHRUB1",
+      "variant": 6
+    },
+    {
+      "name": "ROUTE44",
+      "map": "Route44_hns",
+      "x": 2,
+      "y": 12,
+      "grounds": ["0x01", "0x00", "0x01", "0x00"],
+      "entrance": "CIANWOOD_TREE",
+      "group": "SHRUB1",
+      "variant": 7
+    },
+    {
+      "name": "ROUTE46",
+      "map": "Route46_hns",
+      "x": 7,
+      "y": 17,
+      "entrance": "ROUTE46_ROCK",
+      "group": "YELLOW_CAVE2",
+      "variant": 5
+    },
+    {
+      "name": "ROUTE47_LEDGE",
+      "map": "Route47_hns",
+      "x": 61,
+      "y": 37,
+      "entrance": "CIANWOOD_CLIFF",
+      "group": "YELLOW_CAVE3",
+      "variant": 5
+    },
+    {
+      "name": "ROUTE47_PLATEAU",
+      "map": "Route47_hns",
+      "x": 98,
+      "y": 42,
+      "entrance": "CIANWOOD_CLIFF",
+      "group": "YELLOW_CAVE4",
+      "variant": 5
+    },
+    {
+      "name": "LAKE_OF_RAGE",
+      "map": "LakeOfRage_hns",
+      "x": 48,
+      "y": 27,
+      "grounds": ["0x01", "0x01", "0x01", "0x01"],
+      "entrance": "MAHOGANY_TREE",
+      "group": "SHRUB1",
+      "variant": 8
+    },
+    {
+      "name": "UNION_CAVE_1F",
+      "map": "UnionCave_1F_hns",
+      "x": 8,
+      "y": 2,
+      "entrance": "CAVE_ROCK",
+      "group": "RED_CAVE1",
+      "variant": 5
+    },
+    {
+      "name": "UNION_CAVE_B1F",
+      "map": "UnionCave_B1F_hns",
+      "x": 18,
+      "y": 9,
+      "entrance": "CAVE_ROCK",
+      "group": "RED_CAVE2",
+      "variant": 5
+    },
+    {
+      "name": "UNION_CAVE_B2F",
+      "map": "UnionCave_B2F_hns",
+      "x": 35,
+      "y": 17,
+      "entrance": "CAVE_ROCK",
+      "group": "RED_CAVE3",
+      "variant": 5
+    },
+    {
+      "name": "DARK_CAVE_SOUTH",
+      "map": "DarkCave_SouthSide_hns",
+      "x": 55,
+      "y": 27,
+      "entrance": "CAVE_ROCK",
+      "group": "BLUE_CAVE4",
+      "variant": 5
+    },
+    {
+      "name": "DARK_CAVE_NORTH",
+      "map": "DarkCave_NorthSide_hns",
+      "x": 11,
+      "y": 4,
+      "entrance": "CAVE_ROCK",
+      "group": "BROWN_CAVE1",
+      "variant": 6
+    },
+    {
+      "name": "TOHJO_FALLS",
+      "map": "TohjoFalls_Cavern_hns",
+      "x": 14,
+      "y": 9,
+      "entrance": "CAVE_ROCK",
+      "group": "BROWN_CAVE2",
+      "variant": 6
+    },
+    {
+      "name": "CLIFF_EDGE_CAVE",
+      "map": "CliffEdgeCave_hns",
+      "x": 34,
+      "y": 6,
+      "entrance": "CAVE_ROCK",
+      "group": "RED_CAVE1",
+      "variant": 6
+    },
+    {
+      "name": "DRAGONS_DEN",
+      "map": "DragonsDen_Cavern_hns",
+      "x": 7,
+      "y": 26,
+      "entrance": "DRAGONS_DEN_ROCK",
+      "group": "BLUE_CAVE3",
+      "variant": 5
+    },
+    {
+      "name": "ROUTE1",
+      "map": "Route1_hns",
+      "x": 16,
+      "y": 26,
+      "grounds": ["0x08", "0x09", "0x08", "0x09"],
+      "entrance": "PALLET_TREE",
+      "group": "TREE3",
+      "variant": 6
+    },
+    {
+      "name": "ROUTE2",
+      "map": "Route2_hns",
+      "x": 10,
+      "y": 66,
+      "grounds": ["0x08", "0x09", "0x08", "0x09"],
+      "entrance": "VIRIDIAN_CITY_TREE",
+      "group": "TREE3",
+      "variant": 7
+    },
+    {
+      "name": "ROUTE6",
+      "map": "Route6_hns",
+      "x": 54,
+      "y": 29,
+      "grounds": ["0x08", "0x09", "0x08", "0x09"],
+      "entrance": "VERMILION_TREE",
+      "group": "TREE3",
+      "variant": 8
+    },
+    {
+      "name": "ROUTE7",
+      "map": "Route7_hns",
+      "x": 6,
+      "y": 3,
+      "grounds": ["0x08", "0x09", "0x08", "0x09"],
+      "entrance": "CELADON_TREE",
+      "group": "TREE4",
+      "variant": 5
+    },
+    {
+      "name": "ROUTE11_EAST",
+      "map": "Route11_hns",
+      "x": 56,
+      "y": 6,
+      "grounds": ["0x08", "0x08", "0x08", "0x08"],
+      "entrance": "VERMILION_TREE",
+      "group": "TREE4",
+      "variant": 6
+    },
+    {
+      "name": "ROUTE11_WEST",
+      "map": "Route11_hns",
+      "x": 4,
+      "y": 13,
+      "grounds": ["0x08", "0x09", "0x08", "0x09"],
+      "entrance": "VERMILION_TREE",
+      "group": "TREE4",
+      "variant": 7
+    },
+    {
+      "name": "ROUTE15_EAST",
+      "map": "Route15_hns",
+      "x": 89,
+      "y": 12,
+      "grounds": ["0x09", "0x08", "0x09", "0x08"],
+      "entrance": "FUCHSIA_TREE",
+      "group": "TREE4",
+      "variant": 8
+    },
+    {
+      "name": "ROUTE15_WEST",
+      "map": "Route15_hns",
+      "x": 46,
+      "y": 3,
+      "grounds": ["0x00", "0x01", "0x00", "0x01"],
+      "entrance": "FUCHSIA_TREE",
+      "group": "SHRUB2",
+      "variant": 5
+    },
+    {
+      "name": "ROUTE22_EAST",
+      "map": "Route22_hns",
+      "x": 45,
+      "y": 5,
+      "entrance": "VIRIDIAN_CITY_ROCK",
+      "group": "BROWN_CAVE3",
+      "variant": 6
+    },
+    {
+      "name": "ROUTE22_WEST",
+      "map": "Route22_hns",
+      "x": 26,
+      "y": 7,
+      "entrance": "VIRIDIAN_CITY_ROCK",
+      "group": "BROWN_CAVE4",
+      "variant": 6
+    },
+    {
+      "name": "ROUTE3_WEST",
+      "map": "Route3_hns",
+      "x": 34,
+      "y": 2,
+      "entrance": "PEWTER_ROCK",
+      "group": "BROWN_CAVE1",
+      "variant": 7
+    },
+    {
+      "name": "ROUTE3_EAST",
+      "map": "Route3_hns",
+      "x": 78,
+      "y": 10,
+      "entrance": "PEWTER_ROCK",
+      "group": "BROWN_CAVE2",
+      "variant": 7
+    },
+    {
+      "name": "ROUTE4_EAST",
+      "map": "Route4_hns",
+      "x": 84,
+      "y": 2,
+      "entrance": "PEWTER_ROCK",
+      "group": "BROWN_CAVE3",
+      "variant": 7
+    },
+    {
+      "name": "ROUTE4_WEST",
+      "map": "Route4_hns",
+      "x": 5,
+      "y": 3,
+      "entrance": "PEWTER_ROCK",
+      "group": "BROWN_CAVE4",
+      "variant": 7
+    },
+    {
+      "name": "MT_MOON_OUTSIDE",
+      "map": "MtMoon_Outside_hns",
+      "x": 10,
+      "y": 7,
+      "entrance": "MT_MOON_OUTSIDE_ROCK",
+      "group": "RED_CAVE4",
+      "variant": 6
+    },
+    {
+      "name": "ROUTE8",
+      "map": "Route8_hns",
+      "x": 59,
+      "y": 11,
+      "entrance": "LAVENDER_ROCK",
+      "group": "YELLOW_CAVE1",
+      "variant": 6
+    },
+    {
+      "name": "ROUTE9_EAST",
+      "map": "Route9_hns",
+      "x": 60,
+      "y": 36,
+      "entrance": "LAVENDER_ROCK",
+      "group": "YELLOW_CAVE2",
+      "variant": 6
+    },
+    {
+      "name": "ROUTE9_WEST",
+      "map": "Route9_hns",
+      "x": 10,
+      "y": 43,
+      "entrance": "LAVENDER_ROCK",
+      "group": "YELLOW_CAVE3",
+      "variant": 6
+    },
+    {
+      "name": "ROUTE9_MIDDLE",
+      "map": "Route9_hns",
+      "x": 35,
+      "y": 41,
+      "entrance": "LAVENDER_ROCK",
+      "group": "YELLOW_CAVE4",
+      "variant": 6
+    },
+    {
+      "name": "ROUTE10_SOUTH",
+      "map": "Route10_hns",
+      "x": 24,
+      "y": 81,
+      "entrance": "LAVENDER_ROCK",
+      "group": "YELLOW_CAVE1",
+      "variant": 7
+    },
+    {
+      "name": "ROUTE10_NORTH",
+      "map": "Route10_hns",
+      "x": 4,
+      "y": 17,
+      "entrance": "LAVENDER_ROCK",
+      "group": "YELLOW_CAVE2",
+      "variant": 7
+    },
+    {
+      "name": "ROUTE16_WEST",
+      "map": "Route16_hns",
+      "x": 11,
+      "y": 39,
+      "entrance": "CELADON_ROCK",
+      "group": "BLUE_CAVE1",
+      "variant": 6
+    },
+    {
+      "name": "ROUTE16_EAST",
+      "map": "Route16_hns",
+      "x": 55,
+      "y": 26,
+      "entrance": "CELADON_ROCK",
+      "group": "BLUE_CAVE2",
+      "variant": 6
+    },
+    {
+      "name": "VICTORY_ROAD_1F",
+      "map": "VictoryRoadKanto_1F_hns",
+      "x": 23,
+      "y": 9,
+      "entrance": "CAVE_ROCK",
+      "group": "RED_CAVE2",
+      "variant": 6
+    },
+    {
+      "name": "VICTORY_ROAD_B1F",
+      "map": "VictoryRoadKanto_B1F_hns",
+      "x": 38,
+      "y": 11,
+      "entrance": "CAVE_ROCK",
+      "group": "RED_CAVE3",
+      "variant": 6
+    },
+    {
+      "name": "VICTORY_ROAD_B2F",
+      "map": "VictoryRoadKanto_B2F_hns",
+      "x": 24,
+      "y": 17,
+      "entrance": "CAVE_ROCK",
+      "group": "RED_CAVE4",
+      "variant": 7
     }
   ]
 }

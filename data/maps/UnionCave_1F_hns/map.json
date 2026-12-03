@@ -389,6 +389,13 @@
       "elevation": 0,
       "item": "ITEM_PARALYZE_HEAL",
       "flag": "FLAG_HIDDEN_ITEM_UNIONCAVE1F_PARALYZE_HEAL"
+    },
+    {
+      "type": "secret_base",
+      "x": 8,
+      "y": 2,
+      "elevation": 0,
+      "secret_base_id": "SECRET_BASE_HOENN_UNION_CAVE_1F"
     }
   ],
   "game_version": "hns",

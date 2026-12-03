@@ -162,3 +162,210 @@ HoennSeek_Text_ChainPool_BLUE_15::
 
 HoennSeek_Text_ChainPool_BLUE_16::
 	.string "Sixteen BADGES. Mine's one of\nthem. Don't forget that.$"
+
+HoennSeek_Text_ChainPool_WHITNEY_0::
+	.string "MOOMOO FARM gives me a bottle of\nmilk every weekend. I give it to\lMILTANK. Is that weird? MILTANK\ldoesn't think so.$"
+
+HoennSeek_Text_ChainPool_WHITNEY_1::
+	.string "BUENA says I can come back on the\nshow anytime. Next time I'm\lbringing tissues. Just in case.$"
+
+HoennSeek_Text_ChainPool_WHITNEY_2::
+	.string "I still cry when I lose, you know.\nThen I get up and battle again.\lThat's the part people forget!$"
+
+HoennSeek_Text_ChainPool_WHITNEY_3::
+	.string "The farm's MILTANK and my MILTANK\nare best friends now.\pThey roll around together all day.\nIt's SO cute.$"
+
+HoennSeek_Text_ChainPool_WHITNEY_4::
+	.string "Your MILTANK! Look at those\ncheeks! Mine is going to be so\ljealous. Don't tell her I\lsaid that.$"
+
+HoennSeek_Text_ChainPool_WHITNEY_5::
+	.string "A CLEFAIRY! My first POKéMON was a\nCLEFAIRY. She's still the cutest.\lSorry, MILTANK.$"
+
+HoennSeek_Text_ChainPool_WHITNEY_6::
+	.string "A TAUROS? They're MILTANK's\ncousins, sort of. Loud cousins.\lKeep it away from the fence!$"
+
+HoennSeek_Text_ChainPool_WHITNEY_7::
+	.string "Your SNUBBULL looks grumpy, but I\nbet it's a big softie. Mine\lpretends to bite. It never does.$"
+
+HoennSeek_Text_ChainPool_WHITNEY_8::
+	.string "You have a BLISSEY? They say it\nshares its eggs with sad people.\lI'd like one of those eggs on my\lbad days.$"
+
+HoennSeek_Text_ChainPool_WHITNEY_9::
+	.string "A SNORLAX! How much does it eat?\nMILTANK eats a lot, but I bet\lSNORLAX wins.$"
+
+HoennSeek_Text_ChainPool_WHITNEY_10::
+	.string "You caught a MILTANK too? Every\nMILTANK is my friend. That makes\lus farm friends!$"
+
+HoennSeek_Text_ChainPool_WHITNEY_11::
+	.string "A KANGASKHAN! The baby rides in\nthe pouch. I wanted to do that\lwhen I was little. With my mom.$"
+
+HoennSeek_Text_ChainPool_WHITNEY_12::
+	.string "You beat NORMAN in PETALBURG? He's\nNORMAL types too! Well, NORMAN\lisn't normal. He's very serious.$"
+
+HoennSeek_Text_ChainPool_WHITNEY_13::
+	.string "MISTY called me after her water\nshow. She cried too! We're\lstarting a club. You can join.$"
+
+HoennSeek_Text_ChainPool_WHITNEY_14::
+	.string "BROCK sent the farm a book about\nMILTANK. A whole book!\lWith footnotes!$"
+
+HoennSeek_Text_ChainPool_WHITNEY_15::
+	.string "You beat RED? I bet he never cried\nonce. That's okay.\lEverybody's different!$"
+
+HoennSeek_Text_ChainPool_WHITNEY_16::
+	.string "Sixteen BADGES? I'd have cried at\nevery single one. Happy crying,\lI mean.$"
+
+HoennSeek_Text_ChainPool_WHITNEY_17::
+	.string "You beat the HOENN CHAMPION? BUENA\nwants you on the show now. You'll\ldo fine. Just don't cry. Or do!$"
+
+HoennSeek_Text_ChainPool_MORTY_0::
+	.string "The KIMONO GIRLS dance the ghost\nstory every weekend now. The\lending still makes the old man in\lthe front row cry.$"
+
+HoennSeek_Text_ChainPool_MORTY_1::
+	.string "I go to the BURNED TOWER on quiet\nevenings. It's warm by the edge\lnow. I like to think that\lmeans something.$"
+
+HoennSeek_Text_ChainPool_MORTY_2::
+	.string "Seeing the future isn't like\nreading a book. It's like hearing\la song from the next room.$"
+
+HoennSeek_Text_ChainPool_MORTY_3::
+	.string "My GENGAR hides in my shadow when\nI sleep.\pI think it's guarding me. Or it\nlikes the dark. Probably both.$"
+
+HoennSeek_Text_ChainPool_MORTY_4::
+	.string "Your GENGAR is grinning at my\nshadow. ...Mine is grinning back.\lThey're planning something.$"
+
+HoennSeek_Text_ChainPool_MORTY_5::
+	.string "A HAUNTER. It wants to be traded,\nyou know. It told me. Don't worry,\lI won't tell anyone.$"
+
+HoennSeek_Text_ChainPool_MORTY_6::
+	.string "Your MISDREAVUS is singing. Very\nsoftly. It's the ghost story's\ltune. How does it know it?$"
+
+HoennSeek_Text_ChainPool_MORTY_7::
+	.string "A MISMAGIUS. It's casting\nsomething on me. I think it's a\lgood-luck charm. I hope it's a\lgood-luck charm.$"
+
+HoennSeek_Text_ChainPool_MORTY_8::
+	.string "Your DUSKNOIR has a REAPER CLOTH's\nchill around it. Did the ghost\lstory's gift help it grow?$"
+
+HoennSeek_Text_ChainPool_MORTY_9::
+	.string "You have a SABLEYE? From HOENN?\nIts eyes are gems. Ghosts there\lmust eat very well.$"
+
+HoennSeek_Text_ChainPool_MORTY_10::
+	.string "A BANETTE. A doll someone threw\naway. It found you instead. That's\la good ending too.$"
+
+HoennSeek_Text_ChainPool_MORTY_11::
+	.string "You met HO-OH. I waited my whole\nlife to see it, and it chose you.\l...I'm glad it was you.$"
+
+HoennSeek_Text_ChainPool_MORTY_12::
+	.string "SUICUNE was one of the three the\nfire took and HO-OH brought back.\lIt must have trusted you.$"
+
+HoennSeek_Text_ChainPool_MORTY_13::
+	.string "You battled PHOEBE in HOENN? She\ntrains on MT. PYRE, with the\lspirits. I'd like to meet\lher someday.$"
+
+HoennSeek_Text_ChainPool_MORTY_14::
+	.string "WHITNEY came to the THEATER and\ncried at the ghost story. Then she\lcried at the next one.\lShe's honest.$"
+
+HoennSeek_Text_ChainPool_MORTY_15::
+	.string "You beat RED on MT. SILVER. I saw\nit before it happened. I didn't\ltell you. Some things you\lshould earn.$"
+
+HoennSeek_Text_ChainPool_MORTY_16::
+	.string "Sixteen BADGES. I saw a trainer\nlike you in a vision once, long\lago. I didn't know it would be\lsomeone so nice.$"
+
+HoennSeek_Text_ChainPool_MORTY_17::
+	.string "HOENN's CHAMPION too? The ghost in\nthe tower would be proud. It likes\lpeople who come back.$"
+
+HoennSeek_Text_ChainPool_SABRINA_0::
+	.string "The girl from GOLDENROD writes to\nme every month now. Her ALAKAZAM\lsigns each letter with a\lbent spoon.$"
+
+HoennSeek_Text_ChainPool_SABRINA_1::
+	.string "I used to look ahead at\neverything. Now I leave a few\lthings alone, so they can\lsurprise me.$"
+
+HoennSeek_Text_ChainPool_SABRINA_2::
+	.string "MR. FUJI's spirits are calmer this\nweekend. I think they like it when\lI stop and just listen.$"
+
+HoennSeek_Text_ChainPool_SABRINA_3::
+	.string "My ALAKAZAM keeps watch while I\nsit here.\pIt thinks I don't know. I let it\nthink that.$"
+
+HoennSeek_Text_ChainPool_SABRINA_4::
+	.string "Your ABRA is asleep on its feet.\nMine slept like that too, until I\lgot too loud for it.$"
+
+HoennSeek_Text_ChainPool_SABRINA_5::
+	.string "A KADABRA. Its spoon is pointing\nat me. That means it likes you\lenough to warn me off.$"
+
+HoennSeek_Text_ChainPool_SABRINA_6::
+	.string "Your ALAKAZAM and mine are\ntalking. I can hear them. I won't\ltell you what they said. It\lwas kind.$"
+
+HoennSeek_Text_ChainPool_SABRINA_7::
+	.string "An ESPEON. It grew from trust, not\nfrom a stone. You can't fake that,\leven with psychic power.$"
+
+HoennSeek_Text_ChainPool_SABRINA_8::
+	.string "Your MR. MIME is building a wall\naround us. ...It wants us to have\la quiet talk. How thoughtful.$"
+
+HoennSeek_Text_ChainPool_SABRINA_9::
+	.string "A GARDEVOIR from HOENN. It feels\nwhat you feel. I spent years\llearning that. It was\lborn knowing.$"
+
+HoennSeek_Text_ChainPool_SABRINA_10::
+	.string "You carry MEWTWO. I felt it the\nmoment you came in. It's calmer\lthan I expected. You did that.$"
+
+HoennSeek_Text_ChainPool_SABRINA_11::
+	.string "You met a POKéMON from space. I\nsaw a light falling in a dream\lonce. I thought it was a star.$"
+
+HoennSeek_Text_ChainPool_SABRINA_12::
+	.string "MORTY and I compare visions\nsometimes. He sees songs. I see\lrooms. We're both usually late.$"
+
+HoennSeek_Text_ChainPool_SABRINA_13::
+	.string "You beat TATE and LIZA in HOENN?\nTwo minds as one. I felt the\lbattle from here. You were\lvery loud.$"
+
+HoennSeek_Text_ChainPool_SABRINA_14::
+	.string "You beat RED. I saw two endings\nfor that battle. I'm glad it was\lthis one.$"
+
+HoennSeek_Text_ChainPool_SABRINA_15::
+	.string "Sixteen BADGES. I saw that the day\nyou first walked into my GYM. I\ldidn't say. You'd have\lstopped trying.$"
+
+HoennSeek_Text_ChainPool_SABRINA_16::
+	.string "HOENN's CHAMPION too. ...That one\nI didn't see coming. Thank you.\lIt's nice to be surprised.$"
+
+HoennSeek_Text_ChainPool_JUAN_0::
+	.string "WALLACE visits SOOTOPOLIS more\noften since the CONTEST. He says\lit's to see the city. He asks me\lfor advice every time.$"
+
+HoennSeek_Text_ChainPool_JUAN_1::
+	.string "The CONTEST HALL asked me to judge\nnext season. I said yes, on one\lcondition: they let me dance at\lthe end.$"
+
+HoennSeek_Text_ChainPool_JUAN_2::
+	.string "Beauty in battle isn't about\nlooking pretty. It's about every\lmove meaning something.$"
+
+HoennSeek_Text_ChainPool_JUAN_3::
+	.string "My LUVDISC has become quite vain\nsince the CONTEST.\pIt looks at itself in every puddle\nnow. I can't blame it.$"
+
+HoennSeek_Text_ChainPool_JUAN_4::
+	.string "A MILOTIC. Oh, my. It's the most\nbeautiful POKéMON there is, and it\lknows exactly who raised it.$"
+
+HoennSeek_Text_ChainPool_JUAN_5::
+	.string "A FEEBAS. Most people never look\ntwice. You did. Keep looking. One\lday everyone else will too.$"
+
+HoennSeek_Text_ChainPool_JUAN_6::
+	.string "Your LUVDISC and mine are swimming\nin circles around each other. A\ltiny CONTEST, just for them.$"
+
+HoennSeek_Text_ChainPool_JUAN_7::
+	.string "A KINGDRA! My first partner. Mine\nwas a HORSEA from SOOTOPOLIS's\llake, before WALLACE was born.$"
+
+HoennSeek_Text_ChainPool_JUAN_8::
+	.string "A LAPRAS. It carries people across\nthe sea and sings while it does.\lThat's beauty in battle too.$"
+
+HoennSeek_Text_ChainPool_JUAN_9::
+	.string "Your VAPOREON's tail is moving\nlike the water. It's dancing and\ldoesn't even know it.$"
+
+HoennSeek_Text_ChainPool_JUAN_10::
+	.string "You met KYOGRE. My whole city\nstill remembers the rain. You must\lhave been very calm in front\lof it.$"
+
+HoennSeek_Text_ChainPool_JUAN_11::
+	.string "RAYQUAZA came down over SOOTOPOLIS\nonce. You went up to meet it\linstead. Bold. I like bold.$"
+
+HoennSeek_Text_ChainPool_JUAN_12::
+	.string "MISTY from CERULEAN wrote to me\nabout her water show. She wants\ltips. I'm sending her a LUVDISC.$"
+
+HoennSeek_Text_ChainPool_JUAN_13::
+	.string "You beat RED on MT. SILVER. No\nCONTEST, no applause. Just snow.\lSometimes the best shows have\lno audience.$"
+
+HoennSeek_Text_ChainPool_JUAN_14::
+	.string "BADGES from two regions, and now\nHOENN's. You collect them like\lCONTEST ribbons. With style.$"
+
+HoennSeek_Text_ChainPool_JUAN_15::
+	.string "You beat WALLACE. My student, and\nthe most beautiful battler I know.\lI'm proud of you both.$"

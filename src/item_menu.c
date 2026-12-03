@@ -974,6 +974,16 @@ static void GetItemNameFromPocket(u8 *dest, enum Item itemId)
         if (GetItemTMHMIndex(itemId) > NUM_TECHNICAL_MACHINES)
         {
             // Get HM number
+#if IS_HNS
+            // Hoenn & Seek 2.3 P13: HM10 has two digits (one digit printed it as "?")
+            if (GetItemTMHMIndex(itemId) - NUM_TECHNICAL_MACHINES >= 10)
+            {
+                static const u8 sText_NumberItem_HM2[] = _("{CLEAR_TO 0x11}{STR_VAR_1}{CLEAR 0x03}{STR_VAR_2}");
+                ConvertIntToDecimalStringN(gStringVar1, GetItemTMHMIndex(itemId) - NUM_TECHNICAL_MACHINES, STR_CONV_MODE_LEADING_ZEROS, 2);
+                StringExpandPlaceholders(dest, sText_NumberItem_HM2);
+                break;
+            }
+#endif
             ConvertIntToDecimalStringN(gStringVar1, GetItemTMHMIndex(itemId) - NUM_TECHNICAL_MACHINES, STR_CONV_MODE_LEADING_ZEROS, 1);
             StringExpandPlaceholders(dest, gText_NumberItem_HM);
         }

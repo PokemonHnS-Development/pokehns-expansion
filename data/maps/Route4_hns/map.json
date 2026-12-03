@@ -214,6 +214,20 @@
       "elevation": 0,
       "item": "ITEM_BIG_MUSHROOM",
       "flag": "FLAG_HIDDEN_ITEM_ROUTE4_BIG_MUSHROOM"
+    },
+    {
+      "type": "secret_base",
+      "x": 84,
+      "y": 2,
+      "elevation": 0,
+      "secret_base_id": "SECRET_BASE_HOENN_ROUTE4_EAST"
+    },
+    {
+      "type": "secret_base",
+      "x": 5,
+      "y": 3,
+      "elevation": 0,
+      "secret_base_id": "SECRET_BASE_HOENN_ROUTE4_WEST"
     }
   ],
   "game_version": "hns",

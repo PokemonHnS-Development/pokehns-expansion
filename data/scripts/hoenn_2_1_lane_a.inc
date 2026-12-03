@@ -1263,12 +1263,13 @@ HoennSeek_Text_NeighborTutorial2:
 	.string "news. And I'm always out\l"
 	.string "exploring, so look for me in\l"
 	.string "new towns!\p"
-	.string "I'm doing fieldwork on ROUTE 29\n"
-	.string "today. See you out there!$"
+	.string "PROF. ELM wants notes on MR.\n"
+	.string "POKéMON's find too, so I'm going\l"
+	.string "there first. Race you!$"
 
 HoennSeek_Text_NeighborStillHere:
-	.string "I'm taking notes on the wild\n"
-	.string "POKéMON on ROUTE 29 next. See you!$"
+	.string "I'm off to MR. POKéMON's for PROF.\n"
+	.string "ELM. See you there!$"
 
 HoennSeek_Text_R29WaitUp:
 	.string "{PLAYER}! Wait up!$"
@@ -1276,9 +1277,8 @@ HoennSeek_Text_R29WaitUp:
 HoennSeek_Text_R29Hello:
 	.string "Phew… I was looking for HOOTHOOT\n"
 	.string "nests and saw you go by.\p"
-	.string "Did you get MR. POKéMON's thing?\n"
-	.string "PROF. ELM won't stop talking\l"
-	.string "about it.\p"
+	.string "I told PROF. ELM about the EGG.\n"
+	.string "He can't wait to see it!\p"
 	.string "Hey, you haven't caught a POKéMON\n"
 	.string "yet, right? I'll show you how.$"
 
@@ -1298,9 +1298,9 @@ HoennSeek_Text_R29After:
 	.string "Here, these are for you!$"
 
 HoennSeek_Text_R29Bye:
-	.string "Now you can start your own\n"
-	.string "POKéDEX. Let's see who finds\l"
-	.string "the most!\p"
+	.string "Now you can fill up that\n"
+	.string "POKéDEX. Don't let me win\l"
+	.string "our race!\p"
 	.string "I'm off to check the trees by\n"
 	.string "CHERRYGROVE. Call me anytime!$"
 

@@ -93,6 +93,7 @@
 #define HOENN_CALL_DAN                112 // 2.1-31: Brendan heard DAN's radio show in PEWTER and that you listen at the museum
 #define HOENN_CALL_MEDIUMS            113 // ETHAN or LYRA: SERA in SAFFRON moves training between stats, and the leaders trained up (Nov 29)
 #define HOENN_CALL_MAVIS              114 // ETHAN or LYRA: MAVIS in FALLARBOR teaches egg and event moves (Nov 29)
+// 115 was 2.3 P2a's ETHAN or LYRA base call, replaced by their ILEX FOREST scene (hoenn_bases_23.inc)
 
 #define HOENN_CALL_21_LANE_B_FIRST 130
 #define HOENN_CALL_21_LANE_B_LAST  159
@@ -101,5 +102,10 @@
 #define HOENN_CALL_MISTY_CHAIN (HOENN_CALL_21_LANE_B_FIRST + 2) // 2.1-22: May, Misty's water show
 #define HOENN_CALL_BLUE_CHAIN  (HOENN_CALL_21_LANE_B_FIRST + 3) // 2.1-23: Brendan, Blue went home
 #define HOENN_CALL_RYAN        (HOENN_CALL_21_LANE_B_FIRST + 4) // 2.1-30: May, you were on RYAN's broadcast
+#define HOENN_CALL_WHITNEY_CHAIN (HOENN_CALL_21_LANE_B_FIRST + 5) // 2.3 P9a: May heard WHITNEY on the radio
+#define HOENN_CALL_MORTY_CHAIN (HOENN_CALL_21_LANE_B_FIRST + 6) // 2.3 P9b: Brendan heard about MORTY's dance
+#define HOENN_CALL_SABRINA_CHAIN (HOENN_CALL_21_LANE_B_FIRST + 7) // 2.3 P9c: May heard SABRINA's letter story
+#define HOENN_CALL_JUAN_CHAIN (HOENN_CALL_21_LANE_B_FIRST + 8) // 2.3 P9d: May was in JUAN's audience
+#define HOENN_CALL_FESTIVALS   (HOENN_CALL_21_LANE_B_FIRST + 9) // 2.3 P6: Brendan, Hoenn's festival days (+5..+8 are 2.3 P9's chains)
 
 #endif // GUARD_CONSTANTS_HOENN_PHONE_H

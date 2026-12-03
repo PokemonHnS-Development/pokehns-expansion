@@ -80,6 +80,34 @@ static const u8 DecorDesc_PIDGEOT_DOLL[] = _(
         "Don't tell BLUE.");
 static const u16 DecorGfx_PIDGEOT_DOLL[] = {OBJ_EVENT_GFX_MON_BASE + SPECIES_PIDGEOT};
 
+// 2.3 P9a: WHITNEY's reward at the end of her weekend chain.
+static const u8 DecorDesc_MILTANK_DOLL[] = _(
+    "WHITNEY's fans\n"
+        "sent it after her\n"
+        "radio show.");
+static const u16 DecorGfx_MILTANK_DOLL[] = {OBJ_EVENT_GFX_MON_BASE + SPECIES_MILTANK};
+
+// 2.3 P9b: MORTY's reward at the end of his weekend chain.
+static const u8 DecorDesc_GENGAR_DOLL[] = _(
+    "MORTY's gift after\n"
+        "the KIMONO GIRLS\n"
+        "danced his story.");
+static const u16 DecorGfx_GENGAR_DOLL[] = {OBJ_EVENT_GFX_MON_BASE + SPECIES_GENGAR};
+
+// 2.3 P9c: SABRINA's reward at the end of her weekend chain.
+static const u8 DecorDesc_ABRA_DOLL[] = _(
+    "Like SABRINA's\n"
+        "first ABRA. This\n"
+        "one stays put.");
+static const u16 DecorGfx_ABRA_DOLL[] = {OBJ_EVENT_GFX_MON_BASE + SPECIES_ABRA};
+
+// 2.3 P9d: JUAN's reward at the end of his weekend chain.
+static const u8 DecorDesc_LUVDISC_DOLL[] = _(
+    "JUAN's partner in\n"
+        "his last CONTEST.\n"
+        "WALLACE stood up.");
+static const u16 DecorGfx_LUVDISC_DOLL[] = {OBJ_EVENT_GFX_MON_BASE + SPECIES_LUVDISC};
+
 #define HOENN_DECORATION_HEADERS \
     [DECOR_SUDOWOODO_DOLL] = {.id = DECOR_SUDOWOODO_DOLL, .name = _("SUDOWOODO DOLL"), .permission = DECORPERM_SPRITE, \
         .shape = DECORSHAPE_1x1, .category = DECORCAT_DOLL, .price = 6000, \
@@ -117,6 +145,18 @@ static const u16 DecorGfx_PIDGEOT_DOLL[] = {OBJ_EVENT_GFX_MON_BASE + SPECIES_PID
     [DECOR_PIDGEOT_DOLL] = {.id = DECOR_PIDGEOT_DOLL, .name = _("PIDGEOT DOLL"), .permission = DECORPERM_SPRITE, \
         .shape = DECORSHAPE_1x1, .category = DECORCAT_DOLL, .price = 0, \
         .description = DecorDesc_PIDGEOT_DOLL, .tiles = DecorGfx_PIDGEOT_DOLL}, \
+    [DECOR_MILTANK_DOLL] = {.id = DECOR_MILTANK_DOLL, .name = _("MILTANK DOLL"), .permission = DECORPERM_SPRITE, \
+        .shape = DECORSHAPE_1x1, .category = DECORCAT_DOLL, .price = 0, \
+        .description = DecorDesc_MILTANK_DOLL, .tiles = DecorGfx_MILTANK_DOLL}, \
+    [DECOR_GENGAR_DOLL] = {.id = DECOR_GENGAR_DOLL, .name = _("GENGAR DOLL"), .permission = DECORPERM_SPRITE, \
+        .shape = DECORSHAPE_1x1, .category = DECORCAT_DOLL, .price = 0, \
+        .description = DecorDesc_GENGAR_DOLL, .tiles = DecorGfx_GENGAR_DOLL}, \
+    [DECOR_ABRA_DOLL] = {.id = DECOR_ABRA_DOLL, .name = _("ABRA DOLL"), .permission = DECORPERM_SPRITE, \
+        .shape = DECORSHAPE_1x1, .category = DECORCAT_DOLL, .price = 0, \
+        .description = DecorDesc_ABRA_DOLL, .tiles = DecorGfx_ABRA_DOLL}, \
+    [DECOR_LUVDISC_DOLL] = {.id = DECOR_LUVDISC_DOLL, .name = _("LUVDISC DOLL"), .permission = DECORPERM_SPRITE, \
+        .shape = DECORSHAPE_1x1, .category = DECORCAT_DOLL, .price = 0, \
+        .description = DecorDesc_LUVDISC_DOLL, .tiles = DecorGfx_LUVDISC_DOLL}, \
 
 #define HOENN_DECORATION_ICONS \
     [DECOR_SUDOWOODO_DOLL] = {NULL, NULL}, \
@@ -131,3 +171,7 @@ static const u16 DecorGfx_PIDGEOT_DOLL[] = {OBJ_EVENT_GFX_MON_BASE + SPECIES_PID
     [DECOR_ONIX_DOLL] = {NULL, NULL}, \
     [DECOR_STARMIE_DOLL] = {NULL, NULL}, \
     [DECOR_PIDGEOT_DOLL] = {NULL, NULL}, \
+    [DECOR_MILTANK_DOLL] = {NULL, NULL}, \
+    [DECOR_GENGAR_DOLL] = {NULL, NULL}, \
+    [DECOR_ABRA_DOLL] = {NULL, NULL}, \
+    [DECOR_LUVDISC_DOLL] = {NULL, NULL}, \

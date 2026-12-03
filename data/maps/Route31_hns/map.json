@@ -345,6 +345,13 @@
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
       "script": "Route31_EventScript_DarkCaveSign"
+    },
+    {
+      "type": "secret_base",
+      "x": 34,
+      "y": 9,
+      "elevation": 0,
+      "secret_base_id": "SECRET_BASE_HOENN_ROUTE31"
     }
   ],
   "game_version": "hns",

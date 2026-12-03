@@ -97,7 +97,15 @@
     F(U_TURN) \
     F(SUBSTITUTE) \
     F(FLASH_CANNON) \
-    F(TRICK_ROOM)
+    F(TRICK_ROOM) \
+    /* Hoenn & Seek 2.3 P14: TM93-TM99 */ \
+    F(EARTH_POWER) \
+    F(ZEN_HEADBUTT) \
+    F(IRON_HEAD) \
+    F(SEED_BOMB) \
+    F(KNOCK_OFF) \
+    F(SUPERPOWER) \
+    F(HEAT_WAVE)
 
 #define FOREACH_HM(F) \
     F(CUT) \
@@ -108,7 +116,8 @@
     F(ROCK_SMASH) \
     F(WATERFALL) \
     F(WHIRLPOOL) \
-    F(DIVE) /* Hoenn & Seek: HM09 */
+    F(DIVE) /* Hoenn & Seek: HM09 */ \
+    F(TELEPORT) /* Hoenn & Seek 2.3 P13: HM10 */
 
 #else
 
