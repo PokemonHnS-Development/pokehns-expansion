@@ -7,12 +7,12 @@
     "Art: '.' keeps the base pixel; K/D/M = darkest/2nd/3rd darkest, H lightest, G/L vine greens.",
     "Bryan (part 17r): tree style A; rock style B, filled dark so it reads as a recess.",
     "2.3 P2b: one host per Johto route/cave tileset pair with room; a secondary can hold several.",
-    "2.3 P2c: Kanto hosts on Kanto_General (trees style C on 0x024, rock faces 0x079); Victory Road reuses CAVE_ROCK, Mt. Moon's outside is Johto_General + Cherrygrove."
+    "2.3 P2c: every host uses style H, Hoenn's own look (Brock, Dec 3); A–D are kept as mockups. Kanto hosts on Kanto_General (trees style C on 0x024, rock faces 0x079); Victory Road reuses CAVE_ROCK, Mt. Moon's outside is Johto_General + Cherrygrove."
   ],
   "kinds": {
     "tree": {
       "behavior": "MB_SECRET_BASE_SPOT_TREE_LEFT",
-      "style": "A",
+      "style": "H",
       "styles": {
         "A": {
           "note": "knot hole closed; hollow with hanging vines open",
@@ -169,12 +169,51 @@
             "................",
             "................"
           ]
+        },
+        "H": {
+          "note": "2.3 P2c, Hoenn's look (Brock: visual continuity with Hoenn): closed is a plain tree, as in Emerald; open drapes Emerald's light vine strands (copied pixel for pixel from metatile 0x036) down the trunk",
+          "closed": [
+            "................",
+            "................",
+            "................",
+            "................",
+            "................",
+            "................",
+            "................",
+            "................",
+            "................",
+            "................",
+            "................",
+            "................",
+            "................",
+            "................",
+            "................",
+            "................"
+          ],
+          "open": [
+            "................",
+            "..DD.......DD...",
+            "...GD.....DG....",
+            "...GDD.D.DDG....",
+            "...G.HDLHH.G....",
+            "....HHL.LHH.....",
+            "..D.DDD.DDD.D...",
+            "DDD.D.....D.DDDD",
+            "HHDLD.....DLDHHL",
+            "LHHLD.....DLHHL.",
+            "...LD.....DL....",
+            "...L.......L....",
+            "...L.......L....",
+            ".DHH.......HHD..",
+            ".DLLD.....DLLD..",
+            "..DD.......DD..."
+          ]
         }
       }
     },
     "rock": {
       "behavior": "MB_SECRET_BASE_SPOT_BROWN_CAVE",
-      "style": "B",
+      "style": "H",
       "styles": {
         "A": {
           "note": "sealed arch with cracks closed; wide arched hole open",
@@ -253,6 +292,45 @@
             ".DKKKKKKKKKKKKD.",
             ".DKKKKKKKKKKKKD."
           ]
+        },
+        "H": {
+          "note": "2.3 P2c, Hoenn's look: Emerald's small square indent closed, its wide dark hollow open (redrawn from metatiles 0x1A0/0x1A1 in the host's colours)",
+          "closed": [
+            "................",
+            "................",
+            "................",
+            "................",
+            "....KKKKKKKD....",
+            "....K.....D.....",
+            "....K.KKKKD.....",
+            "....K.KKKKD.....",
+            "....K.KKKKD.....",
+            "....K.KKKKD.....",
+            "....KDDDDDD.....",
+            "....DDDDDDD.....",
+            "................",
+            "................",
+            "................",
+            "................"
+          ],
+          "open": [
+            "................",
+            "................",
+            "................",
+            "....DKKKKKKD....",
+            "..DKKKKKKKKKKD..",
+            ".DKKKKKKKKKKKKD.",
+            "DKKKKKKKKKKKKKKD",
+            "DKKKKKKKKKKKKKKD",
+            ".DKKKKKKKKKKKKD.",
+            ".DKDKKKKKKKKDKD.",
+            "..DDKKKKKKDKD...",
+            "...DKDKKDKDKD...",
+            "...DDDDDDDDD....",
+            "................",
+            "................",
+            "................"
+          ]
         }
       }
     }
@@ -297,7 +375,7 @@
       "secondary": "gTileset_NewBarkTown_Hns",
       "kind": "tree",
       "base_metatile": "0x024",
-      "style": "C"
+      "style": "H"
     },
     {
       "name": "NBT_ROCK",
@@ -314,7 +392,7 @@
       "secondary": "gTileset_CherrygroveCity_Hns",
       "kind": "tree",
       "base_metatile": "0x024",
-      "style": "C"
+      "style": "H"
     },
     {
       "name": "ROUTE46_ROCK",
@@ -331,7 +409,7 @@
       "secondary": "gTileset_Route38_Farmland_Hns",
       "kind": "tree",
       "base_metatile": "0x024",
-      "style": "C"
+      "style": "H"
     },
     {
       "name": "CIANWOOD_ROCK",
@@ -356,7 +434,7 @@
       "secondary": "gTileset_CianwoodCity_Hns",
       "kind": "tree",
       "base_metatile": "0x024",
-      "style": "C"
+      "style": "H"
     },
     {
       "name": "MAHOGANY_ROCK",
@@ -373,7 +451,7 @@
       "secondary": "gTileset_MahoganyTown_Hns",
       "kind": "tree",
       "base_metatile": "0x024",
-      "style": "C"
+      "style": "H"
     },
     {
       "name": "CAVE_ROCK",
@@ -398,7 +476,7 @@
       "secondary": "gTileset_Blackthorn_Hns",
       "kind": "tree",
       "base_metatile": "0x024",
-      "style": "C"
+      "style": "H"
     },
     {
       "name": "PALLET_TREE",
@@ -407,7 +485,7 @@
       "secondary": "gTileset_PalletTown_Hns",
       "kind": "tree",
       "base_metatile": "0x024",
-      "style": "D"
+      "style": "H"
     },
     {
       "name": "VIRIDIAN_CITY_TREE",
@@ -416,7 +494,7 @@
       "secondary": "gTileset_ViridianCity_Hns",
       "kind": "tree",
       "base_metatile": "0x024",
-      "style": "D"
+      "style": "H"
     },
     {
       "name": "VIRIDIAN_CITY_ROCK",
@@ -441,7 +519,7 @@
       "secondary": "gTileset_Vermilion_Hns",
       "kind": "tree",
       "base_metatile": "0x024",
-      "style": "D"
+      "style": "H"
     },
     {
       "name": "CELADON_TREE",
@@ -450,7 +528,7 @@
       "secondary": "gTileset_CeladonCity_Hns",
       "kind": "tree",
       "base_metatile": "0x024",
-      "style": "D"
+      "style": "H"
     },
     {
       "name": "CELADON_ROCK",
@@ -475,7 +553,7 @@
       "secondary": "gTileset_Fuchsia_Hns",
       "kind": "tree",
       "base_metatile": "0x024",
-      "style": "D"
+      "style": "H"
     },
     {
       "name": "MT_MOON_OUTSIDE_ROCK",

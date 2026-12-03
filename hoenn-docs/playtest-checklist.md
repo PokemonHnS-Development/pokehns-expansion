@@ -886,7 +886,7 @@ Lane B's `## 2.0 part NN` sections go below this line, at the end of the file.
 - [ ] ETHAN or LYRA's base call (P2a) rings for a base at a new Johto spot.
 
 ## 2.3 P2c — 26 Kanto secret base spots (Dec 3)
-- [ ] Each new spot shows a closed entrance you can spot from the path: a knot in the trunk of Kanto's trees, a small square recess in rock walls. Spots: Routes 1, 2, 3 (2), 4 (2), 6, 7, 8, 9 (3), 10 (2), 11 (2), 15 (2), 16 (2), 22 (2), MT. MOON (outside, by the flower garden), VICTORY ROAD 1F/B1F/B2F. (Route 1's tree, Route 9's wall and Victory Road 1F were tested in the emulator: open and make a base; Victory Road walked out.)
-- [ ] Kanto's open tree entrance (a bark-rimmed hollow with vines in the trunk) reads as a way in; it is small because Kanto's trunks are.
+- [ ] Each new rock spot shows Hoenn's small square indent; tree spots look like plain trees until opened, as in Hoenn. Spots: Routes 1, 2, 3 (2), 4 (2), 6, 7, 8, 9 (3), 10 (2), 11 (2), 15 (2), 16 (2), 22 (2), MT. MOON (outside, by the flower garden), VICTORY ROAD 1F/B1F/B2F. (Route 1's tree, Route 9's wall and Victory Road 1F were tested in the emulator: open and make a base; Victory Road walked out.)
+- [ ] Every Johto and Kanto entrance (P2b's too) now looks like Hoenn's: opened rocks show the wide dark hollow, opened trees Hoenn's light vines. Check they read as a way in on each tileset, day and night.
 - [ ] Walk out of a Route 1 base (TREE3): the exit is bottom-left, behind the bush (not reached in the emulator).
 - [ ] Moving your base between Johto and Kanto spots works, and Teleport's SECRET BASE choice follows it.
