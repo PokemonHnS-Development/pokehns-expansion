@@ -894,3 +894,11 @@ Lane B's `## 2.0 part NN` sections go below this line, at the end of the file.
 - [ ] BRENDAN's call about the dance rings once the chain is done and you have his number (not tested in the emulator).
 - [ ] The journal's Johto page has "MORTY's dance" (heard after step 1, found after step 4) and it shows on TODAY on weekends. The Johto page now has 26 entries, so the JIRACHI DOLL needs this chain too.
 - [ ] The GENGAR DOLL sits on a desk or mat in a secret base.
+
+## 2.3 P9c — SABRINA's weekend chain (Dec 3)
+- [ ] With SABRINA beaten, on a SATURDAY or SUNDAY: the SOUL HOUSE spot (a thought of hers from childhood, her first ABRA), the next weekend LAVENDER's RADIO TOWER 1F beside the director (the old tower's ledger, TWISTED SPOON), the next weekend SAFFRON's MAGNET TRAIN station lobby (she won't foresee it and sends a letter instead, ODD INCENSE), then the SOUL HOUSE again (the reply, ABRA DOLL to the PC). Played through in the emulator, one weekend per step; does it sound like her?
+- [ ] While she's at the RADIO TOWER or the station, her SOUL HOUSE spot is empty and the SAFFRON GYM's guide says where she is.
+- [ ] Her pool lines after the chain (ABRA, KADABRA, ALAKAZAM, ESPEON, MR. MIME or GARDEVOIR following you; MEWTWO in the party; DEOXYS caught; MORTY's chain, TATE and LIZA, RED, 16 badges, WALLACE) come up in turn on later weekends.
+- [ ] MAY's call about the letter rings once the chain is done and you have her number (not tested in the emulator).
+- [ ] The journal's Kanto page has "SABRINA's letter" (heard after step 1, found after step 4) and it shows on TODAY on weekends. The Kanto page has one more entry, so the MEW DOLL needs this chain too.
+- [ ] The ABRA DOLL sits on a desk or mat in a secret base.

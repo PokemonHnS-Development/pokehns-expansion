@@ -140,6 +140,30 @@
         {"if": [{"badges_min": 16}], "text": "Sixteen BADGES. I saw a trainer like you in a vision once, long ago. I didn't know it would be someone so nice."},
         {"if": [{"flag": "FLAG_HOENN_STAMP_WALLACE"}], "text": "HOENN's CHAMPION too? The ghost in the tower would be proud. It likes people who come back."}
       ]
+    },
+    {
+      "key": "SABRINA", "id": "HOENN_CHAIN_SABRINA", "leader": "SABRINA", "part": "2.3 P9c",
+      "stage_var": "VAR_HOENN_CHAIN_SABRINA", "weekend_var": "VAR_HOENN_CHAIN_SABRINA_WEEKEND",
+      "steps": ["spot", "FLAG_HOENN_CHAIN_SABRINA_RADIO", "FLAG_HOENN_CHAIN_SABRINA_STATION", "spot"],
+      "pool": [
+        {"text": "The girl from GOLDENROD writes to me every month now. Her ALAKAZAM signs each letter with a bent spoon."},
+        {"text": "I used to look ahead at everything. Now I leave a few things alone, so they can surprise me."},
+        {"text": "MR. FUJI's spirits are calmer this weekend. I think they like it when I stop and just listen."},
+        {"text": ["My ALAKAZAM keeps watch while I sit here.", "It thinks I don't know. I let it think that."]},
+        {"if": [{"follower": "ABRA"}], "text": "Your ABRA is asleep on its feet. Mine slept like that too, until I got too loud for it."},
+        {"if": [{"follower": "KADABRA"}], "text": "A KADABRA. Its spoon is pointing at me. That means it likes you enough to warn me off."},
+        {"if": [{"follower": "ALAKAZAM"}], "text": "Your ALAKAZAM and mine are talking. I can hear them. I won't tell you what they said. It was kind."},
+        {"if": [{"follower": "ESPEON"}], "text": "An ESPEON. It grew from trust, not from a stone. You can't fake that, even with psychic power."},
+        {"if": [{"follower": "MR_MIME"}], "text": "Your MR. MIME is building a wall around us. ...It wants us to have a quiet talk. How thoughtful."},
+        {"if": [{"follower": "GARDEVOIR"}], "text": "A GARDEVOIR from HOENN. It feels what you feel. I spent years learning that. It was born knowing."},
+        {"if": [{"party": "MEWTWO"}], "text": "You carry MEWTWO. I felt it the moment you came in. It's calmer than I expected. You did that."},
+        {"if": [{"caught": "DEOXYS"}], "text": "You met a POKéMON from space. I saw a light falling in a dream once. I thought it was a star."},
+        {"if": [{"var": "VAR_HOENN_CHAIN_MORTY", "min": 4}], "text": "MORTY and I compare visions sometimes. He sees songs. I see rooms. We're both usually late."},
+        {"if": [{"defeated": "TRAINER_TATE_AND_LIZA_1"}], "text": "You beat TATE and LIZA in HOENN? Two minds as one. I felt the battle from here. You were very loud."},
+        {"if": [{"defeated": "TRAINER_RED_HNS"}], "text": "You beat RED. I saw two endings for that battle. I'm glad it was this one."},
+        {"if": [{"badges_min": 16}], "text": "Sixteen BADGES. I saw that the day you first walked into my GYM. I didn't say. You'd have stopped trying."},
+        {"if": [{"flag": "FLAG_HOENN_STAMP_WALLACE"}], "text": "HOENN's CHAMPION too. ...That one I didn't see coming. Thank you. It's nice to be surprised."}
+      ]
     }
   ]
 }

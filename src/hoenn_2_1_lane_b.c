@@ -133,6 +133,9 @@ u16 Hoenn21LaneBDueCall(void)
     // 2.3 P9b: Brendan heard about MORTY's dance from a KIMONO GIRL touring KANTO.
     if (FlagGet(FLAG_HOENN_BM_PHONE) && HoennChainCallDue(HOENN_CHAIN_MORTY, FLAG_HOENN_CALL_MORTY_CHAIN))
         return HOENN_CALL_MORTY_CHAIN;
+    // 2.3 P9c: May heard SABRINA's letter story from the GOLDENROD station master.
+    if (FlagGet(FLAG_HOENN_BM_PHONE) && HoennChainCallDue(HOENN_CHAIN_SABRINA, FLAG_HOENN_CALL_SABRINA_CHAIN))
+        return HOENN_CALL_SABRINA_CHAIN;
     return HOENN_CALL_NONE; // the end of the chain
 }
 

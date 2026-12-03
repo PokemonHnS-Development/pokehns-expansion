@@ -270,3 +270,54 @@ HoennSeek_Text_ChainPool_MORTY_16::
 
 HoennSeek_Text_ChainPool_MORTY_17::
 	.string "HOENN's CHAMPION too? The ghost in\nthe tower would be proud. It likes\lpeople who come back.$"
+
+HoennSeek_Text_ChainPool_SABRINA_0::
+	.string "The girl from GOLDENROD writes to\nme every month now. Her ALAKAZAM\lsigns each letter with a\lbent spoon.$"
+
+HoennSeek_Text_ChainPool_SABRINA_1::
+	.string "I used to look ahead at\neverything. Now I leave a few\lthings alone, so they can\lsurprise me.$"
+
+HoennSeek_Text_ChainPool_SABRINA_2::
+	.string "MR. FUJI's spirits are calmer this\nweekend. I think they like it when\lI stop and just listen.$"
+
+HoennSeek_Text_ChainPool_SABRINA_3::
+	.string "My ALAKAZAM keeps watch while I\nsit here.\pIt thinks I don't know. I let it\nthink that.$"
+
+HoennSeek_Text_ChainPool_SABRINA_4::
+	.string "Your ABRA is asleep on its feet.\nMine slept like that too, until I\lgot too loud for it.$"
+
+HoennSeek_Text_ChainPool_SABRINA_5::
+	.string "A KADABRA. Its spoon is pointing\nat me. That means it likes you\lenough to warn me off.$"
+
+HoennSeek_Text_ChainPool_SABRINA_6::
+	.string "Your ALAKAZAM and mine are\ntalking. I can hear them. I won't\ltell you what they said. It\lwas kind.$"
+
+HoennSeek_Text_ChainPool_SABRINA_7::
+	.string "An ESPEON. It grew from trust, not\nfrom a stone. You can't fake that,\leven with psychic power.$"
+
+HoennSeek_Text_ChainPool_SABRINA_8::
+	.string "Your MR. MIME is building a wall\naround us. ...It wants us to have\la quiet talk. How thoughtful.$"
+
+HoennSeek_Text_ChainPool_SABRINA_9::
+	.string "A GARDEVOIR from HOENN. It feels\nwhat you feel. I spent years\llearning that. It was\lborn knowing.$"
+
+HoennSeek_Text_ChainPool_SABRINA_10::
+	.string "You carry MEWTWO. I felt it the\nmoment you came in. It's calmer\lthan I expected. You did that.$"
+
+HoennSeek_Text_ChainPool_SABRINA_11::
+	.string "You met a POKéMON from space. I\nsaw a light falling in a dream\lonce. I thought it was a star.$"
+
+HoennSeek_Text_ChainPool_SABRINA_12::
+	.string "MORTY and I compare visions\nsometimes. He sees songs. I see\lrooms. We're both usually late.$"
+
+HoennSeek_Text_ChainPool_SABRINA_13::
+	.string "You beat TATE and LIZA in HOENN?\nTwo minds as one. I felt the\lbattle from here. You were\lvery loud.$"
+
+HoennSeek_Text_ChainPool_SABRINA_14::
+	.string "You beat RED. I saw two endings\nfor that battle. I'm glad it was\lthis one.$"
+
+HoennSeek_Text_ChainPool_SABRINA_15::
+	.string "Sixteen BADGES. I saw that the day\nyou first walked into my GYM. I\ldidn't say. You'd have\lstopped trying.$"
+
+HoennSeek_Text_ChainPool_SABRINA_16::
+	.string "HOENN's CHAMPION too. ...That one\nI didn't see coming. Thank you.\lIt's nice to be surprised.$"

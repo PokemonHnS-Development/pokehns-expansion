@@ -276,16 +276,34 @@ HoennSeek_EventScript_Weekend_SABRINA::
 	lock
 	faceplayer
 	setflag FLAG_HOENN_MET_WEEKEND_LEADER @ 2.1-35: the journal's LEADER_WEEKENDS is found
+	call HoennSeek_EventScript_ChainSpot_SABRINA
+	goto_if_eq VAR_RESULT, TRUE, HoennSeek_EventScript_Weekend_SABRINA_Rematch
 	msgbox HoennSeek_Text_Weekend_SABRINA, MSGBOX_DEFAULT
+HoennSeek_EventScript_Weekend_SABRINA_Rematch:
 	goto_if_unset FLAG_HIDE_DOJO_SABRINA, SaffronCity_FightingDojoVIP_EventScript_Sabrina
 	closemessage
 	release
 	end
 
 HoennSeek_EventScript_WeekendGuide_SABRINA::
-	goto_if_set FLAG_HOENN_WEEKEND_SPOT_SABRINA, SaffronCity_Gym_EventScript_GymGuy
+	goto_if_unset FLAG_HOENN_WEEKEND_SPOT_SABRINA, HoennSeek_EventScript_WeekendGuide_SABRINA_Spot
+	goto_if_unset FLAG_HOENN_CHAIN_SABRINA_RADIO, HoennSeek_EventScript_WeekendGuide_SABRINA_0
+	goto_if_unset FLAG_HOENN_CHAIN_SABRINA_STATION, HoennSeek_EventScript_WeekendGuide_SABRINA_1
+	goto SaffronCity_Gym_EventScript_GymGuy
+
+HoennSeek_EventScript_WeekendGuide_SABRINA_Spot:
 	setflag FLAG_HOENN_HEARD_LEADER_WEEKENDS @ 2.1-35: the journal heard it from a guide
 	msgbox HoennSeek_Text_WeekendGuide_SABRINA, MSGBOX_NPC
+	end
+
+HoennSeek_EventScript_WeekendGuide_SABRINA_0:
+	setflag FLAG_HOENN_HEARD_LEADER_WEEKENDS @ 2.1-35: the journal heard it from a guide
+	msgbox HoennSeek_Text_WeekendGuide_SABRINA_0, MSGBOX_NPC
+	end
+
+HoennSeek_EventScript_WeekendGuide_SABRINA_1:
+	setflag FLAG_HOENN_HEARD_LEADER_WEEKENDS @ 2.1-35: the journal heard it from a guide
+	msgbox HoennSeek_Text_WeekendGuide_SABRINA_1, MSGBOX_NPC
 	end
 
 HoennSeek_EventScript_Weekend_BLAINE::
@@ -567,6 +585,12 @@ HoennSeek_Text_Weekend_SABRINA:
 
 HoennSeek_Text_WeekendGuide_SABRINA:
 	.string "SABRINA's not here. She told me\nyou'd ask. On weekends she goes to\lthe SOUL HOUSE in LAVENDER TOWN.\pShe'll be back on MONDAY. She knew\nthat before I did.$"
+
+HoennSeek_Text_WeekendGuide_SABRINA_0:
+	.string "SABRINA's at LAVENDER's RADIO\nTOWER this weekend. She says the\lbuilding remembers something.\pShe'll be back on MONDAY. She told\nme that, and the time, and what\lI'd have for lunch.$"
+
+HoennSeek_Text_WeekendGuide_SABRINA_1:
+	.string "SABRINA's at the MAGNET TRAIN\nstation this weekend, right here\lin SAFFRON. She's never\lbeen inside.\pShe'll be back on MONDAY. For once\nshe didn't say what time.$"
 
 HoennSeek_Text_Weekend_BLAINE:
 	.string "Hah! {PLAYER}! Here's a quiz: where\ndoes a fire GYM LEADER go on a\lweekend off?\pAnswer: right back home to\nCINNABAR! The volcano took my GYM,\lbut not my island.\pI sit here, drink my coffee, and\nthink up new riddles!$"

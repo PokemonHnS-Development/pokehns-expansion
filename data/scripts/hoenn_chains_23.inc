@@ -453,3 +453,216 @@ HoennSeek_Text_CallMortyChain:
 	.string "MORTY from ECRUTEAK helped them\n"
 	.string "write it. ...Wait, are you smiling?\l"
 	.string "I can hear you smiling!$"
+
+@ ---------------------------------------------------------------- 2.3 P9c: SABRINA's weekend chain
+@ Four weekends: the SOUL HOUSE (among the spirits she hears a thought of her own
+@ from long ago: her first ABRA, which teleported away when her power frightened
+@ it), LAVENDER's RADIO TOWER 1F (built on the old POKéMON TOWER; the director
+@ kept its ledger: a lost ABRA handed to a girl who rode the MAGNET TRAIN to
+@ GOLDENROD; a TWISTED SPOON), SAFFRON's train station, where the girl boarded
+@ (she could look ahead and see where it is now, and won't: the attendant sends a
+@ letter on the next train; an ODD INCENSE), the SOUL HOUSE again (the reply came: an old ALAKAZAM, happy; an
+@ ABRA DOLL). Same pattern as WHITNEY's above.
+
+HoennSeek_EventScript_ChainSpot_SABRINA::
+	goto_if_ge VAR_HOENN_CHAIN_SABRINA, HOENN_CHAIN_DONE, HoennSeek_EventScript_ChainSabrinaPool
+	setvar VAR_0x8004, HOENN_CHAIN_SABRINA
+	specialvar VAR_RESULT, HoennChainStepReady
+	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_ChainSabrinaSpotWait
+	goto_if_eq VAR_HOENN_CHAIN_SABRINA, 0, HoennSeek_EventScript_ChainSabrinaStep1
+	goto_if_eq VAR_HOENN_CHAIN_SABRINA, 3, HoennSeek_EventScript_ChainSabrinaStep4
+	setvar VAR_RESULT, FALSE
+	return
+
+HoennSeek_EventScript_ChainSabrinaPool:
+	callnative HoennSeek_ChainPoolLine
+	.2byte HOENN_CHAIN_SABRINA
+	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_ChainSabrinaReturn
+	callstd MSGBOX_DEFAULT
+	setvar VAR_RESULT, TRUE
+HoennSeek_EventScript_ChainSabrinaReturn:
+	return
+
+HoennSeek_EventScript_ChainSabrinaSpotWait:
+	goto_if_ne VAR_HOENN_CHAIN_SABRINA, 1, HoennSeek_EventScript_ChainSabrinaFalse
+	msgbox HoennSeek_Text_ChainSabrinaWaitRadio, MSGBOX_DEFAULT
+	setvar VAR_RESULT, TRUE
+	return
+
+HoennSeek_EventScript_ChainSabrinaFalse:
+	setvar VAR_RESULT, FALSE
+	return
+
+HoennSeek_EventScript_ChainSabrinaStep1:
+	msgbox HoennSeek_Text_ChainSabrinaStep1, MSGBOX_DEFAULT
+	setvar VAR_0x8004, HOENN_CHAIN_SABRINA
+	special HoennChainStepDone
+	setvar VAR_RESULT, TRUE
+	return
+
+HoennSeek_EventScript_ChainSabrinaStep4:
+	msgbox HoennSeek_Text_ChainSabrinaStep4, MSGBOX_DEFAULT
+	givedecoration DECOR_ABRA_DOLL
+	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_ChainSabrinaNoRoom
+	setvar VAR_0x8004, HOENN_CHAIN_SABRINA
+	special HoennChainStepDone
+	msgbox HoennSeek_Text_ChainSabrinaStep4After, MSGBOX_DEFAULT
+	setvar VAR_RESULT, TRUE
+	return
+
+HoennSeek_EventScript_ChainSabrinaNoRoom:
+	msgbox HoennSeek_Text_ChainSabrinaNoRoom, MSGBOX_DEFAULT
+	setvar VAR_RESULT, TRUE
+	return
+
+@ LAVENDER's RADIO TOWER 1F, beside the director (14,3): step 2, then the rest of that weekend.
+HoennSeek_EventScript_ChainSabrinaRadio::
+	lock
+	faceplayer
+	setvar VAR_0x8004, HOENN_CHAIN_SABRINA
+	specialvar VAR_RESULT, HoennChainStepReady
+	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_ChainSabrinaRadioAfter
+	msgbox HoennSeek_Text_ChainSabrinaRadio1, MSGBOX_DEFAULT
+	giveitem ITEM_TWISTED_SPOON
+	msgbox HoennSeek_Text_ChainSabrinaRadio2, MSGBOX_DEFAULT
+	setvar VAR_0x8004, HOENN_CHAIN_SABRINA
+	special HoennChainStepDone
+	release
+	end
+
+HoennSeek_EventScript_ChainSabrinaRadioAfter:
+	msgbox HoennSeek_Text_ChainSabrinaWaitStation, MSGBOX_DEFAULT
+	release
+	end
+
+@ SAFFRON's MAGNET TRAIN station, in the lobby (142,22): step 3, then the rest of that weekend.
+HoennSeek_EventScript_ChainSabrinaStation::
+	lock
+	faceplayer
+	setvar VAR_0x8004, HOENN_CHAIN_SABRINA
+	specialvar VAR_RESULT, HoennChainStepReady
+	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_ChainSabrinaStationAfter
+	msgbox HoennSeek_Text_ChainSabrinaStation1, MSGBOX_DEFAULT
+	giveitem ITEM_ODD_INCENSE
+	msgbox HoennSeek_Text_ChainSabrinaStation2, MSGBOX_DEFAULT
+	setvar VAR_0x8004, HOENN_CHAIN_SABRINA
+	special HoennChainStepDone
+	release
+	end
+
+HoennSeek_EventScript_ChainSabrinaStationAfter:
+	msgbox HoennSeek_Text_ChainSabrinaWaitSoul, MSGBOX_DEFAULT
+	release
+	end
+
+HoennSeek_EventScript_CallSabrinaChain::
+	setflag FLAG_HOENN_CALL_SABRINA_CHAIN
+	setspeaker HoennSeek_Text_NameMay
+	pokenavcall HoennSeek_Text_CallSabrinaChain
+	goto HoennSeek_EventScript_CallEnd
+
+HoennSeek_Text_ChainSabrinaStep1:
+	.string "{PLAYER}. Sit with me a moment.\p"
+	.string "The spirits here speak softly. Today\n"
+	.string "one of the voices was mine.\p"
+	.string "A thought I had as a little girl.\n"
+	.string "I must have left it here.\p"
+	.string "I had an ABRA then. My power was\n"
+	.string "loud, and I couldn't quiet it.\p"
+	.string "One night it was too much. My ABRA\n"
+	.string "teleported away and never came back.\p"
+	.string "There was an old tower in LAVENDER\n"
+	.string "back then, where lost POKéMON went.\p"
+	.string "The RADIO TOWER stands there now.\n"
+	.string "Meet me there next weekend.$"
+
+HoennSeek_Text_ChainSabrinaWaitRadio:
+	.string "Next weekend, LAVENDER's RADIO\n"
+	.string "TOWER. I'll be early. I always am.$"
+
+HoennSeek_Text_ChainSabrinaRadio1:
+	.string "You came. The director kept the old\n"
+	.string "tower's ledger. He let me read it.\p"
+	.string "Twenty years ago, a lost ABRA was\n"
+	.string "found asleep on the top floor.\p"
+	.string "The caretaker gave it to a girl\n"
+	.string "who took the MAGNET TRAIN from\l"
+	.string "SAFFRON, home to GOLDENROD.\p"
+	.string "It must be mine. It must be.\p"
+	.string "This was in the ledger, pressed\n"
+	.string "between the pages. Take it.$"
+
+HoennSeek_Text_ChainSabrinaRadio2:
+	.string "Next weekend, SAFFRON's train\n"
+	.string "station. Where she got on.\p"
+	.string "I walk past it every day. I've\n"
+	.string "never once gone inside.$"
+
+HoennSeek_Text_ChainSabrinaWaitStation:
+	.string "Next weekend, SAFFRON's train\n"
+	.string "station. I'll be there early.$"
+
+HoennSeek_Text_ChainSabrinaStation1:
+	.string "{PLAYER}. I've been sitting here\n"
+	.string "since the first train.\p"
+	.string "If I close my eyes, I could see\n"
+	.string "where that ABRA is right now.\p"
+	.string "I haven't. I won't.\p"
+	.string "Some things should be found, not\n"
+	.string "foreseen. I want to be surprised\l"
+	.string "by this one.\p"
+	.string "So I wrote a letter instead. It\n"
+	.string "goes on the next train, to the\l"
+	.string "station master in GOLDENROD.\p"
+	.string "He knows every family that rode\n"
+	.string "the train back then.\p"
+	.string "This is for you, for coming along.$"
+
+HoennSeek_Text_ChainSabrinaStation2:
+	.string "Next weekend I'll be at the SOUL\n"
+	.string "HOUSE again, waiting for a reply.\p"
+	.string "It's strange. I don't know if one\n"
+	.string "will come. I like not knowing.$"
+
+HoennSeek_Text_ChainSabrinaWaitSoul:
+	.string "Next weekend, the SOUL HOUSE.\n"
+	.string "Whatever the letter says.$"
+
+HoennSeek_Text_ChainSabrinaStep4:
+	.string "{PLAYER}. It came.\n"
+	.string "A reply, all the way from GOLDENROD.\p"
+	.string "The girl from the train is grown\n"
+	.string "now, with children of her own.\p"
+	.string "Her ALAKAZAM is old and happy. It\n"
+	.string "bends the breakfast spoons every\l"
+	.string "morning, and the children laugh.\p"
+	.string "It came to them as an ABRA from\n"
+	.string "LAVENDER. It never left her side.\p"
+	.string "...It was too loud with me. It\n"
+	.string "found somewhere quiet. Good.\p"
+	.string "She sent this with the letter.\n"
+	.string "I want you to have it.$"
+
+HoennSeek_Text_ChainSabrinaStep4After:
+	.string "It's in your PC. An ABRA, asleep.\n"
+	.string "Mine was always asleep too.\p"
+	.string "Thank you, {PLAYER}. I didn't\n"
+	.string "see this ending. I'm glad.$"
+
+HoennSeek_Text_ChainSabrinaNoRoom:
+	.string "Your PC is full of decorations.\n"
+	.string "Make some room. I already know\l"
+	.string "you'll come back for it.$"
+
+HoennSeek_Text_CallSabrinaChain:
+	.string "{PLAYER}! It's MAY.\p"
+	.string "The station master in GOLDENROD\n"
+	.string "told me the sweetest story!\p"
+	.string "SABRINA, the SAFFRON GYM LEADER,\n"
+	.string "sent a letter to find her first\l"
+	.string "ABRA. And she found it!\p"
+	.string "It's an old ALAKAZAM now, with a\n"
+	.string "family that loves it.\p"
+	.string "He said a trainer went with her\n"
+	.string "every weekend. ...That's you,\l"
+	.string "isn't it? I knew it!$"

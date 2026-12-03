@@ -94,6 +94,13 @@ static const u8 DecorDesc_GENGAR_DOLL[] = _(
         "danced his story.");
 static const u16 DecorGfx_GENGAR_DOLL[] = {OBJ_EVENT_GFX_MON_BASE + SPECIES_GENGAR};
 
+// 2.3 P9c: SABRINA's reward at the end of her weekend chain.
+static const u8 DecorDesc_ABRA_DOLL[] = _(
+    "Like SABRINA's\n"
+        "first ABRA. This\n"
+        "one stays put.");
+static const u16 DecorGfx_ABRA_DOLL[] = {OBJ_EVENT_GFX_MON_BASE + SPECIES_ABRA};
+
 #define HOENN_DECORATION_HEADERS \
     [DECOR_SUDOWOODO_DOLL] = {.id = DECOR_SUDOWOODO_DOLL, .name = _("SUDOWOODO DOLL"), .permission = DECORPERM_SPRITE, \
         .shape = DECORSHAPE_1x1, .category = DECORCAT_DOLL, .price = 6000, \
@@ -137,6 +144,9 @@ static const u16 DecorGfx_GENGAR_DOLL[] = {OBJ_EVENT_GFX_MON_BASE + SPECIES_GENG
     [DECOR_GENGAR_DOLL] = {.id = DECOR_GENGAR_DOLL, .name = _("GENGAR DOLL"), .permission = DECORPERM_SPRITE, \
         .shape = DECORSHAPE_1x1, .category = DECORCAT_DOLL, .price = 0, \
         .description = DecorDesc_GENGAR_DOLL, .tiles = DecorGfx_GENGAR_DOLL}, \
+    [DECOR_ABRA_DOLL] = {.id = DECOR_ABRA_DOLL, .name = _("ABRA DOLL"), .permission = DECORPERM_SPRITE, \
+        .shape = DECORSHAPE_1x1, .category = DECORCAT_DOLL, .price = 0, \
+        .description = DecorDesc_ABRA_DOLL, .tiles = DecorGfx_ABRA_DOLL}, \
 
 #define HOENN_DECORATION_ICONS \
     [DECOR_SUDOWOODO_DOLL] = {NULL, NULL}, \
@@ -153,3 +163,4 @@ static const u16 DecorGfx_GENGAR_DOLL[] = {OBJ_EVENT_GFX_MON_BASE + SPECIES_GENG
     [DECOR_PIDGEOT_DOLL] = {NULL, NULL}, \
     [DECOR_MILTANK_DOLL] = {NULL, NULL}, \
     [DECOR_GENGAR_DOLL] = {NULL, NULL}, \
+    [DECOR_ABRA_DOLL] = {NULL, NULL}, \

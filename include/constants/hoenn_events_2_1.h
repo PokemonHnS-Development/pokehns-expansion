@@ -281,6 +281,13 @@
 #define VAR_HOENN_CHAIN_MORTY          (HOENN_23_CHAIN_VARS + 2)
 #define VAR_HOENN_CHAIN_MORTY_WEEKEND  (HOENN_23_CHAIN_VARS + 3)
 #define HOENN_CHAIN_MORTY 4
+// Sabrina (2.3 P9c): the SOUL HOUSE → LAVENDER's RADIO TOWER → SAFFRON's train station → the SOUL HOUSE, an ABRA DOLL.
+#define FLAG_HOENN_CHAIN_SABRINA_RADIO   (HOENN_23_CHAIN_FLAGS + 8)  // hides Sabrina at LAVENDER's RADIO TOWER 1F
+#define FLAG_HOENN_CHAIN_SABRINA_STATION (HOENN_23_CHAIN_FLAGS + 9)  // hides Sabrina at SAFFRON's MAGNET TRAIN station
+#define FLAG_HOENN_CALL_SABRINA_CHAIN    (HOENN_23_CHAIN_FLAGS + 11) // May's call once the doll is yours
+#define VAR_HOENN_CHAIN_SABRINA          (HOENN_23_CHAIN_VARS + 4)
+#define VAR_HOENN_CHAIN_SABRINA_WEEKEND  (HOENN_23_CHAIN_VARS + 5)
+#define HOENN_CHAIN_SABRINA 5
 // 2.1-30: RYAN at the BATTLE FRONTIER (src/hoenn_ryan.c; THE LIBRARIAN left in 2.1-36c).
 #define FLAG_HOENN_RYAN_MET          (HOENN_21_LANE_B_FLAGS + 0x55) // the first meeting is done
 #define FLAG_HOENN_CALL_RYAN         (HOENN_21_LANE_B_FLAGS + 0x56) // May's call: BRENDAN saw you meet him

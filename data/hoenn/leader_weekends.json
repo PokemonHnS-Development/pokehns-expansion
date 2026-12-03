@@ -258,6 +258,7 @@
       "key": "SABRINA", "slot": 13, "part": "2.1-19",
       "gym": "SaffronCity_Gym_hns", "trainer": "OBJ_EVENT_GFX_SABRINA_HNS", "story_flag": "0",
       "beaten": "FLAG_DEFEATED_SAFFRON_GYM", "guide": "SaffronCity_Gym_EventScript_GymGuy", "dojo": "FLAG_HIDE_DOJO_SABRINA", "cameo": "FLAG_HIDE_OLIVINE_SABRINA",
+      "chain": "HoennSeek_EventScript_ChainSpot_SABRINA",
       "spot": {"map": "LavenderTown_SoulHouse_hns", "x": 10, "y": 13, "facing": "UP", "elevation": 3},
       "line": [
         "…I knew you would come here today, {PLAYER}.",
@@ -267,7 +268,17 @@
       "guide_line": [
         "SABRINA's not here. She told me you'd ask. On weekends she goes to the SOUL HOUSE in LAVENDER TOWN.",
         "She'll be back on MONDAY. She knew that before I did."
-      ]
+      ],
+      "guide_chain_lines": {
+        "FLAG_HOENN_CHAIN_SABRINA_RADIO": [
+          "SABRINA's at LAVENDER's RADIO TOWER this weekend. She says the building remembers something.",
+          "She'll be back on MONDAY. She told me that, and the time, and what I'd have for lunch."
+        ],
+        "FLAG_HOENN_CHAIN_SABRINA_STATION": [
+          "SABRINA's at the MAGNET TRAIN station this weekend, right here in SAFFRON. She's never been inside.",
+          "She'll be back on MONDAY. For once she didn't say what time."
+        ]
+      }
     },
     {
       "key": "BLAINE", "slot": 14, "part": "2.1-19",

@@ -661,6 +661,21 @@ HoennSeek_Text_JournalBlueWeekendsFoundText::
 HoennSeek_Text_JournalBlueWeekendsWhen::
 	.string "All day.$"
 
+HoennSeek_Text_JournalSabrinaWeekendsHint::
+	.string "SABRINA's letter?$"
+
+HoennSeek_Text_JournalSabrinaWeekendsTitle::
+	.string "SABRINA's letter$"
+
+HoennSeek_Text_JournalSabrinaWeekendsRumor::
+	.string "SABRINA sits in LAVENDER's SOUL\nHOUSE every weekend. They say\lshe's looking for something she\llost as a girl, and won't let\lherself foresee it.$"
+
+HoennSeek_Text_JournalSabrinaWeekendsFoundText::
+	.string "SABRINA's first ABRA, found: an\nold ledger at the RADIO TOWER, a\lletter sent from SAFFRON's\lstation, a reply, and an\lABRA DOLL.$"
+
+HoennSeek_Text_JournalSabrinaWeekendsWhen::
+	.string "All day.$"
+
 HoennSeek_Text_JournalDanShowHint::
 	.string "History on air?$"
 
