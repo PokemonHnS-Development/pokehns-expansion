@@ -117,7 +117,15 @@
     }
   ],
   "coord_events": [],
-  "bg_events": [],
+  "bg_events": [
+    {
+      "type": "secret_base",
+      "x": 14,
+      "y": 9,
+      "elevation": 0,
+      "secret_base_id": "SECRET_BASE_HOENN_TOHJO_FALLS"
+    }
+  ],
   "game_version": "hns",
   "region": "REGION_JOHTO"
 }

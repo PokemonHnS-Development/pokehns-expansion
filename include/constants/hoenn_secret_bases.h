@@ -43,11 +43,36 @@
 #define SECRET_BASE_HOENN_ROUTE45 65  // BROWN_CAVE3, variant 5: Route45_hns (30,78)
 #define SECRET_BASE_HOENN_VIRIDIAN_FOREST 185  // TREE3, variant 5: ViridianForest_hns (50,65)
 #define SECRET_BASE_HOENN_MT_MOON 35  // RED_CAVE4, variant 5: MtMoon_Cave_hns (18,20)
+#define SECRET_BASE_HOENN_ROUTE26_SOUTH 166  // TREE1, variant 6: Route26_hns (23,48)
+#define SECRET_BASE_HOENN_ROUTE26_NORTH 167  // TREE1, variant 7: Route26_hns (29,16)
+#define SECRET_BASE_HOENN_ROUTE27_SHORE 168  // TREE1, variant 8: Route27_hns (80,25)
+#define SECRET_BASE_HOENN_ROUTE27_STAIRS 45  // BROWN_CAVE1, variant 5: Route27_hns (156,25)
+#define SECRET_BASE_HOENN_ROUTE27_LEDGE 55  // BROWN_CAVE2, variant 5: Route27_hns (104,20)
+#define SECRET_BASE_HOENN_ROUTE29 175  // TREE2, variant 5: Route29_hns (64,13)
+#define SECRET_BASE_HOENN_ROUTE30 176  // TREE2, variant 6: Route30_hns (52,52)
+#define SECRET_BASE_HOENN_ROUTE31 177  // TREE2, variant 7: Route31_hns (30,9)
+#define SECRET_BASE_HOENN_ROUTE38 178  // TREE2, variant 8: Route38_hns (20,22)
+#define SECRET_BASE_HOENN_ROUTE39 205  // SHRUB1, variant 5: Route39_hns (12,33)
+#define SECRET_BASE_HOENN_ROUTE41_EAST 85  // BLUE_CAVE1, variant 5: Route41_hns (39,74)
+#define SECRET_BASE_HOENN_ROUTE41_WEST 95  // BLUE_CAVE2, variant 5: Route41_hns (28,37)
+#define SECRET_BASE_HOENN_ROUTE42_EAST 75  // BROWN_CAVE4, variant 5: Route42_hns (92,9)
+#define SECRET_BASE_HOENN_ROUTE42_WEST 125  // YELLOW_CAVE1, variant 5: Route42_hns (41,14)
+#define SECRET_BASE_HOENN_ROUTE43 206  // SHRUB1, variant 6: Route43_hns (10,7)
+#define SECRET_BASE_HOENN_ROUTE44 207  // SHRUB1, variant 7: Route44_hns (9,6)
+#define SECRET_BASE_HOENN_ROUTE46 135  // YELLOW_CAVE2, variant 5: Route46_hns (7,17)
+#define SECRET_BASE_HOENN_ROUTE47_LEDGE 145  // YELLOW_CAVE3, variant 5: Route47_hns (61,37)
+#define SECRET_BASE_HOENN_ROUTE47_PLATEAU 155  // YELLOW_CAVE4, variant 5: Route47_hns (98,42)
+#define SECRET_BASE_HOENN_LAKE_OF_RAGE 208  // SHRUB1, variant 8: LakeOfRage_hns (50,27)
+#define SECRET_BASE_HOENN_UNION_CAVE_1F 5  // RED_CAVE1, variant 5: UnionCave_1F_hns (8,2)
+#define SECRET_BASE_HOENN_UNION_CAVE_B1F 15  // RED_CAVE2, variant 5: UnionCave_B1F_hns (18,9)
+#define SECRET_BASE_HOENN_UNION_CAVE_B2F 25  // RED_CAVE3, variant 5: UnionCave_B2F_hns (35,17)
+#define SECRET_BASE_HOENN_DARK_CAVE_SOUTH 115  // BLUE_CAVE4, variant 5: DarkCave_SouthSide_hns (55,27)
+#define SECRET_BASE_HOENN_DARK_CAVE_NORTH 46  // BROWN_CAVE1, variant 6: DarkCave_NorthSide_hns (11,4)
+#define SECRET_BASE_HOENN_TOHJO_FALLS 56  // BROWN_CAVE2, variant 6: TohjoFalls_Cavern_hns (14,9)
+#define SECRET_BASE_HOENN_CLIFF_EDGE_CAVE 6  // RED_CAVE1, variant 6: CliffEdgeCave_hns (34,6)
+#define SECRET_BASE_HOENN_DRAGONS_DEN 105  // BLUE_CAVE3, variant 5: DragonsDen_Cavern_hns (7,26)
 
 // TRUE for a base in Johto or Kanto.
-#define HOENN_IS_JOHTO_KANTO_BASE(id) ((id) == SECRET_BASE_HOENN_ILEX_FOREST \
-                                    || (id) == SECRET_BASE_HOENN_ROUTE45 \
-                                    || (id) == SECRET_BASE_HOENN_VIRIDIAN_FOREST \
-                                    || (id) == SECRET_BASE_HOENN_MT_MOON)
+#define HOENN_IS_JOHTO_KANTO_BASE(id) ((id) < 240 && (id) % 10 >= 5 && (id) % 10 <= 8)
 
 #endif

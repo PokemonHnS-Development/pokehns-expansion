@@ -285,6 +285,13 @@
       "elevation": 0,
       "item": "ITEM_BLACK_FLUTE",
       "flag": "FLAG_HIDDEN_ITEM_DARKCAVE_SS_BLACK_FLUTE"
+    },
+    {
+      "type": "secret_base",
+      "x": 55,
+      "y": 27,
+      "elevation": 0,
+      "secret_base_id": "SECRET_BASE_HOENN_DARK_CAVE_SOUTH"
     }
   ],
   "game_version": "hns",

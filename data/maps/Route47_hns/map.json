@@ -520,6 +520,20 @@
       "elevation": 0,
       "item": "ITEM_PEARL",
       "flag": "FLAG_HIDDEN_ITEM_ROUTE47_PEARL"
+    },
+    {
+      "type": "secret_base",
+      "x": 61,
+      "y": 37,
+      "elevation": 0,
+      "secret_base_id": "SECRET_BASE_HOENN_ROUTE47_LEDGE"
+    },
+    {
+      "type": "secret_base",
+      "x": 98,
+      "y": 42,
+      "elevation": 0,
+      "secret_base_id": "SECRET_BASE_HOENN_ROUTE47_PLATEAU"
     }
   ],
   "game_version": "hns",

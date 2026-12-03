@@ -266,6 +266,20 @@
       "elevation": 0,
       "item": "ITEM_TINY_MUSHROOM",
       "flag": "FLAG_HIDDEN_ITEM_ROUTE26_TINY_MUSHROOM"
+    },
+    {
+      "type": "secret_base",
+      "x": 23,
+      "y": 48,
+      "elevation": 0,
+      "secret_base_id": "SECRET_BASE_HOENN_ROUTE26_SOUTH"
+    },
+    {
+      "type": "secret_base",
+      "x": 29,
+      "y": 16,
+      "elevation": 0,
+      "secret_base_id": "SECRET_BASE_HOENN_ROUTE26_NORTH"
     }
   ],
   "game_version": "hns",

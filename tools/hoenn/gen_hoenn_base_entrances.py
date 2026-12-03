@@ -20,6 +20,10 @@ its open state, drawn over one of the host's own metatiles (a tree trunk, a rock
     (MB_SECRET_BASE_SPOT_* closed and *_OPEN, so Secret Power and the entrance script
     accept it).
 
+A secondary can hold several hosts (2.3 P2b): a tree and a rock entrance, or one per
+primary it is used with (a host's art keeps the base metatile's primary tiles, so it only
+looks right under that primary). They are added one after another.
+
 Metatile IDs are host-local (secondary metatile n is ID 640 + n), so one ID means
 different art in different hosts. secret_base.c looks entrances up by ID in one table
 (sSecretBaseEntranceMetatiles, closed -> open and open -> closed), so the generator checks
@@ -185,10 +189,20 @@ def main():
     closed_ids = {c for c, _ in EMERALD_ROWS}
     open_ids = {o for _, o in EMERALD_ROWS}
 
+    shared = {}  # tileset -> the Host holding its secondary as changed so far
     for h in cfg["hosts"]:
         host = Host(h, sets)
-        host.undo(slots.get(host.name))
-        before = host.count()
+        if host.name in shared:
+            # A second host in the same secondary (2.3 P2b: a tree and a rock, or the same
+            # secondary under another primary): carry on from the first one's changes.
+            prev = shared[host.name]
+            host.sheet, host.mt, host.attr = prev.sheet, prev.mt, prev.attr
+            before = new_slots[host.name]["metatiles_before"]
+        else:
+            host.undo(slots.get(host.name))
+            before = host.count()
+            new_slots[host.name] = {"metatiles_before": before, "tiles": []}
+        shared[host.name] = host
         kind = cfg["kinds"][h["kind"]]
         style = kind["styles"][h.get("style", kind["style"])]
         base = int(h["base_metatile"], 0)
@@ -213,7 +227,7 @@ def main():
         defines.append(f"#define {const:40s} 0x{c:03X}  // {host.name}: {h['kind']} over 0x{base:03X}")
         defines.append(f"#define {const + '_OPEN':40s} 0x{o:03X}")
         rows.append(f"    {{.closedMetatileId = {const}, .openMetatileId = {const}_OPEN}}, \\")
-        new_slots[host.name] = {"metatiles_before": before, "tiles": sorted(used)}
+        new_slots[host.name]["tiles"] = sorted(new_slots[host.name]["tiles"] + used)
         print(f"{host.name}: {h['kind']} 0x{c:03X}/0x{o:03X}, tiles {sorted(used)}")
 
     with open(P(SLOTS), "w") as f:

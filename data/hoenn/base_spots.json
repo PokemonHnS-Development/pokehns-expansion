@@ -245,6 +245,258 @@
       "entrance": "MT_MOON_ROCK",
       "group": "RED_CAVE4",
       "variant": 5
+    },
+    {
+      "name": "ROUTE26_SOUTH",
+      "map": "Route26_hns",
+      "x": 23,
+      "y": 48,
+      "entrance": "ROUTE26_TREE",
+      "group": "TREE1",
+      "variant": 6
+    },
+    {
+      "name": "ROUTE26_NORTH",
+      "map": "Route26_hns",
+      "x": 29,
+      "y": 16,
+      "entrance": "ROUTE26_TREE",
+      "group": "TREE1",
+      "variant": 7
+    },
+    {
+      "name": "ROUTE27_SHORE",
+      "map": "Route27_hns",
+      "x": 80,
+      "y": 25,
+      "entrance": "NBT_TREE",
+      "group": "TREE1",
+      "variant": 8
+    },
+    {
+      "name": "ROUTE27_STAIRS",
+      "map": "Route27_hns",
+      "x": 156,
+      "y": 25,
+      "entrance": "NBT_ROCK",
+      "group": "BROWN_CAVE1",
+      "variant": 5
+    },
+    {
+      "name": "ROUTE27_LEDGE",
+      "map": "Route27_hns",
+      "x": 104,
+      "y": 20,
+      "entrance": "NBT_ROCK",
+      "group": "BROWN_CAVE2",
+      "variant": 5
+    },
+    {
+      "name": "ROUTE29",
+      "map": "Route29_hns",
+      "x": 64,
+      "y": 13,
+      "entrance": "NBT_TREE",
+      "group": "TREE2",
+      "variant": 5
+    },
+    {
+      "name": "ROUTE30",
+      "map": "Route30_hns",
+      "x": 52,
+      "y": 52,
+      "entrance": "CHERRYGROVE_TREE",
+      "group": "TREE2",
+      "variant": 6
+    },
+    {
+      "name": "ROUTE31",
+      "map": "Route31_hns",
+      "x": 30,
+      "y": 9,
+      "entrance": "CHERRYGROVE_TREE",
+      "group": "TREE2",
+      "variant": 7
+    },
+    {
+      "name": "ROUTE38",
+      "map": "Route38_hns",
+      "x": 20,
+      "y": 22,
+      "entrance": "FARMLAND_TREE",
+      "group": "TREE2",
+      "variant": 8
+    },
+    {
+      "name": "ROUTE39",
+      "map": "Route39_hns",
+      "x": 12,
+      "y": 33,
+      "entrance": "FARMLAND_TREE",
+      "group": "SHRUB1",
+      "variant": 5
+    },
+    {
+      "name": "ROUTE41_EAST",
+      "map": "Route41_hns",
+      "x": 39,
+      "y": 74,
+      "entrance": "CIANWOOD_ROCK",
+      "group": "BLUE_CAVE1",
+      "variant": 5
+    },
+    {
+      "name": "ROUTE41_WEST",
+      "map": "Route41_hns",
+      "x": 28,
+      "y": 37,
+      "entrance": "CIANWOOD_ROCK",
+      "group": "BLUE_CAVE2",
+      "variant": 5
+    },
+    {
+      "name": "ROUTE42_EAST",
+      "map": "Route42_hns",
+      "x": 92,
+      "y": 9,
+      "entrance": "MAHOGANY_ROCK",
+      "group": "BROWN_CAVE4",
+      "variant": 5
+    },
+    {
+      "name": "ROUTE42_WEST",
+      "map": "Route42_hns",
+      "x": 41,
+      "y": 14,
+      "entrance": "MAHOGANY_ROCK",
+      "group": "YELLOW_CAVE1",
+      "variant": 5
+    },
+    {
+      "name": "ROUTE43",
+      "map": "Route43_hns",
+      "x": 10,
+      "y": 7,
+      "entrance": "MAHOGANY_TREE",
+      "group": "SHRUB1",
+      "variant": 6
+    },
+    {
+      "name": "ROUTE44",
+      "map": "Route44_hns",
+      "x": 9,
+      "y": 6,
+      "entrance": "CIANWOOD_TREE",
+      "group": "SHRUB1",
+      "variant": 7
+    },
+    {
+      "name": "ROUTE46",
+      "map": "Route46_hns",
+      "x": 7,
+      "y": 17,
+      "entrance": "ROUTE46_ROCK",
+      "group": "YELLOW_CAVE2",
+      "variant": 5
+    },
+    {
+      "name": "ROUTE47_LEDGE",
+      "map": "Route47_hns",
+      "x": 61,
+      "y": 37,
+      "entrance": "CIANWOOD_CLIFF",
+      "group": "YELLOW_CAVE3",
+      "variant": 5
+    },
+    {
+      "name": "ROUTE47_PLATEAU",
+      "map": "Route47_hns",
+      "x": 98,
+      "y": 42,
+      "entrance": "CIANWOOD_CLIFF",
+      "group": "YELLOW_CAVE4",
+      "variant": 5
+    },
+    {
+      "name": "LAKE_OF_RAGE",
+      "map": "LakeOfRage_hns",
+      "x": 50,
+      "y": 27,
+      "entrance": "MAHOGANY_TREE",
+      "group": "SHRUB1",
+      "variant": 8
+    },
+    {
+      "name": "UNION_CAVE_1F",
+      "map": "UnionCave_1F_hns",
+      "x": 8,
+      "y": 2,
+      "entrance": "CAVE_ROCK",
+      "group": "RED_CAVE1",
+      "variant": 5
+    },
+    {
+      "name": "UNION_CAVE_B1F",
+      "map": "UnionCave_B1F_hns",
+      "x": 18,
+      "y": 9,
+      "entrance": "CAVE_ROCK",
+      "group": "RED_CAVE2",
+      "variant": 5
+    },
+    {
+      "name": "UNION_CAVE_B2F",
+      "map": "UnionCave_B2F_hns",
+      "x": 35,
+      "y": 17,
+      "entrance": "CAVE_ROCK",
+      "group": "RED_CAVE3",
+      "variant": 5
+    },
+    {
+      "name": "DARK_CAVE_SOUTH",
+      "map": "DarkCave_SouthSide_hns",
+      "x": 55,
+      "y": 27,
+      "entrance": "CAVE_ROCK",
+      "group": "BLUE_CAVE4",
+      "variant": 5
+    },
+    {
+      "name": "DARK_CAVE_NORTH",
+      "map": "DarkCave_NorthSide_hns",
+      "x": 11,
+      "y": 4,
+      "entrance": "CAVE_ROCK",
+      "group": "BROWN_CAVE1",
+      "variant": 6
+    },
+    {
+      "name": "TOHJO_FALLS",
+      "map": "TohjoFalls_Cavern_hns",
+      "x": 14,
+      "y": 9,
+      "entrance": "CAVE_ROCK",
+      "group": "BROWN_CAVE2",
+      "variant": 6
+    },
+    {
+      "name": "CLIFF_EDGE_CAVE",
+      "map": "CliffEdgeCave_hns",
+      "x": 34,
+      "y": 6,
+      "entrance": "CAVE_ROCK",
+      "group": "RED_CAVE1",
+      "variant": 6
+    },
+    {
+      "name": "DRAGONS_DEN",
+      "map": "DragonsDen_Cavern_hns",
+      "x": 7,
+      "y": 26,
+      "entrance": "DRAGONS_DEN_ROCK",
+      "group": "BLUE_CAVE3",
+      "variant": 5
     }
   ]
 }

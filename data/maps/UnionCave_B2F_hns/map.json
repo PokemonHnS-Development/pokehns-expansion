@@ -190,6 +190,13 @@
       "elevation": 0,
       "item": "ITEM_CALCIUM",
       "flag": "FLAG_HIDDEN_ITEM_UNIONCAVEB2F_CALCIUM"
+    },
+    {
+      "type": "secret_base",
+      "x": 35,
+      "y": 17,
+      "elevation": 0,
+      "secret_base_id": "SECRET_BASE_HOENN_UNION_CAVE_B2F"
     }
   ],
   "game_version": "hns",

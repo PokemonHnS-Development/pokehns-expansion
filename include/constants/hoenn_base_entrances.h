@@ -12,6 +12,32 @@
 #define METATILE_HOENN_BASE_ROUTE45_ROCK_OPEN    0x318
 #define METATILE_HOENN_BASE_MT_MOON_ROCK         0x343  // cave_mt_moon_hns: rock over 0x2E4
 #define METATILE_HOENN_BASE_MT_MOON_ROCK_OPEN    0x344
+#define METATILE_HOENN_BASE_NBT_TREE             0x310  // new_bark_town_hns: tree over 0x024
+#define METATILE_HOENN_BASE_NBT_TREE_OPEN        0x311
+#define METATILE_HOENN_BASE_NBT_ROCK             0x312  // new_bark_town_hns: rock over 0x079
+#define METATILE_HOENN_BASE_NBT_ROCK_OPEN        0x313
+#define METATILE_HOENN_BASE_CHERRYGROVE_TREE     0x348  // cherrygrove_city_hns: tree over 0x024
+#define METATILE_HOENN_BASE_CHERRYGROVE_TREE_OPEN 0x349
+#define METATILE_HOENN_BASE_ROUTE46_ROCK         0x34A  // cherrygrove_city_hns: rock over 0x079
+#define METATILE_HOENN_BASE_ROUTE46_ROCK_OPEN    0x34B
+#define METATILE_HOENN_BASE_FARMLAND_TREE        0x3D4  // route38_farmland_hns: tree over 0x024
+#define METATILE_HOENN_BASE_FARMLAND_TREE_OPEN   0x3D5
+#define METATILE_HOENN_BASE_CIANWOOD_ROCK        0x370  // cianwood_city_hns: rock over 0x353
+#define METATILE_HOENN_BASE_CIANWOOD_ROCK_OPEN   0x371
+#define METATILE_HOENN_BASE_CIANWOOD_CLIFF       0x372  // cianwood_city_hns: rock over 0x2D2
+#define METATILE_HOENN_BASE_CIANWOOD_CLIFF_OPEN  0x373
+#define METATILE_HOENN_BASE_CIANWOOD_TREE        0x374  // cianwood_city_hns: tree over 0x024
+#define METATILE_HOENN_BASE_CIANWOOD_TREE_OPEN   0x375
+#define METATILE_HOENN_BASE_MAHOGANY_ROCK        0x3BE  // mahogany_town_hns: rock over 0x079
+#define METATILE_HOENN_BASE_MAHOGANY_ROCK_OPEN   0x3BF
+#define METATILE_HOENN_BASE_MAHOGANY_TREE        0x3C0  // mahogany_town_hns: tree over 0x024
+#define METATILE_HOENN_BASE_MAHOGANY_TREE_OPEN   0x3C1
+#define METATILE_HOENN_BASE_CAVE_ROCK            0x3B2  // cave_default_hns: rock over 0x299
+#define METATILE_HOENN_BASE_CAVE_ROCK_OPEN       0x3B3
+#define METATILE_HOENN_BASE_DRAGONS_DEN_ROCK     0x37B  // cave_dragons_den_hns: rock over 0x299
+#define METATILE_HOENN_BASE_DRAGONS_DEN_ROCK_OPEN 0x37C
+#define METATILE_HOENN_BASE_ROUTE26_TREE         0x319  // blackthorn_hns: tree over 0x024
+#define METATILE_HOENN_BASE_ROUTE26_TREE_OPEN    0x31A
 
 // Rows appended to sSecretBaseEntranceMetatiles (src/secret_base.c).
 #define HOENN_SECRET_BASE_ENTRANCE_METATILES \
@@ -19,5 +45,18 @@
     {.closedMetatileId = METATILE_HOENN_BASE_VIRIDIAN_TREE, .openMetatileId = METATILE_HOENN_BASE_VIRIDIAN_TREE_OPEN}, \
     {.closedMetatileId = METATILE_HOENN_BASE_ROUTE45_ROCK, .openMetatileId = METATILE_HOENN_BASE_ROUTE45_ROCK_OPEN}, \
     {.closedMetatileId = METATILE_HOENN_BASE_MT_MOON_ROCK, .openMetatileId = METATILE_HOENN_BASE_MT_MOON_ROCK_OPEN}, \
+    {.closedMetatileId = METATILE_HOENN_BASE_NBT_TREE, .openMetatileId = METATILE_HOENN_BASE_NBT_TREE_OPEN}, \
+    {.closedMetatileId = METATILE_HOENN_BASE_NBT_ROCK, .openMetatileId = METATILE_HOENN_BASE_NBT_ROCK_OPEN}, \
+    {.closedMetatileId = METATILE_HOENN_BASE_CHERRYGROVE_TREE, .openMetatileId = METATILE_HOENN_BASE_CHERRYGROVE_TREE_OPEN}, \
+    {.closedMetatileId = METATILE_HOENN_BASE_ROUTE46_ROCK, .openMetatileId = METATILE_HOENN_BASE_ROUTE46_ROCK_OPEN}, \
+    {.closedMetatileId = METATILE_HOENN_BASE_FARMLAND_TREE, .openMetatileId = METATILE_HOENN_BASE_FARMLAND_TREE_OPEN}, \
+    {.closedMetatileId = METATILE_HOENN_BASE_CIANWOOD_ROCK, .openMetatileId = METATILE_HOENN_BASE_CIANWOOD_ROCK_OPEN}, \
+    {.closedMetatileId = METATILE_HOENN_BASE_CIANWOOD_CLIFF, .openMetatileId = METATILE_HOENN_BASE_CIANWOOD_CLIFF_OPEN}, \
+    {.closedMetatileId = METATILE_HOENN_BASE_CIANWOOD_TREE, .openMetatileId = METATILE_HOENN_BASE_CIANWOOD_TREE_OPEN}, \
+    {.closedMetatileId = METATILE_HOENN_BASE_MAHOGANY_ROCK, .openMetatileId = METATILE_HOENN_BASE_MAHOGANY_ROCK_OPEN}, \
+    {.closedMetatileId = METATILE_HOENN_BASE_MAHOGANY_TREE, .openMetatileId = METATILE_HOENN_BASE_MAHOGANY_TREE_OPEN}, \
+    {.closedMetatileId = METATILE_HOENN_BASE_CAVE_ROCK, .openMetatileId = METATILE_HOENN_BASE_CAVE_ROCK_OPEN}, \
+    {.closedMetatileId = METATILE_HOENN_BASE_DRAGONS_DEN_ROCK, .openMetatileId = METATILE_HOENN_BASE_DRAGONS_DEN_ROCK_OPEN}, \
+    {.closedMetatileId = METATILE_HOENN_BASE_ROUTE26_TREE, .openMetatileId = METATILE_HOENN_BASE_ROUTE26_TREE_OPEN}, \
 
 #endif
