@@ -878,3 +878,12 @@ Lane B's `## 2.0 part NN` sections go below this line, at the end of the file.
 - [ ] An older save (2.1.3) continues on this build with its boxes, dex and flags as they were (the save layout didn't change; not tried on a real save).
 - [ ] The Melemele island house has a GROWLITHE and a SPEAROW (checked in the emulator), and the Ula'ula house's NOIVERN, the Tapus and REGIELEKI/REGIDRAGO at Sinjoh still appear and battle (only the overworld sprites were checked).
 - [ ] The randomizer (challenge setting) never gives a Gen 5–9 Pokémon other than the kept ones; MAVIS's EVENT MOVE list has no V-CREATE.
+
+## 2.3 P8 — People who react to you (Dec 3)
+- [ ] Talk twice to a town NPC from the list (Pewter's bug catcher, Oldale's girl, Cerulean's boy...): the second talk comments on you or your follower. Talking more takes turns through the lines that fit.
+- [ ] With different followers (a FIRE, a GHOST, a shiny, PIKACHU, EEVEE, MAGIKARP, SNORLAX), the NPC names your Pokémon by its nickname and says something about its type or species.
+- [ ] Weather lines: rain (Cianwood, Lake of Rage), snow, fog, sandstorm, ash and harsh sun where they happen on a react NPC's map (only rain was checked in the emulator).
+- [ ] Time lines in the morning, evening and night; badge lines with 8 and 16 BADGES in Johto/Kanto; HOENN lines with 0, 4, 8 HOENN BADGES and after WALLACE.
+- [ ] SEEKER'S JOURNAL lines at 15 and 50 entries found.
+- [ ] No reaction text runs off its box (names up to 10 letters).
+

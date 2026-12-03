@@ -612,10 +612,226 @@ HoennSeek_EventScript_Hint_SinjohLinguist::
 	callstd MSGBOX_NPC
 	end
 
+@ NewBarkTown_hns
+HoennSeek_EventScript_Hint_React_NewBarkLass::
+	callnative HoennSeek_NpcHint
+	.2byte 76
+	goto_if_eq VAR_RESULT, FALSE, NewBarkTown_EventScript_Lass
+	callstd MSGBOX_NPC
+	end
+
+@ CherrygroveCity_hns
+HoennSeek_EventScript_Hint_React_CherrygroveLass::
+	callnative HoennSeek_NpcHint
+	.2byte 77
+	goto_if_eq VAR_RESULT, FALSE, CherryGroveCity_EventScript_Lass
+	callstd MSGBOX_NPC
+	end
+
+@ VioletCity_hns
+HoennSeek_EventScript_Hint_React_VioletGramps::
+	callnative HoennSeek_NpcHint
+	.2byte 78
+	goto_if_eq VAR_RESULT, FALSE, VioletCity_EventScript_Gramps
+	callstd MSGBOX_NPC
+	end
+
+@ AzaleaTown_hns
+HoennSeek_EventScript_Hint_React_AzaleaYoungster::
+	callnative HoennSeek_NpcHint
+	.2byte 79
+	goto_if_eq VAR_RESULT, FALSE, AzaleaTown_EventScript_Youngster
+	callstd MSGBOX_NPC
+	end
+
+@ GoldenrodCity_hns
+HoennSeek_EventScript_Hint_React_GoldenrodYoungster2::
+	callnative HoennSeek_NpcHint
+	.2byte 80
+	goto_if_eq VAR_RESULT, FALSE, GoldenrodCity_EventScript_Youngster2
+	callstd MSGBOX_NPC
+	end
+
+@ EcruteakCity_hns
+HoennSeek_EventScript_Hint_React_EcruteakYoungster::
+	callnative HoennSeek_NpcHint
+	.2byte 81
+	goto_if_eq VAR_RESULT, FALSE, EcruteakCity_EventScript_Youngster
+	callstd MSGBOX_NPC
+	end
+
+@ CianwoodCity_hns
+HoennSeek_EventScript_Hint_React_CianwoodPokefanM::
+	callnative HoennSeek_NpcHint
+	.2byte 82
+	goto_if_eq VAR_RESULT, FALSE, CianwoodCity_EventScript_PokefanM
+	callstd MSGBOX_NPC
+	end
+
+@ LakeOfRage_hns
+HoennSeek_EventScript_Hint_React_LakeOfRageLass::
+	callnative HoennSeek_NpcHint
+	.2byte 83
+	goto_if_eq VAR_RESULT, FALSE, LakeOfRage_EventScript_Lass
+	callstd MSGBOX_NPC
+	end
+
+@ BlackthornCity_hns
+HoennSeek_EventScript_Hint_React_BlackthornYoungster::
+	callnative HoennSeek_NpcHint
+	.2byte 84
+	goto_if_eq VAR_RESULT, FALSE, BlackthornCity_EventScript_Youngster
+	callstd MSGBOX_NPC
+	end
+
+@ PalletTown_hns
+HoennSeek_EventScript_Hint_React_PalletWoman::
+	callnative HoennSeek_NpcHint
+	.2byte 85
+	goto_if_eq VAR_RESULT, FALSE, PalletTown_EventScript_Woman
+	callstd MSGBOX_NPC
+	end
+
+@ ViridianCity_hns
+HoennSeek_EventScript_Hint_React_ViridianYoungster::
+	callnative HoennSeek_NpcHint
+	.2byte 86
+	goto_if_eq VAR_RESULT, FALSE, ViridianCity_EventScript_Youngster
+	callstd MSGBOX_NPC
+	end
+
+@ PewterCity_hns
+HoennSeek_EventScript_Hint_React_PewterBugCatcher::
+	callnative HoennSeek_NpcHint
+	.2byte 87
+	goto_if_eq VAR_RESULT, FALSE, PewterCity_EventScript_Bugcatcher
+	callstd MSGBOX_NPC
+	end
+
+@ CeruleanCity_hns
+HoennSeek_EventScript_Hint_React_CeruleanBoy::
+	callnative HoennSeek_NpcHint
+	.2byte 88
+	goto_if_eq VAR_RESULT, FALSE, CeruleanCity_EventScript_Boy
+	callstd MSGBOX_NPC
+	end
+
+@ VermilionCity_hns
+HoennSeek_EventScript_Hint_React_VermilionTeacher::
+	callnative HoennSeek_NpcHint
+	.2byte 89
+	goto_if_eq VAR_RESULT, FALSE, VermilionCity_EventScript_Teacher
+	callstd MSGBOX_NPC
+	end
+
+@ CeladonCity_hns
+HoennSeek_EventScript_Hint_React_CeladonLass::
+	callnative HoennSeek_NpcHint
+	.2byte 90
+	goto_if_eq VAR_RESULT, FALSE, CeladonCity_EventScript_Lass
+	callstd MSGBOX_NPC
+	end
+
+@ FuchsiaCity_hns
+HoennSeek_EventScript_Hint_React_FuchsiaYoungster::
+	callnative HoennSeek_NpcHint
+	.2byte 91
+	goto_if_eq VAR_RESULT, FALSE, FuchsiaCity_EventScript_Youngster
+	callstd MSGBOX_NPC
+	end
+
+@ SaffronCity_hns
+HoennSeek_EventScript_Hint_React_SaffronLass2::
+	callnative HoennSeek_NpcHint
+	.2byte 92
+	goto_if_eq VAR_RESULT, FALSE, SaffronCity_EventScript_Lass2
+	callstd MSGBOX_NPC
+	end
+
+@ LittlerootTown
+HoennSeek_EventScript_Hint_React_LittlerootBoy::
+	callnative HoennSeek_NpcHint
+	.2byte 93
+	goto_if_eq VAR_RESULT, FALSE, LittlerootTown_EventScript_Boy
+	callstd MSGBOX_NPC
+	end
+
+@ OldaleTown
+HoennSeek_EventScript_Hint_React_OldaleGirl::
+	callnative HoennSeek_NpcHint
+	.2byte 94
+	goto_if_eq VAR_RESULT, FALSE, OldaleTown_EventScript_Girl
+	callstd MSGBOX_NPC
+	end
+
+@ PetalburgCity
+HoennSeek_EventScript_Hint_React_PetalburgGentleman::
+	callnative HoennSeek_NpcHint
+	.2byte 95
+	goto_if_eq VAR_RESULT, FALSE, PetalburgCity_EventScript_Gentleman
+	callstd MSGBOX_NPC
+	end
+
+@ RustboroCity
+HoennSeek_EventScript_Hint_React_RustboroWoman::
+	callnative HoennSeek_NpcHint
+	.2byte 96
+	goto_if_eq VAR_RESULT, FALSE, RustboroCity_EventScript_Woman
+	callstd MSGBOX_NPC
+	end
+
+@ SlateportCity
+HoennSeek_EventScript_Hint_React_SlateportWoman2::
+	callnative HoennSeek_NpcHint
+	.2byte 97
+	goto_if_eq VAR_RESULT, FALSE, SlateportCity_EventScript_Woman2
+	callstd MSGBOX_NPC
+	end
+
+@ MauvilleCity
+HoennSeek_EventScript_Hint_React_MauvilleBoy::
+	callnative HoennSeek_NpcHint
+	.2byte 98
+	goto_if_eq VAR_RESULT, FALSE, MauvilleCity_EventScript_Boy
+	callstd MSGBOX_NPC
+	end
+
+@ LilycoveCity
+HoennSeek_EventScript_Hint_React_LilycoveMan2::
+	callnative HoennSeek_NpcHint
+	.2byte 99
+	goto_if_eq VAR_RESULT, FALSE, LilycoveCity_EventScript_Man2
+	callstd MSGBOX_NPC
+	end
+
+@ MossdeepCity
+HoennSeek_EventScript_Hint_React_MossdeepGirl::
+	callnative HoennSeek_NpcHint
+	.2byte 100
+	goto_if_eq VAR_RESULT, FALSE, MossdeepCity_EventScript_Girl
+	callstd MSGBOX_NPC
+	end
+
+@ FortreeCity
+HoennSeek_EventScript_Hint_React_FortreeGirl::
+	callnative HoennSeek_NpcHint
+	.2byte 101
+	goto_if_eq VAR_RESULT, FALSE, FortreeCity_EventScript_Girl
+	callstd MSGBOX_NPC
+	end
+
+@ LavaridgeTown
+HoennSeek_EventScript_Hint_React_LavaridgeTwin::
+	callnative HoennSeek_NpcHint
+	.2byte 102
+	goto_if_eq VAR_RESULT, FALSE, LavaridgeTown_EventScript_Twin
+	callstd MSGBOX_NPC
+	end
+
 @ Route34_FishingShack_hoenn
 HoennSeek_EventScript_Hint_Route34_FishingShack_hoenn_Npc1::
 	callnative HoennSeek_NpcHint
-	.2byte 76
+	.2byte 103
 	goto_if_eq VAR_RESULT, FALSE, Route34_FishingShack_hoenn_EventScript_Npc1
 	callstd MSGBOX_NPC
 	end
@@ -623,7 +839,7 @@ HoennSeek_EventScript_Hint_Route34_FishingShack_hoenn_Npc1::
 @ OlivineCity_HarborOffice_hoenn
 HoennSeek_EventScript_Hint_OlivineCity_HarborOffice_hoenn_Npc0::
 	callnative HoennSeek_NpcHint
-	.2byte 77
+	.2byte 104
 	goto_if_eq VAR_RESULT, FALSE, OlivineCity_HarborOffice_hoenn_EventScript_Npc0
 	callstd MSGBOX_NPC
 	end
@@ -631,7 +847,7 @@ HoennSeek_EventScript_Hint_OlivineCity_HarborOffice_hoenn_Npc0::
 @ OlivineCity_SailorsHouse_hoenn
 HoennSeek_EventScript_Hint_OlivineCity_SailorsHouse_hoenn_Npc2::
 	callnative HoennSeek_NpcHint
-	.2byte 78
+	.2byte 105
 	goto_if_eq VAR_RESULT, FALSE, OlivineCity_SailorsHouse_hoenn_EventScript_Npc2
 	callstd MSGBOX_NPC
 	end
@@ -639,7 +855,7 @@ HoennSeek_EventScript_Hint_OlivineCity_SailorsHouse_hoenn_Npc2::
 @ OlivineCity_CaptainsHouse_hoenn
 HoennSeek_EventScript_Hint_OlivineCity_CaptainsHouse_hoenn_Npc0::
 	callnative HoennSeek_NpcHint
-	.2byte 79
+	.2byte 106
 	goto_if_eq VAR_RESULT, FALSE, OlivineCity_CaptainsHouse_hoenn_EventScript_Npc0
 	callstd MSGBOX_NPC
 	end
@@ -647,7 +863,7 @@ HoennSeek_EventScript_Hint_OlivineCity_CaptainsHouse_hoenn_Npc0::
 @ OlivineCity_TackleShop_hoenn
 HoennSeek_EventScript_Hint_OlivineCity_TackleShop_hoenn_Npc1::
 	callnative HoennSeek_NpcHint
-	.2byte 80
+	.2byte 107
 	goto_if_eq VAR_RESULT, FALSE, OlivineCity_TackleShop_hoenn_EventScript_Npc1
 	callstd MSGBOX_NPC
 	end
@@ -655,7 +871,7 @@ HoennSeek_EventScript_Hint_OlivineCity_TackleShop_hoenn_Npc1::
 @ OlivineCity_Shipwright_hoenn
 HoennSeek_EventScript_Hint_OlivineCity_Shipwright_hoenn_Npc0::
 	callnative HoennSeek_NpcHint
-	.2byte 81
+	.2byte 108
 	goto_if_eq VAR_RESULT, FALSE, OlivineCity_Shipwright_hoenn_EventScript_Npc0
 	callstd MSGBOX_NPC
 	end
@@ -663,7 +879,7 @@ HoennSeek_EventScript_Hint_OlivineCity_Shipwright_hoenn_Npc0::
 @ OlivineCity_KeepersHouse_hoenn
 HoennSeek_EventScript_Hint_OlivineCity_KeepersHouse_hoenn_Npc1::
 	callnative HoennSeek_NpcHint
-	.2byte 82
+	.2byte 109
 	goto_if_eq VAR_RESULT, FALSE, OlivineCity_KeepersHouse_hoenn_EventScript_Npc1
 	callstd MSGBOX_NPC
 	end
@@ -671,7 +887,7 @@ HoennSeek_EventScript_Hint_OlivineCity_KeepersHouse_hoenn_Npc1::
 @ EcruteakCity_DanceTeacher_hoenn
 HoennSeek_EventScript_Hint_EcruteakCity_DanceTeacher_hoenn_Npc1::
 	callnative HoennSeek_NpcHint
-	.2byte 83
+	.2byte 110
 	goto_if_eq VAR_RESULT, FALSE, EcruteakCity_DanceTeacher_hoenn_EventScript_Npc1
 	callstd MSGBOX_NPC
 	end
@@ -679,7 +895,7 @@ HoennSeek_EventScript_Hint_EcruteakCity_DanceTeacher_hoenn_Npc1::
 @ Route34_BreedersHouse_hoenn
 HoennSeek_EventScript_Hint_Route34_BreedersHouse_hoenn_Npc0::
 	callnative HoennSeek_NpcHint
-	.2byte 84
+	.2byte 111
 	goto_if_eq VAR_RESULT, FALSE, Route34_BreedersHouse_hoenn_EventScript_Npc0
 	callstd MSGBOX_NPC
 	end
@@ -687,7 +903,7 @@ HoennSeek_EventScript_Hint_Route34_BreedersHouse_hoenn_Npc0::
 @ Route38_MoomooStoreroom_hoenn
 HoennSeek_EventScript_Hint_Route38_MoomooStoreroom_hoenn_Npc0::
 	callnative HoennSeek_NpcHint
-	.2byte 85
+	.2byte 112
 	goto_if_eq VAR_RESULT, FALSE, Route38_MoomooStoreroom_hoenn_EventScript_Npc0
 	callstd MSGBOX_NPC
 	end
@@ -695,7 +911,7 @@ HoennSeek_EventScript_Hint_Route38_MoomooStoreroom_hoenn_Npc0::
 @ BellchimeTrail_Lodge_hoenn
 HoennSeek_EventScript_Hint_BellchimeTrail_Lodge_hoenn_Npc0::
 	callnative HoennSeek_NpcHint
-	.2byte 86
+	.2byte 113
 	goto_if_eq VAR_RESULT, FALSE, BellchimeTrail_Lodge_hoenn_EventScript_Npc0
 	callstd MSGBOX_NPC
 	end
@@ -703,7 +919,7 @@ HoennSeek_EventScript_Hint_BellchimeTrail_Lodge_hoenn_Npc0::
 @ Route6_BugClub_hoenn
 HoennSeek_EventScript_Hint_Route6_BugClub_hoenn_Npc0::
 	callnative HoennSeek_NpcHint
-	.2byte 87
+	.2byte 114
 	goto_if_eq VAR_RESULT, FALSE, Route6_BugClub_hoenn_EventScript_Npc0
 	callstd MSGBOX_NPC
 	end
@@ -711,7 +927,7 @@ HoennSeek_EventScript_Hint_Route6_BugClub_hoenn_Npc0::
 @ Route6_EngineersHouse_hoenn
 HoennSeek_EventScript_Hint_Route6_EngineersHouse_hoenn_Npc0::
 	callnative HoennSeek_NpcHint
-	.2byte 88
+	.2byte 115
 	goto_if_eq VAR_RESULT, FALSE, Route6_EngineersHouse_hoenn_EventScript_Npc0
 	callstd MSGBOX_NPC
 	end
@@ -719,7 +935,7 @@ HoennSeek_EventScript_Hint_Route6_EngineersHouse_hoenn_Npc0::
 @ CeladonCity_FloristsHouse_hoenn
 HoennSeek_EventScript_Hint_CeladonCity_FloristsHouse_hoenn_Npc1::
 	callnative HoennSeek_NpcHint
-	.2byte 89
+	.2byte 116
 	goto_if_eq VAR_RESULT, FALSE, CeladonCity_FloristsHouse_hoenn_EventScript_Npc1
 	callstd MSGBOX_NPC
 	end
@@ -727,7 +943,7 @@ HoennSeek_EventScript_Hint_CeladonCity_FloristsHouse_hoenn_Npc1::
 @ MelemeleIsle_IslandHome_hoenn
 HoennSeek_EventScript_Hint_MelemeleIsle_IslandHome_hoenn_Npc1::
 	callnative HoennSeek_NpcHint
-	.2byte 90
+	.2byte 117
 	goto_if_eq VAR_RESULT, FALSE, MelemeleIsle_IslandHome_hoenn_EventScript_Npc1
 	callstd MSGBOX_NPC
 	end
@@ -735,7 +951,7 @@ HoennSeek_EventScript_Hint_MelemeleIsle_IslandHome_hoenn_Npc1::
 @ MelemeleIsle_SurfShop_hoenn
 HoennSeek_EventScript_Hint_MelemeleIsle_SurfShop_hoenn_Npc1::
 	callnative HoennSeek_NpcHint
-	.2byte 91
+	.2byte 118
 	goto_if_eq VAR_RESULT, FALSE, MelemeleIsle_SurfShop_hoenn_EventScript_Npc1
 	callstd MSGBOX_NPC
 	end
@@ -743,7 +959,7 @@ HoennSeek_EventScript_Hint_MelemeleIsle_SurfShop_hoenn_Npc1::
 @ Route45_BeekeeperHouse_hoenn
 HoennSeek_EventScript_Hint_Route45_BeekeeperHouse_hoenn_Npc1::
 	callnative HoennSeek_NpcHint
-	.2byte 92
+	.2byte 119
 	goto_if_eq VAR_RESULT, FALSE, Route45_BeekeeperHouse_hoenn_EventScript_Npc1
 	callstd MSGBOX_NPC
 	end
@@ -1342,6 +1558,141 @@ HoennSeek_Text_Hint_LineStoryArceusWaits::
 
 HoennSeek_Text_Hint_LineStorySquirtleSquad::
 	.string "Have you been down ROUTE 6? A gang\nof SQUIRTLE plays south of the\lpond, mornings and days.\pTheir leader wears sunglasses!\nWatch your step around\lthem, though.$"
+
+HoennSeek_Text_Hint_ReactFollowShiny::
+	.string "Hey! Your {STR_VAR_1}'s colors are\nall different! Is it a shiny one?!$"
+
+HoennSeek_Text_Hint_ReactFollowPikachu::
+	.string "A PIKACHU! It's so cute! Does it\never shock you by accident?$"
+
+HoennSeek_Text_Hint_ReactFollowEevee::
+	.string "An EEVEE! What will it turn into?\nNo, don't tell me. I want to\lbe surprised!$"
+
+HoennSeek_Text_Hint_ReactFollowMagikarp::
+	.string "You walk around with a MAGIKARP?\n…You must really love that thing.$"
+
+HoennSeek_Text_Hint_ReactFollowSnorlax::
+	.string "Is your SNORLAX awake? It looks\nlike it's sleepwalking.$"
+
+HoennSeek_Text_Hint_ReactFollowAny::
+	.string "Your {STR_VAR_1} really trusts you.\nYou can tell from the way\lit walks.$"
+
+HoennSeek_Text_Hint_ReactFollowNormal::
+	.string "Your {STR_VAR_1} looks so happy just\nwalking along with you.$"
+
+HoennSeek_Text_Hint_ReactFollowFire::
+	.string "Your {STR_VAR_1} is so warm! I could\nstand next to it all day.$"
+
+HoennSeek_Text_Hint_ReactFollowWater::
+	.string "Your {STR_VAR_1} keeps looking at the\nwater. I think it wants a swim.$"
+
+HoennSeek_Text_Hint_ReactFollowGrass::
+	.string "Your {STR_VAR_1} smells like\nfresh-cut grass. Nice!$"
+
+HoennSeek_Text_Hint_ReactFollowElectric::
+	.string "Whoa, my hair's standing up! Is\nthat your {STR_VAR_1} doing it?$"
+
+HoennSeek_Text_Hint_ReactFollowIce::
+	.string "Brr! The air's colder around\nyour {STR_VAR_1}.$"
+
+HoennSeek_Text_Hint_ReactFollowFighting::
+	.string "Your {STR_VAR_1} looks like it trains\nharder than I do.$"
+
+HoennSeek_Text_Hint_ReactFollowPoison::
+	.string "Um… is your {STR_VAR_1} safe to pet?$"
+
+HoennSeek_Text_Hint_ReactFollowGround::
+	.string "Your {STR_VAR_1} keeps sniffing the\ndirt. Buried treasure, maybe?$"
+
+HoennSeek_Text_Hint_ReactFollowFlying::
+	.string "Your {STR_VAR_1} keeps looking up at\nthe sky. It must love flying.$"
+
+HoennSeek_Text_Hint_ReactFollowPsychic::
+	.string "Your {STR_VAR_1} looked at me like it\nknew what I was thinking…$"
+
+HoennSeek_Text_Hint_ReactFollowBug::
+	.string "A bug POKéMON! My little brother\nwould go nuts for your {STR_VAR_1}.$"
+
+HoennSeek_Text_Hint_ReactFollowRock::
+	.string "Your {STR_VAR_1} looks heavy. Does it\never crack the floor?$"
+
+HoennSeek_Text_Hint_ReactFollowGhost::
+	.string "Eek! Your {STR_VAR_1} just went right\nthrough my shadow!$"
+
+HoennSeek_Text_Hint_ReactFollowDragon::
+	.string "A dragon POKéMON… Your {STR_VAR_1}\nmust be really strong.$"
+
+HoennSeek_Text_Hint_ReactFollowDark::
+	.string "Your {STR_VAR_1} gives me the creeps.\nIn a cool way!$"
+
+HoennSeek_Text_Hint_ReactFollowSteel::
+	.string "Your {STR_VAR_1} is so shiny I can\nsee my own face in it!$"
+
+HoennSeek_Text_Hint_ReactFollowFairy::
+	.string "Your {STR_VAR_1} is adorable! Where\ncan I find one?$"
+
+HoennSeek_Text_Hint_ReactRain::
+	.string "What a downpour! At least the\nWATER POKéMON are happy.$"
+
+HoennSeek_Text_Hint_ReactRainFire::
+	.string "Shouldn't your {STR_VAR_1} get out of\nthe rain? Its flame looks tiny!$"
+
+HoennSeek_Text_Hint_ReactSnow::
+	.string "Snow! My POKéMON wants to build\na snowman.$"
+
+HoennSeek_Text_Hint_ReactFog::
+	.string "I can barely see my own feet in\nthis fog.$"
+
+HoennSeek_Text_Hint_ReactSand::
+	.string "Ow, sand in my eyes! How do you\nstand it out here?$"
+
+HoennSeek_Text_Hint_ReactAsh::
+	.string "The ash gets everywhere. I shake\nit out of my shoes every night.$"
+
+HoennSeek_Text_Hint_ReactSun::
+	.string "So hot! Even the GRASS POKéMON\nare wilting.$"
+
+HoennSeek_Text_Hint_ReactMorning::
+	.string "Morning! The early TRAINER catches\nthe… um, POKéMON?$"
+
+HoennSeek_Text_Hint_ReactMorningFollow::
+	.string "Good morning to you, and good\nmorning to {STR_VAR_1}, too!$"
+
+HoennSeek_Text_Hint_ReactEvening::
+	.string "The sky's so pretty this time of\nday. I always stop to look.$"
+
+HoennSeek_Text_Hint_ReactNight::
+	.string "You're out late! The night POKéMON\nare out now, you know.$"
+
+HoennSeek_Text_Hint_ReactNightGhost::
+	.string "Your {STR_VAR_1} seems livelier now\nthat it's dark. Spooky!$"
+
+HoennSeek_Text_Hint_ReactNightDark::
+	.string "Your {STR_VAR_1}'s eyes are glowing\nin the dark. Neat!$"
+
+HoennSeek_Text_Hint_ReactBadges8::
+	.string "That's a lot of BADGES! Are you\ntaking on KANTO's GYMS too?$"
+
+HoennSeek_Text_Hint_ReactBadges16::
+	.string "Sixteen BADGES… You're the TRAINER\neveryone keeps talking about!$"
+
+HoennSeek_Text_Hint_ReactHoennNew::
+	.string "Not from around here, are you?\nWelcome to HOENN!$"
+
+HoennSeek_Text_Hint_ReactHoennStamps4::
+	.string "I heard a TRAINER from JOHTO is\nbeating every GYM in HOENN. Wait…\lis that you?$"
+
+HoennSeek_Text_Hint_ReactHoennStamps8::
+	.string "All eight HOENN BADGES? Go show\nWALLACE what you've got!$"
+
+HoennSeek_Text_Hint_ReactHoennWallace::
+	.string "You beat WALLACE! You're famous\naround here now, you know.$"
+
+HoennSeek_Text_Hint_ReactJournal15::
+	.string "Somebody said you keep a SEEKER'S\nJOURNAL. Find anything\lgood lately?$"
+
+HoennSeek_Text_Hint_ReactJournal50::
+	.string "They say you've chased down more\nPOKéMON rumors than anyone. What's\lyour secret?$"
 
 HoennSeek_Text_Hint_Forecast0::
 	.string "Fog is due over ROUTE 19 {STR_VAR_1}.\pOdd… the rain gauges out there\nkeep twitching anyway.$"
