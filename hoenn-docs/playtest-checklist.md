@@ -878,3 +878,8 @@ Lane B's `## 2.0 part NN` sections go below this line, at the end of the file.
 - [ ] An older save (2.1.3) continues on this build with its boxes, dex and flags as they were (the save layout didn't change; not tried on a real save).
 - [ ] The Melemele island house has a GROWLITHE and a SPEAROW (checked in the emulator), and the Ula'ula house's NOIVERN, the Tapus and REGIELEKI/REGIDRAGO at Sinjoh still appear and battle (only the overworld sprites were checked).
 - [ ] The randomizer (challenge setting) never gives a Gen 5–9 Pokémon other than the kept ones; MAVIS's EVENT MOVE list has no V-CREATE.
+
+## 2.3 P14 — TM93–TM99 (Dec 3)
+- [ ] Goldenrod Dept. Store 5F sells TM94 ZEN HEADBUTT and TM96 SEED BOMB, Celadon 3F TM95 IRON HEAD, TM97 KNOCK OFF and TM99 HEAT WAVE, Lilycove 4F (left clerk) TM93 EARTH POWER and TM98 SUPERPOWER (all seen in the emulator), ₽3000 each.
+- [ ] Buy one, teach it from the bag (checked: KNOCK OFF to MACHAMP; LAPRAS NOT ABLE), and the TM stays in the bag. Do the learners feel right for the other six (e.g. ZEN HEADBUTT to SNORLAX, SEED BOMB to the grass starters, HEAT WAVE to fliers)?
+- [ ] The TM pocket lists TM93–TM99 in order after TM92, with two-digit numbers, and the HMs still read HM01–HM09 after them.
