@@ -196,6 +196,8 @@ VermilionCity_EventScript_SnorlaxWakeUp::
     waitmoncry
     setwildbattle SPECIES_SNORLAX, 50
     dowildbattle
+    setvar VAR_0x8004, FLAG_HOENN_RESPAWN_SNORLAX @ Hoenn & Seek 2.3 P15: knocked out = back tomorrow
+    special HoennRespawnBattleEnded
     specialvar VAR_RESULT, GetBattleOutcome
     goto_if_eq VAR_RESULT, B_OUTCOME_RAN, VermilionCity_EventScript_SnorlaxRan
     fadescreenswapbuffers FADE_TO_BLACK

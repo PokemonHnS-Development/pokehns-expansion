@@ -35,6 +35,8 @@ Alola_Akala_BattleRaichu::
 	waitmoncry
 	setwildbattle SPECIES_RAICHU_ALOLA, 60
 	dowildbattle
+	setvar VAR_0x8004, FLAG_HOENN_RESPAWN_RAICHU_ALOLA @ Hoenn & Seek 2.3 P15: knocked out = back tomorrow
+	special HoennRespawnBattleEnded
 	specialvar VAR_RESULT, GetBattleOutcome
 	compare VAR_RESULT, B_OUTCOME_CAUGHT
 	goto_if_eq Alola_Akala_BattleRaichu_2

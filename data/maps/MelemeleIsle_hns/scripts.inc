@@ -482,6 +482,8 @@ Alola_Melemele_BattleVsTapuKoko::
 	seteventmon SPECIES_TAPU_KOKO, 60
 	special BattleSetup_StartLegendaryBattle
 	waitstate
+	setvar VAR_0x8004, FLAG_HOENN_RESPAWN_TAPU_KOKO @ Hoenn & Seek 2.3 P15: knocked out = back tomorrow
+	special HoennRespawnBattleEnded
 	specialvar VAR_RESULT, GetBattleOutcome
 	compare VAR_RESULT, B_OUTCOME_CAUGHT
 	goto_if_eq Alola_Melemele_BattleVsTapuKoko_2

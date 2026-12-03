@@ -303,6 +303,8 @@ SinjohRuins_ArceusRoom_EventScript_ArceusPhase2::
 	special BattleSetup_StartLegendaryBattle
 	playbgm MUS_HG_VS_ARCEUS, 0
 	waitstate
+	setvar VAR_0x8004, FLAG_HOENN_RESPAWN_ARCEUS @ Hoenn & Seek 2.3 P15: knocked out = back tomorrow
+	special HoennRespawnBattleEnded
 	specialvar VAR_RESULT, GetBattleOutcome
 	goto_if_eq VAR_RESULT, B_OUTCOME_RAN, SinjohRuins_ArceusRoom_EventScript_ArceusRan
 	fadescreenswapbuffers FADE_TO_BLACK

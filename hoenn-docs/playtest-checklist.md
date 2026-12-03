@@ -975,3 +975,16 @@ Lane B's `## 2.0 part NN` sections go below this line, at the end of the file.
 - [ ] **BLACKTHORN:** after CLAIR's badge, before the Johto title, they walk up near the south exit about ROUTE 45 back to NEW BARK. (Emulator-tested from the north at (21,44).) Can you slip past them along the sides? They don't show in VIOLET, AZALEA, GOLDENROD or ECRUTEAK any more.
 - [ ] LILYCOVE DEPT. STORE 5F's doll clerk sells only Hoenn dolls (8); GOLDENROD's Johto and CELADON's Kanto lists are unchanged. (Emulator-tested.)
 - [ ] ROUTE 111's SECRET POWER man: with TM43 he says one short line and walks off; the SLATEPORT TM salesman shows up after.
+
+## 2.3 P15 — unique Pokémon come back (Dec 3)
+- [ ] Knock out a one-time Pokémon, then wait past midnight (the daily reset; changing the weekday at a wall clock doesn't count): it's back the next day. Emulator-tested with TAPU KOKO (knocked out, gone, back the next day) and a roaming RAIKOU (knocked out, roaming again the next day at full health, same IVs and nature).
+- [ ] Catch it instead: it stays gone for good (emulator-tested with TAPU KOKO).
+- [ ] Run away: it's still there, as before.
+- [ ] SUDOWOODO comes back on ROUTE 36 and blocks the path again until you deal with it (SQUIRTBOTTLE again); the ROCK SMASH man doesn't give the HM twice.
+- [ ] The Vermilion SNORLAX comes back (POKé FLUTE channel to wake it).
+- [ ] CELEBI: knocking out the GS BALL CELEBI brings HnS's second CELEBI to the ILEX shrine the next day (Lv 40); knocking that one out brings it back again.
+- [ ] HO-OH and LUGIA (story or post-story battle): knocked out, the next day the post-story bird is back on TIN TOWER's roof at dawn / in the WHIRL ISLANDS chamber, as long as part 35b's and 34b's conditions hold.
+- [ ] MEW (FARAWAY ISLAND) and DEOXYS (BIRTH ISLAND) come back the next day after a knockout.
+- [ ] The Sinjoh REGIS and ARCEUS (the catchable phase 2), the four TAPUS and the 8 ALOLAN statics: back the next day.
+- [ ] ENTEI and the Kanto LATIAS/LATIOS roam again the day after a knockout (RAIKOU tested). Using ROAR on a roamer ends it in this engine; it's back the next day too.
+- [ ] The weekly events (SPINDA, ZANGOOSE vs. SEVIPER, WAILORD, the ALTARIA chorus, METAGROSS, the Friday LAPRAS, the lead TAUROS) still come back after a week, not a day.
