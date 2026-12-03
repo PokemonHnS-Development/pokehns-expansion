@@ -349,7 +349,7 @@
     {
       "type": "secret_base",
       "x": 34,
-      "y": 18,
+      "y": 9,
       "elevation": 0,
       "secret_base_id": "SECRET_BASE_HOENN_ROUTE31"
     }

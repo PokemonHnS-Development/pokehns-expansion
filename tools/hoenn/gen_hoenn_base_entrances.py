@@ -39,7 +39,9 @@ same tiles mirrored, as in Emerald). Only the tree's own pixels are kept (Emeral
 colours 12-15 become transparent) and drawn on the top layer, in the host primary's
 palette 0 (index for index Emerald's palette 2, but for "colour_map"), so the tree takes
 the region's greens. Each block keeps the bottom layer of the ground it is stamped on
-(read from the layout, or from base_spot_slots.json where a tree already stands), so one
+(a spot's "grounds" in base_spots.json when the tree replaces a regional tree, else read
+from the layout, or from base_spot_slots.json where a tree already stands; a ground drawn
+on its top layer alone moves to the bottom layer), so one
 host gets a metatile per (position, ground) its spots need: canopy (normal layer type,
 no behavior), bottom-left closed/open (covered, MB_SECRET_BASE_SPOT_TREE_LEFT[_OPEN]: the
 entrance, in the entrance table) and bottom-right closed/open (covered, no behavior).
@@ -263,8 +265,13 @@ class TreeBuilder:
         return list(t)
 
     def ents(self, ground, part, right):
-        bottom = self.host.entries(ground)[:4]
-        assert all(e & 0x3FF == 0 for e in self.host.entries(ground)[4:]), \
+        ents = self.host.entries(ground)
+        bottom, upper = ents[:4], ents[4:]
+        if all(e & 0x3FF == 0 for e in bottom):
+            # A tree line's edge pieces (0x22/0x23) are drawn on the top layer
+            # alone: under a base tree they move down to the bottom layer.
+            bottom, upper = upper, [0] * 4
+        assert all(e & 0x3FF == 0 for e in upper), \
             f"{self.host.name}: ground 0x{ground:03X} has a top layer"
         return bottom + self.top(part, right)
 
@@ -293,7 +300,12 @@ def build_tree_host(h, host, kind, sets, mb, spot_cfg, recorded, layouts,
     assert spots, f"{h['name']}: a tree host with no spot"
     entrances, partners = {}, set()
     for sp in spots:
-        tl, tr, bl, br = [ground_at(sp, x, y, recorded, layouts) for x, y in tree_cells(sp["x"], sp["y"])]
+        if "grounds" in sp:
+            # The spot replaces a regional tree, so what the base tree stands on
+            # isn't in the layout: the spot names it (TL, TR, BL, BR).
+            tl, tr, bl, br = [int(g, 16) for g in sp["grounds"]]
+        else:
+            tl, tr, bl, br = [ground_at(sp, x, y, recorded, layouts) for x, y in tree_cells(sp["x"], sp["y"])]
         ids = [tb.plain(("TL", tl), tb.ents(tl, "canopy", False), LAYER_NORMAL),
                tb.plain(("TR", tr), tb.ents(tr, "canopy", True), LAYER_NORMAL)]
         right = tb.plain(("BR", br), tb.ents(br, "trunk", True), LAYER_COVERED)
