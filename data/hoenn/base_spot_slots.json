@@ -69,6 +69,174 @@
       "x": 18,
       "y": 20,
       "orig": 1764
+    },
+    "ROUTE26_SOUTH": {
+      "bin": "data/layouts/Route26_hns/map.bin",
+      "x": 23,
+      "y": 48,
+      "orig": 1060
+    },
+    "ROUTE26_NORTH": {
+      "bin": "data/layouts/Route26_hns/map.bin",
+      "x": 29,
+      "y": 16,
+      "orig": 1060
+    },
+    "ROUTE27_SHORE": {
+      "bin": "data/layouts/Route27_hns/map.bin",
+      "x": 80,
+      "y": 25,
+      "orig": 1060
+    },
+    "ROUTE27_STAIRS": {
+      "bin": "data/layouts/Route27_hns/map.bin",
+      "x": 156,
+      "y": 25,
+      "orig": 1145
+    },
+    "ROUTE27_LEDGE": {
+      "bin": "data/layouts/Route27_hns/map.bin",
+      "x": 104,
+      "y": 20,
+      "orig": 1145
+    },
+    "ROUTE29": {
+      "bin": "data/layouts/Route29_hns/map.bin",
+      "x": 64,
+      "y": 13,
+      "orig": 1060
+    },
+    "ROUTE30": {
+      "bin": "data/layouts/Route30_hns/map.bin",
+      "x": 52,
+      "y": 52,
+      "orig": 1060
+    },
+    "ROUTE31": {
+      "bin": "data/layouts/Route31_hns/map.bin",
+      "x": 30,
+      "y": 9,
+      "orig": 1060
+    },
+    "ROUTE38": {
+      "bin": "data/layouts/Route38_hns/map.bin",
+      "x": 20,
+      "y": 22,
+      "orig": 1060
+    },
+    "ROUTE39": {
+      "bin": "data/layouts/Route39_hns/map.bin",
+      "x": 12,
+      "y": 33,
+      "orig": 1060
+    },
+    "ROUTE41_EAST": {
+      "bin": "data/layouts/Route41_hns/map.bin",
+      "x": 39,
+      "y": 74,
+      "orig": 1875
+    },
+    "ROUTE41_WEST": {
+      "bin": "data/layouts/Route41_hns/map.bin",
+      "x": 28,
+      "y": 37,
+      "orig": 1875
+    },
+    "ROUTE42_EAST": {
+      "bin": "data/layouts/Route42_hns/map.bin",
+      "x": 92,
+      "y": 9,
+      "orig": 1145
+    },
+    "ROUTE42_WEST": {
+      "bin": "data/layouts/Route42_hns/map.bin",
+      "x": 41,
+      "y": 14,
+      "orig": 1145
+    },
+    "ROUTE43": {
+      "bin": "data/layouts/Route43_hns/map.bin",
+      "x": 10,
+      "y": 7,
+      "orig": 1060
+    },
+    "ROUTE44": {
+      "bin": "data/layouts/Route44_hns/map.bin",
+      "x": 9,
+      "y": 6,
+      "orig": 1060
+    },
+    "ROUTE46": {
+      "bin": "data/layouts/Route46_hns/map.bin",
+      "x": 7,
+      "y": 17,
+      "orig": 1145
+    },
+    "ROUTE47_LEDGE": {
+      "bin": "data/layouts/Route47_hns/map.bin",
+      "x": 61,
+      "y": 37,
+      "orig": 1746
+    },
+    "ROUTE47_PLATEAU": {
+      "bin": "data/layouts/Route47_hns/map.bin",
+      "x": 98,
+      "y": 42,
+      "orig": 1746
+    },
+    "LAKE_OF_RAGE": {
+      "bin": "data/layouts/LakeOfRage_hns/map.bin",
+      "x": 50,
+      "y": 27,
+      "orig": 1060
+    },
+    "UNION_CAVE_1F": {
+      "bin": "data/layouts/UnionCave_1F_hns/map.bin",
+      "x": 8,
+      "y": 2,
+      "orig": 1689
+    },
+    "UNION_CAVE_B1F": {
+      "bin": "data/layouts/UnionCave_B1F_hns/map.bin",
+      "x": 18,
+      "y": 9,
+      "orig": 1689
+    },
+    "UNION_CAVE_B2F": {
+      "bin": "data/layouts/UnionCave_B2F_hns/map.bin",
+      "x": 35,
+      "y": 17,
+      "orig": 1689
+    },
+    "DARK_CAVE_SOUTH": {
+      "bin": "data/layouts/DarkCave_SouthSide_hns/map.bin",
+      "x": 55,
+      "y": 27,
+      "orig": 1689
+    },
+    "DARK_CAVE_NORTH": {
+      "bin": "data/layouts/DarkCave_NorthSide_hns/map.bin",
+      "x": 11,
+      "y": 4,
+      "orig": 1689
+    },
+    "TOHJO_FALLS": {
+      "bin": "data/layouts/TohjoFalls_Cavern_hns/map.bin",
+      "x": 14,
+      "y": 9,
+      "orig": 1689
+    },
+    "CLIFF_EDGE_CAVE": {
+      "bin": "data/layouts/CliffEdgeCave_hns/map.bin",
+      "x": 34,
+      "y": 6,
+      "orig": 1689
+    },
+    "DRAGONS_DEN": {
+      "bin": "data/layouts/DragonsDen_Cavern_hns/map.bin",
+      "x": 7,
+      "y": 26,
+      "orig": 1689
     }
   }
 }

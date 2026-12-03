@@ -443,6 +443,13 @@
       "elevation": 0,
       "item": "ITEM_PP_UP",
       "flag": "FLAG_HIDDEN_ITEM_ROUTE39_PP_UP"
+    },
+    {
+      "type": "secret_base",
+      "x": 12,
+      "y": 33,
+      "elevation": 0,
+      "secret_base_id": "SECRET_BASE_HOENN_ROUTE39"
     }
   ],
   "game_version": "hns",

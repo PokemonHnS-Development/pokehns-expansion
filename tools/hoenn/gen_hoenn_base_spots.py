@@ -217,7 +217,7 @@ def main():
         assert next(l for l in layouts["layouts"] if l.get("id") == lay_id)["primary_tileset"] == "gTileset_General", lay_id
         base_id = firsts[spot["group"]] // 10 * 10 + spot["variant"]
         new_group = spot["group"].startswith("HOENN_")
-        assert 0 < base_id < 256 and (new_group or 5 <= spot["variant"] <= 9), (spot["name"], base_id)
+        assert 0 < base_id < 256 and (new_group or spot["variant"] == 9), (spot["name"], base_id)  # 5-8 are Johto/Kanto
         const = f"SECRET_BASE_HOENN_{spot['name']}"
         spot_defs.append(f"#define {const} {base_id}  // {spot['group']}, variant {spot['variant']}: {spot['map']} ({spot['x']},{spot['y']})")
         site_ids.append(f"(id) == {const}")
@@ -229,7 +229,7 @@ def main():
     for spot in cfg.get("johto_kanto_spots", []):
         assert os.path.isdir(P(f"data/maps/{spot['map']}")) and spot["map"].endswith("_hns"), spot["map"]
         base_id = firsts[spot["group"]] // 10 * 10 + spot["variant"]
-        assert 0 < base_id < 256 and 5 <= spot["variant"] <= 8, (spot["name"], base_id)
+        assert 0 < base_id < 240 and 5 <= spot["variant"] <= 8, (spot["name"], base_id)
         const = f"SECRET_BASE_HOENN_{spot['name']}"
         jk_defs.append(f"#define {const} {base_id}  // {spot['group']}, variant {spot['variant']}: {spot['map']} ({spot['x']},{spot['y']})")
         jk_ids.append(f"(id) == {const}")
@@ -264,7 +264,10 @@ def main():
         f.write("#define HOENN_IS_SITE_BASE(id) (" + " \\\n                             || ".join(site_ids) + ")\n\n")
         f.write("// Johto/Kanto spots (part 13a).\n" + "\n".join(jk_defs) + "\n\n")
         f.write("// TRUE for a base in Johto or Kanto.\n")
-        f.write("#define HOENN_IS_JOHTO_KANTO_BASE(id) (" + (" \\\n                                    || ".join(jk_ids) or "FALSE") + ")\n\n#endif\n")
+        # 2.3 P2b: with ~60 spots an OR chain is long, and every Johto/Kanto spot (and only
+        # those) is variant 5-8 of an Emerald group (Emerald uses 1-4, the sites 9, the
+        # chamber bases groups 24-25), so the test is a range.
+        f.write("#define HOENN_IS_JOHTO_KANTO_BASE(id) ((id) < 240 && (id) % 10 >= 5 && (id) % 10 <= 8)\n\n#endif\n")
     print(f"{len(entrances)} chamber bases, {len(spot_defs)} site spots, {len(jk_defs)} Johto/Kanto spots")
 
 

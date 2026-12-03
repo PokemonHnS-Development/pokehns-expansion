@@ -322,6 +322,13 @@
       "elevation": 0,
       "item": "ITEM_MAX_POTION",
       "flag": "FLAG_HIDDEN_ITEM_ROUTE38_MAX_POTION"
+    },
+    {
+      "type": "secret_base",
+      "x": 20,
+      "y": 22,
+      "elevation": 0,
+      "secret_base_id": "SECRET_BASE_HOENN_ROUTE38"
     }
   ],
   "game_version": "hns",

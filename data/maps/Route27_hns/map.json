@@ -372,6 +372,27 @@
       "elevation": 0,
       "item": "ITEM_REVIVE",
       "flag": "FLAG_HIDDEN_ITEM_ROUTE27_REVIVE"
+    },
+    {
+      "type": "secret_base",
+      "x": 80,
+      "y": 25,
+      "elevation": 0,
+      "secret_base_id": "SECRET_BASE_HOENN_ROUTE27_SHORE"
+    },
+    {
+      "type": "secret_base",
+      "x": 156,
+      "y": 25,
+      "elevation": 0,
+      "secret_base_id": "SECRET_BASE_HOENN_ROUTE27_STAIRS"
+    },
+    {
+      "type": "secret_base",
+      "x": 104,
+      "y": 20,
+      "elevation": 0,
+      "secret_base_id": "SECRET_BASE_HOENN_ROUTE27_LEDGE"
     }
   ],
   "game_version": "hns",

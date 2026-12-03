@@ -952,3 +952,8 @@ Lane B's `## 2.0 part NN` sections go below this line, at the end of the file.
 - [ ] MAY's call about the CONTEST rings once the chain is done and you have her number (not tested in the emulator).
 - [ ] The journal's Hoenn page has "JUAN's CONTEST" (heard after step 1, found after step 4) and it shows on TODAY on weekends. The Hoenn page has one more entry, so the JIRACHI DOLL needs this chain too.
 - [ ] The LUVDISC DOLL sits on a desk or mat in a secret base.
+## 2.3 P2b — 28 Johto secret base spots (Dec 3)
+- [ ] Each new spot shows a closed entrance you can spot from the path: a dark knot on Johto's round trees, a small square recess in rock walls. Spots: Routes 26 (2), 27 (3), 29, 30, 31, 38, 39, 41 (2, Surf), 42 (2), 43, 44, 46, 47 (2), LAKE OF RAGE, UNION CAVE 1F/B1F/B2F, DARK CAVE (both sides, needs Flash), TOHJO FALLS, CLIFF EDGE CAVE, DRAGON'S DEN. (Route 29's tree and Union Cave 1F's wall were tested in the emulator: open, make a base, walk out.)
+- [ ] The open entrances (vine-hung hollow, opened recess) look right on every tileset, day and night; the map renders were checked, not every spot in game.
+- [ ] Moving your base from one new spot to another works, and Teleport's SECRET BASE choice takes you to the new one.
+- [ ] ETHAN or LYRA's base call (P2a) rings for a base at a new Johto spot.

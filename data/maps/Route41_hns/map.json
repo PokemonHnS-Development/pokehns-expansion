@@ -1092,6 +1092,20 @@
       "elevation": 0,
       "item": "ITEM_STARDUST",
       "flag": "FLAG_HIDDEN_ITEM_ROUTE41_STARDUST_2"
+    },
+    {
+      "type": "secret_base",
+      "x": 39,
+      "y": 74,
+      "elevation": 0,
+      "secret_base_id": "SECRET_BASE_HOENN_ROUTE41_EAST"
+    },
+    {
+      "type": "secret_base",
+      "x": 28,
+      "y": 37,
+      "elevation": 0,
+      "secret_base_id": "SECRET_BASE_HOENN_ROUTE41_WEST"
     }
   ],
   "game_version": "hns",
