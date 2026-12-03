@@ -172,6 +172,12 @@
     "STORY_REGI_BRAILLE": {"kind": "story", "if": [{"var": "VAR_PLATECOUNTER", "min": 3}, {"not_flag": "FLAG_HOENN_CIPHER_INSCRIPTION"}], "text": ["Boulders block the caves the plates opened, and someone carved braille into them, older than any we know.", "The UNOWN scholars at the RUINS OF ALPH might know a way to read it."]},
     "STORY_REGI_SEA": {"kind": "story", "if": [{"var": "VAR_PLATECOUNTER", "min": 3}, {"flag": "FLAG_HOENN_CIPHER_INSCRIPTION"}, {"not_flag": "FLAG_HOENN_REGI_OPEN_STEEL"}], "text": ["The oldest of the deep and the greatest of the sea… RELICANTH and WAILORD, surely. Both live in HOENN's seas.", "Bring them both to the boulders. The stones were made to answer them."]},
     "STORY_ARCEUS_WAITS": {"kind": "story", "if": [{"var": "VAR_SINJOH_STORYLINE", "min": 12}, {"not_flag": "FLAG_HOENN_CIPHER_INSCRIPTION"}, {"not_caught": "ARCEUS"}], "text": ["ARCEUS is still up in its chamber, watching. It won't come with anyone yet.", "The UNOWN wrote about SINJOH, long ago. Their words are somewhere under the RUINS OF ALPH."]},
+    "STORY_P10_AQUA_ARCHIE": {"kind": "story", "if": [{"flag": "FLAG_HOENN_AQUA_DONE"}], "text": ["ARCHIE told us about you. He said you battle like a tidal wave.", "Coming from him, that's the nicest thing anyone's ever been called."]},
+    "STORY_P10_AQUA_KYOGRE": {"kind": "story", "if": [{"caught": "KYOGRE"}], "text": ["You caught KYOGRE? The one we tried to wake?", "...Take good care of it. And keep it away from ARCHIE. He gets emotional."]},
+    "STORY_P10_MAGMA_MAXIE": {"kind": "story", "if": [{"flag": "FLAG_HOENN_MAGMA_DONE"}], "text": ["MAXIE came up last week with your name in his notebook.", "He underlined it twice. He only does that for eruptions."]},
+    "STORY_P10_MAGMA_GROUDON": {"kind": "story", "if": [{"caught": "GROUDON"}], "text": ["You have GROUDON? The readings went quiet the day you caught it.", "The mountain feels calmer. Maybe it was waiting for GROUDON to be safe too."]},
+    "STORY_P10_SOOTO_JUAN": {"kind": "story", "if": [{"flag": "FLAG_HOENN_STAMP_GYM_8"}], "text": ["JUAN pays for the stone himself. He says a GYM LEADER looks after the city before the GYM.", "You've got his BADGE? Then you know how stubborn he is."]},
+    "STORY_P10_SOOTO_RAYQUAZA": {"kind": "story", "if": [{"caught": "RAYQUAZA"}], "text": ["They say RAYQUAZA came down and stopped the giants. And that you went up and met it.", "Tell it the city's nearly fixed. It might want to know."]},
     "RUMOR_REGI_DOORS": {"kind": "rumor", "rumor": "REGI_DOORS"},
     "RUMOR_UNOWN_CIPHER": {"kind": "rumor", "rumor": "UNOWN_CIPHER"},
     "RUMOR_ICE_THIEF": {"kind": "rumor", "rumor": "ICE_THIEF"},
@@ -560,7 +566,10 @@
     {"map": "OlivineCity_PokemonCenter_hns", "script": "OlivineCity_EventScript_Fisher", "key": "OlivinePCFisher", "lines": ["STORY_LUGIA_SURFACED", "RUMOR_LUGIA_SONG"]},
     {"map": "MossdeepCity_SpaceCenter_1F", "script": "MossdeepCity_SpaceCenter_1F_EventScript_OldMan", "key": "SpaceCenterOldMan", "lines": ["STORY_WISH_MONDAY", "STORY_WISHES", "RUMOR_JIRACHI"]},
     {"map": "MossdeepCity_SpaceCenter_1F", "script": "MossdeepCity_SpaceCenter_1F_EventScript_Woman", "key": "SpaceCenterWoman", "lines": ["STORY_SIGNAL", "RUMOR_DEOXYS"]},
-    {"map": "SinjohRuins_House1_hns", "script": "SinjohRuins_Lab_EventScript_Linguist", "key": "SinjohLinguist", "lines": ["STORY_ARCEUS_WAITS", "STORY_REGI_SEA", "STORY_REGI_BRAILLE", "RUMOR_REGI_DOORS"]}
+    {"map": "SinjohRuins_House1_hns", "script": "SinjohRuins_Lab_EventScript_Linguist", "key": "SinjohLinguist", "lines": ["STORY_ARCEUS_WAITS", "STORY_REGI_SEA", "STORY_REGI_BRAILLE", "RUMOR_REGI_DOORS"]},
+    {"map": "Route132", "script": "HoennSeek_EventScript_AquaRescue132", "key": "AquaRescue132", "lines": ["STORY_P10_AQUA_ARCHIE", "STORY_P10_AQUA_KYOGRE"]},
+    {"map": "MtChimney", "script": "HoennSeek_EventScript_MagmaCampScientist", "key": "MagmaCampScientist", "lines": ["STORY_P10_MAGMA_MAXIE", "STORY_P10_MAGMA_GROUDON"]},
+    {"map": "SootopolisCity", "script": "HoennSeek_EventScript_SootopolisWorkerM", "key": "SootopolisWorkerM", "lines": ["STORY_P10_SOOTO_JUAN", "STORY_P10_SOOTO_RAYQUAZA"]}
   ],
 
   "forecasts": [

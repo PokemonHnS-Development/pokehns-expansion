@@ -1125,6 +1125,7 @@ gStdScripts_End::
 	.include "data/scripts/hoenn_2_1_lane_b.inc" @ Hoenn & Seek 2.1, builder lane B
 	.include "data/scripts/hoenn_tweaks.inc" @ Hoenn & Seek 2.1.3: small changes from playtests
 	.include "data/scripts/hoenn_hm10.inc" @ Hoenn & Seek 2.3 P13: SABRINA gives HM10 TELEPORT
+	.include "data/scripts/hoenn_post_emerald.inc" @ Hoenn & Seek 2.3 P10: post-Emerald Hoenn on display
 	.include "data/scripts/hall_of_fame.inc"
 	.include "data/scripts/hall_of_fame_frlg.inc"
 
