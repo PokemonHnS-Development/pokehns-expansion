@@ -87,6 +87,13 @@ static const u8 DecorDesc_MILTANK_DOLL[] = _(
         "radio show.");
 static const u16 DecorGfx_MILTANK_DOLL[] = {OBJ_EVENT_GFX_MON_BASE + SPECIES_MILTANK};
 
+// 2.3 P9b: MORTY's reward at the end of his weekend chain.
+static const u8 DecorDesc_GENGAR_DOLL[] = _(
+    "MORTY's gift after\n"
+        "the KIMONO GIRLS\n"
+        "danced his story.");
+static const u16 DecorGfx_GENGAR_DOLL[] = {OBJ_EVENT_GFX_MON_BASE + SPECIES_GENGAR};
+
 #define HOENN_DECORATION_HEADERS \
     [DECOR_SUDOWOODO_DOLL] = {.id = DECOR_SUDOWOODO_DOLL, .name = _("SUDOWOODO DOLL"), .permission = DECORPERM_SPRITE, \
         .shape = DECORSHAPE_1x1, .category = DECORCAT_DOLL, .price = 6000, \
@@ -127,6 +134,9 @@ static const u16 DecorGfx_MILTANK_DOLL[] = {OBJ_EVENT_GFX_MON_BASE + SPECIES_MIL
     [DECOR_MILTANK_DOLL] = {.id = DECOR_MILTANK_DOLL, .name = _("MILTANK DOLL"), .permission = DECORPERM_SPRITE, \
         .shape = DECORSHAPE_1x1, .category = DECORCAT_DOLL, .price = 0, \
         .description = DecorDesc_MILTANK_DOLL, .tiles = DecorGfx_MILTANK_DOLL}, \
+    [DECOR_GENGAR_DOLL] = {.id = DECOR_GENGAR_DOLL, .name = _("GENGAR DOLL"), .permission = DECORPERM_SPRITE, \
+        .shape = DECORSHAPE_1x1, .category = DECORCAT_DOLL, .price = 0, \
+        .description = DecorDesc_GENGAR_DOLL, .tiles = DecorGfx_GENGAR_DOLL}, \
 
 #define HOENN_DECORATION_ICONS \
     [DECOR_SUDOWOODO_DOLL] = {NULL, NULL}, \
@@ -142,3 +152,4 @@ static const u16 DecorGfx_MILTANK_DOLL[] = {OBJ_EVENT_GFX_MON_BASE + SPECIES_MIL
     [DECOR_STARMIE_DOLL] = {NULL, NULL}, \
     [DECOR_PIDGEOT_DOLL] = {NULL, NULL}, \
     [DECOR_MILTANK_DOLL] = {NULL, NULL}, \
+    [DECOR_GENGAR_DOLL] = {NULL, NULL}, \

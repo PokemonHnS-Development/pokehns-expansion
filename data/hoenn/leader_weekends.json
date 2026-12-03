@@ -79,6 +79,7 @@
       "key": "MORTY", "slot": 3, "part": "2.1-18",
       "gym": "EcruteakCity_Gym_hns", "trainer": "OBJ_EVENT_GFX_MORTY_HNS", "story_flag": "0",
       "beaten": "FLAG_DEFEATED_ECRUTEAK_CITY_GYM", "guide": "EcruteakCity_Gym_EventScript_GymGuy", "dojo": "FLAG_HIDE_DOJO_MORTY", "cameo": "FLAG_HIDE_BELLCHIME_MORTY",
+      "chain": "HoennSeek_EventScript_ChainSpot_MORTY",
       "spot": {"map": "EcruteakCity_Theater_hns", "x": 12, "y": 12, "facing": "UP", "elevation": 3},
       "line": [
         "{PLAYER}… You found me.",
@@ -88,7 +89,17 @@
       "guide_line": [
         "MORTY's not here. On weekends he watches the KIMONO GIRLS at the DANCE THEATER.",
         "He says he's studying. He's back on MONDAY."
-      ]
+      ],
+      "guide_chain_lines": {
+        "FLAG_HOENN_CHAIN_MORTY_TOWER": [
+          "MORTY's at the BURNED TOWER this weekend. He says he's listening to it.",
+          "Don't ask me what that means. He's back on MONDAY."
+        ],
+        "FLAG_HOENN_CHAIN_MORTY_DANCE": [
+          "MORTY's at the dance teacher's house this weekend, learning the KIMONO GIRLS' steps.",
+          "He'll be back on MONDAY. Probably with sore feet."
+        ]
+      }
     },
     {
       "key": "CHUCK", "slot": 4, "part": "2.1-18",

@@ -361,6 +361,21 @@ HoennSeek_Text_JournalWhitneyWeekendsFoundText::
 HoennSeek_Text_JournalWhitneyWeekendsWhen::
 	.string "All day.$"
 
+HoennSeek_Text_JournalMortyWeekendsHint::
+	.string "MORTY's new dance?$"
+
+HoennSeek_Text_JournalMortyWeekendsTitle::
+	.string "MORTY's dance$"
+
+HoennSeek_Text_JournalMortyWeekendsRumor::
+	.string "MORTY spends his weekends watching\nthe KIMONO GIRLS. They say he's\llearning a dance about the\lBURNED TOWER.$"
+
+HoennSeek_Text_JournalMortyWeekendsFoundText::
+	.string "MORTY's story danced: an evening\nat the BURNED TOWER, lessons with\lthe dance teacher, and a\lGENGAR DOLL.$"
+
+HoennSeek_Text_JournalMortyWeekendsWhen::
+	.string "All day.$"
+
 HoennSeek_Text_JournalBulbasaurGardenHint::
 	.string "A secret garden?$"
 

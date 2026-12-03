@@ -886,3 +886,11 @@ Lane B's `## 2.0 part NN` sections go below this line, at the end of the file.
 - [ ] MAY's call about the radio show rings once the chain is done and you have her number (not tested in the emulator).
 - [ ] The journal's Johto page has "WHITNEY on air" (heard after step 1, found after step 4), and it shows on TODAY on weekends. The Johto page now has 25 entries, so the JIRACHI DOLL needs this chain too.
 - [ ] The MILTANK DOLL sits on a desk or mat in a secret base.
+
+## 2.3 P9b — MORTY's weekend chain (Dec 3)
+- [ ] With MORTY beaten, on a SATURDAY or SUNDAY: the DANCE THEATER spot (a new dance about the BURNED TOWER), the next weekend BURNED TOWER 1F (the GASTLY's story, SPELL TAG), the next weekend the dance teacher's house (his lesson, REAPER CLOTH), then the THEATER again (the new ending, GENGAR DOLL to the PC). Played through in the emulator, one weekend per step; do the lines sound like him?
+- [ ] While he's at the tower or the dance teacher's, his THEATER spot is empty and the ECRUTEAK GYM GUIDE says where he is.
+- [ ] His pool lines after the chain (GENGAR, HAUNTER, MISDREAVUS, MISMAGIUS or DUSKNOIR following you; SABLEYE or BANETTE in the party; HO-OH or SUICUNE caught; PHOEBE beaten; WHITNEY's chain, RED, 16 badges, WALLACE) come up in turn on later weekends.
+- [ ] BRENDAN's call about the dance rings once the chain is done and you have his number (not tested in the emulator).
+- [ ] The journal's Johto page has "MORTY's dance" (heard after step 1, found after step 4) and it shows on TODAY on weekends. The Johto page now has 26 entries, so the JIRACHI DOLL needs this chain too.
+- [ ] The GENGAR DOLL sits on a desk or mat in a secret base.

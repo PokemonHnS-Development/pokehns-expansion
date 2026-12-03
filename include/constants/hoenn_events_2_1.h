@@ -274,6 +274,13 @@
 #define VAR_HOENN_CHAIN_WHITNEY        (HOENN_23_CHAIN_VARS + 0)
 #define VAR_HOENN_CHAIN_WHITNEY_WEEKEND (HOENN_23_CHAIN_VARS + 1)
 #define HOENN_CHAIN_WHITNEY 3
+// Morty (2.3 P9b): the THEATER → the BURNED TOWER → the dance teacher's house → the THEATER, a GENGAR DOLL.
+#define FLAG_HOENN_CHAIN_MORTY_TOWER   (HOENN_23_CHAIN_FLAGS + 4) // hides Morty in the BURNED TOWER 1F
+#define FLAG_HOENN_CHAIN_MORTY_DANCE   (HOENN_23_CHAIN_FLAGS + 5) // hides Morty at the dance teacher's house
+#define FLAG_HOENN_CALL_MORTY_CHAIN    (HOENN_23_CHAIN_FLAGS + 7) // Brendan's call once the doll is yours
+#define VAR_HOENN_CHAIN_MORTY          (HOENN_23_CHAIN_VARS + 2)
+#define VAR_HOENN_CHAIN_MORTY_WEEKEND  (HOENN_23_CHAIN_VARS + 3)
+#define HOENN_CHAIN_MORTY 4
 // 2.1-30: RYAN at the BATTLE FRONTIER (src/hoenn_ryan.c; THE LIBRARIAN left in 2.1-36c).
 #define FLAG_HOENN_RYAN_MET          (HOENN_21_LANE_B_FLAGS + 0x55) // the first meeting is done
 #define FLAG_HOENN_CALL_RYAN         (HOENN_21_LANE_B_FLAGS + 0x56) // May's call: BRENDAN saw you meet him

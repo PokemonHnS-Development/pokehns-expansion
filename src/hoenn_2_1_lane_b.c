@@ -130,6 +130,9 @@ u16 Hoenn21LaneBDueCall(void)
     // 2.3 P9a: May heard WHITNEY's radio show (she listens to JOHTO's stations from Kanto).
     if (FlagGet(FLAG_HOENN_BM_PHONE) && HoennChainCallDue(HOENN_CHAIN_WHITNEY, FLAG_HOENN_CALL_WHITNEY_CHAIN))
         return HOENN_CALL_WHITNEY_CHAIN;
+    // 2.3 P9b: Brendan heard about MORTY's dance from a KIMONO GIRL touring KANTO.
+    if (FlagGet(FLAG_HOENN_BM_PHONE) && HoennChainCallDue(HOENN_CHAIN_MORTY, FLAG_HOENN_CALL_MORTY_CHAIN))
+        return HOENN_CALL_MORTY_CHAIN;
     return HOENN_CALL_NONE; // the end of the chain
 }
 

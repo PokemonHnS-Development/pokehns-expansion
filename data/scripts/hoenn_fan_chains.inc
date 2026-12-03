@@ -216,3 +216,57 @@ HoennSeek_Text_ChainPool_WHITNEY_16::
 
 HoennSeek_Text_ChainPool_WHITNEY_17::
 	.string "You beat the HOENN CHAMPION? BUENA\nwants you on the show now. You'll\ldo fine. Just don't cry. Or do!$"
+
+HoennSeek_Text_ChainPool_MORTY_0::
+	.string "The KIMONO GIRLS dance the ghost\nstory every weekend now. The\lending still makes the old man in\lthe front row cry.$"
+
+HoennSeek_Text_ChainPool_MORTY_1::
+	.string "I go to the BURNED TOWER on quiet\nevenings. It's warm by the edge\lnow. I like to think that\lmeans something.$"
+
+HoennSeek_Text_ChainPool_MORTY_2::
+	.string "Seeing the future isn't like\nreading a book. It's like hearing\la song from the next room.$"
+
+HoennSeek_Text_ChainPool_MORTY_3::
+	.string "My GENGAR hides in my shadow when\nI sleep.\pI think it's guarding me. Or it\nlikes the dark. Probably both.$"
+
+HoennSeek_Text_ChainPool_MORTY_4::
+	.string "Your GENGAR is grinning at my\nshadow. ...Mine is grinning back.\lThey're planning something.$"
+
+HoennSeek_Text_ChainPool_MORTY_5::
+	.string "A HAUNTER. It wants to be traded,\nyou know. It told me. Don't worry,\lI won't tell anyone.$"
+
+HoennSeek_Text_ChainPool_MORTY_6::
+	.string "Your MISDREAVUS is singing. Very\nsoftly. It's the ghost story's\ltune. How does it know it?$"
+
+HoennSeek_Text_ChainPool_MORTY_7::
+	.string "A MISMAGIUS. It's casting\nsomething on me. I think it's a\lgood-luck charm. I hope it's a\lgood-luck charm.$"
+
+HoennSeek_Text_ChainPool_MORTY_8::
+	.string "Your DUSKNOIR has a REAPER CLOTH's\nchill around it. Did the ghost\lstory's gift help it grow?$"
+
+HoennSeek_Text_ChainPool_MORTY_9::
+	.string "You have a SABLEYE? From HOENN?\nIts eyes are gems. Ghosts there\lmust eat very well.$"
+
+HoennSeek_Text_ChainPool_MORTY_10::
+	.string "A BANETTE. A doll someone threw\naway. It found you instead. That's\la good ending too.$"
+
+HoennSeek_Text_ChainPool_MORTY_11::
+	.string "You met HO-OH. I waited my whole\nlife to see it, and it chose you.\l...I'm glad it was you.$"
+
+HoennSeek_Text_ChainPool_MORTY_12::
+	.string "SUICUNE was one of the three the\nfire took and HO-OH brought back.\lIt must have trusted you.$"
+
+HoennSeek_Text_ChainPool_MORTY_13::
+	.string "You battled PHOEBE in HOENN? She\ntrains on MT. PYRE, with the\lspirits. I'd like to meet\lher someday.$"
+
+HoennSeek_Text_ChainPool_MORTY_14::
+	.string "WHITNEY came to the THEATER and\ncried at the ghost story. Then she\lcried at the next one.\lShe's honest.$"
+
+HoennSeek_Text_ChainPool_MORTY_15::
+	.string "You beat RED on MT. SILVER. I saw\nit before it happened. I didn't\ltell you. Some things you\lshould earn.$"
+
+HoennSeek_Text_ChainPool_MORTY_16::
+	.string "Sixteen BADGES. I saw a trainer\nlike you in a vision once, long\lago. I didn't know it would be\lsomeone so nice.$"
+
+HoennSeek_Text_ChainPool_MORTY_17::
+	.string "HOENN's CHAMPION too? The ghost in\nthe tower would be proud. It likes\lpeople who come back.$"

@@ -102,5 +102,6 @@
 #define HOENN_CALL_BLUE_CHAIN  (HOENN_CALL_21_LANE_B_FIRST + 3) // 2.1-23: Brendan, Blue went home
 #define HOENN_CALL_RYAN        (HOENN_CALL_21_LANE_B_FIRST + 4) // 2.1-30: May, you were on RYAN's broadcast
 #define HOENN_CALL_WHITNEY_CHAIN (HOENN_CALL_21_LANE_B_FIRST + 5) // 2.3 P9a: May heard WHITNEY on the radio
+#define HOENN_CALL_MORTY_CHAIN (HOENN_CALL_21_LANE_B_FIRST + 6) // 2.3 P9b: Brendan heard about MORTY's dance
 
 #endif // GUARD_CONSTANTS_HOENN_PHONE_H

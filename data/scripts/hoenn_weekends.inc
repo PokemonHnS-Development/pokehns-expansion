@@ -74,16 +74,34 @@ HoennSeek_EventScript_Weekend_MORTY::
 	lock
 	faceplayer
 	setflag FLAG_HOENN_MET_WEEKEND_LEADER @ 2.1-35: the journal's LEADER_WEEKENDS is found
+	call HoennSeek_EventScript_ChainSpot_MORTY
+	goto_if_eq VAR_RESULT, TRUE, HoennSeek_EventScript_Weekend_MORTY_Rematch
 	msgbox HoennSeek_Text_Weekend_MORTY, MSGBOX_DEFAULT
+HoennSeek_EventScript_Weekend_MORTY_Rematch:
 	goto_if_unset FLAG_HIDE_DOJO_MORTY, SaffronCity_FightingDojoVIP_EventScript_Morty
 	closemessage
 	release
 	end
 
 HoennSeek_EventScript_WeekendGuide_MORTY::
-	goto_if_set FLAG_HOENN_WEEKEND_SPOT_MORTY, EcruteakCity_Gym_EventScript_GymGuy
+	goto_if_unset FLAG_HOENN_WEEKEND_SPOT_MORTY, HoennSeek_EventScript_WeekendGuide_MORTY_Spot
+	goto_if_unset FLAG_HOENN_CHAIN_MORTY_TOWER, HoennSeek_EventScript_WeekendGuide_MORTY_0
+	goto_if_unset FLAG_HOENN_CHAIN_MORTY_DANCE, HoennSeek_EventScript_WeekendGuide_MORTY_1
+	goto EcruteakCity_Gym_EventScript_GymGuy
+
+HoennSeek_EventScript_WeekendGuide_MORTY_Spot:
 	setflag FLAG_HOENN_HEARD_LEADER_WEEKENDS @ 2.1-35: the journal heard it from a guide
 	msgbox HoennSeek_Text_WeekendGuide_MORTY, MSGBOX_NPC
+	end
+
+HoennSeek_EventScript_WeekendGuide_MORTY_0:
+	setflag FLAG_HOENN_HEARD_LEADER_WEEKENDS @ 2.1-35: the journal heard it from a guide
+	msgbox HoennSeek_Text_WeekendGuide_MORTY_0, MSGBOX_NPC
+	end
+
+HoennSeek_EventScript_WeekendGuide_MORTY_1:
+	setflag FLAG_HOENN_HEARD_LEADER_WEEKENDS @ 2.1-35: the journal heard it from a guide
+	msgbox HoennSeek_Text_WeekendGuide_MORTY_1, MSGBOX_NPC
 	end
 
 HoennSeek_EventScript_Weekend_CHUCK::
@@ -477,6 +495,12 @@ HoennSeek_Text_Weekend_MORTY:
 
 HoennSeek_Text_WeekendGuide_MORTY:
 	.string "MORTY's not here. On weekends he\nwatches the KIMONO GIRLS at the\lDANCE THEATER.\pHe says he's studying. He's back\non MONDAY.$"
+
+HoennSeek_Text_WeekendGuide_MORTY_0:
+	.string "MORTY's at the BURNED TOWER this\nweekend. He says he's listening\lto it.\pDon't ask me what that means. He's\nback on MONDAY.$"
+
+HoennSeek_Text_WeekendGuide_MORTY_1:
+	.string "MORTY's at the dance teacher's\nhouse this weekend, learning the\lKIMONO GIRLS' steps.\pHe'll be back on MONDAY. Probably\nwith sore feet.$"
 
 HoennSeek_Text_Weekend_CHUCK:
 	.string "WAHAHAH! {PLAYER}! You came all the\nway into MT. MORTAR?\pEvery weekend I train by these\nwaterfalls! My wife says I need a\lday off. THIS is my day off!\pKIYO the KARATE KING trains deeper\nin. One day I'll beat him!$"

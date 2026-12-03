@@ -72,6 +72,24 @@ extern const u8 HoennSeek_Text_ChainPool_WHITNEY_14[];
 extern const u8 HoennSeek_Text_ChainPool_WHITNEY_15[];
 extern const u8 HoennSeek_Text_ChainPool_WHITNEY_16[];
 extern const u8 HoennSeek_Text_ChainPool_WHITNEY_17[];
+extern const u8 HoennSeek_Text_ChainPool_MORTY_0[];
+extern const u8 HoennSeek_Text_ChainPool_MORTY_1[];
+extern const u8 HoennSeek_Text_ChainPool_MORTY_2[];
+extern const u8 HoennSeek_Text_ChainPool_MORTY_3[];
+extern const u8 HoennSeek_Text_ChainPool_MORTY_4[];
+extern const u8 HoennSeek_Text_ChainPool_MORTY_5[];
+extern const u8 HoennSeek_Text_ChainPool_MORTY_6[];
+extern const u8 HoennSeek_Text_ChainPool_MORTY_7[];
+extern const u8 HoennSeek_Text_ChainPool_MORTY_8[];
+extern const u8 HoennSeek_Text_ChainPool_MORTY_9[];
+extern const u8 HoennSeek_Text_ChainPool_MORTY_10[];
+extern const u8 HoennSeek_Text_ChainPool_MORTY_11[];
+extern const u8 HoennSeek_Text_ChainPool_MORTY_12[];
+extern const u8 HoennSeek_Text_ChainPool_MORTY_13[];
+extern const u8 HoennSeek_Text_ChainPool_MORTY_14[];
+extern const u8 HoennSeek_Text_ChainPool_MORTY_15[];
+extern const u8 HoennSeek_Text_ChainPool_MORTY_16[];
+extern const u8 HoennSeek_Text_ChainPool_MORTY_17[];
 
 static const struct HoennChainLine sChainPool_BROCK[] = {
     {NULL, 0, HoennSeek_Text_ChainPool_BROCK_0},
@@ -157,9 +175,31 @@ static const struct HoennChainLine sChainPool_WHITNEY[] = {
     {(const struct HoennHintCond[]){{HINT_IF_FLAG, FLAG_HOENN_STAMP_WALLACE, 0}}, 1, HoennSeek_Text_ChainPool_WHITNEY_17},
 };
 
+static const struct HoennChainLine sChainPool_MORTY[] = {
+    {NULL, 0, HoennSeek_Text_ChainPool_MORTY_0},
+    {NULL, 0, HoennSeek_Text_ChainPool_MORTY_1},
+    {NULL, 0, HoennSeek_Text_ChainPool_MORTY_2},
+    {NULL, 0, HoennSeek_Text_ChainPool_MORTY_3},
+    {(const struct HoennHintCond[]){{HINT_IF_FOLLOWER, SPECIES_GENGAR, 0}}, 1, HoennSeek_Text_ChainPool_MORTY_4},
+    {(const struct HoennHintCond[]){{HINT_IF_FOLLOWER, SPECIES_HAUNTER, 0}}, 1, HoennSeek_Text_ChainPool_MORTY_5},
+    {(const struct HoennHintCond[]){{HINT_IF_FOLLOWER, SPECIES_MISDREAVUS, 0}}, 1, HoennSeek_Text_ChainPool_MORTY_6},
+    {(const struct HoennHintCond[]){{HINT_IF_FOLLOWER, SPECIES_MISMAGIUS, 0}}, 1, HoennSeek_Text_ChainPool_MORTY_7},
+    {(const struct HoennHintCond[]){{HINT_IF_FOLLOWER, SPECIES_DUSKNOIR, 0}}, 1, HoennSeek_Text_ChainPool_MORTY_8},
+    {(const struct HoennHintCond[]){{HINT_IF_PARTY, SPECIES_SABLEYE, 0}}, 1, HoennSeek_Text_ChainPool_MORTY_9},
+    {(const struct HoennHintCond[]){{HINT_IF_PARTY, SPECIES_BANETTE, 0}}, 1, HoennSeek_Text_ChainPool_MORTY_10},
+    {(const struct HoennHintCond[]){{HINT_IF_CAUGHT, SPECIES_HO_OH, 0}}, 1, HoennSeek_Text_ChainPool_MORTY_11},
+    {(const struct HoennHintCond[]){{HINT_IF_CAUGHT, SPECIES_SUICUNE, 0}}, 1, HoennSeek_Text_ChainPool_MORTY_12},
+    {(const struct HoennHintCond[]){{HINT_IF_DEFEATED, TRAINER_PHOEBE, 0}}, 1, HoennSeek_Text_ChainPool_MORTY_13},
+    {(const struct HoennHintCond[]){{HINT_IF_VAR_MIN, VAR_HOENN_CHAIN_WHITNEY, 4}}, 1, HoennSeek_Text_ChainPool_MORTY_14},
+    {(const struct HoennHintCond[]){{HINT_IF_DEFEATED, TRAINER_RED_HNS, 0}}, 1, HoennSeek_Text_ChainPool_MORTY_15},
+    {(const struct HoennHintCond[]){{HINT_IF_BADGES_MIN, 0, 16}}, 1, HoennSeek_Text_ChainPool_MORTY_16},
+    {(const struct HoennHintCond[]){{HINT_IF_FLAG, FLAG_HOENN_STAMP_WALLACE, 0}}, 1, HoennSeek_Text_ChainPool_MORTY_17},
+};
+
 static const struct HoennFanChain sFanChains[] = {
     [HOENN_CHAIN_BROCK] = {FLAG_HOENN_WEEKEND_SPOT_BROCK, VAR_HOENN_CHAIN_BROCK, VAR_HOENN_CHAIN_BROCK_WEEKEND, {0, FLAG_HOENN_CHAIN_BROCK_MTMOON, FLAG_HOENN_CHAIN_BROCK_DAYCARE, 0}, sChainPool_BROCK, ARRAY_COUNT(sChainPool_BROCK)},
     [HOENN_CHAIN_MISTY] = {FLAG_HOENN_WEEKEND_SPOT_MISTY, VAR_HOENN_CHAIN_MISTY, VAR_HOENN_CHAIN_MISTY_WEEKEND, {0, FLAG_HOENN_CHAIN_MISTY_SEAFOAM, FLAG_HOENN_CHAIN_MISTY_GYM, 0}, sChainPool_MISTY, ARRAY_COUNT(sChainPool_MISTY)},
     [HOENN_CHAIN_BLUE] = {FLAG_HOENN_WEEKEND_SPOT_BLUE, VAR_HOENN_CHAIN_BLUE, VAR_HOENN_CHAIN_BLUE_WEEKEND, {0, FLAG_HOENN_CHAIN_BLUE_DAISY, FLAG_HOENN_CHAIN_BLUE_LAB, 0}, sChainPool_BLUE, ARRAY_COUNT(sChainPool_BLUE)},
     [HOENN_CHAIN_WHITNEY] = {FLAG_HOENN_WEEKEND_SPOT_WHITNEY, VAR_HOENN_CHAIN_WHITNEY, VAR_HOENN_CHAIN_WHITNEY_WEEKEND, {0, FLAG_HOENN_CHAIN_WHITNEY_BARN, FLAG_HOENN_CHAIN_WHITNEY_RADIO, 0}, sChainPool_WHITNEY, ARRAY_COUNT(sChainPool_WHITNEY)},
+    [HOENN_CHAIN_MORTY] = {FLAG_HOENN_WEEKEND_SPOT_MORTY, VAR_HOENN_CHAIN_MORTY, VAR_HOENN_CHAIN_MORTY_WEEKEND, {0, FLAG_HOENN_CHAIN_MORTY_TOWER, FLAG_HOENN_CHAIN_MORTY_DANCE, 0}, sChainPool_MORTY, ARRAY_COUNT(sChainPool_MORTY)},
 };

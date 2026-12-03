@@ -115,6 +115,31 @@
         {"if": [{"badges_min": 16}], "text": "Sixteen BADGES? I'd have cried at every single one. Happy crying, I mean."},
         {"if": [{"flag": "FLAG_HOENN_STAMP_WALLACE"}], "text": "You beat the HOENN CHAMPION? BUENA wants you on the show now. You'll do fine. Just don't cry. Or do!"}
       ]
+    },
+    {
+      "key": "MORTY", "id": "HOENN_CHAIN_MORTY", "leader": "MORTY", "part": "2.3 P9b",
+      "stage_var": "VAR_HOENN_CHAIN_MORTY", "weekend_var": "VAR_HOENN_CHAIN_MORTY_WEEKEND",
+      "steps": ["spot", "FLAG_HOENN_CHAIN_MORTY_TOWER", "FLAG_HOENN_CHAIN_MORTY_DANCE", "spot"],
+      "pool": [
+        {"text": "The KIMONO GIRLS dance the ghost story every weekend now. The ending still makes the old man in the front row cry."},
+        {"text": "I go to the BURNED TOWER on quiet evenings. It's warm by the edge now. I like to think that means something."},
+        {"text": "Seeing the future isn't like reading a book. It's like hearing a song from the next room."},
+        {"text": ["My GENGAR hides in my shadow when I sleep.", "I think it's guarding me. Or it likes the dark. Probably both."]},
+        {"if": [{"follower": "GENGAR"}], "text": "Your GENGAR is grinning at my shadow. ...Mine is grinning back. They're planning something."},
+        {"if": [{"follower": "HAUNTER"}], "text": "A HAUNTER. It wants to be traded, you know. It told me. Don't worry, I won't tell anyone."},
+        {"if": [{"follower": "MISDREAVUS"}], "text": "Your MISDREAVUS is singing. Very softly. It's the ghost story's tune. How does it know it?"},
+        {"if": [{"follower": "MISMAGIUS"}], "text": "A MISMAGIUS. It's casting something on me. I think it's a good-luck charm. I hope it's a good-luck charm."},
+        {"if": [{"follower": "DUSKNOIR"}], "text": "Your DUSKNOIR has a REAPER CLOTH's chill around it. Did the ghost story's gift help it grow?"},
+        {"if": [{"party": "SABLEYE"}], "text": "You have a SABLEYE? From HOENN? Its eyes are gems. Ghosts there must eat very well."},
+        {"if": [{"party": "BANETTE"}], "text": "A BANETTE. A doll someone threw away. It found you instead. That's a good ending too."},
+        {"if": [{"caught": "HO_OH"}], "text": "You met HO-OH. I waited my whole life to see it, and it chose you. ...I'm glad it was you."},
+        {"if": [{"caught": "SUICUNE"}], "text": "SUICUNE was one of the three the fire took and HO-OH brought back. It must have trusted you."},
+        {"if": [{"defeated": "TRAINER_PHOEBE"}], "text": "You battled PHOEBE in HOENN? She trains on MT. PYRE, with the spirits. I'd like to meet her someday."},
+        {"if": [{"var": "VAR_HOENN_CHAIN_WHITNEY", "min": 4}], "text": "WHITNEY came to the THEATER and cried at the ghost story. Then she cried at the next one. She's honest."},
+        {"if": [{"defeated": "TRAINER_RED_HNS"}], "text": "You beat RED on MT. SILVER. I saw it before it happened. I didn't tell you. Some things you should earn."},
+        {"if": [{"badges_min": 16}], "text": "Sixteen BADGES. I saw a trainer like you in a vision once, long ago. I didn't know it would be someone so nice."},
+        {"if": [{"flag": "FLAG_HOENN_STAMP_WALLACE"}], "text": "HOENN's CHAMPION too? The ghost in the tower would be proud. It likes people who come back."}
+      ]
     }
   ]
 }

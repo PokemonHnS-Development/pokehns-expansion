@@ -242,3 +242,214 @@ HoennSeek_Text_CallWhitneyChain:
 	.string "I want to meet her. Anyone who cries\n"
 	.string "and keeps going is my kind\l"
 	.string "of trainer!$"
+
+@ ---------------------------------------------------------------- 2.3 P9b: MORTY's weekend chain
+@ Four weekends: the DANCE THEATER (the KIMONO GIRLS danced a new story, a ghost
+@ left waiting in the BURNED TOWER, and he can't read its end), the BURNED TOWER
+@ 1F (by the big hole: the GASTLY the monks fed, still waiting; a SPELL TAG), the
+@ dance teacher's house (he learns the steps and the ending changes: a trainer
+@ comes back to listen; a REAPER CLOTH), the THEATER again (the new dance; a
+@ GENGAR DOLL). Same pattern as WHITNEY's above.
+
+HoennSeek_EventScript_ChainSpot_MORTY::
+	goto_if_ge VAR_HOENN_CHAIN_MORTY, HOENN_CHAIN_DONE, HoennSeek_EventScript_ChainMortyPool
+	setvar VAR_0x8004, HOENN_CHAIN_MORTY
+	specialvar VAR_RESULT, HoennChainStepReady
+	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_ChainMortySpotWait
+	goto_if_eq VAR_HOENN_CHAIN_MORTY, 0, HoennSeek_EventScript_ChainMortyStep1
+	goto_if_eq VAR_HOENN_CHAIN_MORTY, 3, HoennSeek_EventScript_ChainMortyStep4
+	setvar VAR_RESULT, FALSE
+	return
+
+HoennSeek_EventScript_ChainMortyPool:
+	callnative HoennSeek_ChainPoolLine
+	.2byte HOENN_CHAIN_MORTY
+	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_ChainMortyReturn
+	callstd MSGBOX_DEFAULT
+	setvar VAR_RESULT, TRUE
+HoennSeek_EventScript_ChainMortyReturn:
+	return
+
+HoennSeek_EventScript_ChainMortySpotWait:
+	goto_if_ne VAR_HOENN_CHAIN_MORTY, 1, HoennSeek_EventScript_ChainMortyFalse
+	msgbox HoennSeek_Text_ChainMortyWaitTower, MSGBOX_DEFAULT
+	setvar VAR_RESULT, TRUE
+	return
+
+HoennSeek_EventScript_ChainMortyFalse:
+	setvar VAR_RESULT, FALSE
+	return
+
+HoennSeek_EventScript_ChainMortyStep1:
+	msgbox HoennSeek_Text_ChainMortyStep1, MSGBOX_DEFAULT
+	setvar VAR_0x8004, HOENN_CHAIN_MORTY
+	special HoennChainStepDone
+	setvar VAR_RESULT, TRUE
+	return
+
+HoennSeek_EventScript_ChainMortyStep4:
+	msgbox HoennSeek_Text_ChainMortyStep4, MSGBOX_DEFAULT
+	givedecoration DECOR_GENGAR_DOLL
+	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_ChainMortyNoRoom
+	setvar VAR_0x8004, HOENN_CHAIN_MORTY
+	special HoennChainStepDone
+	msgbox HoennSeek_Text_ChainMortyStep4After, MSGBOX_DEFAULT
+	setvar VAR_RESULT, TRUE
+	return
+
+HoennSeek_EventScript_ChainMortyNoRoom:
+	msgbox HoennSeek_Text_ChainMortyNoRoom, MSGBOX_DEFAULT
+	setvar VAR_RESULT, TRUE
+	return
+
+@ The BURNED TOWER 1F, at the edge of the big hole (12,19): step 2, then the rest of that weekend.
+HoennSeek_EventScript_ChainMortyTower::
+	lock
+	faceplayer
+	setvar VAR_0x8004, HOENN_CHAIN_MORTY
+	specialvar VAR_RESULT, HoennChainStepReady
+	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_ChainMortyTowerAfter
+	msgbox HoennSeek_Text_ChainMortyTower1, MSGBOX_DEFAULT
+	giveitem ITEM_SPELL_TAG
+	msgbox HoennSeek_Text_ChainMortyTower2, MSGBOX_DEFAULT
+	setvar VAR_0x8004, HOENN_CHAIN_MORTY
+	special HoennChainStepDone
+	release
+	end
+
+HoennSeek_EventScript_ChainMortyTowerAfter:
+	msgbox HoennSeek_Text_ChainMortyWaitDance, MSGBOX_DEFAULT
+	release
+	end
+
+@ The dance teacher's house (EcruteakCity_DanceTeacher_hoenn, 5,4, between the two
+@ students; its object is in buildings.json): step 3, then the rest of that weekend.
+HoennSeek_EventScript_ChainMortyDance::
+	lock
+	faceplayer
+	setvar VAR_0x8004, HOENN_CHAIN_MORTY
+	specialvar VAR_RESULT, HoennChainStepReady
+	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_ChainMortyDanceAfter
+	msgbox HoennSeek_Text_ChainMortyDance1, MSGBOX_DEFAULT
+	giveitem ITEM_REAPER_CLOTH
+	msgbox HoennSeek_Text_ChainMortyDance2, MSGBOX_DEFAULT
+	setvar VAR_0x8004, HOENN_CHAIN_MORTY
+	special HoennChainStepDone
+	release
+	end
+
+HoennSeek_EventScript_ChainMortyDanceAfter:
+	msgbox HoennSeek_Text_ChainMortyWaitTheater, MSGBOX_DEFAULT
+	release
+	end
+
+HoennSeek_EventScript_CallMortyChain::
+	setflag FLAG_HOENN_CALL_MORTY_CHAIN
+	setspeaker HoennSeek_Text_NameBrendan
+	pokenavcall HoennSeek_Text_CallMortyChain
+	goto HoennSeek_EventScript_CallEnd
+
+HoennSeek_Text_ChainMortyStep1:
+	.string "{PLAYER}... You came on the right day.\p"
+	.string "The KIMONO GIRLS danced something\n"
+	.string "new this morning. A story about\l"
+	.string "the BURNED TOWER.\p"
+	.string "A ghost that stayed behind when\n"
+	.string "the fire went out.\p"
+	.string "I watched it three times, and I\n"
+	.string "still can't read how it ends.\p"
+	.string "I want to stand where it happened.\n"
+	.string "Next weekend, at the BURNED TOWER.\l"
+	.string "Will you come?$"
+
+HoennSeek_Text_ChainMortyWaitTower:
+	.string "Next weekend, the BURNED TOWER.\n"
+	.string "Come quietly. It's listening.$"
+
+HoennSeek_Text_ChainMortyTower1:
+	.string "You came. Stand still a moment.\p"
+	.string "...Do you feel that? Cold, right\n"
+	.string "here, by the edge.\p"
+	.string "A GASTLY lived in this tower before\n"
+	.string "the fire. The monks fed it\l"
+	.string "every evening.\p"
+	.string "When the tower burned, the monks\n"
+	.string "left. The GASTLY didn't.\p"
+	.string "The dance ends with it still\n"
+	.string "waiting. That's why I couldn't\l"
+	.string "read it. There's nothing after.\p"
+	.string "Here. Ghosts like to have something\n"
+	.string "to hold on to.$"
+
+HoennSeek_Text_ChainMortyTower2:
+	.string "The KIMONO GIRLS' teacher lives\n"
+	.string "here in ECRUTEAK.\p"
+	.string "Next weekend I'm going to learn the\n"
+	.string "dance from her. All of it.\p"
+	.string "Come and watch me trip over\n"
+	.string "my own feet.$"
+
+HoennSeek_Text_ChainMortyWaitDance:
+	.string "Next weekend, the dance teacher's\n"
+	.string "house. Try not to laugh.$"
+
+HoennSeek_Text_ChainMortyDance1:
+	.string "Don't laugh. ...All right, you can\n"
+	.string "laugh a little.\p"
+	.string "I can see the future, and I still\n"
+	.string "can't see my own feet.\p"
+	.string "I asked her if a dance can get a\n"
+	.string "new ending. She said that's what\l"
+	.string "dances are for.\p"
+	.string "So now someone comes back to the\n"
+	.string "tower. Not the monks. A trainer,\l"
+	.string "who stops to listen.\p"
+	.string "You, I think.\p"
+	.string "She says GHOST POKéMON keep this\n"
+	.string "for the ones they wait for.$"
+
+HoennSeek_Text_ChainMortyDance2:
+	.string "Next weekend the KIMONO GIRLS dance\n"
+	.string "it at the THEATER. Come and see.\p"
+	.string "I'll be in the back row.\n"
+	.string "Not dancing.$"
+
+HoennSeek_Text_ChainMortyWaitTheater:
+	.string "Next weekend, the THEATER. The\n"
+	.string "back row is mine.$"
+
+HoennSeek_Text_ChainMortyStep4:
+	.string "{PLAYER}. They danced it.\p"
+	.string "At the end, the ghost hears someone\n"
+	.string "at the door, and it turns around.\l"
+	.string "That's how it ends now.\p"
+	.string "I went to the tower this morning.\n"
+	.string "It was warm by the edge.\p"
+	.string "Maybe it heard.\p"
+	.string "The teacher made this. She said you\n"
+	.string "were in the story, so it's yours.$"
+
+HoennSeek_Text_ChainMortyStep4After:
+	.string "It's in your PC. A GENGAR, smiling.\n"
+	.string "Mine never smiles like that.\p"
+	.string "Thank you for listening, {PLAYER}.\n"
+	.string "Most people only look.$"
+
+HoennSeek_Text_ChainMortyNoRoom:
+	.string "Your PC is full of decorations.\n"
+	.string "Make some room. I'll keep it for\l"
+	.string "you until then.$"
+
+HoennSeek_Text_CallMortyChain:
+	.string "{PLAYER}! It's BRENDAN.\p"
+	.string "Some KIMONO GIRLS are touring\n"
+	.string "KANTO. They danced a new story in\l"
+	.string "CELADON last night.\p"
+	.string "A ghost waiting in a burned tower,\n"
+	.string "and a trainer who comes back to\l"
+	.string "listen to it.\p"
+	.string "They said the trainer is real.\n"
+	.string "They said it's you!\p"
+	.string "MORTY from ECRUTEAK helped them\n"
+	.string "write it. ...Wait, are you smiling?\l"
+	.string "I can hear you smiling!$"
