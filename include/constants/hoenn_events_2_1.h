@@ -87,7 +87,9 @@
 // 2.1.3 capped Mom at one gift a day and berries once a week (HOENN_21_DAILY_SPARE + 0 and
 // HOENN_21_WEEKLY_SPARE + 0, free again). Since Dec 3 (Brock) she shops 15 times less often and
 // buys 15 at a time instead: this var counts battle savings toward her next berry run.
-#define VAR_HOENN_MOM_BERRY_SAVED      (HOENN_21_VARS_SHARED + 0x00)  // money saved from battles since her last berry run (capped at MOM_RANDOM_THRESHOLD)
+// (Was HOENN_21_VARS_SHARED + 0 in #234, which 2.3 P9's chain block also took; moved to a
+// lane A var that hoenn-2.2 doesn't use either: 2.2 has +0x10-0x17.)
+#define VAR_HOENN_MOM_BERRY_SAVED      (HOENN_21_LANE_A_VARS + 0x0B)  // money saved from battles since her last berry run (capped at MOM_RANDOM_THRESHOLD)
 #define HOENN_EV_NONE       0 // HoennEvTrainingState / HoennEvStatState
 #define HOENN_EV_SOME       1
 #define HOENN_EV_FULL       2
