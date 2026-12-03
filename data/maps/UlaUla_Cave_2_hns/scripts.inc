@@ -10,7 +10,7 @@ Alola_Ulaula_BattleMuk::
 	waitmoncry
 	setwildbattle SPECIES_MUK_ALOLA, 60
 	dowildbattle
-	setvar VAR_0x8004, FLAG_HOENN_RESPAWN_MUK_ALOLA @ Hoenn & Seek 2.3 P15: knocked out = back tomorrow
+	setvar VAR_0x8004, FLAG_HOENN_RESPAWN_MUK_ALOLA @ Hoenn & Seek 2.3 P16: knocked out = back tomorrow
 	special HoennRespawnBattleEnded
 	specialvar VAR_RESULT, GetBattleOutcome
 	compare VAR_RESULT, B_OUTCOME_CAUGHT

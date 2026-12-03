@@ -976,7 +976,7 @@ Lane B's `## 2.0 part NN` sections go below this line, at the end of the file.
 - [ ] LILYCOVE DEPT. STORE 5F's doll clerk sells only Hoenn dolls (8); GOLDENROD's Johto and CELADON's Kanto lists are unchanged. (Emulator-tested.)
 - [ ] ROUTE 111's SECRET POWER man: with TM43 he says one short line and walks off; the SLATEPORT TM salesman shows up after.
 
-## 2.3 P15 — unique Pokémon come back (Dec 3)
+## 2.3 P16 — unique Pokémon come back (Dec 3)
 - [ ] Knock out a one-time Pokémon, then wait past midnight (the daily reset; changing the weekday at a wall clock doesn't count): it's back the next day. Emulator-tested with TAPU KOKO (knocked out, gone, back the next day) and a roaming RAIKOU (knocked out, roaming again the next day at full health, same IVs and nature).
 - [ ] Catch it instead: it stays gone for good (emulator-tested with TAPU KOKO).
 - [ ] Run away: it's still there, as before.

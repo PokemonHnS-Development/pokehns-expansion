@@ -235,7 +235,7 @@ Route25_EventScript_Suicune::
 	seteventmon SPECIES_SUICUNE, 50
 	special BattleSetup_StartLegendaryBattle
 	waitstate
-	setvar VAR_0x8004, FLAG_HOENN_RESPAWN_SUICUNE @ Hoenn & Seek 2.3 P15: knocked out = back tomorrow
+	setvar VAR_0x8004, FLAG_HOENN_RESPAWN_SUICUNE @ Hoenn & Seek 2.3 P16: knocked out = back tomorrow
 	special HoennRespawnBattleEnded
 	specialvar VAR_RESULT, GetBattleOutcome
 	goto_if_eq VAR_RESULT, B_OUTCOME_RAN, Route25_EventScript_SuicuneRan

@@ -863,5 +863,5 @@ gSpecials::
 	def_special HoennFestivalOn
 	def_special HoennFestivalLanternGift
 	def_special HoennFestivalDanceFriendship
-	@ Hoenn & Seek 2.3 P15: unique Pokémon come back (hoenn_respawn.c)
+	@ Hoenn & Seek 2.3 P16: unique Pokémon come back (hoenn_respawn.c)
 	def_special HoennRespawnBattleEnded

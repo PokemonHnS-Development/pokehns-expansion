@@ -890,7 +890,7 @@
 #define HOENN_MEW_DAWN_BEGIN 4 // 4:00-7:59, the first hours of HnS's morning
 #define HOENN_MEW_DAWN_END   8
 #define HOENN_MEWTWO_LEVEL   80 // HnS's own level
-// ---- 2.3 P15: unique Pokémon come back (src/hoenn_respawn.c) ----------------
+// ---- 2.3 P16: unique Pokémon come back (src/hoenn_respawn.c) ----------------
 // No Pokédex softlock: a one-time encounter that is knocked out (or flees on
 // its own) comes back the next day; a caught one stays gone; running away
 // leaves it where it was, as before. Each encounter has one "respawn" flag: its

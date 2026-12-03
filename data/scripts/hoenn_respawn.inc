@@ -1,4 +1,4 @@
-@ Hoenn & Seek 2.3 P15: unique Pokémon come back (Brock, Dec 3).
+@ Hoenn & Seek 2.3 P16: unique Pokémon come back (Brock, Dec 3).
 @ src/hoenn_respawn.c explains the design. Each one-time encounter's battle
 @ script has two lines right after the battle:
 @     setvar VAR_0x8004, FLAG_HOENN_RESPAWN_<NAME>

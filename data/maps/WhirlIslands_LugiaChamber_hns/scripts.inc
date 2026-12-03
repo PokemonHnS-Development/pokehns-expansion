@@ -184,7 +184,7 @@ WhirlIslands_LugiaChamber_EventScript_Lugia::
 	waitstate
 	clearflag FLAG_SYS_CTRL_OBJ_DELETE
 	setvar VAR_LAST_TALKED, LOCALID_LUGIA
-	setvar VAR_0x8004, FLAG_HOENN_RESPAWN_LUGIA @ Hoenn & Seek 2.3 P15: knocked out = back tomorrow
+	setvar VAR_0x8004, FLAG_HOENN_RESPAWN_LUGIA @ Hoenn & Seek 2.3 P16: knocked out = back tomorrow
 	special HoennRespawnBattleEnded
 	specialvar VAR_RESULT, GetBattleOutcome
 	goto_if_eq VAR_RESULT, B_OUTCOME_RAN, WhirlIslands_LugiaChamber_EventScript_RanFromLugia
@@ -213,7 +213,7 @@ WhirlIslands_LugiaChamber_EventScript_LugiaPostgame::
 	waitstate
 	clearflag FLAG_SYS_CTRL_OBJ_DELETE
 	setvar VAR_LAST_TALKED, LOCALID_LUGIA
-	setvar VAR_0x8004, FLAG_HOENN_RESPAWN_LUGIA @ Hoenn & Seek 2.3 P15: knocked out = back tomorrow
+	setvar VAR_0x8004, FLAG_HOENN_RESPAWN_LUGIA @ Hoenn & Seek 2.3 P16: knocked out = back tomorrow
 	special HoennRespawnBattleEnded
 	specialvar VAR_RESULT, GetBattleOutcome
 	goto_if_eq VAR_RESULT, B_OUTCOME_RAN, WhirlIslands_LugiaChamber_EventScript_RanFromLugia

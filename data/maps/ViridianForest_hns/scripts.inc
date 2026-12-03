@@ -249,7 +249,7 @@ ViridianForest_EventScript_SpikyEaredPichu::
 	waitmoncry
 	setwildbattle SPECIES_PICHU_SPIKY_EARED, 35
 	dowildbattle
-	setvar VAR_0x8004, FLAG_HOENN_RESPAWN_PICHU @ Hoenn & Seek 2.3 P15: knocked out = back tomorrow
+	setvar VAR_0x8004, FLAG_HOENN_RESPAWN_PICHU @ Hoenn & Seek 2.3 P16: knocked out = back tomorrow
 	special HoennRespawnBattleEnded
 	specialvar VAR_RESULT, GetBattleOutcome
 	goto_if_eq VAR_RESULT, B_OUTCOME_RAN, ViridianForest_EventScript_SpikyEaredPichuRan

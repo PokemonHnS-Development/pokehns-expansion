@@ -79,7 +79,7 @@ void HoennSeek_ChainPoolLine(struct ScriptContext *ctx); // callnative
 // 2.1-30: RYAN and THE LIBRARIAN (src/hoenn_ryan.c)
 void HoennUpdateRyan(void);
 void HoennUpdateFestivals(void); // 2.3 P6: festival days (src/hoenn_festivals.c)
-// 2.3 P15: unique Pokémon come back the day after a knockout (src/hoenn_respawn.c)
+// 2.3 P16: unique Pokémon come back the day after a knockout (src/hoenn_respawn.c)
 void HoennRespawnBattleEnded(void);
 void HoennRespawnRoamerBattleEnded(u32 roamerIndex);
 void HoennRespawnNewDay(void);

@@ -304,7 +304,7 @@ Alola_Ulaula_BattleVsTapuBulu::
 	seteventmon SPECIES_TAPU_BULU, 60
 	special BattleSetup_StartLegendaryBattle
 	waitstate
-	setvar VAR_0x8004, FLAG_HOENN_RESPAWN_TAPU_BULU @ Hoenn & Seek 2.3 P15: knocked out = back tomorrow
+	setvar VAR_0x8004, FLAG_HOENN_RESPAWN_TAPU_BULU @ Hoenn & Seek 2.3 P16: knocked out = back tomorrow
 	special HoennRespawnBattleEnded
 	specialvar VAR_RESULT, GetBattleOutcome
 	compare VAR_RESULT, B_OUTCOME_CAUGHT

@@ -1,14 +1,14 @@
-// Hoenn & Seek 2.3 P15: unique Pokémon come back (Brock, Dec 3).
+// Hoenn & Seek 2.3 P16: unique Pokémon come back (Brock, Dec 3).
 //
 // No Pokédex softlock. HnS's one-time encounters (Sudowoodo, Snorlax, the
 // legendaries, the Alola statics...) hide for good after a knockout, and only
-// the next Hall of Fame brings most of them back. From 2.3 P15:
+// the next Hall of Fame brings most of them back. From 2.3 P16:
 //   caught       gone for good (as before)
 //   knocked out  back the next day (after midnight)
 //   it fled      back the next day (a Roar, Teleport or Whirlwind of its own)
 //   you ran      still there (as before)
 //
-// How: every encounter has a "respawn" flag (FLAG_HOENN_RESPAWN_*, 2.3 P15's
+// How: every encounter has a "respawn" flag (FLAG_HOENN_RESPAWN_*, 2.3 P16's
 // section of constants/hoenn_events.h). Its script calls
 //     setvar VAR_0x8004, FLAG_HOENN_RESPAWN_<NAME>
 //     special HoennRespawnBattleEnded
@@ -28,7 +28,7 @@
 //
 // The hack's own 2.0-2.2 events already come back on their own schedule (a
 // daily, nightly or weekly flag) and aren't in this table; hoenn-docs and the
-// 2.3 P15 PR list every encounter with its rule.
+// 2.3 P16 PR list every encounter with its rule.
 
 #include "global.h"
 #include "battle.h"
