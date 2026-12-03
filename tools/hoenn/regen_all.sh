@@ -60,6 +60,7 @@ GENERATORS=(
     gen_hoenn_radio          # radio segments (2.1-02)
     gen_hoenn_pangea         # Pangea vignettes + streamed maps' pools (2.2-07; after ow_sheets)
     gen_hoenn_credits        # Hoenn & Seek's credits pages (2.2-30)
+    gen_hoenn_mon_lines      # Pokémon voice lines (2.2-35; after everything that places Pokémon)
 )
 
 # What changed, by content: `git status` also lists the battle-art .pal files

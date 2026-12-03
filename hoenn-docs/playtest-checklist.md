@@ -913,6 +913,12 @@ Lane B's `## 2.0 part NN` sections go below this line, at the end of the file.
 - [ ] 2.2-37 extras: open the heart's gate and check the wallpaper news, then put PANGEA on a box (PC, HOENN set). In PANGEA, stand still near a legend (ARTICUNO, ZAPDOS, ENTEI, MEW...) and watch your follower turn to keep facing it as it moves. On a day the journal's TODAY page shows "A shiny in PANGEA", find the shiny in that biome (it's one of a kind on its spot) and check its colours and that nothing else on screen goes missing. "PANGEA by night" is on TODAY once you've been to THE EDGE.
 - [ ] 2.2-38 CELEBI's day and night: on THE HEART's island, talk to CELEBI by the spring and say YES. Check the screen turns to night (or day) after the white flash, the other groups come out (MEW's spot shows JIRACHI at night), and talking again brings the clock's time back. Save and Continue while flipped (it should stay flipped), then leave PANGEA and check Ilex and Johto show the real time.
 
+### 2.2 Pokémon voice lines (2.2-35, Dec 3)
+- [ ] Talk to a few Pokémon several times in a row (a gym leader's partner, a house pet, a town pet): each talk should give the next of its five lines, then start over. Say which lines sound wrong for the species or too samey.
+- [ ] In weather: LAKE OF RAGE's storm (TYROGUE, the pet by the north houses), rain in OLIVINE or CIANWOOD, ash on ROUTE 113, the ROUTE 111 sandstorm, snow at MT. SILVER. Every other talk should be about the weather. Claude checked TYROGUE's storm line in the emulator; the others only through the generator's placement check.
+- [ ] At night, any Pokémon whose species has no written lines (none should be left, but anything placed later) says a sleepy line every other talk. Checked in the emulator with a stand-in species.
+- [ ] Long lines (POLIWRATH's "looks you up and down", RELICANTH's snow line) scroll to a third row: check they read well on your screen.
+
 ### 2.2 sweep and pre-pass (2.2-31, 32)
 - [ ] Follow Brock's route in `2.2-prepass.md` (2.2-32b) on a real save. Claude's run covered the unlock with the real conditions, every join walked, the gate, the finale, the credits, the wake-up and both calls, not battles, menus or saving inside PANGEA.
 - [ ] The heart's gate with an unannounced AWARDS wallpaper (a chain or a friend win you haven't heard the news for): every new wallpaper is named, then PANGEA.
