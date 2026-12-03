@@ -878,3 +878,9 @@ Lane B's `## 2.0 part NN` sections go below this line, at the end of the file.
 - [ ] An older save (2.1.3) continues on this build with its boxes, dex and flags as they were (the save layout didn't change; not tried on a real save).
 - [ ] The Melemele island house has a GROWLITHE and a SPEAROW (checked in the emulator), and the Ula'ula house's NOIVERN, the Tapus and REGIELEKI/REGIDRAGO at Sinjoh still appear and battle (only the overworld sprites were checked).
 - [ ] The randomizer (challenge setting) never gives a Gen 5–9 Pokémon other than the kept ones; MAVIS's EVENT MOVE list has no V-CREATE.
+
+## 2.3 P2a — secret bases start in Goldenrod (Dec 3)
+- [ ] GOLDENROD: the CAMPER by the DEPT. STORE gives TM43 on a fresh save, then explains bases; with TM43 already (LAKE OF RAGE's ball) he only explains. Later talks: "found a spot yet?", then a line about his own base once you have one.
+- [ ] Make a base in ILEX FOREST or on ROUTE 45 with ETHAN or LYRA's number: they call about it; BRENDAN doesn't call about that base afterwards.
+- [ ] Move the base to HOENN later: BRENDAN's Hoenn base call rings then (not before).
+- [ ] ROUTE 111's SECRET POWER man: with TM43 he says one short line and walks off; the SLATEPORT TM salesman shows up after.

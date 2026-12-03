@@ -584,9 +584,6 @@ HoennSeek_Text_CallJohtoKantoBase::
 	.string "SECRET BASE way out here!\p"
 	.string "He said the name on it was\n"
 	.string "{PLAYER}. I knew it was you!\p"
-	.string "I thought SECRET POWER only worked\n"
-	.string "in HOENN. Turns out a hollow tree\l"
-	.string "or a cracked rock is all it needs.\p"
 	.string "MAY wants to visit. Hide the\n"
 	.string "DOLLS, or she'll take them home!$"
 

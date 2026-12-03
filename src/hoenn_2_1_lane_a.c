@@ -31,6 +31,7 @@
 #include "constants/battle.h"
 #include "constants/battle_string_ids.h"
 #include "constants/trainers.h"
+#include "constants/secret_bases.h"
 
 #if IS_HNS
 
@@ -226,6 +227,12 @@ u16 Hoenn21LaneADueCall(void)
     // (PROF. OAK knows her brother), once you've reached HOENN.
     if (NeighborHasPhone() && FlagGet(FLAG_VISITED_SLATEPORT_CITY) && !FlagGet(FLAG_HOENN_CALL_MAVIS))
         return HOENN_CALL_MAVIS;
+    // 2.3 P2a: ETHAN or LYRA came across your SECRET BASE in Johto or Kanto
+    // on their fieldwork. It stands in for Brendan's call about it
+    // (src/hoenn_phone.c waits for this one), which stays for Hoenn bases.
+    if (NeighborHasPhone() && HOENN_IS_JOHTO_KANTO_BASE(gSaveBlock1Ptr->secretBases[0].secretBaseId)
+     && !FlagGet(FLAG_HOENN_CALL_NEIGHBOR_BASE))
+        return HOENN_CALL_NEIGHBOR_BASE;
     return Hoenn21LaneBDueCall(); // lane B's 2.1 calls come next
 }
 

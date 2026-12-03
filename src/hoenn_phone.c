@@ -126,14 +126,16 @@ static u16 GetDueEventCall(void)
     }
     // 2.0 part 13a: your base is in Johto or Kanto. A hiker Brendan battled saw it.
     // Like the sites call, it stands in for Brendan's first-base call.
+    // Since 2.3 P2a ETHAN or LYRA bring this news when you have their number
+    // (HOENN_CALL_NEIGHBOR_BASE, src/hoenn_2_1_lane_a.c, which marks this one done).
     if (FlagGet(FLAG_HOENN_BM_PHONE) && HoennIsJohtoKantoBase(gSaveBlock1Ptr->secretBases[0].secretBaseId)
-     && !FlagGet(FLAG_HOENN_CALL_JK_BASE))
-    {
-        FlagSet(FLAG_HOENN_CALL_BASE);
-        return HOENN_CALL_JK_BASE;
-    }
+     && !FlagGet(FLAG_HOENN_CALL_JK_BASE)
+     && !FlagGet(FLAG_HOENN_NEIGHBOR_PHONE_ETHAN) && !FlagGet(FLAG_HOENN_NEIGHBOR_PHONE_LYRA))
+        return HOENN_CALL_JK_BASE; // since 2.3 P2a Brendan's Hoenn base call still comes later
     // Part 18: one of Birch's aides saw you duck into your new secret base.
-    if (FlagGet(FLAG_HOENN_BM_PHONE) && gSaveBlock1Ptr->secretBases[0].secretBaseId != 0 && !FlagGet(FLAG_HOENN_CALL_BASE))
+    // 2.3 P2a: only for a base outside Johto and Kanto (the call above, or ETHAN or LYRA's, covers those).
+    if (FlagGet(FLAG_HOENN_BM_PHONE) && gSaveBlock1Ptr->secretBases[0].secretBaseId != 0 && !FlagGet(FLAG_HOENN_CALL_BASE)
+     && !HoennIsJohtoKantoBase(gSaveBlock1Ptr->secretBases[0].secretBaseId))
         return HOENN_CALL_BASE;
     return HoennSpeciesDueCall(); // 2.0 parts 18+ (src/hoenn_species.c)
 }
