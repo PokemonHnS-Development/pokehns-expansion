@@ -1128,6 +1128,7 @@ gStdScripts_End::
 	.include "data/scripts/hoenn_post_emerald.inc" @ Hoenn & Seek 2.3 P10: post-Emerald Hoenn on display
 	.include "data/scripts/hoenn_festivals.inc" @ Hoenn & Seek 2.3 P6: festival days
 	.include "data/scripts/hoenn_chains_23.inc" @ Hoenn & Seek 2.3 P9: more weekend chains
+	.include "data/scripts/hoenn_bases_23.inc" @ Hoenn & Seek 2.3 P2a: secret bases start in GOLDENROD
 	.include "data/scripts/hall_of_fame.inc"
 	.include "data/scripts/hall_of_fame_frlg.inc"
 

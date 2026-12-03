@@ -26,11 +26,10 @@ LilycoveCity_DepartmentStore_5F_EventScript_ClerkFarLeft::
 	end
 
 	.align 2
+@ Hoenn & Seek 2.3 P2a (Brock, Dec 3): each region's store sells its own region's
+@ dolls, so the JOHTO and KANTO ones (PICHU, PIKACHU, MARILL, JIGGLYPUFF) are
+@ sold in GOLDENROD and CELADON instead (data/scripts/hoenn_bases.inc).
 LilycoveCity_DepartmentStore_5F_Pokemart_Dolls:
-	.2byte DECOR_PICHU_DOLL
-	.2byte DECOR_PIKACHU_DOLL
-	.2byte DECOR_MARILL_DOLL
-	.2byte DECOR_JIGGLYPUFF_DOLL
 	.2byte DECOR_DUSKULL_DOLL
 	.2byte DECOR_WYNAUT_DOLL
 	.2byte DECOR_BALTOY_DOLL

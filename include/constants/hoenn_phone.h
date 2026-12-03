@@ -93,6 +93,7 @@
 #define HOENN_CALL_DAN                112 // 2.1-31: Brendan heard DAN's radio show in PEWTER and that you listen at the museum
 #define HOENN_CALL_MEDIUMS            113 // ETHAN or LYRA: SERA in SAFFRON moves training between stats, and the leaders trained up (Nov 29)
 #define HOENN_CALL_MAVIS              114 // ETHAN or LYRA: MAVIS in FALLARBOR teaches egg and event moves (Nov 29)
+// 115 was 2.3 P2a's ETHAN or LYRA base call, replaced by their ILEX FOREST scene (hoenn_bases_23.inc)
 
 #define HOENN_CALL_21_LANE_B_FIRST 130
 #define HOENN_CALL_21_LANE_B_LAST  159

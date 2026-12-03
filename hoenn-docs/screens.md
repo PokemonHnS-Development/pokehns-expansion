@@ -62,7 +62,7 @@ Maps checked: 877. Over budget: 59 (all recorded in `data/hoenn/screen_baseline.
 | LilycoveCity_ContestLobby_hoenn | 14 ⚠ | 11 ⚠ | (9, 1) |
 | Route117 | 15 ⚠ | 6 | (41, 7) |
 | TrainerHill_Courtyard_hns | 15 ⚠ | 8 | (21, 21) |
-| EcruteakCity_hns | 13 | 10 ⚠ | (26, 45) |
+| EcruteakCity_hns | 13 | 10 ⚠ | (43, 38) |
 | LilycoveCity_ContestLobby_hns | 14 ⚠ | 10 ⚠ | (16, 2) |
 | Route19_hns | 14 ⚠ | 4 | (7, 11) |
 | RuinsOfAlph_Outside_hns | 14 ⚠ | 6 | (23, 23) |

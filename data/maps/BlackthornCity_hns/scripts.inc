@@ -20,6 +20,7 @@ BlackthornCity_OnFrame::
 	.2byte 0
 
 BlackthornCity_EventScript_CityEnter:: 
+	call HoennSeek_EventScript_NeighborTownArmBlackthorn @ Hoenn & Seek 2.3 P2a
 	setflag FLAG_VISITED_BLACKTHORN_CITY
 	callnative SetTimeBasedEncounters
 	end
