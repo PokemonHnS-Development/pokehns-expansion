@@ -262,6 +262,18 @@
 #define VAR_HOENN_CHAIN_BLUE_WEEKEND   (HOENN_21_LANE_B_VARS + 9)
 #define HOENN_CHAIN_BLUE  2
 #define HOENN_CHAIN_DONE  4 // every chain has four steps
+// 2.3 P9: more weekend chains. The 2.1 chain block is full, so 2.3's chains take a
+// block of the 2.1 shared flags (+0x10-0x1F, four per chain) and the 2.1 shared vars
+// (+0-7, two per chain): room for four chains. Not 2.1's spare blocks, which 2.2 owns.
+#define HOENN_23_CHAIN_FLAGS           (HOENN_21_FLAGS_SHARED + 0x10) // 16 flags: +0x10-0x1F
+#define HOENN_23_CHAIN_VARS            (HOENN_21_VARS_SHARED + 0)      // 8 vars: +0-7
+// Whitney (2.3 P9a): MOOMOO FARM → the BARN → the RADIO TOWER → MOOMOO FARM, a MILTANK DOLL.
+#define FLAG_HOENN_CHAIN_WHITNEY_BARN  (HOENN_23_CHAIN_FLAGS + 0) // hides Whitney in ROUTE 39's BARN
+#define FLAG_HOENN_CHAIN_WHITNEY_RADIO (HOENN_23_CHAIN_FLAGS + 1) // hides Whitney at the RADIO TOWER 1F
+#define FLAG_HOENN_CALL_WHITNEY_CHAIN  (HOENN_23_CHAIN_FLAGS + 3) // May's call once the doll is yours
+#define VAR_HOENN_CHAIN_WHITNEY        (HOENN_23_CHAIN_VARS + 0)
+#define VAR_HOENN_CHAIN_WHITNEY_WEEKEND (HOENN_23_CHAIN_VARS + 1)
+#define HOENN_CHAIN_WHITNEY 3
 // 2.1-30: RYAN at the BATTLE FRONTIER (src/hoenn_ryan.c; THE LIBRARIAN left in 2.1-36c).
 #define FLAG_HOENN_RYAN_MET          (HOENN_21_LANE_B_FLAGS + 0x55) // the first meeting is done
 #define FLAG_HOENN_CALL_RYAN         (HOENN_21_LANE_B_FLAGS + 0x56) // May's call: BRENDAN saw you meet him

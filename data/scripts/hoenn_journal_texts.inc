@@ -346,6 +346,21 @@ HoennSeek_Text_JournalLeaderWeekendsFoundText::
 HoennSeek_Text_JournalLeaderWeekendsWhen::
 	.string "SATURDAYS and SUNDAYS,\nonce beaten.$"
 
+HoennSeek_Text_JournalWhitneyWeekendsHint::
+	.string "WHITNEY on air?$"
+
+HoennSeek_Text_JournalWhitneyWeekendsTitle::
+	.string "WHITNEY on air$"
+
+HoennSeek_Text_JournalWhitneyWeekendsRumor::
+	.string "WHITNEY spends her weekends with\nthe MILTANK at MOOMOO FARM. BUENA\lwants her on the radio, but she's\lscared she'll cry live.$"
+
+HoennSeek_Text_JournalWhitneyWeekendsFoundText::
+	.string "WHITNEY on the radio: a practice\nrun in the barn, tears on air,\lfans who loved it, and a\lMILTANK DOLL.$"
+
+HoennSeek_Text_JournalWhitneyWeekendsWhen::
+	.string "All day.$"
+
 HoennSeek_Text_JournalBulbasaurGardenHint::
 	.string "A secret garden?$"
 

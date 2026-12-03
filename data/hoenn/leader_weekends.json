@@ -53,6 +53,7 @@
       "key": "WHITNEY", "slot": 2, "part": "2.1-18",
       "gym": "GoldenrodCity_Gym_hns", "trainer": "OBJ_EVENT_GFX_WHITNEY_HNS", "story_flag": "0",
       "beaten": "FLAG_DEFEATED_GOLDENROD_CITY_GYM", "guide": "GoldenrodCity_Gym_EventScript_Gym_Guy", "dojo": "FLAG_HIDE_DOJO_WHITNEY", "cameo": "FLAG_HIDE_DEPTSTORE_WHITNEY",
+      "chain": "HoennSeek_EventScript_ChainSpot_WHITNEY",
       "spot": {"map": "Route39_hns", "x": 14, "y": 18, "facing": "DOWN", "elevation": 3},
       "line": [
         "Oh! It's you! What're you doing at MOOMOO FARM?",
@@ -62,7 +63,17 @@
       "guide_line": [
         "WHITNEY's at MOOMOO FARM on ROUTE 39 this weekend. She helps out with the MILTANK.",
         "Come back on MONDAY if you want her here."
-      ]
+      ],
+      "guide_chain_lines": {
+        "FLAG_HOENN_CHAIN_WHITNEY_BARN": [
+          "WHITNEY's in the BARN at MOOMOO FARM this weekend, talking to the MILTANK.",
+          "She says she's practicing for the radio. She'll be back on MONDAY."
+        ],
+        "FLAG_HOENN_CHAIN_WHITNEY_RADIO": [
+          "WHITNEY was on the radio this weekend! She's still at the RADIO TOWER, signing autographs.",
+          "She'll be back on MONDAY. Probably with a cold from all the crying."
+        ]
+      }
     },
     {
       "key": "MORTY", "slot": 3, "part": "2.1-18",

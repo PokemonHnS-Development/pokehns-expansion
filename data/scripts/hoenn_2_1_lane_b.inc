@@ -14,6 +14,7 @@ HoennSeek_EventScript_PhoneEvent21LaneB::
 	case HOENN_CALL_MISTY_CHAIN, HoennSeek_EventScript_CallMistyChain @ 2.1-22
 	case HOENN_CALL_BLUE_CHAIN, HoennSeek_EventScript_CallBlueChain @ 2.1-23
 	case HOENN_CALL_RYAN, HoennSeek_EventScript_CallRyan @ 2.1-30
+	case HOENN_CALL_WHITNEY_CHAIN, HoennSeek_EventScript_CallWhitneyChain @ 2.3 P9a (hoenn_chains_23.inc)
 	releaseall @ no call matched: the end of the chain
 	end
 

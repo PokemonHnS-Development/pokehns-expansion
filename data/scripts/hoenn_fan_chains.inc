@@ -162,3 +162,57 @@ HoennSeek_Text_ChainPool_BLUE_15::
 
 HoennSeek_Text_ChainPool_BLUE_16::
 	.string "Sixteen BADGES. Mine's one of\nthem. Don't forget that.$"
+
+HoennSeek_Text_ChainPool_WHITNEY_0::
+	.string "MOOMOO FARM gives me a bottle of\nmilk every weekend. I give it to\lMILTANK. Is that weird? MILTANK\ldoesn't think so.$"
+
+HoennSeek_Text_ChainPool_WHITNEY_1::
+	.string "BUENA says I can come back on the\nshow anytime. Next time I'm\lbringing tissues. Just in case.$"
+
+HoennSeek_Text_ChainPool_WHITNEY_2::
+	.string "I still cry when I lose, you know.\nThen I get up and battle again.\lThat's the part people forget!$"
+
+HoennSeek_Text_ChainPool_WHITNEY_3::
+	.string "The farm's MILTANK and my MILTANK\nare best friends now.\pThey roll around together all day.\nIt's SO cute.$"
+
+HoennSeek_Text_ChainPool_WHITNEY_4::
+	.string "Your MILTANK! Look at those\ncheeks! Mine is going to be so\ljealous. Don't tell her I\lsaid that.$"
+
+HoennSeek_Text_ChainPool_WHITNEY_5::
+	.string "A CLEFAIRY! My first POKéMON was a\nCLEFAIRY. She's still the cutest.\lSorry, MILTANK.$"
+
+HoennSeek_Text_ChainPool_WHITNEY_6::
+	.string "A TAUROS? They're MILTANK's\ncousins, sort of. Loud cousins.\lKeep it away from the fence!$"
+
+HoennSeek_Text_ChainPool_WHITNEY_7::
+	.string "Your SNUBBULL looks grumpy, but I\nbet it's a big softie. Mine\lpretends to bite. It never does.$"
+
+HoennSeek_Text_ChainPool_WHITNEY_8::
+	.string "You have a BLISSEY? They say it\nshares its eggs with sad people.\lI'd like one of those eggs on my\lbad days.$"
+
+HoennSeek_Text_ChainPool_WHITNEY_9::
+	.string "A SNORLAX! How much does it eat?\nMILTANK eats a lot, but I bet\lSNORLAX wins.$"
+
+HoennSeek_Text_ChainPool_WHITNEY_10::
+	.string "You caught a MILTANK too? Every\nMILTANK is my friend. That makes\lus farm friends!$"
+
+HoennSeek_Text_ChainPool_WHITNEY_11::
+	.string "A KANGASKHAN! The baby rides in\nthe pouch. I wanted to do that\lwhen I was little. With my mom.$"
+
+HoennSeek_Text_ChainPool_WHITNEY_12::
+	.string "You beat NORMAN in PETALBURG? He's\nNORMAL types too! Well, NORMAN\lisn't normal. He's very serious.$"
+
+HoennSeek_Text_ChainPool_WHITNEY_13::
+	.string "MISTY called me after her water\nshow. She cried too! We're\lstarting a club. You can join.$"
+
+HoennSeek_Text_ChainPool_WHITNEY_14::
+	.string "BROCK sent the farm a book about\nMILTANK. A whole book!\lWith footnotes!$"
+
+HoennSeek_Text_ChainPool_WHITNEY_15::
+	.string "You beat RED? I bet he never cried\nonce. That's okay.\lEverybody's different!$"
+
+HoennSeek_Text_ChainPool_WHITNEY_16::
+	.string "Sixteen BADGES? I'd have cried at\nevery single one. Happy crying,\lI mean.$"
+
+HoennSeek_Text_ChainPool_WHITNEY_17::
+	.string "You beat the HOENN CHAMPION? BUENA\nwants you on the show now. You'll\ldo fine. Just don't cry. Or do!$"

@@ -878,3 +878,11 @@ Lane B's `## 2.0 part NN` sections go below this line, at the end of the file.
 - [ ] An older save (2.1.3) continues on this build with its boxes, dex and flags as they were (the save layout didn't change; not tried on a real save).
 - [ ] The Melemele island house has a GROWLITHE and a SPEAROW (checked in the emulator), and the Ula'ula house's NOIVERN, the Tapus and REGIELEKI/REGIDRAGO at Sinjoh still appear and battle (only the overworld sprites were checked).
 - [ ] The randomizer (challenge setting) never gives a Gen 5–9 Pokémon other than the kept ones; MAVIS's EVENT MOVE list has no V-CREATE.
+
+## 2.3 P9a — WHITNEY's weekend chain (Dec 3)
+- [ ] With WHITNEY beaten, on a SATURDAY or SUNDAY: Route 39's spot (the radio invite), the next weekend MOOMOO FARM's barn (her quiz; any answer works, 3 MOOMOO MILK), the next weekend RADIO TOWER 1F (SILK SCARF), then the spot again (MILTANK DOLL to the PC). Played through in the emulator, one weekend per step; do the lines sound like her?
+- [ ] While she's in the barn or the RADIO TOWER, her spot on Route 39 is empty and the GOLDENROD GYM GUIDE says where she is.
+- [ ] Her pool lines after the chain (MILTANK, CLEFAIRY, TAUROS or SNUBBULL following you; BLISSEY or SNORLAX in the party; the other chains, RED, WALLACE) come up in turn on later weekends.
+- [ ] MAY's call about the radio show rings once the chain is done and you have her number (not tested in the emulator).
+- [ ] The journal's Johto page has "WHITNEY on air" (heard after step 1, found after step 4), and it shows on TODAY on weekends. The Johto page now has 25 entries, so the JIRACHI DOLL needs this chain too.
+- [ ] The MILTANK DOLL sits on a desk or mat in a secret base.

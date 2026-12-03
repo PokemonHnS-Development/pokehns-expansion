@@ -127,6 +127,9 @@ u16 Hoenn21LaneBDueCall(void)
     // 2.1-30: May watched RYAN's broadcast (BRENDAN found it first).
     if (FlagGet(FLAG_HOENN_BM_PHONE) && FlagGet(FLAG_HOENN_RYAN_MET) && !FlagGet(FLAG_HOENN_CALL_RYAN))
         return HOENN_CALL_RYAN;
+    // 2.3 P9a: May heard WHITNEY's radio show (she listens to JOHTO's stations from Kanto).
+    if (FlagGet(FLAG_HOENN_BM_PHONE) && HoennChainCallDue(HOENN_CHAIN_WHITNEY, FLAG_HOENN_CALL_WHITNEY_CHAIN))
+        return HOENN_CALL_WHITNEY_CHAIN;
     return HOENN_CALL_NONE; // the end of the chain
 }
 

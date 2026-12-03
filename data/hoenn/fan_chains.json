@@ -90,6 +90,31 @@
         {"if": [{"defeated": "TRAINER_RED_HNS"}], "text": "You beat RED. I've never beaten him. Not once. ...Okay, not lately."},
         {"if": [{"badges_min": 16}], "text": "Sixteen BADGES. Mine's one of them. Don't forget that."}
       ]
+    },
+    {
+      "key": "WHITNEY", "id": "HOENN_CHAIN_WHITNEY", "leader": "WHITNEY", "part": "2.3 P9a",
+      "stage_var": "VAR_HOENN_CHAIN_WHITNEY", "weekend_var": "VAR_HOENN_CHAIN_WHITNEY_WEEKEND",
+      "steps": ["spot", "FLAG_HOENN_CHAIN_WHITNEY_BARN", "FLAG_HOENN_CHAIN_WHITNEY_RADIO", "spot"],
+      "pool": [
+        {"text": "MOOMOO FARM gives me a bottle of milk every weekend. I give it to MILTANK. Is that weird? MILTANK doesn't think so."},
+        {"text": "BUENA says I can come back on the show anytime. Next time I'm bringing tissues. Just in case."},
+        {"text": "I still cry when I lose, you know. Then I get up and battle again. That's the part people forget!"},
+        {"text": ["The farm's MILTANK and my MILTANK are best friends now.", "They roll around together all day. It's SO cute."]},
+        {"if": [{"follower": "MILTANK"}], "text": "Your MILTANK! Look at those cheeks! Mine is going to be so jealous. Don't tell her I said that."},
+        {"if": [{"follower": "CLEFAIRY"}], "text": "A CLEFAIRY! My first POKéMON was a CLEFAIRY. She's still the cutest. Sorry, MILTANK."},
+        {"if": [{"follower": "TAUROS"}], "text": "A TAUROS? They're MILTANK's cousins, sort of. Loud cousins. Keep it away from the fence!"},
+        {"if": [{"follower": "SNUBBULL"}], "text": "Your SNUBBULL looks grumpy, but I bet it's a big softie. Mine pretends to bite. It never does."},
+        {"if": [{"party": "BLISSEY"}], "text": "You have a BLISSEY? They say it shares its eggs with sad people. I'd like one of those eggs on my bad days."},
+        {"if": [{"party": "SNORLAX"}], "text": "A SNORLAX! How much does it eat? MILTANK eats a lot, but I bet SNORLAX wins."},
+        {"if": [{"caught": "MILTANK"}], "text": "You caught a MILTANK too? Every MILTANK is my friend. That makes us farm friends!"},
+        {"if": [{"caught": "KANGASKHAN"}], "text": "A KANGASKHAN! The baby rides in the pouch. I wanted to do that when I was little. With my mom."},
+        {"if": [{"flag": "FLAG_HOENN_STAMP_GYM_5"}], "text": "You beat NORMAN in PETALBURG? He's NORMAL types too! Well, NORMAN isn't normal. He's very serious."},
+        {"if": [{"var": "VAR_HOENN_CHAIN_MISTY", "min": 4}], "text": "MISTY called me after her water show. She cried too! We're starting a club. You can join."},
+        {"if": [{"var": "VAR_HOENN_CHAIN_BROCK", "min": 4}], "text": "BROCK sent the farm a book about MILTANK. A whole book! With footnotes!"},
+        {"if": [{"defeated": "TRAINER_RED_HNS"}], "text": "You beat RED? I bet he never cried once. That's okay. Everybody's different!"},
+        {"if": [{"badges_min": 16}], "text": "Sixteen BADGES? I'd have cried at every single one. Happy crying, I mean."},
+        {"if": [{"flag": "FLAG_HOENN_STAMP_WALLACE"}], "text": "You beat the HOENN CHAMPION? BUENA wants you on the show now. You'll do fine. Just don't cry. Or do!"}
+      ]
     }
   ]
 }

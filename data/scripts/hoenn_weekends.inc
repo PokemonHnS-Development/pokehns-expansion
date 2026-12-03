@@ -40,16 +40,34 @@ HoennSeek_EventScript_Weekend_WHITNEY::
 	lock
 	faceplayer
 	setflag FLAG_HOENN_MET_WEEKEND_LEADER @ 2.1-35: the journal's LEADER_WEEKENDS is found
+	call HoennSeek_EventScript_ChainSpot_WHITNEY
+	goto_if_eq VAR_RESULT, TRUE, HoennSeek_EventScript_Weekend_WHITNEY_Rematch
 	msgbox HoennSeek_Text_Weekend_WHITNEY, MSGBOX_DEFAULT
+HoennSeek_EventScript_Weekend_WHITNEY_Rematch:
 	goto_if_unset FLAG_HIDE_DOJO_WHITNEY, SaffronCity_FightingDojoVIP_EventScript_Whitney
 	closemessage
 	release
 	end
 
 HoennSeek_EventScript_WeekendGuide_WHITNEY::
-	goto_if_set FLAG_HOENN_WEEKEND_SPOT_WHITNEY, GoldenrodCity_Gym_EventScript_Gym_Guy
+	goto_if_unset FLAG_HOENN_WEEKEND_SPOT_WHITNEY, HoennSeek_EventScript_WeekendGuide_WHITNEY_Spot
+	goto_if_unset FLAG_HOENN_CHAIN_WHITNEY_BARN, HoennSeek_EventScript_WeekendGuide_WHITNEY_0
+	goto_if_unset FLAG_HOENN_CHAIN_WHITNEY_RADIO, HoennSeek_EventScript_WeekendGuide_WHITNEY_1
+	goto GoldenrodCity_Gym_EventScript_Gym_Guy
+
+HoennSeek_EventScript_WeekendGuide_WHITNEY_Spot:
 	setflag FLAG_HOENN_HEARD_LEADER_WEEKENDS @ 2.1-35: the journal heard it from a guide
 	msgbox HoennSeek_Text_WeekendGuide_WHITNEY, MSGBOX_NPC
+	end
+
+HoennSeek_EventScript_WeekendGuide_WHITNEY_0:
+	setflag FLAG_HOENN_HEARD_LEADER_WEEKENDS @ 2.1-35: the journal heard it from a guide
+	msgbox HoennSeek_Text_WeekendGuide_WHITNEY_0, MSGBOX_NPC
+	end
+
+HoennSeek_EventScript_WeekendGuide_WHITNEY_1:
+	setflag FLAG_HOENN_HEARD_LEADER_WEEKENDS @ 2.1-35: the journal heard it from a guide
+	msgbox HoennSeek_Text_WeekendGuide_WHITNEY_1, MSGBOX_NPC
 	end
 
 HoennSeek_EventScript_Weekend_MORTY::
@@ -447,6 +465,12 @@ HoennSeek_Text_Weekend_WHITNEY:
 
 HoennSeek_Text_WeekendGuide_WHITNEY:
 	.string "WHITNEY's at MOOMOO FARM on ROUTE\n39 this weekend. She helps out\lwith the MILTANK.\pCome back on MONDAY if you want\nher here.$"
+
+HoennSeek_Text_WeekendGuide_WHITNEY_0:
+	.string "WHITNEY's in the BARN at MOOMOO\nFARM this weekend, talking to\lthe MILTANK.\pShe says she's practicing for the\nradio. She'll be back on MONDAY.$"
+
+HoennSeek_Text_WeekendGuide_WHITNEY_1:
+	.string "WHITNEY was on the radio this\nweekend! She's still at the RADIO\lTOWER, signing autographs.\pShe'll be back on MONDAY. Probably\nwith a cold from all the crying.$"
 
 HoennSeek_Text_Weekend_MORTY:
 	.string "{PLAYER}… You found me.\pI watch the KIMONO GIRLS dance on\nweekends. Their steps tell old\lstories, if you know how to\lsee them.\pSome of those stories are about\nthe bird of rainbow colors. I'm\lstill learning to read them.$"
