@@ -101,8 +101,8 @@
     },
     {
       "type": "secret_base",
-      "x": 4,
-      "y": 3,
+      "x": 6,
+      "y": 5,
       "elevation": 0,
       "secret_base_id": "SECRET_BASE_HOENN_ROUTE7"
     }

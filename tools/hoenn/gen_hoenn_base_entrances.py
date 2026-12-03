@@ -30,16 +30,27 @@ different art in different hosts. secret_base.c looks entrances up by ID in one 
 that no closed ID of one host is an open ID of another (or of Emerald's own rows) and pads
 a host by one blank metatile when they would clash.
 
-Partners (2.3 P2c, Brock: a vine on each side of the trunk): Johto/Kanto trees have their
-trunk on the right edge of the entrance block, so the strand right of the trunk belongs on
-the block beside it. A tree host lists "partners", the metatiles that block can be, and
-its style an "open_right" art; each partner gets a third, open metatile with that art
-(same attributes as the partner). The partner's IDs never appear in the entrance table:
-secret_base.c's HoennBaseEntrancePartner swaps the block right of an entrance whenever the
-entrance opens or closes, using HOENN_SECRET_BASE_TREE_PARTNERS rows {entrance closed,
-entrance open, partner, partner open}.
+Standalone Hoenn trees (2.3 P2c, Brock: Johto/Kanto tree bases are Hoenn's own base
+tree, not one of the region's trees, standing on its own where a base is). A "hoenn_tree"
+host has no base metatile: its spots (base_spots.json johto_kanto_spots with this host as
+"entrance") are 2x2 trees whose x,y is the bottom-left block. The kind's "tiles" are
+Emerald General's tree (canopy 0x1E, trunk 0x26, open trunk 0x36; the right half is the
+same tiles mirrored, as in Emerald). Only the tree's own pixels are kept (Emerald's grass
+colours 12-15 become transparent) and drawn on the top layer, in the host primary's
+palette 0 (index for index Emerald's palette 2, but for "colour_map"), so the tree takes
+the region's greens. Each block keeps the bottom layer of the ground it is stamped on
+(read from the layout, or from base_spot_slots.json where a tree already stands), so one
+host gets a metatile per (position, ground) its spots need: canopy (normal layer type,
+no behavior), bottom-left closed/open (covered, MB_SECRET_BASE_SPOT_TREE_LEFT[_OPEN]: the
+entrance, in the entrance table) and bottom-right closed/open (covered, no behavior).
+The bottom-right block opens with the entrance: secret_base.c's HoennBaseEntrancePartner
+swaps the block right of an entrance using HOENN_SECRET_BASE_TREE_PARTNERS rows
+{entrance closed, entrance open, right closed, right open}, so a vine hangs on each side
+of the trunk. The four blocks of every spot go to data/hoenn/base_tree_blocks.json for
+gen_hoenn_base_spots.py.
 
-Writes include/constants/hoenn_base_entrances.h: METATILE_HOENN_BASE_<HOST>[_OPEN],
+Writes include/constants/hoenn_base_entrances.h: METATILE_HOENN_BASE_<HOST>[_OPEN] for the
+rock hosts, METATILE_HOENN_TREE_<HOST>_<n>[_OPEN|_RIGHT|_RIGHT_OPEN] for the trees,
 HOENN_SECRET_BASE_ENTRANCE_METATILES (rows appended to sSecretBaseEntranceMetatiles) and
 HOENN_SECRET_BASE_TREE_PARTNERS.
 data/hoenn/base_entrance_slots.json records what was added to each host (metatile count
@@ -60,6 +71,9 @@ MAX_SECONDARY = 1024 - NUM_PRIMARY
 EMERALD_ROWS = [(0x026, 0x036), (0x027, 0x037), (0x1A0, 0x1A1), (0x1A8, 0x1A9), (0x1B0, 0x1B1),
                 (0x208, 0x210), (0x271, 0x278)]  # sSecretBaseEntranceMetatiles before ours
 SLOTS = "data/hoenn/base_entrance_slots.json"
+TREE_BLOCKS = "data/hoenn/base_tree_blocks.json"
+SPOT_SLOTS = "data/hoenn/base_spot_slots.json"
+LAYER_NORMAL, LAYER_COVERED = 0x0000, 0x1000
 HEADER = "include/constants/hoenn_base_entrances.h"
 VINE, LIGHT_VINE = (72, 136, 56), (136, 192, 88)
 
@@ -195,6 +209,123 @@ class Host:
         open(P(f"{self.dir}/metatile_attributes.bin"), "wb").write(bytes(self.attr))
 
 
+def tree_cells(x, y):
+    """A tree spot's blocks: top-left, top-right, bottom-left (the entrance), bottom-right."""
+    return [(x, y - 1), (x + 1, y - 1), (x, y), (x + 1, y)]
+
+
+def recorded_blocks():
+    """{(layout bin, x, y): block} for every block a spot overwrote (gen_hoenn_base_spots.py
+    keeps them), so a tree already stamped there reads as the ground under it."""
+    out = {}
+    if os.path.exists(P(SPOT_SLOTS)):
+        for rec in load(SPOT_SLOTS)["spots"].values():
+            for x, y, orig in (rec["cells"] if "cells" in rec else [[rec["x"], rec["y"], rec["orig"]]]):
+                out[rec["bin"], x, y] = orig
+    return out
+
+
+def tree_tiles(kind, sets):
+    """The tree's 8x8 tiles from Emerald's tileset, grass made transparent: canopy, trunk,
+    trunk_open, each 4 tiles in quadrant order (left half; the right half mirrors them)."""
+    src = R.read_tiles(sets[kind["source"]]["tiles"])
+    cmap = {int(k): v for k, v in kind["colour_map"].items()}
+    fix = lambda p: 0 if p == 0 or p >= 12 else cmap.get(p, p)
+    return {part: [[[fix(p) for p in row] for row in src[t]] for t in kind["tiles"][part]]
+            for part in ("canopy", "trunk", "trunk_open")}
+
+
+class TreeBuilder:
+    """One hoenn_tree host: its tiles once, then a metatile per (position, ground)."""
+
+    def __init__(self, host, kind, sets, mb):
+        self.host, self.mb, self.ids = host, mb, {}
+        self.behavior = kind["behavior"]
+        self.art = tree_tiles(kind, sets)
+        self.tile_ids = {}
+        self.used = []
+
+    def draw_tiles(self):
+        free = self.host.free_tiles()
+        for part, tiles in self.art.items():
+            self.tile_ids[part] = []
+            for t in tiles:
+                n = free.pop(0)
+                self.used.append(n)
+                put_tile(self.host.sheet, n, t)
+                self.tile_ids[part].append(NUM_PRIMARY + n)
+
+    def top(self, part, right):
+        """Top-layer entries: palette 0, the right half mirrored."""
+        t = self.tile_ids[part]
+        if right:
+            return [t[1] | 0x400, t[0] | 0x400, t[3] | 0x400, t[2] | 0x400]
+        return list(t)
+
+    def ents(self, ground, part, right):
+        bottom = self.host.entries(ground)[:4]
+        assert all(e & 0x3FF == 0 for e in self.host.entries(ground)[4:]), \
+            f"{self.host.name}: ground 0x{ground:03X} has a top layer"
+        return bottom + self.top(part, right)
+
+    def plain(self, key, ents, attr):
+        """A metatile no table refers to (canopy, the right half): shared by key."""
+        if key not in self.ids:
+            self.ids[key] = self.host.append(ents, attr)
+        return self.ids[key]
+
+
+def ground_at(spot, x, y, recorded, layouts):
+    """The block under a tree spot's cell before any spot was stamped there."""
+    lay = layouts[load(f"data/maps/{spot['map']}/map.json")["layout"]]
+    if (lay["blockdata_filepath"], x, y) in recorded:
+        return recorded[lay["blockdata_filepath"], x, y] & 0x3FF
+    d = open(P(lay["blockdata_filepath"]), "rb").read()
+    return struct.unpack_from("<H", d, (y * lay["width"] + x) * 2)[0] & 0x3FF
+
+
+def build_tree_host(h, host, kind, sets, mb, spot_cfg, recorded, layouts,
+                    closed_ids, open_ids, defines, rows, partner_rows, tree_blocks, new_slots):
+    """A hoenn_tree host: the tree's tiles, then each spot's four blocks (see the header)."""
+    tb = TreeBuilder(host, kind, sets, mb)
+    tb.draw_tiles()
+    spots = [sp for sp in spot_cfg if sp["entrance"] == h["name"]]
+    assert spots, f"{h['name']}: a tree host with no spot"
+    entrances, partners = {}, set()
+    for sp in spots:
+        tl, tr, bl, br = [ground_at(sp, x, y, recorded, layouts) for x, y in tree_cells(sp["x"], sp["y"])]
+        ids = [tb.plain(("TL", tl), tb.ents(tl, "canopy", False), LAYER_NORMAL),
+               tb.plain(("TR", tr), tb.ents(tr, "canopy", True), LAYER_NORMAL)]
+        right = tb.plain(("BR", br), tb.ents(br, "trunk", True), LAYER_COVERED)
+        right_open = tb.plain(("BRo", br), tb.ents(br, "trunk_open", True), LAYER_COVERED)
+        if bl not in entrances:
+            # Entrance IDs are unique across hosts (see "Pad until" below).
+            while True:
+                c = NUM_PRIMARY + host.count()
+                if not any(i in open_ids or i in closed_ids for i in (c, c + 1)):
+                    break
+                host.append([0] * 8, 0)
+            c = host.append(tb.ents(bl, "trunk", False), LAYER_COVERED | mb[tb.behavior])
+            o = host.append(tb.ents(bl, "trunk_open", False), LAYER_COVERED | mb[tb.behavior + "_OPEN"])
+            closed_ids.add(c)
+            open_ids.add(o)
+            const = f"METATILE_HOENN_TREE_{h['name']}_{len(entrances)}"
+            entrances[bl] = (c, o, const)
+            defines.append(f"#define {const:40s} 0x{c:03X}  // {host.name}: Hoenn tree, entrance over 0x{bl:03X}")
+            defines.append(f"#define {const + '_OPEN':40s} 0x{o:03X}")
+            rows.append(f"    {{.closedMetatileId = {const}, .openMetatileId = {const}_OPEN}}, \\")
+        c, o, const = entrances[bl]
+        if (bl, br) not in partners:
+            partners.add((bl, br))
+            partner_rows.append(f"    {{{const}, {const}_OPEN, 0x{right:03X}, 0x{right_open:03X}}}, \\")
+        tree_blocks[sp["name"]] = ids + [c, right]
+        print(f"  {sp['name']}: {' '.join(f'0x{i:03X}' for i in ids + [c, right])} (grounds "
+              f"{' '.join(f'0x{g:03X}' for g in (tl, tr, bl, br))})")
+    host.save()
+    new_slots[host.name]["tiles"] = sorted(new_slots[host.name]["tiles"] + tb.used)
+    print(f"{host.name}: Hoenn tree, {len(spots)} spots, {host.count() - new_slots[host.name]['metatiles_before']} metatiles, tiles {sorted(tb.used)}")
+
+
 def main():
     cfg = load("data/hoenn/base_entrances.json")
     mb = behaviors()
@@ -204,6 +335,10 @@ def main():
     closed_ids = {c for c, _ in EMERALD_ROWS}
     open_ids = {o for _, o in EMERALD_ROWS}
 
+    spot_cfg = load("data/hoenn/base_spots.json")["johto_kanto_spots"]
+    recorded = recorded_blocks()
+    layouts = {l["id"]: l for l in load("data/layouts/layouts.json")["layouts"] if "id" in l}
+    tree_blocks = {}
     shared = {}  # tileset -> the Host holding its secondary as changed so far
     for h in cfg["hosts"]:
         host = Host(h, sets)
@@ -218,6 +353,10 @@ def main():
             before = host.count()
             new_slots[host.name] = {"metatiles_before": before, "tiles": []}
         shared[host.name] = host
+        if h["kind"] == "hoenn_tree":
+            build_tree_host(h, host, cfg["kinds"]["hoenn_tree"], sets, mb, spot_cfg, recorded, layouts,
+                            closed_ids, open_ids, defines, rows, partner_rows, tree_blocks, new_slots)
+            continue
         kind = cfg["kinds"][h["kind"]]
         style = kind["styles"][h.get("style", kind["style"])]
         base = int(h["base_metatile"], 0)
@@ -259,6 +398,13 @@ def main():
         new_slots[host.name]["tiles"] = sorted(new_slots[host.name]["tiles"] + used)
         print(f"{host.name}: {h['kind']} 0x{c:03X}/0x{o:03X}, tiles {sorted(used)}")
 
+    with open(P(TREE_BLOCKS), "w") as f:
+        f.write(json.dumps({"_comment": "Generated by tools/hoenn/gen_hoenn_base_entrances.py: each tree spot's "
+                                        "blocks (top-left, top-right, bottom-left = entrance, bottom-right), "
+                                        "closed. Read by gen_hoenn_base_spots.py.",
+                            "spots": {k: [f"0x{v:03X}" for v in vs] for k, vs in sorted(tree_blocks.items())}},
+                           indent=2))
+        f.write("\n")
     with open(P(SLOTS), "w") as f:
         json.dump(new_slots, f, indent=2)
         f.write("\n")

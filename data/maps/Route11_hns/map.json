@@ -247,15 +247,15 @@
     },
     {
       "type": "secret_base",
-      "x": 50,
-      "y": 5,
+      "x": 55,
+      "y": 8,
       "elevation": 0,
       "secret_base_id": "SECRET_BASE_HOENN_ROUTE11_EAST"
     },
     {
       "type": "secret_base",
       "x": 4,
-      "y": 23,
+      "y": 15,
       "elevation": 0,
       "secret_base_id": "SECRET_BASE_HOENN_ROUTE11_WEST"
     }

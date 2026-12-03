@@ -8,9 +8,23 @@
     "Bryan (part 17r): tree style A; rock style B, filled dark so it reads as a recess.",
     "2.3 P2b: one host per Johto route/cave tileset pair with room; a secondary can hold several.",
     "2.3 P2c: every host uses style H, Hoenn's own look (Brock, Dec 3); A–D are kept as mockups. Kanto hosts on Kanto_General (trees style C on 0x024, rock faces 0x079); Victory Road reuses CAVE_ROCK, Mt. Moon's outside is Johto_General + Cherrygrove.",
-    "Tree hosts list \"partners\": the metatiles the block right of a spot can be (the trunk's right half). Opening draws the style's open_right art over that block too, so a vine hangs on each side of the trunk (Brock, Dec 3)."
+    "2.3 P2c (Brock, Dec 3): trees are no longer drawn into a regional tree. Every tree host is kind hoenn_tree, a standalone Hoenn base tree stamped on open ground at the spot (base_spots.json: x,y is the tree's bottom-left block, the entrance). The old 'tree' kind and its styles A-H are kept as mockups only."
   ],
   "kinds": {
+    "hoenn_tree": {
+      "note": "Hoenn's base tree as a standalone 2x2 tree (2.3 P2c, Brock Dec 3): Emerald General's metatiles 0x1E/0x1F (canopy), 0x26/0x27 (trunk, closed) and 0x36/0x37 (trunk, open). Only its tree pixels are copied (palette 2's grass colours 12-15 are left out), drawn on the top layer over each spot's own ground, in the host primary's palette 0 (Emerald's colours 6 and 8 become HnS's 5 and 7), so it takes the region's greens.",
+      "source": "gTileset_General",
+      "tiles": {
+        "canopy": [12, 13, 28, 29],
+        "trunk": [44, 45, 60, 61],
+        "trunk_open": [46, 47, 62, 63]
+      },
+      "colour_map": {
+        "6": 5,
+        "8": 7
+      },
+      "behavior": "MB_SECRET_BASE_SPOT_TREE_LEFT"
+    },
     "tree": {
       "behavior": "MB_SECRET_BASE_SPOT_TREE_LEFT",
       "style": "H",
@@ -360,18 +374,14 @@
       "tileset": "ilex_forest_hns",
       "primary": "gTileset_Johto_South_Hns",
       "secondary": "gTileset_IlexForest_Hns",
-      "kind": "tree",
-      "base_metatile": "0x2A1",
-      "partners": ["0x2A2"]
+      "kind": "hoenn_tree"
     },
     {
       "name": "VIRIDIAN_TREE",
       "tileset": "viridian_forest_hns",
       "primary": "gTileset_Kanto_General_Hns",
       "secondary": "gTileset_ViridianForest_Hns",
-      "kind": "tree",
-      "base_metatile": "0x2A1",
-      "partners": ["0x2A2"]
+      "kind": "hoenn_tree"
     },
     {
       "name": "ROUTE45_ROCK",
@@ -394,10 +404,7 @@
       "tileset": "new_bark_town_hns",
       "primary": "gTileset_Johto_General_Hns",
       "secondary": "gTileset_NewBarkTown_Hns",
-      "kind": "tree",
-      "base_metatile": "0x024",
-      "partners": ["0x023", "0x025"],
-      "style": "H"
+      "kind": "hoenn_tree"
     },
     {
       "name": "NBT_ROCK",
@@ -412,10 +419,7 @@
       "tileset": "cherrygrove_city_hns",
       "primary": "gTileset_Johto_General_Hns",
       "secondary": "gTileset_CherrygroveCity_Hns",
-      "kind": "tree",
-      "base_metatile": "0x024",
-      "partners": ["0x023", "0x025"],
-      "style": "H"
+      "kind": "hoenn_tree"
     },
     {
       "name": "ROUTE46_ROCK",
@@ -430,10 +434,7 @@
       "tileset": "route38_farmland_hns",
       "primary": "gTileset_Johto_General_Hns",
       "secondary": "gTileset_Route38_Farmland_Hns",
-      "kind": "tree",
-      "base_metatile": "0x024",
-      "partners": ["0x023", "0x025"],
-      "style": "H"
+      "kind": "hoenn_tree"
     },
     {
       "name": "CIANWOOD_ROCK",
@@ -456,10 +457,7 @@
       "tileset": "cianwood_city_hns",
       "primary": "gTileset_Johto_NorthEast_Hns",
       "secondary": "gTileset_CianwoodCity_Hns",
-      "kind": "tree",
-      "base_metatile": "0x024",
-      "partners": ["0x023", "0x025"],
-      "style": "H"
+      "kind": "hoenn_tree"
     },
     {
       "name": "MAHOGANY_ROCK",
@@ -474,10 +472,7 @@
       "tileset": "mahogany_town_hns",
       "primary": "gTileset_Johto_NorthEast_Hns",
       "secondary": "gTileset_MahoganyTown_Hns",
-      "kind": "tree",
-      "base_metatile": "0x024",
-      "partners": ["0x023", "0x025"],
-      "style": "H"
+      "kind": "hoenn_tree"
     },
     {
       "name": "CAVE_ROCK",
@@ -500,30 +495,21 @@
       "tileset": "blackthorn_hns",
       "primary": "gTileset_Johto_General_Hns",
       "secondary": "gTileset_Blackthorn_Hns",
-      "kind": "tree",
-      "base_metatile": "0x024",
-      "partners": ["0x023", "0x025"],
-      "style": "H"
+      "kind": "hoenn_tree"
     },
     {
       "name": "PALLET_TREE",
       "tileset": "pallet_town_hns",
       "primary": "gTileset_Kanto_General_Hns",
       "secondary": "gTileset_PalletTown_Hns",
-      "kind": "tree",
-      "base_metatile": "0x024",
-      "partners": ["0x023", "0x025"],
-      "style": "H"
+      "kind": "hoenn_tree"
     },
     {
       "name": "VIRIDIAN_CITY_TREE",
       "tileset": "viridian_city_hns",
       "primary": "gTileset_Kanto_General_Hns",
       "secondary": "gTileset_ViridianCity_Hns",
-      "kind": "tree",
-      "base_metatile": "0x024",
-      "partners": ["0x023", "0x025"],
-      "style": "H"
+      "kind": "hoenn_tree"
     },
     {
       "name": "VIRIDIAN_CITY_ROCK",
@@ -546,20 +532,14 @@
       "tileset": "vermilion_hns",
       "primary": "gTileset_Kanto_General_Hns",
       "secondary": "gTileset_Vermilion_Hns",
-      "kind": "tree",
-      "base_metatile": "0x024",
-      "partners": ["0x023", "0x025"],
-      "style": "H"
+      "kind": "hoenn_tree"
     },
     {
       "name": "CELADON_TREE",
       "tileset": "celadon_city_hns",
       "primary": "gTileset_Kanto_General_Hns",
       "secondary": "gTileset_CeladonCity_Hns",
-      "kind": "tree",
-      "base_metatile": "0x024",
-      "partners": ["0x023", "0x025"],
-      "style": "H"
+      "kind": "hoenn_tree"
     },
     {
       "name": "CELADON_ROCK",
@@ -582,10 +562,7 @@
       "tileset": "fuchsia_hns",
       "primary": "gTileset_Kanto_General_Hns",
       "secondary": "gTileset_Fuchsia_Hns",
-      "kind": "tree",
-      "base_metatile": "0x024",
-      "partners": ["0x023", "0x025"],
-      "style": "H"
+      "kind": "hoenn_tree"
     },
     {
       "name": "MT_MOON_OUTSIDE_ROCK",
