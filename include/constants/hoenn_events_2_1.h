@@ -276,4 +276,24 @@
 // (HOENN_21_LANE_B_DAILY + 0) is free again since 2.1-36c (it was RYAN's run of the day).
 #define VAR_HOENN_RYAN_TURN          (HOENN_21_LANE_B_VARS + 10)    // rants said (they take turns)
 // (HOENN_21_LANE_B_VARS + 11..13) are free again since 2.1-36c (THE LIBRARIAN's phrase, entry and turn).
+// 2.3 P6: festival days (src/hoenn_festivals.c). Shared flags +0x0A-0x0F and +0x38-0x3B,
+// 2.1 lane B weekly +0/+1 (other 2.3 parts took shared +0x08/0x09, +0x10-0x37).
+#define FLAG_HOENN_FESTIVAL_HIDE_MARKET   (HOENN_21_FLAGS_SHARED + 0x0A) // set = GOLDENROD's market is packed away (every map load)
+#define FLAG_HOENN_FESTIVAL_HIDE_DANCE    (HOENN_21_FLAGS_SHARED + 0x0B) // set = no dance outside ECRUTEAK's theater
+#define FLAG_HOENN_FESTIVAL_HIDE_LANTERNS (HOENN_21_FLAGS_SHARED + 0x0C) // set = no lantern night on MT. PYRE
+#define FLAG_HOENN_FESTIVAL_HIDE_FISH     (HOENN_21_FLAGS_SHARED + 0x0D) // set = no fish market in SLATEPORT
+#define FLAG_HOENN_CALL_FESTIVALS         (HOENN_21_FLAGS_SHARED + 0x0E) // Brendan's call about the Hoenn festivals rang
+#define FLAG_HOENN_FESTIVAL_AWAY_DANCE    (HOENN_21_FLAGS_SHARED + 0x0F) // set = ECRUTEAK's lass and her EEVEE make room for the dance
+#define FLAG_HOENN_FESTIVAL_SEEN_MARKET   (HOENN_21_FLAGS_SHARED + 0x38) // talked to the merchant (journal found)
+#define FLAG_HOENN_FESTIVAL_SEEN_DANCE    (HOENN_21_FLAGS_SHARED + 0x39) // talked to the lead dancer
+#define FLAG_HOENN_FESTIVAL_SEEN_LANTERNS (HOENN_21_FLAGS_SHARED + 0x3A) // talked to the lantern keeper
+#define FLAG_HOENN_FESTIVAL_SEEN_FISH     (HOENN_21_FLAGS_SHARED + 0x3B) // talked to the fishmonger
+#define FLAG_HOENN_WEEKLY_FESTIVAL_DANCE  (HOENN_21_LANE_B_WEEKLY + 0)   // the dance warmed your lead Pokémon this week
+#define FLAG_HOENN_WEEKLY_FESTIVAL_LANTERN (HOENN_21_LANE_B_WEEKLY + 1)  // the keeper gave this week's lantern gift
+#define HOENN_FESTIVAL_MARKET   0 // VAR_0x8004 for the festival specials
+#define HOENN_FESTIVAL_DANCE    1
+#define HOENN_FESTIVAL_LANTERNS 2
+#define HOENN_FESTIVAL_FISH     3
+#define HOENN_FESTIVAL_COUNT    4
+
 #endif // GUARD_CONSTANTS_HOENN_EVENTS_2_1_H

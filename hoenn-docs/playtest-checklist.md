@@ -878,3 +878,12 @@ Lane B's `## 2.0 part NN` sections go below this line, at the end of the file.
 - [ ] An older save (2.1.3) continues on this build with its boxes, dex and flags as they were (the save layout didn't change; not tried on a real save).
 - [ ] The Melemele island house has a GROWLITHE and a SPEAROW (checked in the emulator), and the Ula'ula house's NOIVERN, the Tapus and REGIELEKI/REGIDRAGO at Sinjoh still appear and battle (only the overworld sprites were checked).
 - [ ] The randomizer (challenge setting) never gives a Gen 5–9 Pokémon other than the kept ones; MAVIS's EVENT MOVE list has no V-CREATE.
+
+## 2.3 P6 — Festival days (Dec 3)
+- [ ] GOLDENROD on a SATURDAY or SUNDAY by day: the merchant and a shopper stand right of the DEPT. STORE, the stall sells; after 6 PM they're gone (checked in the emulator).
+- [ ] ECRUTEAK on a FRIDAY from 6 PM: three KIMONO GIRLS dance outside the theater where the lass and her EEVEE usually stand; the lead's line raises your lead Pokémon's friendship once a week (checked); the lass and EEVEE are back on other days (checked).
+- [ ] MT. PYRE's summit on a MONDAY night (until dawn on TUESDAY): the keeper and two glowing lanterns; one gift a week, a different one each week (one week checked).
+- [ ] SLATEPORT on a TUESDAY, THURSDAY or SATURDAY between 6 and 10 AM: the fish market on the seafront by the harbor sells (checked); the harbor door stays clear.
+- [ ] Brendan's call about the Hoenn festivals rings once after you've been to SLATEPORT (not tested in the emulator).
+- [ ] PLACES AND PEOPLE reads out today's festivals and marks them heard in the journal; the four journal rows show on TODAY on their days (not tested in the emulator).
+- [ ] The Pokémon Center hint NPCs in GOLDENROD, ECRUTEAK, SLATEPORT and LILYCOVE mention their festival until you've been (not tested).

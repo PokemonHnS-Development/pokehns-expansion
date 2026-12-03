@@ -1340,6 +1340,18 @@ HoennSeek_Text_Hint_LineStoryRegiSea::
 HoennSeek_Text_Hint_LineStoryArceusWaits::
 	.string "ARCEUS is still up in its chamber,\nwatching. It won't come with\lanyone yet.\pThe UNOWN wrote about SINJOH, long\nago. Their words are somewhere\lunder the RUINS OF ALPH.$"
 
+HoennSeek_Text_Hint_LineStoryFestivalMarket::
+	.string "On weekends a travelling merchant\nsets up outside the DEPT. STORE.\lLenses, bells, snacks from\lKALOS... I always spend too much!$"
+
+HoennSeek_Text_Hint_LineStoryFestivalDance::
+	.string "On FRIDAY evenings the KIMONO\nGIRLS dance outside the theater.\lMy POKéMON love watching them.$"
+
+HoennSeek_Text_Hint_LineStoryFestivalLanterns::
+	.string "On MONDAY nights you can see\nlanterns glowing all over MT. PYRE\lfrom here. People climb up to\lremember their POKéMON.$"
+
+HoennSeek_Text_Hint_LineStoryFestivalFish::
+	.string "SLATEPORT's fish market opens at\ndawn on TUESDAYS, THURSDAYS and\lSATURDAYS. It's gone by ten!$"
+
 HoennSeek_Text_Hint_LineStorySquirtleSquad::
 	.string "Have you been down ROUTE 6? A gang\nof SQUIRTLE plays south of the\lpond, mornings and days.\pTheir leader wears sunglasses!\nWatch your step around\lthem, though.$"
 
