@@ -39,7 +39,7 @@ Maps checked: 877. Over budget: 59 (all recorded in `data/hoenn/screen_baseline.
 | SecretBase_YellowCave3 | 15 ⚠ | 15 ⚠ | (8, 1) |
 | SecretBase_YellowCave4 | 15 ⚠ | 15 ⚠ | (1, 1) |
 | ContestHall_hns | 15 ⚠ | 14 ⚠ | (2, 0) |
-| MtChimney | 18 ⚠ | 6 | (21, 16) |
+| MtChimney | 18 ⚠ | 6 | (20, 16) |
 | Route116 | 18 ⚠ | 5 | (28, 8) |
 | SaffronCity_FightingDojoVIP_hns | 16 ⚠ | 14 ⚠ | (31, 11) |
 | SecretBase_Tree3 | 14 ⚠ | 14 ⚠ | (1, 1) |

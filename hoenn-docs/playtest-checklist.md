@@ -878,3 +878,9 @@ Lane B's `## 2.0 part NN` sections go below this line, at the end of the file.
 - [ ] An older save (2.1.3) continues on this build with its boxes, dex and flags as they were (the save layout didn't change; not tried on a real save).
 - [ ] The Melemele island house has a GROWLITHE and a SPEAROW (checked in the emulator), and the Ula'ula house's NOIVERN, the Tapus and REGIELEKI/REGIDRAGO at Sinjoh still appear and battle (only the overworld sprites were checked).
 - [ ] The randomizer (challenge setting) never gives a Gen 5–9 Pokémon other than the kept ones; MAVIS's EVENT MOVE list has no V-CREATE.
+
+## 2.3 P10 — post-Emerald Hoenn on display (Dec 3)
+- [ ] TEAM AQUA's rescue crews: ROUTE 109's south islet, ROUTE 124's east island and ROUTE 132's island in the currents (reached by SURF). Each has a line; the ROUTE 132 one takes turns with a line about ARCHIE's quest (after you beat him) and KYOGRE (once caught).
+- [ ] TEAM MAGMA's camp on MT. CHIMNEY's summit: a scientist facing the crater, a grunt by the east wall, one of PROF. BIRCH's aides. The scientist takes turns with lines about MAXIE's quest and GROUDON.
+- [ ] SOOTOPOLIS rebuilding: a worker by the east shore (with lines about JUAN's BADGE and RAYQUAZA), a worker on the west side, a VIGOROTH mover carrying stone (cries when you talk to it).
+- [ ] Do the nine fit where they stand (none blocks a path or a door)? Do the lines read well? (All seen in the emulator.)
