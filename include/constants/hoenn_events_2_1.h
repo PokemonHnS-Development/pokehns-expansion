@@ -83,6 +83,9 @@
 #define FLAG_HOENN_TUTOR_EVENT         (HOENN_21_FLAGS_SHARED + 0x05) // MAVIS's screen is open on event moves (cleared on every way out)
 #define FLAG_HOENN_MET_MAVIS           (HOENN_21_FLAGS_SHARED + 0x06) // MAVIS's introduction was given
 #define FLAG_HOENN_CALL_MAVIS          (HOENN_21_FLAGS_SHARED + 0x07) // ETHAN or LYRA's call about MAVIS rang
+// 2.3 P2a: secret bases start in GOLDENROD (data/scripts/hoenn_bases_23.inc).
+#define FLAG_HOENN_CALL_NEIGHBOR_BASE  (HOENN_21_FLAGS_SHARED + 0x08) // ETHAN or LYRA's call about your Johto/Kanto base rang
+#define FLAG_HOENN_MET_BASE_CAMPER     (HOENN_21_FLAGS_SHARED + 0x09) // the GOLDENROD camper explained SECRET BASES
 
 // 2.1.3 (Bryan's notes, Dec 1): Mom buys at most one gift a day, and berries at most once a week.
 // Shared daily/weekly flags start at the spare blocks.

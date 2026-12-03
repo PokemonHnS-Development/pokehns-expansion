@@ -892,3 +892,8 @@ Lane B's `## 2.0 part NN` sections go below this line, at the end of the file.
 - [ ] Moving out of a tree base (Secret Power at another spot) closes the old tree on both sides of the trunk: no strand left hanging on the right. (Opening by Secret Power and on map load were checked in the emulator on Route 1.)
 - [ ] Walk out of a Route 1 base (TREE3): the exit is bottom-left, behind the bush (not reached in the emulator).
 - [ ] Moving your base between Johto and Kanto spots works, and Teleport's SECRET BASE choice follows it.
+## 2.3 P2a — secret bases start in Goldenrod (Dec 3)
+- [ ] GOLDENROD: the CAMPER by the DEPT. STORE gives TM43 on a fresh save, then explains bases; with TM43 already (LAKE OF RAGE's ball) he only explains. Later talks: "found a spot yet?", then a line about his own base once you have one.
+- [ ] Make a base in ILEX FOREST or on ROUTE 45 with ETHAN or LYRA's number: they call about it; BRENDAN doesn't call about that base afterwards.
+- [ ] Move the base to HOENN later: BRENDAN's Hoenn base call rings then (not before).
+- [ ] ROUTE 111's SECRET POWER man: with TM43 he says one short line and walks off; the SLATEPORT TM salesman shows up after.

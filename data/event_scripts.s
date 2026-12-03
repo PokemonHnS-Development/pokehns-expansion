@@ -1124,6 +1124,7 @@ gStdScripts_End::
 	.include "data/scripts/hoenn_wallpapers.inc" @ Hoenn & Seek 2.1-33 (lane A): box wallpapers' news
 	.include "data/scripts/hoenn_2_1_lane_b.inc" @ Hoenn & Seek 2.1, builder lane B
 	.include "data/scripts/hoenn_tweaks.inc" @ Hoenn & Seek 2.1.3: small changes from playtests
+	.include "data/scripts/hoenn_bases_23.inc" @ Hoenn & Seek 2.3 P2a: secret bases start in GOLDENROD
 	.include "data/scripts/hall_of_fame.inc"
 	.include "data/scripts/hall_of_fame_frlg.inc"
 
