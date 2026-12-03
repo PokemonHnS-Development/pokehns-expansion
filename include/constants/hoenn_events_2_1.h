@@ -84,10 +84,10 @@
 #define FLAG_HOENN_MET_MAVIS           (HOENN_21_FLAGS_SHARED + 0x06) // MAVIS's introduction was given
 #define FLAG_HOENN_CALL_MAVIS          (HOENN_21_FLAGS_SHARED + 0x07) // ETHAN or LYRA's call about MAVIS rang
 
-// 2.1.3 (Bryan's notes, Dec 1): Mom buys at most one gift a day, and berries at most once a week.
-// Shared daily/weekly flags start at the spare blocks.
-#define FLAG_HOENN_DAILY_MOM_GIFT      (HOENN_21_DAILY_SPARE + 0)     // Mom bought a gift today
-#define FLAG_HOENN_WEEKLY_MOM_BERRIES  (HOENN_21_WEEKLY_SPARE + 0)    // Mom bought berries this week
+// 2.1.3 capped Mom at one gift a day and berries once a week (HOENN_21_DAILY_SPARE + 0 and
+// HOENN_21_WEEKLY_SPARE + 0, free again). Since Dec 3 (Brock) she shops 15 times less often and
+// buys 15 at a time instead: this var counts battle savings toward her next berry run.
+#define VAR_HOENN_MOM_BERRY_SAVED      (HOENN_21_VARS_SHARED + 0x00)  // money saved from battles since her last berry run (capped at MOM_RANDOM_THRESHOLD)
 #define HOENN_EV_NONE       0 // HoennEvTrainingState / HoennEvStatState
 #define HOENN_EV_SOME       1
 #define HOENN_EV_FULL       2

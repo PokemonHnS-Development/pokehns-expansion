@@ -871,8 +871,14 @@ Lane B's `## 2.0 part NN` sections go below this line, at the end of the file.
 ## 2.1.3 — Bryan's notes (Dec 1)
 - [ ] **Azalea:** ETHAN or LYRA no longer walk up on arrival; they're out once KURT is back from the SLOWPOKE WELL, until you beat BUGSY.
 - [ ] **Berries:** a picked tree is full again after about 3 hours (SITRUS and LUM about 12). Does that feel right?
-- [ ] **Mom:** at most one gift call a day, and berries at most once a week. Her one-time gifts (SUPER POTION ... MASTER BALL, the dolls) still come, one a day at most.
+- [x] ~~**Mom:** at most one gift call a day, and berries at most once a week.~~ Replaced by 2.1.4 below.
 - [ ] **Bug-Catching Contest:** only on TUESDAY, THURSDAY and SATURDAY, once each day; other days the attendant says when to come back. (Tested in the emulator: MONDAY refused, TUESDAY entered, then "Today's Contest is over".)
+
+## 2.1.4 — Mom shops in bulk (Brock, Dec 3)
+- [ ] **How often she calls:** with MOM saving on, berry calls come about once per ₽34,500 she saves from battles (a quarter of prize money goes to her, so roughly ₽138,000 of prize money). Does that feel right late game, and early on?
+- [ ] **Her one-time gifts** come at 15× the savings: 15 SUPER POTIONS (13,500), 15 REPELS (60,000), 15 SILK SCARVES (105,000), her starter doll (150,000, one doll), 15 MOON STONES (225,000), 15 HYPER POTIONS (285,000), 15 LEFTOVERS (450,000), 15 CHOICE BANDS (600,000), the SNORLAX DOLL (750,000, one doll), 15 MASTER BALLS (999,999, her cap). Each lands in the PC (dolls in DECORATIONS). Tested in the emulator for SUPER POTION, the starter doll and MASTER BALL.
+- [ ] **Call text** names what she bought ("SUPER POTION ×15!", "PERSIM BERRY ×75!", "CHIKORITA DOLL"). Read in the emulator; check it reads well on hardware.
+- [ ] **An older save** with savings already above a new threshold: she buys the next gift on the next deposit, as before.
 
 ## 2.3 P5 — Gen 5–9 cut (Dec 2)
 - [ ] An older save (2.1.3) continues on this build with its boxes, dex and flags as they were (the save layout didn't change; not tried on a real save).
