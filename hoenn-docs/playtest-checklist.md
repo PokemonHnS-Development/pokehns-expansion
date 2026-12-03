@@ -975,3 +975,9 @@ Lane B's `## 2.0 part NN` sections go below this line, at the end of the file.
 - [ ] **BLACKTHORN:** after CLAIR's badge, before the Johto title, they walk up near the south exit about ROUTE 45 back to NEW BARK. (Emulator-tested from the north at (21,44).) Can you slip past them along the sides? They don't show in VIOLET, AZALEA, GOLDENROD or ECRUTEAK any more.
 - [ ] LILYCOVE DEPT. STORE 5F's doll clerk sells only Hoenn dolls (8); GOLDENROD's Johto and CELADON's Kanto lists are unchanged. (Emulator-tested.)
 - [ ] ROUTE 111's SECRET POWER man: with TM43 he says one short line and walks off; the SLATEPORT TM salesman shows up after.
+
+## 2.3 P15 — Randomizer GEN SCOPE: GEN 1-4 / GEN 1-3 (Dec 3)
+- [ ] New game, RANDOMIZER tab: GEN SCOPE shows GEN 1-4 and GEN 1-3, GEN 1-3 picked by default (checked in the emulator, with both descriptions).
+- [ ] A GEN 1-4 run gets Gen 4 Pokémon (TURTWIG, LUCARIO...) and cross-gen evolutions (SYLVEON, ANNIHILAPE) but never NOIBAT, a TAPU, REGIELEKI or REGIDRAGO, nor any cut Gen 5–9 species (the emulator read the pool: 641 species in GEN 1-4, 528 in GEN 1-3, none of those).
+- [ ] A save made before 2.3 with the old GEN 1-9 setting now plays as GEN 1-4 (same save bit; not tried on a real save).
+- [ ] The randomized starter choice (STARTER on) only offers in-scope starters.
