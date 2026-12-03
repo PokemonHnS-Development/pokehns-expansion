@@ -889,3 +889,7 @@ Lane B's `## 2.0 part NN` sections go below this line, at the end of the file.
 - [ ] SABRINA gives HM10 after SKILL SWAP when you win the MARSHBADGE (emulator-checked on a debug save), and on a save that beat her before 2.3 she gives it the next time you talk to her (checked), then only her usual line.
 - [ ] Teach HM10 to a TELEPORT learner (ABRA, KADABRA, RALTS...) from the bag; non-learners say NOT ABLE (checked with a KADABRA). Then use TELEPORT from the party menu: it goes to the last POKéMON CENTER, or asks about your SECRET BASE (2.1-34).
 - [ ] The bag shows "HM10 TELEPORT" (two digits) next to HM01–HM09, which still show one digit.
+## 2.3 P14 — TM93–TM99 (Dec 3)
+- [ ] Goldenrod Dept. Store 5F sells TM94 ZEN HEADBUTT and TM96 SEED BOMB, Celadon 3F TM95 IRON HEAD, TM97 KNOCK OFF and TM99 HEAT WAVE, Lilycove 4F (left clerk) TM93 EARTH POWER and TM98 SUPERPOWER (all seen in the emulator), ₽3000 each.
+- [ ] Buy one, teach it from the bag (checked: KNOCK OFF to MACHAMP; LAPRAS NOT ABLE), and the TM stays in the bag. Do the learners feel right for the other six (e.g. ZEN HEADBUTT to SNORLAX, SEED BOMB to the grass starters, HEAT WAVE to fliers)?
+- [ ] The TM pocket lists TM93–TM99 in order after TM92, with two-digit numbers, and the HMs still read HM01–HM09 after them.
