@@ -540,6 +540,17 @@
           "x": 10,
           "y": 3,
           "facing": "look"
+        },
+        {
+          "type": "npc",
+          "gfx": "OBJ_EVENT_GFX_MORTY_HNS",
+          "x": 5,
+          "y": 4,
+          "facing": "down",
+          "local_id": "LOCALID_HOENN_CHAIN_MORTY_DANCE",
+          "flag": "FLAG_HOENN_CHAIN_MORTY_DANCE",
+          "script": "HoennSeek_EventScript_ChainMortyDance",
+          "_comment": "2.3 P9b: MORTY's weekend chain, step 3 (hidden unless the chain puts him here)"
         }
       ]
     },

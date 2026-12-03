@@ -920,3 +920,35 @@ Lane B's `## 2.0 part NN` sections go below this line, at the end of the file.
 - [ ] SEEKER'S JOURNAL lines at 15 and 50 entries found.
 - [ ] No reaction text runs off its box (names up to 10 letters).
 
+## 2.3 P9a — WHITNEY's weekend chain (Dec 3)
+- [ ] With WHITNEY beaten, on a SATURDAY or SUNDAY: Route 39's spot (the radio invite), the next weekend MOOMOO FARM's barn (her quiz; any answer works, 3 MOOMOO MILK), the next weekend RADIO TOWER 1F (SILK SCARF), then the spot again (MILTANK DOLL to the PC). Played through in the emulator, one weekend per step; do the lines sound like her?
+- [ ] While she's in the barn or the RADIO TOWER, her spot on Route 39 is empty and the GOLDENROD GYM GUIDE says where she is.
+- [ ] Her pool lines after the chain (MILTANK, CLEFAIRY, TAUROS or SNUBBULL following you; BLISSEY or SNORLAX in the party; the other chains, RED, WALLACE) come up in turn on later weekends.
+- [ ] MAY's call about the radio show rings once the chain is done and you have her number (not tested in the emulator).
+- [ ] The journal's Johto page has "WHITNEY on air" (heard after step 1, found after step 4), and it shows on TODAY on weekends. The Johto page now has 25 entries, so the JIRACHI DOLL needs this chain too.
+- [ ] The MILTANK DOLL sits on a desk or mat in a secret base.
+
+## 2.3 P9b — MORTY's weekend chain (Dec 3)
+- [ ] With MORTY beaten, on a SATURDAY or SUNDAY: the DANCE THEATER spot (a new dance about the BURNED TOWER), the next weekend BURNED TOWER 1F (the GASTLY's story, SPELL TAG), the next weekend the dance teacher's house (his lesson, REAPER CLOTH), then the THEATER again (the new ending, GENGAR DOLL to the PC). Played through in the emulator, one weekend per step; do the lines sound like him?
+- [ ] While he's at the tower or the dance teacher's, his THEATER spot is empty and the ECRUTEAK GYM GUIDE says where he is.
+- [ ] His pool lines after the chain (GENGAR, HAUNTER, MISDREAVUS, MISMAGIUS or DUSKNOIR following you; SABLEYE or BANETTE in the party; HO-OH or SUICUNE caught; PHOEBE beaten; WHITNEY's chain, RED, 16 badges, WALLACE) come up in turn on later weekends.
+- [ ] BRENDAN's call about the dance rings once the chain is done and you have his number (not tested in the emulator).
+- [ ] The journal's Johto page has "MORTY's dance" (heard after step 1, found after step 4) and it shows on TODAY on weekends. The Johto page now has 26 entries, so the JIRACHI DOLL needs this chain too.
+- [ ] The GENGAR DOLL sits on a desk or mat in a secret base.
+
+## 2.3 P9c — SABRINA's weekend chain (Dec 3)
+- [ ] With SABRINA beaten, on a SATURDAY or SUNDAY: the SOUL HOUSE spot (a thought of hers from childhood, her first ABRA), the next weekend LAVENDER's RADIO TOWER 1F beside the director (the old tower's ledger, TWISTED SPOON), the next weekend SAFFRON's MAGNET TRAIN station lobby (she won't foresee it and sends a letter instead, ODD INCENSE), then the SOUL HOUSE again (the reply, ABRA DOLL to the PC). Played through in the emulator, one weekend per step; does it sound like her?
+- [ ] While she's at the RADIO TOWER or the station, her SOUL HOUSE spot is empty and the SAFFRON GYM's guide says where she is.
+- [ ] Her pool lines after the chain (ABRA, KADABRA, ALAKAZAM, ESPEON, MR. MIME or GARDEVOIR following you; MEWTWO in the party; DEOXYS caught; MORTY's chain, TATE and LIZA, RED, 16 badges, WALLACE) come up in turn on later weekends.
+- [ ] MAY's call about the letter rings once the chain is done and you have her number (not tested in the emulator).
+- [ ] The journal's Kanto page has "SABRINA's letter" (heard after step 1, found after step 4) and it shows on TODAY on weekends. The Kanto page has one more entry, so the MEW DOLL needs this chain too.
+- [ ] The ABRA DOLL sits on a desk or mat in a secret base.
+
+## 2.3 P9d — JUAN's weekend chain (Dec 3)
+- [ ] With JUAN beaten (8 HOENN badges), on a SATURDAY or SUNDAY: his CONTEST LOBBY spot (he wants to enter a CONTEST once, for WALLACE), the next weekend the LILYCOVE MUSEUM 2F (the CONTEST paintings, PRISM SCALE), the next weekend SOOTOPOLIS's GYM island, reached by SURF (a rehearsal with his LUVDISC, DRAGON SCALE), then the LOBBY again (WALLACE stood up; LUVDISC DOLL to the PC). Played through in the emulator, one weekend per step; does he sound like himself?
+- [ ] The MUSEUM 2F curator's first-visit scene plays before you can reach JUAN on a first visit (seen in the emulator); is that fine, or should JUAN wait downstairs?
+- [ ] While he's at the MUSEUM or on the island, his LOBBY spot is empty and the SOOTOPOLIS GYM guide says where he is.
+- [ ] His pool lines after the chain (MILOTIC, FEEBAS, LUVDISC, KINGDRA, LAPRAS or VAPOREON following you; KYOGRE or RAYQUAZA caught; MISTY's chain, RED, 16 badges, WALLACE) come up in turn on later weekends.
+- [ ] MAY's call about the CONTEST rings once the chain is done and you have her number (not tested in the emulator).
+- [ ] The journal's Hoenn page has "JUAN's CONTEST" (heard after step 1, found after step 4) and it shows on TODAY on weekends. The Hoenn page has one more entry, so the JIRACHI DOLL needs this chain too.
+- [ ] The LUVDISC DOLL sits on a desk or mat in a secret base.

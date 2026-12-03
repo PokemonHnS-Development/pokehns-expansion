@@ -40,32 +40,68 @@ HoennSeek_EventScript_Weekend_WHITNEY::
 	lock
 	faceplayer
 	setflag FLAG_HOENN_WEEKEND_MET_WHITNEY @ 2.3 P1: the journal's LEADER_WHITNEY row is found
+	call HoennSeek_EventScript_ChainSpot_WHITNEY
+	goto_if_eq VAR_RESULT, TRUE, HoennSeek_EventScript_Weekend_WHITNEY_Rematch
 	msgbox HoennSeek_Text_Weekend_WHITNEY, MSGBOX_DEFAULT
+HoennSeek_EventScript_Weekend_WHITNEY_Rematch:
 	goto_if_unset FLAG_HIDE_DOJO_WHITNEY, SaffronCity_FightingDojoVIP_EventScript_Whitney
 	closemessage
 	release
 	end
 
 HoennSeek_EventScript_WeekendGuide_WHITNEY::
-	goto_if_set FLAG_HOENN_WEEKEND_SPOT_WHITNEY, GoldenrodCity_Gym_EventScript_Gym_Guy
+	goto_if_unset FLAG_HOENN_WEEKEND_SPOT_WHITNEY, HoennSeek_EventScript_WeekendGuide_WHITNEY_Spot
+	goto_if_unset FLAG_HOENN_CHAIN_WHITNEY_BARN, HoennSeek_EventScript_WeekendGuide_WHITNEY_0
+	goto_if_unset FLAG_HOENN_CHAIN_WHITNEY_RADIO, HoennSeek_EventScript_WeekendGuide_WHITNEY_1
+	goto GoldenrodCity_Gym_EventScript_Gym_Guy
+
+HoennSeek_EventScript_WeekendGuide_WHITNEY_Spot:
 	setflag FLAG_HOENN_HEARD_LEADER_WHITNEY @ 2.3 P1: the journal heard it from a guide
 	msgbox HoennSeek_Text_WeekendGuide_WHITNEY, MSGBOX_NPC
+	end
+
+HoennSeek_EventScript_WeekendGuide_WHITNEY_0:
+	setflag FLAG_HOENN_HEARD_LEADER_WHITNEY @ 2.3 P1: the journal heard it from a guide
+	msgbox HoennSeek_Text_WeekendGuide_WHITNEY_0, MSGBOX_NPC
+	end
+
+HoennSeek_EventScript_WeekendGuide_WHITNEY_1:
+	setflag FLAG_HOENN_HEARD_LEADER_WHITNEY @ 2.3 P1: the journal heard it from a guide
+	msgbox HoennSeek_Text_WeekendGuide_WHITNEY_1, MSGBOX_NPC
 	end
 
 HoennSeek_EventScript_Weekend_MORTY::
 	lock
 	faceplayer
 	setflag FLAG_HOENN_WEEKEND_MET_MORTY @ 2.3 P1: the journal's LEADER_MORTY row is found
+	call HoennSeek_EventScript_ChainSpot_MORTY
+	goto_if_eq VAR_RESULT, TRUE, HoennSeek_EventScript_Weekend_MORTY_Rematch
 	msgbox HoennSeek_Text_Weekend_MORTY, MSGBOX_DEFAULT
+HoennSeek_EventScript_Weekend_MORTY_Rematch:
 	goto_if_unset FLAG_HIDE_DOJO_MORTY, SaffronCity_FightingDojoVIP_EventScript_Morty
 	closemessage
 	release
 	end
 
 HoennSeek_EventScript_WeekendGuide_MORTY::
-	goto_if_set FLAG_HOENN_WEEKEND_SPOT_MORTY, EcruteakCity_Gym_EventScript_GymGuy
+	goto_if_unset FLAG_HOENN_WEEKEND_SPOT_MORTY, HoennSeek_EventScript_WeekendGuide_MORTY_Spot
+	goto_if_unset FLAG_HOENN_CHAIN_MORTY_TOWER, HoennSeek_EventScript_WeekendGuide_MORTY_0
+	goto_if_unset FLAG_HOENN_CHAIN_MORTY_DANCE, HoennSeek_EventScript_WeekendGuide_MORTY_1
+	goto EcruteakCity_Gym_EventScript_GymGuy
+
+HoennSeek_EventScript_WeekendGuide_MORTY_Spot:
 	setflag FLAG_HOENN_HEARD_LEADER_MORTY @ 2.3 P1: the journal heard it from a guide
 	msgbox HoennSeek_Text_WeekendGuide_MORTY, MSGBOX_NPC
+	end
+
+HoennSeek_EventScript_WeekendGuide_MORTY_0:
+	setflag FLAG_HOENN_HEARD_LEADER_MORTY @ 2.3 P1: the journal heard it from a guide
+	msgbox HoennSeek_Text_WeekendGuide_MORTY_0, MSGBOX_NPC
+	end
+
+HoennSeek_EventScript_WeekendGuide_MORTY_1:
+	setflag FLAG_HOENN_HEARD_LEADER_MORTY @ 2.3 P1: the journal heard it from a guide
+	msgbox HoennSeek_Text_WeekendGuide_MORTY_1, MSGBOX_NPC
 	end
 
 HoennSeek_EventScript_Weekend_CHUCK::
@@ -240,16 +276,34 @@ HoennSeek_EventScript_Weekend_SABRINA::
 	lock
 	faceplayer
 	setflag FLAG_HOENN_WEEKEND_MET_SABRINA @ 2.3 P1: the journal's LEADER_SABRINA row is found
+	call HoennSeek_EventScript_ChainSpot_SABRINA
+	goto_if_eq VAR_RESULT, TRUE, HoennSeek_EventScript_Weekend_SABRINA_Rematch
 	msgbox HoennSeek_Text_Weekend_SABRINA, MSGBOX_DEFAULT
+HoennSeek_EventScript_Weekend_SABRINA_Rematch:
 	goto_if_unset FLAG_HIDE_DOJO_SABRINA, SaffronCity_FightingDojoVIP_EventScript_Sabrina
 	closemessage
 	release
 	end
 
 HoennSeek_EventScript_WeekendGuide_SABRINA::
-	goto_if_set FLAG_HOENN_WEEKEND_SPOT_SABRINA, SaffronCity_Gym_EventScript_GymGuy
+	goto_if_unset FLAG_HOENN_WEEKEND_SPOT_SABRINA, HoennSeek_EventScript_WeekendGuide_SABRINA_Spot
+	goto_if_unset FLAG_HOENN_CHAIN_SABRINA_RADIO, HoennSeek_EventScript_WeekendGuide_SABRINA_0
+	goto_if_unset FLAG_HOENN_CHAIN_SABRINA_STATION, HoennSeek_EventScript_WeekendGuide_SABRINA_1
+	goto SaffronCity_Gym_EventScript_GymGuy
+
+HoennSeek_EventScript_WeekendGuide_SABRINA_Spot:
 	setflag FLAG_HOENN_HEARD_LEADER_SABRINA @ 2.3 P1: the journal heard it from a guide
 	msgbox HoennSeek_Text_WeekendGuide_SABRINA, MSGBOX_NPC
+	end
+
+HoennSeek_EventScript_WeekendGuide_SABRINA_0:
+	setflag FLAG_HOENN_HEARD_LEADER_SABRINA @ 2.3 P1: the journal heard it from a guide
+	msgbox HoennSeek_Text_WeekendGuide_SABRINA_0, MSGBOX_NPC
+	end
+
+HoennSeek_EventScript_WeekendGuide_SABRINA_1:
+	setflag FLAG_HOENN_HEARD_LEADER_SABRINA @ 2.3 P1: the journal heard it from a guide
+	msgbox HoennSeek_Text_WeekendGuide_SABRINA_1, MSGBOX_NPC
 	end
 
 HoennSeek_EventScript_Weekend_BLAINE::
@@ -418,16 +472,34 @@ HoennSeek_EventScript_Weekend_JUAN::
 	lock
 	faceplayer
 	setflag FLAG_HOENN_WEEKEND_MET_JUAN @ 2.3 P1: the journal's LEADER_JUAN row is found
+	call HoennSeek_EventScript_ChainSpot_JUAN
+	goto_if_eq VAR_RESULT, TRUE, HoennSeek_EventScript_Weekend_JUAN_Rematch
 	msgbox HoennSeek_Text_Weekend_JUAN, MSGBOX_DEFAULT
+HoennSeek_EventScript_Weekend_JUAN_Rematch:
 	goto_if_set FLAG_HOENN_STAMP_WALLACE, HoennSeek_EventScript_RematchJuan
 	closemessage
 	release
 	end
 
 HoennSeek_EventScript_WeekendGuide_JUAN::
-	goto_if_set FLAG_HOENN_WEEKEND_SPOT_JUAN, SootopolisCity_Gym_1F_EventScript_GymGuide
+	goto_if_unset FLAG_HOENN_WEEKEND_SPOT_JUAN, HoennSeek_EventScript_WeekendGuide_JUAN_Spot
+	goto_if_unset FLAG_HOENN_CHAIN_JUAN_MUSEUM, HoennSeek_EventScript_WeekendGuide_JUAN_0
+	goto_if_unset FLAG_HOENN_CHAIN_JUAN_ISLAND, HoennSeek_EventScript_WeekendGuide_JUAN_1
+	goto SootopolisCity_Gym_1F_EventScript_GymGuide
+
+HoennSeek_EventScript_WeekendGuide_JUAN_Spot:
 	setflag FLAG_HOENN_HEARD_LEADER_JUAN @ 2.3 P1: the journal heard it from a guide
 	msgbox HoennSeek_Text_WeekendGuide_JUAN, MSGBOX_NPC
+	end
+
+HoennSeek_EventScript_WeekendGuide_JUAN_0:
+	setflag FLAG_HOENN_HEARD_LEADER_JUAN @ 2.3 P1: the journal heard it from a guide
+	msgbox HoennSeek_Text_WeekendGuide_JUAN_0, MSGBOX_NPC
+	end
+
+HoennSeek_EventScript_WeekendGuide_JUAN_1:
+	setflag FLAG_HOENN_HEARD_LEADER_JUAN @ 2.3 P1: the journal heard it from a guide
+	msgbox HoennSeek_Text_WeekendGuide_JUAN_1, MSGBOX_NPC
 	end
 
 HoennSeek_Text_Weekend_FALKNER:
@@ -448,11 +520,23 @@ HoennSeek_Text_Weekend_WHITNEY:
 HoennSeek_Text_WeekendGuide_WHITNEY:
 	.string "WHITNEY's at MOOMOO FARM on ROUTE\n39 this weekend. She helps out\lwith the MILTANK.\pCome back on MONDAY if you want\nher here.$"
 
+HoennSeek_Text_WeekendGuide_WHITNEY_0:
+	.string "WHITNEY's in the BARN at MOOMOO\nFARM this weekend, talking to\lthe MILTANK.\pShe says she's practicing for the\nradio. She'll be back on MONDAY.$"
+
+HoennSeek_Text_WeekendGuide_WHITNEY_1:
+	.string "WHITNEY was on the radio this\nweekend! She's still at the RADIO\lTOWER, signing autographs.\pShe'll be back on MONDAY. Probably\nwith a cold from all the crying.$"
+
 HoennSeek_Text_Weekend_MORTY:
 	.string "{PLAYER}… You found me.\pI watch the KIMONO GIRLS dance on\nweekends. Their steps tell old\lstories, if you know how to\lsee them.\pSome of those stories are about\nthe bird of rainbow colors. I'm\lstill learning to read them.$"
 
 HoennSeek_Text_WeekendGuide_MORTY:
 	.string "MORTY's not here. On weekends he\nwatches the KIMONO GIRLS at the\lDANCE THEATER.\pHe says he's studying. He's back\non MONDAY.$"
+
+HoennSeek_Text_WeekendGuide_MORTY_0:
+	.string "MORTY's at the BURNED TOWER this\nweekend. He says he's listening\lto it.\pDon't ask me what that means. He's\nback on MONDAY.$"
+
+HoennSeek_Text_WeekendGuide_MORTY_1:
+	.string "MORTY's at the dance teacher's\nhouse this weekend, learning the\lKIMONO GIRLS' steps.\pHe'll be back on MONDAY. Probably\nwith sore feet.$"
 
 HoennSeek_Text_Weekend_CHUCK:
 	.string "WAHAHAH! {PLAYER}! You came all the\nway into MT. MORTAR?\pEvery weekend I train by these\nwaterfalls! My wife says I need a\lday off. THIS is my day off!\pKIYO the KARATE KING trains deeper\nin. One day I'll beat him!$"
@@ -520,6 +604,12 @@ HoennSeek_Text_Weekend_SABRINA:
 HoennSeek_Text_WeekendGuide_SABRINA:
 	.string "SABRINA's not here. She told me\nyou'd ask. On weekends she goes to\lthe SOUL HOUSE in LAVENDER TOWN.\pShe'll be back on MONDAY. She knew\nthat before I did.$"
 
+HoennSeek_Text_WeekendGuide_SABRINA_0:
+	.string "SABRINA's at LAVENDER's RADIO\nTOWER this weekend. She says the\lbuilding remembers something.\pShe'll be back on MONDAY. She told\nme that, and the time, and what\lI'd have for lunch.$"
+
+HoennSeek_Text_WeekendGuide_SABRINA_1:
+	.string "SABRINA's at the MAGNET TRAIN\nstation this weekend, right here\lin SAFFRON. She's never\lbeen inside.\pShe'll be back on MONDAY. For once\nshe didn't say what time.$"
+
 HoennSeek_Text_Weekend_BLAINE:
 	.string "Hah! {PLAYER}! Here's a quiz: where\ndoes a fire GYM LEADER go on a\lweekend off?\pAnswer: right back home to\nCINNABAR! The volcano took my GYM,\lbut not my island.\pI sit here, drink my coffee, and\nthink up new riddles!$"
 
@@ -585,3 +675,9 @@ HoennSeek_Text_Weekend_JUAN:
 
 HoennSeek_Text_WeekendGuide_JUAN:
 	.string "JUAN is at the CONTEST HALL in\nLILYCOVE CITY this weekend. He\lnever misses a show.\pHe'll be back on MONDAY.$"
+
+HoennSeek_Text_WeekendGuide_JUAN_0:
+	.string "JUAN's at the LILYCOVE MUSEUM this\nweekend, looking at the\lCONTEST paintings.\pHe says he's studying. He'll be\nback on MONDAY.$"
+
+HoennSeek_Text_WeekendGuide_JUAN_1:
+	.string "JUAN's right outside, on the\nisland, rehearsing over the water.\lDon't tell him I told you.\pHe'll be back inside on MONDAY.$"

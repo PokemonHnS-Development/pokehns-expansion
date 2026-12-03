@@ -80,6 +80,7 @@ Maps checked: 877. Over budget: 59 (all recorded in `data/hoenn/screen_baseline.
 | NationalPark_Normal_hns | 12 | 9 | (32, 8) |
 | Route40_hns | 12 | 9 | (20, 16) |
 | BattleFrontier_OutsideWest_hns | 11 | 9 | (11, 11) |
+| BurnedTower_1F_hns | 11 | 9 | (10, 10) |
 | CeladonCity_hns | 11 | 9 | (16, 18) |
 | FuchsiaCity_SafariZoneEntrance_hns | 10 | 9 | (4, 4) |
 | SafariZoneGate_SafariZoneEntrance_hns | 10 | 9 | (8, 2) |
@@ -91,4 +92,3 @@ Maps checked: 877. Over budget: 59 (all recorded in `data/hoenn/screen_baseline.
 | Route15_hns | 9 | 9 | (38, 5) |
 | UnionRoom_hns | 9 | 9 | (2, 2) |
 | Route39_hns | 13 | 8 | (21, 24) |
-| MauvilleCity | 12 | 8 | (13, 7) |

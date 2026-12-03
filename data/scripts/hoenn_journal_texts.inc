@@ -481,6 +481,36 @@ HoennSeek_Text_JournalFestivalDanceFoundText::
 HoennSeek_Text_JournalFestivalDanceWhen::
 	.string "Outside the theater from 6 PM.$"
 
+HoennSeek_Text_JournalWhitneyWeekendsHint::
+	.string "WHITNEY on air?$"
+
+HoennSeek_Text_JournalWhitneyWeekendsTitle::
+	.string "WHITNEY on air$"
+
+HoennSeek_Text_JournalWhitneyWeekendsRumor::
+	.string "WHITNEY spends her weekends with\nthe MILTANK at MOOMOO FARM. BUENA\lwants her on the radio, but she's\lscared she'll cry live.$"
+
+HoennSeek_Text_JournalWhitneyWeekendsFoundText::
+	.string "WHITNEY on the radio: a practice\nrun in the barn, tears on air,\lfans who loved it, and a\lMILTANK DOLL.$"
+
+HoennSeek_Text_JournalWhitneyWeekendsWhen::
+	.string "All day.$"
+
+HoennSeek_Text_JournalMortyWeekendsHint::
+	.string "MORTY's new dance?$"
+
+HoennSeek_Text_JournalMortyWeekendsTitle::
+	.string "MORTY's dance$"
+
+HoennSeek_Text_JournalMortyWeekendsRumor::
+	.string "MORTY spends his weekends watching\nthe KIMONO GIRLS. They say he's\llearning a dance about the\lBURNED TOWER.$"
+
+HoennSeek_Text_JournalMortyWeekendsFoundText::
+	.string "MORTY's story danced: an evening\nat the BURNED TOWER, lessons with\lthe dance teacher, and a\lGENGAR DOLL.$"
+
+HoennSeek_Text_JournalMortyWeekendsWhen::
+	.string "All day.$"
+
 HoennSeek_Text_JournalBulbasaurGardenHint::
 	.string "A secret garden?$"
 
@@ -764,6 +794,21 @@ HoennSeek_Text_JournalBlueWeekendsFoundText::
 	.string "BLUE went home to PALLET TOWN:\nDAISY's stories, a talk in OAK's\llab, and a PIDGEOT DOLL.$"
 
 HoennSeek_Text_JournalBlueWeekendsWhen::
+	.string "All day.$"
+
+HoennSeek_Text_JournalSabrinaWeekendsHint::
+	.string "SABRINA's letter?$"
+
+HoennSeek_Text_JournalSabrinaWeekendsTitle::
+	.string "SABRINA's letter$"
+
+HoennSeek_Text_JournalSabrinaWeekendsRumor::
+	.string "SABRINA sits in LAVENDER's SOUL\nHOUSE every weekend. They say\lshe's looking for something she\llost as a girl, and won't let\lherself foresee it.$"
+
+HoennSeek_Text_JournalSabrinaWeekendsFoundText::
+	.string "SABRINA's first ABRA, found: an\nold ledger at the RADIO TOWER, a\lletter sent from SAFFRON's\lstation, a reply, and an\lABRA DOLL.$"
+
+HoennSeek_Text_JournalSabrinaWeekendsWhen::
 	.string "All day.$"
 
 HoennSeek_Text_JournalDanShowHint::
@@ -1455,4 +1500,19 @@ HoennSeek_Text_JournalLeaderJuanFoundText::
 
 HoennSeek_Text_JournalLeaderJuanWhen::
 	.string "SATURDAYS and SUNDAYS,\nonce beaten.$"
+
+HoennSeek_Text_JournalJuanWeekendsHint::
+	.string "JUAN's last show?$"
+
+HoennSeek_Text_JournalJuanWeekendsTitle::
+	.string "JUAN's CONTEST$"
+
+HoennSeek_Text_JournalJuanWeekendsRumor::
+	.string "JUAN watches the CONTESTS in\nLILYCOVE every weekend. They say\lhe wants to enter one himself,\lonce, before he retires.$"
+
+HoennSeek_Text_JournalJuanWeekendsFoundText::
+	.string "JUAN's last CONTEST: the MUSEUM's\npaintings, a rehearsal over\lSOOTOPOLIS's water, WALLACE in the\lfront row, and a LUVDISC DOLL.$"
+
+HoennSeek_Text_JournalJuanWeekendsWhen::
+	.string "All day.$"
 
