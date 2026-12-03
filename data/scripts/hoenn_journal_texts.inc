@@ -451,6 +451,36 @@ HoennSeek_Text_JournalLeaderClairFoundText::
 HoennSeek_Text_JournalLeaderClairWhen::
 	.string "SATURDAYS and SUNDAYS,\nonce beaten.$"
 
+HoennSeek_Text_JournalFestivalMarketHint::
+	.string "A weekend market?$"
+
+HoennSeek_Text_JournalFestivalMarketTitle::
+	.string "GOLDENROD's market$"
+
+HoennSeek_Text_JournalFestivalMarketRumor::
+	.string "On SATURDAYS and SUNDAYS a\ntravelling merchant sets up a\lstall outside GOLDENROD's DEPT.\lSTORE, from morning until 6 PM.$"
+
+HoennSeek_Text_JournalFestivalMarketFoundText::
+	.string "A merchant who sells what no shop\nin JOHTO does: lenses, bells, and\ltreats from far away.$"
+
+HoennSeek_Text_JournalFestivalMarketWhen::
+	.string "Outside the DEPT. STORE until\n6 PM.$"
+
+HoennSeek_Text_JournalFestivalDanceHint::
+	.string "A Friday dance?$"
+
+HoennSeek_Text_JournalFestivalDanceTitle::
+	.string "ECRUTEAK's dance$"
+
+HoennSeek_Text_JournalFestivalDanceRumor::
+	.string "On FRIDAY evenings the KIMONO\nGIRLS dance outside ECRUTEAK's\ltheater, from 6 PM until dawn.$"
+
+HoennSeek_Text_JournalFestivalDanceFoundText::
+	.string "The KIMONO GIRLS dancing in the\nstreet. Every POKéMON that watches\lgrows a little closer to\lits trainer.$"
+
+HoennSeek_Text_JournalFestivalDanceWhen::
+	.string "Outside the theater from 6 PM.$"
+
 HoennSeek_Text_JournalBulbasaurGardenHint::
 	.string "A secret garden?$"
 
@@ -1230,6 +1260,36 @@ HoennSeek_Text_JournalRyanRunsRumor::
 
 HoennSeek_Text_JournalRyanRunsFoundText::
 	.string "RYAN only speaks Mandarin. He\nalways asks if he can say one\lthing, then says a lot more:\llocking in, coffee, PIZZA,\lbikes, jokes...$"
+
+HoennSeek_Text_JournalFestivalLanternsHint::
+	.string "Lanterns at night?$"
+
+HoennSeek_Text_JournalFestivalLanternsTitle::
+	.string "PYRE's lanterns$"
+
+HoennSeek_Text_JournalFestivalLanternsRumor::
+	.string "On MONDAY nights, people climb to\nthe top of MT. PYRE and light\llanterns for the POKéMON\lresting there.$"
+
+HoennSeek_Text_JournalFestivalLanternsFoundText::
+	.string "Lanterns all over MT. PYRE's\nsummit. The keeper hands every\lclimber a little gift.$"
+
+HoennSeek_Text_JournalFestivalLanternsWhen::
+	.string "MT. PYRE's summit, 7 PM\nuntil dawn.$"
+
+HoennSeek_Text_JournalFestivalFishHint::
+	.string "Fish at dawn?$"
+
+HoennSeek_Text_JournalFestivalFishTitle::
+	.string "SLATEPORT's fish$"
+
+HoennSeek_Text_JournalFestivalFishRumor::
+	.string "SLATEPORT holds a fish market on\nthe seafront by the harbor,\lTUESDAY, THURSDAY and SATURDAY\lmornings until 10.$"
+
+HoennSeek_Text_JournalFestivalFishFoundText::
+	.string "A fish market fresh off the boats,\nwith things for water POKéMON you\lcan't buy in the MART.$"
+
+HoennSeek_Text_JournalFestivalFishWhen::
+	.string "By the harbor, 6 to 10 AM.$"
 
 HoennSeek_Text_JournalFriendBridgetteHint::
 	.string "An explorer?$"

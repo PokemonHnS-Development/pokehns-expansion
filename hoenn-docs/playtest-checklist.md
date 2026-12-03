@@ -904,3 +904,11 @@ Lane B's `## 2.0 part NN` sections go below this line, at the end of the file.
 - [ ] TEAM MAGMA's camp on MT. CHIMNEY's summit: a scientist facing the crater, a grunt by the east wall, one of PROF. BIRCH's aides. The scientist takes turns with lines about MAXIE's quest and GROUDON.
 - [ ] SOOTOPOLIS rebuilding: a worker by the east shore (with lines about JUAN's BADGE and RAYQUAZA), a worker on the west side, a VIGOROTH mover carrying stone (cries when you talk to it).
 - [ ] Do the nine fit where they stand (none blocks a path or a door)? Do the lines read well? (All seen in the emulator.)
+## 2.3 P6 — Festival days (Dec 3)
+- [ ] GOLDENROD on a SATURDAY or SUNDAY by day: the merchant and a shopper stand right of the DEPT. STORE, the stall sells; after 6 PM they're gone (checked in the emulator).
+- [ ] ECRUTEAK on a FRIDAY from 6 PM: three KIMONO GIRLS dance outside the theater where the lass and her EEVEE usually stand; the lead's line raises your lead Pokémon's friendship once a week (checked); the lass and EEVEE are back on other days (checked).
+- [ ] MT. PYRE's summit on a MONDAY night (until dawn on TUESDAY): the keeper and two glowing lanterns; one gift a week, a different one each week (one week checked).
+- [ ] SLATEPORT on a TUESDAY, THURSDAY or SATURDAY between 6 and 10 AM: the fish market on the seafront by the harbor sells (checked); the harbor door stays clear.
+- [ ] Brendan's call about the Hoenn festivals rings once after you've been to SLATEPORT (not tested in the emulator).
+- [ ] PLACES AND PEOPLE reads out today's festivals and marks them heard in the journal; the four journal rows show on TODAY on their days (not tested in the emulator).
+- [ ] The Pokémon Center hint NPCs in GOLDENROD, ECRUTEAK, SLATEPORT and LILYCOVE mention their festival until you've been (not tested).

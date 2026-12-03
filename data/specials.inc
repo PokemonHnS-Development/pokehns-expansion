@@ -857,3 +857,8 @@ gSpecials::
 	def_special HoennChainStepDone
 	def_special HoennRyanMet @ 2.1-30
 	@ (end of 2.1 lane B's specials)
+
+	@ Hoenn & Seek 2.3 P6: festival days (hoenn_festivals.c)
+	def_special HoennFestivalOn
+	def_special HoennFestivalLanternGift
+	def_special HoennFestivalDanceFriendship
