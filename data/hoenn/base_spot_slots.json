@@ -237,6 +237,162 @@
       "x": 7,
       "y": 26,
       "orig": 1689
+    },
+    "ROUTE1": {
+      "bin": "data/layouts/Route1_hns/map.bin",
+      "x": 22,
+      "y": 26,
+      "orig": 1060
+    },
+    "ROUTE2": {
+      "bin": "data/layouts/Route2_hns/map.bin",
+      "x": 12,
+      "y": 66,
+      "orig": 1060
+    },
+    "ROUTE6": {
+      "bin": "data/layouts/Route6_hns/map.bin",
+      "x": 58,
+      "y": 29,
+      "orig": 1060
+    },
+    "ROUTE7": {
+      "bin": "data/layouts/Route7_hns/map.bin",
+      "x": 4,
+      "y": 3,
+      "orig": 1060
+    },
+    "ROUTE11_EAST": {
+      "bin": "data/layouts/Route11_hns/map.bin",
+      "x": 50,
+      "y": 5,
+      "orig": 1060
+    },
+    "ROUTE11_WEST": {
+      "bin": "data/layouts/Route11_hns/map.bin",
+      "x": 4,
+      "y": 23,
+      "orig": 1060
+    },
+    "ROUTE15_EAST": {
+      "bin": "data/layouts/Route15_hns/map.bin",
+      "x": 89,
+      "y": 12,
+      "orig": 1060
+    },
+    "ROUTE15_WEST": {
+      "bin": "data/layouts/Route15_hns/map.bin",
+      "x": 43,
+      "y": 13,
+      "orig": 1060
+    },
+    "ROUTE22_EAST": {
+      "bin": "data/layouts/Route22_hns/map.bin",
+      "x": 45,
+      "y": 5,
+      "orig": 1145
+    },
+    "ROUTE22_WEST": {
+      "bin": "data/layouts/Route22_hns/map.bin",
+      "x": 26,
+      "y": 7,
+      "orig": 1145
+    },
+    "ROUTE3_WEST": {
+      "bin": "data/layouts/Route3_hns/map.bin",
+      "x": 34,
+      "y": 2,
+      "orig": 1145
+    },
+    "ROUTE3_EAST": {
+      "bin": "data/layouts/Route3_hns/map.bin",
+      "x": 78,
+      "y": 10,
+      "orig": 1145
+    },
+    "ROUTE4_EAST": {
+      "bin": "data/layouts/Route4_hns/map.bin",
+      "x": 84,
+      "y": 2,
+      "orig": 1145
+    },
+    "ROUTE4_WEST": {
+      "bin": "data/layouts/Route4_hns/map.bin",
+      "x": 5,
+      "y": 3,
+      "orig": 1145
+    },
+    "MT_MOON_OUTSIDE": {
+      "bin": "data/layouts/MtMoon_Outside_hns/map.bin",
+      "x": 10,
+      "y": 7,
+      "orig": 1145
+    },
+    "ROUTE8": {
+      "bin": "data/layouts/Route8_hns/map.bin",
+      "x": 59,
+      "y": 11,
+      "orig": 1145
+    },
+    "ROUTE9_EAST": {
+      "bin": "data/layouts/Route9_hns/map.bin",
+      "x": 60,
+      "y": 36,
+      "orig": 1145
+    },
+    "ROUTE9_WEST": {
+      "bin": "data/layouts/Route9_hns/map.bin",
+      "x": 10,
+      "y": 43,
+      "orig": 1145
+    },
+    "ROUTE9_MIDDLE": {
+      "bin": "data/layouts/Route9_hns/map.bin",
+      "x": 35,
+      "y": 41,
+      "orig": 1145
+    },
+    "ROUTE10_SOUTH": {
+      "bin": "data/layouts/Route10_hns/map.bin",
+      "x": 24,
+      "y": 81,
+      "orig": 1145
+    },
+    "ROUTE10_NORTH": {
+      "bin": "data/layouts/Route10_hns/map.bin",
+      "x": 4,
+      "y": 17,
+      "orig": 1145
+    },
+    "ROUTE16_WEST": {
+      "bin": "data/layouts/Route16_hns/map.bin",
+      "x": 11,
+      "y": 39,
+      "orig": 1145
+    },
+    "ROUTE16_EAST": {
+      "bin": "data/layouts/Route16_hns/map.bin",
+      "x": 55,
+      "y": 26,
+      "orig": 1145
+    },
+    "VICTORY_ROAD_1F": {
+      "bin": "data/layouts/VictoryRoadKanto_1F_hns/map.bin",
+      "x": 23,
+      "y": 9,
+      "orig": 1689
+    },
+    "VICTORY_ROAD_B1F": {
+      "bin": "data/layouts/VictoryRoadKanto_B1F_hns/map.bin",
+      "x": 38,
+      "y": 11,
+      "orig": 1689
+    },
+    "VICTORY_ROAD_B2F": {
+      "bin": "data/layouts/VictoryRoadKanto_B2F_hns/map.bin",
+      "x": 24,
+      "y": 17,
+      "orig": 1689
     }
   }
 }

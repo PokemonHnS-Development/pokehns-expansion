@@ -192,6 +192,27 @@
       "elevation": 0,
       "item": "ITEM_LIGHT_CLAY",
       "flag": "FLAG_HIDDEN_ITEM_ROUTE9_LIGHT_CLAY"
+    },
+    {
+      "type": "secret_base",
+      "x": 60,
+      "y": 36,
+      "elevation": 0,
+      "secret_base_id": "SECRET_BASE_HOENN_ROUTE9_EAST"
+    },
+    {
+      "type": "secret_base",
+      "x": 10,
+      "y": 43,
+      "elevation": 0,
+      "secret_base_id": "SECRET_BASE_HOENN_ROUTE9_WEST"
+    },
+    {
+      "type": "secret_base",
+      "x": 35,
+      "y": 41,
+      "elevation": 0,
+      "secret_base_id": "SECRET_BASE_HOENN_ROUTE9_MIDDLE"
     }
   ],
   "game_version": "hns",

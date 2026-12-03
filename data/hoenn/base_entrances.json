@@ -6,7 +6,8 @@
     "host or its primary). Spots that use them are in base_spots.json (johto_kanto_spots).",
     "Art: '.' keeps the base pixel; K/D/M = darkest/2nd/3rd darkest, H lightest, G/L vine greens.",
     "Bryan (part 17r): tree style A; rock style B, filled dark so it reads as a recess.",
-    "2.3 P2b: one host per Johto route/cave tileset pair with room; a secondary can hold several."
+    "2.3 P2b: one host per Johto route/cave tileset pair with room; a secondary can hold several.",
+    "2.3 P2c: Kanto hosts on Kanto_General (trees style C on 0x024, rock faces 0x079); Victory Road reuses CAVE_ROCK, Mt. Moon's outside is Johto_General + Cherrygrove."
   ],
   "kinds": {
     "tree": {
@@ -128,6 +129,45 @@
             "........DKKKKKKK",
             "........DKKKKKKK",
             "........DKKKKKKK"
+          ]
+        },
+        "D": {
+          "note": "2.3 P2c, Kanto's trees (the small trunk straddles the base metatile's right edge and the shadow round it is the palette's darkest colour, so style C's knot vanished): a knot in the trunk closed; a bark-rimmed hollow with vines open",
+          "closed": [
+            "................",
+            "................",
+            "................",
+            "................",
+            "................",
+            "................",
+            "................",
+            "................",
+            ".............MMM",
+            ".............DDM",
+            "............MDDM",
+            "............MMMM",
+            "................",
+            "................",
+            "................",
+            "................"
+          ],
+          "open": [
+            "................",
+            "................",
+            "................",
+            "................",
+            "...........MMMMM",
+            "..........MDDDDD",
+            ".........MDDLDDL",
+            ".........MDDGDDG",
+            ".........MDDLDDL",
+            ".........MDDGDDD",
+            ".........MDDDDDD",
+            ".........MDDDDDD",
+            "..........MDDDDD",
+            "...........MMMMM",
+            "................",
+            "................"
           ]
         }
       }
@@ -359,6 +399,91 @@
       "kind": "tree",
       "base_metatile": "0x024",
       "style": "C"
+    },
+    {
+      "name": "PALLET_TREE",
+      "tileset": "pallet_town_hns",
+      "primary": "gTileset_Kanto_General_Hns",
+      "secondary": "gTileset_PalletTown_Hns",
+      "kind": "tree",
+      "base_metatile": "0x024",
+      "style": "D"
+    },
+    {
+      "name": "VIRIDIAN_CITY_TREE",
+      "tileset": "viridian_city_hns",
+      "primary": "gTileset_Kanto_General_Hns",
+      "secondary": "gTileset_ViridianCity_Hns",
+      "kind": "tree",
+      "base_metatile": "0x024",
+      "style": "D"
+    },
+    {
+      "name": "VIRIDIAN_CITY_ROCK",
+      "tileset": "viridian_city_hns",
+      "primary": "gTileset_Kanto_General_Hns",
+      "secondary": "gTileset_ViridianCity_Hns",
+      "kind": "rock",
+      "base_metatile": "0x079"
+    },
+    {
+      "name": "PEWTER_ROCK",
+      "tileset": "pewter_city_hns",
+      "primary": "gTileset_Kanto_General_Hns",
+      "secondary": "gTileset_PewterCity_Hns",
+      "kind": "rock",
+      "base_metatile": "0x079"
+    },
+    {
+      "name": "VERMILION_TREE",
+      "tileset": "vermilion_hns",
+      "primary": "gTileset_Kanto_General_Hns",
+      "secondary": "gTileset_Vermilion_Hns",
+      "kind": "tree",
+      "base_metatile": "0x024",
+      "style": "D"
+    },
+    {
+      "name": "CELADON_TREE",
+      "tileset": "celadon_city_hns",
+      "primary": "gTileset_Kanto_General_Hns",
+      "secondary": "gTileset_CeladonCity_Hns",
+      "kind": "tree",
+      "base_metatile": "0x024",
+      "style": "D"
+    },
+    {
+      "name": "CELADON_ROCK",
+      "tileset": "celadon_city_hns",
+      "primary": "gTileset_Kanto_General_Hns",
+      "secondary": "gTileset_CeladonCity_Hns",
+      "kind": "rock",
+      "base_metatile": "0x079"
+    },
+    {
+      "name": "LAVENDER_ROCK",
+      "tileset": "lavender_town_hns",
+      "primary": "gTileset_Kanto_General_Hns",
+      "secondary": "gTileset_LavenderTown_Hns",
+      "kind": "rock",
+      "base_metatile": "0x079"
+    },
+    {
+      "name": "FUCHSIA_TREE",
+      "tileset": "fuchsia_hns",
+      "primary": "gTileset_Kanto_General_Hns",
+      "secondary": "gTileset_Fuchsia_Hns",
+      "kind": "tree",
+      "base_metatile": "0x024",
+      "style": "D"
+    },
+    {
+      "name": "MT_MOON_OUTSIDE_ROCK",
+      "tileset": "cherrygrove_city_hns",
+      "primary": "gTileset_Johto_General_Hns",
+      "secondary": "gTileset_CherrygroveCity_Hns",
+      "kind": "rock",
+      "base_metatile": "0x079"
     }
   ]
 }

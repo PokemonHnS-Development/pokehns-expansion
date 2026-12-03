@@ -174,6 +174,20 @@
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
       "script": "Route3_EventScript_Sign"
+    },
+    {
+      "type": "secret_base",
+      "x": 34,
+      "y": 2,
+      "elevation": 0,
+      "secret_base_id": "SECRET_BASE_HOENN_ROUTE3_WEST"
+    },
+    {
+      "type": "secret_base",
+      "x": 78,
+      "y": 10,
+      "elevation": 0,
+      "secret_base_id": "SECRET_BASE_HOENN_ROUTE3_EAST"
     }
   ],
   "game_version": "hns",

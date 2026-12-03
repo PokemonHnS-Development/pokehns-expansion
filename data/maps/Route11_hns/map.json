@@ -244,6 +244,20 @@
       "elevation": 0,
       "item": "ITEM_REVIVE",
       "flag": "FLAG_HIDDEN_ITEM_ROUTE11_REVIVE"
+    },
+    {
+      "type": "secret_base",
+      "x": 50,
+      "y": 5,
+      "elevation": 0,
+      "secret_base_id": "SECRET_BASE_HOENN_ROUTE11_EAST"
+    },
+    {
+      "type": "secret_base",
+      "x": 4,
+      "y": 23,
+      "elevation": 0,
+      "secret_base_id": "SECRET_BASE_HOENN_ROUTE11_WEST"
     }
   ],
   "game_version": "hns",
