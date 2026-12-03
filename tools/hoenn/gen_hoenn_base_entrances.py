@@ -30,8 +30,18 @@ different art in different hosts. secret_base.c looks entrances up by ID in one 
 that no closed ID of one host is an open ID of another (or of Emerald's own rows) and pads
 a host by one blank metatile when they would clash.
 
-Writes include/constants/hoenn_base_entrances.h: METATILE_HOENN_BASE_<HOST>[_OPEN] and
-HOENN_SECRET_BASE_ENTRANCE_METATILES (rows appended to sSecretBaseEntranceMetatiles).
+Partners (2.3 P2c, Brock: a vine on each side of the trunk): Johto/Kanto trees have their
+trunk on the right edge of the entrance block, so the strand right of the trunk belongs on
+the block beside it. A tree host lists "partners", the metatiles that block can be, and
+its style an "open_right" art; each partner gets a third, open metatile with that art
+(same attributes as the partner). The partner's IDs never appear in the entrance table:
+secret_base.c's HoennBaseEntrancePartner swaps the block right of an entrance whenever the
+entrance opens or closes, using HOENN_SECRET_BASE_TREE_PARTNERS rows {entrance closed,
+entrance open, partner, partner open}.
+
+Writes include/constants/hoenn_base_entrances.h: METATILE_HOENN_BASE_<HOST>[_OPEN],
+HOENN_SECRET_BASE_ENTRANCE_METATILES (rows appended to sSecretBaseEntranceMetatiles) and
+HOENN_SECRET_BASE_TREE_PARTNERS.
 data/hoenn/base_entrance_slots.json records what was added to each host (metatile count
 before, tiles used), so a re-run first takes it back out: re-runs give the same result.
 Run tools/hoenn/gen_hoenn_base_spots.py afterwards (spots use these metatiles).
@@ -127,6 +137,11 @@ class Host:
         return list(self.prim_mt[mid * 8:mid * 8 + 8]) if mid < NUM_PRIMARY else \
                list(self.mt[(mid - NUM_PRIMARY) * 8:(mid - NUM_PRIMARY) * 8 + 8])
 
+    def attr_of(self, mid):
+        a = self.prim_attr if mid < NUM_PRIMARY else self.attr
+        i = mid if mid < NUM_PRIMARY else mid - NUM_PRIMARY
+        return struct.unpack_from("<H", a, i * 2)[0]
+
     def layer_attr(self, mid):
         a = self.prim_attr if mid < NUM_PRIMARY else self.attr
         i = mid if mid < NUM_PRIMARY else mid - NUM_PRIMARY
@@ -185,7 +200,7 @@ def main():
     mb = behaviors()
     sets = R.tileset_sources()
     slots = load(SLOTS) if os.path.exists(P(SLOTS)) else {}
-    new_slots, rows, defines = {}, [], []
+    new_slots, rows, defines, partner_rows = {}, [], [], []
     closed_ids = {c for c, _ in EMERALD_ROWS}
     open_ids = {o for _, o in EMERALD_ROWS}
 
@@ -210,23 +225,37 @@ def main():
         free, used = host.free_tiles(), []
         closed_ents = host.paint(base, style["closed"], free, used)
         open_ents = host.paint(base, style["open"], free, used)
+        partners = [int(m, 0) for m in h.get("partners", [])]
+        partner_ents = [host.paint(m, style["open_right"], free, used) for m in partners]
 
         # Pad until this host's pair clashes with no other row (see the header comment).
+        # A partner's open ID is kept out of the table's IDs too, so a player facing it
+        # can never open or close it as if it were an entrance.
         while True:
             c, o = NUM_PRIMARY + host.count(), NUM_PRIMARY + host.count() + 1
-            if c not in open_ids and o not in closed_ids and c not in closed_ids and o not in open_ids:
+            ids = range(c, c + 2 + len(partners))
+            if not any(i in open_ids or i in closed_ids for i in ids):
                 break
             host.append([0] * 8, 0)
         c = host.append(closed_ents, layer | mb[kind["behavior"]])
         o = host.append(open_ents, layer | mb[kind["behavior"] + "_OPEN"])
         closed_ids.add(c)
         open_ids.add(o)
+        partner_ids = []
+        for m, ents in zip(partners, partner_ents):
+            po = host.append(ents, host.attr_of(m))
+            closed_ids.add(po)
+            partner_ids.append((m, po))
         host.save()
 
         const = f"METATILE_HOENN_BASE_{h['name']}"
         defines.append(f"#define {const:40s} 0x{c:03X}  // {host.name}: {h['kind']} over 0x{base:03X}")
         defines.append(f"#define {const + '_OPEN':40s} 0x{o:03X}")
         rows.append(f"    {{.closedMetatileId = {const}, .openMetatileId = {const}_OPEN}}, \\")
+        for n, (m, po) in enumerate(partner_ids):
+            pc = f"{const}_PARTNER{n}_OPEN"
+            defines.append(f"#define {pc:40s} 0x{po:03X}  // 0x{m:03X}, right of the trunk, opened")
+            partner_rows.append(f"    {{{const}, {const}_OPEN, 0x{m:03X}, {pc}}}, \\")
         new_slots[host.name]["tiles"] = sorted(new_slots[host.name]["tiles"] + used)
         print(f"{host.name}: {h['kind']} 0x{c:03X}/0x{o:03X}, tiles {sorted(used)}")
 
@@ -240,7 +269,10 @@ def main():
         f.write("#ifndef GUARD_CONSTANTS_HOENN_BASE_ENTRANCES_H\n#define GUARD_CONSTANTS_HOENN_BASE_ENTRANCES_H\n\n")
         f.write("\n".join(defines) + "\n\n")
         f.write("// Rows appended to sSecretBaseEntranceMetatiles (src/secret_base.c).\n")
-        f.write("#define HOENN_SECRET_BASE_ENTRANCE_METATILES \\\n" + "\n".join(rows) + "\n\n#endif\n")
+        f.write("#define HOENN_SECRET_BASE_ENTRANCE_METATILES \\\n" + "\n".join(rows) + "\n\n")
+        f.write("// Trees: the block right of the entrance opens and closes with it (2.3 P2c).\n")
+        f.write("// {entrance closed, entrance open, partner, partner open}; used by secret_base.c.\n")
+        f.write("#define HOENN_SECRET_BASE_TREE_PARTNERS \\\n" + "\n".join(partner_rows) + "\n\n#endif\n")
 
 
 if __name__ == "__main__":

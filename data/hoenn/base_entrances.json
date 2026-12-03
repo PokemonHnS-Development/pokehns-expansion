@@ -7,7 +7,8 @@
     "Art: '.' keeps the base pixel; K/D/M = darkest/2nd/3rd darkest, H lightest, G/L vine greens.",
     "Bryan (part 17r): tree style A; rock style B, filled dark so it reads as a recess.",
     "2.3 P2b: one host per Johto route/cave tileset pair with room; a secondary can hold several.",
-    "2.3 P2c: every host uses style H, Hoenn's own look (Brock, Dec 3); A–D are kept as mockups. Kanto hosts on Kanto_General (trees style C on 0x024, rock faces 0x079); Victory Road reuses CAVE_ROCK, Mt. Moon's outside is Johto_General + Cherrygrove."
+    "2.3 P2c: every host uses style H, Hoenn's own look (Brock, Dec 3); A–D are kept as mockups. Kanto hosts on Kanto_General (trees style C on 0x024, rock faces 0x079); Victory Road reuses CAVE_ROCK, Mt. Moon's outside is Johto_General + Cherrygrove.",
+    "Tree hosts list \"partners\": the metatiles the block right of a spot can be (the trunk's right half). Opening draws the style's open_right art over that block too, so a vine hangs on each side of the trunk (Brock, Dec 3)."
   ],
   "kinds": {
     "tree": {
@@ -171,7 +172,7 @@
           ]
         },
         "H": {
-          "note": "2.3 P2c, Hoenn's look (Brock: visual continuity with Hoenn): closed is a plain tree, as in Emerald; open drapes Emerald's light vine strands (copied pixel for pixel from metatile 0x036) down the trunk",
+          "note": "2.3 P2c, Hoenn's look (Brock: visual continuity with Hoenn): closed is a plain tree, as in Emerald; open drapes Emerald's light vine strands down the trunk, one on each side (Brock, Dec 3): \"open\" is 0x036's left-of-trunk strand on the entrance block, \"open_right\" is 0x037's strand, drawn on the block right of it (the host's \"partners\")",
           "closed": [
             "................",
             "................",
@@ -192,21 +193,39 @@
           ],
           "open": [
             "................",
-            "..DD.......DD...",
-            "...GD.....DG....",
-            "...GDD.D.DDG....",
-            "...G.HDLHH.G....",
-            "....HHL.LHH.....",
-            "..D.DDD.DDD.D...",
-            "DDD.D.....D.DDDD",
-            "HHDLD.....DLDHHL",
-            "LHHLD.....DLHHL.",
-            "...LD.....DL....",
-            "...L.......L....",
-            "...L.......L....",
-            ".DHH.......HHD..",
-            ".DLLD.....DLLD..",
-            "..DD.......DD..."
+            "........DD......",
+            ".........GD.....",
+            ".........GDD.D..",
+            ".........G.HHLD.",
+            "..........HHL...",
+            "........D.DDD...",
+            ".....DDDD.D.....",
+            ".....LHHDLD.....",
+            "......LHHLD.....",
+            ".........LD.....",
+            ".........L......",
+            ".........L......",
+            ".......DHH......",
+            ".......DLLD.....",
+            "........DD......"
+          ],
+          "open_right": [
+            "................",
+            "......DD........",
+            ".....DG.........",
+            "..D.DDG.........",
+            ".DLHH.G.........",
+            "...LHH..........",
+            "...DDD.D........",
+            ".....D.DDDD.....",
+            ".....DLDHHL.....",
+            ".....DLHHL......",
+            ".....DL.........",
+            "......L.........",
+            "......L.........",
+            "......HHD.......",
+            ".....DLLD.......",
+            "......DD........"
           ]
         }
       }
@@ -342,7 +361,8 @@
       "primary": "gTileset_Johto_South_Hns",
       "secondary": "gTileset_IlexForest_Hns",
       "kind": "tree",
-      "base_metatile": "0x2A1"
+      "base_metatile": "0x2A1",
+      "partners": ["0x2A2"]
     },
     {
       "name": "VIRIDIAN_TREE",
@@ -350,7 +370,8 @@
       "primary": "gTileset_Kanto_General_Hns",
       "secondary": "gTileset_ViridianForest_Hns",
       "kind": "tree",
-      "base_metatile": "0x2A1"
+      "base_metatile": "0x2A1",
+      "partners": ["0x2A2"]
     },
     {
       "name": "ROUTE45_ROCK",
@@ -375,6 +396,7 @@
       "secondary": "gTileset_NewBarkTown_Hns",
       "kind": "tree",
       "base_metatile": "0x024",
+      "partners": ["0x023", "0x025"],
       "style": "H"
     },
     {
@@ -392,6 +414,7 @@
       "secondary": "gTileset_CherrygroveCity_Hns",
       "kind": "tree",
       "base_metatile": "0x024",
+      "partners": ["0x023", "0x025"],
       "style": "H"
     },
     {
@@ -409,6 +432,7 @@
       "secondary": "gTileset_Route38_Farmland_Hns",
       "kind": "tree",
       "base_metatile": "0x024",
+      "partners": ["0x023", "0x025"],
       "style": "H"
     },
     {
@@ -434,6 +458,7 @@
       "secondary": "gTileset_CianwoodCity_Hns",
       "kind": "tree",
       "base_metatile": "0x024",
+      "partners": ["0x023", "0x025"],
       "style": "H"
     },
     {
@@ -451,6 +476,7 @@
       "secondary": "gTileset_MahoganyTown_Hns",
       "kind": "tree",
       "base_metatile": "0x024",
+      "partners": ["0x023", "0x025"],
       "style": "H"
     },
     {
@@ -476,6 +502,7 @@
       "secondary": "gTileset_Blackthorn_Hns",
       "kind": "tree",
       "base_metatile": "0x024",
+      "partners": ["0x023", "0x025"],
       "style": "H"
     },
     {
@@ -485,6 +512,7 @@
       "secondary": "gTileset_PalletTown_Hns",
       "kind": "tree",
       "base_metatile": "0x024",
+      "partners": ["0x023", "0x025"],
       "style": "H"
     },
     {
@@ -494,6 +522,7 @@
       "secondary": "gTileset_ViridianCity_Hns",
       "kind": "tree",
       "base_metatile": "0x024",
+      "partners": ["0x023", "0x025"],
       "style": "H"
     },
     {
@@ -519,6 +548,7 @@
       "secondary": "gTileset_Vermilion_Hns",
       "kind": "tree",
       "base_metatile": "0x024",
+      "partners": ["0x023", "0x025"],
       "style": "H"
     },
     {
@@ -528,6 +558,7 @@
       "secondary": "gTileset_CeladonCity_Hns",
       "kind": "tree",
       "base_metatile": "0x024",
+      "partners": ["0x023", "0x025"],
       "style": "H"
     },
     {
@@ -553,6 +584,7 @@
       "secondary": "gTileset_Fuchsia_Hns",
       "kind": "tree",
       "base_metatile": "0x024",
+      "partners": ["0x023", "0x025"],
       "style": "H"
     },
     {
