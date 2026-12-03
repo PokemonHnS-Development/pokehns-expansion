@@ -912,3 +912,11 @@ Lane B's `## 2.0 part NN` sections go below this line, at the end of the file.
 - [ ] Brendan's call about the Hoenn festivals rings once after you've been to SLATEPORT (not tested in the emulator).
 - [ ] PLACES AND PEOPLE reads out today's festivals and marks them heard in the journal; the four journal rows show on TODAY on their days (not tested in the emulator).
 - [ ] The Pokémon Center hint NPCs in GOLDENROD, ECRUTEAK, SLATEPORT and LILYCOVE mention their festival until you've been (not tested).
+## 2.3 P8 — People who react to you (Dec 3)
+- [ ] Talk twice to a town NPC from the list (Pewter's bug catcher, Oldale's girl, Cerulean's boy...): the second talk comments on you or your follower. Talking more takes turns through the lines that fit.
+- [ ] With different followers (a FIRE, a GHOST, a shiny, PIKACHU, EEVEE, MAGIKARP, SNORLAX), the NPC names your Pokémon by its nickname and says something about its type or species.
+- [ ] Weather lines: rain (Cianwood, Lake of Rage), snow, fog, sandstorm, ash and harsh sun where they happen on a react NPC's map (only rain was checked in the emulator).
+- [ ] Time lines in the morning, evening and night; badge lines with 8 and 16 BADGES in Johto/Kanto; HOENN lines with 0, 4, 8 HOENN BADGES and after WALLACE.
+- [ ] SEEKER'S JOURNAL lines at 15 and 50 entries found.
+- [ ] No reaction text runs off its box (names up to 10 letters).
+

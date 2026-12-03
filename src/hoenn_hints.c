@@ -28,17 +28,20 @@
 #include "battle_setup.h"
 #include "event_data.h"
 #include "event_object_movement.h"
+#include "field_weather.h"
 #include "fieldmap.h"
 #include "hoenn.h"
 #include "hoenn_hints.h"
 #include "hoenn_time.h"
 #include "pokedex.h"
 #include "pokemon.h"
+#include "rtc.h"
 #include "script.h"
 #include "string_util.h"
 #include "constants/flags.h"
 #include "constants/hoenn_events.h"
 #include "constants/species.h"
+#include "constants/weather.h"
 
 #if IS_HNS
 
@@ -72,6 +75,16 @@ struct HoennHintNpc
     const u8 *lines;  // indices into sHintLines, in priority order
     u8 lineCount;
     bool8 always;     // skip the toggle: the line comes first whenever one holds
+    bool8 react;      // 2.3 P8: the reaction pool is one more holding line
+};
+
+// 2.3 P8: lines any "react" NPC may say about you, your follower, the weather,
+// the time or your progress. {STR_VAR_1} is the follower's nickname.
+struct HoennHintReaction
+{
+    const struct HoennHintCond *conds;
+    u8 condCount;
+    const u8 *text;
 };
 
 struct HoennForecast
@@ -124,6 +137,55 @@ static u32 FollowerSpecies(void)
     return GetMonData(mon, MON_DATA_SPECIES);
 }
 
+// 2.3 P8: the follower's party Pokémon, or NULL.
+static struct Pokemon *FollowerMon(void)
+{
+    if (GetFollowerObject() == NULL)
+        return NULL;
+    return GetFirstLiveMon();
+}
+
+static bool32 FollowerHasType(u16 type)
+{
+    struct Pokemon *mon = FollowerMon();
+    u32 species;
+
+    if (mon == NULL)
+        return FALSE;
+    species = GetMonData(mon, MON_DATA_SPECIES);
+    return GetSpeciesType(species, 0) == type || GetSpeciesType(species, 1) == type;
+}
+
+static bool32 WeatherIs(u16 group)
+{
+    switch (GetCurrentWeather())
+    {
+    case WEATHER_RAIN:
+    case WEATHER_RAIN_THUNDERSTORM:
+    case WEATHER_DOWNPOUR:
+        return group == HINT_WEATHER_RAIN;
+    case WEATHER_SNOW:
+        return group == HINT_WEATHER_SNOW;
+    case WEATHER_FOG_HORIZONTAL:
+    case WEATHER_FOG_DIAGONAL:
+        return group == HINT_WEATHER_FOG;
+    case WEATHER_SANDSTORM:
+        return group == HINT_WEATHER_SAND;
+    case WEATHER_VOLCANIC_ASH:
+        return group == HINT_WEATHER_ASH;
+    case WEATHER_DROUGHT:
+        return group == HINT_WEATHER_SUN;
+    }
+    return FALSE;
+}
+
+static u32 JournalFound(void)
+{
+    u32 total;
+
+    return HoennJournalCountFound(&total);
+}
+
 static bool32 InParty(u16 species)
 {
     u32 i;
@@ -154,6 +216,13 @@ static bool32 CondHolds(const struct HoennHintCond *cond)
     case HINT_IF_FOLLOWER:     return FollowerSpecies() == cond->id;
     case HINT_IF_PARTY:        return InParty(cond->id);
     case HINT_IF_DEFEATED:     return HasTrainerBeenFought(cond->id);
+    case HINT_IF_FOLLOWER_TYPE:  return FollowerHasType(cond->id);
+    case HINT_IF_FOLLOWER_ANY:   return FollowerMon() != NULL;
+    case HINT_IF_FOLLOWER_SHINY: return FollowerMon() != NULL && GetMonData(FollowerMon(), MON_DATA_IS_SHINY);
+    case HINT_IF_TIME:           return GetTimeOfDay() == cond->id;
+    case HINT_IF_WEATHER:        return WeatherIs(cond->id);
+    case HINT_IF_JOURNAL_MIN:    return JournalFound() >= cond->value;
+    case HINT_IF_IN_HOENN:       return IsHoennMapSec(gMapHeader.regionMapSectionId) == (cond->value != 0);
     }
     return FALSE;
 }
@@ -216,6 +285,36 @@ static const u8 *LineText(const struct HoennHintLine *line)
     }
 }
 
+// 2.3 P8: how many reactions hold right now.
+static u32 CountReactions(void)
+{
+    u32 i, n = 0;
+
+    for (i = 0; i < ARRAY_COUNT(sHintReactions); i++)
+        if (sHintReactions[i].text != NULL && HoennHintConditionsHold(sHintReactions[i].conds, sHintReactions[i].condCount))
+            n++;
+    return n;
+}
+
+// The n-th holding reaction, with the follower's nickname in STR_VAR_1.
+static const u8 *PickReaction(u32 n)
+{
+    u32 i;
+    struct Pokemon *mon = FollowerMon();
+
+    if (mon != NULL)
+    {
+        GetMonData(mon, MON_DATA_NICKNAME, gStringVar1);
+        StringGet_Nickname(gStringVar1);
+    }
+    for (i = 0; i < ARRAY_COUNT(sHintReactions); i++)
+    {
+        if (sHintReactions[i].text != NULL && HoennHintConditionsHold(sHintReactions[i].conds, sHintReactions[i].condCount) && n-- == 0)
+            return sHintReactions[i].text;
+    }
+    return NULL;
+}
+
 // callnative HoennSeek_NpcHint, .2byte npc: VAR_RESULT = TRUE and the text in
 // data[0] when this talk shows the NPC's extra line; FALSE to run their own script.
 void HoennSeek_NpcHint(struct ScriptContext *ctx)
@@ -223,7 +322,7 @@ void HoennSeek_NpcHint(struct ScriptContext *ctx)
     u32 npcId = ScriptReadHalfword(ctx);
     const struct HoennHintNpc *npc = &sHintNpcs[npcId];
     const u8 *text = NULL;
-    u32 i, holding = 0, pick;
+    u32 i, holding = 0, pick, reactions = 0;
     u16 toggle;
 
     gSpecialVar_Result = FALSE;
@@ -240,9 +339,13 @@ void HoennSeek_NpcHint(struct ScriptContext *ctx)
     for (i = 0; i < npc->lineCount; i++)
         if (LineText(&sHintLines[npc->lines[i]]) != NULL)
             holding++;
+    if (npc->react && (reactions = CountReactions()) != 0)
+        holding++; // 2.3 P8: the reaction pool takes a turn like any line
     if (holding == 0)
         return;
     pick = (toggle >> 1) % holding;
+    if (reactions != 0 && pick == holding - 1)
+        text = PickReaction(((toggle >> 1) / holding) % reactions);
     for (i = 0; i < npc->lineCount && text == NULL; i++)
     {
         const u8 *lineText = LineText(&sHintLines[npc->lines[i]]);

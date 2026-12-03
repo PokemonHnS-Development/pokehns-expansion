@@ -200,6 +200,51 @@ extern const u8 HoennSeek_Text_Hint_LineStoryFestivalDance[];
 extern const u8 HoennSeek_Text_Hint_LineStoryFestivalLanterns[];
 extern const u8 HoennSeek_Text_Hint_LineStoryFestivalFish[];
 extern const u8 HoennSeek_Text_Hint_LineStorySquirtleSquad[];
+extern const u8 HoennSeek_Text_Hint_ReactFollowShiny[];
+extern const u8 HoennSeek_Text_Hint_ReactFollowPikachu[];
+extern const u8 HoennSeek_Text_Hint_ReactFollowEevee[];
+extern const u8 HoennSeek_Text_Hint_ReactFollowMagikarp[];
+extern const u8 HoennSeek_Text_Hint_ReactFollowSnorlax[];
+extern const u8 HoennSeek_Text_Hint_ReactFollowAny[];
+extern const u8 HoennSeek_Text_Hint_ReactFollowNormal[];
+extern const u8 HoennSeek_Text_Hint_ReactFollowFire[];
+extern const u8 HoennSeek_Text_Hint_ReactFollowWater[];
+extern const u8 HoennSeek_Text_Hint_ReactFollowGrass[];
+extern const u8 HoennSeek_Text_Hint_ReactFollowElectric[];
+extern const u8 HoennSeek_Text_Hint_ReactFollowIce[];
+extern const u8 HoennSeek_Text_Hint_ReactFollowFighting[];
+extern const u8 HoennSeek_Text_Hint_ReactFollowPoison[];
+extern const u8 HoennSeek_Text_Hint_ReactFollowGround[];
+extern const u8 HoennSeek_Text_Hint_ReactFollowFlying[];
+extern const u8 HoennSeek_Text_Hint_ReactFollowPsychic[];
+extern const u8 HoennSeek_Text_Hint_ReactFollowBug[];
+extern const u8 HoennSeek_Text_Hint_ReactFollowRock[];
+extern const u8 HoennSeek_Text_Hint_ReactFollowGhost[];
+extern const u8 HoennSeek_Text_Hint_ReactFollowDragon[];
+extern const u8 HoennSeek_Text_Hint_ReactFollowDark[];
+extern const u8 HoennSeek_Text_Hint_ReactFollowSteel[];
+extern const u8 HoennSeek_Text_Hint_ReactFollowFairy[];
+extern const u8 HoennSeek_Text_Hint_ReactRain[];
+extern const u8 HoennSeek_Text_Hint_ReactRainFire[];
+extern const u8 HoennSeek_Text_Hint_ReactSnow[];
+extern const u8 HoennSeek_Text_Hint_ReactFog[];
+extern const u8 HoennSeek_Text_Hint_ReactSand[];
+extern const u8 HoennSeek_Text_Hint_ReactAsh[];
+extern const u8 HoennSeek_Text_Hint_ReactSun[];
+extern const u8 HoennSeek_Text_Hint_ReactMorning[];
+extern const u8 HoennSeek_Text_Hint_ReactMorningFollow[];
+extern const u8 HoennSeek_Text_Hint_ReactEvening[];
+extern const u8 HoennSeek_Text_Hint_ReactNight[];
+extern const u8 HoennSeek_Text_Hint_ReactNightGhost[];
+extern const u8 HoennSeek_Text_Hint_ReactNightDark[];
+extern const u8 HoennSeek_Text_Hint_ReactBadges8[];
+extern const u8 HoennSeek_Text_Hint_ReactBadges16[];
+extern const u8 HoennSeek_Text_Hint_ReactHoennNew[];
+extern const u8 HoennSeek_Text_Hint_ReactHoennStamps4[];
+extern const u8 HoennSeek_Text_Hint_ReactHoennStamps8[];
+extern const u8 HoennSeek_Text_Hint_ReactHoennWallace[];
+extern const u8 HoennSeek_Text_Hint_ReactJournal15[];
+extern const u8 HoennSeek_Text_Hint_ReactJournal50[];
 extern const u8 HoennSeek_Text_Hint_Forecast0[];
 extern const u8 HoennSeek_Text_Hint_Forecast1[];
 extern const u8 HoennSeek_Text_Hint_Forecast2[];
@@ -419,102 +464,177 @@ static const struct HoennHintLine sHintLines[] = {
 };
 
 static const struct HoennHintNpc sHintNpcs[] = {
-    { (const u8[]){2, 4}, 2, FALSE }, // CherrygroveCity_PokemonCenter_hns
-    { (const u8[]){5, 2, 142}, 3, FALSE }, // VioletCity_PokemonCenter_hns
-    { (const u8[]){16, 47, 42}, 3, FALSE }, // AzaleaTown_PokemonCenter_hns
-    { (const u8[]){8, 45, 147, 137}, 4, FALSE }, // GoldenrodCity_PokemonCenter_hns
-    { (const u8[]){6, 146, 138}, 3, FALSE }, // EcruteakCity_PokemonCenter_hns
-    { (const u8[]){32, 7, 145}, 3, FALSE }, // OlivineCity_PokemonCenter_hns
-    { (const u8[]){5, 6, 44, 144}, 4, FALSE }, // CianwoodPokecenter_hns
-    { (const u8[]){42, 44, 143}, 3, FALSE }, // MahoganyTown_PokemonCenter_hns
-    { (const u8[]){16, 7}, 2, FALSE }, // BlackthornCity_PokemonCenter_hns
-    { (const u8[]){16, 5, 2, 3}, 4, FALSE }, // PewterCity_PokemonCenter_hns
-    { (const u8[]){31, 6}, 2, FALSE }, // CeruleanCity_PokemonCenter_hns
-    { (const u8[]){32, 2, 33}, 3, FALSE }, // VermilionCity_PokemonCenter_hns
-    { (const u8[]){46, 7}, 2, FALSE }, // LavenderTown_PokemonCenter_hns
-    { (const u8[]){149, 8}, 2, FALSE }, // SaffronCity_PokemonCenter_hns
-    { (const u8[]){32, 5, 2}, 3, FALSE }, // CeladonCity_PokemonCenter_hns
-    { (const u8[]){41, 58}, 2, FALSE }, // OldaleTown_PokemonCenter_1F
-    { (const u8[]){35, 10, 55, 34, 140}, 5, FALSE }, // SlateportCity_PokemonCenter_1F
-    { (const u8[]){36, 39, 57}, 3, FALSE }, // MauvilleCity_PokemonCenter_1F
-    { (const u8[]){37, 48, 49, 52, 9, 17}, 6, FALSE }, // FallarborTown_PokemonCenter_1F
-    { (const u8[]){38, 40, 51, 56}, 4, FALSE }, // FortreeCity_PokemonCenter_1F
-    { (const u8[]){40, 17, 53, 89, 139}, 5, FALSE }, // LilycoveCity_PokemonCenter_1F
-    { (const u8[]){37, 11, 5, 54, 86}, 5, FALSE }, // MossdeepCity_PokemonCenter_1F
-    { (const u8[]){150}, 1, TRUE }, // Route119_WeatherInstitute_1F
-    { (const u8[]){12, 13, 14}, 3, FALSE }, // CianwoodCity_hns
-    { (const u8[]){12, 13, 14}, 3, FALSE }, // OlivineCity_hns
-    { (const u8[]){15}, 1, FALSE }, // DewfordTown
-    { (const u8[]){18, 19, 20}, 3, FALSE }, // IndigoPlateau_PokemonCenter_hns
-    { (const u8[]){21, 22, 23}, 3, FALSE }, // NewBarkTown_PlayersHouse_1F_hns
-    { (const u8[]){24, 25, 26, 27, 28, 29}, 6, FALSE }, // NewBarkTown_Lab_hns
-    { (const u8[]){30}, 1, FALSE }, // Route25_BillsHouse_hns
-    { (const u8[]){60}, 1, FALSE }, // Route102
-    { (const u8[]){59}, 1, FALSE }, // Route102
-    { (const u8[]){50, 43}, 2, FALSE }, // PetalburgCity_PokemonCenter_1F
-    { (const u8[]){61}, 1, FALSE }, // NationalPark_Normal_hns
-    { (const u8[]){62}, 1, FALSE }, // LavenderTown_hns
-    { (const u8[]){63}, 1, FALSE }, // AzaleaTown_hns
-    { (const u8[]){64}, 1, FALSE }, // Route113
-    { (const u8[]){65}, 1, FALSE }, // Route113
-    { (const u8[]){66}, 1, FALSE }, // PetalburgWoods
-    { (const u8[]){67}, 1, FALSE }, // FortreeCity
-    { (const u8[]){68}, 1, FALSE }, // Route119
-    { (const u8[]){69}, 1, FALSE }, // FallarborTown
-    { (const u8[]){70}, 1, FALSE }, // FortreeCity
-    { (const u8[]){71, 88}, 2, FALSE }, // PacifidlogTown
-    { (const u8[]){72}, 1, FALSE }, // MtPyre_Summit
-    { (const u8[]){73}, 1, FALSE }, // Route115
-    { (const u8[]){78, 74}, 2, FALSE }, // FallarborTown
-    { (const u8[]){75}, 1, FALSE }, // FallarborTown_CozmosHouse
-    { (const u8[]){76, 77}, 2, FALSE }, // Route111
-    { (const u8[]){79}, 1, FALSE }, // FallarborTown_CozmosHouse
-    { (const u8[]){80, 83}, 2, FALSE }, // VerdanturfTown_PokemonCenter_1F
-    { (const u8[]){81, 82}, 2, FALSE }, // LavaridgeTown
-    { (const u8[]){84, 85, 87}, 3, FALSE }, // MossdeepCity
-    { (const u8[]){90, 94, 93, 91}, 4, FALSE }, // ShoalCave_LowTideEntranceRoom
-    { (const u8[]){113, 92, 148}, 3, FALSE }, // PacifidlogTown_PokemonCenter_1F
-    { (const u8[]){115, 116, 114}, 3, FALSE }, // RuinsOfAlph_Lab_hns
-    { (const u8[]){99}, 1, FALSE }, // BlackthornCity_Mart_hns
-    { (const u8[]){150, 100}, 2, FALSE }, // Route10_PowerPlantEntrance_hns
-    { (const u8[]){101}, 1, FALSE }, // Route113_GlassWorkshop
-    { (const u8[]){102}, 1, FALSE }, // LavenderTown_hns
-    { (const u8[]){103}, 1, FALSE }, // VioletCity_hns
-    { (const u8[]){104}, 1, FALSE }, // PalletTown_hns
-    { (const u8[]){105}, 1, FALSE }, // FuchsiaCity_SafariZoneBrush_hns
-    { (const u8[]){117, 118}, 2, FALSE }, // BlackthornCity_hns
-    { (const u8[]){106}, 1, FALSE }, // FuchsiaCity_SafariZoneEntrance_hns
-    { (const u8[]){107}, 1, FALSE }, // Route19_hns
-    { (const u8[]){108}, 1, FALSE }, // SouthernIsland_Exterior_hns
-    { (const u8[]){109}, 1, FALSE }, // CinnabarIsland_PokemonCenter_hns
-    { (const u8[]){110, 111}, 2, FALSE }, // ViridianCity_PokemonCenter_hns
-    { (const u8[]){110}, 1, FALSE }, // OldaleTown_PokemonCenter_1F
-    { (const u8[]){120, 119}, 2, FALSE }, // OlivineCity_Cafe_hns
-    { (const u8[]){121}, 1, FALSE }, // OlivineCity_Lighthouse_hns
-    { (const u8[]){122, 112}, 2, FALSE }, // OlivineCity_PokemonCenter_hns
-    { (const u8[]){123, 124, 125}, 3, FALSE }, // MossdeepCity_SpaceCenter_1F
-    { (const u8[]){126, 127}, 2, FALSE }, // MossdeepCity_SpaceCenter_1F
-    { (const u8[]){130, 129, 128, 141}, 4, FALSE }, // SinjohRuins_House1_hns
-    { (const u8[]){131, 132}, 2, FALSE }, // Route132
-    { (const u8[]){133, 134}, 2, FALSE }, // MtChimney
-    { (const u8[]){135, 136}, 2, FALSE }, // SootopolisCity
-    { (const u8[]){6, 2}, 2, FALSE }, // Route34_FishingShack_hoenn
-    { (const u8[]){32, 9}, 2, FALSE }, // OlivineCity_HarborOffice_hoenn
-    { (const u8[]){8, 10}, 2, FALSE }, // OlivineCity_SailorsHouse_hoenn
-    { (const u8[]){42}, 1, FALSE }, // OlivineCity_CaptainsHouse_hoenn
-    { (const u8[]){6}, 1, FALSE }, // OlivineCity_TackleShop_hoenn
-    { (const u8[]){2}, 1, FALSE }, // OlivineCity_Shipwright_hoenn
-    { (const u8[]){5}, 1, FALSE }, // OlivineCity_KeepersHouse_hoenn
-    { (const u8[]){7}, 1, FALSE }, // EcruteakCity_DanceTeacher_hoenn
-    { (const u8[]){0}, 1, FALSE }, // Route34_BreedersHouse_hoenn
-    { (const u8[]){2}, 1, FALSE }, // Route38_MoomooStoreroom_hoenn
-    { (const u8[]){8}, 1, FALSE }, // BellchimeTrail_Lodge_hoenn
-    { (const u8[]){1}, 1, FALSE }, // Route6_BugClub_hoenn
-    { (const u8[]){11, 2}, 2, FALSE }, // Route6_EngineersHouse_hoenn
-    { (const u8[]){6}, 1, FALSE }, // CeladonCity_FloristsHouse_hoenn
-    { (const u8[]){5}, 1, FALSE }, // MelemeleIsle_IslandHome_hoenn
-    { (const u8[]){6}, 1, FALSE }, // MelemeleIsle_SurfShop_hoenn
-    { (const u8[]){98, 97, 96, 95}, 4, FALSE }, // Route45_BeekeeperHouse_hoenn
+    { (const u8[]){2, 4}, 2, FALSE, FALSE }, // CherrygroveCity_PokemonCenter_hns
+    { (const u8[]){5, 2, 142}, 3, FALSE, FALSE }, // VioletCity_PokemonCenter_hns
+    { (const u8[]){16, 47, 42}, 3, FALSE, FALSE }, // AzaleaTown_PokemonCenter_hns
+    { (const u8[]){8, 45, 147, 137}, 4, FALSE, FALSE }, // GoldenrodCity_PokemonCenter_hns
+    { (const u8[]){6, 146, 138}, 3, FALSE, FALSE }, // EcruteakCity_PokemonCenter_hns
+    { (const u8[]){32, 7, 145}, 3, FALSE, FALSE }, // OlivineCity_PokemonCenter_hns
+    { (const u8[]){5, 6, 44, 144}, 4, FALSE, FALSE }, // CianwoodPokecenter_hns
+    { (const u8[]){42, 44, 143}, 3, FALSE, FALSE }, // MahoganyTown_PokemonCenter_hns
+    { (const u8[]){16, 7}, 2, FALSE, FALSE }, // BlackthornCity_PokemonCenter_hns
+    { (const u8[]){16, 5, 2, 3}, 4, FALSE, FALSE }, // PewterCity_PokemonCenter_hns
+    { (const u8[]){31, 6}, 2, FALSE, FALSE }, // CeruleanCity_PokemonCenter_hns
+    { (const u8[]){32, 2, 33}, 3, FALSE, FALSE }, // VermilionCity_PokemonCenter_hns
+    { (const u8[]){46, 7}, 2, FALSE, FALSE }, // LavenderTown_PokemonCenter_hns
+    { (const u8[]){149, 8}, 2, FALSE, FALSE }, // SaffronCity_PokemonCenter_hns
+    { (const u8[]){32, 5, 2}, 3, FALSE, FALSE }, // CeladonCity_PokemonCenter_hns
+    { (const u8[]){41, 58}, 2, FALSE, FALSE }, // OldaleTown_PokemonCenter_1F
+    { (const u8[]){35, 10, 55, 34, 140}, 5, FALSE, FALSE }, // SlateportCity_PokemonCenter_1F
+    { (const u8[]){36, 39, 57}, 3, FALSE, FALSE }, // MauvilleCity_PokemonCenter_1F
+    { (const u8[]){37, 48, 49, 52, 9, 17}, 6, FALSE, FALSE }, // FallarborTown_PokemonCenter_1F
+    { (const u8[]){38, 40, 51, 56}, 4, FALSE, FALSE }, // FortreeCity_PokemonCenter_1F
+    { (const u8[]){40, 17, 53, 89, 139}, 5, FALSE, FALSE }, // LilycoveCity_PokemonCenter_1F
+    { (const u8[]){37, 11, 5, 54, 86}, 5, FALSE, FALSE }, // MossdeepCity_PokemonCenter_1F
+    { (const u8[]){150}, 1, TRUE, FALSE }, // Route119_WeatherInstitute_1F
+    { (const u8[]){12, 13, 14}, 3, FALSE, FALSE }, // CianwoodCity_hns
+    { (const u8[]){12, 13, 14}, 3, FALSE, FALSE }, // OlivineCity_hns
+    { (const u8[]){15}, 1, FALSE, FALSE }, // DewfordTown
+    { (const u8[]){18, 19, 20}, 3, FALSE, FALSE }, // IndigoPlateau_PokemonCenter_hns
+    { (const u8[]){21, 22, 23}, 3, FALSE, FALSE }, // NewBarkTown_PlayersHouse_1F_hns
+    { (const u8[]){24, 25, 26, 27, 28, 29}, 6, FALSE, FALSE }, // NewBarkTown_Lab_hns
+    { (const u8[]){30}, 1, FALSE, FALSE }, // Route25_BillsHouse_hns
+    { (const u8[]){60}, 1, FALSE, FALSE }, // Route102
+    { (const u8[]){59}, 1, FALSE, FALSE }, // Route102
+    { (const u8[]){50, 43}, 2, FALSE, FALSE }, // PetalburgCity_PokemonCenter_1F
+    { (const u8[]){61}, 1, FALSE, FALSE }, // NationalPark_Normal_hns
+    { (const u8[]){62}, 1, FALSE, FALSE }, // LavenderTown_hns
+    { (const u8[]){63}, 1, FALSE, FALSE }, // AzaleaTown_hns
+    { (const u8[]){64}, 1, FALSE, FALSE }, // Route113
+    { (const u8[]){65}, 1, FALSE, FALSE }, // Route113
+    { (const u8[]){66}, 1, FALSE, FALSE }, // PetalburgWoods
+    { (const u8[]){67}, 1, FALSE, FALSE }, // FortreeCity
+    { (const u8[]){68}, 1, FALSE, FALSE }, // Route119
+    { (const u8[]){69}, 1, FALSE, FALSE }, // FallarborTown
+    { (const u8[]){70}, 1, FALSE, FALSE }, // FortreeCity
+    { (const u8[]){71, 88}, 2, FALSE, FALSE }, // PacifidlogTown
+    { (const u8[]){72}, 1, FALSE, FALSE }, // MtPyre_Summit
+    { (const u8[]){73}, 1, FALSE, FALSE }, // Route115
+    { (const u8[]){78, 74}, 2, FALSE, FALSE }, // FallarborTown
+    { (const u8[]){75}, 1, FALSE, FALSE }, // FallarborTown_CozmosHouse
+    { (const u8[]){76, 77}, 2, FALSE, FALSE }, // Route111
+    { (const u8[]){79}, 1, FALSE, FALSE }, // FallarborTown_CozmosHouse
+    { (const u8[]){80, 83}, 2, FALSE, FALSE }, // VerdanturfTown_PokemonCenter_1F
+    { (const u8[]){81, 82}, 2, FALSE, FALSE }, // LavaridgeTown
+    { (const u8[]){84, 85, 87}, 3, FALSE, FALSE }, // MossdeepCity
+    { (const u8[]){90, 94, 93, 91}, 4, FALSE, FALSE }, // ShoalCave_LowTideEntranceRoom
+    { (const u8[]){113, 92, 148}, 3, FALSE, FALSE }, // PacifidlogTown_PokemonCenter_1F
+    { (const u8[]){115, 116, 114}, 3, FALSE, FALSE }, // RuinsOfAlph_Lab_hns
+    { (const u8[]){99}, 1, FALSE, FALSE }, // BlackthornCity_Mart_hns
+    { (const u8[]){150, 100}, 2, FALSE, FALSE }, // Route10_PowerPlantEntrance_hns
+    { (const u8[]){101}, 1, FALSE, FALSE }, // Route113_GlassWorkshop
+    { (const u8[]){102}, 1, FALSE, FALSE }, // LavenderTown_hns
+    { (const u8[]){103}, 1, FALSE, FALSE }, // VioletCity_hns
+    { (const u8[]){104}, 1, FALSE, FALSE }, // PalletTown_hns
+    { (const u8[]){105}, 1, FALSE, FALSE }, // FuchsiaCity_SafariZoneBrush_hns
+    { (const u8[]){117, 118}, 2, FALSE, FALSE }, // BlackthornCity_hns
+    { (const u8[]){106}, 1, FALSE, FALSE }, // FuchsiaCity_SafariZoneEntrance_hns
+    { (const u8[]){107}, 1, FALSE, FALSE }, // Route19_hns
+    { (const u8[]){108}, 1, FALSE, FALSE }, // SouthernIsland_Exterior_hns
+    { (const u8[]){109}, 1, FALSE, FALSE }, // CinnabarIsland_PokemonCenter_hns
+    { (const u8[]){110, 111}, 2, FALSE, FALSE }, // ViridianCity_PokemonCenter_hns
+    { (const u8[]){110}, 1, FALSE, FALSE }, // OldaleTown_PokemonCenter_1F
+    { (const u8[]){120, 119}, 2, FALSE, FALSE }, // OlivineCity_Cafe_hns
+    { (const u8[]){121}, 1, FALSE, FALSE }, // OlivineCity_Lighthouse_hns
+    { (const u8[]){122, 112}, 2, FALSE, FALSE }, // OlivineCity_PokemonCenter_hns
+    { (const u8[]){123, 124, 125}, 3, FALSE, FALSE }, // MossdeepCity_SpaceCenter_1F
+    { (const u8[]){126, 127}, 2, FALSE, FALSE }, // MossdeepCity_SpaceCenter_1F
+    { (const u8[]){130, 129, 128, 141}, 4, FALSE, FALSE }, // SinjohRuins_House1_hns
+    { (const u8[]){131, 132}, 2, FALSE, FALSE }, // Route132
+    { (const u8[]){133, 134}, 2, FALSE, FALSE }, // MtChimney
+    { (const u8[]){135, 136}, 2, FALSE, FALSE }, // SootopolisCity
+    { (const u8[]){0}, 0, FALSE, TRUE }, // NewBarkTown_hns
+    { (const u8[]){0}, 0, FALSE, TRUE }, // CherrygroveCity_hns
+    { (const u8[]){0}, 0, FALSE, TRUE }, // VioletCity_hns
+    { (const u8[]){0}, 0, FALSE, TRUE }, // AzaleaTown_hns
+    { (const u8[]){0}, 0, FALSE, TRUE }, // GoldenrodCity_hns
+    { (const u8[]){0}, 0, FALSE, TRUE }, // EcruteakCity_hns
+    { (const u8[]){0}, 0, FALSE, TRUE }, // CianwoodCity_hns
+    { (const u8[]){0}, 0, FALSE, TRUE }, // LakeOfRage_hns
+    { (const u8[]){0}, 0, FALSE, TRUE }, // BlackthornCity_hns
+    { (const u8[]){0}, 0, FALSE, TRUE }, // PalletTown_hns
+    { (const u8[]){0}, 0, FALSE, TRUE }, // ViridianCity_hns
+    { (const u8[]){0}, 0, FALSE, TRUE }, // PewterCity_hns
+    { (const u8[]){0}, 0, FALSE, TRUE }, // CeruleanCity_hns
+    { (const u8[]){0}, 0, FALSE, TRUE }, // VermilionCity_hns
+    { (const u8[]){0}, 0, FALSE, TRUE }, // CeladonCity_hns
+    { (const u8[]){0}, 0, FALSE, TRUE }, // FuchsiaCity_hns
+    { (const u8[]){0}, 0, FALSE, TRUE }, // SaffronCity_hns
+    { (const u8[]){0}, 0, FALSE, TRUE }, // LittlerootTown
+    { (const u8[]){0}, 0, FALSE, TRUE }, // OldaleTown
+    { (const u8[]){0}, 0, FALSE, TRUE }, // PetalburgCity
+    { (const u8[]){0}, 0, FALSE, TRUE }, // RustboroCity
+    { (const u8[]){0}, 0, FALSE, TRUE }, // SlateportCity
+    { (const u8[]){0}, 0, FALSE, TRUE }, // MauvilleCity
+    { (const u8[]){0}, 0, FALSE, TRUE }, // LilycoveCity
+    { (const u8[]){0}, 0, FALSE, TRUE }, // MossdeepCity
+    { (const u8[]){0}, 0, FALSE, TRUE }, // FortreeCity
+    { (const u8[]){0}, 0, FALSE, TRUE }, // LavaridgeTown
+    { (const u8[]){6, 2}, 2, FALSE, FALSE }, // Route34_FishingShack_hoenn
+    { (const u8[]){32, 9}, 2, FALSE, FALSE }, // OlivineCity_HarborOffice_hoenn
+    { (const u8[]){8, 10}, 2, FALSE, FALSE }, // OlivineCity_SailorsHouse_hoenn
+    { (const u8[]){42}, 1, FALSE, FALSE }, // OlivineCity_CaptainsHouse_hoenn
+    { (const u8[]){6}, 1, FALSE, FALSE }, // OlivineCity_TackleShop_hoenn
+    { (const u8[]){2}, 1, FALSE, FALSE }, // OlivineCity_Shipwright_hoenn
+    { (const u8[]){5}, 1, FALSE, FALSE }, // OlivineCity_KeepersHouse_hoenn
+    { (const u8[]){7}, 1, FALSE, FALSE }, // EcruteakCity_DanceTeacher_hoenn
+    { (const u8[]){0}, 1, FALSE, FALSE }, // Route34_BreedersHouse_hoenn
+    { (const u8[]){2}, 1, FALSE, FALSE }, // Route38_MoomooStoreroom_hoenn
+    { (const u8[]){8}, 1, FALSE, FALSE }, // BellchimeTrail_Lodge_hoenn
+    { (const u8[]){1}, 1, FALSE, FALSE }, // Route6_BugClub_hoenn
+    { (const u8[]){11, 2}, 2, FALSE, FALSE }, // Route6_EngineersHouse_hoenn
+    { (const u8[]){6}, 1, FALSE, FALSE }, // CeladonCity_FloristsHouse_hoenn
+    { (const u8[]){5}, 1, FALSE, FALSE }, // MelemeleIsle_IslandHome_hoenn
+    { (const u8[]){6}, 1, FALSE, FALSE }, // MelemeleIsle_SurfShop_hoenn
+    { (const u8[]){98, 97, 96, 95}, 4, FALSE, FALSE }, // Route45_BeekeeperHouse_hoenn
+};
+
+static const struct HoennHintReaction sHintReactions[] = {
+    { (const struct HoennHintCond[]){{HINT_IF_FOLLOWER_SHINY, 0, 0}}, 1, HoennSeek_Text_Hint_ReactFollowShiny }, // FOLLOW_SHINY
+    { (const struct HoennHintCond[]){{HINT_IF_FOLLOWER, SPECIES_PIKACHU, 0}}, 1, HoennSeek_Text_Hint_ReactFollowPikachu }, // FOLLOW_PIKACHU
+    { (const struct HoennHintCond[]){{HINT_IF_FOLLOWER, SPECIES_EEVEE, 0}}, 1, HoennSeek_Text_Hint_ReactFollowEevee }, // FOLLOW_EEVEE
+    { (const struct HoennHintCond[]){{HINT_IF_FOLLOWER, SPECIES_MAGIKARP, 0}}, 1, HoennSeek_Text_Hint_ReactFollowMagikarp }, // FOLLOW_MAGIKARP
+    { (const struct HoennHintCond[]){{HINT_IF_FOLLOWER, SPECIES_SNORLAX, 0}}, 1, HoennSeek_Text_Hint_ReactFollowSnorlax }, // FOLLOW_SNORLAX
+    { (const struct HoennHintCond[]){{HINT_IF_FOLLOWER_ANY, 0, 0}}, 1, HoennSeek_Text_Hint_ReactFollowAny }, // FOLLOW_ANY
+    { (const struct HoennHintCond[]){{HINT_IF_FOLLOWER_TYPE, TYPE_NORMAL, 0}}, 1, HoennSeek_Text_Hint_ReactFollowNormal }, // FOLLOW_NORMAL
+    { (const struct HoennHintCond[]){{HINT_IF_FOLLOWER_TYPE, TYPE_FIRE, 0}}, 1, HoennSeek_Text_Hint_ReactFollowFire }, // FOLLOW_FIRE
+    { (const struct HoennHintCond[]){{HINT_IF_FOLLOWER_TYPE, TYPE_WATER, 0}}, 1, HoennSeek_Text_Hint_ReactFollowWater }, // FOLLOW_WATER
+    { (const struct HoennHintCond[]){{HINT_IF_FOLLOWER_TYPE, TYPE_GRASS, 0}}, 1, HoennSeek_Text_Hint_ReactFollowGrass }, // FOLLOW_GRASS
+    { (const struct HoennHintCond[]){{HINT_IF_FOLLOWER_TYPE, TYPE_ELECTRIC, 0}}, 1, HoennSeek_Text_Hint_ReactFollowElectric }, // FOLLOW_ELECTRIC
+    { (const struct HoennHintCond[]){{HINT_IF_FOLLOWER_TYPE, TYPE_ICE, 0}}, 1, HoennSeek_Text_Hint_ReactFollowIce }, // FOLLOW_ICE
+    { (const struct HoennHintCond[]){{HINT_IF_FOLLOWER_TYPE, TYPE_FIGHTING, 0}}, 1, HoennSeek_Text_Hint_ReactFollowFighting }, // FOLLOW_FIGHTING
+    { (const struct HoennHintCond[]){{HINT_IF_FOLLOWER_TYPE, TYPE_POISON, 0}}, 1, HoennSeek_Text_Hint_ReactFollowPoison }, // FOLLOW_POISON
+    { (const struct HoennHintCond[]){{HINT_IF_FOLLOWER_TYPE, TYPE_GROUND, 0}}, 1, HoennSeek_Text_Hint_ReactFollowGround }, // FOLLOW_GROUND
+    { (const struct HoennHintCond[]){{HINT_IF_FOLLOWER_TYPE, TYPE_FLYING, 0}}, 1, HoennSeek_Text_Hint_ReactFollowFlying }, // FOLLOW_FLYING
+    { (const struct HoennHintCond[]){{HINT_IF_FOLLOWER_TYPE, TYPE_PSYCHIC, 0}}, 1, HoennSeek_Text_Hint_ReactFollowPsychic }, // FOLLOW_PSYCHIC
+    { (const struct HoennHintCond[]){{HINT_IF_FOLLOWER_TYPE, TYPE_BUG, 0}}, 1, HoennSeek_Text_Hint_ReactFollowBug }, // FOLLOW_BUG
+    { (const struct HoennHintCond[]){{HINT_IF_FOLLOWER_TYPE, TYPE_ROCK, 0}}, 1, HoennSeek_Text_Hint_ReactFollowRock }, // FOLLOW_ROCK
+    { (const struct HoennHintCond[]){{HINT_IF_FOLLOWER_TYPE, TYPE_GHOST, 0}}, 1, HoennSeek_Text_Hint_ReactFollowGhost }, // FOLLOW_GHOST
+    { (const struct HoennHintCond[]){{HINT_IF_FOLLOWER_TYPE, TYPE_DRAGON, 0}}, 1, HoennSeek_Text_Hint_ReactFollowDragon }, // FOLLOW_DRAGON
+    { (const struct HoennHintCond[]){{HINT_IF_FOLLOWER_TYPE, TYPE_DARK, 0}}, 1, HoennSeek_Text_Hint_ReactFollowDark }, // FOLLOW_DARK
+    { (const struct HoennHintCond[]){{HINT_IF_FOLLOWER_TYPE, TYPE_STEEL, 0}}, 1, HoennSeek_Text_Hint_ReactFollowSteel }, // FOLLOW_STEEL
+    { (const struct HoennHintCond[]){{HINT_IF_FOLLOWER_TYPE, TYPE_FAIRY, 0}}, 1, HoennSeek_Text_Hint_ReactFollowFairy }, // FOLLOW_FAIRY
+    { (const struct HoennHintCond[]){{HINT_IF_WEATHER, HINT_WEATHER_RAIN, 0}}, 1, HoennSeek_Text_Hint_ReactRain }, // RAIN
+    { (const struct HoennHintCond[]){{HINT_IF_WEATHER, HINT_WEATHER_RAIN, 0}, {HINT_IF_FOLLOWER_TYPE, TYPE_FIRE, 0}}, 2, HoennSeek_Text_Hint_ReactRainFire }, // RAIN_FIRE
+    { (const struct HoennHintCond[]){{HINT_IF_WEATHER, HINT_WEATHER_SNOW, 0}}, 1, HoennSeek_Text_Hint_ReactSnow }, // SNOW
+    { (const struct HoennHintCond[]){{HINT_IF_WEATHER, HINT_WEATHER_FOG, 0}}, 1, HoennSeek_Text_Hint_ReactFog }, // FOG
+    { (const struct HoennHintCond[]){{HINT_IF_WEATHER, HINT_WEATHER_SAND, 0}}, 1, HoennSeek_Text_Hint_ReactSand }, // SAND
+    { (const struct HoennHintCond[]){{HINT_IF_WEATHER, HINT_WEATHER_ASH, 0}}, 1, HoennSeek_Text_Hint_ReactAsh }, // ASH
+    { (const struct HoennHintCond[]){{HINT_IF_WEATHER, HINT_WEATHER_SUN, 0}}, 1, HoennSeek_Text_Hint_ReactSun }, // SUN
+    { (const struct HoennHintCond[]){{HINT_IF_TIME, TIME_MORNING, 0}}, 1, HoennSeek_Text_Hint_ReactMorning }, // MORNING
+    { (const struct HoennHintCond[]){{HINT_IF_TIME, TIME_MORNING, 0}, {HINT_IF_FOLLOWER_ANY, 0, 0}}, 2, HoennSeek_Text_Hint_ReactMorningFollow }, // MORNING_FOLLOW
+    { (const struct HoennHintCond[]){{HINT_IF_TIME, TIME_EVENING, 0}}, 1, HoennSeek_Text_Hint_ReactEvening }, // EVENING
+    { (const struct HoennHintCond[]){{HINT_IF_TIME, TIME_NIGHT, 0}}, 1, HoennSeek_Text_Hint_ReactNight }, // NIGHT
+    { (const struct HoennHintCond[]){{HINT_IF_TIME, TIME_NIGHT, 0}, {HINT_IF_FOLLOWER_TYPE, TYPE_GHOST, 0}}, 2, HoennSeek_Text_Hint_ReactNightGhost }, // NIGHT_GHOST
+    { (const struct HoennHintCond[]){{HINT_IF_TIME, TIME_NIGHT, 0}, {HINT_IF_FOLLOWER_TYPE, TYPE_DARK, 0}}, 2, HoennSeek_Text_Hint_ReactNightDark }, // NIGHT_DARK
+    { (const struct HoennHintCond[]){{HINT_IF_IN_HOENN, 0, 0}, {HINT_IF_BADGES_MIN, 0, 8}, {HINT_IF_BADGES_BELOW, 0, 16}}, 3, HoennSeek_Text_Hint_ReactBadges8 }, // BADGES_8
+    { (const struct HoennHintCond[]){{HINT_IF_IN_HOENN, 0, 0}, {HINT_IF_BADGES_MIN, 0, 16}}, 2, HoennSeek_Text_Hint_ReactBadges16 }, // BADGES_16
+    { (const struct HoennHintCond[]){{HINT_IF_IN_HOENN, 0, 1}, {HINT_IF_STAMPS_BELOW, 0, 1}}, 2, HoennSeek_Text_Hint_ReactHoennNew }, // HOENN_NEW
+    { (const struct HoennHintCond[]){{HINT_IF_IN_HOENN, 0, 1}, {HINT_IF_STAMPS_MIN, 0, 4}, {HINT_IF_STAMPS_BELOW, 0, 8}}, 3, HoennSeek_Text_Hint_ReactHoennStamps4 }, // HOENN_STAMPS_4
+    { (const struct HoennHintCond[]){{HINT_IF_IN_HOENN, 0, 1}, {HINT_IF_STAMPS_MIN, 0, 8}, {HINT_IF_NOT_FLAG, FLAG_HOENN_STAMP_WALLACE, 0}}, 3, HoennSeek_Text_Hint_ReactHoennStamps8 }, // HOENN_STAMPS_8
+    { (const struct HoennHintCond[]){{HINT_IF_IN_HOENN, 0, 1}, {HINT_IF_FLAG, FLAG_HOENN_STAMP_WALLACE, 0}}, 2, HoennSeek_Text_Hint_ReactHoennWallace }, // HOENN_WALLACE
+    { (const struct HoennHintCond[]){{HINT_IF_JOURNAL_MIN, 0, 15}}, 1, HoennSeek_Text_Hint_ReactJournal15 }, // JOURNAL_15
+    { (const struct HoennHintCond[]){{HINT_IF_JOURNAL_MIN, 0, 50}}, 1, HoennSeek_Text_Hint_ReactJournal50 }, // JOURNAL_50
 };
 
 static const struct HoennForecast sForecasts[] = {
