@@ -45,7 +45,8 @@ extern const u8 EventScript_MomGiftCall_Decoration[];
 //   - decorations (the starter doll, the SNORLAX DOLL): a 15x threshold, but one doll at
 //     its normal price, since 15 copies of the same doll would only clutter the PC.
 // Thresholds above her savings cap (the MASTER BALL's 1,500,000) become the cap, so she
-// still buys it once her savings are full.
+// still buys it once her savings are full, and the count shrinks in proportion (Brock,
+// Dec 3): 15 x 999,999 / 1,500,000 rounds to 10 MASTER BALLS, for 10x the price.
 
 
 static const struct MomGiftSequential sMomGifts_Sequential[] = {
@@ -75,7 +76,7 @@ static const u16 sMomGifts_Berries[] = {
 
 #define MOM_BERRIES_COUNT ARRAY_COUNT(sMomGifts_Berries)
 
-static bool8 Mom_CheckSequentialGifts(u32 balance, u16 *purchasedItem);
+static bool8 Mom_CheckSequentialGifts(u32 balance, u16 *purchasedItem, u16 *quantity);
 static bool8 Mom_CheckRandomBerries(u32 newBalance, u32 oldBalance, u16 *purchasedItem);
 #if IS_HNS
 static void Mom_CountBerrySavings(u32 newBalance, u32 oldBalance);
@@ -170,7 +171,7 @@ bool8 Mom_CheckForGiftPurchase(u32 newBalance, u32 oldBalance, bool8 isAutomatic
     if (FlagGet(FLAG_MOM_HAS_GIFT))
         return FALSE;
 
-    if (Mom_CheckSequentialGifts(newBalance, &purchasedItem))
+    if (Mom_CheckSequentialGifts(newBalance, &purchasedItem, &quantity))
     {
         if (purchasedItem == MOM_GIFT_STARTER_DOLL)
         {
@@ -209,7 +210,6 @@ bool8 Mom_CheckForGiftPurchase(u32 newBalance, u32 oldBalance, bool8 isAutomatic
 #endif
         }
 
-        quantity = isDecoration ? 1 : MOM_BULK_FACTOR;
         Mom_AddItemToPC(purchasedItem, quantity, isDecoration);
 
         VarSet(VAR_MOM_GIFT_ITEM, purchasedItem);
@@ -241,15 +241,24 @@ static u32 Mom_GiftThreshold(u32 i)
     return min(threshold, (u32)MOM_MAX_MONEY);
 }
 
-// What gift i costs her: 15 items cost 15x, a decoration (one doll) its normal price.
-static u32 Mom_GiftCost(u32 i)
+// How many of gift i she buys: one doll, or MOM_BULK_FACTOR items scaled down by how much
+// the cap lowered the threshold (rounded): 15 for every item but the MASTER BALL's 10.
+static u32 Mom_GiftQuantity(u32 i)
 {
+    u32 fullThreshold = sMomGifts_Sequential[i].threshold * MOM_BULK_FACTOR;
+
     if (sMomGifts_Sequential[i].isDecoration)
-        return sMomGifts_Sequential[i].cost;
-    return sMomGifts_Sequential[i].cost * MOM_BULK_FACTOR;
+        return 1;
+    return (MOM_BULK_FACTOR * Mom_GiftThreshold(i) + fullThreshold / 2) / fullThreshold;
 }
 
-static bool8 Mom_CheckSequentialGifts(u32 balance, u16 *purchasedItem)
+// What gift i costs her: the item's price times how many she buys (a doll's normal price).
+static u32 Mom_GiftCost(u32 i)
+{
+    return sMomGifts_Sequential[i].cost * Mom_GiftQuantity(i);
+}
+
+static bool8 Mom_CheckSequentialGifts(u32 balance, u16 *purchasedItem, u16 *quantity)
 {
     struct MomSavingsData *mom = &gSaveBlock1Ptr->momSavings;
 
@@ -264,6 +273,7 @@ static bool8 Mom_CheckSequentialGifts(u32 balance, u16 *purchasedItem)
         mom->normalGiftFlags |= (1 << i);
         mom->momsMoney -= Mom_GiftCost(i);
         *purchasedItem = sMomGifts_Sequential[i].itemId;
+        *quantity = Mom_GiftQuantity(i);
 
         return TRUE;
     }
