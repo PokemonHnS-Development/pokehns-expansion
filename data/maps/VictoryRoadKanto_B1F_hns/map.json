@@ -239,6 +239,13 @@
       "elevation": 0,
       "item": "ITEM_PP_UP",
       "flag": "FLAG_HIDDEN_ITEM_VICTORYROADKANTO_B1F_PP_UP"
+    },
+    {
+      "type": "secret_base",
+      "x": 38,
+      "y": 11,
+      "elevation": 0,
+      "secret_base_id": "SECRET_BASE_HOENN_VICTORY_ROAD_B1F"
     }
   ],
   "game_version": "hns",

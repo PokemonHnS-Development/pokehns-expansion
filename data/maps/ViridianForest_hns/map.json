@@ -737,7 +737,7 @@
     },
     {
       "type": "secret_base",
-      "x": 50,
+      "x": 52,
       "y": 65,
       "elevation": 0,
       "secret_base_id": "SECRET_BASE_HOENN_VIRIDIAN_FOREST"

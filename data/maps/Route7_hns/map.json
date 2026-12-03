@@ -98,6 +98,13 @@
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
       "script": "Route7_EventScript_Door"
+    },
+    {
+      "type": "secret_base",
+      "x": 6,
+      "y": 3,
+      "elevation": 0,
+      "secret_base_id": "SECRET_BASE_HOENN_ROUTE7"
     }
   ],
   "game_version": "hns",

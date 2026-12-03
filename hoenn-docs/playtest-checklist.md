@@ -957,3 +957,11 @@ Lane B's `## 2.0 part NN` sections go below this line, at the end of the file.
 - [ ] The open entrances (vine-hung hollow, opened recess) look right on every tileset, day and night; the map renders were checked, not every spot in game.
 - [ ] Moving your base from one new spot to another works, and Teleport's SECRET BASE choice takes you to the new one.
 - [ ] ETHAN or LYRA's base call (P2a) rings for a base at a new Johto spot.
+
+## 2.3 P2c — 26 Kanto secret base spots (Dec 3)
+- [ ] Each new rock spot shows Hoenn's small square indent; tree spots look like plain trees until opened, as in Hoenn. Spots: Routes 1, 2, 3 (2), 4 (2), 6, 7, 8, 9 (3), 10 (2), 11 (2), 15 (2), 16 (2), 22 (2), MT. MOON (outside, by the flower garden), VICTORY ROAD 1F/B1F/B2F. (Route 1's tree, Route 9's wall and Victory Road 1F were tested in the emulator: open and make a base; Victory Road walked out.)
+- [ ] Every Johto and Kanto entrance (P2b's too) now looks like Hoenn's: opened rocks show the wide dark hollow, opened trees Hoenn's light vines, one strand each side of the trunk. Check they read as a way in on each tileset, day and night.
+- [ ] **Tree bases are Hoenn base trees set into the tree lines** (Brock, Dec 3), one per tree spot, in the region's greens, each in place of a regional tree with open ground in front: Ilex and Viridian Forest (hedge row, clearing), Routes 1, 2, 6, 7, 11 (2), 15 (2), 26 (2), 27, 29, 30, 31, 38, 39, 43, 44 and LAKE OF RAGE. Does each read as part of its tree line with no old tree's tip showing above it, is the path as wide as before, and do the old spots read as ordinary trees again? Walk round each one: its four blocks are solid, the canopy covers nothing you need, and your head draws over the trunk from below. (Routes 1, 30 and Ilex were tested in the emulator: Secret Power, a base made, open on map load.)
+- [ ] Moving out of a tree base (Secret Power at another spot) closes the old tree on both sides of the trunk: no strand left hanging on the right. (Opening by Secret Power and on map load were checked in the emulator on Route 1.)
+- [ ] Walk out of a Route 1 base (TREE3): the exit is bottom-left, behind the bush (not reached in the emulator).
+- [ ] Moving your base between Johto and Kanto spots works, and Teleport's SECRET BASE choice follows it.

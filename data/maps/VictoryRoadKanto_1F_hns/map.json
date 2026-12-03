@@ -294,6 +294,13 @@
       "elevation": 0,
       "item": "ITEM_ULTRA_BALL",
       "flag": "FLAG_ITEM_VICTORYROAD3_ULTRA_BALL"
+    },
+    {
+      "type": "secret_base",
+      "x": 23,
+      "y": 9,
+      "elevation": 0,
+      "secret_base_id": "SECRET_BASE_HOENN_VICTORY_ROAD_1F"
     }
   ],
   "game_version": "hns",

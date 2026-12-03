@@ -628,7 +628,7 @@
     {
       "type": "secret_base",
       "x": 36,
-      "y": 18,
+      "y": 15,
       "elevation": 0,
       "secret_base_id": "SECRET_BASE_HOENN_ILEX_FOREST"
     }

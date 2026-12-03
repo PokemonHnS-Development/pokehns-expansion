@@ -675,7 +675,7 @@
     },
     {
       "type": "secret_base",
-      "x": 50,
+      "x": 48,
       "y": 27,
       "elevation": 0,
       "secret_base_id": "SECRET_BASE_HOENN_LAKE_OF_RAGE"
