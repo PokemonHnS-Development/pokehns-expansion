@@ -73,7 +73,7 @@
 #include "constants/hoenn_journal.h"
 
 // ---- 2.1-35 (the sweep): shared flags ------------------------------------
-#define FLAG_HOENN_MET_WEEKEND_LEADER  (HOENN_21_FLAGS_SHARED + 0x00) // talked to a gym leader at a weekend spot (journal LEADER_WEEKENDS)
+#define FLAG_HOENN_MET_WEEKEND_LEADER  (HOENN_21_FLAGS_SHARED + 0x00) // unused since 2.3 P1 (was: met any leader at a weekend spot)
 // The strength mediums (after the full playtest, Nov 29): SERA in SAFFRON, SOLA in
 // MOSSDEEP move or clear a Pokémon's effort values. src/hoenn_ev_editor.c.
 #define FLAG_HOENN_MET_SERA            (HOENN_21_FLAGS_SHARED + 0x01) // SERA's introduction was given
@@ -235,6 +235,9 @@
 // data/hoenn/leader_weekends.json, whose "slot" picks the leader's three).
 #define HOENN_21_WEEKEND_FLAGS       (HOENN_21_LANE_B_FLAGS + 0x00) // 72 flags: +0x00-0x47
 #define FLAG_HOENN_CALL_WEEKENDS     (HOENN_21_LANE_B_FLAGS + 0x48) // May: the League's weekend memo
+// 2.3 P1: one "met at the weekend spot" flag per leader (FLAG_HOENN_WEEKEND_MET_<KEY>, by
+// slot), for the journal's leader rows. Shared +0x08-0x1F stay free for small 2.1 fixes.
+#define HOENN_WEEKEND_MET_FLAGS      (HOENN_21_FLAGS_SHARED + 0x20) // 24 flags: +0x20-0x37
 #include "constants/hoenn_weekends.h"
 
 // 2.1-21 to 23: fan-favorite chains (Brock, Misty, Blue; data/hoenn/fan_chains.json,

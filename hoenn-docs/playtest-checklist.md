@@ -893,3 +893,9 @@ Lane B's `## 2.0 part NN` sections go below this line, at the end of the file.
 - [ ] Goldenrod Dept. Store 5F sells TM94 ZEN HEADBUTT and TM96 SEED BOMB, Celadon 3F TM95 IRON HEAD, TM97 KNOCK OFF and TM99 HEAT WAVE, Lilycove 4F (left clerk) TM93 EARTH POWER and TM98 SUPERPOWER (all seen in the emulator), ₽3000 each.
 - [ ] Buy one, teach it from the bag (checked: KNOCK OFF to MACHAMP; LAPRAS NOT ABLE), and the TM stays in the bag. Do the learners feel right for the other six (e.g. ZEN HEADBUTT to SNORLAX, SEED BOMB to the grass starters, HEAT WAVE to fliers)?
 - [ ] The TM pocket lists TM93–TM99 in order after TM92, with two-digit numbers, and the HMs still read HM01–HM09 after them.
+## 2.3 P1 — a journal row per gym leader (Dec 2)
+- [ ] On a weekend, a beaten leader's GYM GUIDE line turns that leader's row from ??? to "Where's <LEADER>?" (checked for FALKNER), and the row shows on TODAY until you meet them.
+- [ ] Talking to the leader at the weekend spot marks the row found with where they go (checked for FALKNER at CHERRYGROVE). Try a Kanto and a Hoenn leader, and TATE & LIZA.
+- [ ] CHUCK's and ERIKA's rows (no gym guide) show as heard once you've beaten them; MAY's weekend call makes NORMAN's row heard.
+- [ ] The dolls from ELM, OAK and BIRCH now need every leader on their page met; check one page completes.
+
