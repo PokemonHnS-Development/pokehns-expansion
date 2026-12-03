@@ -84,8 +84,10 @@
 #define FLAG_HOENN_MET_MAVIS           (HOENN_21_FLAGS_SHARED + 0x06) // MAVIS's introduction was given
 #define FLAG_HOENN_CALL_MAVIS          (HOENN_21_FLAGS_SHARED + 0x07) // ETHAN or LYRA's call about MAVIS rang
 // 2.3 P2a: secret bases start in GOLDENROD (data/scripts/hoenn_bases_23.inc).
-#define FLAG_HOENN_CALL_NEIGHBOR_BASE  (HOENN_21_FLAGS_SHARED + 0x08) // ETHAN or LYRA's call about your Johto/Kanto base rang
+#define FLAG_HOENN_NEIGHBOR_BASE_SCENE (HOENN_21_FLAGS_SHARED + 0x08) // 2.3 P2a: ETHAN or LYRA showed you SECRET POWER in ILEX FOREST
 #define FLAG_HOENN_MET_BASE_CAMPER     (HOENN_21_FLAGS_SHARED + 0x09) // the GOLDENROD camper explained SECRET BASES
+// (+0x0A-0x0F and +0x38-0x3B are 2.3 P6's festivals, +0x10-0x1F P9's chains, +0x20-0x37 P1's weekend leaders)
+#define FLAG_HOENN_NEIGHBOR_TOWN_BLACKTHORN (HOENN_21_FLAGS_SHARED + 0x3C) // 2.3 P2a: ETHAN or LYRA's BLACKTHORN walk-up done
 
 // 2.1.3 (Bryan's notes, Dec 1): Mom buys at most one gift a day, and berries at most once a week.
 // Shared daily/weekly flags start at the spare blocks.
@@ -146,10 +148,14 @@
 #define HOENN_NEIGHBOR_DEMO_DONE 3 // they showed you how to catch and gave you POKé BALLS
 // 2.1-16: their in-person scenes (VAR_0x8004 for the specials). Each town's is
 // out while you're short of the badge that's next there; the lab's after 16.
-#define HOENN_NEIGHBOR_TOWN_VIOLET    0 // before FALKNER
-#define HOENN_NEIGHBOR_TOWN_AZALEA    1 // before your 2nd Johto badge
-#define HOENN_NEIGHBOR_TOWN_GOLDENROD 2 // before your 3rd
-#define HOENN_NEIGHBOR_TOWN_ECRUTEAK  3 // before your 4th
+// 2.3 P2a (Brock, Dec 3): VIOLET, AZALEA, GOLDENROD and ECRUTEAK were dropped
+// (they meet you at MR. POKéMON's and in ILEX FOREST instead), so 0-3 are
+// retired; BLACKTHORN takes 0's place with a flag of its own, because a save
+// may have 0's flag set from VIOLET.
+#define HOENN_NEIGHBOR_TOWN_BLACKTHORN 0 // 8 Johto badges, before the Johto title: ROUTE 45's shortcut
+#define HOENN_NEIGHBOR_TOWN_RETIRED_1  1 // was AZALEA
+#define HOENN_NEIGHBOR_TOWN_RETIRED_2  2 // was GOLDENROD
+#define HOENN_NEIGHBOR_TOWN_RETIRED_3  3 // was ECRUTEAK
 #define HOENN_NEIGHBOR_TOWN_OLIVINE   4 // before your 6th
 #define HOENN_NEIGHBOR_TOWN_VERMILION 5 // Johto champion, before all 8 Kanto badges
 #define HOENN_NEIGHBOR_TOWN_CERULEAN  6 // same

@@ -1,14 +1,16 @@
-@ Hoenn & Seek 2.3 P2a: secret bases start in GOLDENROD.
+@ Hoenn & Seek 2.3 P2a: secret bases start in ILEX FOREST.
 @
-@ A CAMPER outside the GOLDENROD DEPT. STORE gives TM43 SECRET POWER and is
-@ the one who explains bases (trees with a knot hole, rock walls with a square
-@ recess in Johto and Kanto; vines and small dents in Hoenn). Everyone after
-@ him only mentions them:
+@ ETHAN or LYRA meet you on the way through ILEX FOREST to GOLDENROD (after
+@ the second BADGE, once you have their number), give you TM43 SECRET POWER
+@ and show you the base tree there (Brock, Dec 3; it replaced their phone
+@ call about your base). Everyone after them only adds to it:
+@ - A CAMPER outside the GOLDENROD DEPT. STORE explains where spots are and
+@   what the DEPT. STORE sells. He gives TM43 only if you don't have it (you
+@   skipped the scene, or had no room).
 @ - ROUTE 111's SECRET POWER man (Emerald's) gives his short line instead of
-@   his long explanation once you already have the TM (from here or from LAKE
-@   OF RAGE), then leaves as he always did.
-@ - ETHAN or LYRA call when your base is in Johto or Kanto (call 115,
-@   src/hoenn_2_1_lane_a.c); Brendan's call stays for Hoenn bases.
+@   his long explanation once you already have the TM, then leaves as he
+@   always did.
+@ - Brendan's calls stay: one for a Johto/Kanto base, one for a Hoenn base.
 
 @ ---- The GOLDENROD camper --------------------------------------------------
 
@@ -69,9 +71,10 @@ HoennSeek_Text_BaseCamperExplain:
 	.string "square recess in it.\p"
 	.string "Stand in front of it, use SECRET\n"
 	.string "POWER and walk right in.\p"
-	.string "I've found them in ILEX FOREST and\n"
-	.string "on ROUTE 45. In KANTO, try VIRIDIAN\l"
-	.string "FOREST and MT. MOON.\p"
+	.string "Almost every route has one, and\n"
+	.string "so do caves like UNION CAVE and\l"
+	.string "DARK CAVE. KANTO's full of them\l"
+	.string "too, even VICTORY ROAD!\p"
 	.string "In HOENN, they say trees drop vines\n"
 	.string "and rock walls have small dents.\p"
 	.string "The DEPT. STORE here sells DOLLS\n"
@@ -119,20 +122,227 @@ HoennSeek_Text_Route111ManHasTM:
 	.string "rock walls have small dents. I'm\l"
 	.string "off to find the best one. Bye!$"
 
-@ ---- ETHAN or LYRA's base call (115) ----------------------------------------
+@ ---- ETHAN or LYRA's SECRET POWER lesson in ILEX FOREST ---------------------
+@ The trigger is (25,26), the one tile every way north to GOLDENROD crosses.
+@ They come down from (31,24), lead you to the base tree (entrance (36,15),
+@ used from (36,16)), open it with their MARILL's SECRET POWER
+@ (special HoennToggleBaseEntranceAt), give you TM43, close it again and go.
+@ Skipped if you already have a base (you know how they work).
 
-HoennSeek_EventScript_CallNeighborBase::
-	setflag FLAG_HOENN_CALL_NEIGHBOR_BASE
-	setflag FLAG_HOENN_CALL_JK_BASE
+HoennSeek_EventScript_IlexBaseLessonArm::
+	setflag FLAG_HOENN_HIDE_NEIGHBOR_TOWN
+	call HoennSeek_EventScript_NeighborSetGfx
+	goto_if_set FLAG_HOENN_NEIGHBOR_BASE_SCENE, HoennSeek_EventScript_IlexBaseLessonArmEnd
+	goto_if_unset FLAG_BADGE02_GET, HoennSeek_EventScript_IlexBaseLessonArmEnd
+	goto_if_set FLAG_HOENN_NEIGHBOR_PHONE_ETHAN, HoennSeek_EventScript_IlexBaseLessonArmBase
+	goto_if_set FLAG_HOENN_NEIGHBOR_PHONE_LYRA, HoennSeek_EventScript_IlexBaseLessonArmBase
+	return
+HoennSeek_EventScript_IlexBaseLessonArmBase:
+	special CheckPlayerHasSecretBase
+	goto_if_eq VAR_RESULT, TRUE, HoennSeek_EventScript_IlexBaseLessonArmEnd
+	setvar VAR_TEMP_1, 1
+HoennSeek_EventScript_IlexBaseLessonArmEnd:
+	return
+
+HoennSeek_EventScript_IlexBaseLesson::
+	lockall
+	setvar VAR_TEMP_1, 0
+	setflag FLAG_HOENN_NEIGHBOR_BASE_SCENE
 	call HoennSeek_EventScript_NeighborSpeaker
-	pokenavcall HoennSeek_Text_CallNeighborBase
-	goto HoennSeek_EventScript_CallEnd
+	clearflag FLAG_HOENN_HIDE_NEIGHBOR_TOWN
+	addobject LOCALID_HOENN_ILEX_NEIGHBOR
+	applymovement LOCALID_HOENN_ILEX_NEIGHBOR, HoennSeek_Movement_IlexNeighborArrive
+	waitmovement 0
+	applymovement OBJ_EVENT_ID_PLAYER, Common_Movement_FaceRight
+	waitmovement 0
+	msgbox HoennSeek_Text_IlexNeighborHello, MSGBOX_DEFAULT
+	closemessage
+	applymovement LOCALID_HOENN_ILEX_NEIGHBOR, HoennSeek_Movement_IlexNeighborToTree
+	applymovement OBJ_EVENT_ID_PLAYER, HoennSeek_Movement_IlexPlayerToTree
+	waitmovement LOCALID_HOENN_ILEX_NEIGHBOR
+	waitmovement OBJ_EVENT_ID_PLAYER
+	call HoennSeek_EventScript_NeighborSpeaker
+	msgbox HoennSeek_Text_IlexNeighborWatch, MSGBOX_DEFAULT
+	closemessage
+	playse SE_M_SCRATCH
+	setvar VAR_0x8004, 36
+	setvar VAR_0x8005, 15
+	special HoennToggleBaseEntranceAt
+	waitse
+	delay 20
+	applymovement LOCALID_HOENN_ILEX_NEIGHBOR, Common_Movement_FaceLeft
+	waitmovement 0
+	call HoennSeek_EventScript_NeighborSpeaker
+	msgbox HoennSeek_Text_IlexNeighborOpened, MSGBOX_DEFAULT
+	checkitem ITEM_TM_SECRET_POWER
+	goto_if_eq VAR_RESULT, TRUE, HoennSeek_EventScript_IlexBaseLessonHasTM
+	msgbox HoennSeek_Text_IlexNeighborGift, MSGBOX_DEFAULT
+	giveitem ITEM_TM_SECRET_POWER
+	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_IlexBaseLessonNoRoom
+	call HoennSeek_EventScript_NeighborSpeaker
+	goto HoennSeek_EventScript_IlexBaseLessonExplain
+HoennSeek_EventScript_IlexBaseLessonHasTM:
+	msgbox HoennSeek_Text_IlexNeighborHasTM, MSGBOX_DEFAULT
+	goto HoennSeek_EventScript_IlexBaseLessonExplain
+HoennSeek_EventScript_IlexBaseLessonNoRoom:
+	call HoennSeek_EventScript_NeighborSpeaker
+	msgbox HoennSeek_Text_IlexNeighborNoRoom, MSGBOX_DEFAULT
+HoennSeek_EventScript_IlexBaseLessonExplain:
+	msgbox HoennSeek_Text_IlexNeighborExplain, MSGBOX_DEFAULT
+	closemessage
+	applymovement LOCALID_HOENN_ILEX_NEIGHBOR, Common_Movement_FaceUp
+	waitmovement 0
+	playse SE_M_SCRATCH
+	setvar VAR_0x8004, 36
+	setvar VAR_0x8005, 15
+	special HoennToggleBaseEntranceAt
+	waitse
+	delay 20
+	applymovement LOCALID_HOENN_ILEX_NEIGHBOR, Common_Movement_FaceLeft
+	waitmovement 0
+	call HoennSeek_EventScript_NeighborSpeaker
+	msgbox HoennSeek_Text_IlexNeighborBye, MSGBOX_DEFAULT
+	closemessage
+	applymovement OBJ_EVENT_ID_PLAYER, HoennSeek_Movement_IlexPlayerStepAside
+	waitmovement 0
+	applymovement LOCALID_HOENN_ILEX_NEIGHBOR, HoennSeek_Movement_IlexNeighborLeave
+	waitmovement 0
+	removeobject LOCALID_HOENN_ILEX_NEIGHBOR
+	releaseall
+	end
 
-HoennSeek_Text_CallNeighborBase:
-	.string "Hi, it's me! Guess what I found on\n"
-	.string "my fieldwork today?\p"
-	.string "A SECRET BASE with your name on the\n"
-	.string "door! I didn't go in, promise.\p"
-	.string "PROF. ELM wants to know what\n"
-	.string "POKéMON live near it. Keep an eye\l"
-	.string "out for me, okay?$"
+@ Only seen if a script stops halfway; the object hides on the next load.
+HoennSeek_EventScript_IlexNeighborTalk::
+	lock
+	faceplayer
+	call HoennSeek_EventScript_NeighborSpeaker
+	msgbox HoennSeek_Text_IlexNeighborBye, MSGBOX_DEFAULT
+	release
+	end
+
+@ From (31,24): down to the path, then left to stand beside you at (26,26).
+HoennSeek_Movement_IlexNeighborArrive:
+	walk_down
+	walk_down
+	walk_left
+	walk_left
+	walk_left
+	walk_left
+	walk_left
+	step_end
+
+@ (26,26) to the tree's front (36,16); you follow a step behind to (35,16).
+HoennSeek_Movement_IlexNeighborToTree:
+	walk_right
+	walk_right
+	walk_right
+	walk_right
+	walk_right
+	walk_up
+	walk_up
+	walk_right
+	walk_right
+	walk_right
+	walk_up
+	walk_up
+	walk_up
+	walk_up
+	walk_up
+	walk_up
+	walk_up
+	walk_up
+	walk_right
+	walk_right
+	face_up
+	step_end
+
+HoennSeek_Movement_IlexPlayerToTree:
+	walk_right
+	walk_right
+	walk_right
+	walk_right
+	walk_right
+	walk_right
+	walk_up
+	walk_up
+	walk_right
+	walk_right
+	walk_right
+	walk_up
+	walk_up
+	walk_up
+	walk_up
+	walk_up
+	walk_up
+	walk_up
+	walk_up
+	walk_right
+	face_right
+	step_end
+
+@ Up to (35,15), out of the way of the corridor.
+HoennSeek_Movement_IlexPlayerStepAside:
+	walk_up
+	face_down
+	step_end
+
+@ Back down the corridor toward AZALEA.
+HoennSeek_Movement_IlexNeighborLeave:
+	walk_left
+	walk_left
+	walk_down
+	walk_down
+	walk_down
+	walk_down
+	walk_down
+	step_end
+
+HoennSeek_Text_IlexNeighborHello:
+	.string "{PLAYER}! I thought that was you!\p"
+	.string "I'm counting the trees in ILEX\n"
+	.string "FOREST for PROF. ELM. Some of them\l"
+	.string "are hiding something.\p"
+	.string "Come on, I'll show you!$"
+
+HoennSeek_Text_IlexNeighborWatch:
+	.string "See this old tree? Look at the\n"
+	.string "dark knot hole in the trunk.\p"
+	.string "Watch this.\n"
+	.string "MARILL, use SECRET POWER!$"
+
+HoennSeek_Text_IlexNeighborOpened:
+	.string "A vine dropped down! There's a\n"
+	.string "hollow inside, big enough for a\l"
+	.string "room. That's a SECRET BASE!$"
+
+HoennSeek_Text_IlexNeighborGift:
+	.string "I got an extra SECRET POWER TM.\n"
+	.string "Here, it's yours!$"
+
+HoennSeek_Text_IlexNeighborHasTM:
+	.string "Oh, you already have SECRET\n"
+	.string "POWER? Then you're all set!$"
+
+HoennSeek_Text_IlexNeighborNoRoom:
+	.string "Your bag's full? The CAMPER in\n"
+	.string "GOLDENROD hands them out too. Go\l"
+	.string "see him once you've made room.$"
+
+HoennSeek_Text_IlexNeighborExplain:
+	.string "Teach it to one of your POKéMON.\n"
+	.string "Then stand in front of a tree like\l"
+	.string "this, or a rock wall with a square\l"
+	.string "recess, and use it.\p"
+	.string "Walk in, and the place is yours.\n"
+	.string "You can only have one base, but\l"
+	.string "you can move whenever you like.\p"
+	.string "The CAMPER outside the GOLDENROD\n"
+	.string "DEPT. STORE knows lots of good\l"
+	.string "spots. The store sells DOLLS for\l"
+	.string "it, too!\p"
+	.string "I'll close this one up. Make your\n"
+	.string "own, okay?$"
+
+HoennSeek_Text_IlexNeighborBye:
+	.string "I still have half the forest to\n"
+	.string "count. See you, {PLAYER}!$"

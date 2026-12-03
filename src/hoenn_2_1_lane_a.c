@@ -227,12 +227,6 @@ u16 Hoenn21LaneADueCall(void)
     // (PROF. OAK knows her brother), once you've reached HOENN.
     if (NeighborHasPhone() && FlagGet(FLAG_VISITED_SLATEPORT_CITY) && !FlagGet(FLAG_HOENN_CALL_MAVIS))
         return HOENN_CALL_MAVIS;
-    // 2.3 P2a: ETHAN or LYRA came across your SECRET BASE in Johto or Kanto
-    // on their fieldwork. It stands in for Brendan's call about it
-    // (src/hoenn_phone.c waits for this one), which stays for Hoenn bases.
-    if (NeighborHasPhone() && HOENN_IS_JOHTO_KANTO_BASE(gSaveBlock1Ptr->secretBases[0].secretBaseId)
-     && !FlagGet(FLAG_HOENN_CALL_NEIGHBOR_BASE))
-        return HOENN_CALL_NEIGHBOR_BASE;
     return Hoenn21LaneBDueCall(); // lane B's 2.1 calls come next
 }
 
@@ -256,20 +250,17 @@ void HoennPlantBerryInSoil(void)
 // are "trainers" whose script isn't a battle, so they walk up to you when you
 // cross their sight (the fake-fight path, part 14). Scripts and texts:
 // data/scripts/hoenn_neighbor_towns.inc.
-extern const u8 HoennSeek_Text_NeighborTownViolet[];
-extern const u8 HoennSeek_Text_NeighborTownAzalea[];
-extern const u8 HoennSeek_Text_NeighborTownGoldenrod[];
-extern const u8 HoennSeek_Text_NeighborTownEcruteak[];
+extern const u8 HoennSeek_Text_NeighborTownBlackthorn[];
 extern const u8 HoennSeek_Text_NeighborTownOlivine[];
 extern const u8 HoennSeek_Text_NeighborTownVermilion[];
 extern const u8 HoennSeek_Text_NeighborTownCerulean[];
 extern const u8 HoennSeek_Text_NeighborTownPewter[];
 
 static const u8 *const sNeighborTownTexts[] = {
-    [HOENN_NEIGHBOR_TOWN_VIOLET]    = HoennSeek_Text_NeighborTownViolet,
-    [HOENN_NEIGHBOR_TOWN_AZALEA]    = HoennSeek_Text_NeighborTownAzalea,
-    [HOENN_NEIGHBOR_TOWN_GOLDENROD] = HoennSeek_Text_NeighborTownGoldenrod,
-    [HOENN_NEIGHBOR_TOWN_ECRUTEAK]  = HoennSeek_Text_NeighborTownEcruteak,
+    [HOENN_NEIGHBOR_TOWN_BLACKTHORN] = HoennSeek_Text_NeighborTownBlackthorn,
+    [HOENN_NEIGHBOR_TOWN_RETIRED_1] = NULL, // 2.3 P2a: AZALEA, GOLDENROD and ECRUTEAK were dropped
+    [HOENN_NEIGHBOR_TOWN_RETIRED_2] = NULL,
+    [HOENN_NEIGHBOR_TOWN_RETIRED_3] = NULL,
     [HOENN_NEIGHBOR_TOWN_OLIVINE]   = HoennSeek_Text_NeighborTownOlivine,
     [HOENN_NEIGHBOR_TOWN_VERMILION] = HoennSeek_Text_NeighborTownVermilion,
     [HOENN_NEIGHBOR_TOWN_CERULEAN]  = HoennSeek_Text_NeighborTownCerulean,
@@ -278,12 +269,14 @@ static const u8 *const sNeighborTownTexts[] = {
 STATIC_ASSERT(HOENN_NEIGHBOR_TOWN_COUNT == FLAG_HOENN_NEIGHBOR_TOWN_LAST - FLAG_HOENN_NEIGHBOR_TOWN_FIRST + 1, NeighborTownFlags);
 STATIC_ASSERT(ARRAY_COUNT(sNeighborTownTexts) == HOENN_NEIGHBOR_TOWN_OAKS_LAB, NeighborTownTexts);
 
-// The Johto badge count each town's scene must still be under.
-static const u8 sNeighborTownBadgesBelow[] = {
-    [HOENN_NEIGHBOR_TOWN_VIOLET] = 1, [HOENN_NEIGHBOR_TOWN_AZALEA] = 2,
-    [HOENN_NEIGHBOR_TOWN_GOLDENROD] = 3, [HOENN_NEIGHBOR_TOWN_ECRUTEAK] = 4,
-    [HOENN_NEIGHBOR_TOWN_OLIVINE] = 6,
-};
+// A town scene's "done" flag. BLACKTHORN has its own (2.3 P2a), since it took
+// over VIOLET's number and a save may have VIOLET's flag set.
+static u16 NeighborTownFlag(u32 town)
+{
+    if (town == HOENN_NEIGHBOR_TOWN_BLACKTHORN)
+        return FLAG_HOENN_NEIGHBOR_TOWN_BLACKTHORN;
+    return FLAG_HOENN_NEIGHBOR_TOWN_FIRST + town;
+}
 
 static bool32 NeighborTownOut(u32 town)
 {
@@ -293,13 +286,13 @@ static bool32 NeighborTownOut(u32 town)
         return FALSE;
     if (town == HOENN_NEIGHBOR_TOWN_OAKS_LAB)
         return kanto == 8 || FlagGet(FLAG_HOENN_NEIGHBOR_STAYED); // they work there afterwards
-    if (FlagGet(FLAG_HOENN_NEIGHBOR_TOWN_FIRST + town))
-        return FALSE;
-    // 2.1.3: Azalea's first visit has its own scenes (the well, KURT), so they wait until KURT is back home
-    if (town == HOENN_NEIGHBOR_TOWN_AZALEA && VarGet(VAR_AZALEA_TOWN_STATE) < 4)
-        return FALSE;
-    if (town < ARRAY_COUNT(sNeighborTownBadgesBelow))
-        return CountFlags(FLAG_BADGE01_GET, 8) < sNeighborTownBadgesBelow[town];
+    if (FlagGet(NeighborTownFlag(town)) || sNeighborTownTexts[town] == NULL)
+        return FALSE; // done, or a retired town
+    // 2.3 P2a: BLACKTHORN once CLAIR's badge is yours, on the way back toward NEW BARK
+    if (town == HOENN_NEIGHBOR_TOWN_BLACKTHORN)
+        return CountFlags(FLAG_BADGE01_GET, 8) == 8 && !FlagGet(FLAG_SYS_GAME_CLEAR);
+    if (town == HOENN_NEIGHBOR_TOWN_OLIVINE)
+        return CountFlags(FLAG_BADGE01_GET, 8) < 6;
     return FlagGet(FLAG_SYS_GAME_CLEAR) && kanto < 8;
 }
 
@@ -322,10 +315,10 @@ void HoennSeek_NeighborTownText(struct ScriptContext *ctx)
 {
     u32 town = gSpecialVar_0x8004;
 
-    if (town >= ARRAY_COUNT(sNeighborTownTexts))
-        town = 0;
+    if (town >= ARRAY_COUNT(sNeighborTownTexts) || sNeighborTownTexts[town] == NULL)
+        town = HOENN_NEIGHBOR_TOWN_OLIVINE;
     ctx->data[0] = (u32)sNeighborTownTexts[town];
-    FlagSet(FLAG_HOENN_NEIGHBOR_TOWN_FIRST + town);
+    FlagSet(NeighborTownFlag(town));
 }
 
 static bool32 NeighborOpenLand(s32 x, s32 y)

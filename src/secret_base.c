@@ -348,15 +348,12 @@ static void HoennBaseEntrancePartner(s16 x, s16 y, bool8 draw)
     }
 }
 
-// Opens or closes the secret base entrance metatile in front of the player.
-void ToggleSecretBaseEntranceMetatile(void)
+// Opens or closes the secret base entrance metatile at (x, y). Returns FALSE if
+// there's no entrance there. (Hoenn & Seek 2.3 P2a: split out of the function below.)
+static bool8 ToggleSecretBaseEntranceMetatileAt(s16 x, s16 y)
 {
     u16 i;
-    s16 x, y;
-    s16 metatileId;
-
-    GetXYCoordsOneStepInFrontOfPlayer(&x, &y);
-    metatileId = MapGridGetMetatileIdAt(x, y);
+    s16 metatileId = MapGridGetMetatileIdAt(x, y);
 
     // Look for entrance metatiles to open
     for (i = 0; i < ARRAY_COUNT(sSecretBaseEntranceMetatiles); i++)
@@ -366,7 +363,7 @@ void ToggleSecretBaseEntranceMetatile(void)
             MapGridSetMetatileIdAt(x, y, sSecretBaseEntranceMetatiles[i].openMetatileId | MAPGRID_IMPASSABLE);
             CurrentMapDrawMetatileAt(x, y);
             HoennBaseEntrancePartner(x, y, TRUE);
-            return;
+            return TRUE;
         }
     }
 
@@ -378,9 +375,27 @@ void ToggleSecretBaseEntranceMetatile(void)
             MapGridSetMetatileIdAt(x, y, sSecretBaseEntranceMetatiles[i].closedMetatileId | MAPGRID_IMPASSABLE);
             CurrentMapDrawMetatileAt(x, y);
             HoennBaseEntrancePartner(x, y, TRUE);
-            return;
+            return TRUE;
         }
     }
+    return FALSE;
+}
+
+// Opens or closes the secret base entrance metatile in front of the player.
+void ToggleSecretBaseEntranceMetatile(void)
+{
+    s16 x, y;
+
+    GetXYCoordsOneStepInFrontOfPlayer(&x, &y);
+    ToggleSecretBaseEntranceMetatileAt(x, y);
+}
+
+// Hoenn & Seek (2.3 P2a): the same at map tile (VAR_0x8004, VAR_0x8005), for ETHAN or
+// LYRA's SECRET POWER lesson in ILEX FOREST (data/scripts/hoenn_bases_23.inc).
+// VAR_RESULT is FALSE if there's no entrance there.
+void HoennToggleBaseEntranceAt(void)
+{
+    gSpecialVar_Result = ToggleSecretBaseEntranceMetatileAt(gSpecialVar_0x8004 + MAP_OFFSET, gSpecialVar_0x8005 + MAP_OFFSET);
 }
 
 static u8 GetNameLength(const u8 *secretBaseOwnerName)

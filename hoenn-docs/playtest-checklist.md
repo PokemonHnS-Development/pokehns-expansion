@@ -883,7 +883,7 @@ Lane B's `## 2.0 part NN` sections go below this line, at the end of the file.
 - [ ] Each new spot shows a closed entrance you can spot from the path: a dark knot on Johto's round trees, a small square recess in rock walls. Spots: Routes 26 (2), 27 (3), 29, 30, 31, 38, 39, 41 (2, Surf), 42 (2), 43, 44, 46, 47 (2), LAKE OF RAGE, UNION CAVE 1F/B1F/B2F, DARK CAVE (both sides, needs Flash), TOHJO FALLS, CLIFF EDGE CAVE, DRAGON'S DEN. (Route 29's tree and Union Cave 1F's wall were tested in the emulator: open, make a base, walk out.)
 - [ ] The open entrances (vine-hung hollow, opened recess) look right on every tileset, day and night; the map renders were checked, not every spot in game.
 - [ ] Moving your base from one new spot to another works, and Teleport's SECRET BASE choice takes you to the new one.
-- [ ] ETHAN or LYRA's base call (P2a) rings for a base at a new Johto spot.
+- [ ] BRENDAN's call rings for a base at a new Johto spot (ETHAN or LYRA's call is gone since the P2a rework).
 
 ## 2.3 P2c — 26 Kanto secret base spots (Dec 3)
 - [ ] Each new rock spot shows Hoenn's small square indent; tree spots look like plain trees until opened, as in Hoenn. Spots: Routes 1, 2, 3 (2), 4 (2), 6, 7, 8, 9 (3), 10 (2), 11 (2), 15 (2), 16 (2), 22 (2), MT. MOON (outside, by the flower garden), VICTORY ROAD 1F/B1F/B2F. (Route 1's tree, Route 9's wall and Victory Road 1F were tested in the emulator: open and make a base; Victory Road walked out.)
@@ -892,8 +892,12 @@ Lane B's `## 2.0 part NN` sections go below this line, at the end of the file.
 - [ ] Moving out of a tree base (Secret Power at another spot) closes the old tree on both sides of the trunk: no strand left hanging on the right. (Opening by Secret Power and on map load were checked in the emulator on Route 1.)
 - [ ] Walk out of a Route 1 base (TREE3): the exit is bottom-left, behind the bush (not reached in the emulator).
 - [ ] Moving your base between Johto and Kanto spots works, and Teleport's SECRET BASE choice follows it.
-## 2.3 P2a — secret bases start in Goldenrod (Dec 3)
-- [ ] GOLDENROD: the CAMPER by the DEPT. STORE gives TM43 on a fresh save, then explains bases; with TM43 already (LAKE OF RAGE's ball) he only explains. Later talks: "found a spot yet?", then a line about his own base once you have one.
-- [ ] Make a base in ILEX FOREST or on ROUTE 45 with ETHAN or LYRA's number: they call about it; BRENDAN doesn't call about that base afterwards.
-- [ ] Move the base to HOENN later: BRENDAN's Hoenn base call rings then (not before).
+## 2.3 P2a — secret bases start in Ilex Forest (Dec 3)
+- [ ] **ILEX FOREST, after AZALEA's badge:** walking north toward GOLDENROD, ETHAN or LYRA come down to meet you, lead you to the base tree, open it, give you TM43, close it and walk off. Then open it yourself with SECRET POWER. (Emulator-tested with the flags poked, scene and your own SECRET POWER after it.) Does the walk read well, and is the one-tile trigger (25,26) really on your way every time?
+- [ ] Without a free TM slot or with TM43 already, they still show you the tree (different lines).
+- [ ] GOLDENROD: the CAMPER by the DEPT. STORE explains spots and the dolls; he gives TM43 only if you somehow don't have it. Later talks: "found a spot yet?", then a line about his own base once you have one.
+- [ ] Make a base in Johto or Kanto: BRENDAN calls about it (no ETHAN/LYRA call any more). Move it to HOENN later: BRENDAN's Hoenn base call rings then.
+- [ ] **MR. POKéMON's house:** ETHAN or LYRA is there when you bring the EGG, OAK gives them a POKéDEX too, and they leave before MR. POKéMON heals you; then ROUTE 29's catching demo still happens. (Emulator-tested.)
+- [ ] **BLACKTHORN:** after CLAIR's badge, before the Johto title, they walk up near the south exit about ROUTE 45 back to NEW BARK. (Emulator-tested from the north at (21,44).) Can you slip past them along the sides? They don't show in VIOLET, AZALEA, GOLDENROD or ECRUTEAK any more.
+- [ ] LILYCOVE DEPT. STORE 5F's doll clerk sells only Hoenn dolls (8); GOLDENROD's Johto and CELADON's Kanto lists are unchanged. (Emulator-tested.)
 - [ ] ROUTE 111's SECRET POWER man: with TM43 he says one short line and walks off; the SLATEPORT TM salesman shows up after.
