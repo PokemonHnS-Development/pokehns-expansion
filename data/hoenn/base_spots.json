@@ -13,7 +13,7 @@
     "2-5, 6-9 and 1 (picked from mockups made with tools/hoenn/render_layout.py: Sky Pillar's",
     "lavender stone and tan parapets, the Sealed Chamber's sand and dark rock).",
     "johto_kanto_spots (2.0 part 13a): same fields on HnS maps; 'entrance' names a host in base_entrances.json, 'walkable' tiles get collision 0, variants 5-8 (9 is the sites').",
-    "2.3 P2c (Brock, Dec 3): a tree spot (a hoenn_tree entrance) is a 2x2 Hoenn base tree; x,y is its bottom-left block (the entrance, where the bg event goes), the other three blocks are x+1,y and the row above. All four get collision 1. Like Emerald's tree spots, each one takes the place of the front tree of a tree line (Brock: never narrow a path, leave room in front), so the path is unchanged and there is open ground in front; grounds (TL, TR, BL, BR) names the blocks the base tree is drawn over: the trees behind and the grass where the replaced tree stood. Ilex Forest and Viridian Forest keep standalone trees (in Ilex's hedge row and a Viridian clearing): their forest trees are 3 wide."
+    "2.3 P2c (Brock, Dec 3): a tree spot (a hoenn_tree entrance) is a 2x2 Hoenn base tree; x,y is its bottom-left block (the entrance, where the bg event goes), the other three blocks are x+1,y and the row above. All four get collision 1. Like Emerald's tree spots, each one takes the place of the front tree of a tree line (Brock: never narrow a path, leave room in front), so the path is unchanged and there is open ground in front; grounds (TL, TR, BL, BR) names the blocks the base tree is drawn over: the grass where the replaced tree stood. The replaced tree's tip, drawn on the row above (y-2), is cleared by the entrance generator (base_tree_blocks.json's behind), so no old tree shows above the base tree (Brock: no stacked trees). Ilex Forest and Viridian Forest keep standalone trees (in Ilex's hedge row and a Viridian clearing): their forest trees are 3 wide."
   ],
   "chambers": [
     {
@@ -246,7 +246,7 @@
       "map": "Route26_hns",
       "x": 21,
       "y": 48,
-      "grounds": ["0x24", "0x25", "0x08", "0x09"],
+      "grounds": ["0x08", "0x09", "0x08", "0x09"],
       "entrance": "ROUTE26_TREE",
       "group": "TREE1",
       "variant": 6
@@ -256,7 +256,7 @@
       "map": "Route26_hns",
       "x": 27,
       "y": 16,
-      "grounds": ["0x22", "0x25", "0x08", "0x09"],
+      "grounds": ["0x08", "0x09", "0x08", "0x09"],
       "entrance": "ROUTE26_TREE",
       "group": "TREE1",
       "variant": 7
@@ -266,7 +266,7 @@
       "map": "Route27_hns",
       "x": 78,
       "y": 17,
-      "grounds": ["0x24", "0x23", "0x00", "0x01"],
+      "grounds": ["0x00", "0x01", "0x00", "0x01"],
       "entrance": "NBT_TREE",
       "group": "TREE1",
       "variant": 8
@@ -304,7 +304,7 @@
       "map": "Route30_hns",
       "x": 28,
       "y": 29,
-      "grounds": ["0x22", "0x23", "0x08", "0x09"],
+      "grounds": ["0x08", "0x09", "0x08", "0x09"],
       "entrance": "CHERRYGROVE_TREE",
       "group": "TREE2",
       "variant": 6
@@ -314,7 +314,7 @@
       "map": "Route31_hns",
       "x": 34,
       "y": 9,
-      "grounds": ["0x24", "0x25", "0x08", "0x09"],
+      "grounds": ["0x08", "0x09", "0x08", "0x09"],
       "entrance": "CHERRYGROVE_TREE",
       "group": "TREE2",
       "variant": 7
@@ -324,7 +324,7 @@
       "map": "Route38_hns",
       "x": 22,
       "y": 22,
-      "grounds": ["0x24", "0x23", "0x08", "0x09"],
+      "grounds": ["0x08", "0x09", "0x08", "0x09"],
       "entrance": "FARMLAND_TREE",
       "group": "TREE2",
       "variant": 8
@@ -380,7 +380,7 @@
       "map": "Route43_hns",
       "x": 22,
       "y": 7,
-      "grounds": ["0x22", "0x25", "0x00", "0x01"],
+      "grounds": ["0x00", "0x01", "0x00", "0x01"],
       "entrance": "MAHOGANY_TREE",
       "group": "SHRUB1",
       "variant": 6
@@ -519,7 +519,7 @@
       "map": "Route2_hns",
       "x": 10,
       "y": 66,
-      "grounds": ["0x24", "0x25", "0x08", "0x09"],
+      "grounds": ["0x08", "0x09", "0x08", "0x09"],
       "entrance": "VIRIDIAN_CITY_TREE",
       "group": "TREE3",
       "variant": 7
@@ -529,7 +529,7 @@
       "map": "Route6_hns",
       "x": 54,
       "y": 29,
-      "grounds": ["0x24", "0x25", "0x08", "0x09"],
+      "grounds": ["0x08", "0x09", "0x08", "0x09"],
       "entrance": "VERMILION_TREE",
       "group": "TREE3",
       "variant": 8
@@ -539,7 +539,7 @@
       "map": "Route7_hns",
       "x": 6,
       "y": 3,
-      "grounds": ["0x24", "0x25", "0x08", "0x09"],
+      "grounds": ["0x08", "0x09", "0x08", "0x09"],
       "entrance": "CELADON_TREE",
       "group": "TREE4",
       "variant": 5
@@ -549,7 +549,7 @@
       "map": "Route11_hns",
       "x": 56,
       "y": 6,
-      "grounds": ["0x24", "0x25", "0x08", "0x08"],
+      "grounds": ["0x08", "0x08", "0x08", "0x08"],
       "entrance": "VERMILION_TREE",
       "group": "TREE4",
       "variant": 6
@@ -559,7 +559,7 @@
       "map": "Route11_hns",
       "x": 4,
       "y": 13,
-      "grounds": ["0x24", "0x25", "0x08", "0x09"],
+      "grounds": ["0x08", "0x09", "0x08", "0x09"],
       "entrance": "VERMILION_TREE",
       "group": "TREE4",
       "variant": 7
@@ -579,7 +579,7 @@
       "map": "Route15_hns",
       "x": 46,
       "y": 3,
-      "grounds": ["0x24", "0x25", "0x00", "0x01"],
+      "grounds": ["0x00", "0x01", "0x00", "0x01"],
       "entrance": "FUCHSIA_TREE",
       "group": "SHRUB2",
       "variant": 5

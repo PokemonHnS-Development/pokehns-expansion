@@ -163,7 +163,7 @@ def entrance_metatiles():
 SLOTS = "data/hoenn/base_spot_slots.json"
 
 
-def place_spot(spot, base_id, const, layouts, metatile, slots, blocks=None):
+def place_spot(spot, base_id, const, layouts, metatile, slots, blocks=None, behind=None):
     """Write a spot's entrance (and, for a 2x2 tree, its other three blocks: `blocks` lists
     (x, y, metatile)) with collision 1, and the secret_base bg event at x, y."""
     mpath = f"data/maps/{spot['map']}/map.json"
@@ -174,7 +174,11 @@ def place_spot(spot, base_id, const, layouts, metatile, slots, blocks=None):
     off = lambda x, y: (y * layout["width"] + x) * 2
     stamp = blocks or [(spot["x"], spot["y"], metatile)]
     walk = [tuple(c) for c in spot.get("walkable", [])]
-    cells = [(x, y) for x, y, _ in stamp] + walk
+    # A base tree set into a tree line (2.3 P2c): the row above it loses the tip of the
+    # tree it replaced (base_tree_blocks.json's "behind": [[x, y, block], ...]; each
+    # block keeps its collision and elevation).
+    retile = [(x, y, int(mt, 16)) for x, y, mt in behind or []]
+    cells = [(x, y) for x, y, _ in stamp] + walk + [(x, y) for x, y, _ in retile]
     # Moving a spot (part 17r): put back the blocks it overwrote at its old tiles, then
     # remember the blocks under the new ones, so the move can be undone again. A record
     # is {bin, x, y, cells: [[x, y, block], ...]} (2.3 P2c; older ones had one x, y, orig).
@@ -189,6 +193,9 @@ def place_spot(spot, base_id, const, layouts, metatile, slots, blocks=None):
                                "cells": [[x, y, struct.unpack_from("<H", data, off(x, y))[0]] for x, y in cells]}
     for x, y, mt in stamp:
         struct.pack_into("<H", data, off(x, y), mt | (1 << 10))  # collision 1, elevation 0
+    for x, y, mt in retile:
+        o = off(x, y)
+        struct.pack_into("<H", data, o, (struct.unpack_from("<H", data, o)[0] & ~0x3FF) | mt)
     for x, y in walk:
         o = off(x, y)
         struct.pack_into("<H", data, o, struct.unpack_from("<H", data, o)[0] & ~(3 << 10))
@@ -237,7 +244,8 @@ def main():
 
     # Part 13a: Johto/Kanto spots on HnS maps, with the entrances drawn into their tilesets.
     mts = entrance_metatiles()
-    trees = load("data/hoenn/base_tree_blocks.json")["spots"] if os.path.exists(P("data/hoenn/base_tree_blocks.json")) else {}
+    tree_data = load("data/hoenn/base_tree_blocks.json") if os.path.exists(P("data/hoenn/base_tree_blocks.json")) else {}
+    trees, behind = tree_data.get("spots", {}), tree_data.get("behind", {})
     jk_defs, jk_ids = [], []
     for spot in cfg.get("johto_kanto_spots", []):
         assert os.path.isdir(P(f"data/maps/{spot['map']}")) and spot["map"].endswith("_hns"), spot["map"]
@@ -250,7 +258,8 @@ def main():
             tl, tr, bl, br = (int(v, 16) for v in trees[spot["name"]])
             x, y = spot["x"], spot["y"]
             place_spot(spot, base_id, const, layouts, bl, slots,
-                       [(x, y - 1, tl), (x + 1, y - 1, tr), (x, y, bl), (x + 1, y, br)])
+                       [(x, y - 1, tl), (x + 1, y - 1, tr), (x, y, bl), (x + 1, y, br)],
+                       behind=behind.get(spot["name"]))
         else:
             place_spot(spot, base_id, const, layouts, mts[spot["entrance"]], slots)
     ids = [l.split()[2] for l in spot_defs + jk_defs]
