@@ -301,6 +301,7 @@ NewBarkTown_Lab_EventScript_MrPokemon::
 	waitfanfare
 	setflag FLAG_ENABLE_PROF_BIRCH_MATCH_CALL
 	msgbox NewBarkTown_Lab_Text_ElmDirections2, MSGBOX_DEFAULT
+	call HoennSeek_EventScript_ElmNeighborAhead @ Hoenn & Seek 2.3 P2a
 	closemessage
 	goto_if_eq VAR_FACING, DIR_EAST, NewBarkTown_Lab_EventScript_MrPokemonMovementSafe
 	applymovement LOCALID_ELM, NewBarkTown_Lab_Movement_CheckEmailSlow
@@ -326,6 +327,7 @@ NewBarkTown_Lab_EventScript_MrPokemonMovementSafe::
 CopNewBarkTown_Lab_EventScript_ElmState2::
 	msgbox NewBarkTown_Lab_Text_ElmDirections1, MSGBOX_DEFAULT
 	msgbox NewBarkTown_Lab_Text_ElmDirections2, MSGBOX_DEFAULT
+	call HoennSeek_EventScript_ElmNeighborAhead @ Hoenn & Seek 2.3 P2a
 	applymovement LOCALID_ELM, Common_Movement_WalkInPlaceFasterUp
 	waitmovement 0
 	closemessage
@@ -422,7 +424,7 @@ NewBarkTown_Lab_EventScript_PoliceYes::
 	closemessage
 	applymovement LOCALID_ELM, NewBarkTown_Lab_Movement_ElmStepForward
 	waitmovement 0
-	msgbox NewBarkTown_Lab_Text_ElmAfterTheft4, MSGBOX_DEFAULT
+	call HoennSeek_EventScript_ElmAfterTheftDex @ Hoenn & Seek 2.3 P2a (was msgbox NewBarkTown_Lab_Text_ElmAfterTheft4)
 	closemessage
 	setvar VAR_NEWBARKTOWN_LABSTATE, 5
 	setvar VAR_NEWBARK_TOWN_STATE, 4

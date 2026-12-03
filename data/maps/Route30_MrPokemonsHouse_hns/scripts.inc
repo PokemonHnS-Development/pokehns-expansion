@@ -14,7 +14,7 @@ MrPokemonHouse_EventScript_GiveEgg::
 	delay 55
 	waitmovement LOCALID_MRPOKEMON
 	turnobject LOCALID_MRPOKEMON, DIR_SOUTH
-	msgbox MrPokemonHouse_Text_Intro1, MSGBOX_DEFAULT
+	call HoennSeek_EventScript_MrPokemonIntro @ Hoenn & Seek 2.3 P2a (was msgbox MrPokemonHouse_Text_Intro1)
 	closemessage
 	applymovement OBJ_EVENT_ID_PLAYER, MrPokemonHouse_Movement_MeetMrPokemon
 	waitmovement 0
@@ -41,7 +41,7 @@ MrPokemonHouse_EventScript_GiveEgg::
 	call HoennSeek_EventScript_MrPokemonNeighborDex @ Hoenn & Seek 2.3 P2a
 
 	
-	msgbox MrPokemonHouse_Text_OakParting, MSGBOX_DEFAULT
+	call HoennSeek_EventScript_MrPokemonOakParting @ Hoenn & Seek 2.3 P2a (was msgbox MrPokemonHouse_Text_OakParting)
 	closemessage
 	applymovement LOCALID_ROUTE30_OAK, MrPokemonHouse_Movement_OakLeave
 	waitmovement 0

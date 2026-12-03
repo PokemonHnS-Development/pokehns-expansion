@@ -360,3 +360,84 @@ HoennSeek_Text_MrPokemonNeighborBye:
 	.string "Find me on ROUTE 29 on your way\n"
 	.string "back. I've got something to\l"
 	.string "show you!$"
+
+@ The other lines of the errand that know ETHAN or LYRA came along (Brock,
+@ Dec 3): PROF. ELM sends them to MR. POKéMON's too, MR. POKéMON greets you
+@ with them there, PROF. OAK sends you both off, and back at the lab ELM has
+@ already heard about the two POKéDEXES from them. Each falls back to HnS's
+@ own line when they weren't part of it (number never given).
+HoennSeek_EventScript_ElmNeighborAhead::
+	goto_if_ge VAR_HOENN_NEIGHBOR_STATE, HOENN_NEIGHBOR_DEMO_DONE, HoennSeek_EventScript_MrPokemonNeighborReturn
+	call HoennSeek_EventScript_NeighborBufferName
+	msgbox HoennSeek_Text_ElmNeighborAhead, MSGBOX_DEFAULT
+	return
+
+HoennSeek_EventScript_MrPokemonIntro::
+	goto_if_set FLAG_HOENN_HIDE_NEIGHBOR_TOWN, HoennSeek_EventScript_MrPokemonIntroAlone
+	msgbox HoennSeek_Text_MrPokemonIntroNeighbor, MSGBOX_DEFAULT
+	return
+HoennSeek_EventScript_MrPokemonIntroAlone:
+	msgbox MrPokemonHouse_Text_Intro1, MSGBOX_DEFAULT
+	return
+
+HoennSeek_EventScript_MrPokemonOakParting::
+	goto_if_set FLAG_HOENN_HIDE_NEIGHBOR_TOWN, HoennSeek_EventScript_MrPokemonOakPartingAlone
+	call HoennSeek_EventScript_NeighborBufferName
+	msgbox HoennSeek_Text_MrPokemonOakPartingBoth, MSGBOX_DEFAULT
+	return
+HoennSeek_EventScript_MrPokemonOakPartingAlone:
+	msgbox MrPokemonHouse_Text_OakParting, MSGBOX_DEFAULT
+	return
+
+HoennSeek_EventScript_ElmAfterTheftDex::
+	goto_if_lt VAR_HOENN_NEIGHBOR_STATE, HOENN_NEIGHBOR_PHONE, HoennSeek_EventScript_ElmAfterTheftDexAlone
+	call HoennSeek_EventScript_NeighborBufferName
+	msgbox HoennSeek_Text_ElmAfterTheftDexBoth, MSGBOX_DEFAULT
+	return
+HoennSeek_EventScript_ElmAfterTheftDexAlone:
+	msgbox NewBarkTown_Lab_Text_ElmAfterTheft4, MSGBOX_DEFAULT
+	return
+
+HoennSeek_Text_ElmNeighborAhead:
+	.string "Oh, and {STR_VAR_1} is going to\n"
+	.string "MR. POKéMON's too, to take notes\l"
+	.string "for me. You'll see each other there!$"
+
+HoennSeek_Text_MrPokemonIntroNeighbor:
+	.string "Hello, hello! You must be\n"
+	.string "{PLAYER}.\p"
+	.string "PROF.ELM said that you would\n"
+	.string "visit. Your friend beat you here!$"
+
+HoennSeek_Text_MrPokemonOakPartingBoth:
+	.string "You two, go meet many kinds\n"
+	.string "of POKéMON and complete\l"
+	.string "those POKéDEXES!\p"
+	.string "But I've stayed too long.\p"
+	.string "I have to get to GOLDENROD\n"
+	.string "for my usual radio show.\p"
+	.string "{PLAYER}, {STR_VAR_1}, I'm counting\n"
+	.string "on you both!$"
+
+HoennSeek_Text_ElmAfterTheftDexBoth:
+	.string "But… Is it a POKéMON EGG?\p"
+	.string "If it is, it is a great\n"
+	.string "new discovery!\p"
+	.string "{STR_VAR_1} already told me the\n"
+	.string "other news.\p"
+	.string "PROF.OAK gave you each a\n"
+	.string "POKéDEX! Th-that's incredible!\p"
+	.string "He is superb at seeing the\n"
+	.string "potential of people as trainers.\p"
+	.string "Wow, {PLAYER}. You may have what\n"
+	.string "it takes to become the CHAMPION.\p"
+	.string "You seem to be getting on\n"
+	.string "great with POKéMON too.\p"
+	.string "You should take the POKéMON\n"
+	.string "GYM challenge.\p"
+	.string "The closest GYM would be the\n"
+	.string "one in VIOLET CITY.\p"
+	.string "…{PLAYER}. The road to the\n"
+	.string "championship will be a long one.\p"
+	.string "Before you leave, make sure\n"
+	.string "that you talk to your mom.$"
