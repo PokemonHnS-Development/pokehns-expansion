@@ -303,7 +303,17 @@ def tip_cleared(host, mid, cleared):
     ents = host.entries(mid)
     if not any(e & 0x3FF in TREE_TIP_TILES for e in ents[4:]):
         return None
-    new = ents[:4] + [0 if e & 0x3FF in TREE_TIP_TILES or e & 0x3FF == 0 else e for e in ents[4:]]
+    # The bottom layer still has the dark gap between this tree and the one below
+    # (tile 0x1D1 in a 0x14/0x15 block); a tree that ends there has 0x1EB (0x24/0x25).
+    # The map comes from the host primary's own 0x14 -> 0x24 and 0x15 -> 0x25 pairs.
+    sub = {}
+    for a, b in ((0x14, 0x24), (0x15, 0x25)):
+        if a < len(host.prim_mt) // 8:
+            for x, y in zip(host.entries(a)[:4], host.entries(b)[:4]):
+                if x != y:
+                    sub[x & 0x3FF] = y & 0x3FF
+    new = [(e & ~0x3FF) | sub.get(e & 0x3FF, e & 0x3FF) for e in ents[:4]] + \
+          [0 if e & 0x3FF in TREE_TIP_TILES or e & 0x3FF == 0 else e for e in ents[4:]]
     key = tuple(new)
     if key not in cleared:
         same = [i for i in list(range(min(len(host.prim_mt) // 8, NUM_PRIMARY))) + [NUM_PRIMARY + j for j in range(host.count())]
