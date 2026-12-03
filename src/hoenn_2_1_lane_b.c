@@ -136,6 +136,9 @@ u16 Hoenn21LaneBDueCall(void)
     // 2.3 P9c: May heard SABRINA's letter story from the GOLDENROD station master.
     if (FlagGet(FLAG_HOENN_BM_PHONE) && HoennChainCallDue(HOENN_CHAIN_SABRINA, FLAG_HOENN_CALL_SABRINA_CHAIN))
         return HOENN_CALL_SABRINA_CHAIN;
+    // 2.3 P9d: May was in the audience for JUAN's contest.
+    if (FlagGet(FLAG_HOENN_BM_PHONE) && HoennChainCallDue(HOENN_CHAIN_JUAN, FLAG_HOENN_CALL_JUAN_CHAIN))
+        return HOENN_CALL_JUAN_CHAIN;
     return HOENN_CALL_NONE; // the end of the chain
 }
 

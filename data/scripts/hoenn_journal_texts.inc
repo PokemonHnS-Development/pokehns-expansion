@@ -1096,3 +1096,18 @@ HoennSeek_Text_JournalFriendBrockFoundText::
 HoennSeek_Text_JournalFriendBrockWhen::
 	.string "Once a day, on ROUTE 115's beach.$"
 
+HoennSeek_Text_JournalJuanWeekendsHint::
+	.string "JUAN's last show?$"
+
+HoennSeek_Text_JournalJuanWeekendsTitle::
+	.string "JUAN's CONTEST$"
+
+HoennSeek_Text_JournalJuanWeekendsRumor::
+	.string "JUAN watches the CONTESTS in\nLILYCOVE every weekend. They say\lhe wants to enter one himself,\lonce, before he retires.$"
+
+HoennSeek_Text_JournalJuanWeekendsFoundText::
+	.string "JUAN's last CONTEST: the MUSEUM's\npaintings, a rehearsal over\lSOOTOPOLIS's water, WALLACE in the\lfront row, and a LUVDISC DOLL.$"
+
+HoennSeek_Text_JournalJuanWeekendsWhen::
+	.string "All day.$"
+

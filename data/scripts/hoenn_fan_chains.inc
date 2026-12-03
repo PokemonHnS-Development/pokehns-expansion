@@ -321,3 +321,51 @@ HoennSeek_Text_ChainPool_SABRINA_15::
 
 HoennSeek_Text_ChainPool_SABRINA_16::
 	.string "HOENN's CHAMPION too. ...That one\nI didn't see coming. Thank you.\lIt's nice to be surprised.$"
+
+HoennSeek_Text_ChainPool_JUAN_0::
+	.string "WALLACE visits SOOTOPOLIS more\noften since the CONTEST. He says\lit's to see the city. He asks me\lfor advice every time.$"
+
+HoennSeek_Text_ChainPool_JUAN_1::
+	.string "The CONTEST HALL asked me to judge\nnext season. I said yes, on one\lcondition: they let me dance at\lthe end.$"
+
+HoennSeek_Text_ChainPool_JUAN_2::
+	.string "Beauty in battle isn't about\nlooking pretty. It's about every\lmove meaning something.$"
+
+HoennSeek_Text_ChainPool_JUAN_3::
+	.string "My LUVDISC has become quite vain\nsince the CONTEST.\pIt looks at itself in every puddle\nnow. I can't blame it.$"
+
+HoennSeek_Text_ChainPool_JUAN_4::
+	.string "A MILOTIC. Oh, my. It's the most\nbeautiful POKéMON there is, and it\lknows exactly who raised it.$"
+
+HoennSeek_Text_ChainPool_JUAN_5::
+	.string "A FEEBAS. Most people never look\ntwice. You did. Keep looking. One\lday everyone else will too.$"
+
+HoennSeek_Text_ChainPool_JUAN_6::
+	.string "Your LUVDISC and mine are swimming\nin circles around each other. A\ltiny CONTEST, just for them.$"
+
+HoennSeek_Text_ChainPool_JUAN_7::
+	.string "A KINGDRA! My first partner. Mine\nwas a HORSEA from SOOTOPOLIS's\llake, before WALLACE was born.$"
+
+HoennSeek_Text_ChainPool_JUAN_8::
+	.string "A LAPRAS. It carries people across\nthe sea and sings while it does.\lThat's beauty in battle too.$"
+
+HoennSeek_Text_ChainPool_JUAN_9::
+	.string "Your VAPOREON's tail is moving\nlike the water. It's dancing and\ldoesn't even know it.$"
+
+HoennSeek_Text_ChainPool_JUAN_10::
+	.string "You met KYOGRE. My whole city\nstill remembers the rain. You must\lhave been very calm in front\lof it.$"
+
+HoennSeek_Text_ChainPool_JUAN_11::
+	.string "RAYQUAZA came down over SOOTOPOLIS\nonce. You went up to meet it\linstead. Bold. I like bold.$"
+
+HoennSeek_Text_ChainPool_JUAN_12::
+	.string "MISTY from CERULEAN wrote to me\nabout her water show. She wants\ltips. I'm sending her a LUVDISC.$"
+
+HoennSeek_Text_ChainPool_JUAN_13::
+	.string "You beat RED on MT. SILVER. No\nCONTEST, no applause. Just snow.\lSometimes the best shows have\lno audience.$"
+
+HoennSeek_Text_ChainPool_JUAN_14::
+	.string "BADGES from two regions, and now\nHOENN's. You collect them like\lCONTEST ribbons. With style.$"
+
+HoennSeek_Text_ChainPool_JUAN_15::
+	.string "You beat WALLACE. My student, and\nthe most beautiful battler I know.\lI'm proud of you both.$"

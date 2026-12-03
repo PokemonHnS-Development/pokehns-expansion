@@ -288,6 +288,13 @@
 #define VAR_HOENN_CHAIN_SABRINA          (HOENN_23_CHAIN_VARS + 4)
 #define VAR_HOENN_CHAIN_SABRINA_WEEKEND  (HOENN_23_CHAIN_VARS + 5)
 #define HOENN_CHAIN_SABRINA 5
+// Juan (2.3 P9d): the CONTEST LOBBY → the LILYCOVE MUSEUM 2F → SOOTOPOLIS's GYM island → the LOBBY, a LUVDISC DOLL.
+#define FLAG_HOENN_CHAIN_JUAN_MUSEUM     (HOENN_23_CHAIN_FLAGS + 12) // hides Juan at the LILYCOVE MUSEUM 2F
+#define FLAG_HOENN_CHAIN_JUAN_ISLAND     (HOENN_23_CHAIN_FLAGS + 13) // hides Juan on SOOTOPOLIS's GYM island
+#define FLAG_HOENN_CALL_JUAN_CHAIN       (HOENN_23_CHAIN_FLAGS + 15) // May's call once the doll is yours
+#define VAR_HOENN_CHAIN_JUAN             (HOENN_23_CHAIN_VARS + 6)
+#define VAR_HOENN_CHAIN_JUAN_WEEKEND     (HOENN_23_CHAIN_VARS + 7)
+#define HOENN_CHAIN_JUAN 6
 // 2.1-30: RYAN at the BATTLE FRONTIER (src/hoenn_ryan.c; THE LIBRARIAN left in 2.1-36c).
 #define FLAG_HOENN_RYAN_MET          (HOENN_21_LANE_B_FLAGS + 0x55) // the first meeting is done
 #define FLAG_HOENN_CALL_RYAN         (HOENN_21_LANE_B_FLAGS + 0x56) // May's call: BRENDAN saw you meet him

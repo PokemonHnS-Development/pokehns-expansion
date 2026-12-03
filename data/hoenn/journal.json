@@ -467,6 +467,12 @@
      "found_text": "BROCK, the athlete on ROUTE 115's beach. Not the GYM LEADER! One battle a day.",
      "found": [{"flag": "FLAG_HOENN_MET_BROCK"}],
      "heard": {},
-     "when": {"repeat": true, "text": "Once a day, on ROUTE 115's beach."}}
+     "when": {"repeat": true, "text": "Once a day, on ROUTE 115's beach."}},
+    {"key": "JUAN_WEEKENDS", "page": "hoenn", "hint": "JUAN's last show?", "title": "JUAN's CONTEST",
+     "rumor": "JUAN watches the CONTESTS in LILYCOVE every weekend. They say he wants to enter one himself, once, before he retires.",
+     "found_text": "JUAN's last CONTEST: the MUSEUM's paintings, a rehearsal over SOOTOPOLIS's water, WALLACE in the front row, and a LUVDISC DOLL.",
+     "found": [{"var": "VAR_HOENN_CHAIN_JUAN", "min": 4}],
+     "heard": {"if": [{"var": "VAR_HOENN_CHAIN_JUAN", "min": 1}]},
+     "when": {"days": ["SAT", "SUN"]}}
   ]
 }

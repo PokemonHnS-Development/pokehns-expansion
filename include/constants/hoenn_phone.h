@@ -104,5 +104,6 @@
 #define HOENN_CALL_WHITNEY_CHAIN (HOENN_CALL_21_LANE_B_FIRST + 5) // 2.3 P9a: May heard WHITNEY on the radio
 #define HOENN_CALL_MORTY_CHAIN (HOENN_CALL_21_LANE_B_FIRST + 6) // 2.3 P9b: Brendan heard about MORTY's dance
 #define HOENN_CALL_SABRINA_CHAIN (HOENN_CALL_21_LANE_B_FIRST + 7) // 2.3 P9c: May heard SABRINA's letter story
+#define HOENN_CALL_JUAN_CHAIN (HOENN_CALL_21_LANE_B_FIRST + 8) // 2.3 P9d: May was in JUAN's audience
 
 #endif // GUARD_CONSTANTS_HOENN_PHONE_H

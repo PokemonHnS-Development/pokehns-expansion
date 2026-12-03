@@ -902,3 +902,12 @@ Lane B's `## 2.0 part NN` sections go below this line, at the end of the file.
 - [ ] MAY's call about the letter rings once the chain is done and you have her number (not tested in the emulator).
 - [ ] The journal's Kanto page has "SABRINA's letter" (heard after step 1, found after step 4) and it shows on TODAY on weekends. The Kanto page has one more entry, so the MEW DOLL needs this chain too.
 - [ ] The ABRA DOLL sits on a desk or mat in a secret base.
+
+## 2.3 P9d — JUAN's weekend chain (Dec 3)
+- [ ] With JUAN beaten (8 HOENN badges), on a SATURDAY or SUNDAY: his CONTEST LOBBY spot (he wants to enter a CONTEST once, for WALLACE), the next weekend the LILYCOVE MUSEUM 2F (the CONTEST paintings, PRISM SCALE), the next weekend SOOTOPOLIS's GYM island, reached by SURF (a rehearsal with his LUVDISC, DRAGON SCALE), then the LOBBY again (WALLACE stood up; LUVDISC DOLL to the PC). Played through in the emulator, one weekend per step; does he sound like himself?
+- [ ] The MUSEUM 2F curator's first-visit scene plays before you can reach JUAN on a first visit (seen in the emulator); is that fine, or should JUAN wait downstairs?
+- [ ] While he's at the MUSEUM or on the island, his LOBBY spot is empty and the SOOTOPOLIS GYM guide says where he is.
+- [ ] His pool lines after the chain (MILOTIC, FEEBAS, LUVDISC, KINGDRA, LAPRAS or VAPOREON following you; KYOGRE or RAYQUAZA caught; MISTY's chain, RED, 16 badges, WALLACE) come up in turn on later weekends.
+- [ ] MAY's call about the CONTEST rings once the chain is done and you have her number (not tested in the emulator).
+- [ ] The journal's Hoenn page has "JUAN's CONTEST" (heard after step 1, found after step 4) and it shows on TODAY on weekends. The Hoenn page has one more entry, so the JIRACHI DOLL needs this chain too.
+- [ ] The LUVDISC DOLL sits on a desk or mat in a secret base.

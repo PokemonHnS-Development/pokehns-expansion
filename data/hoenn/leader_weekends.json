@@ -438,6 +438,7 @@
       "gym": "SootopolisCity_Gym_1F", "trainer": "OBJ_EVENT_GFX_JUAN", "story_flag": "0",
       "beaten": "FLAG_HOENN_STAMP_GYM_8", "guide": "SootopolisCity_Gym_1F_EventScript_GymGuide", "dojo": null, "cameo": null,
       "rematch": {"if_set": "FLAG_HOENN_STAMP_WALLACE", "script": "HoennSeek_EventScript_RematchJuan"},
+      "chain": "HoennSeek_EventScript_ChainSpot_JUAN",
       "spot": {"map": "LilycoveCity_ContestLobby_hoenn", "x": 2, "y": 8, "facing": "UP", "elevation": 3},
       "line": [
         "Ah, {PLAYER}. What a pleasant surprise.",
@@ -447,7 +448,17 @@
       "guide_line": [
         "JUAN is at the CONTEST HALL in LILYCOVE CITY this weekend. He never misses a show.",
         "He'll be back on MONDAY."
-      ]
+      ],
+      "guide_chain_lines": {
+        "FLAG_HOENN_CHAIN_JUAN_MUSEUM": [
+          "JUAN's at the LILYCOVE MUSEUM this weekend, looking at the CONTEST paintings.",
+          "He says he's studying. He'll be back on MONDAY."
+        ],
+        "FLAG_HOENN_CHAIN_JUAN_ISLAND": [
+          "JUAN's right outside, on the island, rehearsing over the water. Don't tell him I told you.",
+          "He'll be back inside on MONDAY."
+        ]
+      }
     }
   ]
 }

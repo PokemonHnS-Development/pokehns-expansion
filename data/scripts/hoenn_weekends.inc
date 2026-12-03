@@ -472,16 +472,34 @@ HoennSeek_EventScript_Weekend_JUAN::
 	lock
 	faceplayer
 	setflag FLAG_HOENN_MET_WEEKEND_LEADER @ 2.1-35: the journal's LEADER_WEEKENDS is found
+	call HoennSeek_EventScript_ChainSpot_JUAN
+	goto_if_eq VAR_RESULT, TRUE, HoennSeek_EventScript_Weekend_JUAN_Rematch
 	msgbox HoennSeek_Text_Weekend_JUAN, MSGBOX_DEFAULT
+HoennSeek_EventScript_Weekend_JUAN_Rematch:
 	goto_if_set FLAG_HOENN_STAMP_WALLACE, HoennSeek_EventScript_RematchJuan
 	closemessage
 	release
 	end
 
 HoennSeek_EventScript_WeekendGuide_JUAN::
-	goto_if_set FLAG_HOENN_WEEKEND_SPOT_JUAN, SootopolisCity_Gym_1F_EventScript_GymGuide
+	goto_if_unset FLAG_HOENN_WEEKEND_SPOT_JUAN, HoennSeek_EventScript_WeekendGuide_JUAN_Spot
+	goto_if_unset FLAG_HOENN_CHAIN_JUAN_MUSEUM, HoennSeek_EventScript_WeekendGuide_JUAN_0
+	goto_if_unset FLAG_HOENN_CHAIN_JUAN_ISLAND, HoennSeek_EventScript_WeekendGuide_JUAN_1
+	goto SootopolisCity_Gym_1F_EventScript_GymGuide
+
+HoennSeek_EventScript_WeekendGuide_JUAN_Spot:
 	setflag FLAG_HOENN_HEARD_LEADER_WEEKENDS @ 2.1-35: the journal heard it from a guide
 	msgbox HoennSeek_Text_WeekendGuide_JUAN, MSGBOX_NPC
+	end
+
+HoennSeek_EventScript_WeekendGuide_JUAN_0:
+	setflag FLAG_HOENN_HEARD_LEADER_WEEKENDS @ 2.1-35: the journal heard it from a guide
+	msgbox HoennSeek_Text_WeekendGuide_JUAN_0, MSGBOX_NPC
+	end
+
+HoennSeek_EventScript_WeekendGuide_JUAN_1:
+	setflag FLAG_HOENN_HEARD_LEADER_WEEKENDS @ 2.1-35: the journal heard it from a guide
+	msgbox HoennSeek_Text_WeekendGuide_JUAN_1, MSGBOX_NPC
 	end
 
 HoennSeek_Text_Weekend_FALKNER:
@@ -657,3 +675,9 @@ HoennSeek_Text_Weekend_JUAN:
 
 HoennSeek_Text_WeekendGuide_JUAN:
 	.string "JUAN is at the CONTEST HALL in\nLILYCOVE CITY this weekend. He\lnever misses a show.\pHe'll be back on MONDAY.$"
+
+HoennSeek_Text_WeekendGuide_JUAN_0:
+	.string "JUAN's at the LILYCOVE MUSEUM this\nweekend, looking at the\lCONTEST paintings.\pHe says he's studying. He'll be\nback on MONDAY.$"
+
+HoennSeek_Text_WeekendGuide_JUAN_1:
+	.string "JUAN's right outside, on the\nisland, rehearsing over the water.\lDon't tell him I told you.\pHe'll be back inside on MONDAY.$"

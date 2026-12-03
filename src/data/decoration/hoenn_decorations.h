@@ -101,6 +101,13 @@ static const u8 DecorDesc_ABRA_DOLL[] = _(
         "one stays put.");
 static const u16 DecorGfx_ABRA_DOLL[] = {OBJ_EVENT_GFX_MON_BASE + SPECIES_ABRA};
 
+// 2.3 P9d: JUAN's reward at the end of his weekend chain.
+static const u8 DecorDesc_LUVDISC_DOLL[] = _(
+    "JUAN's partner in\n"
+        "his last CONTEST.\n"
+        "WALLACE stood up.");
+static const u16 DecorGfx_LUVDISC_DOLL[] = {OBJ_EVENT_GFX_MON_BASE + SPECIES_LUVDISC};
+
 #define HOENN_DECORATION_HEADERS \
     [DECOR_SUDOWOODO_DOLL] = {.id = DECOR_SUDOWOODO_DOLL, .name = _("SUDOWOODO DOLL"), .permission = DECORPERM_SPRITE, \
         .shape = DECORSHAPE_1x1, .category = DECORCAT_DOLL, .price = 6000, \
@@ -147,6 +154,9 @@ static const u16 DecorGfx_ABRA_DOLL[] = {OBJ_EVENT_GFX_MON_BASE + SPECIES_ABRA};
     [DECOR_ABRA_DOLL] = {.id = DECOR_ABRA_DOLL, .name = _("ABRA DOLL"), .permission = DECORPERM_SPRITE, \
         .shape = DECORSHAPE_1x1, .category = DECORCAT_DOLL, .price = 0, \
         .description = DecorDesc_ABRA_DOLL, .tiles = DecorGfx_ABRA_DOLL}, \
+    [DECOR_LUVDISC_DOLL] = {.id = DECOR_LUVDISC_DOLL, .name = _("LUVDISC DOLL"), .permission = DECORPERM_SPRITE, \
+        .shape = DECORSHAPE_1x1, .category = DECORCAT_DOLL, .price = 0, \
+        .description = DecorDesc_LUVDISC_DOLL, .tiles = DecorGfx_LUVDISC_DOLL}, \
 
 #define HOENN_DECORATION_ICONS \
     [DECOR_SUDOWOODO_DOLL] = {NULL, NULL}, \
@@ -164,3 +174,4 @@ static const u16 DecorGfx_ABRA_DOLL[] = {OBJ_EVENT_GFX_MON_BASE + SPECIES_ABRA};
     [DECOR_MILTANK_DOLL] = {NULL, NULL}, \
     [DECOR_GENGAR_DOLL] = {NULL, NULL}, \
     [DECOR_ABRA_DOLL] = {NULL, NULL}, \
+    [DECOR_LUVDISC_DOLL] = {NULL, NULL}, \

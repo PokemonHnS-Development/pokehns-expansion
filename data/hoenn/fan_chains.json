@@ -164,6 +164,29 @@
         {"if": [{"badges_min": 16}], "text": "Sixteen BADGES. I saw that the day you first walked into my GYM. I didn't say. You'd have stopped trying."},
         {"if": [{"flag": "FLAG_HOENN_STAMP_WALLACE"}], "text": "HOENN's CHAMPION too. ...That one I didn't see coming. Thank you. It's nice to be surprised."}
       ]
+    },
+    {
+      "key": "JUAN", "id": "HOENN_CHAIN_JUAN", "leader": "JUAN", "part": "2.3 P9d",
+      "stage_var": "VAR_HOENN_CHAIN_JUAN", "weekend_var": "VAR_HOENN_CHAIN_JUAN_WEEKEND",
+      "steps": ["spot", "FLAG_HOENN_CHAIN_JUAN_MUSEUM", "FLAG_HOENN_CHAIN_JUAN_ISLAND", "spot"],
+      "pool": [
+        {"text": "WALLACE visits SOOTOPOLIS more often since the CONTEST. He says it's to see the city. He asks me for advice every time."},
+        {"text": "The CONTEST HALL asked me to judge next season. I said yes, on one condition: they let me dance at the end."},
+        {"text": "Beauty in battle isn't about looking pretty. It's about every move meaning something."},
+        {"text": ["My LUVDISC has become quite vain since the CONTEST.", "It looks at itself in every puddle now. I can't blame it."]},
+        {"if": [{"follower": "MILOTIC"}], "text": "A MILOTIC. Oh, my. It's the most beautiful POKéMON there is, and it knows exactly who raised it."},
+        {"if": [{"follower": "FEEBAS"}], "text": "A FEEBAS. Most people never look twice. You did. Keep looking. One day everyone else will too."},
+        {"if": [{"follower": "LUVDISC"}], "text": "Your LUVDISC and mine are swimming in circles around each other. A tiny CONTEST, just for them."},
+        {"if": [{"follower": "KINGDRA"}], "text": "A KINGDRA! My first partner. Mine was a HORSEA from SOOTOPOLIS's lake, before WALLACE was born."},
+        {"if": [{"follower": "LAPRAS"}], "text": "A LAPRAS. It carries people across the sea and sings while it does. That's beauty in battle too."},
+        {"if": [{"follower": "VAPOREON"}], "text": "Your VAPOREON's tail is moving like the water. It's dancing and doesn't even know it."},
+        {"if": [{"caught": "KYOGRE"}], "text": "You met KYOGRE. My whole city still remembers the rain. You must have been very calm in front of it."},
+        {"if": [{"caught": "RAYQUAZA"}], "text": "RAYQUAZA came down over SOOTOPOLIS once. You went up to meet it instead. Bold. I like bold."},
+        {"if": [{"var": "VAR_HOENN_CHAIN_MISTY", "min": 4}], "text": "MISTY from CERULEAN wrote to me about her water show. She wants tips. I'm sending her a LUVDISC."},
+        {"if": [{"defeated": "TRAINER_RED_HNS"}], "text": "You beat RED on MT. SILVER. No CONTEST, no applause. Just snow. Sometimes the best shows have no audience."},
+        {"if": [{"badges_min": 16}], "text": "BADGES from two regions, and now HOENN's. You collect them like CONTEST ribbons. With style."},
+        {"if": [{"flag": "FLAG_HOENN_STAMP_WALLACE"}], "text": "You beat WALLACE. My student, and the most beautiful battler I know. I'm proud of you both."}
+      ]
     }
   ]
 }

@@ -666,3 +666,211 @@ HoennSeek_Text_CallSabrinaChain:
 	.string "He said a trainer went with her\n"
 	.string "every weekend. ...That's you,\l"
 	.string "isn't it? I knew it!$"
+
+@ ---------------------------------------------------------------- 2.3 P9d: JUAN's weekend chain
+@ Four weekends: the CONTEST LOBBY (WALLACE, his student, has never seen him in a
+@ CONTEST, and he wants to enter one, once), the LILYCOVE MUSEUM 2F (the CONTEST
+@ paintings: beauty that changes, like a FEEBAS; a PRISM SCALE), SOOTOPOLIS's GYM
+@ island (a rehearsal over the water with his LUVDISC; his first partner's DRAGON
+@ SCALE), the LOBBY again (he performed; WALLACE stood up in the front row; a
+@ LUVDISC DOLL). Same pattern as WHITNEY's above.
+
+HoennSeek_EventScript_ChainSpot_JUAN::
+	goto_if_ge VAR_HOENN_CHAIN_JUAN, HOENN_CHAIN_DONE, HoennSeek_EventScript_ChainJuanPool
+	setvar VAR_0x8004, HOENN_CHAIN_JUAN
+	specialvar VAR_RESULT, HoennChainStepReady
+	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_ChainJuanSpotWait
+	goto_if_eq VAR_HOENN_CHAIN_JUAN, 0, HoennSeek_EventScript_ChainJuanStep1
+	goto_if_eq VAR_HOENN_CHAIN_JUAN, 3, HoennSeek_EventScript_ChainJuanStep4
+	setvar VAR_RESULT, FALSE
+	return
+
+HoennSeek_EventScript_ChainJuanPool:
+	callnative HoennSeek_ChainPoolLine
+	.2byte HOENN_CHAIN_JUAN
+	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_ChainJuanReturn
+	callstd MSGBOX_DEFAULT
+	setvar VAR_RESULT, TRUE
+HoennSeek_EventScript_ChainJuanReturn:
+	return
+
+HoennSeek_EventScript_ChainJuanSpotWait:
+	goto_if_ne VAR_HOENN_CHAIN_JUAN, 1, HoennSeek_EventScript_ChainJuanFalse
+	msgbox HoennSeek_Text_ChainJuanWaitMuseum, MSGBOX_DEFAULT
+	setvar VAR_RESULT, TRUE
+	return
+
+HoennSeek_EventScript_ChainJuanFalse:
+	setvar VAR_RESULT, FALSE
+	return
+
+HoennSeek_EventScript_ChainJuanStep1:
+	msgbox HoennSeek_Text_ChainJuanStep1, MSGBOX_DEFAULT
+	setvar VAR_0x8004, HOENN_CHAIN_JUAN
+	special HoennChainStepDone
+	setvar VAR_RESULT, TRUE
+	return
+
+HoennSeek_EventScript_ChainJuanStep4:
+	msgbox HoennSeek_Text_ChainJuanStep4, MSGBOX_DEFAULT
+	givedecoration DECOR_LUVDISC_DOLL
+	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_ChainJuanNoRoom
+	setvar VAR_0x8004, HOENN_CHAIN_JUAN
+	special HoennChainStepDone
+	msgbox HoennSeek_Text_ChainJuanStep4After, MSGBOX_DEFAULT
+	setvar VAR_RESULT, TRUE
+	return
+
+HoennSeek_EventScript_ChainJuanNoRoom:
+	msgbox HoennSeek_Text_ChainJuanNoRoom, MSGBOX_DEFAULT
+	setvar VAR_RESULT, TRUE
+	return
+
+@ The LILYCOVE MUSEUM 2F, in front of a painting (18,8): step 2, then the rest of that weekend.
+HoennSeek_EventScript_ChainJuanMuseum::
+	lock
+	faceplayer
+	setvar VAR_0x8004, HOENN_CHAIN_JUAN
+	specialvar VAR_RESULT, HoennChainStepReady
+	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_ChainJuanMuseumAfter
+	msgbox HoennSeek_Text_ChainJuanMuseum1, MSGBOX_DEFAULT
+	giveitem ITEM_PRISM_SCALE
+	msgbox HoennSeek_Text_ChainJuanMuseum2, MSGBOX_DEFAULT
+	setvar VAR_0x8004, HOENN_CHAIN_JUAN
+	special HoennChainStepDone
+	release
+	end
+
+HoennSeek_EventScript_ChainJuanMuseumAfter:
+	msgbox HoennSeek_Text_ChainJuanWaitIsland, MSGBOX_DEFAULT
+	release
+	end
+
+@ SOOTOPOLIS's GYM island, at the water's edge (29,36): step 3, then the rest of that weekend.
+HoennSeek_EventScript_ChainJuanIsland::
+	lock
+	faceplayer
+	setvar VAR_0x8004, HOENN_CHAIN_JUAN
+	specialvar VAR_RESULT, HoennChainStepReady
+	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_ChainJuanIslandAfter
+	msgbox HoennSeek_Text_ChainJuanIsland1, MSGBOX_DEFAULT
+	giveitem ITEM_DRAGON_SCALE
+	msgbox HoennSeek_Text_ChainJuanIsland2, MSGBOX_DEFAULT
+	setvar VAR_0x8004, HOENN_CHAIN_JUAN
+	special HoennChainStepDone
+	release
+	end
+
+HoennSeek_EventScript_ChainJuanIslandAfter:
+	msgbox HoennSeek_Text_ChainJuanWaitLobby, MSGBOX_DEFAULT
+	release
+	end
+
+HoennSeek_EventScript_CallJuanChain::
+	setflag FLAG_HOENN_CALL_JUAN_CHAIN
+	setspeaker HoennSeek_Text_NameMay
+	pokenavcall HoennSeek_Text_CallJuanChain
+	goto HoennSeek_EventScript_CallEnd
+
+HoennSeek_Text_ChainJuanStep1:
+	.string "Ah, {PLAYER}. May I tell you\n"
+	.string "a small secret?\p"
+	.string "I taught WALLACE everything he\n"
+	.string "knows about beauty in battle.\p"
+	.string "And in all these years, he has\n"
+	.string "never once seen me in a CONTEST.\p"
+	.string "I would like to enter one. Just\n"
+	.string "once, before I retire.\p"
+	.string "But I need a new appeal. Something\n"
+	.string "he has never seen.\p"
+	.string "Meet me at the MUSEUM upstairs next\n"
+	.string "weekend. I'll be looking for ideas.$"
+
+HoennSeek_Text_ChainJuanWaitMuseum:
+	.string "Next weekend, the LILYCOVE MUSEUM,\n"
+	.string "upstairs. Bring a good eye.$"
+
+HoennSeek_Text_ChainJuanMuseum1:
+	.string "Look at this painting, {PLAYER}.\n"
+	.string "A trainer's POKéMON, mid-appeal.\p"
+	.string "It isn't the prettiest one here.\n"
+	.string "But it's the one I keep coming\l"
+	.string "back to.\p"
+	.string "It's changing. You can see it in\n"
+	.string "the brushstrokes. Becoming more.\p"
+	.string "Beauty isn't something you have.\n"
+	.string "It's something you become.\p"
+	.string "Like a FEEBAS. Take this. WALLACE\n"
+	.string "gave it to me long ago.$"
+
+HoennSeek_Text_ChainJuanMuseum2:
+	.string "I know my appeal now. I'll rehearse\n"
+	.string "it next weekend in SOOTOPOLIS, on\l"
+	.string "the island by my GYM.\p"
+	.string "The water there is the best stage\n"
+	.string "in HOENN. Come and see.$"
+
+HoennSeek_Text_ChainJuanWaitIsland:
+	.string "Next weekend, SOOTOPOLIS. The GYM\n"
+	.string "island. Come by water.$"
+
+HoennSeek_Text_ChainJuanIsland1:
+	.string "You came by water. Good. That's\n"
+	.string "the only proper way to arrive.\p"
+	.string "Watch my LUVDISC. ...It circles,\n"
+	.string "and circles, and leaps.\p"
+	.string "Each circle is a little wider.\n"
+	.string "That's the whole appeal: becoming.\p"
+	.string "My first partner was a HORSEA from\n"
+	.string "this lake. It became my KINGDRA.\p"
+	.string "This is its old scale. You should\n"
+	.string "have it, for being my audience.$"
+
+HoennSeek_Text_ChainJuanIsland2:
+	.string "The CONTEST is next weekend, in\n"
+	.string "LILYCOVE. I sent WALLACE a ticket.\p"
+	.string "He doesn't know it's me performing.\n"
+	.string "I'd like to keep it that way.$"
+
+HoennSeek_Text_ChainJuanWaitLobby:
+	.string "Next weekend, LILYCOVE's CONTEST\n"
+	.string "HALL. Sit somewhere you can see.$"
+
+HoennSeek_Text_ChainJuanStep4:
+	.string "{PLAYER}! You missed nothing.\n"
+	.string "...No, you missed everything.\p"
+	.string "WALLACE was in the front row. When\n"
+	.string "he saw me come out, he laughed.\p"
+	.string "Then my LUVDISC began to circle,\n"
+	.string "and he stopped laughing.\p"
+	.string "When it leapt, he stood up. The\n"
+	.string "whole hall stood up after him.\p"
+	.string "I didn't win, you know. A little\n"
+	.string "girl's SKITTY won. Quite right.\p"
+	.string "The hall gave me this anyway. I\n"
+	.string "think it should go to my audience.$"
+
+HoennSeek_Text_ChainJuanStep4After:
+	.string "It's in your PC. A LUVDISC,\n"
+	.string "mid-leap. Look after it.\p"
+	.string "Thank you, {PLAYER}. An old man\n"
+	.string "got to show his student\l"
+	.string "one more thing.$"
+
+HoennSeek_Text_ChainJuanNoRoom:
+	.string "Your PC is full of decorations.\n"
+	.string "Make some room. A LUVDISC can wait.\l"
+	.string "It's very patient.$"
+
+HoennSeek_Text_CallJuanChain:
+	.string "{PLAYER}! It's MAY.\p"
+	.string "I was at the LILYCOVE CONTEST last\n"
+	.string "night. Guess who performed?\p"
+	.string "JUAN! The SOOTOPOLIS GYM LEADER!\n"
+	.string "His LUVDISC did this leap, and\l"
+	.string "WALLACE stood up in the front row.\p"
+	.string "Everybody stood up. I cried a\n"
+	.string "little. Okay, a lot.\p"
+	.string "Afterwards JUAN said a young\n"
+	.string "trainer helped him get ready.\l"
+	.string "I knew it was you!$"
