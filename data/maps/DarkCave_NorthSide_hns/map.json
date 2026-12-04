@@ -178,6 +178,13 @@
       "elevation": 0,
       "item": "ITEM_REVIVE",
       "flag": "FLAG_HIDDEN_ITEM_DARKCAVE_NORTHSIDE_REVIVE"
+    },
+    {
+      "type": "secret_base",
+      "x": 11,
+      "y": 4,
+      "elevation": 0,
+      "secret_base_id": "SECRET_BASE_HOENN_DARK_CAVE_NORTH"
     }
   ],
   "game_version": "hns",

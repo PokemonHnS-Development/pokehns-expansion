@@ -68,7 +68,6 @@ static const struct HoennEventMove sEventMoves[] =
     // Mythicals
     { SPECIES_JIRACHI,   MOVE_DRACO_METEOR },
     { SPECIES_CELEBI,    MOVE_NASTY_PLOT },
-    { SPECIES_VICTINI,   MOVE_V_CREATE },
     // Aidan's picks (Nov 29): old event and Gen 3 tutor gifts. A table entry
     // also covers the species' evolutions (Lickitung -> Lickilicky, Magmar ->
     // Magmortar, Electabuzz -> Electivire). Left out because they are already

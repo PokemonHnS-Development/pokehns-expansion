@@ -424,6 +424,13 @@
       "elevation": 0,
       "item": "ITEM_POTION",
       "flag": "FLAG_HIDDEN_ITEM_ROUTE30_POTION_2"
+    },
+    {
+      "type": "secret_base",
+      "x": 28,
+      "y": 29,
+      "elevation": 0,
+      "secret_base_id": "SECRET_BASE_HOENN_ROUTE30"
     }
   ],
   "game_version": "hns",

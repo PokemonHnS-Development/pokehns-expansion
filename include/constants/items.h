@@ -822,6 +822,7 @@ enum __attribute__((packed)) Item
     ITEM_HM08 = 689,
 #if IS_HNS
     ITEM_HM09 = 901, // Hoenn & Seek: HM09 Dive, in the slot reserved after the HnS items below
+    ITEM_HM10 = 912, // Hoenn & Seek 2.3 P13: HM10 Teleport, in the slot after the SEEKER'S JOURNAL below
 #endif
 
 
@@ -1095,6 +1096,7 @@ enum __attribute__((packed)) Item
     ITEM_JADE_ORB, // Hoenn & Seek 2.0 part 36 (lane B): set into Sky Pillar's mural; wakes Rayquaza in the Embedded Tower
     ITEM_ENIGMA_STONE, // Hoenn & Seek 2.0 part 36 (lane B): Southern Island's shards, joined at the Pewter Museum; calls the island's Lati
     ITEM_SEEKERS_JOURNAL, // Hoenn & Seek 2.1-05: Elm's aide's event tracker (src/hoenn_journal.c)
+    ITEM_HM10_SLOT, // Hoenn & Seek 2.3 P13: must equal ITEM_HM10 (checked in src/data/items.h)
 #endif
 
     ITEMS_COUNT,

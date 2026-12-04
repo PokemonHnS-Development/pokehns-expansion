@@ -58,7 +58,7 @@
     },
     {
       "local_id": "LOCALID_MELEMELE_ISLE_ISLAND_HOME_HOENN_3",
-      "graphics_id": "OBJ_EVENT_GFX_MON_BASE+SPECIES_ROCKRUFF",
+      "graphics_id": "OBJ_EVENT_GFX_MON_BASE+SPECIES_GROWLITHE",
       "x": 4,
       "y": 12,
       "elevation": 0,
@@ -72,7 +72,7 @@
     },
     {
       "local_id": "LOCALID_MELEMELE_ISLE_ISLAND_HOME_HOENN_4",
-      "graphics_id": "OBJ_EVENT_GFX_MON_BASE+SPECIES_PIKIPEK",
+      "graphics_id": "OBJ_EVENT_GFX_MON_BASE+SPECIES_SPEAROW",
       "x": 12,
       "y": 12,
       "elevation": 0,

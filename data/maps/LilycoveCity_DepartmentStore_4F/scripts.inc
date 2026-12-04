@@ -29,6 +29,8 @@ LilycoveCity_DepartmentStore_4F_Pokemart_AttackTMs:
 	.2byte ITEM_TM_THUNDER
 	.2byte ITEM_TM_BLIZZARD
 	.2byte ITEM_TM_HYPER_BEAM
+	.2byte ITEM_TM_EARTH_POWER @ Hoenn & Seek 2.3 P14
+	.2byte ITEM_TM_SUPERPOWER @ Hoenn & Seek 2.3 P14
 	pokemartlistend
 
 LilycoveCity_DepartmentStore_4F_EventScript_ClerkRight::

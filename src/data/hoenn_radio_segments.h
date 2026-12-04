@@ -23,4 +23,9 @@ static const struct HoennRadioSegment sRadioSegments[] =
         .heard = FLAG_HOENN_HEARD_DAN_SHOW, .conds = NULL, .condCount = 0,
         .lines = NULL, .builder = HoennRadioDan,
     },
+    { // FESTIVALS
+        .station = HOENN_RADIO_PLACES, .maxLines = 3, .buffers = 0,
+        .heard = 0, .conds = NULL, .condCount = 0,
+        .lines = NULL, .builder = HoennRadioFestivals,
+    },
 };

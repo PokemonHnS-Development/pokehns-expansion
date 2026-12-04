@@ -30,7 +30,7 @@
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
-      "script": "LakeOfRage_EventScript_Lass",
+      "script": "HoennSeek_EventScript_Hint_React_LakeOfRageLass",
       "flag": "0"
     },
     {
@@ -672,6 +672,13 @@
       "elevation": 0,
       "item": "ITEM_FULL_HEAL",
       "flag": "FLAG_HIDDEN_ITEM_LAKEOFRAGE_FULL_HEAL"
+    },
+    {
+      "type": "secret_base",
+      "x": 48,
+      "y": 27,
+      "elevation": 0,
+      "secret_base_id": "SECRET_BASE_HOENN_LAKE_OF_RAGE"
     }
   ],
   "game_version": "hns",

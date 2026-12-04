@@ -83,6 +83,20 @@
       "trainer_sight_or_berry_tree_id": "0",
       "script": "HoennSeek_EventScript_HousePet",
       "flag": "0"
+    },
+    {
+      "local_id": "LOCALID_HOENN_CHAIN_MORTY_DANCE",
+      "graphics_id": "OBJ_EVENT_GFX_MORTY_HNS",
+      "x": 5,
+      "y": 4,
+      "elevation": 0,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "EcruteakCity_DanceTeacher_hoenn_EventScript_Npc5",
+      "flag": "FLAG_HOENN_CHAIN_MORTY_DANCE"
     }
   ],
   "warp_events": [

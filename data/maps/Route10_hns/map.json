@@ -441,6 +441,20 @@
       "elevation": 0,
       "item": "ITEM_TM_ROCK_POLISH",
       "flag": "FLAG_HIDDEN_ITEM_ROUTE10_TM_ROCK_POLISH"
+    },
+    {
+      "type": "secret_base",
+      "x": 24,
+      "y": 81,
+      "elevation": 0,
+      "secret_base_id": "SECRET_BASE_HOENN_ROUTE10_SOUTH"
+    },
+    {
+      "type": "secret_base",
+      "x": 4,
+      "y": 17,
+      "elevation": 0,
+      "secret_base_id": "SECRET_BASE_HOENN_ROUTE10_NORTH"
     }
   ],
   "game_version": "hns",
