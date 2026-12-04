@@ -75,7 +75,7 @@
     "STORY_AIDE_TOTODILE": {"kind": "story", "if": [{"var": "VAR_STARTER_MON", "min": 2}, {"var": "VAR_STARTER_MON", "below": 3}, {"not_flag": "FLAG_HOENN_TOTODILE_SCENE"}], "text": ["The PROF. is writing about a FERALIGATR in the LAKE OF RAGE.", "It raises its TOTODILE in the south cove. Have you seen them?"]},
 
     "STORY_BILL_GARDEN": {"kind": "story", "if": [{"not_flag": "FLAG_HOENN_BULBASAUR_SCENE"}], "text": ["My grandson BILL says BULBASAUR meet in a garden behind our house.", "In the morning, slip through the trees above the overlook!"]},
-    "STORY_CERULEAN_CHARMANDER": {"kind": "story", "if": [{"not_flag": "FLAG_HOENN_CHARMANDER_DONE"}], "text": ["The NURSE keeps looking out at the rain.", "She saw a CHARMANDER by NUGGET BRIDGE at dusk.", "It was waiting in the rain. Its flame was so small…"]},
+    "STORY_CERULEAN_CHARMANDER": {"kind": "story", "if": [{"not_flag": "FLAG_HOENN_CHARMANDER_DONE"}], "text": ["The NURSE keeps looking out at the rain.", "She saw a CHARMANDER by NUGGET BRIDGE at dusk, around six.", "It was waiting in the rain. Its flame was so small…"]},
     "STORY_FERRY":    {"kind": "story", "if": [{"badges_min": 16}, {"stamps_below": 1}], "text": ["PROF. OAK is said to give TRAINERS with all 16 BADGES a ticket for the ship to HOENN.", "Ships leave from VERMILION's port."]},
     "STORY_RYAN_J":   {"kind": "story", "if": [{"badges_min": 16}, {"not_flag": "FLAG_HOENN_RYAN_MET"}], "text": ["I once sailed a man out to the BATTLE FRONTIER who only spoke Mandarin. Every time, he started by asking if he could say something.", "Then he talked the whole way there! They say he's in a different building every day."]},
     "STORY_RYAN_H":   {"kind": "story", "if": [{"not_flag": "FLAG_HOENN_RYAN_MET"}], "text": ["The ferry to the BATTLE FRONTIER leaves from the harbor. There's a man out there who only speaks Mandarin.", "He asks if he can say one thing. Then he says about a hundred! I think one was about PIZZA."]},
@@ -107,7 +107,7 @@
 
     "STORY_POND":     {"kind": "story", "if": [{"not_flag": "FLAG_HOENN_POND_SEEN"}], "text": ["Every morning a SWAMPERT brings two MUDKIP to this pond to practice.", "When they all dive, you'd better find some shelter!"]},
     "STORY_RALTS":    {"kind": "story", "if": [{"not_flag": "FLAG_HOENN_RALTS_DONE"}], "text": ["Every morning, a GARDEVOIR guards a RALTS by the tall grass near PETALBURG.", "Run up to them and they vanish! Walk slowly, with a POKéMON that really loves you."]},
-    "STORY_SCIZOR":   {"kind": "story", "if": [{"not_flag": "FLAG_HOENN_SCIZOR_QUICK_CLAW"}], "text": ["Some evenings you can hear blades clashing behind the trees in the north-east corner.", "TUESDAYS, THURSDAYS, SATURDAYS… the old contest days. Watch from the little path at the top of the park!"]},
+    "STORY_SCIZOR":   {"kind": "story", "if": [{"not_flag": "FLAG_HOENN_SCIZOR_QUICK_CLAW"}], "text": ["Some evenings, around six, you can hear blades clashing behind the trees in the north-east corner.", "TUESDAYS, THURSDAYS, SATURDAYS… the old contest days. Watch from the little path at the top of the park!"]},
 
     "STORY_GENGAR":   {"kind": "story", "if": [{"not_flag": "FLAG_HOENN_GENGAR_DONE"}], "text": ["On some nights, folks here swear their own shadows grin at them.", "If yours does, follow where it points. It only plays at night."]},
     "STORY_SAGE":     {"kind": "story", "if": [{"not_flag": "FLAG_HOENN_SLOWKING_PROPHECY"}, {"flag": "FLAG_ITEM_SLOWPOKE_WELL_RAIN_DANCE"}], "text": ["That SLOWKING down the well asks a riddle every day, a different one for each day of the week.", "Solve them all and it tells you a whole prophecy. Grandpa KURT says it's about the sea."]},
@@ -124,12 +124,12 @@
     "STORY_BAGON":    {"kind": "story", "if": [{"not_flag": "FLAG_HOENN_BAGON_CAUGHT"}], "text": ["A BAGON lives deep in METEOR FALLS. Every morning it jumps off a ledge, trying to fly.", "It's been doing it since sunrise for weeks. It never gives up!"]},
     "STORY_METAGROSS": {"kind": "story", "if": [{"not_flag": "FLAG_HOENN_METAGROSS_SEEN"}], "text": ["My husband stays at METEOR FALLS overnight. He says the meteorite pieces glow in STEVEN's cave.", "Once a week, METANG gather around the glow. He's sure something happens then!"]},
 
-    "STORY_DESERT_SONG": {"kind": "story", "if": [{"not_flag": "FLAG_HOENN_DESERT_SONG_HEARD"}, {"not_flag": "FLAG_HOENN_GOT_SINGING_SAND"}], "text": ["The desert sings at sunset. Honest! A low hum rolls right over the dunes.", "I only ever hear it in the evening. The TRAPINCH come up out of the sand to listen."]},
+    "STORY_DESERT_SONG": {"kind": "story", "if": [{"not_flag": "FLAG_HOENN_DESERT_SONG_HEARD"}, {"not_flag": "FLAG_HOENN_GOT_SINGING_SAND"}], "text": ["The desert sings at sunset. Honest! A low hum rolls right over the dunes.", "I only ever hear it from six to seven in the evening. The TRAPINCH come up out of the sand to listen."]},
     "STORY_DESERT_TRACKS": {"kind": "story", "if": [{"flag": "FLAG_HOENN_DESERT_SONG_HEARD"}, {"not_flag": "FLAG_HOENN_GOT_SINGING_SAND"}], "text": ["Tracks that run into a hollow? Sand drains away there, all day long.", "The old folks in FALLARBOR know every desert story. Go ask them!"]},
     "STORY_DESERT_ELDER": {"kind": "story", "if": [{"flag": "FLAG_HOENN_DESERT_SONG_HEARD"}, {"not_flag": "FLAG_HOENN_GOT_SINGING_SAND"}], "text": ["The desert sand drains into a hollow, you say? It did that when I was a boy, too.", "My father said it runs down under ROUTE 114, where the FOSSIL MANIAC digs. PROF. COZMO has studied it."]},
     "STORY_DESERT_COZMO": {"kind": "story", "if": [{"flag": "FLAG_HOENN_DESERT_SONG_HEARD"}, {"not_flag": "FLAG_HOENN_GOT_SINGING_SAND"}], "text": ["Desert sand that hums? It's so fine it sings when it slides. And it slides underground!", "The FOSSIL MANIAC's tunnel on ROUTE 114 runs under the desert: the DESERT UNDERPASS. Try its sandy far end."]},
     "RUMOR_DESERT_SONG": {"kind": "rumor", "rumor": "DESERT_SONG", "if": [{"not_flag": "FLAG_HOENN_GOT_SINGING_SAND"}]},
-    "STORY_SAND_CHIME": {"kind": "story", "if": [{"flag": "FLAG_HOENN_GOT_SAND_CHIME"}, {"not_flag": "FLAG_HOENN_MIRAGE_RAISED"}], "text": ["Oh my, a chime of desert sand! I haven't heard that song since I was a girl.", "Ring it in the desert at sunset, dearie, and the mirage shows the way."]},
+    "STORY_SAND_CHIME": {"kind": "story", "if": [{"flag": "FLAG_HOENN_GOT_SAND_CHIME"}, {"not_flag": "FLAG_HOENN_MIRAGE_RAISED"}], "text": ["Oh my, a chime of desert sand! I haven't heard that song since I was a girl.", "Ring it in the desert at sunset, dearie, from six to seven, and the mirage shows the way."]},
     "STORY_MIRAGE_FLYGON": {"kind": "story", "if": [{"flag": "FLAG_HOENN_MIRAGE_RAISED"}, {"not_flag": "FLAG_HOENN_CAUGHT_FLYGON"}], "text": ["You saw the mirage tower? In my day, a FLYGON sang at the very top.", "Its floors are cracked and crumbling. Only fast wheels get across them!"]},
     "RUMOR_MIRAGE_TOWER": {"kind": "rumor", "rumor": "MIRAGE_TOWER", "if": [{"flag": "FLAG_HOENN_GOT_SINGING_SAND"}]},
     "STORY_NIGHT_DIVE": {"kind": "story", "if": [{"not_flag": "FLAG_HOENN_TRENCH_FOUND"}], "text": ["I dive off ROUTE 124 every night. After dark, the deep water there glows!", "A CHINCHOU's light waits on the seabed. Swim close and it drifts away, as if it wants you to follow."]},
@@ -243,7 +243,7 @@
     },
     "SCIZOR": {
       "found": [{"flag": "FLAG_HOENN_SCIZOR_QUICK_CLAW"}],
-      "before": ["On TUESDAY, THURSDAY and SATURDAY evenings, the SCYTHER behind the NATIONAL PARK's trees duel.", "They say a SCIZOR breaks it up!"],
+      "before": ["On TUESDAY, THURSDAY and SATURDAY evenings at six, the SCYTHER behind the NATIONAL PARK's trees duel.", "They say a SCIZOR breaks it up!"],
       "after": "Somebody saw the NATIONAL PARK's SCIZOR! It's so fast, nobody had ever seen it properly.",
       "notes": "In a JOHTO park, blades clash at dusk on the bug contest's old days."
     },
@@ -327,13 +327,13 @@
     },
     "DESERT_SONG": {
       "found": [{"flag": "FLAG_HOENN_GOT_SINGING_SAND"}],
-      "before": ["They say the ROUTE 111 desert hums like a song, but only in the evening."],
+      "before": ["They say the ROUTE 111 desert hums like a song, but only from six to seven in the evening."],
       "after": "Somebody found what was humming under the desert: a VIBRAVA!",
       "notes": "The ROUTE 111 desert hums in the evening. Follow the TRAPINCH that come up to listen."
     },
     "MIRAGE_TOWER": {
       "found": [{"flag": "FLAG_HOENN_CAUGHT_FLYGON"}],
-      "before": ["They say a tower rises out of the ROUTE 111 sand at sunset, then fades away like a mirage."],
+      "before": ["They say a tower rises out of the ROUTE 111 sand at sunset, around six, then fades away like a mirage."],
       "after": "Somebody climbed the mirage tower in the desert and caught a FLYGON at the top!",
       "notes": "A chime made from singing sand, rung in the ROUTE 111 desert at sunset, raises the MIRAGE TOWER. Something hums at the top."
     },
@@ -393,7 +393,7 @@
     },
     "KANGA_BABY": {
       "found": [{"flag": "FLAG_HOENN_KANGA_REUNITED"}],
-      "before": ["Evenings, we hear crying down on the BEACH. Something small and lost, I'd guess.", "And a KANGASKHAN mother keeps pacing where the woods bend in, west of here. Her pouch is empty."],
+      "before": ["Evenings around six, we hear crying down on the BEACH. Something small and lost, I'd guess.", "And a KANGASKHAN mother keeps pacing where the woods bend in, west of here. Her pouch is empty."],
       "after": "Somebody brought a lost KANGASKHAN baby home to its mother! Now the pair nest in the woods out west.",
       "notes": "Evenings in the FUCHSIA SAFARI ZONE, a KANGASKHAN baby cries on the BEACH. Its mother waits in a nook of the BRUSH's woods."
     },

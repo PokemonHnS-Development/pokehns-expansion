@@ -344,4 +344,57 @@
 #define HOENN_FESTIVAL_FISH     3
 #define HOENN_FESTIVAL_COUNT    4
 
+// 2.3 P11: OFFICER JENNY's city cases (src/hoenn_jenny.c explains them; design in
+// hoenn-docs/2.3-jenny.md). 2.1 lane A flags +0x40-0x4F and vars +0x0C-0x0F: lane A's
+// 2.1 parts stopped at flags +0x2E and vars +0x0B, and hoenn-2.2 owns lane A flags
+// +0x80 on and vars +0x10 on (HOENN_22_LANE_A_*), so this block clashes with neither.
+#define HOENN_23_JENNY_FLAGS             (HOENN_21_LANE_A_FLAGS + 0x40) // 16 flags: +0x40-0x4F
+#define FLAG_HOENN_JENNY_HIDE_JOHTO      (HOENN_23_JENNY_FLAGS + 0)  // set = no JOHTO JENNY on this map (every map load)
+#define FLAG_HOENN_JENNY_HIDE_KANTO      (HOENN_23_JENNY_FLAGS + 1)
+#define FLAG_HOENN_JENNY_HIDE_HOENN      (HOENN_23_JENNY_FLAGS + 2)
+#define FLAG_HOENN_JENNY_LEAD_JOHTO      (HOENN_23_JENNY_FLAGS + 3)  // set = no JOHTO case lead on this map (every map load)
+#define FLAG_HOENN_JENNY_LEAD_KANTO      (HOENN_23_JENNY_FLAGS + 4)
+#define FLAG_HOENN_JENNY_LEAD_HOENN      (HOENN_23_JENNY_FLAGS + 5)
+#define FLAG_HOENN_JENNY_GOT_DOLL        (HOENN_23_JENNY_FLAGS + 6)  // the first region finished: the GROWLITHE DOLL
+#define FLAG_HOENN_JENNY_GOT_SECOND      (HOENN_23_JENNY_FLAGS + 7)  // the second: a FIRE STONE
+#define FLAG_HOENN_JENNY_GOT_THIRD       (HOENN_23_JENNY_FLAGS + 8)  // the third: the sisters' thank-you
+// Story NPCs' one-time lines about a solved case (jenny_cases.json "mentions").
+#define FLAG_HOENN_JENNY_TOLD_SENTRET     (HOENN_23_JENNY_FLAGS + 9)  // PROF. ELM
+#define FLAG_HOENN_JENNY_TOLD_TAILS       (HOENN_23_JENNY_FLAGS + 10) // KURT
+#define FLAG_HOENN_JENNY_TOLD_MEDICINE    (HOENN_23_JENNY_FLAGS + 11) // the CIANWOOD pharmacist
+#define FLAG_HOENN_JENNY_TOLD_UNDERGROUND (HOENN_23_JENNY_FLAGS + 12) // the RADIO TOWER DIRECTOR
+#define FLAG_HOENN_JENNY_TOLD_ICE_THIEF   (HOENN_23_JENNY_FLAGS + 13) // CLAIR
+#define FLAG_HOENN_JENNY_HIDE_STANDOFF    (HOENN_23_JENNY_FLAGS + 14) // clear while ROCKET holds GOLDENROD: JENNY + ARCANINE vs a grunt
+// (+0x09-0x0F spare for P11b/P11c)
+#define VAR_HOENN_JENNY_JOHTO            (HOENN_21_LANE_A_VARS + 0x0C) // cases solved * 4 + step (HOENN_JENNY_STEP_*)
+#define VAR_HOENN_JENNY_KANTO            (HOENN_21_LANE_A_VARS + 0x0D)
+#define VAR_HOENN_JENNY_HOENN            (HOENN_21_LANE_A_VARS + 0x0E)
+#define VAR_HOENN_JENNY_CALLS            (HOENN_21_LANE_A_VARS + 0x0F) // move-on calls rung: 4 bits per region (JOHTO in bits 0-3)
+// Regions (VAR_0x8004 for the JENNY specials), in data/hoenn/jenny_cases.json's order.
+#define HOENN_JENNY_JOHTO   0
+#define HOENN_JENNY_KANTO   1
+#define HOENN_JENNY_HOENN   2
+#define HOENN_JENNY_REGIONS 3
+// The step part of a region's tracker (var % 4).
+#define HOENN_JENNY_STEP_NEW     0 // not briefed yet
+#define HOENN_JENNY_STEP_BRIEFED 1 // the lead is out
+#define HOENN_JENNY_STEP_LEAD    2 // the lead is done: report back
+#define HOENN_JENNY_STEPS        4
+// specialvar VAR_RESULT, HoennJennyState: what talking to her does now.
+#define HOENN_JENNY_WAIT        0 // the story hasn't reached her case (its gate)
+#define HOENN_JENNY_BRIEF       1 // she explains the case
+#define HOENN_JENNY_BRIEF_DONE  2 // she explains it, and an "event" lead is already done
+#define HOENN_JENNY_REMIND      3 // the lead is out
+#define HOENN_JENNY_REPORT      4 // the lead is done
+#define HOENN_JENNY_DONE        5 // every case of the region is solved
+// callnative HoennSeek_JennyText, .byte HOENN_JENNY_TEXT_*: the current case's text in data[0].
+#define HOENN_JENNY_TEXT_WAIT     0
+#define HOENN_JENNY_TEXT_BRIEF    1
+#define HOENN_JENNY_TEXT_REMIND   2
+#define HOENN_JENNY_TEXT_REPORT   3
+#define HOENN_JENNY_TEXT_MOVE     4 // after the report: where she's off to (the region's last case: her thanks)
+#define HOENN_JENNY_TEXT_DONE     5 // the region's line once every case is solved
+#define HOENN_JENNY_TEXT_ALREADY  6 // BRIEF_DONE: "you already did it?"
+#define HOENN_JENNY_TEXT_CALL     7 // the move-on call, from her new city (the case she's on now)
+
 #endif // GUARD_CONSTANTS_HOENN_EVENTS_2_1_H

@@ -890,4 +890,46 @@
 #define HOENN_MEW_DAWN_BEGIN 4 // 4:00-7:59, the first hours of HnS's morning
 #define HOENN_MEW_DAWN_END   8
 #define HOENN_MEWTWO_LEVEL   80 // HnS's own level
+// ---- 2.3 P16: unique Pokémon come back (src/hoenn_respawn.c) ----------------
+// No Pokédex softlock: a one-time encounter that is knocked out (or flees on
+// its own) comes back the next day; a caught one stays gone; running away
+// leaves it where it was, as before. Each encounter has one "respawn" flag: its
+// script sets it after a knockout (special HoennRespawnBattleEnded), and the
+// midnight reset (HoennClearDailyFlags) clears it and brings the Pokémon back
+// (src/hoenn_respawn.c's table says how, per encounter). Phase F's block is
+// full, so these take HOENN_FLAGS_SPARE + 0x00-0x1F (the first 2.0 spare flags
+// anyone has used; 80 left).
+#define HOENN_RESPAWN_FLAGS              (HOENN_FLAGS_SPARE + 0x00)
+#define FLAG_HOENN_RESPAWN_SUDOWOODO     (HOENN_RESPAWN_FLAGS + 0x00) // Route 36
+#define FLAG_HOENN_RESPAWN_SNORLAX       (HOENN_RESPAWN_FLAGS + 0x01) // Vermilion City
+#define FLAG_HOENN_RESPAWN_PICHU         (HOENN_RESPAWN_FLAGS + 0x02) // Viridian Forest's Spiky-eared Pichu
+#define FLAG_HOENN_RESPAWN_CELEBI        (HOENN_RESPAWN_FLAGS + 0x03) // Ilex Forest (comes back as HnS's "second" Celebi)
+#define FLAG_HOENN_RESPAWN_SUICUNE       (HOENN_RESPAWN_FLAGS + 0x04) // Route 25
+#define FLAG_HOENN_RESPAWN_HO_OH         (HOENN_RESPAWN_FLAGS + 0x05) // Tin Tower roof
+#define FLAG_HOENN_RESPAWN_LUGIA         (HOENN_RESPAWN_FLAGS + 0x06) // Whirl Islands
+#define FLAG_HOENN_RESPAWN_MEW           (HOENN_RESPAWN_FLAGS + 0x07) // Faraway Island
+#define FLAG_HOENN_RESPAWN_DEOXYS        (HOENN_RESPAWN_FLAGS + 0x08) // Birth Island
+#define FLAG_HOENN_RESPAWN_REGIROCK      (HOENN_RESPAWN_FLAGS + 0x09) // Sinjoh Ruins rooms
+#define FLAG_HOENN_RESPAWN_REGICE        (HOENN_RESPAWN_FLAGS + 0x0A)
+#define FLAG_HOENN_RESPAWN_REGISTEEL     (HOENN_RESPAWN_FLAGS + 0x0B)
+#define FLAG_HOENN_RESPAWN_REGIELEKI     (HOENN_RESPAWN_FLAGS + 0x0C)
+#define FLAG_HOENN_RESPAWN_REGIDRAGO     (HOENN_RESPAWN_FLAGS + 0x0D)
+#define FLAG_HOENN_RESPAWN_REGIGIGAS     (HOENN_RESPAWN_FLAGS + 0x0E)
+#define FLAG_HOENN_RESPAWN_ARCEUS        (HOENN_RESPAWN_FLAGS + 0x0F) // the second, catchable battle
+#define FLAG_HOENN_RESPAWN_TAPU_KOKO     (HOENN_RESPAWN_FLAGS + 0x10) // the Alola islands
+#define FLAG_HOENN_RESPAWN_TAPU_LELE     (HOENN_RESPAWN_FLAGS + 0x11)
+#define FLAG_HOENN_RESPAWN_TAPU_BULU     (HOENN_RESPAWN_FLAGS + 0x12)
+#define FLAG_HOENN_RESPAWN_TAPU_FINI     (HOENN_RESPAWN_FLAGS + 0x13)
+#define FLAG_HOENN_RESPAWN_MAROWAK_ALOLA (HOENN_RESPAWN_FLAGS + 0x14)
+#define FLAG_HOENN_RESPAWN_DUGTRIO_ALOLA (HOENN_RESPAWN_FLAGS + 0x15)
+#define FLAG_HOENN_RESPAWN_RAICHU_ALOLA  (HOENN_RESPAWN_FLAGS + 0x16)
+#define FLAG_HOENN_RESPAWN_EXEGGUTOR_ALOLA (HOENN_RESPAWN_FLAGS + 0x17)
+#define FLAG_HOENN_RESPAWN_GOLEM_ALOLA   (HOENN_RESPAWN_FLAGS + 0x18)
+#define FLAG_HOENN_RESPAWN_SANDSLASH_ALOLA (HOENN_RESPAWN_FLAGS + 0x19)
+#define FLAG_HOENN_RESPAWN_NINETALES_ALOLA (HOENN_RESPAWN_FLAGS + 0x1A)
+#define FLAG_HOENN_RESPAWN_MUK_ALOLA     (HOENN_RESPAWN_FLAGS + 0x1B)
+// Roamers (Raikou, Entei, the Kanto Latias/Latios): one flag per roamer slot,
+// set when a knockout takes the roamer off the map (src/hoenn_respawn.c).
+#define FLAG_HOENN_RESPAWN_ROAMER_0      (HOENN_RESPAWN_FLAGS + 0x1C) // + slot (ROAMER_COUNT is 4)
+#define HOENN_RESPAWN_FLAGS_COUNT        0x20
 #endif // GUARD_CONSTANTS_HOENN_EVENTS_H

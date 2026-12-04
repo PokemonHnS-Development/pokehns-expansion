@@ -9,6 +9,7 @@ CianwoodShop_EventScriptMan::
 CianwoodCity_EventScript_Pharmacist::
 	lock
 	faceplayer
+	call HoennSeek_EventScript_JennyMention_MEDICINE_0 @ Hoenn & Seek 2.3 P11
 	checkitem ITEM_SECRET_POTION
 	goto_if_eq VAR_RESULT, TRUE, CianwoodCity_EventScript_PharmacistAfter
 	goto_if_ge VAR_OLIVINE_CITY_STATE, 5, CianwoodCity_EventScript_PharmacistAfter
