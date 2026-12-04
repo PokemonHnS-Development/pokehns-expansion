@@ -982,6 +982,7 @@ Lane B's `## 2.0 part NN` sections go below this line, at the end of the file.
 - [ ] Finishing Johto gives the GROWLITHE DOLL (emulator-tested). With the PC's decorations full she keeps it until you come back (not tested). Place it in a base.
 - [ ] Story NPCs mention her once after each case (emulator-tested with pokes): ELM, KURT, the CIANWOOD pharmacist, the RADIO TOWER DIRECTOR, CLAIR. Do the lines fit where you meet them in a real playthrough (ELM may be mid-errand)?
 - [ ] ROCKET's takeover (after MAHOGANY): JENNY, ARCANINE, KOFFING and the grunt in front of GOLDENROD's train station (emulator-tested). Check it on a real save from MAHOGANY to the RADIO TOWER's rescue, by day and night, and that she's back at the UNDERGROUND entrance after.
+- [ ] ELM's lab after SILVER's theft: the officer introduces herself as OFFICER JENNY, asks his name and says she'll be in CHERRYGROVE; she isn't in CHERRYGROVE before that scene, and her first brief thanks you for the name. Check on a real new game.
 - [ ] SNEASEL hoard taken before she asks: she says "you already did it?" and goes straight to the report (emulator-tested).
 - [ ] Bag full when she gives a reward: she says she owes you one and the case still closes (not tested).
 - [ ] Her placeholder sprite is HnS's male officer: swap in the real JENNY sprite when Aidan's art is ready (one `"gfx"` line per region).

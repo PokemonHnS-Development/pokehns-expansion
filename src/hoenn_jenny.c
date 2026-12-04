@@ -80,6 +80,8 @@ struct HoennJennyCase
     u8 leadKind;  // JENNY_LEAD_*
     u8 rewardCount;
     u16 rewardItem;
+    const struct HoennHintCond *appears; // she's only in the city once these hold
+    u8 appearsCount;
     const struct HoennHintCond *gate; // the case opens when these hold
     u8 gateCount;
     const struct HoennHintCond *done; // event leads: done when these hold
@@ -170,7 +172,8 @@ void HoennUpdateJenny(void)
         c = CurrentCase(r);
         // During the takeover JOHTO's JENNY is in GOLDENROD's street, holding off a
         // grunt with her ARCANINE (the standoff objects), not in her case city.
-        if (c->cityMap == map && !(i == HOENN_JENNY_JOHTO && takeover && Solved(r) < r->caseCount))
+        if (c->cityMap == map && HoennHintConditionsHold(c->appears, c->appearsCount)
+         && !(i == HOENN_JENNY_JOHTO && takeover && Solved(r) < r->caseCount))
             FlagClear(r->hideFlag);
         if (Solved(r) < r->caseCount && Step(r) == HOENN_JENNY_STEP_BRIEFED
          && c->leadKind != JENNY_LEAD_EVENT && c->leadMap == map)

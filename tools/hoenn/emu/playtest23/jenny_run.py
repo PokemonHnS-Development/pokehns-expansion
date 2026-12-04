@@ -15,7 +15,7 @@ import re, glob
 OUT = "p23"
 os.makedirs(os.path.join(os.path.expanduser("~/emu"), OUT), exist_ok=True)
 E = Emu("pt.gba", "pt.elf")
-C = resolve("VAR_HOENN_JENNY_JOHTO", "VAR_HOENN_JENNY_CALLS", "VAR_AZALEA_TOWN_STATE", "VAR_GOLDENROD_CITY_STATE",
+C = resolve("VAR_HOENN_JENNY_JOHTO", "VAR_NEWBARKTOWN_LABSTATE", "VAR_HOENN_JENNY_CALLS", "VAR_AZALEA_TOWN_STATE", "VAR_GOLDENROD_CITY_STATE",
             "FLAG_HOENN_SNEASEL_STASH", "FLAG_HAS_MATCH_CALL", "FLAG_HOENN_JENNY_GOT_DOLL",
             "FLAG_HOENN_JENNY_HIDE_JOHTO", "FLAG_HOENN_JENNY_LEAD_JOHTO", "FLAG_HIDE_KURT_1", "FLAG_HIDE_KURT_2",
             "FLAG_HIDE_GOLDENROD_ROCKETS", "FLAG_HIDE_GOLDENROD_NPCS", "FLAG_HIDE_GOLDENROD_RADIOTOWER_DIRECTOR",
@@ -94,7 +94,8 @@ def walk_for_call(s, m, x, y, name):
 s = E.start_clock(E.menu("pt/base.ss", f"{OUT}/_0.ss"), f"{OUT}/_1.ss")
 s = E.set_weekday(s, f"{OUT}/_2.ss", "WED")  # no leader away on a weekend (CLAIR's mention)
 s = E.poke(s, f"{OUT}/start.ss", flags_on=[C["FLAG_HAS_MATCH_CALL"]] + CALL_ON,
-           vars_={C["VAR_AZALEA_TOWN_STATE"]: 0, C["VAR_GOLDENROD_CITY_STATE"]: 0})
+           vars_={C["VAR_AZALEA_TOWN_STATE"]: 0, C["VAR_GOLDENROD_CITY_STATE"]: 0,
+                  C["VAR_NEWBARKTOWN_LABSTATE"]: 5})  # past ELM's lab scene, where she asks SILVER's name
 
 # 1 SENTRET: brief, remind, the lead, report, the call from AZALEA.
 s = jenny(s, "SENTRET", "c1_brief")

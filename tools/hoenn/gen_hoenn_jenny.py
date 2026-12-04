@@ -183,9 +183,9 @@ def main():
             if lead["kind"] != "event" and lead["map"] == city["map"]:
                 sys.exit(f"{key}: the lead can't be on her own map")
             reward = c.get("reward") or ["ITEM_NONE", 0]
-            rows.append("    {%s, %s, %s, %d, %s, %s, %s, %s, %d, {%s}},  // %s %d: %s"
+            rows.append("    {%s, %s, %s, %d, %s, %s, %s, %s, %s, %d, {%s}},  // %s %d: %s"
                         % (map_id(city["map"]), lead_map, KINDS[lead["kind"]], reward[1], reward[0],
-                           conds_c(c["gate"]), conds_c(lead.get("done", [])),
+                           conds_c(c.get("appears", [])), conds_c(c["gate"]), conds_c(lead.get("done", [])),
                            "sJennyWaits_%s" % key if wrows else "NULL", len(wrows), slots, r["key"], n + 1, key))
             place(city["map"], obj("%s_%s" % (LOCAL_PREFIX, key), r["gfx"], city["x"], city["y"], city["facing"],
                                    "HoennSeek_EventScript_Jenny_%s" % r["key"], r["hide"], map_elevation(city["map"])))

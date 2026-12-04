@@ -11,7 +11,9 @@
     "  (a placeholder until her own). done: her line once every case is solved (she stays in the last city).",
     "cases: in each region's order (never reorder a region's cases once shipped: the tracker counts them).",
     "  key: letters, digits, _ (its journal row is JENNY_<KEY> in data/hoenn/journal.json). city: where she stands",
-    "  {map, x, y, facing}. gate: hint-engine conditions (data/hoenn/npc_hints.json's comment) for the case to open;",
+    "  {map, x, y, facing}. appears (optional): hint-engine conditions for her to be in the city at all (until",
+    "  then she isn't there; JOHTO's first case waits for ELM's lab, where she asks you SILVER's name). gate:",
+    "  hint-engine conditions (data/hoenn/npc_hints.json's comment) for the case to open;",
     "  until then she says wait. lead: kind talk / trainer / wild / event. talk, trainer and wild put an object at",
     "  {map, x, y, facing, gfx}; trainer names a trainer (battled with trainerbattle_no_intro, so it can be one",
     "  already beaten), wild a species and level. event has no object: done holds when the case is solved",
@@ -65,6 +67,12 @@
         "y": 16,
         "facing": "down"
       },
+      "appears": [
+        {
+          "var": "VAR_NEWBARKTOWN_LABSTATE",
+          "min": 5
+        }
+      ],
       "gate": [],
       "lead": {
         "kind": "talk",
@@ -84,16 +92,16 @@
           "by": "PROF. ELM (NewBarkTown_Lab_hns, through HoennSeek_EventScript_ElmJournal)",
           "flag": "FLAG_HOENN_JENNY_TOLD_SENTRET",
           "text": [
-            "OFFICER JENNY phoned me! She wanted to know who {PLAYER} was. Something about a runaway SENTRET?",
-            "She asked about men in black, too. Please be careful out there."
+            "OFFICER JENNY phoned me! You remember her, the one who asked you about {RIVAL}?",
+            "She says you found a runaway SENTRET for her. She asked about men in black, too. Please be careful out there."
           ]
         }
       ],
       "texts": {
         "brief": [
-          "Hold it! Oh, sorry. You're a TRAINER, aren't you? I'm OFFICER JENNY. I just got posted to JOHTO.",
-          "My sisters work KANTO and HOENN. We all look alike, so don't let it confuse you.",
-          "First case: a little girl's SENTRET bolted this morning. Some men in black came through town, and it panicked.",
+          "{PLAYER}! Thanks again for that name at PROF. ELM's lab. {RIVAL}'s gone to ground, but I'll find him.",
+          "My sisters work KANTO and HOENN, by the way. We all look alike, so don't let it confuse you.",
+          "Meanwhile, a little girl's SENTRET bolted this morning. Some men in black came through town, and it panicked.",
           "Men in black... I'll keep an eye out. Could you check ROUTE 30's berry trees? A hungry SENTRET goes where the food is."
         ],
         "remind": "The SENTRET ran north, toward ROUTE 30's berry trees. It's small and brown with a big striped tail.",

@@ -98,7 +98,7 @@ HoennSeek_Text_Jenny_JOHTO_Done::
 	.string "Johto's quieter thanks to you,\n{PLAYER}. ROCKET's leftovers are\lbehind bars, and the ICE PATH's\lthief is fed.\pIf you're ever in KANTO, look for\nmy big sister. Same face, same\lhair, worse jokes.$"
 
 HoennSeek_Text_Jenny_SENTRET_Brief::
-	.string "Hold it! Oh, sorry. You're a\nTRAINER, aren't you? I'm OFFICER\lJENNY. I just got posted to JOHTO.\pMy sisters work KANTO and HOENN.\nWe all look alike, so don't let it\lconfuse you.\pFirst case: a little girl's\nSENTRET bolted this morning. Some\lmen in black came through town,\land it panicked.\pMen in black... I'll keep an eye\nout. Could you check ROUTE 30's\lberry trees? A hungry SENTRET goes\lwhere the food is.$"
+	.string "{PLAYER}! Thanks again for that\nname at PROF. ELM's lab. {RIVAL}'s\lgone to ground, but I'll find him.\pMy sisters work KANTO and HOENN,\nby the way. We all look alike, so\ldon't let it confuse you.\pMeanwhile, a little girl's SENTRET\nbolted this morning. Some men in\lblack came through town, and\lit panicked.\pMen in black... I'll keep an eye\nout. Could you check ROUTE 30's\lberry trees? A hungry SENTRET goes\lwhere the food is.$"
 
 HoennSeek_Text_Jenny_SENTRET_Remind::
 	.string "The SENTRET ran north, toward\nROUTE 30's berry trees. It's small\land brown with a big striped tail.$"
@@ -113,7 +113,7 @@ HoennSeek_Text_Jenny_SENTRET_Move::
 	.string "Now, about those men in black.\nPeople say they're TEAM ROCKET.\lROCKET broke up three years ago...\ldidn't it?\pI'm being sent south, to AZALEA\nTOWN. Something's going on at the\lSLOWPOKE WELL.$"
 
 HoennSeek_Text_JennyMention_SENTRET_0::
-	.string "OFFICER JENNY phoned me! She\nwanted to know who {PLAYER} was.\lSomething about a runaway SENTRET?\pShe asked about men in black, too.\nPlease be careful out there.$"
+	.string "OFFICER JENNY phoned me! You\nremember her, the one who asked\lyou about {RIVAL}?\pShe says you found a runaway\nSENTRET for her. She asked about\lmen in black, too. Please be\lcareful out there.$"
 
 HoennSeek_Text_Jenny_TAILS_Call::
 	.string "It's OFFICER JENNY, in AZALEA\nTOWN. The WELL is full of TEAM\lROCKET! KURT went in alone. If you\lcome this way, help him!$"
