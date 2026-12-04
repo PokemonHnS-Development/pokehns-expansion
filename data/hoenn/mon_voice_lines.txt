@@ -34,6 +34,7 @@ Sol… It sniffs the wind and settles down again.
 Absol. It's guarding this spot, but it lets you stay.
 rain: …Sol. The rain doesn't bother it. It's waiting for something.
 storm: ABSOL!! It stands tall in the storm, horn to the wind.
+fog: …Sol. Its white fur almost vanishes into the fog.
 
 AGGRON
 GRRROOOH! The ground shakes a little.
@@ -64,6 +65,7 @@ Altaaa… {NOTE} The song drifts up and away.
 Altaria? It tilts its head, waiting for you to sing back.
 rain: Taaa… Its fluffy wings are soggy. It's still humming.
 storm: Ri-AA! It tucks its head into its cloud wings.
+fog: Taaa-ri… {NOTE} Its song is the only thing you can find in the fog.
 
 AMBIPOM
 Ambi! Ambi! It's juggling pebbles with both tails.
@@ -97,6 +99,7 @@ Charbok! It hisses, then loses interest.
 rain: Kshh… It slithers through the wet grass.
 snow: Arrr… It's coiled up tight against the cold.
 storm: CHARBOK! It hisses at the thunder.
+sand: Kshhh… It narrows its eyes against the blowing sand.
 
 ARCANINE_HISUI
 Grrooaarh! Embers fall from its mane.
@@ -135,6 +138,7 @@ Ar-ti-cuuuu… The air around it turns cold.
 Articuno! Snowflakes drift from its wings.
 ………. Its long tail ripples like a flag.
 Cuuu… Your breath fogs up.
+snow: Cuuu… The snow swirls around it like it's dancing.
 
 AZUMARILL
 Azu! Azu! It bounces on its round tail.
@@ -142,6 +146,7 @@ Marill-azu… It's listening to the water.
 Azumarill! It splashes you on purpose.
 Ruu… It's floating on its back, very relaxed.
 Azu? It holds out its paws for a pat.
+rain: Azu! Azu! It's splashing in every puddle it can find.
 
 AZURILL
 Ruri! It bounces on its tail like a ball.
@@ -149,6 +154,7 @@ Azu-azu! It's trying to bounce higher than you.
 Ri? It tilts its head. Its ears tilt too.
 Azurill! It falls over and laughs.
 Ruri… It's hugging its tail. It looks sleepy.
+rain: Ruri! It bounces in a puddle and splashes itself.
 
 BAGON
 Bagon! It headbutts a rock. The rock loses.
@@ -156,6 +162,7 @@ Ba! Bagon! It's looking up at the sky again.
 Gon… It dreams about flying. You can tell.
 Bagon! It jumps off a step. One day it'll fly.
 Ba-gon! It shows you the dent it made in a boulder.
+fog: Bah! It headbutts the fog. It doesn't work.
 
 BALTOY
 Bal-bal-bal… It spins on its point.
@@ -163,6 +170,7 @@ Toy! It wobbles to a stop and looks at you.
 Baltoy… It's spinning slowly, as if thinking.
 Clack-clack. Its arms rattle hello.
 Bal… It spins one way, then the other.
+sand: Bal-bal… It spins, and the sand spins with it.
 
 BANETTE
 Ba-nette… It grins. The zipper rattles.
@@ -179,6 +187,7 @@ Bayleef! It nuzzles your hand.
 Leef… It's soaking up the sun with its eyes closed.
 Bay! It waves its big leaf at you.
 Bayleef? It sniffs you. It smells the forest on you.
+rain: Bay! The leaves around its neck are dripping. It looks happy.
 
 BEEDRILL
 Bzzzzz! It hovers in place, stingers raised.
@@ -186,6 +195,7 @@ Beedrill! It buzzes a warning. Keep your distance.
 Bzz… bzzz… It's patrolling the trees.
 Drill! It zips around you once, then leaves you be.
 BZZZ! Something rustled. It's on guard.
+rain: Bzzz… It's sheltering under a leaf, buzzing crossly.
 
 BELDUM
 Beeeep. Bel… Its red eye scans you.
@@ -200,6 +210,7 @@ Bellossom! Its petals swish as it sways.
 Blossom… It's taking a break from dancing.
 Bello? It wants you to dance with it.
 Ssom! It spins and its flowers flutter.
+rain: Bello! {NOTE} It dances in the rain, petals spinning.
 
 BELLSPROUT
 Bell! Bellsprout! It sways like grass in the wind.
@@ -239,6 +250,7 @@ Bulbasaur! It waves a vine at you.
 Saur… It's napping in the sun, bulb first.
 Bul-ba! It sniffs at your shoes.
 Bulba? It wonders if you brought it any water.
+rain: Bulba! Its bulb soaks up the rain. Saur!
 
 BUTTERFREE
 Free! Free! It flutters around your head.
@@ -254,6 +266,7 @@ Nea… It's standing very still, pretending to be a cactus.
 Cac-cac! It wants a hug. You decline.
 Cacnea… It's waiting for the rain that never comes.
 Nea! It hops on its little feet.
+sand: Cac! It doesn't mind the sand one bit.
 
 CAMERUPT
 GROOOAAAH! Its humps puff smoke.
@@ -277,6 +290,7 @@ Pie… It's munching a leaf. It's very busy.
 Cater! It wriggles up to your shoe.
 Pie-pie! It wants to grow up fast.
 Caterpie… It sniffs the air for more leaves.
+rain: Pie… It's hiding under a leaf from the rain.
 
 CELEBI
 Ciii~! It giggles and flickers out of sight.
@@ -300,6 +314,7 @@ Charizard! Its tail flame flares bright.
 Zard… It stretches its wings and folds them again.
 Grrr. It sniffs the air for a challenge.
 snow: Char… The snow hisses into steam around its tail.
+ash: Grooar! It blows the ash off its wings with a flap.
 
 CHARMANDER
 Char! Char! Its tail flame flickers happily.
@@ -308,6 +323,7 @@ Char? It looks up at you with big eyes.
 Mander… It's keeping its tail close and warm.
 Char-char! It's hopping from foot to foot.
 rain: Char… It's curled up, tail tucked away from the rain.
+ash: Char! It sneezes out a puff of ash. Its tail flame flickers.
 
 CHIKORITA
 Chiko! Chiko! It swings its leaf at you.
@@ -315,6 +331,7 @@ Chikorita! A sweet scent drifts from its leaf.
 Rita… It's sunbathing, leaf held high.
 Chiko? It sniffs you and smiles.
 Chikorita! It does a little hop.
+rain: Chiko! It holds its leaf up like an umbrella.
 
 CHIMECHO
 Chiriiin… {NOTE} It chimes softly in the breeze.
@@ -385,6 +402,7 @@ Cu! It taps its bone on the ground.
 Bone… It's sniffling quietly.
 Cubone! It waves its bone. It's braver than it looks.
 Cu-cu… It hugs its bone close.
+sand: …Bone. It tips its skull helmet down against the sand.
 
 CYNDAQUIL
 Cynda! The flames on its back puff up.
@@ -392,6 +410,7 @@ Quil! It's curled up, flames low and sleepy.
 Cyndaquil! It sneezes a little spark.
 Cyn? It peeks at you, then hides behind its paws.
 Cynda-quil! It's running in circles, flames on.
+ash: Cynda! The flames on its back puff out the ash.
 
 DELIBIRD
 Deli! It rummages in its tail sack for a gift.
@@ -408,6 +427,7 @@ Dew! It barks a cheerful hello.
 Gong-gong! It slides on its belly.
 Dewgong? Its little horn tilts.
 fog: Gonnng… Its call booms through the fog like a horn.
+snow: Gong! It rolls in the fresh snow, very pleased.
 
 DIGLETT
 Dig dig! It pops up, then ducks back down.
@@ -449,6 +469,7 @@ Don! It stamps. The ground shakes.
 Donphan… It's kicking up dust with its trunk.
 fog: Phaaan… Its trumpet echoes in the fog.
 snow: Don… It's rolled up tight to keep warm.
+sand: Phaaan! It curls into a ball to keep the sand out.
 
 DRAGONAIR
 Draaa… Its crystals shimmer.
@@ -456,6 +477,7 @@ Dragonair! The air around it feels clean and calm.
 Nair… It glides in a slow, graceful loop.
 Draa-gon… It looks at you with gentle eyes.
 Dragonair! Its tail fins catch the light.
+rain: Nairrr… The orbs on its tail glow softly in the rain.
 
 DRAGONITE
 Draaagonite! It waves a big, friendly paw.
@@ -464,6 +486,7 @@ Dragonite… It's looking out at the sea.
 Gooo! It flaps its tiny wings proudly.
 Dragonite? It wonders if you need a lift.
 storm: Draa! It flies right into the storm, laughing.
+rain: Dra-goon! It holds a wing over you like an umbrella.
 
 DRATINI
 Tini! It curls and uncurls.
@@ -471,6 +494,7 @@ Dratini… It's shed its skin again. It looks shiny.
 Draaa? It peeks at you shyly.
 Tini-tini! It wriggles happily.
 Dratini… Its pale body glows a little.
+rain: Tini! It's swimming circles in the rain, happy as can be.
 
 DROWZEE
 Drow… zee… It's swaying, half asleep.
@@ -539,6 +563,7 @@ Kss! It hisses, then slithers off a bit.
 Ekans! It rattles its tail.
 Ss… It watches you with narrow eyes.
 rain: Ssss… It's slipping through the wet grass.
+sand: Kssh… It slides along, half buried in the sand.
 
 ELECTABUZZ
 Buzz! Buzz! Sparks jump between its antennae.
@@ -577,6 +602,7 @@ Entei… It looks at you with fire in its eyes.
 ……. Its mane flickers like a bonfire.
 Entei! It stamps, and the ground rumbles.
 …Tei. It seems to be testing you.
+ash: ……. The falling ash glows as it drifts past its mane.
 
 ESPEON
 Espeon! Its forked tail swishes.
@@ -623,6 +649,7 @@ Fear! It snaps its beak.
 Fearow… It preens its wings.
 rain: Rooow… It shakes the rain from its feathers, annoyed.
 storm: FEAROW! It's riding the storm winds.
+fog: Fearrr! It calls out sharply, as if to find the others.
 
 FERALIGATR
 Feraligatr! It opens its jaws wide. Very wide.
@@ -631,6 +658,7 @@ Gatr… It's grinning at you. Lots of teeth.
 Feral! It wants to wrestle. Maybe later.
 Feraligatr… It's lounging with its tail in the water.
 storm: Gaaatr! It roars right back at the thunder.
+rain: Gatr! It opens its huge jaws to catch the rain.
 
 FLAAFFY
 Flaaffy! Its wool crackles.
@@ -655,6 +683,7 @@ Forre… It's not moving. At all.
 Tress! Something clanks inside.
 …Forretress. It's guarding its tree.
 snow: …Tress. Frost has formed on its shell.
+rain: …Tress. The rain drums on its shell. Tink, tink.
 
 FROSLASS
 Fro… slass… A cold breath brushes your neck.
@@ -662,6 +691,7 @@ Hehehe… It giggles and turns its back.
 Froslass! Its sleeves sway in an icy breeze.
 Slass… It's watching you through the frost.
 Fros? It seems to like you. That's worrying.
+snow: Fro… slasss… It almost disappears in the falling snow.
 
 FURRET
 Furret! It stands up tall on its tail.
@@ -718,6 +748,7 @@ Glalie! It floats closer. The air goes cold.
 …Lie. It's guarding its frozen pool.
 Glaa! It opens its big mouth. Ice crystals spill out.
 Glalie… It stares, unblinking.
+snow: Glaaa! It catches snowflakes in its mouth.
 
 GLIGAR
 Gli-gar! It clings to a rock.
@@ -727,6 +758,7 @@ Gli? It flaps its wings once.
 Gligar! It waves its pincers.
 fog: Gli… It glides out of the fog without a sound.
 storm: Gar! It's clinging hard against the wind.
+sand: Gli! It glides over the sand, low and quick.
 
 GLOOM
 Glooo… A very strong smell. Oof.
@@ -761,6 +793,7 @@ Duck! It paddles smoothly.
 Golduck! It stretches its webbed hands.
 Gol… It's thinking. It's smarter than it looks.
 Duck? It cocks its head at you.
+rain: Gol-DUCK! It loves the rain. It's swimming laps in the puddles.
 
 GOLEM
 GOLEM! It stomps. Everything shakes.
@@ -807,6 +840,7 @@ GROOOOOOH! The ground under it is warm.
 Grooh. It breathes out, and the air shimmers.
 …Don. It's resting. For now.
 fog: Grooh… Steam rolls off its body into the fog.
+ash: GROOH. The ash melts into its back like snow on a stove.
 
 GROWLITHE
 Growlithe! It barks and wags its tail.
@@ -815,6 +849,7 @@ Grow! It wants to play fetch.
 Lithe? It tilts its head at you.
 Growlithe! It sniffs your shoes, tail wagging.
 rain: Grow… It shakes off the rain all over you.
+ash: Ruff! It shakes the ash out of its fluffy fur.
 
 GROWLITHE_HISUI
 Growlithe! A hard little rock helmet. A big bark.
@@ -831,6 +866,7 @@ Pig! It snorts at you.
 Grumpig… It strikes a pose, arms out.
 Grum? It's trying to read your mind.
 ash: Grum… Ash keeps landing on its pearls. It keeps wiping them.
+fog: Grum… The pearls on its head glow through the fog.
 
 HARIYAMA
 HARIYAMA! It slaps its palms together. Boom!
@@ -839,6 +875,7 @@ Hari… It stamps its feet, one, then the other.
 Hariyama! It wants to push against you. You decline.
 Yama… It bows politely after its training.
 rain: Hari! It's training in the rain. Every drop a push.
+fog: Hari! It slaps the fog. It's still there.
 
 HAUNTER
 Haunter! Its hands float around on their own.
@@ -855,6 +892,7 @@ Hera… It flexes. It could lift a tree.
 Heracross! It buzzes its wings.
 Cross? It'll share the sap. A little.
 storm: Hera! It's gripping its tree tight.
+rain: Hera! It's sheltering under a branch, sipping rainwater.
 
 HITMONTOP
 Hitmon-TOP! It spins on its head.
@@ -862,6 +900,7 @@ Top! It stops spinning and wobbles.
 Hitmontop! It kicks the air three times.
 Mon… It's dizzy. It'll be fine.
 Top-top! It bows from upside down.
+fog: Top! It spins so fast the fog swirls around it.
 
 HONCHKROW
 Honchkrow. It tips its hat with a wing.
@@ -883,6 +922,7 @@ Pip! A gust almost carries it away.
 Hop… It holds on to a blade of grass.
 Hoppip! Its leaves spin like propellers.
 Pip-pip! It bounces on the breeze.
+rain: Hoppip… It's too heavy to float with wet leaves.
 
 HORSEA
 Horsea! It squirts a little water at you.
@@ -899,6 +939,7 @@ Grrr… Embers glow in its mouth.
 Houndoom. It watches you. It decides you're fine.
 Doom! It barks once. The echo lasts a long time.
 snow: Doom… Its breath steams in the cold.
+ash: Grrr… The ash falls around it. It doesn't care.
 
 HOUNDOUR
 Houndour! It barks a short bark.
@@ -908,6 +949,7 @@ Dour? It watches you from a distance.
 Houndour! A little smoke puffs from its nose.
 rain: Dour… It hates being wet. It shakes and shakes.
 snow: Hound! Its warm breath melts the snow in front of it.
+ash: Hrrf! It sneezes out some ash, then a little fire.
 
 HO_OH
 Hooo-oooh! Rainbow light ripples through its feathers.
@@ -916,6 +958,7 @@ Hooo-oooh! Rainbow light ripples through its feathers.
 Ho-Oh! A warm wind sweeps past you.
 …Oh. It's looking at the sky above the tower.
 sun: Hooo! It glows gold in the blazing sun.
+fog: Hooo… Its feathers shine through the fog like a sunrise.
 
 HUNTAIL
 Huntail… It swims in slow circles around you.
@@ -937,6 +980,7 @@ Ivy! It stretches its vines.
 Saur… It's standing in the sun. The bud smells sweet.
 Ivysaur! It snorts and wags its little tail.
 Ivy? It sniffs your bag. Any berries?
+rain: Ivy! Its bud opens a little in the rain.
 
 JIGGLYPUFF
 Jiggly~ {NOTE} It's about to sing. Uh oh.
@@ -959,6 +1003,7 @@ Jy~nx! It blows you a kiss. Brrr.
 Jynx… It's singing in a language you don't know.
 Jy! It flips its long hair.
 Jynx? It wants to dance.
+snow: Jyyynx… {NOTE} It's singing to the snowflakes.
 
 KABUTO
 Kabu! It skitters sideways.
@@ -981,6 +1026,7 @@ KAKUNA
 Kuna… It wiggles very slightly.
 …… Its eyes follow you. That's all it can do.
 Kakuna. Something inside it is changing.
+rain: …Kuna. The rain plinks off its shell.
 
 KANGASKHAN
 Kangaskhan! The little one peeks out of the pouch.
@@ -1037,6 +1083,7 @@ Ffing! It's swelling up. Step back.
 Koffing… It drifts on the breeze.
 Kof? Its smile is very wide.
 rain: Koff… The rain is thinning its gas. It's sad about it.
+ash: Koff! Koff! It's puffing out more smoke than ash.
 
 KRABBY
 Krabby! It snaps its claws.
@@ -1083,6 +1130,7 @@ Lar! It stomps its tiny feet.
 Vitar… It's very hungry. It's always hungry.
 Larvitar! It headbutts a rock and wins.
 Lar? It looks up at you. It's a mountain-eater.
+fog: Lar! It's munching dirt. The fog doesn't bother it.
 
 LATIAS
 Latiaaas! It circles you, curious.
@@ -1104,6 +1152,7 @@ Dian… It's glowing faintly in the starlight.
 Ledi! It punches the air very fast.
 Ledian? It flutters a little closer.
 Diaan… It's counting the stars.
+rain: Ledi… It's hiding from the rain under a leaf.
 
 LEDYBA
 Ledyba! Its spots shine.
@@ -1111,6 +1160,7 @@ Leddy… It's too shy to fly near you.
 Ba! It buzzes up, then lands again.
 Ledyba? It waves its antennae.
 Ledy-ledy! It wants to join a swarm.
+rain: Ledy… It huddles under a leaf with its wings shut.
 
 LICKILICKY
 Lickilicky! It licks the air. Slurp.
@@ -1142,6 +1192,7 @@ Lom-lom! It wants to play a prank.
 Bre… It's waving its leaf hat.
 Lombre! It does a little dance.
 Lom? It's looking at your shoes. Untied, maybe?
+rain: Lom-bre! It loves the rain. It's dancing in it.
 
 LOTAD
 Lotad! It's floating, leaf up.
@@ -1149,6 +1200,7 @@ Lo-tad! It waddles toward water.
 Tad… It's sunbathing on its pad.
 Lotad! It splashes a little.
 Lo? Its leaf droops. It wants water.
+rain: Lo-taaad! The rain fills its leaf like a little pond.
 
 LOUDRED
 LOUDRED! You cover your ears.
@@ -1171,6 +1223,7 @@ Luna… It glows pale, like the moon.
 Lunatone… It's asleep, eyes open.
 ……. It floats without a sound.
 Luna? Its eye glints at you.
+sand: …… The sand blows past it. It doesn't move an inch.
 
 MACHAMP
 MACHAMP! Four arms flex at once.
@@ -1178,6 +1231,7 @@ Champ! It gives you two thumbs up. Then two more.
 Machamp… It's training with a boulder.
 Cham! It cracks its knuckles. All of them.
 Machamp! It's very serious about its stretches.
+fog: Champ! All four arms flex in the fog. Very dramatic.
 
 MACHOKE
 Machoke! It flexes.
@@ -1188,6 +1242,7 @@ Choke? It nods at your arms. Not bad.
 rain: Machoke! It trains even in the rain.
 snow: Macho… It's doing push-ups in the snow.
 ash: Choke… It's lifting rocks covered in ash. Extra weight.
+fog: Choke! It's training. It can't see its feet, but it's training.
 
 MACHOP
 Machop! It throws a punch.
@@ -1196,6 +1251,7 @@ Chop… It's doing sit-ups.
 Machop! It wants to train with you.
 Chop? It flexes. It's tiny but strong.
 rain: Machop! It's punching the raindrops.
+fog: Chop! It's punching the fog. The fog is winning.
 
 MAGBY
 Magby! A little puff of smoke.
@@ -1203,6 +1259,7 @@ By-by! It's hopping around. The grass smolders.
 Mag… It's very warm to be near.
 Magby! It blows a tiny flame.
 By? It looks at you. Its nose smokes.
+ash: Mag! It's warm and cozy in the ash.
 
 MAGCARGO
 Magcargo… It's moving very, very slowly.
@@ -1226,6 +1283,7 @@ Mar… It's basking in its own heat.
 Magmar! It puffs out a fireball.
 Mag… The air around it shimmers.
 Mar? It looks around for something to warm up.
+ash: Maaag… Flames lick up through the falling ash.
 
 MAGNEMITE
 Bzzt! Magnemite! Its magnets spin.
@@ -1235,6 +1293,7 @@ Magnemite! Its screws turn.
 Mite? It whirrs.
 rain: Bzz-zzt! It sputters in the rain.
 storm: BZZZT! It's soaking up the lightning.
+fog: Bzzt… It beeps, trying to find its friends in the fog.
 
 MAGNETON
 Magneton! Three of them buzz together.
@@ -1242,6 +1301,7 @@ Ton… The air hums with static.
 Bzzt-bzzt! They spin in a triangle.
 Magneton! Your bag starts to float.
 Ton? Six eyes blink at you.
+fog: Bzzt-zzt! All three of it are looking different ways.
 
 MAGNEZONE
 Magnezone! Its antenna beeps.
@@ -1249,6 +1309,7 @@ Zone… It's scanning the area.
 Bee-beep! It's sending a signal somewhere.
 Magnezone! It hovers higher.
 Zone? It whirrs, a bit like a question.
+fog: …Bzzt. Its antenna sweeps through the fog.
 
 MAKUHITA
 Makuhita! It slaps its fists together.
@@ -1256,6 +1317,7 @@ Maku! It's practicing its stance.
 Hita… It eats, then trains, then eats.
 Makuhita! It wants to wrestle.
 Maku? It squats down low, ready.
+fog: Maku! It's doing pushups. It can't see you, but it's showing off.
 
 MAMOSWINE
 Mamoswine… It's slow and enormous.
@@ -1279,6 +1341,7 @@ Man-man! It's angry. About what? Who knows.
 Key! It's jumping up and down.
 Mankey! It shakes its fist at you.
 Man? It calmed down. For a second.
+fog: Man! Man! It's angry. It can't see what it's angry at.
 
 MANTINE
 Mantine! It glides over the water.
@@ -1310,6 +1373,7 @@ Ma-ma! It's floating in the water.
 Rill… It listens with its round ears.
 Marill! It splashes playfully.
 Rill? It's watching you curiously.
+rain: Rill! It's splashing in puddles, so happy.
 
 MAROWAK
 Marowak! It spins its bone.
@@ -1317,6 +1381,7 @@ Wak… It's guarding its home.
 Maro! It clacks its bone on a rock.
 Marowak! It nods at you, serious.
 Wak? It's stern, but it's not angry.
+sand: Wak! It swings its bone to knock the sand away.
 
 MAWILE
 Mawile! It bats its eyelashes.
@@ -1331,6 +1396,7 @@ Cham! It strikes a pose.
 Medi… It's balancing on one foot.
 Medicham! It bows.
 Cham? It opens one eye at you.
+fog: …Cham. It's meditating. The fog helps.
 
 MEDITITE
 Meditite! It's meditating.
@@ -1338,6 +1404,7 @@ Medi… It's floating a little off the ground.
 Tite! It wobbles and lands.
 Meditite… It's concentrating very hard.
 Medi? It peeks at you.
+fog: Medi… It sits so still the fog curls around it.
 
 MEGANIUM
 Meganium! Its petals give off a calm scent.
@@ -1345,6 +1412,7 @@ Mega… You feel relaxed.
 Nium! It nuzzles you with its long neck.
 Meganium… It's dozing in the sun.
 Mega? It sniffs the air.
+rain: Gaaa… {NOTE} Its petals smell sweeter in the rain.
 
 MEOWTH
 Meowth! It's looking for coins.
@@ -1373,6 +1441,7 @@ METAPOD
 Pod… It wiggles. Maybe.
 ……. It looks at you. It's ready to evolve.
 Metapod. Still not moving.
+rain: …… Raindrops roll off its hard shell.
 
 MEW
 Mew! It giggles and flips over.
@@ -1403,6 +1472,7 @@ Lotic~ It hums a soft, beautiful note.
 Milo… It's swimming slowly. Gracefully.
 Milotic! It glances back at you.
 Tic? It looks at you with gentle eyes.
+rain: Liii… Its scales shimmer like a rainbow in the rain.
 
 MILTANK
 Moooo! Miltank! It looks very friendly.
@@ -1460,6 +1530,7 @@ Kip! Kip! It splashes.
 Mud… It's resting on the shore.
 Mudkip! It wags its tail.
 Kip? It looks up at you, curious.
+rain: Mudkip! It's having the best day of its life.
 
 MUK
 Muk! Splort.
@@ -1529,6 +1600,7 @@ Tales. Its red eyes look right into you.
 Nine… It's resting, tails curled around itself.
 Ninetales! It flicks one tail. Then another. Then all of them.
 …Tales. They say it lives for a thousand years.
+ash: Nine… Its nine tails sweep the ash away.
 
 NINJASK
 Ninjask! …It was right there a second ago.
@@ -1559,6 +1631,7 @@ Nu! The hump on its back is warm as a stove.
 Numel… It moos, slowly.
 Mel? It blinks at you. That took a while.
 Numel! It takes one step. That's enough for today.
+ash: Nuuu… It doesn't notice the ash on its back.
 
 ODDISH
 Oddish! Its leaves wiggle on top.
@@ -1566,6 +1639,7 @@ Odd… It's planted its feet in the ground for a nap.
 Oddish? It pulls itself up out of the dirt to say hi.
 Dish-dish! It waddles around in a little circle.
 Oddish… It's waiting for the moon to come out.
+rain: Odd! Odd! It's dancing, soaking up the rain.
 
 OMANYTE
 Omanyte! Its little tentacles wave.
@@ -1628,6 +1702,7 @@ Phan-phan! It's rolling around in the dirt.
 Py! It sprays a little water from its trunk.
 Phanpy? Its big ears flap.
 Phanpy! It wants you to play tag.
+sand: Phan! It sprays water from its trunk to keep cool.
 
 PICHU
 Pichu! Little sparks pop from its cheeks.
@@ -1698,6 +1773,7 @@ Neco… It's very, very still.
 Pineco! Bits of bark stick to it.
 Co? It sways a little. Don't poke it.
 Pineco… It's napping, upside down.
+rain: Pine… It's hanging still, dripping from every point.
 
 PINSIR
 Pinsir! Its horns snap shut.
@@ -1705,6 +1781,7 @@ Sir! It's ready to fight.
 Pinsir… It's gripping a log with its horns.
 Sir? It turns toward you. Slowly.
 Pinsir! It flexes its pincers.
+rain: Pinsss! It's crabby. The rain is getting in its horns.
 
 PLUSLE
 Plusle! It's cheering you on. Go, go!
@@ -1719,6 +1796,7 @@ Toed~ It's practicing a victory dance.
 Poli… It's croaking at the sky, calling for rain.
 Politoed! It throws its arms up. Ta-da!
 Toed? It wants you to sing along. Ribbit?
+rain: Politoed! {NOTE} It's calling everyone out to enjoy the rain!
 
 POLIWAG
 Poliwag! The swirl on its belly spins.
@@ -1726,6 +1804,7 @@ Wag… It's flopping along on its little feet.
 Poli! It flicks its tail and splashes you.
 Poliwag? It peers at you. Its swirl wobbles.
 Wag-wag! It does a belly flop into a puddle.
+rain: Poli! It's swimming through the puddles.
 
 POLIWHIRL
 Poliwhirl! Don't stare at its swirl. Too late.
@@ -1735,6 +1814,7 @@ Poliwhirl? It points at its swirl, then at you.
 Whirl-whirl! It sways its arms like a dance.
 fog: Whirl… It's happy in the fog. Damp air feels good.
 snow: Poliwhirl… It's shivering. Its swirl goes stiff.
+rain: Whirl! Its belly swirl spins happily in the rain.
 
 POLIWRATH
 Poliwrath! It throws a heavy punch at the air.
@@ -1742,6 +1822,7 @@ Wrath… It's swimming laps, even on land.
 Poli! It cracks its knuckles.
 Poliwrath? It looks you up and down. You'd make a decent sparring partner.
 Wrath! It flexes. The swirl ripples.
+rain: Wrath! It does a few laps through the rain.
 
 PONYTA
 Ponyta! Its fiery mane flickers.
@@ -1751,6 +1832,7 @@ Ponyta? It sniffs you. Its breath is warm.
 Ta-ta! It kicks up its hooves.
 rain: Nyta… The rain hisses into steam on its mane.
 snow: Ponyta! The snowflakes melt before they reach it.
+ash: Neigh! Its fiery mane burns the ash away.
 
 POOCHYENA
 Poochyena! It barks. It's trying to look tough.
@@ -1759,6 +1841,7 @@ Pooch! It growls, tail wagging the whole time.
 Poochyena? It bites at a falling leaf.
 Yena! It wants to follow you home.
 ash: Pooch… It sneezes. Ash got up its nose.
+rain: Poochy… It shakes off the rain. You get splashed.
 
 PORYGON
 Porygon. Beep. Boop.
@@ -1773,6 +1856,7 @@ Ape! It jumps up and down, stomping.
 Prime… It's glaring at a rock that looked at it.
 Primeape! It throws punches at nothing.
 Ape… It calmed down. Don't say anything.
+fog: Prime! It's furious at the fog.
 
 PROBOPASS
 Probopass! Its big mustache bristles.
@@ -1795,6 +1879,7 @@ Pupi! It blasts off like a rocket, then lands with a thud.
 Tar… It's holding very still. Something is growing inside.
 Pupitar! It thumps against a rock. The rock cracks.
 Tar? Its eyes peek out through the shell.
+fog: …Tar. It's resting in its shell. The fog doesn't reach it.
 
 QUAGSIRE
 Quag… sire. It's smiling at nothing.
@@ -1803,6 +1888,7 @@ Sire… It bumped into a rock. It doesn't mind.
 Quag? It's looking at you like it's never seen a person.
 Quagsire… It's floating, mouth open, waiting for food to drift in.
 snow: Quag… It doesn't notice the snow on its head.
+rain: Quaaag… It's standing in the rain with its mouth open.
 
 QWILFISH_HISUI
 Qwil! It puffs up into a spiky ball.
@@ -1825,6 +1911,7 @@ Raikou… Its eyes flash like lightning.
 ……. Its cloudlike mane crackles.
 Kou! It crouches, ready to run.
 …Raikou. It looks at you. Then at the sky.
+fog: …Kou. Lightning flickers somewhere in the fog.
 
 RALTS
 Ralts… It peeks out from under its hair.
@@ -1841,6 +1928,7 @@ Rapidash! It gallops off and back in a blink.
 Dash? It snorts a little flame.
 rain: Dash… Steam rises off its mane in the rain.
 snow: Rapidash! It's running circles, melting the snow.
+ash: Rapi! It gallops, leaving a trail of swirling ash.
 
 RATICATE
 Raticate! It bares its big front teeth.
@@ -1865,6 +1953,7 @@ GRAAAAA! The sky rumbles.
 ………. It coils high above you.
 Raaay… It's looking at the sky, as if listening.
 …Quaza. It's guarding something much bigger than you.
+fog: ………. Its golden rings glow above the fog.
 
 REGICE
 Ice… Ice… Its dots blink in a pattern.
@@ -1932,6 +2021,7 @@ Don… It's standing guard. It forgot what it's guarding.
 Rhydon! It stomps, and little cracks run through the ground.
 Rhy… It takes a while to notice you're there.
 Don? It looks at you, thinks hard, and goes back to chewing a rock.
+sand: Don! The sand bounces off its armor.
 
 RHYHORN
 Rhyhorn! It charges three steps… and stops.
@@ -1939,6 +2029,7 @@ Horn… It forgot why it was running.
 Rhy! It snorts dust out of its nose.
 Rhyhorn? It stares at you. It's still thinking about it.
 Horn! It bumps a boulder with its horn. Bonk.
+sand: Rhy… It charges through the sand without looking.
 
 RHYPERIOR
 Rhyperior! Its horn whirs.
@@ -1946,6 +2037,7 @@ Perior… It's loading a rock into the hole in its palm.
 RHY! It stomps. Pebbles jump.
 Rhyperior… It's resting, plated like a fortress.
 Perior? It peers down at you from very high up.
+sand: Rhyyyp! It plows through the sand like a ship.
 
 ROCKRUFF
 Rockruff! Its tail wags so hard its whole body wiggles.
@@ -1960,6 +2052,7 @@ Lia… A sweet perfume drifts over.
 Rose~ It twirls, holding its roses up like a dancer.
 Roselia? It offers you a rose. Mind the thorns.
 Lia… It's humming with its eyes closed.
+rain: Rose! {NOTE} Its roses smell even sweeter in the rain.
 
 SABLEYE
 Sableye! Its gem eyes glint in the dark.
@@ -1974,6 +2067,7 @@ Mence… It spreads its red wings wide.
 Sala! A burst of flame rolls up into the sky.
 Salamence… It's looking up. It dreamed of flying for so long.
 Mence? It lowers its head to you, proud.
+fog: Mence! It flaps once, and the fog blows away for a moment.
 
 SANDSHREW
 Sandshrew! It curls into a tight ball.
@@ -1981,6 +2075,7 @@ Shrew… It's digging in the dry dirt.
 Sand! It uncurls and blinks.
 Sandshrew? It sniffs you with its little nose.
 Shrew-shrew! It rolls back and forth.
+sand: Shrew! It's having a great time in the sand.
 
 SANDSLASH
 Sandslash! Its back spikes rattle.
@@ -1997,6 +2092,7 @@ Zor… It stands perfectly still, like a statue.
 Scizor! Its wings buzz to cool its steel body.
 Sci? The eyes on its pincers stare at you.
 Zor! It snaps the air. Its red shell gleams.
+rain: Sci… It folds its pincers to keep the rain off.
 
 SCYTHER
 Scyther! Its blades flash in the light.
@@ -2005,6 +2101,7 @@ Scy! It moves too fast to see.
 Scyther? It turns its head toward you, blades ready.
 Thyr! It shows off its speed with a quick spin.
 snow: Scyther… It's slicing falling snowflakes in half.
+rain: Scy! It's slicing raindrops. It missed one.
 
 SEADRA
 Seadra! Its sharp fins bristle.
@@ -2019,6 +2116,7 @@ Dot! It's hanging from a branch by its head.
 Seedot! It drops down and lands perfectly.
 Dot? It blinks. You weren't sure it had eyes.
 Seed… It's polishing its shell with a leaf.
+rain: Dot! Dot! It's soaking up the rain through its cap.
 
 SEEL
 Seel! It claps its flippers.
@@ -2028,6 +2126,7 @@ Seel! It balances a pebble on its little horn.
 Seel? It barks a happy hello.
 fog: Seel… It barks into the fog, waiting for an echo.
 rain: Seel! It's playing in the puddles.
+snow: Seel! It rolls in the fresh snow, very happy.
 
 SENTRET
 Sentret! It stands up tall on its tail.
@@ -2043,6 +2142,7 @@ Viper… It's sharpening its tail blade on a rock.
 Sevi! It coils, eyeing you.
 Seviper? It hisses at something you can't see. Zangoose?
 Ssss… It slithers in a slow circle.
+fog: Ssss… It slips silently through the fog.
 
 SHELLDER
 Shellder! It clamps its shell shut.
@@ -2061,6 +2161,7 @@ Kle… It's stored berries in there for weeks. Maybe months.
 Shuckle? It peeks out, very slowly.
 Shuck… It's not going anywhere today.
 rain: Shuckle… It's tucked away, dry as a bone.
+fog: …Shuck. It's hiding in its shell from the fog.
 
 SHUPPET
 Shuppet… It's dangling in the air like a puppet.
@@ -2110,6 +2211,7 @@ Bro… It's thinking about something. Slowly.
 Slow! It finally notices you.
 Slowbro? It forgot what it was saying.
 Bro… It's sitting by the water, completely at peace.
+rain: …Bro. The Shellder on its tail is enjoying the rain.
 
 SLOWKING
 Slowking. It adjusts its crown. Very regal.
@@ -2133,6 +2235,7 @@ Ma… It's moving very slowly to keep warm.
 Slug! It bubbles.
 Slugma? It looks at you with its little eyes.
 Gma… If it cools down, it hardens. It's keeping busy.
+ash: Slug… The ash sizzles where it lands on its back.
 
 SMEARGLE
 Smeargle! It paints a mark on a rock.
@@ -2147,6 +2250,7 @@ Choo… It's looking at its reflection.
 Smoo! It wants to kiss you. You step back.
 Smoochum? It tilts its head.
 Choo-choo! It's swaying from side to side.
+snow: Smoo! It's trying to catch snowflakes on its lips.
 
 SNEASEL
 Sneasel! Its hooked claws gleam.
@@ -2154,6 +2258,7 @@ Neasel… It's eyeing your bag. Hold on to it.
 Snea-sea! It flicks its ear feathers and grins.
 Sneasel? It pretends to look away. It's still watching.
 Neasel… It's licking its claws clean, very pleased with itself.
+snow: Snea! It's sneaking through the snow, leaving no tracks.
 
 SNEASEL_HISUI
 Sneasel! It clings to a rock face with its claws.
@@ -2191,6 +2296,7 @@ Rock! Its sunny rays glow warm.
 ……. It floats without a sound. Its red eyes watch.
 Solrock… It's soaking up the light.
 Sol? It spins to face you. It's very bright.
+sand: …Sol. The sand whirls around it in a slow circle.
 
 SPEAROW
 SPEAROW! It screeches right at you.
@@ -2199,6 +2305,7 @@ Spear! It pecks at the ground, annoyed.
 Spearow? It glares. It glares at everything.
 Rrow-rrow! It chases a bug away.
 rain: Spear… It's grumbling under a branch.
+fog: Spear! It's chirping, trying to find its flock.
 
 SPHEAL
 Spheal! It rolls toward you. It can't stop.
@@ -2207,6 +2314,7 @@ Sphe… It's very round. It's very proud of it.
 Spheal? It wobbles to a stop and looks up.
 Pheal-pheal! It's rolling in circles.
 rain: Spheal! It's rolling through puddles. Splash!
+snow: Spheal! It's rolling around in the snow, very happy.
 
 SPINARAK
 Spinarak… It's spinning a careful web.
@@ -2214,6 +2322,7 @@ Rak! It wiggles its front legs at you.
 Spin… It's waiting. It's very good at waiting.
 Spinarak? The face on its back stares at you too.
 Rak-rak! It drops on a thread, then climbs back up.
+rain: Spina… Raindrops sparkle on its tiny web.
 
 SPINDA
 Spinda! It wobbles left. It wobbles right.
@@ -2229,6 +2338,7 @@ Poink… It has to bounce, or its heart stops.
 Spoink! It's balancing a pearl on its head.
 Poink? It bounces in place while it looks at you.
 Boing! Boing! It never sits still.
+fog: Spoink… Spoink… It keeps bouncing to keep its heart going.
 
 SQUIRTLE
 Squirtle! It squirts a little stream of water.
@@ -2244,6 +2354,7 @@ Stant… You feel a little dizzy looking at its antlers.
 Stantler? It lowers its head politely.
 Tler… It's grazing, ears twitching.
 snow: Stant… It's standing in the snow, breath steaming.
+rain: Stant… The rain drips off its antlers.
 
 STARMIE
 Starmie… Its red core flashes in many colors.
@@ -2291,6 +2402,7 @@ Kern… It's tiny. It's not moving.
 Sun? It turns a little, following the sun.
 Sunkern! It wiggles its leaves.
 Kern… It's dreaming of being a Sunflora.
+rain: Kern! It's drinking the rain. It might grow.
 
 SWABLU
 Swablu! It hums a little tune. {NOTE}
@@ -2298,6 +2410,7 @@ Blu~ It lands on your head. It's so fluffy.
 Swa! Its cotton wings puff up.
 Swablu? It's grooming its fluffy wings.
 Blu-blu! It tries to clean your hat with its wings.
+fog: Swa? Its fluffy wings look just like the fog.
 
 SWALOT
 Swalot… It gulps.
@@ -2313,6 +2426,7 @@ Pert… It's resting on the mud.
 Swamp! Its fins twitch. It senses a storm somewhere.
 Swampert? It looks at you calmly.
 Pert! It splashes in the water.
+rain: Swampert! It's having a great time in the rain.
 
 SWELLOW
 Swellow! It shows off its wings.
@@ -2413,6 +2527,7 @@ Toto! It bites at the air, playful.
 Totodile? It wiggles its tail.
 Dile-dile! It hops from foot to foot.
 storm: Toto! It's splashing in the storm, delighted.
+rain: Toto! It's splashing in the puddles, snapping at raindrops.
 
 TRAPINCH
 Trapinch! Its big jaws snap.
@@ -2428,6 +2543,7 @@ Pius… It's munching on a leaf.
 Tro! It flaps its leaf wings gently.
 Tropius? It offers you a fruit.
 Pius~ It's swaying in the warm breeze.
+rain: Trooo… It sways its leafy wings in the rain.
 
 TYPHLOSION
 TYPHLOSION! Flames burst from its neck.
@@ -2435,6 +2551,7 @@ Phlo… It's resting. The air around it shimmers.
 Typh! It shakes its mane of fire.
 Typhlosion? It looks at you, eyes narrowed.
 Sion… The flames flicker low. It trusts you.
+ash: Typhlo! Its fiery collar flares, and the ash swirls away.
 
 TYPHLOSION_HISUI
 Typhlosion… Purple flames dance around its neck.
@@ -2450,6 +2567,7 @@ Tyro… It's sizing you up.
 Tyrogue? It wants to fight.
 Rogue-rogue! It's very determined.
 storm: Tyrogue! It's punching the wind.
+fog: Ty! It's throwing punches at the fog. Nothing punches back.
 
 UMBREON
 Umbreon… Its rings glow softly.
@@ -2480,6 +2598,7 @@ Ursaring? It looks at you. It's much bigger than you.
 Ring… The ring on its chest glows faintly.
 fog: Ring… It's lumbering through the fog.
 snow: Ursa… It's digging in the snow for food.
+rain: Urs… It's sniffing the rain for honey.
 
 VENOMOTH
 Venomoth! Powder sparkles from its wings.
@@ -2488,6 +2607,7 @@ Veno! It flaps, and dust drifts down. Don't breathe it.
 Venomoth? It flutters around your head.
 Moth-moth! It's dancing in the air.
 storm: Veno… It's clinging to a tree, wings folded.
+rain: Venom… It shelters under a leaf. Wet wings don't fly.
 
 VENONAT
 Venonat! Its big eyes stare at you.
@@ -2496,6 +2616,7 @@ Veno! It wiggles its antennae.
 Venonat? Its eyes glow red.
 Nat-nat! It hops up and down.
 storm: Venonat… It's hiding under a leaf.
+rain: Venon… Its big eyes blink at the raindrops.
 
 VENUSAUR
 Venusaur… The flower on its back gives off a soothing scent.
@@ -2504,6 +2625,7 @@ Venu… It's resting under the sun.
 Venusaur? It looks at you calmly.
 Saur… Its flower petals sway in the breeze.
 snow: Venusaur… Its flower is closed against the cold.
+rain: Saur! The flower on its back opens in the rain.
 
 VIBRAVA
 Vibrava! Its wings vibrate, buzzing.
@@ -2520,6 +2642,7 @@ Bel… It's dangling its vine like a lure.
 Victree! It smells sweet. That's a trap.
 Victreebel? It looks at you hungrily.
 Bel-bel! It sways back and forth.
+rain: Bell! It's catching rain in its mouth.
 
 VOLTORB
 Voltorb! It rolls a little closer. Uh oh.
@@ -2545,6 +2668,7 @@ Vulpix? It looks up at you with big brown eyes.
 Pix-pix! It's chasing its own tails.
 rain: Vulpix… It's shivering. It doesn't like getting wet.
 fog: Pix… Its tails glow faintly in the fog.
+ash: Vul! Its six tails flick the ash away.
 
 WAILMER
 Wailmer! It shoots water out of its blowhole.
@@ -2567,6 +2691,7 @@ Rein… It's lounging on its side.
 Wal! It barks a deep bark.
 Walrein? It sniffs you with its whiskered nose.
 Rein… It looks very wise. Very sleepy, too.
+snow: Wal… It settles into the snow like a warm bath.
 
 WEEDLE
 Weedle! The stinger on its head wiggles.
@@ -2574,6 +2699,7 @@ Dle… It's munching a leaf, very busy.
 Wee! It crawls along a branch.
 Weedle? It turns its pink nose toward you.
 Dle-dle! It curls up. Don't touch the stingers.
+rain: Weed… It crawls under a leaf to stay dry.
 
 WEEPINBELL
 Weepinbell! Its leaves flap.
@@ -2582,6 +2708,7 @@ Weepin! It drools a little sticky juice.
 Weepinbell? Its hook leans toward you.
 Bell-bell! It's hungry. It's always hungry.
 fog: Weepin… It's dangling out of the fog like a lantern.
+rain: Weepin! It's catching rain in its cup.
 
 WEEZING
 Weezing! Both heads puff out smoke.
@@ -2589,6 +2716,7 @@ Zing… The two heads are arguing.
 Wee! The little head sneezes.
 Weezing? Both heads turn to look at you.
 Zing-zing! It's floating along, very smelly.
+ash: Wee… Wee… The ash makes it cough. Weeeze!
 
 WHISMUR
 Whis… mur… It's whispering very quietly.
@@ -2618,6 +2746,7 @@ Woo… It's floating, very content.
 Per! It splashes with its tail.
 Wooper? It's looking at you. It's still smiling.
 Woo-per! It bonks into a rock. It's fine.
+rain: Woo! It loves the rain. It's beaming.
 
 WYRDEER
 Wyrdeer! Its antlers glow softly.
@@ -2641,6 +2770,7 @@ Yan… It hovers, perfectly still.
 Ma! It darts left. Then right.
 Yanma? Its huge eyes see all around.
 Yan-yan! It's chasing a bug.
+rain: Yan! It zips between raindrops.
 
 ZANGOOSE
 Zangoose! Its claws gleam.
@@ -2648,6 +2778,7 @@ Goose… It's grooming its fur.
 Zan! It's looking around for SEVIPER.
 Zangoose? It sniffs at you, then relaxes.
 Goose! It stands up tall, ready to fight.
+fog: Zang! It's sniffing the fog for SEVIPER.
 
 ZAPDOS
 GYAAAH! Lightning crackles across its feathers.
@@ -2656,6 +2787,7 @@ Zap! Its wings spark.
 Zapdos… It's preening its jagged feathers.
 Dos! The air hums with electricity.
 storm: GYAAAH! It's crackling with power in the storm.
+fog: Zap… Flashes of light flicker through the fog.
 
 ZIGZAGOON
 Zigzagoon! It zigs left. It zags right.
@@ -2672,3 +2804,722 @@ Zu… It doesn't have any eyes. It doesn't need them.
 Bat! It screeches, very high.
 Zubat? It hangs upside down for a rest.
 Zu-zu! It flutters back and forth.
+
+# ---- 2.2-35b: Pangea's species (Dec 4). Every species in a PANGEA vignette that had no
+# lines, with a line for its biome's weather (rain: OLD FOREST, RIVERLANDS; fog: HIGHLANDS;
+# sand: DUNE SEA; ash: EMBER PEAKS; snow: FROSTREACH). Claude's draft for Bryan/Brock.
+
+AERODACTYL
+GYAAAH! Its cry echoes like something very old.
+Aero! It shows off a mouthful of sharp teeth.
+…Dactyl. It's watching the sky from a high rock.
+Gyah! It flaps its stony wings, and dust flies up.
+Aerodactyl… It sniffs at you. You don't smell like lunch.
+fog: Gyah! It screeches into the fog, then listens for an echo.
+
+ANORITH
+Ano! It waves its claws at you, then backs away.
+Rith… It's scuttling sideways through the shallows.
+Anorith! It's sifting the sand for something to eat.
+…Ano. It folds its wings flat and stays very still.
+Rith-rith! It's practicing a pinch on a pebble.
+
+ARCANINE
+Groooar! Its proud howl rolls over the hills.
+Arca! It wags its tail like a puppy, just much bigger.
+…Nine. It's lying down, keeping watch.
+Arcanine! It pads over and sniffs your hand.
+Grrrf! It shakes its mane, and warm air rolls over you.
+ash: Arca! The ash sizzles away before it reaches its mane.
+
+ARMALDO
+Armal! It raises its claws, ready for anything.
+…Do. It's standing guard on the rocks.
+Armaldo! Its plates clack as it stretches.
+Mal… It eyes you, then goes back to its business.
+Armal-DO! It swipes at the water and catches a snack.
+
+BARBOACH
+Barbo! It wriggles in the mud, whiskers twitching.
+…Bo. It's sensing something with its whiskers.
+Barboach! It flicks mud at you. It looks proud.
+Bar… It's burrowing into the riverbed.
+Boach! It blows a bubble, then hides.
+rain: Barbo! It wiggles happily. The mud is extra squishy.
+
+BEAUTIFLY
+Beau! {NOTE} It flutters around you, showing off its wings.
+…Fly. It's sipping nectar from a flower.
+Beautifly! Its wings catch the light. It knows they do.
+Tifly… It lands on a leaf and fans its wings slowly.
+Beau-beau! It flies a loop around your head.
+rain: …Fly. It's hiding under a leaf. Its wings mustn't get wet.
+
+BLAZIKEN
+BLAAZE! Flames burst from its wrists.
+Blazi… It's kicking at the air, practicing.
+Ken! It nods at you like a fellow fighter.
+Blaziken! It leaps onto a rock in one jump.
+…Ken. It's standing very still, focused.
+ash: Blaze! It kicks, and a wave of fire clears the ash.
+
+BONSLY
+Bon… Bon… It's crying. You can't tell why.
+Sly! It's pretending to be a tree. It's not very good at it.
+Bonsly? It sniffles and looks up at you.
+Bon! It holds perfectly still when you look at it.
+…Sly. It's crying again. It's fine, it does that.
+
+BUDEW
+Bu! Bu! It wiggles its closed bud at you.
+Dew… It's dozing in the sun with its head tucked in.
+Budew! It sways, and a sweet smell drifts by.
+…Bu. Its bud is getting a little bigger. Maybe.
+Bu-dew! It hops closer to the sunny spot.
+rain: Dew! It's drinking the rain. It looks very pleased.
+
+CACTURNE
+…Turne. It stands as still as a scarecrow.
+Cac… It's watching you without blinking.
+Cacturne. Its spiky arm rises in a slow wave.
+…… It doesn't move. It's waiting for night.
+Turne… The wind whistles through its needles.
+sand: …… It doesn't move a needle. It was made for this.
+
+CARVANHA
+Carva! It snaps its teeth at you. Snap, snap!
+Vanha… It's circling something. You'd rather not know what.
+Carvanha! It leaps out of the water, then splashes back.
+…Va. Its eyes follow every move you make.
+Car! Car! It's guarding its patch of water.
+
+CASCOON
+…… It's hanging very still inside its cocoon.
+Cas… Something inside its cocoon shifts.
+…Coon. It's glaring at you through the silk.
+…… It doesn't want to be bothered right now.
+Cascoon… It's getting ready for something big.
+rain: …… The rain beads up on its silk and rolls off.
+
+CASTFORM_NORMAL
+Cast! It bobs in the air like a little cloud.
+Form? It's watching the sky closely.
+Castform! It spins once, looking for a change.
+…Cast. It's bored. The weather's too normal.
+Castform! {NOTE} It floats up to say hello.
+fog: Cast… It drifts in and out of the fog, as if it's at home.
+
+CHARMELEON
+Charme! Its tail flame burns bright.
+Leon! It slashes the air with its claws.
+…Meleon. It's ignoring you on purpose.
+Char! It huffs a puff of smoke at you.
+Charmeleon… It sharpens its claws on a rock.
+ash: Charme! Its flame burns hotter in the ash.
+
+CHINGLING
+Ching! Ching! It jingles as it hops.
+…Ling. It rings softly, like a tiny bell.
+Chingling! {NOTE} It's singing a jingly little song.
+Ching? It bounces up to you and rings.
+…Ching. It's swaying, and the sound echoes around.
+
+CLEFABLE
+Clefa! It skips in a little circle.
+Fable… It's looking up at the sky, waiting for the moon.
+Clefable! Its ears twitch at a sound only it can hear.
+Fa-fa! {NOTE} It's humming. It seems very happy.
+…Ble. It tiptoes, trying not to make a sound.
+
+CLEFFA
+Cleffa! It bounces up and down like a star.
+Ffa… It's staring at the sky with wide eyes.
+Cleffa? It peeks at you, then giggles.
+…Ffa. It yawns. It's waiting for the stars to come out.
+Cleffa! {NOTE} It does a little twirl.
+
+CLOYSTER
+…Cloy. Its shell is clamped tight.
+Ster! It opens a crack and peeks at you.
+Cloyster… Its spikes glint in the light.
+…… It won't open up. You can't blame it.
+Cloy! It spits a bit of water, then closes again.
+
+COMBUSKEN
+Combu! It throws a few fast kicks.
+Sken! It puffs up its chest.
+Combusken… It's training hard. Its legs are a blur.
+…Bu. It wipes its brow and nods at you.
+Combu! It chirps a challenge, then grins.
+ash: Combu! It shakes the ash out of its feathers.
+
+CORPHISH
+Corph! It waves its big claws at you.
+Phish! It's pinching at the water, looking tough.
+Corphish… It's digging a hole by the bank.
+Cor! Cor! It's ready to fight anything. Even you.
+…Phish. It snaps its claws, bored.
+rain: Corph! It's loving the rain. Pinch, pinch!
+
+CRADILY
+Cradi… It sways slowly, like a plant in the current.
+Lily… Its tentacles drift around it.
+Cradily. It's watching you with its big eyes.
+…Dily. It's resting, rooted to its rock.
+Cradily! It reaches out, then thinks better of it.
+
+CRAWDAUNT
+Crawdaunt! It holds up its big claws. It's the boss here.
+…Daunt. It's glaring at you.
+Craw! It snaps its claws loudly.
+Daunt! It's guarding its patch of water.
+Crawd… It lowers its claws. It decided you're no threat.
+rain: Craw! The rain puts it in an even worse mood.
+
+CROCONAW
+Croco! It snaps its jaws at the air.
+Naw! Naw! It's showing off its big teeth.
+Croconaw! It does a little dance, very proud.
+…Naw. It's nibbling on a stick.
+Croc! It splashes you on purpose.
+rain: Croco! It's splashing around in the rain, so happy.
+
+DELCATTY
+Delca… It's grooming its fur, very carefully.
+Catty! It stretches long and slow.
+…Delcatty. It looks at you as if you're interrupting.
+Del! It swishes its tail, then turns away.
+Catty… It's curled up in a sunny spot.
+
+DEOXYS_ATTACK
+……. Its tentacles twitch, sharp as blades.
+…Deoxys. It watches you without a face to read.
+………. The crystal in its chest glows.
+…Xys. The air around it feels charged.
+………. It's very still. Waiting for something.
+
+DUSTOX
+Dus… Toxic dust drifts from its wings.
+Tox! It flutters around in a lazy circle.
+Dustox… It's resting on a branch, wings folded.
+…Tox. Its antennae twitch toward you.
+Dus-tox! It flaps once. You step back from the dust.
+rain: …Tox. The rain is washing the dust off its wings.
+
+ELECTIVIRE
+Electi! Its cables spark and crackle.
+VIRE! It flexes its arms. Bzzzt!
+…Vire. It's pacing around. It has too much energy.
+Electivire! It thumps its chest with a crackle.
+Vire… It's spinning its tails, very bored.
+fog: Vire! Sparks flicker through the fog around it.
+
+ELEKID
+Ele! Ele! It spins its arms like a windmill.
+Kid! It's sparking. It can't sit still.
+Elekid! It throws a little punch at the air. Zap!
+…Kid. It's waiting for a thunderstorm.
+Ele-ele! It's scampering around, crackling.
+fog: Ele? It sparks, trying to light up the fog.
+
+EXEGGUTOR
+Exeggutor! All three heads say it at once.
+Eggu… One of its heads is asleep.
+Tor! Its leaves rustle in the breeze.
+Exeg… Its heads are arguing about something.
+…Eggutor. It sways slowly from side to side.
+
+FEEBAS
+Fee… It's swimming slowly. It doesn't look happy.
+Bas… It flops in the water, scales dull.
+Feebas! It peeks at you, then ducks away.
+…Fee. It's nibbling on moss.
+Feebas… It looks up at you with hope in its eyes.
+rain: Fee! The rain makes ripples all around it.
+
+FLAREON
+Flare! Its fluffy fur puffs up.
+Reon… It's warm. Really warm.
+Flareon! It wags its tail, and warm air drifts by.
+…Flare. It's curled up in a toasty ball.
+Fla! It sneezes a tiny flame.
+ash: Flare! It shakes off the ash. Its fur gets even fluffier.
+
+GALLADE
+Gal… It bows to you, polite but serious.
+…Lade. It's keeping watch.
+Gallade! It raises an arm blade in a salute.
+Lade… It's standing very straight.
+…Gallade. It looks at you with kind, sharp eyes.
+
+GLACEON
+Glace! The air around it is icy.
+Ceon… It sparkles like frost.
+Glaceon! It flicks its tail, and a little snow falls.
+…Glace. It's sitting very elegantly.
+Glace-glace! It's playing with an icicle.
+snow: Glaceon! {NOTE} It's in its element. It leaps around in the snow.
+
+GLISCOR
+Gliscor! It hangs upside down from a rock.
+…Scor. It's watching you with big eyes.
+Glis! It snaps its pincers.
+Gliscor… It spreads its wings, then wraps up again.
+Scor! It drops down, then flies back up.
+sand: Glis… It shields its face from the sand with its wings.
+
+GROVYLE
+Grovyle! It flicks the leaves on its arms.
+…Vyle. It's leaning against a tree, very cool.
+Gro! It hops from branch to branch.
+Grovyle… It's chewing on a twig.
+Vyle! It's ready to race you.
+rain: …Vyle. The rain runs off its leaves.
+
+GULPIN
+Gulp! It's trying to swallow a stone. It can't.
+Pin… It burps. Very loud.
+Gulpin! It wobbles over to you.
+…Gulp. It's hungry. It's always hungry.
+Gul-pin! It opens its mouth very, very wide.
+rain: Gulp! It's drinking the rain.
+
+GYARADOS
+GYAAAH! It roars, and the water churns.
+…Rados. It's glaring at you.
+Gyara! It thrashes its long tail.
+…… It sinks below the water with a low growl.
+Gyarados… It's calm, for now.
+rain: GYAAAH! It roars up at the rain.
+
+HAPPINY
+Happi! It's carrying a round white stone.
+…Niny. It's taking care of its stone like an egg.
+Happiny! {NOTE} It skips in a circle.
+Hap? It holds up its stone to show you.
+Piny… It's sleepy. It's hugging its stone.
+
+HITMONCHAN
+Chan! It throws a jab-jab-cross.
+Hitmonchan! It's shadowboxing.
+…Chan. It's wrapping its fists.
+Hitmon! It bounces on its feet, ready to spar.
+Chan! It nods at you, like a fellow fighter.
+fog: Chan! It throws punches at the fog. The fog is winning.
+
+HITMONLEE
+Lee! It kicks the air, very high.
+Hitmonlee! Its legs stretch all the way out.
+…Lee. It's stretching very carefully.
+Hitmon! It does a jumping kick.
+Lee! It points at you, then a rock, then kicks the rock.
+fog: Lee! It kicks. The fog swirls around its foot.
+
+IGGLYBUFF
+Iggly! It bounces like a ball.
+Buff! {NOTE} It's trying to sing. It's very squeaky.
+Igglybuff? It looks at you with huge eyes.
+…Buff. It's resting. Its tummy is round.
+Iggly-iggly! It's hopping around you.
+
+ILLUMISE
+Illu… It's swaying, leading a dance only it knows.
+Mise! It glows softly.
+Illumise! It's looking around for VOLBEAT.
+…Mise. It's sipping nectar.
+Illu! {NOTE} It twirls, and its light trails behind.
+
+JOLTEON
+Jolt! Its spiky fur bristles.
+…Teon. Sparks crackle between its spikes.
+Jolteon! It zips around you in a flash.
+Jol! It's ready to run.
+…Jolt. It's calm. Its fur is still a little spiky.
+fog: Jolt! Little sparks light up the fog.
+
+JUMPLUFF
+Jump! It floats on the breeze.
+Luff… It drifts down and lands softly.
+Jumpluff! Its fluffy puffs bounce.
+…Luff. It's waiting for the wind to pick up.
+Jumpluff! {NOTE} It's floating in a happy little circle.
+rain: Luff… Its cotton is soggy. It can't float.
+
+KABUTOPS
+Kabu… Its blades glint as it rises from the water.
+…Tops. It's standing very still, watching the shallows.
+Kabutops! It slices the air, swish, swish.
+Tops… It's drying off on a rock.
+…Kabu. It looks at you as if you're very new.
+
+LEAFEON
+Leaf! It sniffs at a flower.
+…Eon. It's resting in a patch of sun.
+Leafeon! Its leafy tail swishes.
+Lea! It smells like fresh grass.
+…Leaf. It closes its eyes and soaks up the light.
+rain: Leaf! It's soaking up the rain. It looks very green.
+
+LILEEP
+Lileep… It sways gently on its rock.
+…Leep. Its tentacles wave hello.
+Lileep! It's holding on very tight.
+Lil… It's resting in the sun.
+…Eep. It looks a little shy.
+
+LUDICOLO
+Ludi! Colo! {NOTE} It's dancing to a rhythm only it can hear.
+Ludicolo! It shakes its maracas. It doesn't have maracas.
+Colo! Colo! {NOTE} It's stomping and clapping. It wants you to join in.
+…Ludi. It's taking a short break from dancing.
+LUDICOLO! It spins, and its leaf hat flies off. It catches it.
+rain: Ludi! Colo! {NOTE} The rain is the best music. It's dancing harder than ever.
+
+LUVDISC
+Luv! {HEART} It's swimming in little heart shapes.
+…Disc. It's floating near the surface.
+Luvdisc! It wiggles happily.
+Luv-luv! It nudges your hand.
+…Luv. It's looking for its partner.
+
+MAGMORTAR
+Magmor! Flames shoot from its arm cannons.
+Tar! It's very warm. Too warm.
+…Magmortar. It's pointing its cannons at the sky.
+Mor! It puffs out a ring of smoke.
+Magmortar! It stomps, and sparks fly.
+ash: Mor… It doesn't even notice the ash. It's that hot.
+
+MARSHTOMP
+Marsh! It's playing in the mud.
+Tomp! It slaps the mud. Splat!
+Marshtomp! It's covered head to toe in mud. It's very happy.
+…Tomp. It's resting on the bank.
+Marsh-marsh! It wants you to join it in the mud.
+rain: Marsh! It's rolling in the rain-soaked mud.
+
+MASQUERAIN
+Masque… It's hovering, wings beating fast.
+Rain! It shows the eyes on its wings.
+Masquerain! It glides over the water.
+…Rain. It's resting on a reed.
+Masque! It's watching you with its big eyespots.
+rain: Masque… It's sheltering under a leaf. Its wings mustn't get wet.
+
+MIME_JR
+Mime! It's pretending there's a wall in front of it.
+Jr.! It copies how you're standing.
+…Mime. It pretends to be very sad.
+Mime Jr.! It waves. You wave back. It waves again.
+Mi… It's trying to walk like you. It's close.
+
+NIDOKING
+Nido! It stomps, and the ground shakes.
+…King. It's looking over its land.
+Nidoking! It swings its tail in a big arc.
+King! It snorts at you. It's in charge here.
+…Nido. It's calm. Its horn glints.
+
+NIDOQUEEN
+Nido! It's watching over the little ones.
+…Queen. It nods at you, calm and proud.
+Nidoqueen! Its armor clanks as it turns.
+Queen… It's resting, keeping one eye open.
+Nido! It thumps its tail. That's a warning.
+
+NINCADA
+Nin… It's digging into the ground.
+…Cada. It's sitting very still underground.
+Nincada! It wiggles out of the dirt to look at you.
+Cada… It's sipping sap from a root.
+…Nin. It goes back underground.
+
+NUZLEAF
+Nuz! It's playing a little tune on its leaf.
+…Leaf. It grins at you. It's up to something.
+Nuzleaf! It's whittling a stick.
+Nuz-nuz! It's hiding behind a tree. You see it.
+…Nuz. It's resting with its leaf over its eyes.
+rain: Nuz! It's using its leaf as an umbrella.
+
+OCTILLERY
+Octi! It squirts a jet of ink at a rock. Direct hit.
+…Llery. It's curled up in a little cave.
+Octillery! It waves a tentacle at you.
+Octi… It's looking for something to aim at.
+Lery! It blows a bubble.
+
+OMASTAR
+Oma… Its spikes rattle as it moves.
+…Star. It's hiding in its shell.
+Omastar! Its tentacles wave slowly.
+Star… It's nibbling at a shell.
+…Oma. It looks at you with ancient eyes.
+
+PORYGON2
+Pory! It beeps three times.
+Gon2! It spins in a little circle.
+…Porygon2. It's scanning you.
+Beep boop! It processes something, then beeps again.
+Pory… It seems to be updating itself.
+
+PORYGON_Z
+Por-por-por! It jerks its head around.
+Z! Z! Z! It's glitching a little.
+…Porygon-Z. It stares at you. It blinks. It doesn't have eyelids.
+Gon! It spins very, very fast.
+Z… It's quiet. Maybe it crashed.
+
+QUILAVA
+Quila! Flames flare from its neck.
+…Lava. It's curled up, very warm.
+Quilava! It's zipping around in quick circles.
+Qui! It huffs, and a little flame pops out.
+…Quila. Its flames burn low. It's relaxed.
+ash: Quila! Its flames flare, and the ash scatters.
+
+QWILFISH
+Qwil! It puffs up all its spikes.
+…Fish. It deflates slowly.
+Qwilfish! It's floating near the surface, round as a ball.
+Qwil… It's watching you warily.
+Fish! It puffs up again. Better not touch it.
+
+ROSERADE
+Rose! It swirls its bouquet like a cape.
+…Rade. It bows gracefully.
+Roserade! A sweet smell fills the air.
+Rose… It's very proud of its flowers.
+…Rade. It points at you with a rose.
+rain: Rade! Its roses open wide to drink the rain.
+
+SCEPTILE
+Sceptile! It's leaning on a tree, very cool.
+…Tile. It's chewing on a twig.
+Scep! It slashes the air with its leaf blades.
+…Sceptile. It nods at you once.
+Tile! It leaps onto a high branch.
+rain: …Tile. The rain doesn't bother it. It stays cool.
+
+SEAKING
+Seaking! It flicks its long fins.
+…King. It's swimming slowly.
+Sea! It shows off its shiny horn.
+Seaking… It's watching over its eggs.
+King! It splashes you with its tail.
+rain: Sea! It's swimming in circles in the rain.
+
+SEALEO
+Sealeo! It's balancing a snowball on its nose.
+…Leo. It claps its flippers.
+Sea! Sea! It's rolling around.
+…Sealeo. It's resting on the ice.
+Leo! It wants to play.
+snow: Sealeo! It's making a bigger and bigger snowball.
+
+SHARPEDO
+Sharp! It shows off its sharp teeth.
+…Edo. It's circling.
+Sharpedo! It speeds past you in a flash.
+Sharp… It's looking at you. You step back.
+…Pedo. It's watching the water.
+
+SHEDINJA
+…… It doesn't move. It doesn't breathe.
+…… Its hollow shell looks very light.
+…Shedinja. It turns toward you. Slowly.
+…… There's nothing inside. You're sure of it.
+……… It's floating. Just floating.
+
+SHELGON
+…Gon. It's hiding inside its shell.
+Shelgon! It rolls over to look at you.
+…Shel. It's waiting very patiently.
+Gon… It's hungry. It doesn't come out to eat.
+…… It's dreaming of flying.
+fog: …Gon. It doesn't even peek out. The fog is too thick.
+
+SHIFTRY
+Shiftry… Its leafy fans rustle.
+…Try. It's watching you from a high branch.
+Shif! It fans a gust of wind your way.
+…Shiftry. It's very calm and very still.
+Try! It's gone. No, it's behind you.
+rain: Shif… It's fanning the rain away.
+
+SHROOMISH
+Shroo! Spores puff from its cap.
+…Mish. It's taking a nap on the moss.
+Shroomish! It hops closer to you.
+Shroo… It doesn't like the sun much.
+…Mish. It wiggles. A few more spores puff out.
+rain: Shroo! It loves the rain. It's growing a little.
+
+SILCOON
+…… It's hanging very still in its cocoon.
+Sil… Its cocoon wobbles a little.
+…Coon. It's peeking through the silk.
+…… It doesn't want to be bothered.
+Silcoon… It's getting ready to become something beautiful.
+rain: …… Raindrops bead up on its silk.
+
+SLAKOTH
+Sla… koth… It's lying down. It's always lying down.
+…Koth. It yawns, very slowly.
+Slakoth… It's chewing on a leaf. It's been chewing for a while.
+Sla… It doesn't look at you. It's too tired.
+…… It's asleep. Or nearly.
+rain: …Koth. It's lying in the rain. It can't be bothered to move.
+
+SNORLAX
+Snorrrr… It's fast asleep.
+…Lax. It rolls over. The ground shakes.
+Snorlax… It's dreaming about food.
+Snorr! It snores so loud a leaf falls off a tree.
+…… It's still asleep. It's always asleep.
+
+SUNFLORA
+Sun! It turns its face to the sun.
+…Flora. It's following the sun across the sky.
+Sunflora! It's smiling.
+Flora! {NOTE} It sways happily.
+…Sun. It's very warm and very sleepy.
+rain: Flora… It's looking for the sun behind the clouds.
+
+SURSKIT
+Sur! It's skating on the water.
+…Skit. It's balancing on the surface.
+Surskit! It skates a little loop.
+Skit… It smells sweet.
+…Sur. It's waiting for a bug to fall in.
+rain: Sur! The raindrops make ripples it has to skate around.
+
+TANGROWTH
+Tangrowth! Its vines rustle.
+…Growth. It's very tangled.
+Tan! It waves a vine at you.
+Tangrowth… It's resting in the shade.
+…Tang. Its vines reach toward the sun.
+rain: Tan! Its vines soak up the rain. It's growing.
+
+TOGEKISS
+Toge! It glides around you in a gentle loop.
+…Kiss. It's smiling at you.
+Togekiss! {NOTE} You feel lucky.
+Kiss… It's resting on a branch.
+Toge-toge! It flaps its wings happily.
+
+TOGETIC
+Toge! It flutters around you.
+…Tic. It's very happy you're here.
+Togetic! {NOTE} It's spreading good luck around.
+Tic… It's sitting on a rock, swinging its feet.
+Toge! It waves its little arms at you.
+
+TORCHIC
+Torchic! It chirps loudly.
+…Chic. It's pecking at the ground.
+Tor! Tor! It runs around in a circle.
+Torchic! It's very warm. It wants a hug.
+…Tor. It's taking a nap.
+ash: Tor! It sneezes some ash out. A little ember comes out too.
+
+TREECKO
+Treecko! It's chewing on a twig.
+…Ko. It's sitting on a branch.
+Tree! It jumps from tree to tree.
+Treecko… It's watching you calmly.
+Ko! It whips its tail.
+rain: Treecko! Its tail is soaked, but it doesn't mind.
+
+TYRANITAR
+GRRAAAH! The ground shakes.
+…Tar. It's watching you with fierce eyes.
+Tyranitar! It stomps a boulder into pieces.
+Tyrani… It's resting. Even resting, it looks dangerous.
+…Tar. It snorts. That's a warning.
+fog: Tyra… It roars into the fog. The fog stays.
+
+VAPOREON
+Vapo! It flicks its fishy tail.
+…Reon. It's resting by the water.
+Vaporeon! It dives into the water and swims a loop.
+Vapo… It's almost invisible in the water.
+…Eon. It looks at you, calm and cool.
+rain: Vaporeon! It loves the rain. It almost melts into it.
+
+VIGOROTH
+Vigo! It can't sit still.
+…Roth. It's running in place.
+Vigoroth! It's doing pushups. Fast.
+Vigo-vigo! It's waving its arms around.
+…Roth. It paused for a second, then went back to moving.
+rain: Vigo! The rain isn't slowing it down.
+
+VILEPLUME
+Vile… The smell is very strong.
+…Plume. It's swaying with its big petals.
+Vileplume! Pollen puffs out.
+Vile… It's resting under its flower.
+…Plume. It's shaking off its pollen.
+rain: Plume… Its petals droop under the rain.
+
+VOLBEAT
+Vol! Its tail light blinks.
+…Beat. It's flying in a little figure eight.
+Volbeat! It's looking around for ILLUMISE.
+Beat! Its tail light flashes three times.
+…Vol. It's resting on a leaf.
+
+WARTORTLE
+Wartortle! It flicks its fluffy tail.
+…Tortle. It's resting in its shell.
+War! It spits a little stream of water.
+Wartortle! It's proud of its ears.
+…Tor. It's sunbathing.
+
+WEAVILE
+Weavile! It flicks its claws.
+…Vile. It's watching you with sharp eyes.
+Wea! It's gone. No, it's on the rock.
+Weavile… It's sharpening its claws.
+…Vile. It smirks at you.
+snow: Weavile! It skates across the snow, quick as anything.
+
+WHISCASH
+Whis! Its whiskers twitch.
+…Cash. It's resting in the mud.
+Whiscash! It wiggles, and the water ripples.
+Whis… It's sensing something.
+…Cash. It's very old and very wise. Probably.
+rain: Whis! The rain makes ripples in its pond.
+
+WIGGLYTUFF
+Wiggly! It bounces happily.
+…Tuff. Its fur is very soft.
+Wigglytuff! {NOTE} It's singing a lullaby.
+Wiggly… It's smiling at you.
+…Tuff. It's having a nice nap.
+
+WURMPLE
+Wurm! It's crawling along a branch.
+…Ple. It's munching on a leaf.
+Wurmple! It points its spikes at you.
+Wurm… It's resting on the bark.
+…Ple. It's looking for more leaves.
+rain: Wurm… It's hiding under a leaf from the rain.
+
+WYNAUT
+Wynaut! It's waving at you.
+…Naut. It's smiling.
+Wy! Wy! It's bouncing in place.
+Wynaut! It's very happy for no reason.
+…Naut. It's taking a nap.
+
+YANMEGA
+Yanmega! Its wings buzz loudly.
+…Mega. It's hovering in place.
+Yan! It zips past you.
+Yanmega… It's watching you with its big eyes.
+…Mega. It lands on a branch.
+rain: Yan… It's sheltering under a branch. Its wings mustn't get wet.

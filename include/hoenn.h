@@ -156,6 +156,7 @@ extern const u8 HoennSeek_EventScript_SilverStarter[];
 // 2.1.1: every Pokémon object talks (src/hoenn_specials.c)
 extern const u8 HoennSeek_EventScript_OWMon[];
 const u8 *HoennMonTalkScript(u8 objectEventId, const u8 *script);
+bool32 HoennPangeaMonVoiceLine(u16 species, bool32 always, const u8 **text); // 2.2-35b
 // 2.1-12: the friend trainers (src/hoenn_friends.c)
 struct Trainer;
 bool32 HoennIsFriendTrainer(const struct Trainer *trainer);

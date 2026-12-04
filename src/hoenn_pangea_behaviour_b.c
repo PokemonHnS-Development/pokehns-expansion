@@ -42,6 +42,7 @@
 #include "script.h"
 #include "sprite.h"
 #include "constants/event_object_movement.h"
+#include "constants/event_objects.h"
 #include "constants/field_effects.h"
 
 #if IS_HNS
@@ -360,6 +361,22 @@ void HoennSeek_PangeaTalk(struct ScriptContext *ctx)
             }
             ObjectEventClearHeldMovementIfActive(obj);
             ObjectEventTurn(obj, GetOppositeDirection(gObjectEvents[gPlayerAvatar.objectEventId].facingDirection));
+        }
+    }
+    // 2.2-35b: every other talk is the species' voice line instead (the same lines as
+    // everywhere else, with PANGEA's biome weather). A sleeper keeps its vignette's
+    // line (voice lines are awake), and so does THE HEART's CELEBI, whose talk is the
+    // day-and-night question. A vignette without a line always gets the voice line.
+    if (gSpecialVar_0x8004 && !gSpecialVar_0x8005)
+    {
+        const u8 *voice;
+        u16 species = m->graphicsId & OBJ_EVENT_MON_SPECIES_MASK;
+
+        if (HoennPangeaMonVoiceLine(species, map->vignettes[m->vignette].line == NULL, &voice))
+        {
+            ctx->data[0] = (u32)voice;
+            gSpecialVar_Result = TRUE;
+            return;
         }
     }
     if (map->vignettes[m->vignette].line != NULL)
