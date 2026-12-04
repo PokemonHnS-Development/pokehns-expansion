@@ -303,6 +303,7 @@ Phase G sizes (38 on, one part at a time; measured on `hoenn` with every lane pa
 | 2.3 P11a (OFFICER JENNY: case engine, generator, Johto's 5 cases, her call, 5 journal rows, the GROWLITHE partner; on `hoenn` at #235: +12,000 B release, +11,760 B debug) | 25,341,844 / 8,020 KB | 25,478,308 / 7,886 KB | 255,220 B (unchanged) |
 | 2.3 P11a review (Aidan: GROWLITHE DOLL instead of the partner, five story NPCs mention her cases, JENNY + ARCANINE vs a grunt during the GOLDENROD takeover; on top of P11a: +1,872 B release, +1,856 B debug) | 25,343,716 / 8,018 KB | 25,480,164 / 7,885 KB | 255,220 B (unchanged) |
 | 2.3 P11a review 2 (Aidan: JENNY is the officer in ELM's lab who asks SILVER's name; she appears in CHERRYGROVE after it: +336 B release, +288 B debug) | 25,344,052 / 8,017 KB | 25,480,452 / 7,884 KB | 255,220 B (unchanged) |
+| Dec 4 merge pass (2.3 P15, P16, the P3 mockups, evening hours and P11a with both reviews together on `hoenn` at #235; conflicts in CLAUDE.md, the playtest list, `data/specials.inc` and `include/hoenn.h` kept both sides; `regen_all.sh` clean, no flag/var/call ID shared) | 25,345,668 / 8,016 KB | 25,482,068 / 7,883 KB | 255,220 B (97.36%, release) |
 
 ¹ Release got 12.5 KB *smaller*: flag/var lookups now go through `HoennGetFlagPointer`/`HoennGetVarPointer`, so LTO stops inlining `GetVarPointer` into ~100 callers (`ScrCmd_createmon` alone −1.6 KB). Same behavior. Measured against a fresh 1.0 release build, which matched the 20a row byte for byte.
 
