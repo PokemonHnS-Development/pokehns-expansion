@@ -1,0 +1,231 @@
+#!/usr/bin/env python3
+"""Hoenn & Seek 2.3 P11: OFFICER JENNY's city cases.
+
+Reads data/hoenn/jenny_cases.json (its comment explains the format) and writes:
+  - src/data/hoenn_jenny.h: the region and case tables src/hoenn_jenny.c reads;
+  - data/scripts/hoenn_jenny_cases.inc: every text, and one script per case lead
+    (a lost Pokémon to find, a suspect to beat, a culprit to catch), included from
+    data/scripts/hoenn_jenny.inc;
+  - her objects and the lead objects in each map.json. They're found by local ID
+    (LOCALID_HOENN_JENNY_<KEY> for her, LOCALID_HOENN_JENNY_LEAD_<KEY>;
+    local IDs are global names, so one per case): updated in place
+    if there, appended if not, and removed from maps the data no longer names. So
+    re-runs are idempotent and moving a case moves its objects.
+Checks: every text a case can reach exists, no map holds two of one region's
+JENNYs or leads (they share one hide flag per region), the lead isn't on her own
+map (a lead appears on the next map load after the brief).
+Deterministic; regen_all.sh runs it. Re-run after editing the JSON, then rebuild.
+"""
+import glob, json, os, re, sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from gen_hoenn_hints import wrap, conds_c  # same wrapping and conditions as the hint lines
+
+ROOT = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
+P = lambda *a: os.path.join(ROOT, *a)
+KEY_RE = re.compile(r"^[A-Z0-9_]+$")
+KINDS = {"talk": "JENNY_LEAD_TALK", "trainer": "JENNY_LEAD_TRAINER", "wild": "JENNY_LEAD_WILD", "event": "JENNY_LEAD_EVENT"}
+# HOENN_JENNY_TEXT_* order (constants/hoenn_events_2_1.h); wait and done are kept elsewhere.
+TEXT_SLOTS = ["wait", "brief", "remind", "report", "move", "done", "already", "call"]
+FACING = {"down": "MOVEMENT_TYPE_FACE_DOWN", "up": "MOVEMENT_TYPE_FACE_UP",
+          "left": "MOVEMENT_TYPE_FACE_LEFT", "right": "MOVEMENT_TYPE_FACE_RIGHT"}
+LOCAL_PREFIX = "LOCALID_HOENN_JENNY"
+
+
+def map_id(name):
+    path = P("data/maps", name, "map.json")
+    if not os.path.exists(path):
+        sys.exit(f"jenny_cases.json: no map {name}")
+    return json.load(open(path))["id"]
+
+
+def label(key, slot):
+    return "HoennSeek_Text_Jenny_%s_%s" % (key, "".join(w.capitalize() for w in slot.split("_")))
+
+
+def text_block(lbl, text):
+    return ["%s::" % lbl, '\t.string "%s$"' % wrap(text), ""]
+
+
+def map_elevation(name):
+    """The elevation most of the map's objects use (HnS maps mostly 0, Emerald's 3)."""
+    objs = json.load(open(P("data/maps", name, "map.json"))).get("object_events") or []
+    elev = [o["elevation"] for o in objs if not str(o.get("local_id", "")).startswith(LOCAL_PREFIX)]
+    return max(set(elev), key=elev.count) if elev else 3
+
+
+def obj(local_id, gfx, x, y, facing, script, flag, elevation):
+    return {"local_id": local_id, "graphics_id": gfx, "x": x, "y": y, "elevation": elevation,
+            "movement_type": FACING[facing], "movement_range_x": 0, "movement_range_y": 0,
+            "trainer_type": "TRAINER_TYPE_NONE", "trainer_sight_or_berry_tree_id": "0",
+            "script": script, "flag": flag}
+
+
+def lead_script(c, region, key):
+    """The lead object's script: the scene, then HoennSeek_EventScript_JennyLeadDone."""
+    lead, t = c["lead"], c["texts"]
+    name = "HoennSeek_EventScript_JennyLead_%s" % key
+    out = ["%s::" % name, "\tlock", "\tfaceplayer"]
+    cry = lead.get("species")
+    if lead["kind"] == "talk":
+        if cry:
+            out += ["\tplaymoncry SPECIES_%s, CRY_MODE_NORMAL" % cry]
+        out += ["\tmsgbox %s, MSGBOX_DEFAULT" % label(key, "lead")]
+        if cry:
+            out += ["\twaitmoncry"]
+    elif lead["kind"] == "trainer":
+        out += ["\tmsgbox %s, MSGBOX_DEFAULT" % label(key, "lead"),
+                "\ttrainerbattle_no_intro %s, %s" % (lead["trainer"], label(key, "lead_won")),
+                "\tmsgbox %s, MSGBOX_DEFAULT" % label(key, "lead_after")]
+    elif lead["kind"] == "wild":
+        fled = name + "_Fled"
+        out += ["\tplaymoncry SPECIES_%s, CRY_MODE_ENCOUNTER" % lead["species"],
+                "\tmsgbox %s, MSGBOX_DEFAULT" % label(key, "lead"), "\twaitmoncry",
+                "\tsetwildbattle SPECIES_%s, %d" % (lead["species"], lead["level"]),
+                "\tdowildbattle",
+                "\tspecialvar VAR_RESULT, GetBattleOutcome",
+                "\tgoto_if_eq VAR_RESULT, B_OUTCOME_RAN, %s" % fled,
+                "\tgoto_if_eq VAR_RESULT, B_OUTCOME_PLAYER_TELEPORTED, %s" % fled,
+                "\tgoto_if_eq VAR_RESULT, B_OUTCOME_MON_FLED, %s" % fled,
+                "\tmsgbox %s, MSGBOX_DEFAULT" % label(key, "lead_after")]
+    out += ["\tsetvar VAR_0x8004, HOENN_JENNY_%s" % region, "\tgoto HoennSeek_EventScript_JennyLeadDone", ""]
+    if lead["kind"] == "wild":
+        out += ["%s:" % fled, "\tmsgbox %s, MSGBOX_DEFAULT" % label(key, "lead_fled"), "\trelease", "\tend", ""]
+    return name, out
+
+
+def needed_texts(c, first):
+    kind = c["lead"]["kind"]
+    need = ["brief", "remind", "report", "move"]
+    if c["gate"]:
+        need.append("wait")
+    if not first:
+        need.append("call")
+    if kind == "event":
+        need.append("already")
+    else:
+        need.append("lead")
+    if kind == "trainer":
+        need += ["lead_won", "lead_after"]
+    if kind == "wild":
+        need += ["lead_after", "lead_fled"]
+    return need
+
+
+def main():
+    spec = json.load(open(P("data/hoenn/jenny_cases.json")))
+    regions = spec["regions"]
+    rkeys = [r["key"] for r in regions]
+    cases = spec["cases"]
+    keys = set()
+    for c in cases:
+        if not KEY_RE.match(c["key"]) or c["key"] in keys:
+            sys.exit(f"jenny_cases.json: case key {c['key']!r} is not a unique [A-Z0-9_] name")
+        keys.add(c["key"])
+        if c["region"] not in rkeys:
+            sys.exit(f"{c['key']}: no region {c['region']}")
+        if c["lead"]["kind"] not in KINDS:
+            sys.exit(f"{c['key']}: lead kind is one of {list(KINDS)}")
+    # A region's cases must be together, in order (the tracker counts them).
+    order = sorted(range(len(cases)), key=lambda i: (rkeys.index(cases[i]["region"]), i))
+    if order != list(range(len(cases))):
+        sys.exit("jenny_cases.json: list each region's cases together, regions in order")
+
+    head = ["// Generated by tools/hoenn/gen_hoenn_jenny.py from data/hoenn/jenny_cases.json. Do not edit.", ""]
+    inc = ["@ Generated by tools/hoenn/gen_hoenn_jenny.py from data/hoenn/jenny_cases.json. Do not edit.",
+           "@ OFFICER JENNY's case texts and lead scripts (src/hoenn_jenny.c, data/scripts/hoenn_jenny.inc).", ""]
+    tables, rows, placements = [], [], {}  # placements: map -> [objects]
+    texts_out = []
+
+    def place(m, o):
+        for other in placements.setdefault(m, []):
+            if other["local_id"] == o["local_id"] or other["flag"] == o["flag"]:
+                sys.exit(f"{m}: two objects with {o['local_id']} / {o['flag']} (one per region per map)")
+        placements[m].append(o)
+
+    region_rows = []
+    for r in regions:
+        rc = [c for c in cases if c["region"] == r["key"]]
+        first = cases.index(rc[0]) if rc else 0
+        done = "HoennSeek_Text_Jenny_%s_Done" % r["key"]
+        head.append("extern const u8 %s[];" % done)
+        texts_out += text_block(done, r["done"])
+        region_rows.append("    [HOENN_JENNY_%s] = {%s, %s, %s, %d, %d, %d, %s},"
+                           % (r["key"], r["var"], r["hide"], r["lead_flag"], first, len(rc), r["finale_level"], done))
+        for n, c in enumerate(rc):
+            key, t, lead = c["key"], c["texts"], c["lead"]
+            for need in needed_texts(c, n == 0):
+                if need not in t:
+                    sys.exit(f"{key}: needs a {need!r} text")
+            for slot, text in t.items():
+                if slot != "wait":
+                    lbl = label(key, slot)
+                    head.append("extern const u8 %s[];" % lbl)
+                    texts_out += text_block(lbl, text)
+            # wait: a text, or [{if, text}, ...] (the first that holds; the last is the fallback)
+            waits = t.get("wait")
+            if waits is None:
+                waits = []
+            elif not (isinstance(waits, list) and waits and isinstance(waits[0], dict)):
+                waits = [{"text": waits}]
+            wrows = []
+            for i, w in enumerate(waits):
+                lbl = "%s%d" % (label(key, "wait"), i)
+                head.append("extern const u8 %s[];" % lbl)
+                texts_out += text_block(lbl, w["text"])
+                wrows.append("    {%s, %s}," % (conds_c(w.get("if", [])), lbl))
+            if wrows:
+                tables += ["static const struct HoennJennyWait sJennyWaits_%s[] = {" % key] + wrows + ["};", ""]
+            slots = ", ".join("[HOENN_JENNY_TEXT_%s] = %s" % (s.upper(), label(key, s))
+                              for s in TEXT_SLOTS if s in t and s not in ("wait", "done"))
+            city = c["city"]
+            lead_map = map_id(lead["map"]) if lead["kind"] != "event" else "MAP_UNDEFINED"
+            if lead["kind"] != "event" and lead["map"] == city["map"]:
+                sys.exit(f"{key}: the lead can't be on her own map")
+            reward = c.get("reward") or ["ITEM_NONE", 0]
+            rows.append("    {%s, %s, %s, %d, %s, %s, %s, %s, %d, {%s}},  // %s %d: %s"
+                        % (map_id(city["map"]), lead_map, KINDS[lead["kind"]], reward[1], reward[0],
+                           conds_c(c["gate"]), conds_c(lead.get("done", [])),
+                           "sJennyWaits_%s" % key if wrows else "NULL", len(wrows), slots, r["key"], n + 1, key))
+            place(city["map"], obj("%s_%s" % (LOCAL_PREFIX, key), r["gfx"], city["x"], city["y"], city["facing"],
+                                   "HoennSeek_EventScript_Jenny_%s" % r["key"], r["hide"], map_elevation(city["map"])))
+            if lead["kind"] != "event":
+                name, scr = lead_script(c, r["key"], key)
+                inc += scr
+                place(lead["map"], obj("%s_LEAD_%s" % (LOCAL_PREFIX, key), lead["gfx"], lead["x"], lead["y"],
+                                       lead.get("facing", "down"), name, r["lead_flag"], map_elevation(lead["map"])))
+
+    head += [""] + tables
+    head += ["static const struct HoennJennyCase sJennyCases[] = {"] + rows + ["};", ""]
+    head += ["static const struct HoennJennyRegion sJennyRegions[] = {"] + region_rows + ["};", ""]
+    open(P("src/data/hoenn_jenny.h"), "w").write("\n".join(head))
+    open(P("data/scripts/hoenn_jenny_cases.inc"), "w").write("\n".join(inc + ["@ ---------------- texts", ""] + texts_out))
+
+    # Place the objects: update/append ours, drop ours from maps that no longer have them.
+    changed = 0
+    for path in sorted(glob.glob(P("data/maps/*/map.json"))):
+        m = os.path.basename(os.path.dirname(path))
+        d = json.load(open(path))
+        objs = d.get("object_events") or []
+        want = placements.get(m, [])
+        kept = [o for o in objs if not str(o.get("local_id", "")).startswith(LOCAL_PREFIX)
+                or any(w["local_id"] == o["local_id"] for w in want)]
+        for w in want:
+            for i, o in enumerate(kept):
+                if o.get("local_id") == w["local_id"]:
+                    kept[i] = w
+                    break
+            else:
+                kept.append(w)
+        if kept != objs:
+            d["object_events"] = kept
+            with open(path, "w") as f:
+                json.dump(d, f, indent=2)
+                f.write("\n")
+            changed += 1
+    print("jenny: %d regions, %d cases, %d maps placed, %d map.json files changed"
+          % (len(regions), len(cases), len(placements), changed))
+
+
+if __name__ == "__main__":
+    main()

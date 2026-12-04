@@ -78,10 +78,11 @@ Maps checked: 877. Over budget: 59 (all recorded in `data/hoenn/screen_baseline.
 | FuchsiaCity_hns | 12 | 9 | (23, 12) |
 | NationalPark_BugContest_hns | 12 | 9 | (6, 6) |
 | NationalPark_Normal_hns | 12 | 9 | (32, 8) |
-| Route40_hns | 12 | 9 | (20, 16) |
+| Route40_hns | 12 | 9 | (20, 15) |
 | BattleFrontier_OutsideWest_hns | 11 | 9 | (11, 11) |
 | BurnedTower_1F_hns | 11 | 9 | (10, 10) |
 | CeladonCity_hns | 11 | 9 | (16, 18) |
+| CherrygroveCity_hns | 11 | 9 | (20, 11) |
 | FuchsiaCity_SafariZoneEntrance_hns | 10 | 9 | (4, 4) |
 | SafariZoneGate_SafariZoneEntrance_hns | 10 | 9 | (8, 2) |
 | BattleFrontier_BattleTowerMultiPartnerRoom_hns | 9 | 9 | (7, 4) |
@@ -91,4 +92,3 @@ Maps checked: 877. Over budget: 59 (all recorded in `data/hoenn/screen_baseline.
 | NewSinjoh_House4_hns | 9 | 9 | (12, 4) |
 | Route15_hns | 9 | 9 | (38, 5) |
 | UnionRoom_hns | 9 | 9 | (2, 2) |
-| Route39_hns | 13 | 8 | (21, 24) |
