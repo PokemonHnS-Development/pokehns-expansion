@@ -89,7 +89,7 @@ HoennSeek_Text_JournalScizorDuelFoundText::
 	.string "A SCIZOR fighting two SCYTHER for\nthe park's corner. It kept\lits ground.$"
 
 HoennSeek_Text_JournalScizorDuelWhen::
-	.string "In the evening.$"
+	.string "In the evening, 6 to 7 PM.$"
 
 HoennSeek_Text_JournalSlowkingSageHint::
 	.string "A well's riddles?$"
@@ -539,7 +539,7 @@ HoennSeek_Text_JournalCharmanderRainFoundText::
 	.string "A CHARMANDER still waiting for the\ntrainer who left it. It has a new\ltrainer now.$"
 
 HoennSeek_Text_JournalCharmanderRainWhen::
-	.string "In the evening.$"
+	.string "In the evening, 6 to 7 PM.$"
 
 HoennSeek_Text_JournalSquirtleSquadHint::
 	.string "Shady SQUIRTLE?$"
@@ -653,7 +653,7 @@ HoennSeek_Text_JournalKangaBabyFoundText::
 	.string "A baby KANGASKHAN, walked all the\nway back to its mother's pouch.$"
 
 HoennSeek_Text_JournalKangaBabyWhen::
-	.string "In the evening.$"
+	.string "In the evening, 6 to 7 PM.$"
 
 HoennSeek_Text_JournalTaurosStampedeHint::
 	.string "A stampede?$"
@@ -1043,7 +1043,7 @@ HoennSeek_Text_JournalFeebasPondFoundText::
 	.string "A FEEBAS in the mirror pool. Its\nscales shine like a prism if you\llook closely.$"
 
 HoennSeek_Text_JournalFeebasPondWhen::
-	.string "In the evening or at night.$"
+	.string "From 6 PM until dawn.$"
 
 HoennSeek_Text_JournalZangooseFeudHint::
 	.string "A Sunday fight?$"
@@ -1058,7 +1058,7 @@ HoennSeek_Text_JournalZangooseFeudFoundText::
 	.string "ZANGOOSE and SEVIPER, mid-fight on\nthe island. They turned on\lyou together!$"
 
 HoennSeek_Text_JournalZangooseFeudWhen::
-	.string "In the evening or at night.$"
+	.string "From 6 PM until dawn.$"
 
 HoennSeek_Text_JournalAbsolRidgeHint::
 	.string "A white shape?$"
@@ -1073,7 +1073,7 @@ HoennSeek_Text_JournalAbsolRidgeFoundText::
 	.string "ABSOL on the ridge in the storm.\nIt only roams ROUTE 120 on\lstormy nights.$"
 
 HoennSeek_Text_JournalAbsolRidgeWhen::
-	.string "Storm day on ROUTE 120! In the\nevening or at night.$"
+	.string "Storm day on ROUTE 120! From 6 PM\nuntil dawn.$"
 
 HoennSeek_Text_JournalWailordStraitHint::
 	.string "A sleeping whale?$"
@@ -1160,7 +1160,7 @@ HoennSeek_Text_JournalDesertSongFoundText::
 	.string "A TRAPINCH's tracks, a hollow\nwhere the sand drains, and a\lVIBRAVA that gave you its\lSINGING SAND.$"
 
 HoennSeek_Text_JournalDesertSongWhen::
-	.string "In the evening.$"
+	.string "In the evening, 6 to 7 PM.$"
 
 HoennSeek_Text_JournalMirageFlygonHint::
 	.string "A tower's song?$"
@@ -1175,7 +1175,7 @@ HoennSeek_Text_JournalMirageFlygonFoundText::
 	.string "The SAND CHIME raised the MIRAGE\nTOWER, and FLYGON was waiting at\lthe top.$"
 
 HoennSeek_Text_JournalMirageFlygonWhen::
-	.string "In the evening.$"
+	.string "In the evening, 6 to 7 PM.$"
 
 HoennSeek_Text_JournalNightDiveHint::
 	.string "Deep-sea lights?$"

@@ -458,7 +458,7 @@
      "found_text": "ABSOL on the ridge in the storm. It only roams ROUTE 120 on stormy nights.",
      "found": [{"flag": "FLAG_HOENN_ABSOL_WOKEN"}],
      "heard": {"rumors": ["ABSOL"], "lines": ["STORY_ABSOL"], "calls": ["HOENN_CALL_ABSOL"]},
-     "when": {"weather": ["Route120"], "times": ["evening", "night"], "text": "Storm day on ROUTE 120! In the evening or at night."}},
+     "when": {"weather": ["Route120"], "times": ["evening", "night"], "text": "Storm day on ROUTE 120! From 6 PM until dawn."}},
     {"key": "WAILORD_STRAIT", "page": "hoenn", "hint": "A sleeping whale?", "title": "The atoll",
      "rumor": "A WAILORD sleeps in the rocks off ROUTE 131. It's always listening for something.",
      "found_text": "The WAILORD woke and swam off, and the strait it blocked led to a ring of sand around a lagoon.",

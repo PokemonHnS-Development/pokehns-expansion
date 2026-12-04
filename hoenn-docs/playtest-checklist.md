@@ -1002,3 +1002,7 @@ Lane B's `## 2.0 part NN` sections go below this line, at the end of the file.
 - [ ] The Sinjoh REGIS and ARCEUS (the catchable phase 2), the four TAPUS and the 8 ALOLAN statics: back the next day.
 - [ ] ENTEI and the Kanto LATIAS/LATIOS roam again the day after a knockout (RAIKOU tested). Using ROAR on a roamer ends it in this engine; it's back the next day too.
 - [ ] The weekly events (SPINDA, ZANGOOSE vs. SEVIPER, WAILORD, the ALTARIA chorus, METAGROSS, the Friday LAPRAS, the lead TAUROS) still come back after a week, not a day.
+
+## Evening hours in the text (Dec 4)
+- [ ] Journal → TODAY between 6 and 7 PM: the DESERT SONG, MIRAGE TOWER, CHARMANDER, KANGASKHAN baby and SCIZOR rows say "In the evening, 6 to 7 PM."; the evening + night rows (Feebas pond and friends, ROUTE 120's storm) say "From 6 PM until dawn." Do they read well in the green line?
+- [ ] The hint NPCs for those five (Fallarbor/Route 111 desert, Lavaridge chime lady, Cerulean nurse, National Park, Safari Zone) now name six (to seven). Natural enough?

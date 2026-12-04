@@ -184,7 +184,7 @@ Reproduced in the emulator.
 - The hollow at (29–31, 35–36) is the desert's own darker deep-sand blocks, so it looks like one more of the faint dune patches around it, not a hole the Trapinch dug into. You only find it by reading it.
 - Not changed: a real pit would need a new tile or a darker recolour, which is new art and needs Bryan's OK. Screenshot in `part-24r/part-24r-screenshots.png`.
 
-### 27. Choices from part 24a for Bryan to confirm
+### 27. Choices from part 24a for Bryan to confirm — **confirmed by Aidan, Dec 4** (kept as built; the evening hour is now named in the text, see CLAUDE.md)
 - Listed as "picked without Bryan" in PR #77 and the roadmap: the Trapinch's spot and trigger ring, the camera following it, the hollow being a deep-sand patch (item 26), evening only (HnS's one-hour evening), once a day, Fallarbor's gentleman as the elder plus Cozmo, the Underpass nook, the Vibrava being uncatchable at the scaled level with Boomburst, Vibrava any time underground, the Singing Sand's icon (Soft Sand's), Brendan as caller, all text.
 - One effect to know about: the Fallarbor gentleman's desert line comes before his Bagon line, so while the chain is open he no longer gives the Bagon hint.
 
@@ -198,7 +198,7 @@ Reproduced in the emulator.
 ### 30. Docs — **done in 26r** (section 14's ice chamber ticked)
 - Plan section 14's master list still has the ice chamber unticked, though 26b finished it.
 
-### 31. Choices from parts 24b–26b for Bryan to confirm
+### 31. Choices from parts 24b–26b for Bryan to confirm — **confirmed by Aidan, Dec 4** (kept as built; the evening hour is now named in the text, see CLAUDE.md)
 Each PR lists its "picked without Bryan" choices. These are the ones that change what the plan says:
 - **Mirage Tower (24b):** it stands until midnight after the chime. The fossils stay behind the Flygon, and taking one still ends the tower for good. The Flygon is catchable and comes back after a knockout. The Underpass Vibrava (24a) can't be caught.
 - **Night dive (25a/25b):** once found, the crack and the guardians are there at any hour, though the plan's diver line says "at night". The "back wall" is the mound's old Seafloor Cavern door: the trench's top wall is on the map edge. Both are written into the plan.
