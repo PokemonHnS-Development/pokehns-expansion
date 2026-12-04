@@ -372,21 +372,20 @@ void HoennSeek_PangeaTalk(struct ScriptContext *ctx)
             ObjectEventTurn(obj, GetOppositeDirection(gObjectEvents[gPlayerAvatar.objectEventId].facingDirection));
         }
     }
-    // 2.2-35b: every other talk is the species' voice line instead (the same lines as
-    // everywhere else, with PANGEA's biome weather). A sleeper keeps its vignette's
-    // line (voice lines are awake), and so does THE HEART's CELEBI, whose talk is the
-    // day-and-night question. A vignette without a line always gets the voice line.
+    // 2.2-35b, 2.2-40: an awake Pokémon says its voice line's sound in a box of its
+    // own ("NAME: …"), then what it's doing: its vignette's line and the voice line's
+    // narration take turns (HoennPangeaMonVoiceLine). A sleeper keeps its vignette's
+    // line alone (no sound), and so does THE HEART's CELEBI, whose talk is the
+    // day-and-night question.
+    HoennClearMonTalkNarration();
     if (gSpecialVar_0x8004 && !gSpecialVar_0x8005)
     {
-        const u8 *voice;
-        u16 species = m->graphicsId & OBJ_EVENT_MON_SPECIES_MASK;
+        const u8 *sound;
 
-        if (HoennPangeaMonVoiceLine(species, map->vignettes[m->vignette].line == NULL, &voice))
-        {
-            ctx->data[0] = (u32)voice;
-            gSpecialVar_Result = TRUE;
-            return;
-        }
+        HoennPangeaMonVoiceLine(m->graphicsId & OBJ_EVENT_MON_SPECIES_MASK, map->vignettes[m->vignette].line, &sound);
+        ctx->data[0] = (u32)sound;
+        gSpecialVar_Result = TRUE;
+        return;
     }
     if (map->vignettes[m->vignette].line != NULL)
     {

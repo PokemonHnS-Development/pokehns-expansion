@@ -1050,6 +1050,7 @@ HoennSeek_EventScript_LighthouseAmpharosArrives::
 	msgbox HoennSeek_Text_JasmineMeetsAmpharos, MSGBOX_DEFAULT
 	waitmoncry
 	playmoncry SPECIES_AMPHAROS, CRY_MODE_NORMAL
+	msgbox HoennSeek_Text_AmphyMeetsAmpharosSound, MSGBOX_DEFAULT
 	msgbox HoennSeek_Text_AmphyMeetsAmpharos, MSGBOX_DEFAULT
 	waitmoncry
 	setvar VAR_HOENN_AMPHAROS_STATE, HOENN_AMPHAROS_HOME
@@ -1082,6 +1083,7 @@ HoennSeek_EventScript_LighthouseRescuedAmpharos::
 	lock
 	faceplayer
 	playmoncry SPECIES_AMPHAROS, CRY_MODE_NORMAL
+	msgbox HoennSeek_Text_LighthouseRescuedAmpharosSound, MSGBOX_DEFAULT
 	msgbox HoennSeek_Text_LighthouseRescuedAmpharos, MSGBOX_DEFAULT
 	waitmoncry
 	release
@@ -1097,6 +1099,7 @@ HoennSeek_EventScript_LighthouseAmphy::
 	playmoncry SPECIES_AMPHAROS, CRY_MODE_NORMAL
 	goto_if_set FLAG_HOENN_RESCUED_AMPHAROS, HoennSeek_EventScript_AmphyContent
 	msgbox HoennSeek_Text_AmphyWatchesLight, MSGBOX_DEFAULT
+	msgbox HoennSeek_Text_AmphyWatchesLightSound, MSGBOX_DEFAULT
 	waitmoncry
 	release
 	end
@@ -1221,29 +1224,36 @@ HoennSeek_Text_JasmineMeetsAmpharos:
 	.string "Someone brought you back…\n"
 	.string "You can stay here with us now.$"
 
+HoennSeek_Text_AmphyMeetsAmpharosSound:
+	.string "Palulu!$"
+
 HoennSeek_Text_AmphyMeetsAmpharos:
-	.string "AMPHY: Palulu!\p"
 	.string "The two AMPHAROS blinked their\n"
 	.string "tails at each other.$"
+
+HoennSeek_Text_LighthouseRescuedAmpharosSound:
+	.string "Palulu!$"
 
 HoennSeek_Text_LighthouseRescuedAmpharos:
 	.string "It's the AMPHAROS from the sea\n"
 	.string "rock! JASMINE has taken it in.\p"
 	.string "It blinks its tail at AMPHY, and\n"
-	.string "AMPHY blinks back. Palulu!$"
+	.string "AMPHY blinks back.$"
 
 HoennSeek_Text_AmphyWatchesLight:
 	.string "AMPHY is gazing out to sea.\p"
 	.string "Out on the dark water, past the\n"
 	.string "beach, a tiny light blinks…\l"
-	.string "On, off. On, off.\p"
-	.string "AMPHY: Palu… Palulu?$"
+	.string "On, off. On, off.$"
+
+HoennSeek_Text_AmphyWatchesLightSound:
+	.string "Palu… Palulu?$"
 
 HoennSeek_Text_AmphyContent:
+	.string "Palulu!\p"
 	.string "AMPHY is gazing out to sea.\p"
 	.string "The light on the water is gone.\n"
-	.string "Its friend is safe beside it now.\p"
-	.string "AMPHY: Palulu!$"
+	.string "Its friend is safe beside it now.$"
 
 HoennSeek_Text_CallAmpharos:
 	.string "{PLAYER}? It's MAY!\p"

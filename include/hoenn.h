@@ -109,6 +109,9 @@ const u8 *HoennPangeaJournalRowName(u32 row, u8 *dest);
 const u8 *HoennPangeaJournalRowText(u32 row);
 void HoennPangeaJournalInfo(u8 *ready, u8 *seen);
 void HoennPangeaRollCredits(void);         // 2.2-30, special: save (wake at VAR_0x8004's HOENN_PANGEA_WAKE_*), then the credits
+bool32 HoennPangeaCelebiFollowerOverride(u32 *species, bool32 *shiny, bool32 *female); // 2.2-40: your CELEBI follows you in PANGEA
+const u8 *HoennPangeaCelebiFollowerScript(void); // 2.2-40: its talk script there, else NULL
+u16 HoennPangeaCelebiFollows(void);           // 2.2-40, specialvar: a CELEBI in the party and followers on
 u8 HoennCreditsPageCount(void);            // 2.2-30, src/credits_hns.c: Hoenn & Seek's pages before HnS's (0 unless rolled from THE HEART)
 const u8 *HoennCreditsLine(u8 page, u8 line, bool8 *isTitle);
 // 2.1-21 to 23: fan-favorite chains (src/hoenn_fan_chains.c)
@@ -159,7 +162,8 @@ extern const u8 HoennSeek_EventScript_SilverStarter[];
 // 2.1.1: every Pokémon object talks (src/hoenn_specials.c)
 extern const u8 HoennSeek_EventScript_OWMon[];
 const u8 *HoennMonTalkScript(u8 objectEventId, const u8 *script);
-bool32 HoennPangeaMonVoiceLine(u16 species, bool32 always, const u8 **text); // 2.2-35b
+void HoennPangeaMonVoiceLine(u16 species, const u8 *vignetteLine, const u8 **text); // 2.2-35b, 2.2-40
+void HoennClearMonTalkNarration(void); // 2.2-40
 // 2.1-12: the friend trainers (src/hoenn_friends.c)
 struct Trainer;
 bool32 HoennIsFriendTrainer(const struct Trainer *trainer);
@@ -207,6 +211,7 @@ bool32 HoennSafariScriptedBattleEnd(void); // 2.0 part 30b: CB2_EndSafariBattle 
 const u8 *HoennFollowerScript(void);
 extern const u8 HoennSeek_EventScript_StampedeHit[];
 extern const u8 HoennSeek_EventScript_KangaBabyFollower[];
+extern const u8 HoennSeek_EventScript_PangeaFollowerCelebi[]; // 2.2-40, hoenn_pangea_lane_a.inc
 bool8 HoennMirageTowerRung(void); // 2.0 part 24b
 u16 HoennCipherDueCall(void);      // 2.0 part 27a (src/hoenn_cipher.c)
 u32 HoennNightWeekday(void);       // 27r: a night's weekday, dusk to dawn (src/hoenn_cipher.c)

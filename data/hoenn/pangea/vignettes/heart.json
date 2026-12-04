@@ -187,7 +187,7 @@
           "behaviour": "wander"
         }
       ],
-      "line": "PORYGON Z pads about, curious about everything."
+      "line": "PORYGON-Z floats about, curious about everything."
     },
     {
       "key": "MEW",
@@ -329,7 +329,7 @@
           "behaviour": "wander"
         }
       ],
-      "line": "DEOXYS ATTACK is in no hurry to be anywhere."
+      "line": "DEOXYS is in no hurry to be anywhere."
     }
   ]
 }

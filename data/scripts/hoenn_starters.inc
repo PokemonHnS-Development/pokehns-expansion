@@ -107,6 +107,7 @@ HoennSeek_EventScript_MeadowMeganium::
 	lock
 	faceplayer
 	playmoncry SPECIES_MEGANIUM, CRY_MODE_NORMAL
+	msgbox HoennSeek_Text_MeadowMeganiumTalkSound, MSGBOX_DEFAULT
 	msgbox HoennSeek_Text_MeadowMeganiumTalk, MSGBOX_DEFAULT
 	waitmoncry
 	release
@@ -125,6 +126,7 @@ HoennSeek_EventScript_MeadowSunkern::
 	lock
 	faceplayer
 	playmoncry SPECIES_SUNKERN, CRY_MODE_NORMAL
+	msgbox HoennSeek_Text_MeadowSunkernTalkSound, MSGBOX_DEFAULT
 	msgbox HoennSeek_Text_MeadowSunkernTalk, MSGBOX_DEFAULT
 	waitmoncry
 	release
@@ -222,6 +224,7 @@ HoennSeek_EventScript_BurnedTowerTyphlosion::
 	lock
 	faceplayer
 	playmoncry SPECIES_TYPHLOSION, CRY_MODE_NORMAL
+	msgbox HoennSeek_Text_BurnedTowerTyphlosionTalkSound, MSGBOX_DEFAULT
 	msgbox HoennSeek_Text_BurnedTowerTyphlosionTalk, MSGBOX_DEFAULT
 	waitmoncry
 	release
@@ -322,6 +325,7 @@ HoennSeek_EventScript_LakeFeraligatr::
 	lock
 	faceplayer
 	playmoncry SPECIES_FERALIGATR, CRY_MODE_NORMAL
+	msgbox HoennSeek_Text_LakeFeraligatrTalkSound, MSGBOX_DEFAULT
 	msgbox HoennSeek_Text_LakeFeraligatrTalk, MSGBOX_DEFAULT
 	waitmoncry
 	release
@@ -643,19 +647,23 @@ HoennSeek_Text_MeadowLoneWild::
 	.string "Just like the one your rival\n"
 	.string "chose… It's a wild one!$"
 
+HoennSeek_Text_MeadowMeganiumTalkSound::
+	.string "Meeeh…$"
+
 HoennSeek_Text_MeadowMeganiumTalk::
-	.string "MEGANIUM: Meeeh…\p"
-	.string "It's basking calmly, keeping an\n"
-	.string "eye on the little ones.$"
+	.string "MEGANIUM is basking calmly,\n"
+	.string "keeping an eye on the little ones.$"
 
 HoennSeek_Text_MeadowChikoritaTalk::
 	.string "The CHIKORITA is dozing in the\n"
 	.string "sun with its leaf held up high.$"
 
+HoennSeek_Text_MeadowSunkernTalkSound::
+	.string "Kern!$"
+
 HoennSeek_Text_MeadowSunkernTalk::
-	.string "SUNKERN: Kern!\p"
-	.string "It turned its face back toward\n"
-	.string "the sun.$"
+	.string "SUNKERN turned its face back\n"
+	.string "toward the sun.$"
 
 HoennSeek_Text_ChikoritaJoins::
 	.string "The CHIKORITA sniffs at\n"
@@ -701,10 +709,12 @@ HoennSeek_Text_BurnedTowerStayedTag::
 	.string "says: “PROF. ELM's LAB,\l"
 	.string "NEW BARK TOWN.”$"
 
+HoennSeek_Text_BurnedTowerTyphlosionTalkSound::
+	.string "Fshooo!$"
+
 HoennSeek_Text_BurnedTowerTyphlosionTalk::
-	.string "TYPHLOSION: Fshooo!\p"
-	.string "It's keeping the embers alive\n"
-	.string "for the little ones.$"
+	.string "TYPHLOSION is keeping the embers\n"
+	.string "alive for the little ones.$"
 
 HoennSeek_Text_BurnedTowerCyndaquilTalk::
 	.string "The CYNDAQUIL is curled up by\n"
@@ -772,10 +782,12 @@ HoennSeek_Text_AndreThanks::
 	.string "ANDRE: So that was my bait\n"
 	.string "thief! Thanks, kid.$"
 
+HoennSeek_Text_LakeFeraligatrTalkSound::
+	.string "Graaah!$"
+
 HoennSeek_Text_LakeFeraligatrTalk::
-	.string "FERALIGATR: Graaah!\p"
-	.string "It's floating calmly, keeping\n"
-	.string "an eye on the little ones.$"
+	.string "FERALIGATR is floating calmly,\n"
+	.string "keeping an eye on the little ones.$"
 
 HoennSeek_Text_LakeTotodileTalk::
 	.string "The TOTODILE snaps playfully\n"

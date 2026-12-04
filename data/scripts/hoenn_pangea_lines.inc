@@ -380,7 +380,7 @@ HoennSeek_Text_Pangea_Heart_HAPPINY::
 	.string "BLISSEY keeps looking back to\ncheck nobody's been left behind.$"
 
 HoennSeek_Text_Pangea_Heart_PORYGON::
-	.string "PORYGON Z pads about, curious\nabout everything.$"
+	.string "PORYGON-Z floats about, curious\nabout everything.$"
 
 HoennSeek_Text_Pangea_Heart_TOGEPI::
 	.string "They hop from perch to perch,\nkeeping an eye on you.$"
@@ -395,7 +395,7 @@ HoennSeek_Text_Pangea_Heart_JIRACHI::
 	.string "JIRACHI is fast asleep. Best not\nto wake it.$"
 
 HoennSeek_Text_Pangea_Heart_DEOXYS_ATTACK::
-	.string "DEOXYS ATTACK is in no hurry to\nbe anywhere.$"
+	.string "DEOXYS is in no hurry to\nbe anywhere.$"
 
 HoennSeek_Text_Pangea_Highlands_ZAPDOS::
 	.string "ZAPDOS watches from up high, ready\nto take off.$"

@@ -868,6 +868,7 @@ gSpecials::
 	def_special HoennPangeaUnlockState @ 2.2-11
 	def_special HoennPangeaDebugUnlock @ 2.2-11
 	def_special HoennPangeaRollCredits @ 2.2-30
+	def_special HoennPangeaCelebiFollows @ 2.2-40
 	@ (end of 2.2 lane A's specials)
 
 	@ Hoenn & Seek 2.2, builder lane B: lane B's 2.2 specials go here

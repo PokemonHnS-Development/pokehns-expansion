@@ -360,7 +360,7 @@ bool32 HoennLaneAOnStep(void)
 bool32 HoennLaneAFollowerOverride(u32 *species, bool32 *shiny, bool32 *female)
 {
     if (!AmpharosWithYou())
-        return FALSE;
+        return HoennPangeaCelebiFollowerOverride(species, shiny, female); // 2.2-40: your CELEBI in PANGEA
     *species = SPECIES_AMPHAROS;
     *shiny = FALSE;
     *female = FALSE;
