@@ -1225,14 +1225,14 @@ HoennSeek_Text_JasmineMeetsAmpharos:
 	.string "You can stay here with us now.$"
 
 HoennSeek_Text_AmphyMeetsAmpharosSound:
-	.string "AMPHY: Palulu!$"
+	.string "Palulu!$"
 
 HoennSeek_Text_AmphyMeetsAmpharos:
 	.string "The two AMPHAROS blinked their\n"
 	.string "tails at each other.$"
 
 HoennSeek_Text_LighthouseRescuedAmpharosSound:
-	.string "AMPHAROS: Palulu!$"
+	.string "Palulu!$"
 
 HoennSeek_Text_LighthouseRescuedAmpharos:
 	.string "It's the AMPHAROS from the sea\n"
@@ -1247,13 +1247,13 @@ HoennSeek_Text_AmphyWatchesLight:
 	.string "On, off. On, off.$"
 
 HoennSeek_Text_AmphyWatchesLightSound:
-	.string "AMPHY: Palu… Palulu?$"
+	.string "Palu… Palulu?$"
 
 HoennSeek_Text_AmphyContent:
+	.string "Palulu!\p"
 	.string "AMPHY is gazing out to sea.\p"
 	.string "The light on the water is gone.\n"
-	.string "Its friend is safe beside it now.\p"
-	.string "AMPHY: Palulu!$"
+	.string "Its friend is safe beside it now.$"
 
 HoennSeek_Text_CallAmpharos:
 	.string "{PLAYER}? It's MAY!\p"

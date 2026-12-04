@@ -648,7 +648,7 @@ HoennSeek_Text_MeadowLoneWild::
 	.string "chose… It's a wild one!$"
 
 HoennSeek_Text_MeadowMeganiumTalkSound::
-	.string "MEGANIUM: Meeeh…$"
+	.string "Meeeh…$"
 
 HoennSeek_Text_MeadowMeganiumTalk::
 	.string "MEGANIUM is basking calmly,\n"
@@ -659,7 +659,7 @@ HoennSeek_Text_MeadowChikoritaTalk::
 	.string "sun with its leaf held up high.$"
 
 HoennSeek_Text_MeadowSunkernTalkSound::
-	.string "SUNKERN: Kern!$"
+	.string "Kern!$"
 
 HoennSeek_Text_MeadowSunkernTalk::
 	.string "SUNKERN turned its face back\n"
@@ -710,7 +710,7 @@ HoennSeek_Text_BurnedTowerStayedTag::
 	.string "NEW BARK TOWN.”$"
 
 HoennSeek_Text_BurnedTowerTyphlosionTalkSound::
-	.string "TYPHLOSION: Fshooo!$"
+	.string "Fshooo!$"
 
 HoennSeek_Text_BurnedTowerTyphlosionTalk::
 	.string "TYPHLOSION is keeping the embers\n"
@@ -783,7 +783,7 @@ HoennSeek_Text_AndreThanks::
 	.string "thief! Thanks, kid.$"
 
 HoennSeek_Text_LakeFeraligatrTalkSound::
-	.string "FERALIGATR: Graaah!$"
+	.string "Graaah!$"
 
 HoennSeek_Text_LakeFeraligatrTalk::
 	.string "FERALIGATR is floating calmly,\n"

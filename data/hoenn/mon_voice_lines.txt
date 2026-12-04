@@ -3,8 +3,8 @@
 # Read by tools/hoenn/gen_hoenn_mon_lines.py, which writes src/data/hoenn_mon_lines.h.
 # Talking to a Pokémon object shows the next line on every talk, in two boxes (2.2-40,
 # Aidan: keep what a Pokémon says apart from what it's doing, as Heart & Soul does):
-# first "NAME: <sound>", the way HnS's own Pokémon say their cry, then the narration
-# on its own, unlabeled, the way HGSS describes a follower ("PIKACHU is happy.").
+# first the sound on its own (no "NAME: " label since 2.2-42, Aidan), then the
+# narration, the way HGSS describes a follower ("PIKACHU is happy.").
 #
 # Format:
 #   SPECIES            a species constant without SPECIES_ (forms: see "forms:" below)
@@ -17,7 +17,7 @@
 #                      where each species is placed and warns about gaps)
 #   blank line between species. Lines starting with # are comments.
 # {NOTE}, {HEART} and {MOON} are the font's emoji. The generator wraps every sound
-# (216 px, the name first) and every narration to the message box, three rows each.
+# (216 px) and every narration to the message box, three rows each.
 #
 # forms: SPECIES_X uses Y's lines
 forms: UNOWN_* = UNOWN
@@ -832,7 +832,7 @@ Ler? | GRAVELER stops and looks at you.
 fog: Grave… | GRAVELER is hard to tell it from the boulders in this fog.
 
 GRIMER
-Grimer! Splort.
+Grimer! Splort. | GRIMER oozes a little closer.
 Grim… | A smell rises. Oof.
 Grimer? | GRIMER oozes a little closer.
 Mer… | GRIMER is happy here. It's dirty here.
@@ -1539,7 +1539,7 @@ Kip? | MUDKIP looks up at you, curious.
 rain: Mudkip! | MUDKIP is having the best day of its life.
 
 MUK
-Muk! Splort.
+Muk! Splort. | MUK spreads out across the ground.
 Mu… | MUK is very sticky.
 Muk! | MUK waves a gooey arm.
 Mu-muk… | MUK smells awful. It's very proud.
@@ -1850,7 +1850,7 @@ ash: Pooch… | POOCHYENA sneezes. Ash got up its nose.
 rain: Poochy… | POOCHYENA shakes off the rain. You get splashed.
 
 PORYGON
-Porygon. Beep. Boop.
+Porygon. Beep. Boop. | PORYGON blinks its eyes in a pattern.
 Gon… | PORYGON is loading.
 Pory! | PORYGON turns exactly ninety degrees.
 Porygon? | PORYGON's outline flickers like a bad screen.
@@ -2228,7 +2228,7 @@ Slow… | SLOWKING is very, very calm.
 rain: Slowking… | SLOWKING smiles up at the rain.
 
 SLOWPOKE
-……… …Slow?
+……… …Slow? | SLOWPOKE turns its head. Very slowly.
 Yaaawn… | SLOWPOKE is staring at nothing in particular.
 ……Poke. | …SLOWPOKE finally noticed you.
 Slowpoke… | SLOWPOKE's tail is in the water. It's not fishing. It just forgot.
@@ -2339,7 +2339,7 @@ Da-da! | SPINDA spins and almost falls over.
 ash: Spin… | SPINDA is dancing in the ash. It leaves swirly tracks.
 
 SPOINK
-Spoink! Boing! Boing!
+Spoink! Boing! Boing! | SPOINK bounces in place without stopping.
 Poink… | SPOINK has to bounce, or its heart stops.
 Spoink! | SPOINK is balancing a pearl on its head.
 Poink? | SPOINK bounces in place while it looks at you.

@@ -280,7 +280,7 @@ HoennSeek_Text_PangeaCelebiComesOut:
 	.string "its POKé BALL by itself!$"
 
 HoennSeek_Text_PangeaFollowerCelebiSound:
-	.string "CELEBI: Biii!$"
+	.string "Biii!$"
 
 HoennSeek_Text_PangeaShrineGlows:
 	.string "The shrine is glowing softly.\p"

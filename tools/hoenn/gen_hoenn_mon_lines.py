@@ -4,17 +4,17 @@
 Reads data/hoenn/mon_voice_lines.txt (its header explains the format) and writes
 src/data/hoenn_mon_lines.h, the table src/hoenn_specials.c's talk code reads.
 
-Every Pokémon object in the overworld talks (2.1.1: "PIDGEY: Gey! Gey!", built from
-its name). Species with written lines say those instead: five lines that take
+Every Pokémon object in the overworld talks (2.1.1: "Gey! Gey!", built from its
+name). Species with written lines say those instead: five lines that take
 turns, plus one line for each weather the species can be seen in, shown every other
 talk while that weather is out.
 
 What this does:
 - Splits each line at " | " into its sound and its narration (2.2-40: two boxes, the
-  sound labeled "NAME: " as HnS's Pokémon talk, the narration on its own as HGSS's
-  follower lines).
+  sound first, then the narration as HGSS's follower lines; 2.2-42, Aidan: no
+  "NAME: " label on the sound, the narration names the species).
 - Wraps each part to the field message box (216 px of FONT_NORMAL, measured like
-  text_audit.py), the sound with the species name in front ("PIDGEY: "), at most
+  text_audit.py), at most
   three rows each: the first break is \\n, later ones \\l (scroll). A last row of one
   word pulls a word down (CLAUDE.md: no one-word last lines).
 - Packs a species' lines into one string, separated by EOS ('$' in charmap.txt), so
@@ -237,8 +237,8 @@ def main():
            "//",
            "// Each species' lines are one string: 5 lines, then one per weather bit set in",
            "// .weathers (HOENN_MON_WEATHER_* order), each line two strings (its sound, then its",
-           "// narration, empty for a sound-only line), all separated by EOS. Sounds are",
-           "// pre-wrapped for \"NAME: \" in front, narrations for a box of their own (2.2-40).",
+           "// narration, empty for a sound-only line), all separated by EOS. Each part is",
+           "// pre-wrapped for a box of its own (2.2-40; no \"NAME: \" label since 2.2-42).",
            ""]
     report, warnings, total_rows = [], [], 0
     for s in sorted(sets):
@@ -246,7 +246,7 @@ def main():
         texts = list(sets[s]["lines"]) + [sets[s]["weather"][w] for w in WEATHER_BITS if w in sets[s]["weather"]]
         tags = ["%d" % (i + 1) for i in range(LINES_PER_SPECIES)] + [w for w in WEATHER_BITS if w in sets[s]["weather"]]
         packed = []
-        report.append(s)
+        report.append("%s (%s)" % (s, longest))
         for tag, t in zip(tags, texts):
             for k, v in EMOJI.items():
                 t = t.replace(k, v)
@@ -257,7 +257,7 @@ def main():
                 die("%s: line %s has no sound before \" | \"" % (s, tag))
             if " | " in narration:
                 die("%s: line %s has two \" | \"" % (s, tag))
-            for part, prefix in ((sound, longest), (narration, None)):
+            for part, prefix in ((sound, None), (narration, None)):
                 if not part:
                     packed.append("")
                     continue
@@ -268,7 +268,7 @@ def main():
                     die("%s: line %s is too long" % (s, tag))
                 total_rows += len(rows)
                 packed.append(c_string(rows))
-            report.append("  %-5s %s: %s" % (tag, longest, " / ".join(wrap(longest, sound, widths, codes))))
+            report.append("  %-5s %s" % (tag, " / ".join(wrap(None, sound, widths, codes))))
             if narration:
                 report.append("        %s" % " / ".join(wrap(None, narration, widths, codes)))
         out.append('static const u8 sHoennMonLines_%s[] = _("%s");' % (s, "$".join(packed)))

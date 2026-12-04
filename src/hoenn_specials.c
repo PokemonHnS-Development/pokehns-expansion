@@ -504,7 +504,7 @@ static void BuildMonTalkText(u16 species, u32 style, u32 weatherBit)
     const u8 *name = GetSpeciesName(species);
     u8 w[POKEMON_NAME_LENGTH + 1];
     u32 len, runStart, runEnd, syl, v, c;
-    u8 *p = sMonTalkText, *gap;
+    u8 *p = sMonTalkText;
 
     // The name in title case: each word's first letter stays a capital.
     for (len = 0; name[len] != EOS && len < POKEMON_NAME_LENGTH; len++)
@@ -544,10 +544,7 @@ static void BuildMonTalkText(u16 species, u32 style, u32 weatherBit)
             syl = runStart;
     }
 
-    p = StringCopy(p, name);
-    *p++ = CHAR_COLON;
-    gap = p;
-    *p++ = CHAR_SPACE;
+    // 2.2-42 (Aidan): no "NAME: " label; the sound stands alone.
     // A name too short to have a last syllable of its own ("Onix") skips those two.
     if (syl == runStart && (style == MON_TALK_SYL_TWICE || style == MON_TALK_TRAIL))
         style = MON_TALK_TWICE;
@@ -617,9 +614,6 @@ static void BuildMonTalkText(u16 species, u32 style, u32 weatherBit)
         break;
     }
     *p = EOS;
-    // Long names said twice don't fit one line of the box: the line goes under the name.
-    if (GetStringWidth(FONT_NORMAL, sMonTalkText, 0) > 208)
-        *gap = CHAR_NEWLINE;
 }
 
 // 2.2-35: the species' written lines, or NULL. Under 400 entries, looked up once a talk.
@@ -633,15 +627,14 @@ static const struct HoennMonLines *FindMonLines(u16 species)
     return NULL;
 }
 
-// 2.2-35: "NAME: " and the written line for this talk. Odd turns show the weather's
-// line when the species has one for the weather that's out (a storm falls back to its
-// rain line); every other talk steps through its five lines. Each line is two strings
-// (2.2-40): the sound goes after the name, the narration (if not empty) to its own box.
+// 2.2-35: the written line for this talk (no "NAME: " label since 2.2-42). Odd turns
+// show the weather's line when the species has one for the weather that's out (a storm
+// falls back to its rain line); every other talk steps through its five lines. Each line is two strings
+// (2.2-40): the sound goes in the first box, the narration (if not empty) to its own box.
 static void WrittenMonTalkText(u16 species, const struct HoennMonLines *lines, u32 seed, u32 turn)
 {
     u32 weather = MonTalkWeather(), n, i;
     const u8 *text = lines->text;
-    u8 *p;
 
     if (weather == HOENN_MON_WEATHER_STORM && !(lines->weathers & weather))
         weather = HOENN_MON_WEATHER_RAIN;
@@ -657,10 +650,7 @@ static void WrittenMonTalkText(u16 species, const struct HoennMonLines *lines, u
             text++;
         text++;
     }
-    p = StringCopy(sMonTalkText, GetSpeciesName(species));
-    *p++ = CHAR_COLON;
-    *p++ = CHAR_SPACE;
-    StringCopy(p, text);
+    StringCopy(sMonTalkText, text);
     text += StringLength(text) + 1; // the narration
     if (*text != EOS)
     {
