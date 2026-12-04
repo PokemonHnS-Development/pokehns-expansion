@@ -3,6 +3,7 @@
 #include "daycare.h"
 #include "event_data.h"
 #include "event_object_movement.h"
+#include "field_weather.h"
 #include "constants/characters.h"
 #include "hoenn.h"
 #include "item.h"
@@ -10,6 +11,7 @@
 #include "malloc.h"
 #include "pokemon.h"
 #include "pokemon_storage_system.h"
+#include "rtc.h"
 #include "script.h"
 #include "script_menu.h"
 #include "sound.h"
@@ -19,6 +21,7 @@
 #include "constants/metatile_behaviors.h"
 #include "constants/event_objects.h"
 #include "constants/items.h"
+#include "constants/weather.h"
 #include "constants/opponents.h"
 #include "constants/hoenn_custom.h"
 
@@ -360,9 +363,35 @@ void HoennOWMonCry(void)
 
 // 2.1.1 (Bryan): every Pokémon in the overworld says something when you talk to it,
 // the way Heart & Soul's own do ("CORSOLA: Corsola! La!", "CHINCHOU: Chou!"): its
-// name, or the last syllable of it, said once, twice or drawn out. Which one is fixed
-// for each object (species, local ID and map), so the same Pokémon always says the same.
-static EWRAM_DATA u8 sMonTalkText[64] = {0};
+// name, or the last syllable of it, said once, twice or drawn out.
+//
+// 2.2-35 (Bryan, Nov 30): voice lines. Each talk shows the next line instead of the
+// same one. Species with written lines (data/hoenn/mon_voice_lines.txt →
+// src/data/hoenn_mon_lines.h, tools/hoenn/gen_hoenn_mon_lines.py) say those: five
+// that take turns, and a line for the weather they're standing in every other talk.
+// The rest keep the built lines above, with more styles (a question, a happy one, a
+// sleepy one at night, one for the weather). Nothing is saved: one turn counter in
+// EWRAM moves every talk, so talking to the same Pokémon again gives its next line.
+#define HOENN_MON_WEATHER_RAIN  (1 << 0)
+#define HOENN_MON_WEATHER_STORM (1 << 1)
+#define HOENN_MON_WEATHER_FOG   (1 << 2)
+#define HOENN_MON_WEATHER_SNOW  (1 << 3)
+#define HOENN_MON_WEATHER_SAND  (1 << 4)
+#define HOENN_MON_WEATHER_SUN   (1 << 5)
+#define HOENN_MON_WEATHER_ASH   (1 << 6)
+#define HOENN_MON_LINES 5 // written lines per species, before its weather lines
+
+struct HoennMonLines
+{
+    u16 species;
+    u8 weathers;     // HOENN_MON_WEATHER_* it has a line for
+    const u8 *text;  // the 5 lines, then one per weather bit in bit order, EOS between
+};
+#include "data/hoenn_mon_lines.h"
+
+// "NAME: " + a written line (pre-wrapped, at most 150 bytes) fits with room to spare.
+static EWRAM_DATA u8 sMonTalkText[176] = {0};
+static EWRAM_DATA u8 sMonTalkTurn = 0;
 
 static bool32 IsUpperLetter(u8 c) { return c >= CHAR_A && c <= CHAR_Z; }
 static bool32 IsLowerLetter(u8 c) { return c >= CHAR_a && c <= CHAR_z; }
@@ -417,7 +446,55 @@ static u8 *CopyPart(u8 *p, const u8 *w, u32 from, u32 to, bool32 capital, u32 st
     return p;
 }
 
-static void BuildMonTalkText(u16 species, u32 seed)
+// The weather out right now, as a HOENN_MON_WEATHER_* bit (0 for clear skies or indoors).
+static u32 MonTalkWeather(void)
+{
+    switch (GetCurrentWeather())
+    {
+    case WEATHER_RAIN:
+    case WEATHER_DOWNPOUR:
+        return HOENN_MON_WEATHER_RAIN;
+    case WEATHER_RAIN_THUNDERSTORM:
+        return HOENN_MON_WEATHER_STORM;
+    case WEATHER_FOG_HORIZONTAL:
+    case WEATHER_FOG_DIAGONAL:
+        return HOENN_MON_WEATHER_FOG;
+    case WEATHER_SNOW:
+        return HOENN_MON_WEATHER_SNOW;
+    case WEATHER_SANDSTORM:
+        return HOENN_MON_WEATHER_SAND;
+    case WEATHER_DROUGHT:
+        return HOENN_MON_WEATHER_SUN;
+    case WEATHER_VOLCANIC_ASH:
+        return HOENN_MON_WEATHER_ASH;
+    }
+    return 0;
+}
+
+// What a built line says about the weather, by HOENN_MON_WEATHER_* bit index.
+static const u8 *const sMonWeatherPhrases[] = {
+    COMPOUND_STRING("It shakes off the rain."),
+    COMPOUND_STRING("It flinches at the thunder."),
+    COMPOUND_STRING("It calls out into the fog."),
+    COMPOUND_STRING("It shivers in the snow."),
+    COMPOUND_STRING("It squints in the sand."),
+    COMPOUND_STRING("It basks in the sun."),
+    COMPOUND_STRING("It sneezes out some ash."),
+};
+
+enum {
+    MON_TALK_NAME,       // "Pidgey!"
+    MON_TALK_TWICE,      // "Pidgey, pidgey!"
+    MON_TALK_STRETCH,    // "Piiidgey!"
+    MON_TALK_QUESTION,   // "Pidgey? Gey?" (2.2-35)
+    MON_TALK_HAPPY,      // "Pidgey! ♪" (2.2-35)
+    MON_TALK_SYL_TWICE,  // "Gey! Gey!" (names with a last syllable of their own)
+    MON_TALK_TRAIL,      // "Pidgey… gey!"
+    MON_TALK_SLEEPY,     // "Zzz… pidgey… zzz…" (2.2-35, at night)
+    MON_TALK_WEATHER,    // "Pidgey! It shakes off the rain." (2.2-35)
+};
+
+static void BuildMonTalkText(u16 species, u32 style, u32 weatherBit)
 {
     const u8 *name = GetSpeciesName(species);
     u8 w[POKEMON_NAME_LENGTH + 1];
@@ -466,31 +543,59 @@ static void BuildMonTalkText(u16 species, u32 seed)
     *p++ = CHAR_COLON;
     gap = p;
     *p++ = CHAR_SPACE;
-    switch (syl == runStart ? seed % 3 : seed % 5)
+    // A name too short to have a last syllable of its own ("Onix") skips those two.
+    if (syl == runStart && (style == MON_TALK_SYL_TWICE || style == MON_TALK_TRAIL))
+        style = MON_TALK_TWICE;
+    switch (style)
     {
-    case 0: // "Pidgey!"
+    case MON_TALK_NAME: // "Pidgey!"
         p = CopyPart(p, w, 0, len, TRUE, 0);
         *p++ = CHAR_EXCL_MARK;
         break;
-    case 1: // "Pidgey, pidgey!"
+    case MON_TALK_TWICE: // "Pidgey, pidgey!"
         p = CopyPart(p, w, 0, len, TRUE, 0);
         *p++ = CHAR_COMMA;
         *p++ = CHAR_SPACE;
         p = CopyPart(p, w, 0, len, FALSE, 0);
         *p++ = CHAR_EXCL_MARK;
         break;
-    case 2: // "Piiidgey!" or "Geeey!"
+    case MON_TALK_STRETCH: // "Piiidgey!" or "Geeey!"
         p = CopyPart(p, w, syl, runEnd, TRUE, 2);
         *p++ = CHAR_EXCL_MARK;
         break;
-    case 3: // "Gey! Gey!"
+    case MON_TALK_QUESTION: // "Pidgey? Gey?" (or "Onix? Onix?")
+        p = CopyPart(p, w, 0, len, TRUE, 0);
+        *p++ = CHAR_QUESTION_MARK;
+        *p++ = CHAR_SPACE;
+        p = CopyPart(p, w, syl, runEnd, TRUE, 0);
+        *p++ = CHAR_QUESTION_MARK;
+        break;
+    case MON_TALK_HAPPY: // "Pidgey! ♪"
+        p = CopyPart(p, w, 0, len, TRUE, 0);
+        *p++ = CHAR_EXCL_MARK;
+        *p++ = CHAR_SPACE;
+        *p++ = CHAR_EXTRA_SYMBOL;
+        *p++ = 0xE9; // EMOJI_NOTE (charmap.txt: F9 E9)
+        break;
+    case MON_TALK_SLEEPY: // "Zzz… pidgey… zzz…"
+        p = StringCopy(p, COMPOUND_STRING("Zzz… "));
+        p = CopyPart(p, w, 0, len, FALSE, 0);
+        p = StringCopy(p, COMPOUND_STRING("… zzz…"));
+        break;
+    case MON_TALK_WEATHER: // "Pidgey! It shakes off the rain."
+        p = CopyPart(p, w, 0, len, TRUE, 0);
+        *p++ = CHAR_EXCL_MARK;
+        *p++ = CHAR_SPACE;
+        p = StringCopy(p, sMonWeatherPhrases[__builtin_ctz(weatherBit)]);
+        break;
+    case MON_TALK_SYL_TWICE: // "Gey! Gey!"
         p = CopyPart(p, w, syl, runEnd, TRUE, 0);
         *p++ = CHAR_EXCL_MARK;
         *p++ = CHAR_SPACE;
         p = CopyPart(p, w, syl, runEnd, TRUE, 0);
         *p++ = CHAR_EXCL_MARK;
         break;
-    default: // "Pidgey… gey!"
+    default: // MON_TALK_TRAIL, "Pidgey… gey!"
         p = CopyPart(p, w, 0, len, TRUE, 0);
         *p++ = CHAR_ELLIPSIS;
         *p++ = CHAR_SPACE;
@@ -504,18 +609,81 @@ static void BuildMonTalkText(u16 species, u32 seed)
         *gap = CHAR_NEWLINE;
 }
 
+// 2.2-35: the species' written lines, or NULL. Under 400 entries, looked up once a talk.
+static const struct HoennMonLines *FindMonLines(u16 species)
+{
+    u32 i;
+
+    for (i = 0; i < ARRAY_COUNT(sHoennMonLines); i++)
+        if (sHoennMonLines[i].species == species)
+            return &sHoennMonLines[i];
+    return NULL;
+}
+
+// 2.2-35: "NAME: " and the written line for this talk. Odd turns show the weather's
+// line when the species has one for the weather that's out (a storm falls back to its
+// rain line); every other talk steps through its five lines.
+static void WrittenMonTalkText(u16 species, const struct HoennMonLines *lines, u32 seed, u32 turn)
+{
+    u32 weather = MonTalkWeather(), n, i;
+    const u8 *text = lines->text;
+    u8 *p;
+
+    if (weather == HOENN_MON_WEATHER_STORM && !(lines->weathers & weather))
+        weather = HOENN_MON_WEATHER_RAIN;
+    if (!(lines->weathers & weather))
+        weather = 0;
+    if (weather != 0 && (turn & 1))
+        n = HOENN_MON_LINES + __builtin_popcount(lines->weathers & (weather - 1));
+    else
+        n = (seed + (weather != 0 ? turn / 2 : turn)) % HOENN_MON_LINES;
+    for (i = 0; i < n; i++)
+    {
+        while (*text != EOS)
+            text++;
+        text++;
+    }
+    p = StringCopy(sMonTalkText, GetSpeciesName(species));
+    *p++ = CHAR_COLON;
+    *p++ = CHAR_SPACE;
+    StringCopy(p, text);
+}
+
+// 2.2-35: a built line for a species with nothing written. At night, or in rain,
+// storm, fog, snow, sand, harsh sun or ash, every other talk is the sleepy or weather
+// line; the other talks step through the name styles.
+static void BuiltMonTalkText(u16 species, u32 seed, u32 turn)
+{
+    u32 weather = MonTalkWeather();
+    bool32 night = (GetTimeOfDay() == TIME_NIGHT);
+
+    if ((weather != 0 || night) && (turn & 1))
+        BuildMonTalkText(species, weather != 0 ? MON_TALK_WEATHER : MON_TALK_SLEEPY, weather);
+    else
+        BuildMonTalkText(species, (seed + turn) % (MON_TALK_TRAIL + 1), 0);
+}
+
 // callnative HoennSeek_MonTalkText: the talked-to Pokémon's line goes in the script's
 // data[0] (what msgbox's loadword 0 does), then `callstd MSGBOX_DEFAULT` prints it.
 // The text has no placeholders, and it isn't gStringVar4, which the message box
-// expands into.
+// expands into. The seed (species, local ID and map) picks where an object starts in
+// its rotation, so two Pokémon side by side don't say the same thing.
 void HoennSeek_MonTalkText(struct ScriptContext *ctx)
 {
     u8 id = LastTalkedObject();
     u16 species = (id < OBJECT_EVENTS_COUNT) ? ObjectSpecies(&gObjectEvents[id]) : SPECIES_NONE;
+    u32 seed, turn;
+    const struct HoennMonLines *lines;
 
     if (species == SPECIES_NONE)
         species = SPECIES_PIKACHU; // never reached: only Pokémon objects run this
-    BuildMonTalkText(species, species * 7 + gSpecialVar_LastTalked * 13 + gSaveBlock1Ptr->location.mapNum * 3);
+    seed = species * 7 + gSpecialVar_LastTalked * 13 + gSaveBlock1Ptr->location.mapNum * 3;
+    turn = ++sMonTalkTurn;
+    lines = FindMonLines(species);
+    if (lines != NULL)
+        WrittenMonTalkText(species, lines, seed, turn);
+    else
+        BuiltMonTalkText(species, seed, turn);
     ctx->data[0] = (uintptr_t)sMonTalkText;
 }
 
