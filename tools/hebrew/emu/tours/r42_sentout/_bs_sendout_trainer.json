@@ -1,0 +1,7 @@
+{
+ "STRINGID_ENEMYABOUTTOSWITCHPKMN": [["mikey", {"b2": ["nick", 1, 0]}], ["samson", {"opponentA": "TRAINER_SAMSON_OAK_HNS", "b2": ["nick", 1, 0]}], ["ross", {"opponentA": "TRAINER_ROSS_HNS", "b2": ["nick", 1, 0]}], ["rival", {"opponentA": "TRAINER_RIVAL_CHIKORITA_2_HNS", "b2": ["nick", 1, 0]}], ["samson_ex", {"opponentA": "TRAINER_SAMSON_OAK_HNS", "bnicks": [[1, "אקזגקיוטר-א|EXEGGUTOR-A"]], "b2": ["nick", 1, 0]}]],
+ "slide:sText_Trainer1SentOutPkmn": [["mikey", {}], ["samson", {"opponentA": "TRAINER_SAMSON_OAK_HNS"}], ["ross", {"opponentA": "TRAINER_ROSS_HNS"}], ["rival", {"opponentA": "TRAINER_RIVAL_CHIKORITA_2_HNS"}], ["samson_ex", {"opponentA": "TRAINER_SAMSON_OAK_HNS", "bnicks": [[1, "אקזגקיוטר-א|EXEGGUTOR-A"]]}]],
+ "slide:sText_Trainer1SentOutPkmn2": [["mikey", {"b1": ["nick", 1, 0]}], ["samson", {"opponentA": "TRAINER_SAMSON_OAK_HNS", "b1": ["nick", 1, 0]}], ["ross", {"opponentA": "TRAINER_ROSS_HNS", "b1": ["nick", 1, 0]}], ["rival", {"opponentA": "TRAINER_RIVAL_CHIKORITA_2_HNS", "b1": ["nick", 1, 0]}], ["samson_ex", {"opponentA": "TRAINER_SAMSON_OAK_HNS", "bnicks": [[1, "אקזגקיוטר-א|EXEGGUTOR-A"]], "b1": ["nick", 1, 0]}]],
+ "slide:sText_Trainer2SentOutPkmn": [["samsonB", {"opponentB": "TRAINER_SAMSON_OAK_HNS", "b1": ["nick", 1, 0]}], ["rossB", {"opponentB": "TRAINER_ROSS_HNS", "b1": ["nick", 1, 0]}]],
+ "slide:sText_TwoTrainersSentPkmn": [["mikey_samson", {"opponentB": "TRAINER_SAMSON_OAK_HNS"}], ["samson_ross", {"opponentA": "TRAINER_SAMSON_OAK_HNS", "opponentB": "TRAINER_ROSS_HNS"}]]
+}

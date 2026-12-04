@@ -1,0 +1,22 @@
+# A rival battle with the rival's name as ladder save 1 holds it, SILVER in Latin letters
+# (gSaveBlock2Ptr->rivalName, read through the party's {B_RIVAL_NAME}): the Latin name ends the first
+# row before its comma. TRAINER_RIVAL_CHIKORITA_2_HNS (Zubat, Larvitar, Bayleef), started in RAM,
+# battle style SHIFT (the save's). Screens: the intro send-out, the Shift-style prompt before the next
+# Pokemon, NO, the send-out after the faint.
+start saves/ladder1_newgame.sav
+include ../_battle_base.txt
+expect8 @SB2+F2C@ CD
+ev givemon SPECIES_TYPHLOSION, 60, move1=MOVE_FLAMETHROWER; givemon SPECIES_PIKACHU, 30, move1=MOVE_THUNDERBOLT; end
+pinrng
+evstart trainerbattle_no_intro TRAINER_RIVAL_CHIKORITA_2_HNS, 0x@Debug_Text_ArianaDefeat@; end
+waitbattle 1800
+bwalk r42_rv_intro input:HandleInputChooseAction
+snap r42_rv_action
+baction FIGHT
+bmove 0
+bwalk r42_rv_turn1 prompt:Cmd_yesnobox
+snap r42_rv_switch_prompt
+tap DOWN 4
+tap A 4
+bwalk r42_rv_next input:HandleInputChooseAction
+snap r42_rv_next_action

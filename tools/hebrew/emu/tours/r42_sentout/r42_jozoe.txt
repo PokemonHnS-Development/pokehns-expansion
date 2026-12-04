@@ -1,0 +1,11 @@
+# A trainer double battle against one trainer: Twins Jo & Zoe (Victreebel, Vileplume;
+# TRAINER_JO_AND_ZOE_HNS), started in RAM. The intro names both Pokemon in one line
+# (sText_Trainer1SentOutTwoPkmn): the trainer on the first row, both names on the second.
+start saves/ladder1_newgame.sav
+include ../_battle_base.txt
+ev givemon SPECIES_TYPHLOSION, 60, move1=MOVE_SWIFT; givemon SPECIES_CYNDAQUIL, 60, move1=MOVE_SWIFT; end
+pinrng
+evstart trainerbattle_no_intro TRAINER_JO_AND_ZOE_HNS, 0x@Debug_Text_ArianaDefeat@; end
+waitbattle 1800
+bwalk r42_jz_intro input:HandleInputChooseAction
+snap r42_jz_action

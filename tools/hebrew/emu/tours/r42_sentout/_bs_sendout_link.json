@@ -1,0 +1,5 @@
+{
+ "STRINGID_ENEMYABOUTTOSWITCHPKMN": [["unionroom_hex", {"opponentA": 65282, "pokes": [["gLinkPlayers", 32, 32, 305419897]], "b2": ["nick", 1, 0]}]],
+ "slide:sText_Trainer1SentOutPkmn": [["unionroom_hex", {"opponentA": 65282, "pokes": [["gLinkPlayers", 32, 32, 305419897]]}]],
+ "slide:sText_LinkTrainerSentOutPkmn2": [["", {"b1": ["nick", 1, 0]}]]
+}

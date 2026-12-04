@@ -1,0 +1,40 @@
+# A single trainer battle with the battle style set to SHIFT in the options: Collector Ross (Koffing,
+# Raichu Lv 28; TRAINER_ROSS_HNS), started in RAM. Options: BATTLE STYLE is MAIN row 3
+# (src/option_menu.c ITEM_MAIN_BATTLESTYLE); ladder save 1 holds SHIFT, the new-game default
+# (src/new_game.c), and the tour sets it to SET and back to SHIFT, so B saves SHIFT. Battle: the intro
+# send-out (sText_Trainer1SentOutPkmn), the Shift-style prompt before his next Pokemon
+# (STRINGID_ENEMYABOUTTOSWITCHPKMN, data/battle_scripts_1.s), NO, the send-out after the faint, the win.
+start saves/ladder1_newgame.sav
+include ../_battle_base.txt
+startmenu OPTION
+waitcb2x option_menu:MainCB2 900
+waittaskx option_menu:Task_ProcessInput 900
+press DOWN
+press DOWN
+snap r42_ross_opt_style
+press ROWNEXT
+snap r42_ross_opt_style_set
+press ROWPREV
+snap r42_ross_opt_style_shift
+press B
+waitcb2x CB2_Overworld 900
+waitptr gMenuCallback HandleStartMenuInput 600
+tap B 4
+waitctl 600
+ev givemon SPECIES_TYPHLOSION, 60, move1=MOVE_FLAMETHROWER; givemon SPECIES_PIKACHU, 30, move1=MOVE_THUNDERBOLT; end
+pinrng
+evstart trainerbattle_no_intro TRAINER_ROSS_HNS, 0x@Debug_Text_ArianaDefeat@; end
+waitbattle 1800
+bwalk r42_ross_intro input:HandleInputChooseAction
+snap r42_ross_action
+baction FIGHT
+bmove 0
+bwalk r42_ross_turn1 prompt:Cmd_yesnobox
+snap r42_ross_switch_prompt
+tap DOWN 4
+tap A 4
+bwalk r42_ross_next input:HandleInputChooseAction
+baction FIGHT
+bmove 0
+bwalk r42_ross_win free
+snap r42_ross_end

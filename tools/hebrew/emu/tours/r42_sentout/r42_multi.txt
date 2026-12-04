@@ -1,0 +1,51 @@
+# The multi battle with a partner of tours/bv_multi.txt (Lance and the player against Executive Ariana
+# and a Grunt, Debug_EventScript_Lance_Multi), with replacements on every side: after the intro
+# (sText_TwoTrainersSentPkmn, one page per trainer) both foes and Lance's Pokemon are set to 1 HP
+# (gBattleMons[1..3].hp: struct BattlePokemon is 0x88 bytes, hp at 0x2A) and Typhlosion's Surf, which
+# hits the ally too, faints all three. Ariana's next Pokemon prints sText_Trainer1SentOutPkmn, Lance's
+# sText_InGamePartnerSentOutPkmn2 and the Grunt's sText_Trainer2SentOutPkmn.
+start saves/ladder1_newgame.sav
+include ../_battle_base.txt
+ev givemon SPECIES_TYPHLOSION, 80, move1=MOVE_SURF; givemon SPECIES_FERALIGATR, 60, move1=MOVE_SURF; givemon SPECIES_MEGANIUM, 60, move1=MOVE_RAZOR_LEAF; end
+pinrng
+evstart goto Debug_EventScript_Lance_Multi
+waitcb2x CB2_UpdatePartyMenu 900
+waittaskx Task_HandleChooseMonInput 600
+waitquiet
+seek 8 @gPartyMenu+9@ 0 UP
+tap A 4                                   # Typhlosion: ENTER / SUMMARY / CANCEL
+waittaskx Task_HandleSelectionMenuInput 300
+waitquiet
+tap A 4                                   # ENTER: FIRST
+waittaskx Task_HandleChooseMonInput 300
+waitquiet
+tap DOWN 4
+waitquiet
+tap A 4
+waittaskx Task_HandleSelectionMenuInput 300
+waitquiet
+tap A 4                                   # Feraligatr: SECOND
+waittaskx Task_HandleChooseMonInput 300
+waitquiet
+tap DOWN 4
+waitquiet
+tap A 4
+waittaskx Task_HandleSelectionMenuInput 300
+waitquiet
+tap A 4                                   # Meganium: THIRD, the cursor jumps to CONFIRM
+waittaskx Task_HandleChooseMonInput 300
+waitquiet
+snap r42_mu_choose
+tap A 4                                   # CONFIRM
+waitbattle 1800
+bwalk r42_mu_intro input:HandleInputChooseAction
+w16 @gBattleMons+B2@ 1
+w16 @gBattleMons+13A@ 1
+w16 @gBattleMons+1C2@ 1
+baction FIGHT
+bmove 0
+bwalk r42_mu_tgt1 input:HandleInputShowTargets|input:HandleInputChooseTarget|input:HandleInputShowEntireFieldTargets
+snap r42_mu_targets
+tap A 4
+bwalk r42_mu_turn1 input:HandleInputChooseAction|free
+snap r42_mu_after1
