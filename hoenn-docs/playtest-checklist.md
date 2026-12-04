@@ -436,6 +436,7 @@ Since Nov 27 two builders work in parallel (`lanes/README.md`). Lane A adds its 
 - The nook battle: Pickpocket, Razor Claw. Knock it out: the stash (2 PP Ups, Lucky Egg, Lansat, Starf). Next night it's back in the nook; catch it.
 - Leave mid-chase and come back: it starts over from the first ball.
 - Brendan's call afterwards, and the Blackthorn Cooltrainer near the Pokémon Center (talk twice).
+
 ## 2.0 part 28 (Unown Cipher C)
 - With the tablet, find the boulder south of the central chamber from the tablet's hint, by day (a hint line) and at night (the scene). Does the shake and white flash look right? Is the ladder hole clear afterwards, by day too?
 - Walk down: the sanctum's walls, frieze and statues. Does it look like part of the Ruins, with no odd edges? Do the floating Unown sit well?
@@ -454,6 +455,7 @@ Since Nov 27 two builders work in parallel (`lanes/README.md`). Lane A adds its 
 - While it rides, leave Route 40 by surfing into Olivine or Route 41: it stays with you until your next step on land.
 - Amphy at the lighthouse top at night before and after the rescue, and the rescued Ampharos next to it (by day too); May's call after the rescue.
 - The Olivine Cafe sailor's and the lighthouse 1F sailor's new lines.
+
 ## 2.0 part 35b (Ho-Oh, Raikou/Entei, Celebi)
 - Catch Raikou or Entei, then talk to EUSINE in the Celadon Pokémon Center. Then OAK's POKéMON TALK in Johto (not in the morning): does MARY's tip name a route, and is the other beast really there?
 - Once the Hall of Fame (or the Pewter grandpa) brings Ho-Oh back: the middle sage on Tin Tower 1F. With the Rainbow Wing and no CLEAR BELL, does he give you the bell? Do his clues follow what you're missing (Ruins panel, the three beasts, dawn)?
@@ -889,10 +891,12 @@ Lane B's `## 2.0 part NN` sections go below this line, at the end of the file.
 - [ ] SABRINA gives HM10 after SKILL SWAP when you win the MARSHBADGE (emulator-checked on a debug save), and on a save that beat her before 2.3 she gives it the next time you talk to her (checked), then only her usual line.
 - [ ] Teach HM10 to a TELEPORT learner (ABRA, KADABRA, RALTS...) from the bag; non-learners say NOT ABLE (checked with a KADABRA). Then use TELEPORT from the party menu: it goes to the last POKéMON CENTER, or asks about your SECRET BASE (2.1-34).
 - [ ] The bag shows "HM10 TELEPORT" (two digits) next to HM01–HM09, which still show one digit.
+
 ## 2.3 P14 — TM93–TM99 (Dec 3)
 - [ ] Goldenrod Dept. Store 5F sells TM94 ZEN HEADBUTT and TM96 SEED BOMB, Celadon 3F TM95 IRON HEAD, TM97 KNOCK OFF and TM99 HEAT WAVE, Lilycove 4F (left clerk) TM93 EARTH POWER and TM98 SUPERPOWER (all seen in the emulator), ₽3000 each.
 - [ ] Buy one, teach it from the bag (checked: KNOCK OFF to MACHAMP; LAPRAS NOT ABLE), and the TM stays in the bag. Do the learners feel right for the other six (e.g. ZEN HEADBUTT to SNORLAX, SEED BOMB to the grass starters, HEAT WAVE to fliers)?
 - [ ] The TM pocket lists TM93–TM99 in order after TM92, with two-digit numbers, and the HMs still read HM01–HM09 after them.
+
 ## 2.3 P1 — a journal row per gym leader (Dec 2)
 - [ ] On a weekend, a beaten leader's GYM GUIDE line turns that leader's row from ??? to "Where's <LEADER>?" (checked for FALKNER), and the row shows on TODAY until you meet them.
 - [ ] Talking to the leader at the weekend spot marks the row found with where they go (checked for FALKNER at CHERRYGROVE). Try a Kanto and a Hoenn leader, and TATE & LIZA.
@@ -904,6 +908,7 @@ Lane B's `## 2.0 part NN` sections go below this line, at the end of the file.
 - [ ] TEAM MAGMA's camp on MT. CHIMNEY's summit: a scientist facing the crater, a grunt by the east wall, one of PROF. BIRCH's aides. The scientist takes turns with lines about MAXIE's quest and GROUDON.
 - [ ] SOOTOPOLIS rebuilding: a worker by the east shore (with lines about JUAN's BADGE and RAYQUAZA), a worker on the west side, a VIGOROTH mover carrying stone (cries when you talk to it).
 - [ ] Do the nine fit where they stand (none blocks a path or a door)? Do the lines read well? (All seen in the emulator.)
+
 ## 2.3 P6 — Festival days (Dec 3)
 - [ ] GOLDENROD on a SATURDAY or SUNDAY by day: the merchant and a shopper stand right of the DEPT. STORE, the stall sells; after 6 PM they're gone (checked in the emulator).
 - [ ] ECRUTEAK on a FRIDAY from 6 PM: three KIMONO GIRLS dance outside the theater where the lass and her EEVEE usually stand; the lead's line raises your lead Pokémon's friendship once a week (checked); the lass and EEVEE are back on other days (checked).
@@ -912,6 +917,7 @@ Lane B's `## 2.0 part NN` sections go below this line, at the end of the file.
 - [ ] Brendan's call about the Hoenn festivals rings once after you've been to SLATEPORT (not tested in the emulator).
 - [ ] PLACES AND PEOPLE reads out today's festivals and marks them heard in the journal; the four journal rows show on TODAY on their days (not tested in the emulator).
 - [ ] The Pokémon Center hint NPCs in GOLDENROD, ECRUTEAK, SLATEPORT and LILYCOVE mention their festival until you've been (not tested).
+
 ## 2.3 P8 — People who react to you (Dec 3)
 - [ ] Talk twice to a town NPC from the list (Pewter's bug catcher, Oldale's girl, Cerulean's boy...): the second talk comments on you or your follower. Talking more takes turns through the lines that fit.
 - [ ] With different followers (a FIRE, a GHOST, a shiny, PIKACHU, EEVEE, MAGIKARP, SNORLAX), the NPC names your Pokémon by its nickname and says something about its type or species.
@@ -952,6 +958,7 @@ Lane B's `## 2.0 part NN` sections go below this line, at the end of the file.
 - [ ] MAY's call about the CONTEST rings once the chain is done and you have her number (not tested in the emulator).
 - [ ] The journal's Hoenn page has "JUAN's CONTEST" (heard after step 1, found after step 4) and it shows on TODAY on weekends. The Hoenn page has one more entry, so the JIRACHI DOLL needs this chain too.
 - [ ] The LUVDISC DOLL sits on a desk or mat in a secret base.
+
 ## 2.3 P2b — 28 Johto secret base spots (Dec 3)
 - [ ] Each new spot shows a closed entrance you can spot from the path: a dark knot on Johto's round trees, a small square recess in rock walls. Spots: Routes 26 (2), 27 (3), 29, 30, 31, 38, 39, 41 (2, Surf), 42 (2), 43, 44, 46, 47 (2), LAKE OF RAGE, UNION CAVE 1F/B1F/B2F, DARK CAVE (both sides, needs Flash), TOHJO FALLS, CLIFF EDGE CAVE, DRAGON'S DEN. (Route 29's tree and Union Cave 1F's wall were tested in the emulator: open, make a base, walk out.)
 - [ ] The open entrances (vine-hung hollow, opened recess) look right on every tileset, day and night; the map renders were checked, not every spot in game.
@@ -965,6 +972,7 @@ Lane B's `## 2.0 part NN` sections go below this line, at the end of the file.
 - [ ] Moving out of a tree base (Secret Power at another spot) closes the old tree on both sides of the trunk: no strand left hanging on the right. (Opening by Secret Power and on map load were checked in the emulator on Route 1.)
 - [ ] Walk out of a Route 1 base (TREE3): the exit is bottom-left, behind the bush (not reached in the emulator).
 - [ ] Moving your base between Johto and Kanto spots works, and Teleport's SECRET BASE choice follows it.
+
 ## 2.3 P2a — secret bases start in Ilex Forest (Dec 3)
 - [ ] **ILEX FOREST, after AZALEA's badge:** walking north toward GOLDENROD, ETHAN or LYRA come down to meet you, lead you to the base tree, open it, give you TM43, close it and walk off. Then open it yourself with SECRET POWER. (Emulator-tested with the flags poked, scene and your own SECRET POWER after it.) Does the walk read well, and is the one-tile trigger (25,26) really on your way every time?
 - [ ] Without a free TM slot or with TM43 already, they still show you the tree (different lines).
@@ -981,3 +989,16 @@ Lane B's `## 2.0 part NN` sections go below this line, at the end of the file.
 - [ ] A GEN 1-4 run gets Gen 4 Pokémon (TURTWIG, LUCARIO...) and cross-gen evolutions (SYLVEON, ANNIHILAPE) but never NOIBAT, a TAPU, REGIELEKI or REGIDRAGO, nor any cut Gen 5–9 species (the emulator read the pool: 641 species in GEN 1-4, 528 in GEN 1-3, none of those).
 - [ ] A save made before 2.3 with the old GEN 1-9 setting now plays as GEN 1-4 (same save bit; not tried on a real save).
 - [ ] The randomized starter choice (STARTER on) only offers in-scope starters.
+
+## 2.3 P16 — unique Pokémon come back (Dec 3)
+- [ ] Knock out a one-time Pokémon, then wait past midnight (the daily reset; changing the weekday at a wall clock doesn't count): it's back the next day. Emulator-tested with TAPU KOKO (knocked out, gone, back the next day) and a roaming RAIKOU (knocked out, roaming again the next day at full health, same IVs and nature).
+- [ ] Catch it instead: it stays gone for good (emulator-tested with TAPU KOKO).
+- [ ] Run away: it's still there, as before.
+- [ ] SUDOWOODO comes back on ROUTE 36 and blocks the path again until you deal with it (SQUIRTBOTTLE again); the ROCK SMASH man doesn't give the HM twice.
+- [ ] The Vermilion SNORLAX comes back (POKé FLUTE channel to wake it).
+- [ ] CELEBI: knocking out the GS BALL CELEBI brings HnS's second CELEBI to the ILEX shrine the next day (Lv 40); knocking that one out brings it back again.
+- [ ] HO-OH and LUGIA (story or post-story battle): knocked out, the next day the post-story bird is back on TIN TOWER's roof at dawn / in the WHIRL ISLANDS chamber, as long as part 35b's and 34b's conditions hold.
+- [ ] MEW (FARAWAY ISLAND) and DEOXYS (BIRTH ISLAND) come back the next day after a knockout.
+- [ ] The Sinjoh REGIS and ARCEUS (the catchable phase 2), the four TAPUS and the 8 ALOLAN statics: back the next day.
+- [ ] ENTEI and the Kanto LATIAS/LATIOS roam again the day after a knockout (RAIKOU tested). Using ROAR on a roamer ends it in this engine; it's back the next day too.
+- [ ] The weekly events (SPINDA, ZANGOOSE vs. SEVIPER, WAILORD, the ALTARIA chorus, METAGROSS, the Friday LAPRAS, the lead TAUROS) still come back after a week, not a day.
