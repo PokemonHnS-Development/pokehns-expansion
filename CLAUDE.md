@@ -231,6 +231,7 @@ Phase G sizes (38 on, one part at a time; measured on `hoenn` with every lane pa
 | 2.2-39 (ETHAN or LYRA find you at the ILEX shrine after the credits; MAY's call retired; on `hoenn-2.2` at #239 (33,081,620 / 33,225,444): +96 B release, +96 B debug) | 33,081,716 / 461 KB | 33,225,540 / 321 KB | 255,576 B, 97.49 % (unchanged) |
 | 2.2-40 + 2.2-41 (your own CELEBI takes you to PANGEA and follows you there; every Pokémon talk split into a sound box and an unlabeled description box, 2,617 voice lines split, the species named in the description; on top of 2.2-39: +15,184 B release, +15,008 B debug, nearly all the names in the descriptions) | 33,096,900 / 446 KB | 33,240,548 / 306 KB | 255,756 B, 97.56 % (+180 B: the description's own 176-byte buffer) |
 | 2.2-42 (no "NAME: " label on a Pokémon's sound, Aidan; the five sound-only voice lines got a description; on top of 2.2-40 + 41: −208 B release, −80 B debug) | 33,096,692 / 447 KB | 33,240,468 / 306 KB | 255,756 B, 97.56 % (unchanged) |
+| Dec 4 merge (2.2-39–42 + `hoenn` at #246: 2.1.4, the Gen 5–9 cut and every 2.3 part so far come into 2.2; #242's ILEX object renamed `LOCALID_HOENN_ILEX_PANGEA_NEIGHBOR`, P2a's lesson on `VAR_TEMP_2`; −7,618,176 B release, −7,627,616 B debug, nearly all the Gen 5–9 cut) | 25,478,516 / 7,886 KB | 25,612,852 / 7,755 KB | 255,740 B (97.56%) |
 
 2.2 lane B sizes:
 
