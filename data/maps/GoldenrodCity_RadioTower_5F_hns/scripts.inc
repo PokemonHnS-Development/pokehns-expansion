@@ -362,7 +362,12 @@ GoldenrodCity_RadioTower_5F_Text_RocketBossAfter:
 	.string "I wasn't up to the task after all.\p"
 	.string "Like GIOVANNI did before me, I will\n"
 	.string "disband TEAM ROCKET here today.\p"
-	.string "Farewell.$"
+	.string "But don't mistake this for the end.\p"
+	.string "TEAM ROCKET has fallen before, and\n"
+	.string "it rose again. It will rise again.\p"
+	.string "Next time, GIOVANNI will be\n"
+	.string "standing with us.\p"
+	.string "Farewell… for now.$"
 
 GoldenrodCity_RadioTower_5F_Text_DirectorThanks:
 	.string "DIRECTOR: {PLAYER}, thank you!\p"
