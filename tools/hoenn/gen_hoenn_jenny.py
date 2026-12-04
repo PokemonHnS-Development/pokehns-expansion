@@ -150,8 +150,8 @@ def main():
         done = "HoennSeek_Text_Jenny_%s_Done" % r["key"]
         head.append("extern const u8 %s[];" % done)
         texts_out += text_block(done, r["done"])
-        region_rows.append("    [HOENN_JENNY_%s] = {%s, %s, %s, %d, %d, %d, %s},"
-                           % (r["key"], r["var"], r["hide"], r["lead_flag"], first, len(rc), r["finale_level"], done))
+        region_rows.append("    [HOENN_JENNY_%s] = {%s, %s, %s, %d, %d, %s},"
+                           % (r["key"], r["var"], r["hide"], r["lead_flag"], first, len(rc), done))
         for n, c in enumerate(rc):
             key, t, lead = c["key"], c["texts"], c["lead"]
             for need in needed_texts(c, n == 0):
@@ -189,6 +189,18 @@ def main():
                            "sJennyWaits_%s" % key if wrows else "NULL", len(wrows), slots, r["key"], n + 1, key))
             place(city["map"], obj("%s_%s" % (LOCAL_PREFIX, key), r["gfx"], city["x"], city["y"], city["facing"],
                                    "HoennSeek_EventScript_Jenny_%s" % r["key"], r["hide"], map_elevation(city["map"])))
+            # Story NPCs' one-time lines once this case is solved (tracker >= (n + 1) * 4).
+            for i, m in enumerate(c.get("mentions", [])):
+                lbl = "HoennSeek_Text_JennyMention_%s_%d" % (key, i)
+                texts_out += text_block(lbl, m["text"])
+                inc += ["@ %s" % m["by"],
+                        "HoennSeek_EventScript_JennyMention_%s_%d::" % (key, i),
+                        "\tgoto_if_set %s, HoennSeek_EventScript_JennyMentionReturn" % m["flag"],
+                        "\tgoto_if_lt %s, %d, HoennSeek_EventScript_JennyMentionReturn" % (r["var"], (n + 1) * 4),
+                        "\tlock", "\tfaceplayer",
+                        "\tmsgbox %s, MSGBOX_DEFAULT" % lbl,
+                        "\tsetflag %s" % m["flag"],
+                        "\tclosemessage", "\treturn", ""]
             if lead["kind"] != "event":
                 name, scr = lead_script(c, r["key"], key)
                 inc += scr

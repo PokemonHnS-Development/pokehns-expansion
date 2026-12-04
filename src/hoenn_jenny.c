@@ -35,6 +35,12 @@
 //   she asked). The generated lead scripts end in HoennSeek_EventScript_JennyLeadDone,
 //   which calls HoennJennyLeadDone.
 //
+// THE TAKEOVER
+//   While TEAM ROCKET holds GOLDENROD (VAR_GOLDENROD_CITY_STATE 6-9) and
+//   JOHTO's cases aren't finished, she's in GOLDENROD's street with her ARCANINE,
+//   facing a grunt and his KOFFING (FLAG_HOENN_JENNY_HIDE_STANDOFF, hand-placed
+//   objects LOCALID_HOENN_STANDOFF_*), not in her case city. Her case leads stay.
+//
 // THE CALL
 //   HOENN_CALL_JENNY rings after each case but the region's last: she calls from the
 //   new city (the case's "call" text). VAR_HOENN_JENNY_CALLS keeps 4 bits per region,
@@ -90,7 +96,6 @@ struct HoennJennyRegion
     u16 leadFlag; // shared by every lead object of the region
     u8 firstCase; // index in sJennyCases
     u8 caseCount;
-    u8 finaleLevel; // the GROWLITHE's level if this is the first region finished
     const u8 *doneText;
 };
 
@@ -138,10 +143,20 @@ static u16 CurrentMap(void)
 
 // On every map load (HoennUpdateLeaderWeekends): only the current JENNY and her
 // current lead are out.
+// TEAM ROCKET holds GOLDENROD: MAHOGANY sets state 6 (and shows the grunts), the
+// RADIO TOWER's rescue sets 10. (FLAG_HIDE_GOLDENROD_ROCKETS alone won't do: it's
+// clear until your first visit to GOLDENROD too.)
+static bool32 RocketTakeover(void)
+{
+    u16 state = VarGet(VAR_GOLDENROD_CITY_STATE);
+    return state >= 6 && state < 10;
+}
+
 void HoennUpdateJenny(void)
 {
     u32 i;
     u16 map = CurrentMap();
+    bool32 takeover = RocketTakeover();
 
     for (i = 0; i < HOENN_JENNY_REGIONS; i++)
     {
@@ -153,12 +168,19 @@ void HoennUpdateJenny(void)
         if (r->caseCount == 0) // a region with no cases yet (P11b, P11c)
             continue;
         c = CurrentCase(r);
-        if (c->cityMap == map)
+        // During the takeover JOHTO's JENNY is in GOLDENROD's street, holding off a
+        // grunt with her ARCANINE (the standoff objects), not in her case city.
+        if (c->cityMap == map && !(i == HOENN_JENNY_JOHTO && takeover && Solved(r) < r->caseCount))
             FlagClear(r->hideFlag);
         if (Solved(r) < r->caseCount && Step(r) == HOENN_JENNY_STEP_BRIEFED
          && c->leadKind != JENNY_LEAD_EVENT && c->leadMap == map)
             FlagClear(r->leadFlag);
     }
+    // Aidan, Dec 4: she isn't idle while ROCKET holds the city.
+    if (takeover && Solved(&sJennyRegions[HOENN_JENNY_JOHTO]) < sJennyRegions[HOENN_JENNY_JOHTO].caseCount)
+        FlagClear(FLAG_HOENN_JENNY_HIDE_STANDOFF);
+    else
+        FlagSet(FLAG_HOENN_JENNY_HIDE_STANDOFF);
 }
 
 // specialvar VAR_RESULT, HoennJennyState (VAR_0x8004 = HOENN_JENNY_<REGION>):
@@ -266,13 +288,11 @@ bool16 HoennJennySolve(void)
 }
 
 // specialvar VAR_RESULT, HoennJennyFinale (VAR_0x8004 = region): which thank-you
-// a finished region gives: 0 = the GROWLITHE partner (VAR_0x8005 = its level, this
-// region's finale_level), 1 = the second (a FIRE STONE), 2 = the third, 3 = all
-// given. Each region gives one, in the order you finish them.
+// a finished region gives: 0 = the first (the GROWLITHE DOLL), 1 = the second (a
+// FIRE STONE), 2 = the third, 3 = all given. Each region gives one, in the order you finish them.
 u16 HoennJennyFinale(void)
 {
-    gSpecialVar_0x8005 = sJennyRegions[GetRegionId()].finaleLevel;
-    if (!FlagGet(FLAG_HOENN_JENNY_GOT_GROWLITHE))
+    if (!FlagGet(FLAG_HOENN_JENNY_GOT_DOLL))
         return 0;
     if (!FlagGet(FLAG_HOENN_JENNY_GOT_SECOND))
         return 1;
@@ -282,7 +302,7 @@ u16 HoennJennyFinale(void)
 }
 
 // specialvar VAR_RESULT, HoennJennyFinaleOwed (VAR_0x8004 = region): TRUE while a
-// finished region's thank-you couldn't be given yet (no room for the GROWLITHE).
+// finished region's thank-you couldn't be given yet (no room in the PC for the doll, or a full BAG).
 // Counted: finished regions vs thank-yous given.
 bool16 HoennJennyFinaleOwed(void)
 {
@@ -293,7 +313,7 @@ bool16 HoennJennyFinaleOwed(void)
         if (sJennyRegions[i].caseCount != 0 && Solved(&sJennyRegions[i]) >= sJennyRegions[i].caseCount)
             finished++;
     }
-    given = FlagGet(FLAG_HOENN_JENNY_GOT_GROWLITHE) + FlagGet(FLAG_HOENN_JENNY_GOT_SECOND) + FlagGet(FLAG_HOENN_JENNY_GOT_THIRD);
+    given = FlagGet(FLAG_HOENN_JENNY_GOT_DOLL) + FlagGet(FLAG_HOENN_JENNY_GOT_SECOND) + FlagGet(FLAG_HOENN_JENNY_GOT_THIRD);
     return given < finished;
 }
 

@@ -354,9 +354,16 @@
 #define FLAG_HOENN_JENNY_LEAD_JOHTO      (HOENN_23_JENNY_FLAGS + 3)  // set = no JOHTO case lead on this map (every map load)
 #define FLAG_HOENN_JENNY_LEAD_KANTO      (HOENN_23_JENNY_FLAGS + 4)
 #define FLAG_HOENN_JENNY_LEAD_HOENN      (HOENN_23_JENNY_FLAGS + 5)
-#define FLAG_HOENN_JENNY_GOT_GROWLITHE   (HOENN_23_JENNY_FLAGS + 6)  // the first region finished: the GROWLITHE partner
+#define FLAG_HOENN_JENNY_GOT_DOLL        (HOENN_23_JENNY_FLAGS + 6)  // the first region finished: the GROWLITHE DOLL
 #define FLAG_HOENN_JENNY_GOT_SECOND      (HOENN_23_JENNY_FLAGS + 7)  // the second: a FIRE STONE
 #define FLAG_HOENN_JENNY_GOT_THIRD       (HOENN_23_JENNY_FLAGS + 8)  // the third: the sisters' thank-you
+// Story NPCs' one-time lines about a solved case (jenny_cases.json "mentions").
+#define FLAG_HOENN_JENNY_TOLD_SENTRET     (HOENN_23_JENNY_FLAGS + 9)  // PROF. ELM
+#define FLAG_HOENN_JENNY_TOLD_TAILS       (HOENN_23_JENNY_FLAGS + 10) // KURT
+#define FLAG_HOENN_JENNY_TOLD_MEDICINE    (HOENN_23_JENNY_FLAGS + 11) // the CIANWOOD pharmacist
+#define FLAG_HOENN_JENNY_TOLD_UNDERGROUND (HOENN_23_JENNY_FLAGS + 12) // the RADIO TOWER DIRECTOR
+#define FLAG_HOENN_JENNY_TOLD_ICE_THIEF   (HOENN_23_JENNY_FLAGS + 13) // CLAIR
+#define FLAG_HOENN_JENNY_HIDE_STANDOFF    (HOENN_23_JENNY_FLAGS + 14) // clear while ROCKET holds GOLDENROD: JENNY + ARCANINE vs a grunt
 // (+0x09-0x0F spare for P11b/P11c)
 #define VAR_HOENN_JENNY_JOHTO            (HOENN_21_LANE_A_VARS + 0x0C) // cases solved * 4 + step (HOENN_JENNY_STEP_*)
 #define VAR_HOENN_JENNY_KANTO            (HOENN_21_LANE_A_VARS + 0x0D)

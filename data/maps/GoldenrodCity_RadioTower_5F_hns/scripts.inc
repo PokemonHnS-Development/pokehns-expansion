@@ -53,6 +53,7 @@ GoldenrodCity_RadioTower_5F_EventScript_Petrel2::
 GoldenrodCity_RadioTower_5F_EventScript_Director::
 	lock
 	faceplayer
+	call HoennSeek_EventScript_JennyMention_UNDERGROUND_0 @ Hoenn & Seek 2.3 P11
 	msgbox GoldenrodCity_RadioTower_5F_Text_DirectorIntro, MSGBOX_DEFAULT
 	closemessage
 	release

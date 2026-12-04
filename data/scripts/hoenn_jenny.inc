@@ -104,34 +104,36 @@ HoennSeek_EventScript_JennyDone:
 	end
 
 @ ---------------------------------------------------------------- the finale
-@ The first region you finish gives the GROWLITHE partner, the second a FIRE
-@ STONE, the third RARE CANDY. If there's no room for the GROWLITHE she keeps it
-@ until you come back (HoennJennyFinaleOwed).
+@ The first region you finish gives the GROWLITHE DOLL (Aidan, Dec 4: a plush
+@ instead of a GROWLITHE partner), the second a FIRE STONE, the third RARE CANDY.
+@ If the PC has no room for the doll (or the BAG for an item) she keeps it until
+@ you come back (HoennJennyFinaleOwed).
 HoennSeek_EventScript_JennyFinale:
 	specialvar VAR_RESULT, HoennJennyFinale
 	switch VAR_RESULT
-	case 0, HoennSeek_EventScript_JennyGrowlithe
+	case 0, HoennSeek_EventScript_JennyDoll
 	case 1, HoennSeek_EventScript_JennyFireStone
 	case 2, HoennSeek_EventScript_JennyThirdThanks
 	release
 	end
 
-HoennSeek_EventScript_JennyGrowlithe:
-	msgbox HoennSeek_Text_JennyGrowlitheOffer, MSGBOX_DEFAULT
-	bufferspeciesname STR_VAR_1, SPECIES_GROWLITHE
-	givemon SPECIES_GROWLITHE, VAR_0x8005, ball=ITEM_LUXURY_BALL, abilityNum=0, move1=MOVE_EXTREME_SPEED, move2=MOVE_FLAME_WHEEL, move3=MOVE_BITE, move4=MOVE_ODOR_SLEUTH
-	goto_if_eq VAR_RESULT, MON_CANT_GIVE, HoennSeek_EventScript_JennyGrowlitheNoRoom
-	setflag FLAG_HOENN_JENNY_GOT_GROWLITHE
-	setvar VAR_TEMP_TRANSFERRED_SPECIES, SPECIES_GROWLITHE
-	call Common_EventScript_GiftMon
-	msgbox HoennSeek_Text_JennyGrowlitheJoined, MSGBOX_DEFAULT
+HoennSeek_EventScript_JennyDoll:
+	msgbox HoennSeek_Text_JennyDollOffer, MSGBOX_DEFAULT
+	givedecoration DECOR_GROWLITHE_DOLL
+	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_JennyDollNoRoom
+	setflag FLAG_HOENN_JENNY_GOT_DOLL
+	msgbox HoennSeek_Text_JennyDollAfter, MSGBOX_DEFAULT
 	release
 	end
 
-HoennSeek_EventScript_JennyGrowlitheNoRoom:
-	msgbox HoennSeek_Text_JennyGrowlitheNoRoom, MSGBOX_DEFAULT
+HoennSeek_EventScript_JennyDollNoRoom:
+	msgbox HoennSeek_Text_JennyDollNoRoom, MSGBOX_DEFAULT
 	release
 	end
+
+@ A story NPC's mention (generated in hoenn_jenny_cases.inc) that isn't due.
+HoennSeek_EventScript_JennyMentionReturn::
+	return
 
 HoennSeek_EventScript_JennyFireStone:
 	msgbox HoennSeek_Text_JennyFireStoneOffer, MSGBOX_DEFAULT
@@ -168,6 +170,79 @@ HoennSeek_EventScript_JennyLeadDone::
 	release
 	end
 
+@ ---------------------------------------------------------------- the takeover
+@ While ROCKET holds GOLDENROD she's in the street with her ARCANINE, holding a
+@ grunt and his KOFFING in front of the train station (HoennUpdateJenny shows
+@ them; the grunt is HnS's own takeover grunt, turned to face her).
+HoennSeek_EventScript_StandoffJenny::
+	lock
+	faceplayer
+	goto_if_ge VAR_HOENN_JENNY_JOHTO, 1, HoennSeek_EventScript_StandoffJennyMet
+	msgbox HoennSeek_Text_StandoffJenny, MSGBOX_DEFAULT
+	goto HoennSeek_EventScript_StandoffJennyTurn
+HoennSeek_EventScript_StandoffJennyMet:
+	msgbox HoennSeek_Text_StandoffJennyMet, MSGBOX_DEFAULT
+HoennSeek_EventScript_StandoffJennyTurn:
+	closemessage
+	applymovement VAR_LAST_TALKED, Common_Movement_FaceRight
+	waitmovement 0
+	release
+	end
+
+HoennSeek_EventScript_StandoffArcanine::
+	lock
+	playmoncry SPECIES_ARCANINE, CRY_MODE_ENCOUNTER
+	msgbox HoennSeek_Text_StandoffArcanine, MSGBOX_DEFAULT
+	waitmoncry
+	release
+	end
+
+HoennSeek_EventScript_StandoffKoffing::
+	lock
+	playmoncry SPECIES_KOFFING, CRY_MODE_NORMAL
+	msgbox HoennSeek_Text_StandoffKoffing, MSGBOX_DEFAULT
+	waitmoncry
+	release
+	end
+
+HoennSeek_EventScript_StandoffGrunt::
+	lock
+	msgbox HoennSeek_Text_StandoffGrunt, MSGBOX_DEFAULT
+	release
+	end
+
+HoennSeek_Text_StandoffJenny:
+	.string "I'm OFFICER JENNY! TEAM ROCKET has\n"
+	.string "taken the RADIO TOWER, and this one\l"
+	.string "tried to slip out by train.\p"
+	.string "ARCANINE and I will hold the street.\n"
+	.string "You look strong. Get inside!$"
+
+HoennSeek_Text_StandoffJennyMet:
+	.string "{PLAYER}, it's bad! ROCKET took the\n"
+	.string "RADIO TOWER. They've got the DIRECTOR,\l"
+	.string "and they're broadcasting for GIOVANNI.\p"
+	.string "This one tried to slip out by train.\n"
+	.string "ARCANINE has him pinned, and we'll\l"
+	.string "hold the street. You get inside!\p"
+	.string "Find me at the UNDERGROUND entrance\n"
+	.string "when it's over.$"
+
+HoennSeek_Text_StandoffArcanine:
+	.string "ARCANINE: Grrrr!\p"
+	.string "It doesn't take its eyes off the\n"
+	.string "KOFFING for a second.$"
+
+HoennSeek_Text_StandoffKoffing:
+	.string "KOFFING: Kof... koffing...\p"
+	.string "It's hiding behind its own smoke.$"
+
+HoennSeek_Text_StandoffGrunt:
+	.string "Don't look at me! That cop's ARCANINE\n"
+	.string "has had us pinned here for an hour!\p"
+	.string "KOFFING, if it moves, use SMOKESCREEN!\n"
+	.string "...KOFFING? Come out from back there!$"
+
 @ ---------------------------------------------------------------- the call
 @ HOENN_CALL_JENNY (from HoennSeek_EventScript_PhoneEvent21LaneB): she calls from
 @ the city she's just moved to.
@@ -187,25 +262,26 @@ HoennSeek_Text_JennyBagFull:
 	.string "Your BAG's full? Then I'll owe you one.\n"
 	.string "Case closed all the same!$"
 
-HoennSeek_Text_JennyGrowlitheOffer:
-	.string "Every JENNY has a GROWLITHE partner.\n"
-	.string "My sisters and I raise the pups.\p"
-	.string "This one's trained, and it's picked you.\n"
-	.string "It already knows EXTREMESPEED!$"
+HoennSeek_Text_JennyDollOffer:
+	.string "Every JENNY has a GROWLITHE partner,\n"
+	.string "and every partner has a plush twin.\p"
+	.string "My sisters and I give one to each\n"
+	.string "TRAINER who helps us out. Here!$"
 
-HoennSeek_Text_JennyGrowlitheJoined:
-	.string "Look after it, {PLAYER}. And if it\n"
-	.string "growls at someone, trust its nose.$"
+HoennSeek_Text_JennyDollAfter:
+	.string "It's off duty now. Give it a good\n"
+	.string "spot in your SECRET BASE, {PLAYER}.$"
 
-HoennSeek_Text_JennyGrowlitheNoRoom:
-	.string "Your party and your BOXES are full!\n"
-	.string "I'll keep the pup here until you\l"
-	.string "make some room. Come back for it.$"
+HoennSeek_Text_JennyDollNoRoom:
+	.string "Your PC has no room for decorations!\n"
+	.string "I'll hang on to it. Come back once\l"
+	.string "you've made some space.$"
 
 HoennSeek_Text_JennyFireStoneOffer:
-	.string "My sister told me about you! Her\n"
-	.string "GROWLITHE pup went home with you.\p"
-	.string "When it's ready, it'll want this.$"
+	.string "My sister told me about you! You've\n"
+	.string "got one of our GROWLITHE plushies.\p"
+	.string "If you ever raise a real GROWLITHE,\n"
+	.string "it'll want this one day.$"
 
 HoennSeek_Text_JennyFireStoneAfter:
 	.string "A FIRE STONE makes a GROWLITHE an\n"

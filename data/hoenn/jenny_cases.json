@@ -8,8 +8,7 @@
     "",
     "regions: in HOENN_JENNY_* order. var: the tracker (cases solved * 4 + step). hide / lead_flag: the shared flags",
     "  her objects and the lead objects use (set on every map load except where they should be). gfx: her sprite",
-    "  (a placeholder until her own). finale_level: the GROWLITHE partner's level if this is the first region you",
-    "  finish. done: her line once every case is solved (she stays in the last city).",
+    "  (a placeholder until her own). done: her line once every case is solved (she stays in the last city).",
     "cases: in each region's order (never reorder a region's cases once shipped: the tracker counts them).",
     "  key: letters, digits, _ (its journal row is JENNY_<KEY> in data/hoenn/journal.json). city: where she stands",
     "  {map, x, y, facing}. gate: hint-engine conditions (data/hoenn/npc_hints.json's comment) for the case to open;",
@@ -21,7 +20,11 @@
     "  the defeat line), lead_fled (wild: it got away), report, move (after the report: where she's off to; the",
     "  last case's is her thanks before the finale), call (her call from THIS case's city, after the previous case),",
     "  already (event: brief when it's done already). A string or a list of strings (one text box each).",
-    "  reward: [item, count] given at the report."
+    "  reward: [item, count] given at the report.",
+    "  mentions (optional): story NPCs who talk about the case once it's solved, each said once:",
+    "  {by: a note on who says it, flag: the said-it flag, text}. The generator writes",
+    "  HoennSeek_EventScript_JennyMention_<KEY>_<n> (n from 0); hook it with one `call` line at the top of that",
+    "  NPC's script, after its faceplayer (it returns either way, so the NPC's own talk follows)."
   ],
   "regions": [
     {
@@ -30,7 +33,6 @@
       "hide": "FLAG_HOENN_JENNY_HIDE_JOHTO",
       "lead_flag": "FLAG_HOENN_JENNY_LEAD_JOHTO",
       "gfx": "OBJ_EVENT_GFX_OFFICER_HNS",
-      "finale_level": 35,
       "done": [
         "Johto's quieter thanks to you, {PLAYER}. ROCKET's leftovers are behind bars, and the ICE PATH's thief is fed.",
         "If you're ever in KANTO, look for my big sister. Same face, same hair, worse jokes."
@@ -42,7 +44,6 @@
       "hide": "FLAG_HOENN_JENNY_HIDE_KANTO",
       "lead_flag": "FLAG_HOENN_JENNY_LEAD_KANTO",
       "gfx": "OBJ_EVENT_GFX_OFFICER_HNS",
-      "finale_level": 50,
       "done": "KANTO's cases are closed. Thank you, {PLAYER}."
     },
     {
@@ -51,7 +52,6 @@
       "hide": "FLAG_HOENN_JENNY_HIDE_HOENN",
       "lead_flag": "FLAG_HOENN_JENNY_LEAD_HOENN",
       "gfx": "OBJ_EVENT_GFX_OFFICER_HNS",
-      "finale_level": 60,
       "done": "HOENN's cases are closed. Thank you, {PLAYER}."
     }
   ],
@@ -78,6 +78,16 @@
       "reward": [
         "ITEM_POTION",
         3
+      ],
+      "mentions": [
+        {
+          "by": "PROF. ELM (NewBarkTown_Lab_hns, through HoennSeek_EventScript_ElmJournal)",
+          "flag": "FLAG_HOENN_JENNY_TOLD_SENTRET",
+          "text": [
+            "OFFICER JENNY phoned me! She wanted to know who {PLAYER} was. Something about a runaway SENTRET?",
+            "She asked about men in black, too. Please be careful out there."
+          ]
+        }
       ],
       "texts": {
         "brief": [
@@ -125,6 +135,16 @@
       "reward": [
         "ITEM_SUPER_POTION",
         2
+      ],
+      "mentions": [
+        {
+          "by": "KURT (AzaleaTown_KurtsHouse_hns)",
+          "flag": "FLAG_HOENN_JENNY_TOLD_TAILS",
+          "text": [
+            "JENNY tells me you caught the last of the tail sellers. Good.",
+            "The SLOWPOKE will grow their tails back. Trusting people again, that takes longer."
+          ]
+        }
       ],
       "texts": {
         "call": "It's OFFICER JENNY, in AZALEA TOWN. The WELL is full of TEAM ROCKET! KURT went in alone. If you come this way, help him!",
@@ -181,6 +201,16 @@
         "ITEM_FULL_HEAL",
         3
       ],
+      "mentions": [
+        {
+          "by": "the CIANWOOD pharmacist (CianwoodShop_hns)",
+          "flag": "FLAG_HOENN_JENNY_TOLD_MEDICINE",
+          "text": [
+            "OFFICER JENNY sent me a bottle of that fake SECRETPOTION to test. Sugar water!",
+            "The real medicine comes only from this shop. Anyone selling it anywhere else is lying."
+          ]
+        }
+      ],
       "texts": {
         "call": "OFFICER JENNY here, in OLIVINE. People are paying a fortune for some “SECRETPOTION” by the beach. Come by when you can.",
         "wait": "It's OFFICER JENNY. Quiet port, OLIVINE. Too quiet. Come back once you've earned a few more BADGES, and I may have work for you.",
@@ -234,21 +264,19 @@
         "ITEM_ULTRA_BALL",
         3
       ],
+      "mentions": [
+        {
+          "by": "the RADIO TOWER DIRECTOR (GoldenrodCity_RadioTower_5F_hns)",
+          "flag": "FLAG_HOENN_JENNY_TOLD_UNDERGROUND",
+          "text": [
+            "OFFICER JENNY tells me you found the last grunt hiding in the UNDERGROUND.",
+            "You and that officer are the talk of GOLDENROD. Our listeners will hear all about it!"
+          ]
+        }
+      ],
       "texts": {
         "call": "It's OFFICER JENNY, in GOLDENROD's UNDERGROUND entrance. I've got eyes on the RADIO TOWER. Something's about to happen.",
         "wait": [
-          {
-            "if": [
-              {
-                "var": "VAR_GOLDENROD_CITY_STATE",
-                "min": 6
-              }
-            ],
-            "text": [
-              "{PLAYER}, it's bad. ROCKET took the RADIO TOWER. They've got the DIRECTOR, and they're broadcasting for GIOVANNI.",
-              "I've got the doors covered, but I can't get in. If anyone can, it's you. Find me here when it's over."
-            ]
-          },
           {
             "text": [
               "It's OFFICER JENNY. I'm watching the RADIO TOWER from down here. That grunt in OLIVINE said “a radio thing”.",
@@ -304,6 +332,16 @@
         "ITEM_NONE",
         0
       ],
+      "mentions": [
+        {
+          "by": "CLAIR (BlackthornCity_Gym_hns)",
+          "flag": "FLAG_HOENN_JENNY_TOLD_ICE_THIEF",
+          "text": [
+            "OFFICER JENNY told me about her ICE PATH thief. A SNEASEL, just as I said.",
+            "Claws, not boots. A dragon TAMER learns to read tracks long before she learns to battle."
+          ]
+        }
+      ],
       "texts": {
         "call": "OFFICER JENNY, in BLACKTHORN. Brr! CLAIR says the ICE PATH thief isn't ROCKET at all. Come see me when you're up here.",
         "wait": "It's OFFICER JENNY. The ICE PATH is closed to anyone without the right BADGES. Come back once you can get through it.",
@@ -321,7 +359,7 @@
           "A SNEASEL with a hoard! The ROCKET supplies were in there too, chewed open. Case closed!",
           "You know, {PLAYER}, that's every case JOHTO's had for me. ROCKET's gone, and you were there for all of it."
         ],
-        "move": "Our family keeps GROWLITHE. Police partners, all of them. One of the pups is ready, and I think it's ready for you."
+        "move": "My sisters and I have a little tradition for TRAINERS who help us. Here, take this one with you."
       }
     }
   ]

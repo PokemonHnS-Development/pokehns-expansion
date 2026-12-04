@@ -58,7 +58,7 @@ Maps checked: 877. Over budget: 59 (all recorded in `data/hoenn/screen_baseline.
 | BurnedTower_B1F_hns | 13 | 11 ⚠ | (15, 6) |
 | CeladonCity_GameCorner_hns | 11 | 11 ⚠ | (9, 2) |
 | GoldenrodCity_GameCorner_hns | 11 | 11 ⚠ | (8, 2) |
-| GoldenrodCity_hns | 13 | 11 ⚠ | (21, 30) |
+| GoldenrodCity_hns | 13 | 11 ⚠ | (38, 37) |
 | LilycoveCity_ContestLobby_hoenn | 14 ⚠ | 11 ⚠ | (9, 1) |
 | Route117 | 15 ⚠ | 6 | (41, 7) |
 | TrainerHill_Courtyard_hns | 15 ⚠ | 8 | (21, 21) |
