@@ -68,7 +68,7 @@
   "GoldenrodCity_hns": [
    13,
    11,
-   548
+   748
   ],
   "LilycoveCity_ContestHall_hns": [
    19,
@@ -114,11 +114,6 @@
    10,
    5,
    676
-  ],
-  "MtSilver_2F_hns": [
-   9,
-   6,
-   672
   ],
   "MtSilver_MountainSide_hns": [
    10,
@@ -181,9 +176,9 @@
    672
   ],
   "SaffronCity_FightingDojoVIP_hns": [
-   17,
-   15,
-   1008
+   16,
+   14,
+   928
   ],
   "SeafoamIslands_1F_hns": [
    7,
@@ -331,9 +326,9 @@
    108
   ],
   "SlowpokeWell_B1F_hns": [
-   15,
-   13,
-   888
+   14,
+   12,
+   776
   ],
   "TestMap1_hns": [
    13,
@@ -367,8 +362,8 @@
   ],
   "WhirlIslands_B1F_hns": [
    13,
-   8,
-   864
+   7,
+   848
   ],
   "WhirlIslands_B2F_hns": [
    10,

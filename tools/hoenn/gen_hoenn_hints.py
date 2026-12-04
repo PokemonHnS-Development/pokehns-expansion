@@ -39,7 +39,15 @@ COND_TYPES = {  # JSON key -> (C enum, needs a second value?)
     "caught": "HINT_IF_CAUGHT", "not_caught": "HINT_IF_NOT_CAUGHT",
     "level_cap": "HINT_IF_LEVEL_CAP",
     "follower": "HINT_IF_FOLLOWER", "party": "HINT_IF_PARTY", "defeated": "HINT_IF_DEFEATED",
+    # 2.3 P8 (reactions): follower_type TYPE name, follower_any/follower_shiny true,
+    # time morning/day/evening/night, weather one of WEATHER_GROUPS, journal_min N,
+    # in_hoenn true/false.
+    "follower_type": "HINT_IF_FOLLOWER_TYPE", "follower_any": "HINT_IF_FOLLOWER_ANY",
+    "follower_shiny": "HINT_IF_FOLLOWER_SHINY", "time": "HINT_IF_TIME", "weather": "HINT_IF_WEATHER",
+    "journal_min": "HINT_IF_JOURNAL_MIN", "in_hoenn": "HINT_IF_IN_HOENN",
 }
+WEATHER_GROUPS = ("rain", "snow", "fog", "sand", "ash", "sun")  # enum HoennHintWeather
+TIMES = ("morning", "day", "evening", "night")
 
 
 def wrap(text):
@@ -80,8 +88,20 @@ def cond_c(cond):
         return "{%s, SPECIES_%s, 0}" % (kind, val)
     if key in ("flag", "not_flag", "defeated"):
         return "{%s, %s, 0}" % (kind, val)
-    if key == "level_cap":
+    if key in ("level_cap", "follower_any", "follower_shiny"):
         return "{%s, 0, 0}" % kind
+    if key == "follower_type":
+        return "{%s, TYPE_%s, 0}" % (kind, val)
+    if key == "time":
+        if val not in TIMES:
+            sys.exit(f"npc_hints.json: time {val!r} is not one of {TIMES}")
+        return "{%s, TIME_%s, 0}" % (kind, val.upper())
+    if key == "weather":
+        if val not in WEATHER_GROUPS:
+            sys.exit(f"npc_hints.json: weather {val!r} is not one of {WEATHER_GROUPS}")
+        return "{%s, HINT_WEATHER_%s, 0}" % (kind, val.upper())
+    if key == "in_hoenn":
+        return "{%s, 0, %d}" % (kind, 1 if val else 0)
     return "{%s, 0, %d}" % (kind, val)
 
 
@@ -164,6 +184,11 @@ def main():
         text = text_label("Line" + "".join(p.title() for p in lid.split("_")), l["text"]) if "text" in l else "NULL"
         rumor = rumor_ids.index(l["rumor"]) if "rumor" in l else 0
         line_rows.append("    { %s, %s, %s, %d }, // %s" % (conds_c(l.get("if")), text, kind, rumor, lid))
+    # 2.3 P8: the reaction pool ("react" NPCs)
+    react_rows = []
+    for rid, r in cfg.get("reactions", {}).items():
+        t = text_label("React" + "".join(p.title() for p in rid.split("_")), r["text"])
+        react_rows.append("    { %s, %s }, // %s" % (conds_c(r.get("if")), t, rid))
     # Forecasts
     fc_rows = []
     for k, f in enumerate(cfg["forecasts"]):
@@ -185,8 +210,9 @@ def main():
                 fh.write("\n")
             changed += 1
         ids = [line_ids.index(x) for x in npc["lines"]]
-        npc_rows.append("    { (const u8[]){%s}, %d, %s }, // %s" % (", ".join(map(str, ids)), len(ids),
-                                                                   "TRUE" if npc.get("always") else "FALSE", npc["map"]))
+        npc_rows.append("    { (const u8[]){%s}, %d, %s, %s }, // %s" % (", ".join(map(str, ids)) or "0", len(ids),
+                                                                   "TRUE" if npc.get("always") else "FALSE",
+                                                                   "TRUE" if npc.get("react") else "FALSE", npc["map"]))
         inc += ["@ %s" % npc["map"],
                 "%s::" % wrapper]
         if npc.get("first"):  # 2.1-05: a script that may take over the talk (ends) or return
@@ -251,12 +277,15 @@ def main():
             "static const struct HoennHintRumor sHintRumors[] = {"] + rumor_rows + ["};", "",
             "static const struct HoennHintLine sHintLines[] = {"] + line_rows + ["};", "",
             "static const struct HoennHintNpc sHintNpcs[] = {"] + npc_rows + ["};", "",
+            "static const struct HoennHintReaction sHintReactions[] = {"] + (react_rows or ["    { NULL, 0, NULL },"]) + ["};", "",
             "static const struct HoennForecast sForecasts[] = {"] + fc_rows + ["};"]
 
     open(P("src/data/hoenn_hints.h"), "w").write("\n".join(hdr) + "\n")
     open(P("data/scripts/hoenn_hints.inc"), "w").write("\n".join(inc) + "\n")
-    print("%d NPCs, %d lines, %d rumors, %d forecasts; %d map.json objects swapped"
-          % (len(cfg["npcs"]), len(line_ids), len(rumor_ids), len(cfg["forecasts"]), changed))
+    if len(line_ids) > 255:
+        sys.exit("npc_hints.json: %d lines; NPC line indices are u8 (255 at most)" % len(line_ids))
+    print("%d NPCs, %d lines, %d rumors, %d reactions, %d forecasts; %d map.json objects swapped"
+          % (len(cfg["npcs"]), len(line_ids), len(rumor_ids), len(react_rows), len(cfg["forecasts"]), changed))
 
 
 if __name__ == "__main__":

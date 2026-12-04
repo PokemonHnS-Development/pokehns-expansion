@@ -331,20 +331,185 @@ HoennSeek_Text_JournalDailySwarmFoundText::
 HoennSeek_Text_JournalDailySwarmWhen::
 	.string "Today: {STR_VAR_1} on {STR_VAR_2}.$"
 
-HoennSeek_Text_JournalLeaderWeekendsHint::
-	.string "Leaders off duty?$"
+HoennSeek_Text_JournalLeaderFalknerHint::
+	.string "Where's FALKNER?$"
 
-HoennSeek_Text_JournalLeaderWeekendsTitle::
-	.string "Leaders' weekends$"
+HoennSeek_Text_JournalLeaderFalknerTitle::
+	.string "FALKNER off duty$"
 
-HoennSeek_Text_JournalLeaderWeekendsRumor::
-	.string "Once you've beaten a GYM LEADER,\nthey spend SATURDAY and SUNDAY\laway from their GYM. The GYM GUIDE\lknows where they've gone.$"
+HoennSeek_Text_JournalLeaderFalknerRumor::
+	.string "Once you've beaten them, FALKNER\nspends SATURDAYS and SUNDAYS away\lfrom the GYM. The GYM GUIDE\lknows where.$"
 
-HoennSeek_Text_JournalLeaderWeekendsFoundText::
-	.string "GYM LEADERS on their days off.\nEvery one of them has a favorite\lplace to spend the weekend.$"
+HoennSeek_Text_JournalLeaderFalknerFoundText::
+	.string "FALKNER on weekends: on the beach\nat CHERRYGROVE CITY, watching the\lsea birds ride the wind.$"
 
-HoennSeek_Text_JournalLeaderWeekendsWhen::
+HoennSeek_Text_JournalLeaderFalknerWhen::
 	.string "SATURDAYS and SUNDAYS,\nonce beaten.$"
+
+HoennSeek_Text_JournalLeaderBugsyHint::
+	.string "Where's BUGSY?$"
+
+HoennSeek_Text_JournalLeaderBugsyTitle::
+	.string "BUGSY off duty$"
+
+HoennSeek_Text_JournalLeaderBugsyRumor::
+	.string "Once you've beaten them, BUGSY\nspends SATURDAYS and SUNDAYS away\lfrom the GYM. The GYM GUIDE\lknows where.$"
+
+HoennSeek_Text_JournalLeaderBugsyFoundText::
+	.string "BUGSY on weekends: in the NATIONAL\nPARK's long grass, filling\lanother notebook.$"
+
+HoennSeek_Text_JournalLeaderBugsyWhen::
+	.string "SATURDAYS and SUNDAYS,\nonce beaten.$"
+
+HoennSeek_Text_JournalLeaderWhitneyHint::
+	.string "Where's WHITNEY?$"
+
+HoennSeek_Text_JournalLeaderWhitneyTitle::
+	.string "WHITNEY off duty$"
+
+HoennSeek_Text_JournalLeaderWhitneyRumor::
+	.string "Once you've beaten them, WHITNEY\nspends SATURDAYS and SUNDAYS away\lfrom the GYM. The GYM GUIDE\lknows where.$"
+
+HoennSeek_Text_JournalLeaderWhitneyFoundText::
+	.string "WHITNEY on weekends: at MOOMOO\nFARM on ROUTE 39, helping out with\lthe MILTANK.$"
+
+HoennSeek_Text_JournalLeaderWhitneyWhen::
+	.string "SATURDAYS and SUNDAYS,\nonce beaten.$"
+
+HoennSeek_Text_JournalLeaderMortyHint::
+	.string "Where's MORTY?$"
+
+HoennSeek_Text_JournalLeaderMortyTitle::
+	.string "MORTY off duty$"
+
+HoennSeek_Text_JournalLeaderMortyRumor::
+	.string "Once you've beaten them, MORTY\nspends SATURDAYS and SUNDAYS away\lfrom the GYM. The GYM GUIDE\lknows where.$"
+
+HoennSeek_Text_JournalLeaderMortyFoundText::
+	.string "MORTY on weekends: at ECRUTEAK's\nDANCE THEATER, watching the KIMONO\lGIRLS. Studying, he says.$"
+
+HoennSeek_Text_JournalLeaderMortyWhen::
+	.string "SATURDAYS and SUNDAYS,\nonce beaten.$"
+
+HoennSeek_Text_JournalLeaderChuckHint::
+	.string "Where's CHUCK?$"
+
+HoennSeek_Text_JournalLeaderChuckTitle::
+	.string "CHUCK off duty$"
+
+HoennSeek_Text_JournalLeaderChuckRumor::
+	.string "Once you've beaten them, CHUCK\nspends SATURDAYS and SUNDAYS away\lfrom the GYM. Nobody at the GYM\lsays where.$"
+
+HoennSeek_Text_JournalLeaderChuckFoundText::
+	.string "CHUCK on weekends: inside MT.\nMORTAR, training by the pools past\lthe middle entrance.$"
+
+HoennSeek_Text_JournalLeaderChuckWhen::
+	.string "SATURDAYS and SUNDAYS,\nonce beaten.$"
+
+HoennSeek_Text_JournalLeaderJasmineHint::
+	.string "Where's JASMINE?$"
+
+HoennSeek_Text_JournalLeaderJasmineTitle::
+	.string "JASMINE off duty$"
+
+HoennSeek_Text_JournalLeaderJasmineRumor::
+	.string "Once you've beaten them, JASMINE\nspends SATURDAYS and SUNDAYS away\lfrom the GYM. The GYM GUIDE\lknows where.$"
+
+HoennSeek_Text_JournalLeaderJasmineFoundText::
+	.string "JASMINE on weekends: on the quiet\nbeach on ROUTE 40, just west\lof OLIVINE.$"
+
+HoennSeek_Text_JournalLeaderJasmineWhen::
+	.string "SATURDAYS and SUNDAYS,\nonce beaten.$"
+
+HoennSeek_Text_JournalLeaderPryceHint::
+	.string "Where's PRYCE?$"
+
+HoennSeek_Text_JournalLeaderPryceTitle::
+	.string "PRYCE off duty$"
+
+HoennSeek_Text_JournalLeaderPryceRumor::
+	.string "Once you've beaten them, PRYCE\nspends SATURDAYS and SUNDAYS away\lfrom the GYM. The GYM GUIDE\lknows where.$"
+
+HoennSeek_Text_JournalLeaderPryceFoundText::
+	.string "PRYCE on weekends: by the pond on\nROUTE 44, where he's gone for\lfifty years.$"
+
+HoennSeek_Text_JournalLeaderPryceWhen::
+	.string "SATURDAYS and SUNDAYS,\nonce beaten.$"
+
+HoennSeek_Text_JournalLeaderClairHint::
+	.string "Where's CLAIR?$"
+
+HoennSeek_Text_JournalLeaderClairTitle::
+	.string "CLAIR off duty$"
+
+HoennSeek_Text_JournalLeaderClairRumor::
+	.string "Once you've beaten them, CLAIR\nspends SATURDAYS and SUNDAYS away\lfrom the GYM. The GYM GUIDE\lknows where.$"
+
+HoennSeek_Text_JournalLeaderClairFoundText::
+	.string "CLAIR on weekends: on the east\nshore of the LAKE OF RAGE, hunting\lfor dragons.$"
+
+HoennSeek_Text_JournalLeaderClairWhen::
+	.string "SATURDAYS and SUNDAYS,\nonce beaten.$"
+
+HoennSeek_Text_JournalFestivalMarketHint::
+	.string "A weekend market?$"
+
+HoennSeek_Text_JournalFestivalMarketTitle::
+	.string "GOLDENROD's market$"
+
+HoennSeek_Text_JournalFestivalMarketRumor::
+	.string "On SATURDAYS and SUNDAYS a\ntravelling merchant sets up a\lstall outside GOLDENROD's DEPT.\lSTORE, from morning until 6 PM.$"
+
+HoennSeek_Text_JournalFestivalMarketFoundText::
+	.string "A merchant who sells what no shop\nin JOHTO does: lenses, bells, and\ltreats from far away.$"
+
+HoennSeek_Text_JournalFestivalMarketWhen::
+	.string "Outside the DEPT. STORE until\n6 PM.$"
+
+HoennSeek_Text_JournalFestivalDanceHint::
+	.string "A Friday dance?$"
+
+HoennSeek_Text_JournalFestivalDanceTitle::
+	.string "ECRUTEAK's dance$"
+
+HoennSeek_Text_JournalFestivalDanceRumor::
+	.string "On FRIDAY evenings the KIMONO\nGIRLS dance outside ECRUTEAK's\ltheater, from 6 PM until dawn.$"
+
+HoennSeek_Text_JournalFestivalDanceFoundText::
+	.string "The KIMONO GIRLS dancing in the\nstreet. Every POKéMON that watches\lgrows a little closer to\lits trainer.$"
+
+HoennSeek_Text_JournalFestivalDanceWhen::
+	.string "Outside the theater from 6 PM.$"
+
+HoennSeek_Text_JournalWhitneyWeekendsHint::
+	.string "WHITNEY on air?$"
+
+HoennSeek_Text_JournalWhitneyWeekendsTitle::
+	.string "WHITNEY on air$"
+
+HoennSeek_Text_JournalWhitneyWeekendsRumor::
+	.string "WHITNEY spends her weekends with\nthe MILTANK at MOOMOO FARM. BUENA\lwants her on the radio, but she's\lscared she'll cry live.$"
+
+HoennSeek_Text_JournalWhitneyWeekendsFoundText::
+	.string "WHITNEY on the radio: a practice\nrun in the barn, tears on air,\lfans who loved it, and a\lMILTANK DOLL.$"
+
+HoennSeek_Text_JournalWhitneyWeekendsWhen::
+	.string "All day.$"
+
+HoennSeek_Text_JournalMortyWeekendsHint::
+	.string "MORTY's new dance?$"
+
+HoennSeek_Text_JournalMortyWeekendsTitle::
+	.string "MORTY's dance$"
+
+HoennSeek_Text_JournalMortyWeekendsRumor::
+	.string "MORTY spends his weekends watching\nthe KIMONO GIRLS. They say he's\llearning a dance about the\lBURNED TOWER.$"
+
+HoennSeek_Text_JournalMortyWeekendsFoundText::
+	.string "MORTY's story danced: an evening\nat the BURNED TOWER, lessons with\lthe dance teacher, and a\lGENGAR DOLL.$"
+
+HoennSeek_Text_JournalMortyWeekendsWhen::
+	.string "All day.$"
 
 HoennSeek_Text_JournalBulbasaurGardenHint::
 	.string "A secret garden?$"
@@ -631,6 +796,21 @@ HoennSeek_Text_JournalBlueWeekendsFoundText::
 HoennSeek_Text_JournalBlueWeekendsWhen::
 	.string "All day.$"
 
+HoennSeek_Text_JournalSabrinaWeekendsHint::
+	.string "SABRINA's letter?$"
+
+HoennSeek_Text_JournalSabrinaWeekendsTitle::
+	.string "SABRINA's letter$"
+
+HoennSeek_Text_JournalSabrinaWeekendsRumor::
+	.string "SABRINA sits in LAVENDER's SOUL\nHOUSE every weekend. They say\lshe's looking for something she\llost as a girl, and won't let\lherself foresee it.$"
+
+HoennSeek_Text_JournalSabrinaWeekendsFoundText::
+	.string "SABRINA's first ABRA, found: an\nold ledger at the RADIO TOWER, a\lletter sent from SAFFRON's\lstation, a reply, and an\lABRA DOLL.$"
+
+HoennSeek_Text_JournalSabrinaWeekendsWhen::
+	.string "All day.$"
+
 HoennSeek_Text_JournalDanShowHint::
 	.string "History on air?$"
 
@@ -642,6 +822,126 @@ HoennSeek_Text_JournalDanShowRumor::
 
 HoennSeek_Text_JournalDanShowFoundText::
 	.string "DAN, at the PEWTER MUSEUM. One\nstory a week, told a piece at a\ltime, and he never rushes\lthe ending.$"
+
+HoennSeek_Text_JournalLeaderBrockHint::
+	.string "Where's BROCK?$"
+
+HoennSeek_Text_JournalLeaderBrockTitle::
+	.string "BROCK off duty$"
+
+HoennSeek_Text_JournalLeaderBrockRumor::
+	.string "Once you've beaten them, BROCK\nspends SATURDAYS and SUNDAYS away\lfrom the GYM. The GYM GUIDE\lknows where.$"
+
+HoennSeek_Text_JournalLeaderBrockFoundText::
+	.string "BROCK on weekends: at the PEWTER\nMUSEUM, staring at the fossils.$"
+
+HoennSeek_Text_JournalLeaderBrockWhen::
+	.string "SATURDAYS and SUNDAYS,\nonce beaten.$"
+
+HoennSeek_Text_JournalLeaderMistyHint::
+	.string "Where's MISTY?$"
+
+HoennSeek_Text_JournalLeaderMistyTitle::
+	.string "MISTY off duty$"
+
+HoennSeek_Text_JournalLeaderMistyRumor::
+	.string "Once you've beaten them, MISTY\nspends SATURDAYS and SUNDAYS away\lfrom the GYM. The GYM GUIDE\lknows where.$"
+
+HoennSeek_Text_JournalLeaderMistyFoundText::
+	.string "MISTY on weekends: on the ROUTE 20\nbeach, after swimming out toward\lthe SEAFOAM ISLANDS.$"
+
+HoennSeek_Text_JournalLeaderMistyWhen::
+	.string "SATURDAYS and SUNDAYS,\nonce beaten.$"
+
+HoennSeek_Text_JournalLeaderSurgeHint::
+	.string "Where's LT. SURGE?$"
+
+HoennSeek_Text_JournalLeaderSurgeTitle::
+	.string "LT. SURGE off duty$"
+
+HoennSeek_Text_JournalLeaderSurgeRumor::
+	.string "Once you've beaten them, LT. SURGE\nspends SATURDAYS and SUNDAYS away\lfrom the GYM. The GYM GUIDE\lknows where.$"
+
+HoennSeek_Text_JournalLeaderSurgeFoundText::
+	.string "LT. SURGE on weekends: on the\nVERMILION docks, watching the\lships come in.$"
+
+HoennSeek_Text_JournalLeaderSurgeWhen::
+	.string "SATURDAYS and SUNDAYS,\nonce beaten.$"
+
+HoennSeek_Text_JournalLeaderErikaHint::
+	.string "Where's ERIKA?$"
+
+HoennSeek_Text_JournalLeaderErikaTitle::
+	.string "ERIKA off duty$"
+
+HoennSeek_Text_JournalLeaderErikaRumor::
+	.string "Once you've beaten them, ERIKA\nspends SATURDAYS and SUNDAYS away\lfrom the GYM. Nobody at the GYM\lsays where.$"
+
+HoennSeek_Text_JournalLeaderErikaFoundText::
+	.string "ERIKA on weekends: in PALLET TOWN,\namong the flowers.$"
+
+HoennSeek_Text_JournalLeaderErikaWhen::
+	.string "SATURDAYS and SUNDAYS,\nonce beaten.$"
+
+HoennSeek_Text_JournalLeaderJanineHint::
+	.string "Where's JANINE?$"
+
+HoennSeek_Text_JournalLeaderJanineTitle::
+	.string "JANINE off duty$"
+
+HoennSeek_Text_JournalLeaderJanineRumor::
+	.string "Once you've beaten them, JANINE\nspends SATURDAYS and SUNDAYS away\lfrom the GYM. The GYM GUIDE\lknows where.$"
+
+HoennSeek_Text_JournalLeaderJanineFoundText::
+	.string "JANINE on weekends: training on\nROUTE 15, east of FUCHSIA CITY.$"
+
+HoennSeek_Text_JournalLeaderJanineWhen::
+	.string "SATURDAYS and SUNDAYS,\nonce beaten.$"
+
+HoennSeek_Text_JournalLeaderSabrinaHint::
+	.string "Where's SABRINA?$"
+
+HoennSeek_Text_JournalLeaderSabrinaTitle::
+	.string "SABRINA off duty$"
+
+HoennSeek_Text_JournalLeaderSabrinaRumor::
+	.string "Once you've beaten them, SABRINA\nspends SATURDAYS and SUNDAYS away\lfrom the GYM. The GYM GUIDE\lknows where.$"
+
+HoennSeek_Text_JournalLeaderSabrinaFoundText::
+	.string "SABRINA on weekends: at the SOUL\nHOUSE in LAVENDER TOWN.$"
+
+HoennSeek_Text_JournalLeaderSabrinaWhen::
+	.string "SATURDAYS and SUNDAYS,\nonce beaten.$"
+
+HoennSeek_Text_JournalLeaderBlaineHint::
+	.string "Where's BLAINE?$"
+
+HoennSeek_Text_JournalLeaderBlaineTitle::
+	.string "BLAINE off duty$"
+
+HoennSeek_Text_JournalLeaderBlaineRumor::
+	.string "Once you've beaten them, BLAINE\nspends SATURDAYS and SUNDAYS away\lfrom the GYM. The GYM GUIDE\lknows where.$"
+
+HoennSeek_Text_JournalLeaderBlaineFoundText::
+	.string "BLAINE on weekends: at home on\nCINNABAR ISLAND, in the\lPOKéMON CENTER.$"
+
+HoennSeek_Text_JournalLeaderBlaineWhen::
+	.string "SATURDAYS and SUNDAYS,\nonce beaten.$"
+
+HoennSeek_Text_JournalLeaderBlueHint::
+	.string "Where's BLUE?$"
+
+HoennSeek_Text_JournalLeaderBlueTitle::
+	.string "BLUE off duty$"
+
+HoennSeek_Text_JournalLeaderBlueRumor::
+	.string "Once you've beaten them, BLUE\nspends SATURDAYS and SUNDAYS away\lfrom the GYM. The GYM GUIDE\lknows where.$"
+
+HoennSeek_Text_JournalLeaderBlueFoundText::
+	.string "BLUE on weekends: on ROUTE 22, on\nthe way to the LEAGUE.$"
+
+HoennSeek_Text_JournalLeaderBlueWhen::
+	.string "SATURDAYS and SUNDAYS,\nonce beaten.$"
 
 HoennSeek_Text_JournalMudkipPondHint::
 	.string "A pond at dawn?$"
@@ -1006,6 +1306,36 @@ HoennSeek_Text_JournalRyanRunsRumor::
 HoennSeek_Text_JournalRyanRunsFoundText::
 	.string "RYAN only speaks Mandarin. He\nalways asks if he can say one\lthing, then says a lot more:\llocking in, coffee, PIZZA, bikes,\ljokes, divorce, showers...$"
 
+HoennSeek_Text_JournalFestivalLanternsHint::
+	.string "Lanterns at night?$"
+
+HoennSeek_Text_JournalFestivalLanternsTitle::
+	.string "PYRE's lanterns$"
+
+HoennSeek_Text_JournalFestivalLanternsRumor::
+	.string "On MONDAY nights, people climb to\nthe top of MT. PYRE and light\llanterns for the POKéMON\lresting there.$"
+
+HoennSeek_Text_JournalFestivalLanternsFoundText::
+	.string "Lanterns all over MT. PYRE's\nsummit. The keeper hands every\lclimber a little gift.$"
+
+HoennSeek_Text_JournalFestivalLanternsWhen::
+	.string "MT. PYRE's summit, 7 PM\nuntil dawn.$"
+
+HoennSeek_Text_JournalFestivalFishHint::
+	.string "Fish at dawn?$"
+
+HoennSeek_Text_JournalFestivalFishTitle::
+	.string "SLATEPORT's fish$"
+
+HoennSeek_Text_JournalFestivalFishRumor::
+	.string "SLATEPORT holds a fish market on\nthe seafront by the harbor,\lTUESDAY, THURSDAY and SATURDAY\lmornings until 10.$"
+
+HoennSeek_Text_JournalFestivalFishFoundText::
+	.string "A fish market fresh off the boats,\nwith things for water POKéMON you\lcan't buy in the MART.$"
+
+HoennSeek_Text_JournalFestivalFishWhen::
+	.string "By the harbor, 6 to 10 AM.$"
+
 HoennSeek_Text_JournalFriendBridgetteHint::
 	.string "Still waiting?$"
 
@@ -1050,4 +1380,139 @@ HoennSeek_Text_JournalFriendBrockFoundText::
 
 HoennSeek_Text_JournalFriendBrockWhen::
 	.string "Once a day, on ROUTE 115's beach.$"
+
+HoennSeek_Text_JournalLeaderRoxanneHint::
+	.string "Where's ROXANNE?$"
+
+HoennSeek_Text_JournalLeaderRoxanneTitle::
+	.string "ROXANNE off duty$"
+
+HoennSeek_Text_JournalLeaderRoxanneRumor::
+	.string "Once you've beaten them, ROXANNE\nspends SATURDAYS and SUNDAYS away\lfrom the GYM. The GYM GUIDE\lknows where.$"
+
+HoennSeek_Text_JournalLeaderRoxanneFoundText::
+	.string "ROXANNE on weekends: on ROUTE 114,\ntalking fossils with the\lFOSSIL MANIAC.$"
+
+HoennSeek_Text_JournalLeaderRoxanneWhen::
+	.string "SATURDAYS and SUNDAYS,\nonce beaten.$"
+
+HoennSeek_Text_JournalLeaderBrawlyHint::
+	.string "Where's BRAWLY?$"
+
+HoennSeek_Text_JournalLeaderBrawlyTitle::
+	.string "BRAWLY off duty$"
+
+HoennSeek_Text_JournalLeaderBrawlyRumor::
+	.string "Once you've beaten them, BRAWLY\nspends SATURDAYS and SUNDAYS away\lfrom the GYM. The GYM GUIDE\lknows where.$"
+
+HoennSeek_Text_JournalLeaderBrawlyFoundText::
+	.string "BRAWLY on weekends: riding the\nwaves on ROUTE 109, by\lSLATEPORT's beach.$"
+
+HoennSeek_Text_JournalLeaderBrawlyWhen::
+	.string "SATURDAYS and SUNDAYS,\nonce beaten.$"
+
+HoennSeek_Text_JournalLeaderWattsonHint::
+	.string "Where's WATTSON?$"
+
+HoennSeek_Text_JournalLeaderWattsonTitle::
+	.string "WATTSON off duty$"
+
+HoennSeek_Text_JournalLeaderWattsonRumor::
+	.string "Once you've beaten them, WATTSON\nspends SATURDAYS and SUNDAYS away\lfrom the GYM. The GYM GUIDE\lknows where.$"
+
+HoennSeek_Text_JournalLeaderWattsonFoundText::
+	.string "WATTSON on weekends: on ROUTE 110\nby the CYCLING ROAD, watching\lthe bikes.$"
+
+HoennSeek_Text_JournalLeaderWattsonWhen::
+	.string "SATURDAYS and SUNDAYS,\nonce beaten.$"
+
+HoennSeek_Text_JournalLeaderFlanneryHint::
+	.string "Where's FLANNERY?$"
+
+HoennSeek_Text_JournalLeaderFlanneryTitle::
+	.string "FLANNERY off duty$"
+
+HoennSeek_Text_JournalLeaderFlanneryRumor::
+	.string "Once you've beaten them, FLANNERY\nspends SATURDAYS and SUNDAYS away\lfrom the GYM. The GYM GUIDE\lknows where.$"
+
+HoennSeek_Text_JournalLeaderFlanneryFoundText::
+	.string "FLANNERY on weekends: up on MT.\nCHIMNEY, where her\lgrandfather trained.$"
+
+HoennSeek_Text_JournalLeaderFlanneryWhen::
+	.string "SATURDAYS and SUNDAYS,\nonce beaten.$"
+
+HoennSeek_Text_JournalLeaderNormanHint::
+	.string "Where's NORMAN?$"
+
+HoennSeek_Text_JournalLeaderNormanTitle::
+	.string "NORMAN off duty$"
+
+HoennSeek_Text_JournalLeaderNormanRumor::
+	.string "Once you've beaten them, NORMAN\nspends SATURDAYS and SUNDAYS away\lfrom the GYM. The GYM GUIDE\lknows where.$"
+
+HoennSeek_Text_JournalLeaderNormanFoundText::
+	.string "NORMAN on weekends: fishing on\nROUTE 104. It clears his head,\lhe says.$"
+
+HoennSeek_Text_JournalLeaderNormanWhen::
+	.string "SATURDAYS and SUNDAYS,\nonce beaten.$"
+
+HoennSeek_Text_JournalLeaderWinonaHint::
+	.string "Where's WINONA?$"
+
+HoennSeek_Text_JournalLeaderWinonaTitle::
+	.string "WINONA off duty$"
+
+HoennSeek_Text_JournalLeaderWinonaRumor::
+	.string "Once you've beaten them, WINONA\nspends SATURDAYS and SUNDAYS away\lfrom the GYM. The GYM GUIDE\lknows where.$"
+
+HoennSeek_Text_JournalLeaderWinonaFoundText::
+	.string "WINONA on weekends: on ROUTE 120,\nwatching the birds in the wind.$"
+
+HoennSeek_Text_JournalLeaderWinonaWhen::
+	.string "SATURDAYS and SUNDAYS,\nonce beaten.$"
+
+HoennSeek_Text_JournalLeaderTateLizaHint::
+	.string "Where's TATE&LIZA?$"
+
+HoennSeek_Text_JournalLeaderTateLizaTitle::
+	.string "TATE&LIZA off duty$"
+
+HoennSeek_Text_JournalLeaderTateLizaRumor::
+	.string "Once you've beaten them, TATE and\nLIZA spend SATURDAYS and SUNDAYS\laway from the GYM. The GYM GUIDE\lknows where.$"
+
+HoennSeek_Text_JournalLeaderTateLizaFoundText::
+	.string "TATE and LIZA on weekends: at the\nMOSSDEEP SPACE CENTER, helping\lcount the launches.$"
+
+HoennSeek_Text_JournalLeaderTateLizaWhen::
+	.string "SATURDAYS and SUNDAYS,\nonce beaten.$"
+
+HoennSeek_Text_JournalLeaderJuanHint::
+	.string "Where's JUAN?$"
+
+HoennSeek_Text_JournalLeaderJuanTitle::
+	.string "JUAN off duty$"
+
+HoennSeek_Text_JournalLeaderJuanRumor::
+	.string "Once you've beaten them, JUAN\nspends SATURDAYS and SUNDAYS away\lfrom the GYM. The GYM GUIDE\lknows where.$"
+
+HoennSeek_Text_JournalLeaderJuanFoundText::
+	.string "JUAN on weekends: at LILYCOVE's\nCONTEST HALL. He never misses\la show.$"
+
+HoennSeek_Text_JournalLeaderJuanWhen::
+	.string "SATURDAYS and SUNDAYS,\nonce beaten.$"
+
+HoennSeek_Text_JournalJuanWeekendsHint::
+	.string "JUAN's last show?$"
+
+HoennSeek_Text_JournalJuanWeekendsTitle::
+	.string "JUAN's CONTEST$"
+
+HoennSeek_Text_JournalJuanWeekendsRumor::
+	.string "JUAN watches the CONTESTS in\nLILYCOVE every weekend. They say\lhe wants to enter one himself,\lonce, before he retires.$"
+
+HoennSeek_Text_JournalJuanWeekendsFoundText::
+	.string "JUAN's last CONTEST: the MUSEUM's\npaintings, a rehearsal over\lSOOTOPOLIS's water, WALLACE in the\lfront row, and a LUVDISC DOLL.$"
+
+HoennSeek_Text_JournalJuanWeekendsWhen::
+	.string "All day.$"
 

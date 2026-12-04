@@ -65,6 +65,8 @@ u16 HoennSpeciesDueCall(void);
 u16 HoennHiddenDueCall(void);
 u16 HoennLaneADueCall(void); // src/hoenn_lane_a.c (lane setup, Nov 27)
 u32 HoennObjectPaletteSpecies(u32 species); // src/hoenn_lane_a.c (part 27b)
+struct ObjectEvent;
+bool32 HoennPangeaPassesThrough(const struct ObjectEvent *obj); // src/hoenn_pangea_stream.c (2.2 fixes, Dec 4)
 bool32 HoennLaneAOnStep(void); // src/hoenn_lane_a.c (part 32: the Ampharos ride)
 bool32 HoennLaneAFollowerOverride(u32 *species, bool32 *shiny, bool32 *female); // src/hoenn_lane_a.c (part 32)
 u16 HoennLaneBDueCall(void); // src/hoenn_lane_b.c
@@ -118,6 +120,7 @@ struct ScriptContext;
 void HoennSeek_ChainPoolLine(struct ScriptContext *ctx); // callnative
 // 2.1-30: RYAN and THE LIBRARIAN (src/hoenn_ryan.c)
 void HoennUpdateRyan(void);
+void HoennUpdateFestivals(void); // 2.3 P6: festival days (src/hoenn_festivals.c)
 void HoennRyanMet(void); // special
 void HoennSeek_RyanLine(struct ScriptContext *ctx);      // callnative
 // 2.1-05: the SEEKER'S JOURNAL (src/hoenn_journal.c, lane A)

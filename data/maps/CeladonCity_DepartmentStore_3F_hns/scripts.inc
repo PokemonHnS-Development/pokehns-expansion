@@ -36,6 +36,9 @@ CeladonDept3_Pokemart:
 	.2byte ITEM_TM_DREAM_EATER
 	.2byte ITEM_TM_GIGA_IMPACT
 	.2byte ITEM_TM_ENDURE
+	.2byte ITEM_TM_IRON_HEAD @ Hoenn & Seek 2.3 P14
+	.2byte ITEM_TM_KNOCK_OFF @ Hoenn & Seek 2.3 P14
+	.2byte ITEM_TM_HEAT_WAVE @ Hoenn & Seek 2.3 P14
 	pokemartlistend
 
 CeladonDept3_EventScript_Directory::

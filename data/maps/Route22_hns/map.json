@@ -446,6 +446,20 @@
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
       "script": "Route22_EventScript_Sign"
+    },
+    {
+      "type": "secret_base",
+      "x": 45,
+      "y": 5,
+      "elevation": 0,
+      "secret_base_id": "SECRET_BASE_HOENN_ROUTE22_EAST"
+    },
+    {
+      "type": "secret_base",
+      "x": 26,
+      "y": 7,
+      "elevation": 0,
+      "secret_base_id": "SECRET_BASE_HOENN_ROUTE22_WEST"
     }
   ],
   "game_version": "hns",

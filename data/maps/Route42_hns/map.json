@@ -415,6 +415,20 @@
       "elevation": 0,
       "item": "ITEM_MAX_POTION",
       "flag": "FLAG_HIDDEN_ITEM_ROUTE42_MAX_POTION"
+    },
+    {
+      "type": "secret_base",
+      "x": 92,
+      "y": 9,
+      "elevation": 0,
+      "secret_base_id": "SECRET_BASE_HOENN_ROUTE42_EAST"
+    },
+    {
+      "type": "secret_base",
+      "x": 41,
+      "y": 14,
+      "elevation": 0,
+      "secret_base_id": "SECRET_BASE_HOENN_ROUTE42_WEST"
     }
   ],
   "game_version": "hns",

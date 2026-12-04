@@ -416,7 +416,7 @@ void HoennPangeaBehaviourUpdate(const struct HoennPangeaStreamMap *map)
     struct ObjectEventTemplate *templates = gSaveBlock1Ptr->objectEventTemplates;
     u32 slot, count = gMapHeader.events->objectEventCount;
 
-    if (ArePlayerFieldControlsLocked())
+    if (ArePlayerFieldControlsLocked() || HoennPangeaReactionBusy()) // 2.2 fixes: reactions no longer lock you
         return;
     sClaimCount = 0;
     FindObjects(map->firstSlot, count);

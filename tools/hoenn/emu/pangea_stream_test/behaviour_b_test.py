@@ -40,7 +40,7 @@ for m in re.finditer(r"\{OBJ_EVENT_GFX_MON_BASE \+ (SPECIES_\w+), (\d+), (\d+), 
     members.append(dict(species=sp[8:], x=int(x), y=int(y), range=int(rng), beh=beh, vig=int(vig),
                         partner=None if partner == "HOENN_PANGEA_NO_PARTNER" else int(partner)))
 vigs = []
-for m in re.finditer(r"\{(\d+), (\d+), (\d+), (\d+), (\d+), (\d+), \w+\}, // (\w+)",
+for m in re.finditer(r"\{(\d+), (\d+), (\d+), (\d+), (\d+), (\d+), \d+, \w+\}, // (\w+)",
                      H.split("sPangeaVignettes_Pangea_TestB[]")[1].split("};")[0]):
     vigs.append(dict(area=tuple(int(v) for v in m.groups()[:4]), first=int(m.group(5)), count=int(m.group(6)), key=m.group(7)))
 

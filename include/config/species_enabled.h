@@ -10,11 +10,19 @@
 #define P_GEN_2_POKEMON                  TRUE // Generation 2 Pokémon (GSC)
 #define P_GEN_3_POKEMON                  TRUE // Generation 3 Pokémon (RSE, FRLG)
 #define P_GEN_4_POKEMON                  TRUE // Generation 4 Pokémon (DPPt, HGSS)
-#define P_GEN_5_POKEMON                  TRUE // Generation 5 Pokémon (BW, B2W2)
-#define P_GEN_6_POKEMON                  TRUE // Generation 6 Pokémon (XY, ORAS)
-#define P_GEN_7_POKEMON                  TRUE // Generation 7 Pokémon (SM, USUM, LGPE)
-#define P_GEN_8_POKEMON                  TRUE // Generation 8 Pokémon (SwSh, BDSP, LA)
-#define P_GEN_9_POKEMON                  TRUE // Generation 9 Pokémon (SV)
+#define P_GEN_5_POKEMON                  FALSE // Generation 5 Pokémon (BW, B2W2)
+#define P_GEN_6_POKEMON                  FALSE // Generation 6 Pokémon (XY, ORAS)
+#define P_GEN_7_POKEMON                  FALSE // Generation 7 Pokémon (SM, USUM, LGPE)
+#define P_GEN_8_POKEMON                  FALSE // Generation 8 Pokémon (SwSh, BDSP, LA)
+#define P_GEN_9_POKEMON                  FALSE // Generation 9 Pokémon (SV)
+// Hoenn & Seek 2.3 P5 (Bryan, Dec 1: "if the Pokémon are used, don't delete them"):
+// Generations 5-9 are off, which frees about 7.8 MB of ROM. The families the game
+// uses stay on, below (search "Hoenn & Seek"): the four Tapus (the Alola islands),
+// Regieleki and Regidrago (Sinjoh Ruins), Noibat (LANCE's Noivern). Regional forms
+// and cross-generation evolutions (Sylveon, Kleavor, Ursaluna, Dudunsparce...) are
+// their own switches and stay on. The save doesn't change: the national dex order
+// (constants/pokedex.h) and the species numbers don't depend on these switches,
+// and with P_SEPARATE_REGIONAL_FORMS the dex flag arrays keep their size.
 
 // Setting this to TRUE will add the new evolutions to the Regional Dex.
 #define P_NEW_EVOS_IN_REGIONAL_DEX       TRUE
@@ -418,7 +426,7 @@
 #define P_FAMILY_PHANTUMP                P_GEN_6_POKEMON
 #define P_FAMILY_PUMPKABOO               P_GEN_6_POKEMON
 #define P_FAMILY_BERGMITE                P_GEN_6_POKEMON
-#define P_FAMILY_NOIBAT                  P_GEN_6_POKEMON
+#define P_FAMILY_NOIBAT                  TRUE // Hoenn & Seek 2.3 P5: used, kept
 #define P_FAMILY_XERNEAS                 P_GEN_6_POKEMON
 #define P_FAMILY_YVELTAL                 P_GEN_6_POKEMON
 #define P_FAMILY_ZYGARDE                 P_GEN_6_POKEMON
@@ -461,10 +469,10 @@
 #define P_FAMILY_DRAMPA                  P_GEN_7_POKEMON
 #define P_FAMILY_DHELMISE                P_GEN_7_POKEMON
 #define P_FAMILY_JANGMO_O                P_GEN_7_POKEMON
-#define P_FAMILY_TAPU_KOKO               P_GEN_7_POKEMON
-#define P_FAMILY_TAPU_LELE               P_GEN_7_POKEMON
-#define P_FAMILY_TAPU_BULU               P_GEN_7_POKEMON
-#define P_FAMILY_TAPU_FINI               P_GEN_7_POKEMON
+#define P_FAMILY_TAPU_KOKO               TRUE // Hoenn & Seek 2.3 P5: used, kept
+#define P_FAMILY_TAPU_LELE               TRUE // Hoenn & Seek 2.3 P5: used, kept
+#define P_FAMILY_TAPU_BULU               TRUE // Hoenn & Seek 2.3 P5: used, kept
+#define P_FAMILY_TAPU_FINI               TRUE // Hoenn & Seek 2.3 P5: used, kept
 #define P_FAMILY_COSMOG                  P_GEN_7_POKEMON
 #define P_FAMILY_NIHILEGO                P_GEN_7_POKEMON
 #define P_FAMILY_BUZZWOLE                P_GEN_7_POKEMON
@@ -524,8 +532,8 @@
 #define P_FAMILY_ETERNATUS               P_GEN_8_POKEMON
 #define P_FAMILY_KUBFU                   P_GEN_8_POKEMON
 #define P_FAMILY_ZARUDE                  P_GEN_8_POKEMON
-#define P_FAMILY_REGIELEKI               P_GEN_8_POKEMON
-#define P_FAMILY_REGIDRAGO               P_GEN_8_POKEMON
+#define P_FAMILY_REGIELEKI               TRUE // Hoenn & Seek 2.3 P5: used, kept
+#define P_FAMILY_REGIDRAGO               TRUE // Hoenn & Seek 2.3 P5: used, kept
 #define P_FAMILY_GLASTRIER               P_GEN_8_POKEMON
 #define P_FAMILY_SPECTRIER               P_GEN_8_POKEMON
 #define P_FAMILY_CALYREX                 P_GEN_8_POKEMON

@@ -366,6 +366,13 @@
       "elevation": 0,
       "item": "ITEM_TM_TORMENT",
       "flag": "FLAG_HIDDEN_ITEM_ROUTE8_TM_TORMENT"
+    },
+    {
+      "type": "secret_base",
+      "x": 59,
+      "y": 11,
+      "elevation": 0,
+      "secret_base_id": "SECRET_BASE_HOENN_ROUTE8"
     }
   ],
   "game_version": "hns",

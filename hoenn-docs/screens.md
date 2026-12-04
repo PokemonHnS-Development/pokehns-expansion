@@ -73,7 +73,7 @@ Measured in the emulator (2.2-03; each Pokémon's loaded range matched the table
 | WhirlIslands_B2F_hns | 10 | 6 | 1012 ⚠ | (32, 14), (32, 14) |
 | CliffEdgeCave_hns | 16 ⚠ | 10 ⚠ | 960 ⚠ | (17, 21), (25, 8) |
 | ContestHall_hns | 15 ⚠ | 14 ⚠ | 240 | (2, 0), (2, 0) |
-| MtChimney | 18 ⚠ | 6 | 296 | (21, 16), (21, 16) |
+| MtChimney | 18 ⚠ | 6 | 296 | (20, 16), (20, 16) |
 | Route116 | 18 ⚠ | 5 | 256 | (28, 8), (51, 9) |
 | SaffronCity_FightingDojoVIP_hns | 16 ⚠ | 14 ⚠ | 928 ⚠ | (31, 11), (29, 11) |
 | SecretBase_Tree3 | 14 ⚠ | 14 ⚠ | 224 | (1, 1), (1, 1) |
@@ -91,12 +91,12 @@ Measured in the emulator (2.2-03; each Pokémon's loaded range matched the table
 | SlateportCity | 16 ⚠ | 5 | 248 | (23, 28), (30, 42) |
 | SlowpokeWell_B1F_hns | 14 ⚠ | 12 ⚠ | 776 ⚠ | (13, 7), (13, 7) |
 | VioletCity_hns | 16 ⚠ | 10 ⚠ | 628 | (38, 39), (37, 32) |
-| EcruteakCity_hns | 13 | 10 ⚠ | 820 ⚠ | (26, 45), (16, 46) |
+| EcruteakCity_hns | 13 | 10 ⚠ | 820 ⚠ | (43, 38), (16, 46) |
 | FuchsiaCity_SafariZoneBeach_hns | 7 | 7 | 784 ⚠ | (14, 24), (14, 24) |
 | UnionCave_B1F_hns | 8 | 5 | 784 ⚠ | (13, 19), (13, 24) |
 | CeladonCity_GameCorner_hns | 11 | 11 ⚠ | 176 | (9, 2), (9, 2) |
 | GoldenrodCity_GameCorner_hns | 11 | 11 ⚠ | 176 | (8, 2), (8, 2) |
-| GoldenrodCity_hns | 13 | 11 ⚠ | 548 | (21, 30), (42, 19) |
+| GoldenrodCity_hns | 13 | 11 ⚠ | 748 ⚠ | (21, 30), (27, 37) |
 | LilycoveCity_ContestLobby_hoenn | 14 ⚠ | 11 ⚠ | 312 | (9, 1), (9, 1) |
 | Route117 | 15 ⚠ | 6 | 120 | (41, 7), (41, 7) |
 | TrainerHill_Courtyard_hns | 15 ⚠ | 8 | 580 | (21, 21), (25, 8) |
@@ -124,6 +124,7 @@ Measured in the emulator (2.2-03; each Pokémon's loaded range matched the table
 | NationalPark_Normal_hns | 12 | 9 | 620 | (32, 8), (16, 42) |
 | Route40_hns | 12 | 9 | 464 | (20, 16), (11, 23) |
 | BattleFrontier_OutsideWest_hns | 11 | 9 | 320 | (11, 11), (39, 20) |
+| BurnedTower_1F_hns | 11 | 9 | 424 | (10, 10), (10, 10) |
 | CeladonCity_hns | 11 | 9 | 504 | (16, 18), (33, 12) |
 | FuchsiaCity_SafariZoneEntrance_hns | 10 | 9 | 160 | (4, 4), (4, 4) |
 | SafariZoneGate_SafariZoneEntrance_hns | 10 | 9 | 160 | (8, 2), (8, 2) |
@@ -136,7 +137,6 @@ Measured in the emulator (2.2-03; each Pokémon's loaded range matched the table
 | UnionRoom_hns | 9 | 9 | 144 | (2, 2), (2, 2) |
 | Route39_hns | 13 | 8 | 408 | (21, 24), (22, 33) |
 | MauvilleCity | 12 | 8 | 544 | (13, 7), (13, 7) |
-| Route37_hns | 12 | 8 | 412 | (23, 20), (21, 20) |
 | CinnabarIsland_hns | 6 | 6 | 640 | (49, 16), (49, 16) |
 | AkalaIsle_hns | 8 | 8 | 608 | (15, 17), (15, 17) |
 | PalletTown_hns | 8 | 8 | 608 | (9, 12), (9, 12) |

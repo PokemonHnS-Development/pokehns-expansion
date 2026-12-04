@@ -815,6 +815,7 @@ gSpecials::
 
 	@ Hoenn & Seek 2.1, shared (2.1-02 on)
 	def_special HoennScaledAceForScript
+	def_special HoennToggleBaseEntranceAt @ 2.3 P2a (src/secret_base.c)
 	@ (end of 2.1's shared specials)
 
 	@ Hoenn & Seek 2.1, builder lane A: lane A's 2.1 specials go here
@@ -873,3 +874,8 @@ gSpecials::
 	def_special HoennPangeaIsNight @ 2.2-38
 	def_special HoennPangeaFlipTime @ 2.2-38
 	@ (end of 2.2 lane B's specials)
+
+	@ Hoenn & Seek 2.3 P6: festival days (hoenn_festivals.c)
+	def_special HoennFestivalOn
+	def_special HoennFestivalLanternGift
+	def_special HoennFestivalDanceFriendship

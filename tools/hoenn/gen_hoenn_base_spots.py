@@ -32,6 +32,10 @@ data/hoenn/base_entrances.json; run that generator first). "walkable" tiles get 
 (Ilex Forest's tree shadows are solid, so the player couldn't stand below the tree).
 HOENN_IS_JOHTO_KANTO_BASE(id) is true for these (Brendan's phone call uses it).
 
+Tree spots (2.3 P2c) are standalone 2x2 Hoenn trees: gen_hoenn_base_entrances.py writes
+their four blocks to data/hoenn/base_tree_blocks.json and this stamps them, x,y being the
+bottom-left block (the entrance) and all four solid.
+
 Moving a spot: change its x,y here and re-run. data/hoenn/base_spot_slots.json keeps the
 block each spot overwrote, so the old tile gets its wall (or floor) back and the old
 secret_base bg event goes (part 17r).
@@ -159,26 +163,41 @@ def entrance_metatiles():
 SLOTS = "data/hoenn/base_spot_slots.json"
 
 
-def place_spot(spot, base_id, const, layouts, metatile, slots):
+def place_spot(spot, base_id, const, layouts, metatile, slots, blocks=None, behind=None):
+    """Write a spot's entrance (and, for a 2x2 tree, its other three blocks: `blocks` lists
+    (x, y, metatile)) with collision 1, and the secret_base bg event at x, y."""
     mpath = f"data/maps/{spot['map']}/map.json"
     m = load(mpath)
     layout = next(l for l in layouts["layouts"] if l.get("id") == m["layout"])
     bin_path = P(layout["blockdata_filepath"])
     data = bytearray(open(bin_path, "rb").read())
-    # Moving a spot (part 17r): put back the block it overwrote at its old tile, then
-    # remember the block under the new tile, so the move can be undone again.
+    off = lambda x, y: (y * layout["width"] + x) * 2
+    stamp = blocks or [(spot["x"], spot["y"], metatile)]
+    walk = [tuple(c) for c in spot.get("walkable", [])]
+    # A base tree set into a tree line (2.3 P2c): the row above it loses the tip of the
+    # tree it replaced (base_tree_blocks.json's "behind": [[x, y, block], ...]; each
+    # block keeps its collision and elevation).
+    retile = [(x, y, int(mt, 16)) for x, y, mt in behind or []]
+    cells = [(x, y) for x, y, _ in stamp] + walk + [(x, y) for x, y, _ in retile]
+    # Moving a spot (part 17r): put back the blocks it overwrote at its old tiles, then
+    # remember the blocks under the new ones, so the move can be undone again. A record
+    # is {bin, x, y, cells: [[x, y, block], ...]} (2.3 P2c; older ones had one x, y, orig).
     rec = slots.get(spot["name"])
-    if rec and (rec["x"], rec["y"]) != (spot["x"], spot["y"]):
-        old_off = (rec["y"] * layout["width"] + rec["x"]) * 2
-        struct.pack_into("<H", data, old_off, rec["orig"])
+    old = (rec["cells"] if "cells" in rec else [[rec["x"], rec["y"], rec["orig"]]]) if rec else None
+    if rec and [tuple(c[:2]) for c in old] != cells:
+        for x, y, orig in old:
+            struct.pack_into("<H", data, off(x, y), orig)
         rec = None
-    off = (spot["y"] * layout["width"] + spot["x"]) * 2
     if rec is None:
         slots[spot["name"]] = {"bin": layout["blockdata_filepath"], "x": spot["x"], "y": spot["y"],
-                               "orig": struct.unpack_from("<H", data, off)[0]}
-    struct.pack_into("<H", data, off, metatile | (1 << 10))  # collision 1, elevation 0
-    for x, y in spot.get("walkable", []):
-        o = (y * layout["width"] + x) * 2
+                               "cells": [[x, y, struct.unpack_from("<H", data, off(x, y))[0]] for x, y in cells]}
+    for x, y, mt in stamp:
+        struct.pack_into("<H", data, off(x, y), mt | (1 << 10))  # collision 1, elevation 0
+    for x, y, mt in retile:
+        o = off(x, y)
+        struct.pack_into("<H", data, o, (struct.unpack_from("<H", data, o)[0] & ~0x3FF) | mt)
+    for x, y in walk:
+        o = off(x, y)
         struct.pack_into("<H", data, o, struct.unpack_from("<H", data, o)[0] & ~(3 << 10))
     open(bin_path, "wb").write(bytes(data))
 
@@ -217,7 +236,7 @@ def main():
         assert next(l for l in layouts["layouts"] if l.get("id") == lay_id)["primary_tileset"] == "gTileset_General", lay_id
         base_id = firsts[spot["group"]] // 10 * 10 + spot["variant"]
         new_group = spot["group"].startswith("HOENN_")
-        assert 0 < base_id < 256 and (new_group or 5 <= spot["variant"] <= 9), (spot["name"], base_id)
+        assert 0 < base_id < 256 and (new_group or spot["variant"] == 9), (spot["name"], base_id)  # 5-8 are Johto/Kanto
         const = f"SECRET_BASE_HOENN_{spot['name']}"
         spot_defs.append(f"#define {const} {base_id}  // {spot['group']}, variant {spot['variant']}: {spot['map']} ({spot['x']},{spot['y']})")
         site_ids.append(f"(id) == {const}")
@@ -225,15 +244,24 @@ def main():
 
     # Part 13a: Johto/Kanto spots on HnS maps, with the entrances drawn into their tilesets.
     mts = entrance_metatiles()
+    tree_data = load("data/hoenn/base_tree_blocks.json") if os.path.exists(P("data/hoenn/base_tree_blocks.json")) else {}
+    trees, behind = tree_data.get("spots", {}), tree_data.get("behind", {})
     jk_defs, jk_ids = [], []
     for spot in cfg.get("johto_kanto_spots", []):
         assert os.path.isdir(P(f"data/maps/{spot['map']}")) and spot["map"].endswith("_hns"), spot["map"]
         base_id = firsts[spot["group"]] // 10 * 10 + spot["variant"]
-        assert 0 < base_id < 256 and 5 <= spot["variant"] <= 8, (spot["name"], base_id)
+        assert 0 < base_id < 240 and 5 <= spot["variant"] <= 8, (spot["name"], base_id)
         const = f"SECRET_BASE_HOENN_{spot['name']}"
         jk_defs.append(f"#define {const} {base_id}  // {spot['group']}, variant {spot['variant']}: {spot['map']} ({spot['x']},{spot['y']})")
         jk_ids.append(f"(id) == {const}")
-        place_spot(spot, base_id, const, layouts, mts[spot["entrance"]], slots)
+        if spot["name"] in trees:  # 2.3 P2c: a standalone Hoenn tree, 2x2
+            tl, tr, bl, br = (int(v, 16) for v in trees[spot["name"]])
+            x, y = spot["x"], spot["y"]
+            place_spot(spot, base_id, const, layouts, bl, slots,
+                       [(x, y - 1, tl), (x + 1, y - 1, tr), (x, y, bl), (x + 1, y, br)],
+                       behind=behind.get(spot["name"]))
+        else:
+            place_spot(spot, base_id, const, layouts, mts[spot["entrance"]], slots)
     ids = [l.split()[2] for l in spot_defs + jk_defs]
     assert len(ids) == len(set(ids)), "two spots share a base ID"
 
@@ -264,7 +292,10 @@ def main():
         f.write("#define HOENN_IS_SITE_BASE(id) (" + " \\\n                             || ".join(site_ids) + ")\n\n")
         f.write("// Johto/Kanto spots (part 13a).\n" + "\n".join(jk_defs) + "\n\n")
         f.write("// TRUE for a base in Johto or Kanto.\n")
-        f.write("#define HOENN_IS_JOHTO_KANTO_BASE(id) (" + (" \\\n                                    || ".join(jk_ids) or "FALSE") + ")\n\n#endif\n")
+        # 2.3 P2b: with ~60 spots an OR chain is long, and every Johto/Kanto spot (and only
+        # those) is variant 5-8 of an Emerald group (Emerald uses 1-4, the sites 9, the
+        # chamber bases groups 24-25), so the test is a range.
+        f.write("#define HOENN_IS_JOHTO_KANTO_BASE(id) ((id) < 240 && (id) % 10 >= 5 && (id) % 10 <= 8)\n\n#endif\n")
     print(f"{len(entrances)} chamber bases, {len(spot_defs)} site spots, {len(jk_defs)} Johto/Kanto spots")
 
 

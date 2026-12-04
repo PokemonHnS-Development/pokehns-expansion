@@ -20,7 +20,7 @@ MelemeleIsle_IslandHome_hoenn_Text_Npc0:
 	.string "Alola! Come in, come in. Visitors\nare always welcome here.\pOut on the islands, nobody locks\ntheir door. The POKéMON would just\llet themselves in anyway!$"
 
 MelemeleIsle_IslandHome_hoenn_Text_Npc1:
-	.string "Every morning our PIKIPEK wakes\nthe whole house, right at sunrise.\pNo need for an alarm clock\non MELEMELE!$"
+	.string "Every morning our SPEAROW wakes\nthe whole house, right at sunrise.\pNo need for an alarm clock\non MELEMELE!$"
 
 MelemeleIsle_IslandHome_hoenn_Text_Npc2:
-	.string "ROCKRUFF and I are going to do the\nisland challenge together when\lI'm older!$"
+	.string "GROWLITHE and I are going to do\nthe island challenge together when\lI'm older!$"

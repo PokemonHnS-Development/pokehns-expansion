@@ -1,5 +1,6 @@
 Route30_MrPokemonsHouse_hns_MapScripts::
 	map_script MAP_SCRIPT_ON_FRAME_TABLE, MrPokemonHouse_OnFrame
+	map_script MAP_SCRIPT_ON_TRANSITION, HoennSeek_EventScript_MrPokemonNeighborArm @ Hoenn & Seek 2.3 P2a
 	.byte 0
 
 MrPokemonHouse_OnFrame::
@@ -13,10 +14,11 @@ MrPokemonHouse_EventScript_GiveEgg::
 	delay 55
 	waitmovement LOCALID_MRPOKEMON
 	turnobject LOCALID_MRPOKEMON, DIR_SOUTH
-	msgbox MrPokemonHouse_Text_Intro1, MSGBOX_DEFAULT
+	call HoennSeek_EventScript_MrPokemonIntro @ Hoenn & Seek 2.3 P2a (was msgbox MrPokemonHouse_Text_Intro1)
 	closemessage
 	applymovement OBJ_EVENT_ID_PLAYER, MrPokemonHouse_Movement_MeetMrPokemon
 	waitmovement 0
+	call HoennSeek_EventScript_MrPokemonNeighborHello @ Hoenn & Seek 2.3 P2a
 	msgbox MrPokemonHouse_Text_Intro2, MSGBOX_DEFAULT
 
 	giveitem ITEM_MYSTERY_EGG
@@ -36,14 +38,16 @@ MrPokemonHouse_EventScript_GiveEgg::
 	playfanfare MUS_OBTAIN_ITEM
 	message MrPokemonHouse_Text_GetDex
 	waitfanfare
+	call HoennSeek_EventScript_MrPokemonNeighborDex @ Hoenn & Seek 2.3 P2a
 
 	
-	msgbox MrPokemonHouse_Text_OakParting, MSGBOX_DEFAULT
+	call HoennSeek_EventScript_MrPokemonOakParting @ Hoenn & Seek 2.3 P2a (was msgbox MrPokemonHouse_Text_OakParting)
 	closemessage
 	applymovement LOCALID_ROUTE30_OAK, MrPokemonHouse_Movement_OakLeave
 	waitmovement 0
 	playse SE_EXIT
 	removeobject LOCALID_ROUTE30_OAK
+	call HoennSeek_EventScript_MrPokemonNeighborLeave @ Hoenn & Seek 2.3 P2a
 	setflag FLAG_DELIVERED_EGG
 	turnobject OBJ_EVENT_ID_PLAYER DIR_NORTH
 	fadedefaultbgm

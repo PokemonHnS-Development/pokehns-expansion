@@ -33,11 +33,15 @@
 //            follower watches, curious.
 //   GENERIC  anything else: curious or surprised, facing it.
 //
-// A reaction locks your controls for about a second (a task, like a short
-// scene): the follower's movements are its held movements, which the follower
-// system would otherwise replace on your next step. The member turns and hops
-// only if it's free (not dozing, underground, riding, or mid-step). Everything
-// else waits: 2.2-08's behaviour pass skips while your controls are locked.
+// A reaction is a task of about a second (SELF about three). It starts only
+// while you stand still, and since the 2.2 fixes (Dec 4) it doesn't lock your
+// controls, except SELF, a legend meeting its own kind, which plays as a short
+// scene. Walk on (or anything else takes your controls) and the reaction ends
+// on the spot: the follower's hop is its held movement, which would keep the
+// follower system from moving it, so it's cleared that same frame, before the
+// follower takes its step. The member turns and hops only if it's free (not
+// dozing, underground, riding, or mid-step). Everything else waits: 2.2-08's
+// behaviour pass skips while a reaction runs (HoennPangeaReactionBusy).
 //
 // While you SURF or DIVE your follower is in its ball (HnS hides it on water),
 // so the groups you can only meet from the water, and all of THE DEEP's, react
@@ -157,11 +161,29 @@ static EWRAM_DATA bool8 sBusy = FALSE;
 static EWRAM_DATA u8 sCrowd[MAX_CROWD] = {0}; // GROUP: the welcoming members' object ids
 static EWRAM_DATA u8 sCrowdCount = 0;
 
+static void Task_React(u8 taskId);
+
 void HoennPangeaReactionsReset(void)
 {
+    u8 taskId = FindTaskIdByFunc(Task_React);
+
+    // 2.2 fixes: reactions no longer lock you, so one can still be running when
+    // you leave the map; its object ids mean nothing on the next one.
+    if (taskId != TASK_NONE)
+    {
+        if (gTasks[taskId].data[10]) // tLocked (SELF)
+            UnlockPlayerFieldControls();
+        DestroyTask(taskId);
+    }
     memset(sReacted, 0, sizeof(sReacted));
     sBusy = FALSE;
     sCrowdCount = 0;
+}
+
+// 2.2 fixes: TRUE while a reaction plays (2.2-08's behaviour pass waits for it).
+bool32 HoennPangeaReactionBusy(void)
+{
+    return sBusy;
 }
 
 static u32 BaseSpecies(u32 species)
@@ -344,6 +366,7 @@ static void PickOwnReaction(struct Reaction *r, u32 follower, const struct Hoenn
 #define tFinale       data[7]
 #define tOnFoot       data[8] // the carrier is the follower (FALSE: it's in its ball, the emote is over you)
 #define tWait         data[9] // frames waited for a hop to land (a safety net)
+#define tLocked       data[10] // SELF: your controls are locked until it ends (2.2 fixes)
 
 static struct ObjectEvent *TaskCarrier(s16 *data)
 {
@@ -374,6 +397,20 @@ static void Task_React(u8 taskId)
         tState = 4;
     if (member != NULL && !member->active)
         member = NULL, tMemberId = OBJECT_EVENTS_COUNT;
+    // 2.2 fixes: you walked on (or a script, a menu or a battle took over):
+    // the moment's over. Free the follower now, mid-hop or not, so the follower
+    // system moves it with your step this same frame.
+    if (!tLocked && tState != 4
+     && (gPlayerAvatar.tileTransitionState != T_NOT_MOVING || ArePlayerFieldControlsLocked()))
+    {
+        if (carrier != NULL && tOnFoot)
+        {
+            ObjectEventClearHeldMovement(carrier);
+            gSprites[carrier->spriteId].y2 = 0; // a hop cut short
+        }
+        tOnFoot = FALSE; // case 4 leaves it alone now
+        tState = 4;
+    }
     switch (tState)
     {
     case 0: // the stare (the emotes are already up)
@@ -438,7 +475,8 @@ static void Task_React(u8 taskId)
         for (i = 0; i < sCrowdCount; i++)
             ObjectEventClearHeldMovementIfFinished(&gObjectEvents[sCrowd[i]]);
         sCrowdCount = 0;
-        UnlockPlayerFieldControls();
+        if (tLocked)
+            UnlockPlayerFieldControls();
         sBusy = FALSE;
         DestroyTask(taskId);
         break;
@@ -462,7 +500,8 @@ static void StartReaction(struct ObjectEvent *carrier, bool32 onFoot, struct Obj
     s16 *data;
     u32 i;
 
-    LockPlayerFieldControls();
+    if (r->kind == REACT_SELF) // 2.2 fixes: only SELF still locks you (a short scene)
+        LockPlayerFieldControls();
     sBusy = TRUE;
     // The emotes are field effects (what HnS's follower talk uses); several can
     // be up at once.
@@ -481,6 +520,7 @@ static void StartReaction(struct ObjectEvent *carrier, bool32 onFoot, struct Obj
     tState = 0;
     tKind = r->kind;
     tOnFoot = onFoot;
+    tLocked = (r->kind == REACT_SELF);
     tCarrierHops = onFoot ? r->carrierHops : 0; // you don't hop on the water
     tMemberHops = answers ? r->memberHops : 0;
     tCrowdHops = r->crowdHops;
@@ -501,6 +541,7 @@ static void StartReaction(struct ObjectEvent *carrier, bool32 onFoot, struct Obj
 #undef tFinale
 #undef tOnFoot
 #undef tWait
+#undef tLocked
 
 // ---- Watching for a vignette -------------------------------------------------
 

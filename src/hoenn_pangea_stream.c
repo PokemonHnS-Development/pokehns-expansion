@@ -49,6 +49,7 @@
 #include "event_object_movement.h"
 #include "hoenn.h"
 #include "hoenn_pangea.h"
+#include "field_player_avatar.h"
 #include "overworld.h"
 #include "rtc.h"
 #include "constants/event_objects.h"
@@ -259,6 +260,20 @@ s32 HoennPangeaShinyBiomeToday(void)
 }
 
 // The stream table of the map you're on, or NULL (2.2-09's talk script reads it).
+// 2.2 fixes (Dec 4): a hidden member doesn't block its tile. On a streamed map
+// the only invisible objects are members out of sight: a DIGLETT underground
+// (2.2-09's POP) or a rider whose carrier is gone. They used to stop you (and
+// other members) on an empty-looking tile. The collision check in
+// event_object_movement.c (GetObjectObjectCollidesWith) skips them; POP waits
+// for its tile to be clear before it surfaces. The player never counts.
+bool32 HoennPangeaPassesThrough(const struct ObjectEvent *obj)
+{
+    return obj->invisible
+        && sStreamMap != NULL
+        && obj != &gObjectEvents[gPlayerAvatar.objectEventId]
+        && sStreamMap->mapId == ((gSaveBlock1Ptr->location.mapGroup << 8) | gSaveBlock1Ptr->location.mapNum);
+}
+
 const struct HoennPangeaStreamMap *HoennPangeaCurrentStreamMap(void)
 {
     return FindStreamMap();

@@ -86,6 +86,15 @@ static void Pop(struct ObjectEvent *obj, const struct HoennPangeaMember *m, cons
         // Up it comes, on a nearby tile now and then.
         u32 dir = (Random() % 4) + 1;
         s32 dx = 0, dy = 0;
+
+        // 2.2 fixes (Dec 4): underground it doesn't block its tile
+        // (HoennPangeaPassesThrough), so you or another member may be standing
+        // on it. Stay down until the tile is clear.
+        if (GetObjectObjectCollidesWith(obj, obj->currentCoords.x, obj->currentCoords.y, FALSE) < OBJECT_EVENTS_COUNT)
+        {
+            *wait = 30;
+            return;
+        }
         if (Random() % 2 && HomeAllows(m, obj, dir))
         {
             switch (dir)

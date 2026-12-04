@@ -90,6 +90,103 @@
         {"if": [{"defeated": "TRAINER_RED_HNS"}], "text": "You beat RED. I've never beaten him. Not once. ...Okay, not lately."},
         {"if": [{"badges_min": 16}], "text": "Sixteen BADGES. Mine's one of them. Don't forget that."}
       ]
+    },
+    {
+      "key": "WHITNEY", "id": "HOENN_CHAIN_WHITNEY", "leader": "WHITNEY", "part": "2.3 P9a",
+      "stage_var": "VAR_HOENN_CHAIN_WHITNEY", "weekend_var": "VAR_HOENN_CHAIN_WHITNEY_WEEKEND",
+      "steps": ["spot", "FLAG_HOENN_CHAIN_WHITNEY_BARN", "FLAG_HOENN_CHAIN_WHITNEY_RADIO", "spot"],
+      "pool": [
+        {"text": "MOOMOO FARM gives me a bottle of milk every weekend. I give it to MILTANK. Is that weird? MILTANK doesn't think so."},
+        {"text": "BUENA says I can come back on the show anytime. Next time I'm bringing tissues. Just in case."},
+        {"text": "I still cry when I lose, you know. Then I get up and battle again. That's the part people forget!"},
+        {"text": ["The farm's MILTANK and my MILTANK are best friends now.", "They roll around together all day. It's SO cute."]},
+        {"if": [{"follower": "MILTANK"}], "text": "Your MILTANK! Look at those cheeks! Mine is going to be so jealous. Don't tell her I said that."},
+        {"if": [{"follower": "CLEFAIRY"}], "text": "A CLEFAIRY! My first POKéMON was a CLEFAIRY. She's still the cutest. Sorry, MILTANK."},
+        {"if": [{"follower": "TAUROS"}], "text": "A TAUROS? They're MILTANK's cousins, sort of. Loud cousins. Keep it away from the fence!"},
+        {"if": [{"follower": "SNUBBULL"}], "text": "Your SNUBBULL looks grumpy, but I bet it's a big softie. Mine pretends to bite. It never does."},
+        {"if": [{"party": "BLISSEY"}], "text": "You have a BLISSEY? They say it shares its eggs with sad people. I'd like one of those eggs on my bad days."},
+        {"if": [{"party": "SNORLAX"}], "text": "A SNORLAX! How much does it eat? MILTANK eats a lot, but I bet SNORLAX wins."},
+        {"if": [{"caught": "MILTANK"}], "text": "You caught a MILTANK too? Every MILTANK is my friend. That makes us farm friends!"},
+        {"if": [{"caught": "KANGASKHAN"}], "text": "A KANGASKHAN! The baby rides in the pouch. I wanted to do that when I was little. With my mom."},
+        {"if": [{"flag": "FLAG_HOENN_STAMP_GYM_5"}], "text": "You beat NORMAN in PETALBURG? He's NORMAL types too! Well, NORMAN isn't normal. He's very serious."},
+        {"if": [{"var": "VAR_HOENN_CHAIN_MISTY", "min": 4}], "text": "MISTY called me after her water show. She cried too! We're starting a club. You can join."},
+        {"if": [{"var": "VAR_HOENN_CHAIN_BROCK", "min": 4}], "text": "BROCK sent the farm a book about MILTANK. A whole book! With footnotes!"},
+        {"if": [{"defeated": "TRAINER_RED_HNS"}], "text": "You beat RED? I bet he never cried once. That's okay. Everybody's different!"},
+        {"if": [{"badges_min": 16}], "text": "Sixteen BADGES? I'd have cried at every single one. Happy crying, I mean."},
+        {"if": [{"flag": "FLAG_HOENN_STAMP_WALLACE"}], "text": "You beat the HOENN CHAMPION? BUENA wants you on the show now. You'll do fine. Just don't cry. Or do!"}
+      ]
+    },
+    {
+      "key": "MORTY", "id": "HOENN_CHAIN_MORTY", "leader": "MORTY", "part": "2.3 P9b",
+      "stage_var": "VAR_HOENN_CHAIN_MORTY", "weekend_var": "VAR_HOENN_CHAIN_MORTY_WEEKEND",
+      "steps": ["spot", "FLAG_HOENN_CHAIN_MORTY_TOWER", "FLAG_HOENN_CHAIN_MORTY_DANCE", "spot"],
+      "pool": [
+        {"text": "The KIMONO GIRLS dance the ghost story every weekend now. The ending still makes the old man in the front row cry."},
+        {"text": "I go to the BURNED TOWER on quiet evenings. It's warm by the edge now. I like to think that means something."},
+        {"text": "Seeing the future isn't like reading a book. It's like hearing a song from the next room."},
+        {"text": ["My GENGAR hides in my shadow when I sleep.", "I think it's guarding me. Or it likes the dark. Probably both."]},
+        {"if": [{"follower": "GENGAR"}], "text": "Your GENGAR is grinning at my shadow. ...Mine is grinning back. They're planning something."},
+        {"if": [{"follower": "HAUNTER"}], "text": "A HAUNTER. It wants to be traded, you know. It told me. Don't worry, I won't tell anyone."},
+        {"if": [{"follower": "MISDREAVUS"}], "text": "Your MISDREAVUS is singing. Very softly. It's the ghost story's tune. How does it know it?"},
+        {"if": [{"follower": "MISMAGIUS"}], "text": "A MISMAGIUS. It's casting something on me. I think it's a good-luck charm. I hope it's a good-luck charm."},
+        {"if": [{"follower": "DUSKNOIR"}], "text": "Your DUSKNOIR has a REAPER CLOTH's chill around it. Did the ghost story's gift help it grow?"},
+        {"if": [{"party": "SABLEYE"}], "text": "You have a SABLEYE? From HOENN? Its eyes are gems. Ghosts there must eat very well."},
+        {"if": [{"party": "BANETTE"}], "text": "A BANETTE. A doll someone threw away. It found you instead. That's a good ending too."},
+        {"if": [{"caught": "HO_OH"}], "text": "You met HO-OH. I waited my whole life to see it, and it chose you. ...I'm glad it was you."},
+        {"if": [{"caught": "SUICUNE"}], "text": "SUICUNE was one of the three the fire took and HO-OH brought back. It must have trusted you."},
+        {"if": [{"defeated": "TRAINER_PHOEBE"}], "text": "You battled PHOEBE in HOENN? She trains on MT. PYRE, with the spirits. I'd like to meet her someday."},
+        {"if": [{"var": "VAR_HOENN_CHAIN_WHITNEY", "min": 4}], "text": "WHITNEY came to the THEATER and cried at the ghost story. Then she cried at the next one. She's honest."},
+        {"if": [{"defeated": "TRAINER_RED_HNS"}], "text": "You beat RED on MT. SILVER. I saw it before it happened. I didn't tell you. Some things you should earn."},
+        {"if": [{"badges_min": 16}], "text": "Sixteen BADGES. I saw a trainer like you in a vision once, long ago. I didn't know it would be someone so nice."},
+        {"if": [{"flag": "FLAG_HOENN_STAMP_WALLACE"}], "text": "HOENN's CHAMPION too? The ghost in the tower would be proud. It likes people who come back."}
+      ]
+    },
+    {
+      "key": "SABRINA", "id": "HOENN_CHAIN_SABRINA", "leader": "SABRINA", "part": "2.3 P9c",
+      "stage_var": "VAR_HOENN_CHAIN_SABRINA", "weekend_var": "VAR_HOENN_CHAIN_SABRINA_WEEKEND",
+      "steps": ["spot", "FLAG_HOENN_CHAIN_SABRINA_RADIO", "FLAG_HOENN_CHAIN_SABRINA_STATION", "spot"],
+      "pool": [
+        {"text": "The girl from GOLDENROD writes to me every month now. Her ALAKAZAM signs each letter with a bent spoon."},
+        {"text": "I used to look ahead at everything. Now I leave a few things alone, so they can surprise me."},
+        {"text": "MR. FUJI's spirits are calmer this weekend. I think they like it when I stop and just listen."},
+        {"text": ["My ALAKAZAM keeps watch while I sit here.", "It thinks I don't know. I let it think that."]},
+        {"if": [{"follower": "ABRA"}], "text": "Your ABRA is asleep on its feet. Mine slept like that too, until I got too loud for it."},
+        {"if": [{"follower": "KADABRA"}], "text": "A KADABRA. Its spoon is pointing at me. That means it likes you enough to warn me off."},
+        {"if": [{"follower": "ALAKAZAM"}], "text": "Your ALAKAZAM and mine are talking. I can hear them. I won't tell you what they said. It was kind."},
+        {"if": [{"follower": "ESPEON"}], "text": "An ESPEON. It grew from trust, not from a stone. You can't fake that, even with psychic power."},
+        {"if": [{"follower": "MR_MIME"}], "text": "Your MR. MIME is building a wall around us. ...It wants us to have a quiet talk. How thoughtful."},
+        {"if": [{"follower": "GARDEVOIR"}], "text": "A GARDEVOIR from HOENN. It feels what you feel. I spent years learning that. It was born knowing."},
+        {"if": [{"party": "MEWTWO"}], "text": "You carry MEWTWO. I felt it the moment you came in. It's calmer than I expected. You did that."},
+        {"if": [{"caught": "DEOXYS"}], "text": "You met a POKéMON from space. I saw a light falling in a dream once. I thought it was a star."},
+        {"if": [{"var": "VAR_HOENN_CHAIN_MORTY", "min": 4}], "text": "MORTY and I compare visions sometimes. He sees songs. I see rooms. We're both usually late."},
+        {"if": [{"defeated": "TRAINER_TATE_AND_LIZA_1"}], "text": "You beat TATE and LIZA in HOENN? Two minds as one. I felt the battle from here. You were very loud."},
+        {"if": [{"defeated": "TRAINER_RED_HNS"}], "text": "You beat RED. I saw two endings for that battle. I'm glad it was this one."},
+        {"if": [{"badges_min": 16}], "text": "Sixteen BADGES. I saw that the day you first walked into my GYM. I didn't say. You'd have stopped trying."},
+        {"if": [{"flag": "FLAG_HOENN_STAMP_WALLACE"}], "text": "HOENN's CHAMPION too. ...That one I didn't see coming. Thank you. It's nice to be surprised."}
+      ]
+    },
+    {
+      "key": "JUAN", "id": "HOENN_CHAIN_JUAN", "leader": "JUAN", "part": "2.3 P9d",
+      "stage_var": "VAR_HOENN_CHAIN_JUAN", "weekend_var": "VAR_HOENN_CHAIN_JUAN_WEEKEND",
+      "steps": ["spot", "FLAG_HOENN_CHAIN_JUAN_MUSEUM", "FLAG_HOENN_CHAIN_JUAN_ISLAND", "spot"],
+      "pool": [
+        {"text": "WALLACE visits SOOTOPOLIS more often since the CONTEST. He says it's to see the city. He asks me for advice every time."},
+        {"text": "The CONTEST HALL asked me to judge next season. I said yes, on one condition: they let me dance at the end."},
+        {"text": "Beauty in battle isn't about looking pretty. It's about every move meaning something."},
+        {"text": ["My LUVDISC has become quite vain since the CONTEST.", "It looks at itself in every puddle now. I can't blame it."]},
+        {"if": [{"follower": "MILOTIC"}], "text": "A MILOTIC. Oh, my. It's the most beautiful POKéMON there is, and it knows exactly who raised it."},
+        {"if": [{"follower": "FEEBAS"}], "text": "A FEEBAS. Most people never look twice. You did. Keep looking. One day everyone else will too."},
+        {"if": [{"follower": "LUVDISC"}], "text": "Your LUVDISC and mine are swimming in circles around each other. A tiny CONTEST, just for them."},
+        {"if": [{"follower": "KINGDRA"}], "text": "A KINGDRA! My first partner. Mine was a HORSEA from SOOTOPOLIS's lake, before WALLACE was born."},
+        {"if": [{"follower": "LAPRAS"}], "text": "A LAPRAS. It carries people across the sea and sings while it does. That's beauty in battle too."},
+        {"if": [{"follower": "VAPOREON"}], "text": "Your VAPOREON's tail is moving like the water. It's dancing and doesn't even know it."},
+        {"if": [{"caught": "KYOGRE"}], "text": "You met KYOGRE. My whole city still remembers the rain. You must have been very calm in front of it."},
+        {"if": [{"caught": "RAYQUAZA"}], "text": "RAYQUAZA came down over SOOTOPOLIS once. You went up to meet it instead. Bold. I like bold."},
+        {"if": [{"var": "VAR_HOENN_CHAIN_MISTY", "min": 4}], "text": "MISTY from CERULEAN wrote to me about her water show. She wants tips. I'm sending her a LUVDISC."},
+        {"if": [{"defeated": "TRAINER_RED_HNS"}], "text": "You beat RED on MT. SILVER. No CONTEST, no applause. Just snow. Sometimes the best shows have no audience."},
+        {"if": [{"badges_min": 16}], "text": "BADGES from two regions, and now HOENN's. You collect them like CONTEST ribbons. With style."},
+        {"if": [{"flag": "FLAG_HOENN_STAMP_WALLACE"}], "text": "You beat WALLACE. My student, and the most beautiful battler I know. I'm proud of you both."}
+      ]
     }
   ]
 }

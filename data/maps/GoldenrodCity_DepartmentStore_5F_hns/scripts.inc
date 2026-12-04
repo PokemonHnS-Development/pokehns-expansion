@@ -116,6 +116,8 @@ GoldenrodDeptStore5_Pokemart:
 	.2byte ITEM_TM_THUNDER
 	.2byte ITEM_TM_FIRE_BLAST
 	.2byte ITEM_TM_FOCUS_BLAST
+	.2byte ITEM_TM_SEED_BOMB @ Hoenn & Seek 2.3 P14
+	.2byte ITEM_TM_ZEN_HEADBUTT @ Hoenn & Seek 2.3 P14
 	pokemartlistend
 
 

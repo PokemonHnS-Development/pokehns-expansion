@@ -9,6 +9,7 @@ IlexForest_OnTransition:
 	call_if_eq VAR_ILEX_FOREST_FARFETCHD, 1, IlexForest_EventScript_ReenterWhenFarfetchdLeaving
 	call_if_eq VAR_ILEX_FOREST_FARFETCHD, 2, IlexForest_EventScript_ReenterDuringCutScene
 	callnative SetTimeBasedEncounters
+	call HoennSeek_EventScript_IlexBaseLessonArm @ Hoenn & Seek 2.3 P2a (hoenn_bases_23.inc)
 	end	
 
 IlexForest_EventScript_ReenterWhenFarfetchdLeaving::

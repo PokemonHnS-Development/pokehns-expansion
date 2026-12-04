@@ -74,7 +74,7 @@
 #include "constants/hoenn_journal.h"
 
 // ---- 2.1-35 (the sweep): shared flags ------------------------------------
-#define FLAG_HOENN_MET_WEEKEND_LEADER  (HOENN_21_FLAGS_SHARED + 0x00) // talked to a gym leader at a weekend spot (journal LEADER_WEEKENDS)
+#define FLAG_HOENN_MET_WEEKEND_LEADER  (HOENN_21_FLAGS_SHARED + 0x00) // unused since 2.3 P1 (was: met any leader at a weekend spot)
 // The strength mediums (after the full playtest, Nov 29): SERA in SAFFRON, SOLA in
 // MOSSDEEP move or clear a Pokémon's effort values. src/hoenn_ev_editor.c.
 #define FLAG_HOENN_MET_SERA            (HOENN_21_FLAGS_SHARED + 0x01) // SERA's introduction was given
@@ -84,11 +84,18 @@
 #define FLAG_HOENN_TUTOR_EVENT         (HOENN_21_FLAGS_SHARED + 0x05) // MAVIS's screen is open on event moves (cleared on every way out)
 #define FLAG_HOENN_MET_MAVIS           (HOENN_21_FLAGS_SHARED + 0x06) // MAVIS's introduction was given
 #define FLAG_HOENN_CALL_MAVIS          (HOENN_21_FLAGS_SHARED + 0x07) // ETHAN or LYRA's call about MAVIS rang
+// 2.3 P2a: secret bases start in GOLDENROD (data/scripts/hoenn_bases_23.inc).
+#define FLAG_HOENN_NEIGHBOR_BASE_SCENE (HOENN_21_FLAGS_SHARED + 0x08) // 2.3 P2a: ETHAN or LYRA showed you SECRET POWER in ILEX FOREST
+#define FLAG_HOENN_MET_BASE_CAMPER     (HOENN_21_FLAGS_SHARED + 0x09) // the GOLDENROD camper explained SECRET BASES
+// (+0x0A-0x0F and +0x38-0x3B are 2.3 P6's festivals, +0x10-0x1F P9's chains, +0x20-0x37 P1's weekend leaders)
+#define FLAG_HOENN_NEIGHBOR_TOWN_BLACKTHORN (HOENN_21_FLAGS_SHARED + 0x3C) // 2.3 P2a: ETHAN or LYRA's BLACKTHORN walk-up done
 
-// 2.1.3 (Bryan's notes, Dec 1): Mom buys at most one gift a day, and berries at most once a week.
-// Shared daily/weekly flags start at the spare blocks.
-#define FLAG_HOENN_DAILY_MOM_GIFT      (HOENN_21_DAILY_SPARE + 0)     // Mom bought a gift today
-#define FLAG_HOENN_WEEKLY_MOM_BERRIES  (HOENN_21_WEEKLY_SPARE + 0)    // Mom bought berries this week
+// 2.1.3 capped Mom at one gift a day and berries once a week (HOENN_21_DAILY_SPARE + 0 and
+// HOENN_21_WEEKLY_SPARE + 0, free again). Since Dec 3 (Brock) she shops 15 times less often and
+// buys 15 at a time instead: this var counts battle savings toward her next berry run.
+// (Was HOENN_21_VARS_SHARED + 0 in #234, which 2.3 P9's chain block also took; moved to a
+// lane A var that hoenn-2.2 doesn't use either: 2.2 has +0x10-0x17.)
+#define VAR_HOENN_MOM_BERRY_SAVED      (HOENN_21_LANE_A_VARS + 0x0B)  // money saved from battles since her last berry run (capped at MOM_RANDOM_THRESHOLD)
 #define HOENN_EV_NONE       0 // HoennEvTrainingState / HoennEvStatState
 #define HOENN_EV_SOME       1
 #define HOENN_EV_FULL       2
@@ -144,10 +151,14 @@
 #define HOENN_NEIGHBOR_DEMO_DONE 3 // they showed you how to catch and gave you POKé BALLS
 // 2.1-16: their in-person scenes (VAR_0x8004 for the specials). Each town's is
 // out while you're short of the badge that's next there; the lab's after 16.
-#define HOENN_NEIGHBOR_TOWN_VIOLET    0 // before FALKNER
-#define HOENN_NEIGHBOR_TOWN_AZALEA    1 // before your 2nd Johto badge
-#define HOENN_NEIGHBOR_TOWN_GOLDENROD 2 // before your 3rd
-#define HOENN_NEIGHBOR_TOWN_ECRUTEAK  3 // before your 4th
+// 2.3 P2a (Brock, Dec 3): VIOLET, AZALEA, GOLDENROD and ECRUTEAK were dropped
+// (they meet you at MR. POKéMON's and in ILEX FOREST instead), so 0-3 are
+// retired; BLACKTHORN takes 0's place with a flag of its own, because a save
+// may have 0's flag set from VIOLET.
+#define HOENN_NEIGHBOR_TOWN_BLACKTHORN 0 // 8 Johto badges, before the Johto title: ROUTE 45's shortcut
+#define HOENN_NEIGHBOR_TOWN_RETIRED_1  1 // was AZALEA
+#define HOENN_NEIGHBOR_TOWN_RETIRED_2  2 // was GOLDENROD
+#define HOENN_NEIGHBOR_TOWN_RETIRED_3  3 // was ECRUTEAK
 #define HOENN_NEIGHBOR_TOWN_OLIVINE   4 // before your 6th
 #define HOENN_NEIGHBOR_TOWN_VERMILION 5 // Johto champion, before all 8 Kanto badges
 #define HOENN_NEIGHBOR_TOWN_CERULEAN  6 // same
@@ -236,6 +247,9 @@
 // data/hoenn/leader_weekends.json, whose "slot" picks the leader's three).
 #define HOENN_21_WEEKEND_FLAGS       (HOENN_21_LANE_B_FLAGS + 0x00) // 72 flags: +0x00-0x47
 #define FLAG_HOENN_CALL_WEEKENDS     (HOENN_21_LANE_B_FLAGS + 0x48) // May: the League's weekend memo
+// 2.3 P1: one "met at the weekend spot" flag per leader (FLAG_HOENN_WEEKEND_MET_<KEY>, by
+// slot), for the journal's leader rows. Shared +0x08-0x1F stay free for small 2.1 fixes.
+#define HOENN_WEEKEND_MET_FLAGS      (HOENN_21_FLAGS_SHARED + 0x20) // 24 flags: +0x20-0x37
 #include "constants/hoenn_weekends.h"
 
 // 2.1-21 to 23: fan-favorite chains (Brock, Misty, Blue; data/hoenn/fan_chains.json,
@@ -263,6 +277,39 @@
 #define VAR_HOENN_CHAIN_BLUE_WEEKEND   (HOENN_21_LANE_B_VARS + 9)
 #define HOENN_CHAIN_BLUE  2
 #define HOENN_CHAIN_DONE  4 // every chain has four steps
+// 2.3 P9: more weekend chains. The 2.1 chain block is full, so 2.3's chains take a
+// block of the 2.1 shared flags (+0x10-0x1F, four per chain) and the 2.1 shared vars
+// (+0-7, two per chain): room for four chains. Not 2.1's spare blocks, which 2.2 owns.
+#define HOENN_23_CHAIN_FLAGS           (HOENN_21_FLAGS_SHARED + 0x10) // 16 flags: +0x10-0x1F
+#define HOENN_23_CHAIN_VARS            (HOENN_21_VARS_SHARED + 0)      // 8 vars: +0-7
+// Whitney (2.3 P9a): MOOMOO FARM → the BARN → the RADIO TOWER → MOOMOO FARM, a MILTANK DOLL.
+#define FLAG_HOENN_CHAIN_WHITNEY_BARN  (HOENN_23_CHAIN_FLAGS + 0) // hides Whitney in ROUTE 39's BARN
+#define FLAG_HOENN_CHAIN_WHITNEY_RADIO (HOENN_23_CHAIN_FLAGS + 1) // hides Whitney at the RADIO TOWER 1F
+#define FLAG_HOENN_CALL_WHITNEY_CHAIN  (HOENN_23_CHAIN_FLAGS + 3) // May's call once the doll is yours
+#define VAR_HOENN_CHAIN_WHITNEY        (HOENN_23_CHAIN_VARS + 0)
+#define VAR_HOENN_CHAIN_WHITNEY_WEEKEND (HOENN_23_CHAIN_VARS + 1)
+#define HOENN_CHAIN_WHITNEY 3
+// Morty (2.3 P9b): the THEATER → the BURNED TOWER → the dance teacher's house → the THEATER, a GENGAR DOLL.
+#define FLAG_HOENN_CHAIN_MORTY_TOWER   (HOENN_23_CHAIN_FLAGS + 4) // hides Morty in the BURNED TOWER 1F
+#define FLAG_HOENN_CHAIN_MORTY_DANCE   (HOENN_23_CHAIN_FLAGS + 5) // hides Morty at the dance teacher's house
+#define FLAG_HOENN_CALL_MORTY_CHAIN    (HOENN_23_CHAIN_FLAGS + 7) // Brendan's call once the doll is yours
+#define VAR_HOENN_CHAIN_MORTY          (HOENN_23_CHAIN_VARS + 2)
+#define VAR_HOENN_CHAIN_MORTY_WEEKEND  (HOENN_23_CHAIN_VARS + 3)
+#define HOENN_CHAIN_MORTY 4
+// Sabrina (2.3 P9c): the SOUL HOUSE → LAVENDER's RADIO TOWER → SAFFRON's train station → the SOUL HOUSE, an ABRA DOLL.
+#define FLAG_HOENN_CHAIN_SABRINA_RADIO   (HOENN_23_CHAIN_FLAGS + 8)  // hides Sabrina at LAVENDER's RADIO TOWER 1F
+#define FLAG_HOENN_CHAIN_SABRINA_STATION (HOENN_23_CHAIN_FLAGS + 9)  // hides Sabrina at SAFFRON's MAGNET TRAIN station
+#define FLAG_HOENN_CALL_SABRINA_CHAIN    (HOENN_23_CHAIN_FLAGS + 11) // May's call once the doll is yours
+#define VAR_HOENN_CHAIN_SABRINA          (HOENN_23_CHAIN_VARS + 4)
+#define VAR_HOENN_CHAIN_SABRINA_WEEKEND  (HOENN_23_CHAIN_VARS + 5)
+#define HOENN_CHAIN_SABRINA 5
+// Juan (2.3 P9d): the CONTEST LOBBY → the LILYCOVE MUSEUM 2F → SOOTOPOLIS's GYM island → the LOBBY, a LUVDISC DOLL.
+#define FLAG_HOENN_CHAIN_JUAN_MUSEUM     (HOENN_23_CHAIN_FLAGS + 12) // hides Juan at the LILYCOVE MUSEUM 2F
+#define FLAG_HOENN_CHAIN_JUAN_ISLAND     (HOENN_23_CHAIN_FLAGS + 13) // hides Juan on SOOTOPOLIS's GYM island
+#define FLAG_HOENN_CALL_JUAN_CHAIN       (HOENN_23_CHAIN_FLAGS + 15) // May's call once the doll is yours
+#define VAR_HOENN_CHAIN_JUAN             (HOENN_23_CHAIN_VARS + 6)
+#define VAR_HOENN_CHAIN_JUAN_WEEKEND     (HOENN_23_CHAIN_VARS + 7)
+#define HOENN_CHAIN_JUAN 6
 // 2.1-30: RYAN at the BATTLE FRONTIER (src/hoenn_ryan.c; THE LIBRARIAN left in 2.1-36c).
 #define FLAG_HOENN_RYAN_MET          (HOENN_21_LANE_B_FLAGS + 0x55) // the first meeting is done
 #define FLAG_HOENN_CALL_RYAN         (HOENN_21_LANE_B_FLAGS + 0x56) // May's call: BRENDAN saw you meet him
@@ -277,4 +324,24 @@
 // (HOENN_21_LANE_B_DAILY + 0) is free again since 2.1-36c (it was RYAN's run of the day).
 #define VAR_HOENN_RYAN_TURN          (HOENN_21_LANE_B_VARS + 10)    // rants said (they take turns)
 // (HOENN_21_LANE_B_VARS + 11..13) are free again since 2.1-36c (THE LIBRARIAN's phrase, entry and turn).
+// 2.3 P6: festival days (src/hoenn_festivals.c). Shared flags +0x0A-0x0F and +0x38-0x3B,
+// 2.1 lane B weekly +0/+1 (other 2.3 parts took shared +0x08/0x09, +0x10-0x37).
+#define FLAG_HOENN_FESTIVAL_HIDE_MARKET   (HOENN_21_FLAGS_SHARED + 0x0A) // set = GOLDENROD's market is packed away (every map load)
+#define FLAG_HOENN_FESTIVAL_HIDE_DANCE    (HOENN_21_FLAGS_SHARED + 0x0B) // set = no dance outside ECRUTEAK's theater
+#define FLAG_HOENN_FESTIVAL_HIDE_LANTERNS (HOENN_21_FLAGS_SHARED + 0x0C) // set = no lantern night on MT. PYRE
+#define FLAG_HOENN_FESTIVAL_HIDE_FISH     (HOENN_21_FLAGS_SHARED + 0x0D) // set = no fish market in SLATEPORT
+#define FLAG_HOENN_CALL_FESTIVALS         (HOENN_21_FLAGS_SHARED + 0x0E) // Brendan's call about the Hoenn festivals rang
+#define FLAG_HOENN_FESTIVAL_AWAY_DANCE    (HOENN_21_FLAGS_SHARED + 0x0F) // set = ECRUTEAK's lass and her EEVEE make room for the dance
+#define FLAG_HOENN_FESTIVAL_SEEN_MARKET   (HOENN_21_FLAGS_SHARED + 0x38) // talked to the merchant (journal found)
+#define FLAG_HOENN_FESTIVAL_SEEN_DANCE    (HOENN_21_FLAGS_SHARED + 0x39) // talked to the lead dancer
+#define FLAG_HOENN_FESTIVAL_SEEN_LANTERNS (HOENN_21_FLAGS_SHARED + 0x3A) // talked to the lantern keeper
+#define FLAG_HOENN_FESTIVAL_SEEN_FISH     (HOENN_21_FLAGS_SHARED + 0x3B) // talked to the fishmonger
+#define FLAG_HOENN_WEEKLY_FESTIVAL_DANCE  (HOENN_21_LANE_B_WEEKLY + 0)   // the dance warmed your lead Pokémon this week
+#define FLAG_HOENN_WEEKLY_FESTIVAL_LANTERN (HOENN_21_LANE_B_WEEKLY + 1)  // the keeper gave this week's lantern gift
+#define HOENN_FESTIVAL_MARKET   0 // VAR_0x8004 for the festival specials
+#define HOENN_FESTIVAL_DANCE    1
+#define HOENN_FESTIVAL_LANTERNS 2
+#define HOENN_FESTIVAL_FISH     3
+#define HOENN_FESTIVAL_COUNT    4
+
 #endif // GUARD_CONSTANTS_HOENN_EVENTS_2_1_H

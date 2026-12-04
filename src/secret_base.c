@@ -320,15 +320,40 @@ static void FindMetatileIdMapCoords(s16 *x, s16 *y, u16 metatileId)
     }
 }
 
-// Opens or closes the secret base entrance metatile in front of the player.
-void ToggleSecretBaseEntranceMetatile(void)
+// Hoenn & Seek (2.3 P2c): a Johto/Kanto tree's trunk sits on the right edge of its entrance
+// block, so the vine right of the trunk is drawn on the block beside it. This opens or closes
+// that block to match the entrance at (x, y) (rows from constants/hoenn_base_entrances.h).
+static const u16 sHoennTreePartners[][4] = {HOENN_SECRET_BASE_TREE_PARTNERS};
+
+static void HoennBaseEntrancePartner(s16 x, s16 y, bool8 draw)
+{
+    u16 i, entrance = MapGridGetMetatileIdAt(x, y), right = MapGridGetMetatileIdAt(x + 1, y);
+
+    for (i = 0; i < ARRAY_COUNT(sHoennTreePartners); i++)
+    {
+        const u16 *row = sHoennTreePartners[i];
+        u16 to = 0;
+
+        if (entrance == row[1] && right == row[2])
+            to = row[3];
+        else if (entrance == row[0] && right == row[3])
+            to = row[2];
+        if (to)
+        {
+            MapGridSetMetatileIdAt(x + 1, y, to | (MapGridGetCollisionAt(x + 1, y) ? MAPGRID_IMPASSABLE : 0));
+            if (draw)
+                CurrentMapDrawMetatileAt(x + 1, y);
+            return;
+        }
+    }
+}
+
+// Opens or closes the secret base entrance metatile at (x, y). Returns FALSE if
+// there's no entrance there. (Hoenn & Seek 2.3 P2a: split out of the function below.)
+static bool8 ToggleSecretBaseEntranceMetatileAt(s16 x, s16 y)
 {
     u16 i;
-    s16 x, y;
-    s16 metatileId;
-
-    GetXYCoordsOneStepInFrontOfPlayer(&x, &y);
-    metatileId = MapGridGetMetatileIdAt(x, y);
+    s16 metatileId = MapGridGetMetatileIdAt(x, y);
 
     // Look for entrance metatiles to open
     for (i = 0; i < ARRAY_COUNT(sSecretBaseEntranceMetatiles); i++)
@@ -337,7 +362,8 @@ void ToggleSecretBaseEntranceMetatile(void)
         {
             MapGridSetMetatileIdAt(x, y, sSecretBaseEntranceMetatiles[i].openMetatileId | MAPGRID_IMPASSABLE);
             CurrentMapDrawMetatileAt(x, y);
-            return;
+            HoennBaseEntrancePartner(x, y, TRUE);
+            return TRUE;
         }
     }
 
@@ -348,9 +374,28 @@ void ToggleSecretBaseEntranceMetatile(void)
         {
             MapGridSetMetatileIdAt(x, y, sSecretBaseEntranceMetatiles[i].closedMetatileId | MAPGRID_IMPASSABLE);
             CurrentMapDrawMetatileAt(x, y);
-            return;
+            HoennBaseEntrancePartner(x, y, TRUE);
+            return TRUE;
         }
     }
+    return FALSE;
+}
+
+// Opens or closes the secret base entrance metatile in front of the player.
+void ToggleSecretBaseEntranceMetatile(void)
+{
+    s16 x, y;
+
+    GetXYCoordsOneStepInFrontOfPlayer(&x, &y);
+    ToggleSecretBaseEntranceMetatileAt(x, y);
+}
+
+// Hoenn & Seek (2.3 P2a): the same at map tile (VAR_0x8004, VAR_0x8005), for ETHAN or
+// LYRA's SECRET POWER lesson in ILEX FOREST (data/scripts/hoenn_bases_23.inc).
+// VAR_RESULT is FALSE if there's no entrance there.
+void HoennToggleBaseEntranceAt(void)
+{
+    gSpecialVar_Result = ToggleSecretBaseEntranceMetatileAt(gSpecialVar_0x8004 + MAP_OFFSET, gSpecialVar_0x8005 + MAP_OFFSET);
 }
 
 static u8 GetNameLength(const u8 *secretBaseOwnerName)
@@ -402,6 +447,7 @@ void SetOccupiedSecretBaseEntranceMetatiles(struct MapEvents const *events)
                         if (sSecretBaseEntranceMetatiles[i].closedMetatileId == tile_id)
                         {
                             MapGridSetMetatileIdAt(x, y, sSecretBaseEntranceMetatiles[i].openMetatileId | MAPGRID_IMPASSABLE);
+                            HoennBaseEntrancePartner(x, y, FALSE);
                             break;
                         }
                     }
@@ -859,6 +905,7 @@ static void ClosePlayerSecretBaseEntrance(void)
                     MapGridSetMetatileIdAt(events->bgEvents[i].x + MAP_OFFSET,
                                            events->bgEvents[i].y + MAP_OFFSET,
                                            sSecretBaseEntranceMetatiles[j].closedMetatileId | MAPGRID_IMPASSABLE);
+                    HoennBaseEntrancePartner(events->bgEvents[i].x + MAP_OFFSET, events->bgEvents[i].y + MAP_OFFSET, FALSE);
                     break;
                 }
             }

@@ -94,6 +94,19 @@ def layout_row(layout_id):
     return next(l for l in json.load(open(P("data/layouts/layouts.json")))["layouts"] if l.get("id") == layout_id)
 
 
+def source_blockdata(row):
+    """A source layout's blocks as the Pangea maps were drawn from them (Dec 4 2026).
+
+    The mockups vote on blocks seen in their source layouts, so any later edit
+    to a source (2.3 P2 put secret-base trees into Ilex Forest, Routes 42/43
+    and Lake of Rage) would re-vote cells of the finished, hand-checked Pangea
+    maps. data/hoenn/pangea/mockups/sources/<LAYOUT_ID>.bin pins each source as
+    it was on `hoenn-2.2` when the maps were drawn; the live layout is only
+    read for a source with no snapshot (a new biome's)."""
+    snap = os.path.join(SPEC_DIR, "sources", row["id"] + ".bin")
+    return open(snap if os.path.exists(snap) else P(row["blockdata_filepath"]), "rb").read()
+
+
 def attributes(tileset):
     """Behaviour of each metatile of a tileset (u16 attributes, behaviour in the low byte)."""
     text = open(P("src/data/tilesets/metatiles.h")).read() + open(P("src/data/tilesets/headers.h")).read()
@@ -140,7 +153,7 @@ class Source:
                 self.marks[int(i, 16) if isinstance(i, str) else i] = c
         self.maps = []  # (width, height, blocks, classes)
         for r in rows:
-            d = open(P(r["blockdata_filepath"]), "rb").read()
+            d = source_blockdata(r)
             b = struct.unpack("<%dH" % (len(d) // 2), d)
             w, h = r["width"], r["height"]
             self.maps.append((w, h, b, [self.cls(v) for v in b]))
@@ -304,7 +317,7 @@ def fix_pairs(spec, src, w, blocks):
     seen = collections.defaultdict(collections.Counter)
     for lid in src.layout_ids:
         lay = layout_row(lid)
-        data = open(P(lay["blockdata_filepath"]), "rb").read()
+        data = source_blockdata(lay)
         for v in struct.unpack("<%dH" % (len(data) // 2), data):
             seen[v & 0x3ff][v] += 1
     for i, v in enumerate(blocks):
