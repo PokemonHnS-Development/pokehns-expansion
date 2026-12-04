@@ -140,13 +140,13 @@ HoennSeek_EventScript_IlexBaseLessonArm::
 HoennSeek_EventScript_IlexBaseLessonArmBase:
 	special CheckPlayerHasSecretBase
 	goto_if_eq VAR_RESULT, TRUE, HoennSeek_EventScript_IlexBaseLessonArmEnd
-	setvar VAR_TEMP_1, 1
+	setvar VAR_TEMP_2, 1
 HoennSeek_EventScript_IlexBaseLessonArmEnd:
 	return
 
 HoennSeek_EventScript_IlexBaseLesson::
 	lockall
-	setvar VAR_TEMP_1, 0
+	setvar VAR_TEMP_2, 0
 	setflag FLAG_HOENN_NEIGHBOR_BASE_SCENE
 	call HoennSeek_EventScript_NeighborSpeaker
 	clearflag FLAG_HOENN_HIDE_NEIGHBOR_TOWN
