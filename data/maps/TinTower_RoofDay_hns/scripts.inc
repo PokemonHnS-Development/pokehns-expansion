@@ -181,6 +181,8 @@ TinTower_RoofDay_EventScript_HoOh::
 	waitstate
 	clearflag FLAG_SYS_CTRL_OBJ_DELETE
 	setvar VAR_LAST_TALKED, LOCALID_HO_OH
+	setvar VAR_0x8004, FLAG_HOENN_RESPAWN_HO_OH @ Hoenn & Seek 2.3 P16: knocked out = back tomorrow
+	special HoennRespawnBattleEnded
 	specialvar VAR_RESULT, GetBattleOutcome
 	goto_if_eq VAR_RESULT, B_OUTCOME_RAN, TinTower_RoofDay_EventScript_RanFromHoOh
 	goto_if_eq VAR_RESULT, B_OUTCOME_PLAYER_TELEPORTED, TinTower_RoofDay_EventScript_RanFromHoOh
@@ -208,6 +210,8 @@ TinTower_RoofDay_EventScript_HoOhPostgame::
 	waitstate
 	clearflag FLAG_SYS_CTRL_OBJ_DELETE
 	setvar VAR_LAST_TALKED, LOCALID_HO_OH
+	setvar VAR_0x8004, FLAG_HOENN_RESPAWN_HO_OH @ Hoenn & Seek 2.3 P16: knocked out = back tomorrow
+	special HoennRespawnBattleEnded
 	specialvar VAR_RESULT, GetBattleOutcome
 	goto_if_eq VAR_RESULT, B_OUTCOME_RAN, TinTower_RoofDay_EventScript_RanFromHoOh
 	goto_if_eq VAR_RESULT, B_OUTCOME_PLAYER_TELEPORTED, TinTower_RoofDay_EventScript_RanFromHoOh

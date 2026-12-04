@@ -89,7 +89,7 @@ HoennSeek_Text_JournalScizorDuelFoundText::
 	.string "A SCIZOR fighting two SCYTHER for\nthe park's corner. It kept\lits ground.$"
 
 HoennSeek_Text_JournalScizorDuelWhen::
-	.string "In the evening.$"
+	.string "In the evening, 6 to 7 PM.$"
 
 HoennSeek_Text_JournalSlowkingSageHint::
 	.string "A well's riddles?$"
@@ -511,6 +511,66 @@ HoennSeek_Text_JournalMortyWeekendsFoundText::
 HoennSeek_Text_JournalMortyWeekendsWhen::
 	.string "All day.$"
 
+HoennSeek_Text_JournalJennySentretHint::
+	.string "A lost SENTRET?$"
+
+HoennSeek_Text_JournalJennySentretTitle::
+	.string "Case: SENTRET$"
+
+HoennSeek_Text_JournalJennySentretRumor::
+	.string "OFFICER JENNY in CHERRYGROVE is\nlooking for a girl's SENTRET. It\lbolted toward ROUTE 30's\lberry trees.$"
+
+HoennSeek_Text_JournalJennySentretFoundText::
+	.string "A SENTRET by ROUTE 30's berry\ntrees. Once it was found, it ran\lhome by itself.$"
+
+HoennSeek_Text_JournalJennyTailsHint::
+	.string "A tail seller?$"
+
+HoennSeek_Text_JournalJennyTailsTitle::
+	.string "Case: tail seller$"
+
+HoennSeek_Text_JournalJennyTailsRumor::
+	.string "A ROCKET grunt on ROUTE 33 still\nsells SLOWPOKETAILS. OFFICER JENNY\lin AZALEA wants him stopped.$"
+
+HoennSeek_Text_JournalJennyTailsFoundText::
+	.string "The last SLOWPOKE WELL grunt,\nbeaten on ROUTE 33. He gave the\ltails back and went home to\lhis mom.$"
+
+HoennSeek_Text_JournalJennyMedicineHint::
+	.string "Fake medicine?$"
+
+HoennSeek_Text_JournalJennyMedicineTitle::
+	.string "Case: fake potion$"
+
+HoennSeek_Text_JournalJennyMedicineRumor::
+	.string "Someone on ROUTE 40's beach sells\n“SECRETPOTION” that's really sugar\lwater. OFFICER JENNY in OLIVINE\lsuspects ROCKET.$"
+
+HoennSeek_Text_JournalJennyMedicineFoundText::
+	.string "A ROCKET grunt selling sugar water\nas SECRETPOTION. The money was for\l“a radio thing” in GOLDENROD.$"
+
+HoennSeek_Text_JournalJennyUndergroundHint::
+	.string "One grunt short?$"
+
+HoennSeek_Text_JournalJennyUndergroundTitle::
+	.string "Case: last grunt$"
+
+HoennSeek_Text_JournalJennyUndergroundRumor::
+	.string "After the RADIO TOWER, one ROCKET\ngrunt never came out. He's hiding\lin a dead end of\lGOLDENROD's UNDERGROUND.$"
+
+HoennSeek_Text_JournalJennyUndergroundFoundText::
+	.string "The last ROCKET grunt in\nGOLDENROD, beaten in the\lUNDERGROUND. Nobody had told him\lROCKET broke up.$"
+
+HoennSeek_Text_JournalJennyIceThiefHint::
+	.string "Who's the thief?$"
+
+HoennSeek_Text_JournalJennyIceThiefTitle::
+	.string "Case: ice thief$"
+
+HoennSeek_Text_JournalJennyIceThiefRumor::
+	.string "OFFICER JENNY in BLACKTHORN wants\nto know who steals off the ICE\lPATH at night. CLAIR says it's\lclaws, not boots.$"
+
+HoennSeek_Text_JournalJennyIceThiefFoundText::
+	.string "Not ROCKET at all: a SNEASEL.\nROCKET's lost supplies were in its\lhoard, chewed open.$"
+
 HoennSeek_Text_JournalBulbasaurGardenHint::
 	.string "A secret garden?$"
 
@@ -539,7 +599,7 @@ HoennSeek_Text_JournalCharmanderRainFoundText::
 	.string "A CHARMANDER still waiting for the\ntrainer who left it. It has a new\ltrainer now.$"
 
 HoennSeek_Text_JournalCharmanderRainWhen::
-	.string "In the evening.$"
+	.string "In the evening, 6 to 7 PM.$"
 
 HoennSeek_Text_JournalSquirtleSquadHint::
 	.string "Shady SQUIRTLE?$"
@@ -653,7 +713,7 @@ HoennSeek_Text_JournalKangaBabyFoundText::
 	.string "A baby KANGASKHAN, walked all the\nway back to its mother's pouch.$"
 
 HoennSeek_Text_JournalKangaBabyWhen::
-	.string "In the evening.$"
+	.string "In the evening, 6 to 7 PM.$"
 
 HoennSeek_Text_JournalTaurosStampedeHint::
 	.string "A stampede?$"
@@ -1043,7 +1103,7 @@ HoennSeek_Text_JournalFeebasPondFoundText::
 	.string "A FEEBAS in the mirror pool. Its\nscales shine like a prism if you\llook closely.$"
 
 HoennSeek_Text_JournalFeebasPondWhen::
-	.string "In the evening or at night.$"
+	.string "From 6 PM until dawn.$"
 
 HoennSeek_Text_JournalZangooseFeudHint::
 	.string "A Sunday fight?$"
@@ -1058,7 +1118,7 @@ HoennSeek_Text_JournalZangooseFeudFoundText::
 	.string "ZANGOOSE and SEVIPER, mid-fight on\nthe island. They turned on\lyou together!$"
 
 HoennSeek_Text_JournalZangooseFeudWhen::
-	.string "In the evening or at night.$"
+	.string "From 6 PM until dawn.$"
 
 HoennSeek_Text_JournalAbsolRidgeHint::
 	.string "A white shape?$"
@@ -1073,7 +1133,7 @@ HoennSeek_Text_JournalAbsolRidgeFoundText::
 	.string "ABSOL on the ridge in the storm.\nIt only roams ROUTE 120 on\lstormy nights.$"
 
 HoennSeek_Text_JournalAbsolRidgeWhen::
-	.string "Storm day on ROUTE 120! In the\nevening or at night.$"
+	.string "Storm day on ROUTE 120! From 6 PM\nuntil dawn.$"
 
 HoennSeek_Text_JournalWailordStraitHint::
 	.string "A sleeping whale?$"
@@ -1160,7 +1220,7 @@ HoennSeek_Text_JournalDesertSongFoundText::
 	.string "A TRAPINCH's tracks, a hollow\nwhere the sand drains, and a\lVIBRAVA that gave you its\lSINGING SAND.$"
 
 HoennSeek_Text_JournalDesertSongWhen::
-	.string "In the evening.$"
+	.string "In the evening, 6 to 7 PM.$"
 
 HoennSeek_Text_JournalMirageFlygonHint::
 	.string "A tower's song?$"
@@ -1175,7 +1235,7 @@ HoennSeek_Text_JournalMirageFlygonFoundText::
 	.string "The SAND CHIME raised the MIRAGE\nTOWER, and FLYGON was waiting at\lthe top.$"
 
 HoennSeek_Text_JournalMirageFlygonWhen::
-	.string "In the evening.$"
+	.string "In the evening, 6 to 7 PM.$"
 
 HoennSeek_Text_JournalNightDiveHint::
 	.string "Deep-sea lights?$"

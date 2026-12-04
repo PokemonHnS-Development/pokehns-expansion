@@ -107,12 +107,13 @@
 #define HOENN_CALL_SABRINA_CHAIN (HOENN_CALL_21_LANE_B_FIRST + 7) // 2.3 P9c: May heard SABRINA's letter story
 #define HOENN_CALL_JUAN_CHAIN (HOENN_CALL_21_LANE_B_FIRST + 8) // 2.3 P9d: May was in JUAN's audience
 #define HOENN_CALL_FESTIVALS   (HOENN_CALL_21_LANE_B_FIRST + 9) // 2.3 P6: Brendan, Hoenn's festival days (+5..+8 are 2.3 P9's chains)
+#define HOENN_CALL_JENNY       (HOENN_CALL_21_LANE_B_FIRST + 10) // 2.3 P11: OFFICER JENNY calls from her new city (all three sisters)
 
 // ---- Hoenn & Seek 2.2, Pangea (hoenn-docs/lanes/2.2-lanes.md) ----
 #define HOENN_CALL_22_LANE_A_FIRST 160
 #define HOENN_CALL_22_LANE_A_LAST  179
 #define HOENN_CALL_PANGEA_ELM (HOENN_CALL_22_LANE_A_FIRST + 0) // 2.2-11: ELM, KURT felt the ILEX shrine stir (all five unlock conditions)
-#define HOENN_CALL_PANGEA_MAY (HOENN_CALL_22_LANE_A_FIRST + 1) // 2.2-30: MAY, after your first return from the heart (BIRCH heard it from ELM)
+#define HOENN_CALL_PANGEA_MAY (HOENN_CALL_22_LANE_A_FIRST + 1) // 2.2-30, retired in 2.2-39 (ETHAN/LYRA find you at the shrine instead). Don't reuse.
 
 #define HOENN_CALL_22_LANE_B_FIRST 180
 #define HOENN_CALL_22_LANE_B_LAST  199

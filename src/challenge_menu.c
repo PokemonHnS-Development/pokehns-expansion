@@ -518,7 +518,7 @@ static const u8 *const sChoices_OffRandom[] = {
 };
 
 static const u8 *const sChoices_GenScope[] = {
-    COMPOUND_STRING("GEN 1-9"),
+    COMPOUND_STRING("GEN 1-4"),
     COMPOUND_STRING("GEN 1-3"),
 };
 
@@ -735,7 +735,7 @@ static const u8 *const sDesc_RandomLegendaries[] = {
     COMPOUND_STRING("Include legendary {PKMN} in\nrandomization!"),
 };
 static const u8 *const sDesc_RandomGenScope[] = {
-    COMPOUND_STRING("Randomize into {PKMN} from every\ngeneration."),
+    COMPOUND_STRING("Only GEN 1-4 {PKMN} and their\ncross-gen evolutions."),
     COMPOUND_STRING("Only GEN 1-3 {PKMN} and their\ncross-gen evolutions."),
 };
 static const u8 *const sDesc_RandomType[] = {
@@ -2006,9 +2006,9 @@ static void Task_ConfirmSaveYes(u8 taskId)
         cs->tx_Random_Static           = 0;
         cs->tx_Random_Similar          = 0;
         cs->tx_Random_IncludeLegendaries = 0;
-        // Not cleared to 0 like the rest: 0 means "all generations", so zeroing
-        // it here would quietly drop the default the next time the randomizer is
-        // switched back on. It is inert while the randomizer is off, and it is
+        // Not cleared to 0 like the rest: 0 means GEN 1-4, so zeroing it here
+        // would quietly drop the GEN 1-3 default the next time the randomizer
+        // is switched back on. It is inert while the randomizer is off, and it is
         // not part of the master-toggle derivation on load.
         cs->tx_Random_GenScope         = RANDOMIZER_DEFAULT_GEN_SCOPE_1_3;
         cs->tx_Random_Type             = 0;

@@ -6,7 +6,8 @@
 
 // Default for the challenge menu's GEN SCOPE row on a new game.
 // TRUE  = restrict the randomizer to Gen 1-3 families and their cross-gen
-//         evolutions; FALSE = draw from every generation.
+//         evolutions; FALSE = Gen 1-4 families (everything the build has
+//         since 2.3 P5 cut Gen 5-9).
 #define RANDOMIZER_DEFAULT_GEN_SCOPE_1_3       TRUE
 
 // The rest of these defines are only usable from C code

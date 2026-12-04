@@ -49,6 +49,10 @@
 #include "event_data.h"
 #include "hoenn.h"
 #include "pokedex.h"
+#include "pokemon.h"
+#include "event_object_movement.h"
+#include "constants/event_objects.h"
+#include "constants/species.h"
 #include "region_map.h"
 #include "constants/characters.h"
 #include "constants/flags.h"
@@ -342,11 +346,65 @@ u16 Hoenn22LaneADueCall(void)
     if (!FlagGet(FLAG_HOENN_CALL_PANGEA_ELM) && !FlagGet(FLAG_HOENN_PANGEA_ENTERED)
      && !HoennInPangea() && PangeaUnlocked())
         return HOENN_CALL_PANGEA_ELM;
-    // MAY: back from the heart (plan 3.9). PROF. ELM told PROF. BIRCH, who told her.
-    if (!FlagGet(FLAG_HOENN_CALL_PANGEA_MAY) && FlagGet(FLAG_HOENN_PANGEA_CREDITS_SEEN)
-     && FlagGet(FLAG_HOENN_BM_PHONE) && !HoennInPangea())
-        return HOENN_CALL_PANGEA_MAY;
+    // (2.2-39: MAY's call after the heart is gone. ETHAN or LYRA find you at
+    // the ILEX shrine in person instead; Aidan, Dec 4: it happens in Johto.)
     return Hoenn22LaneBDueCall(); // lane B's 2.2 calls come next
 }
 
 #endif // IS_HNS
+
+// ---------------------------------------------------------------- 2.2-40 your own CELEBI
+// You caught the one CELEBI of your time, so it's yours that takes you to PANGEA (Aidan,
+// Dec 4): the ILEX shrine only opens with a CELEBI in the party, and in PANGEA that CELEBI
+// is your follower, whatever leads the party. Talking to it asks to go home
+// (HoennSeek_EventScript_PangeaFollowerCelebi), so THE EDGE's CELEBI is only a fallback
+// for when followers are switched off (or no CELEBI is with you: an old save or a debug
+// warp). THE HEART's CELEBI is that time's own, wild one.
+
+// The party slot of the first CELEBI (eggs don't count), or PARTY_SIZE.
+static u32 PartyCelebiSlot(void)
+{
+    u32 i;
+
+    for (i = 0; i < PARTY_SIZE; i++)
+        if (GetMonData(&gPlayerParty[i], MON_DATA_SPECIES_OR_EGG) == SPECIES_CELEBI)
+            return i;
+    return PARTY_SIZE;
+}
+
+// The same switches UpdateFollowingPokemon checks before it shows any follower.
+static bool32 FollowersOn(void)
+{
+    return OW_FOLLOWERS_ENABLED && !FlagGet(B_FLAG_FOLLOWERS_DISABLED)
+        && gSaveBlock3Ptr->challengeSettings.followerEnable != 1;
+}
+
+// Called by HoennLaneAFollowerOverride (src/hoenn_lane_a.c), from GetFollowerInfo: in
+// PANGEA your CELEBI follows you, shiny if yours is.
+bool32 HoennPangeaCelebiFollowerOverride(u32 *species, bool32 *shiny, bool32 *female)
+{
+    u32 slot;
+
+    if (!HoennInPangea() || (slot = PartyCelebiSlot()) == PARTY_SIZE)
+        return FALSE;
+    *species = SPECIES_CELEBI;
+    *shiny = IsMonShiny(&gPlayerParty[slot]) ? OBJ_EVENT_MON_SHINY : 0;
+    *female = FALSE;
+    return TRUE;
+}
+
+// Called first by HoennFollowerScript (src/hoenn_lane_b.c): talking to it in PANGEA.
+const u8 *HoennPangeaCelebiFollowerScript(void)
+{
+    if (!HoennInPangea() || PartyCelebiSlot() == PARTY_SIZE)
+        return NULL;
+    return HoennSeek_EventScript_PangeaFollowerCelebi;
+}
+
+// specialvar VAR_RESULT, HoennPangeaCelebiFollows: TRUE when your CELEBI walks with you
+// in PANGEA (one in the party and followers on). THE EDGE's OnTransition hides its own
+// CELEBI then.
+u16 HoennPangeaCelebiFollows(void)
+{
+    return PartyCelebiSlot() != PARTY_SIZE && FollowersOn();
+}

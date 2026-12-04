@@ -1,0 +1,374 @@
+{
+  "_comment": [
+    "Hoenn & Seek 2.3 P11: OFFICER JENNY's city cases (design: hoenn-docs/2.3-jenny.md; engine: src/hoenn_jenny.c).",
+    "Read by tools/hoenn/gen_hoenn_jenny.py, which writes src/data/hoenn_jenny.h (the case table),",
+    "data/scripts/hoenn_jenny_cases.inc (every text, plus one script per case lead) and places her objects and the",
+    "lead objects in each map.json (local IDs LOCALID_HOENN_JENNY_<KEY> and LOCALID_HOENN_JENNY_LEAD_<KEY>, found",
+    "and updated by name, so re-runs are idempotent). Re-run after editing, then rebuild.",
+    "",
+    "regions: in HOENN_JENNY_* order. var: the tracker (cases solved * 4 + step). hide / lead_flag: the shared flags",
+    "  her objects and the lead objects use (set on every map load except where they should be). gfx: her sprite",
+    "  (a placeholder until her own). done: her line once every case is solved (she stays in the last city).",
+    "cases: in each region's order (never reorder a region's cases once shipped: the tracker counts them).",
+    "  key: letters, digits, _ (its journal row is JENNY_<KEY> in data/hoenn/journal.json). city: where she stands",
+    "  {map, x, y, facing}. appears (optional): hint-engine conditions for her to be in the city at all (until",
+    "  then she isn't there; JOHTO's first case waits for ELM's lab, where she asks you SILVER's name). gate:",
+    "  hint-engine conditions (data/hoenn/npc_hints.json's comment) for the case to open;",
+    "  until then she says wait. lead: kind talk / trainer / wild / event. talk, trainer and wild put an object at",
+    "  {map, x, y, facing, gfx}; trainer names a trainer (battled with trainerbattle_no_intro, so it can be one",
+    "  already beaten), wild a species and level. event has no object: done holds when the case is solved",
+    "  (an event the game already has, which may be done before she asks). texts: wait, brief, remind, lead (said by",
+    "  the lead object; trainer: before the battle), lead_after (after the battle / once caught), lead_won (trainer:",
+    "  the defeat line), lead_fled (wild: it got away), report, move (after the report: where she's off to; the",
+    "  last case's is her thanks before the finale), call (her call from THIS case's city, after the previous case),",
+    "  already (event: brief when it's done already). A string or a list of strings (one text box each).",
+    "  reward: [item, count] given at the report.",
+    "  mentions (optional): story NPCs who talk about the case once it's solved, each said once:",
+    "  {by: a note on who says it, flag: the said-it flag, text}. The generator writes",
+    "  HoennSeek_EventScript_JennyMention_<KEY>_<n> (n from 0); hook it with one `call` line at the top of that",
+    "  NPC's script, after its faceplayer (it returns either way, so the NPC's own talk follows)."
+  ],
+  "regions": [
+    {
+      "key": "JOHTO",
+      "var": "VAR_HOENN_JENNY_JOHTO",
+      "hide": "FLAG_HOENN_JENNY_HIDE_JOHTO",
+      "lead_flag": "FLAG_HOENN_JENNY_LEAD_JOHTO",
+      "gfx": "OBJ_EVENT_GFX_OFFICER_HNS",
+      "done": [
+        "Johto's quieter thanks to you, {PLAYER}. ROCKET's leftovers are behind bars, and the ICE PATH's thief is fed.",
+        "If you're ever in KANTO, look for my big sister. Same face, same hair, worse jokes."
+      ]
+    },
+    {
+      "key": "KANTO",
+      "var": "VAR_HOENN_JENNY_KANTO",
+      "hide": "FLAG_HOENN_JENNY_HIDE_KANTO",
+      "lead_flag": "FLAG_HOENN_JENNY_LEAD_KANTO",
+      "gfx": "OBJ_EVENT_GFX_OFFICER_HNS",
+      "done": "KANTO's cases are closed. Thank you, {PLAYER}."
+    },
+    {
+      "key": "HOENN",
+      "var": "VAR_HOENN_JENNY_HOENN",
+      "hide": "FLAG_HOENN_JENNY_HIDE_HOENN",
+      "lead_flag": "FLAG_HOENN_JENNY_LEAD_HOENN",
+      "gfx": "OBJ_EVENT_GFX_OFFICER_HNS",
+      "done": "HOENN's cases are closed. Thank you, {PLAYER}."
+    }
+  ],
+  "cases": [
+    {
+      "key": "SENTRET",
+      "region": "JOHTO",
+      "city": {
+        "map": "CherrygroveCity_hns",
+        "x": 30,
+        "y": 16,
+        "facing": "down"
+      },
+      "appears": [
+        {
+          "var": "VAR_NEWBARKTOWN_LABSTATE",
+          "min": 5
+        }
+      ],
+      "gate": [],
+      "lead": {
+        "kind": "talk",
+        "map": "Route30_hns",
+        "x": 29,
+        "y": 43,
+        "facing": "left",
+        "gfx": "OBJ_EVENT_GFX_MON_BASE+SPECIES_SENTRET",
+        "species": "SENTRET"
+      },
+      "reward": [
+        "ITEM_POTION",
+        3
+      ],
+      "mentions": [
+        {
+          "by": "PROF. ELM (NewBarkTown_Lab_hns, through HoennSeek_EventScript_ElmJournal)",
+          "flag": "FLAG_HOENN_JENNY_TOLD_SENTRET",
+          "text": [
+            "OFFICER JENNY phoned me! You remember her, the one who asked you about {RIVAL}?",
+            "She says you found a runaway SENTRET for her. She asked about men in black, too. Please be careful out there."
+          ]
+        }
+      ],
+      "texts": {
+        "brief": [
+          "{PLAYER}! Thanks again for that name at PROF. ELM's lab. {RIVAL}'s gone to ground, but I'll find him.",
+          "My sisters work KANTO and HOENN, by the way. We all look alike, so don't let it confuse you.",
+          "Meanwhile, a little girl's SENTRET bolted this morning. Some men in black came through town, and it panicked.",
+          "Men in black... I'll keep an eye out. Could you check ROUTE 30's berry trees? A hungry SENTRET goes where the food is."
+        ],
+        "remind": "The SENTRET ran north, toward ROUTE 30's berry trees. It's small and brown with a big striped tail.",
+        "lead": "The SENTRET stands up on its tail, stares at you, then scampers off toward CHERRYGROVE!",
+        "report": [
+          "It came home on its own! The girl was so happy she cried. Thank you, {PLAYER}.",
+          "I wrote your name in my report, so I have your POKéGEAR number now. Here, for your trouble."
+        ],
+        "move": [
+          "Now, about those men in black. People say they're TEAM ROCKET. ROCKET broke up three years ago... didn't it?",
+          "I'm being sent south, to AZALEA TOWN. Something's going on at the SLOWPOKE WELL."
+        ]
+      }
+    },
+    {
+      "key": "TAILS",
+      "region": "JOHTO",
+      "city": {
+        "map": "AzaleaTown_hns",
+        "x": 51,
+        "y": 12,
+        "facing": "down"
+      },
+      "gate": [
+        {
+          "var": "VAR_AZALEA_TOWN_STATE",
+          "min": 5
+        }
+      ],
+      "lead": {
+        "kind": "trainer",
+        "map": "Route33_hns",
+        "x": 14,
+        "y": 24,
+        "facing": "right",
+        "gfx": "OBJ_EVENT_GFX_ROCKET_M_HNS",
+        "trainer": "TRAINER_GRUNT_HNS"
+      },
+      "reward": [
+        "ITEM_SUPER_POTION",
+        2
+      ],
+      "mentions": [
+        {
+          "by": "KURT (AzaleaTown_KurtsHouse_hns)",
+          "flag": "FLAG_HOENN_JENNY_TOLD_TAILS",
+          "text": [
+            "JENNY tells me you caught the last of the tail sellers. Good.",
+            "The SLOWPOKE will grow their tails back. Trusting people again, that takes longer."
+          ]
+        }
+      ],
+      "texts": {
+        "call": "It's OFFICER JENNY, in AZALEA TOWN. The WELL is full of TEAM ROCKET! KURT went in alone. If you come this way, help him!",
+        "wait": [
+          "TEAM ROCKET is cutting off SLOWPOKETAILS down in the WELL to sell them. KURT's gone after them.",
+          "I'm on my own here until backup comes. Once the WELL is clear and the GYM is safe, come find me."
+        ],
+        "brief": [
+          "You cleared out the WELL! And beat BUGSY, too. AZALEA owes you.",
+          "But one grunt got away. Travellers say a man in black on ROUTE 33 is still selling SLOWPOKETAILS.",
+          "I can't leave the WELL unguarded. Would you go and stop him?"
+        ],
+        "remind": "The tail seller is on ROUTE 33, between here and UNION CAVE. Careful, he's still a ROCKET.",
+        "lead": [
+          "Psst! Kid! Want a SLOWPOKETAIL? Fresh today! Real cheap!",
+          "...Hey, you're the brat from the WELL! You're not taking my last stock!"
+        ],
+        "lead_won": "No way! I'm a disgrace!",
+        "lead_after": "Fine, fine! Take the tails! Tell that OFFICER I'm done with ROCKET. I'm going home to my mom!",
+        "report": [
+          "He handed himself in? And the tails came back with him. The SLOWPOKE won't miss them, but I'm glad they're off the market.",
+          "Here. You're better at this than half my backup."
+        ],
+        "move": [
+          "The grunt talked. He said ROCKET is raising money all over JOHTO. Selling things that aren't what they say.",
+          "I'm off to OLIVINE next. It's a port, and money moves through ports."
+        ]
+      }
+    },
+    {
+      "key": "MEDICINE",
+      "region": "JOHTO",
+      "city": {
+        "map": "OlivineCity_hns",
+        "x": 20,
+        "y": 44,
+        "facing": "down"
+      },
+      "gate": [
+        {
+          "badges_min": 4
+        }
+      ],
+      "lead": {
+        "kind": "trainer",
+        "map": "Route40_hns",
+        "x": 15,
+        "y": 8,
+        "facing": "left",
+        "gfx": "OBJ_EVENT_GFX_ROCKET_M_HNS",
+        "trainer": "TRAINER_GRUNT_32_HNS"
+      },
+      "reward": [
+        "ITEM_FULL_HEAL",
+        3
+      ],
+      "mentions": [
+        {
+          "by": "the CIANWOOD pharmacist (CianwoodShop_hns)",
+          "flag": "FLAG_HOENN_JENNY_TOLD_MEDICINE",
+          "text": [
+            "OFFICER JENNY sent me a bottle of that fake SECRETPOTION to test. Sugar water!",
+            "The real medicine comes only from this shop. Anyone selling it anywhere else is lying."
+          ]
+        }
+      ],
+      "texts": {
+        "call": "OFFICER JENNY here, in OLIVINE. People are paying a fortune for some “SECRETPOTION” by the beach. Come by when you can.",
+        "wait": "It's OFFICER JENNY. Quiet port, OLIVINE. Too quiet. Come back once you've earned a few more BADGES, and I may have work for you.",
+        "brief": [
+          "{PLAYER}! Good timing. You've heard the LIGHTHOUSE's AMPHAROS is sick?",
+          "Someone on the path to ROUTE 40's beach is selling “SECRETPOTION” to worried TRAINERS. The real one only comes from CIANWOOD's PHARMACY.",
+          "I tested a bottle. Sugar water. I'd bet my badge it's ROCKET again. Go and shut that stall down."
+        ],
+        "remind": "The fake SECRETPOTION seller is on ROUTE 40, on the path down to the beach, just west of here.",
+        "lead": [
+          "SECRETPOTION! Cures anything! Only 5,000 a bottle!",
+          "No refunds! ...Wait, why are you looking at me like that?"
+        ],
+        "lead_won": "You can't prove it's sugar water!",
+        "lead_after": "OK, it's sugar water. The boss wanted cash for some radio thing in GOLDENROD. Don't tell him I told you!",
+        "report": [
+          "Sugar water and a confession. Nice work, {PLAYER}. Now go get AMPHAROS the real medicine.",
+          "This is for you. The real stuff, from my own kit."
+        ],
+        "move": [
+          "“A radio thing in GOLDENROD”... I don't like the sound of that.",
+          "I'm being moved to GOLDENROD to watch the RADIO TOWER. I'll set up in the UNDERGROUND's entrance, where I can see both ways."
+        ]
+      }
+    },
+    {
+      "key": "UNDERGROUND",
+      "region": "JOHTO",
+      "city": {
+        "map": "GoldenrodCity_UndergroundEntrance_hns",
+        "x": 7,
+        "y": 4,
+        "facing": "down"
+      },
+      "gate": [
+        {
+          "var": "VAR_GOLDENROD_CITY_STATE",
+          "min": 10
+        }
+      ],
+      "lead": {
+        "kind": "trainer",
+        "map": "GoldenrodCity_UndergroundTunnel_hns",
+        "x": 14,
+        "y": 14,
+        "facing": "left",
+        "gfx": "OBJ_EVENT_GFX_ROCKET_M_HNS",
+        "trainer": "TRAINER_GRUNT_30_HNS"
+      },
+      "reward": [
+        "ITEM_ULTRA_BALL",
+        3
+      ],
+      "mentions": [
+        {
+          "by": "the RADIO TOWER DIRECTOR (GoldenrodCity_RadioTower_5F_hns)",
+          "flag": "FLAG_HOENN_JENNY_TOLD_UNDERGROUND",
+          "text": [
+            "OFFICER JENNY tells me you found the last grunt hiding in the UNDERGROUND.",
+            "You and that officer are the talk of GOLDENROD. Our listeners will hear all about it!"
+          ]
+        }
+      ],
+      "texts": {
+        "call": "It's OFFICER JENNY, in GOLDENROD's UNDERGROUND entrance. I've got eyes on the RADIO TOWER. Something's about to happen.",
+        "wait": [
+          {
+            "text": [
+              "It's OFFICER JENNY. I'm watching the RADIO TOWER from down here. That grunt in OLIVINE said “a radio thing”.",
+              "Nothing yet. If ROCKET makes a move on GOLDENROD, I'll be the first to know. Keep earning those BADGES."
+            ]
+          }
+        ],
+        "brief": [
+          "You did it! The RADIO TOWER is free, and ROCKET's leaders ran off. GOLDENROD is cheering for you.",
+          "But we counted the grunts on the way out, and we're one short.",
+          "Shopkeepers in the UNDERGROUND say someone's hiding in a dead end down there. Would you check it out?"
+        ],
+        "remind": "The last grunt is somewhere in the UNDERGROUND tunnel, in one of the dead ends past the shops.",
+        "lead": [
+          "Huh? Is it over? Did we win? ...We lost, didn't we.",
+          "Then I'm not going down without a fight!"
+        ],
+        "lead_won": "That's it. I'm done. I'm really done.",
+        "lead_after": "Tell the OFFICER I'll come quietly. Nobody told me ROCKET broke up. Again.",
+        "report": [
+          "That's the last of them in GOLDENROD. Thank you, {PLAYER}. For the tower, and for this.",
+          "Take these. You'll catch better things than grunts with them."
+        ],
+        "move": [
+          "One more lead. The grunts said they'd lost things in the cold up north. Supplies left on the ICE PATH, gone overnight.",
+          "I'm heading to BLACKTHORN. If ROCKET has a stash up there, I want it."
+        ]
+      }
+    },
+    {
+      "key": "ICE_THIEF",
+      "region": "JOHTO",
+      "city": {
+        "map": "BlackthornCity_hns",
+        "x": 20,
+        "y": 42,
+        "facing": "down"
+      },
+      "gate": [
+        {
+          "badges_min": 7
+        }
+      ],
+      "lead": {
+        "kind": "event",
+        "done": [
+          {
+            "flag": "FLAG_HOENN_SNEASEL_STASH"
+          }
+        ]
+      },
+      "reward": [
+        "ITEM_NONE",
+        0
+      ],
+      "mentions": [
+        {
+          "by": "CLAIR (BlackthornCity_Gym_hns)",
+          "flag": "FLAG_HOENN_JENNY_TOLD_ICE_THIEF",
+          "text": [
+            "OFFICER JENNY told me about her ICE PATH thief. A SNEASEL, just as I said.",
+            "Claws, not boots. A dragon TAMER learns to read tracks long before she learns to battle."
+          ]
+        }
+      ],
+      "texts": {
+        "call": "OFFICER JENNY, in BLACKTHORN. Brr! CLAIR says the ICE PATH thief isn't ROCKET at all. Come see me when you're up here.",
+        "wait": "It's OFFICER JENNY. The ICE PATH is closed to anyone without the right BADGES. Come back once you can get through it.",
+        "brief": [
+          "{PLAYER}! Things keep vanishing off the ICE PATH's ice, but only at night. I thought it was ROCKET's leftovers.",
+          "CLAIR thinks it's a POKéMON. Claws, not boots, she says. Would you go and see, some night?",
+          "If it's a POKéMON, find where it hides its haul. That'll close the case."
+        ],
+        "already": [
+          "{PLAYER}! I came about the ICE PATH thief. Things keep vanishing off the ice at night.",
+          "...You found the hoard already? A SNEASEL? So it was never ROCKET at all. Ha!"
+        ],
+        "remind": "The ICE PATH thief only comes out at night. CLAIR says to look for where it hides its haul.",
+        "report": [
+          "A SNEASEL with a hoard! The ROCKET supplies were in there too, chewed open. Case closed!",
+          "You know, {PLAYER}, that's every case JOHTO's had for me. ROCKET's gone, and you were there for all of it."
+        ],
+        "move": "My sisters and I have a little tradition for TRAINERS who help us. Here, take this one with you."
+      }
+    }
+  ]
+}

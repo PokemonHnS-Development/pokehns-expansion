@@ -389,8 +389,12 @@ struct HoennMonLines
 };
 #include "data/hoenn_mon_lines.h"
 
-// "NAME: " + a written line (pre-wrapped, at most 150 bytes) fits with room to spare.
+// "NAME: " + a written sound (pre-wrapped, at most 150 bytes) fits with room to spare.
 static EWRAM_DATA u8 sMonTalkText[176] = {0};
+// 2.2-40: what the Pokémon is doing, in a box of its own after the sound (HGSS's
+// follower narration, "PIKACHU is happy."), or NULL for a sound-only talk.
+static EWRAM_DATA u8 sMonTalkNarration[176] = {0};
+static EWRAM_DATA const u8 *sMonTalkSecond = NULL;
 static EWRAM_DATA u8 sMonTalkTurn = 0;
 
 static bool32 IsUpperLetter(u8 c) { return c >= CHAR_A && c <= CHAR_Z; }
@@ -471,15 +475,16 @@ static u32 MonTalkWeather(void)
     return 0;
 }
 
-// What a built line says about the weather, by HOENN_MON_WEATHER_* bit index.
+// What a built line's narration says about the weather, after the species name, by
+// HOENN_MON_WEATHER_* bit index ("PIDGEY shakes off the rain.").
 static const u8 *const sMonWeatherPhrases[] = {
-    COMPOUND_STRING("It shakes off the rain."),
-    COMPOUND_STRING("It flinches at the thunder."),
-    COMPOUND_STRING("It calls out into the fog."),
-    COMPOUND_STRING("It shivers in the snow."),
-    COMPOUND_STRING("It squints in the sand."),
-    COMPOUND_STRING("It basks in the sun."),
-    COMPOUND_STRING("It sneezes out some ash."),
+    COMPOUND_STRING("shakes off the rain."),
+    COMPOUND_STRING("flinches at the thunder."),
+    COMPOUND_STRING("calls out into the fog."),
+    COMPOUND_STRING("shivers in the snow."),
+    COMPOUND_STRING("squints in the sand."),
+    COMPOUND_STRING("basks in the sun."),
+    COMPOUND_STRING("sneezes out some ash."),
 };
 
 enum {
@@ -491,7 +496,7 @@ enum {
     MON_TALK_SYL_TWICE,  // "Gey! Gey!" (names with a last syllable of their own)
     MON_TALK_TRAIL,      // "Pidgey… gey!"
     MON_TALK_SLEEPY,     // "Zzz… pidgey… zzz…" (2.2-35, at night)
-    MON_TALK_WEATHER,    // "Pidgey! It shakes off the rain." (2.2-35)
+    MON_TALK_WEATHER,    // "Pidgey!", then "PIDGEY shakes off the rain." (2.2-35, two boxes since 2.2-40)
 };
 
 static void BuildMonTalkText(u16 species, u32 style, u32 weatherBit)
@@ -499,7 +504,7 @@ static void BuildMonTalkText(u16 species, u32 style, u32 weatherBit)
     const u8 *name = GetSpeciesName(species);
     u8 w[POKEMON_NAME_LENGTH + 1];
     u32 len, runStart, runEnd, syl, v, c;
-    u8 *p = sMonTalkText, *gap;
+    u8 *p = sMonTalkText;
 
     // The name in title case: each word's first letter stays a capital.
     for (len = 0; name[len] != EOS && len < POKEMON_NAME_LENGTH; len++)
@@ -539,10 +544,7 @@ static void BuildMonTalkText(u16 species, u32 style, u32 weatherBit)
             syl = runStart;
     }
 
-    p = StringCopy(p, name);
-    *p++ = CHAR_COLON;
-    gap = p;
-    *p++ = CHAR_SPACE;
+    // 2.2-42 (Aidan): no "NAME: " label; the sound stands alone.
     // A name too short to have a last syllable of its own ("Onix") skips those two.
     if (syl == runStart && (style == MON_TALK_SYL_TWICE || style == MON_TALK_TRAIL))
         style = MON_TALK_TWICE;
@@ -582,12 +584,20 @@ static void BuildMonTalkText(u16 species, u32 style, u32 weatherBit)
         p = CopyPart(p, w, 0, len, FALSE, 0);
         p = StringCopy(p, COMPOUND_STRING("… zzz…"));
         break;
-    case MON_TALK_WEATHER: // "Pidgey! It shakes off the rain."
+    case MON_TALK_WEATHER: // "Pidgey!", then "PIDGEY shakes off the rain." on its own
+    {
+        u8 *n = StringCopy(sMonTalkNarration, name);
+        u8 *space = n;
+
         p = CopyPart(p, w, 0, len, TRUE, 0);
         *p++ = CHAR_EXCL_MARK;
-        *p++ = CHAR_SPACE;
-        p = StringCopy(p, sMonWeatherPhrases[__builtin_ctz(weatherBit)]);
+        *n++ = CHAR_SPACE;
+        StringCopy(n, sMonWeatherPhrases[__builtin_ctz(weatherBit)]);
+        if (GetStringWidth(FONT_NORMAL, sMonTalkNarration, 0) > 208)
+            *space = CHAR_NEWLINE;
+        sMonTalkSecond = sMonTalkNarration;
         break;
+    }
     case MON_TALK_SYL_TWICE: // "Gey! Gey!"
         p = CopyPart(p, w, syl, runEnd, TRUE, 0);
         *p++ = CHAR_EXCL_MARK;
@@ -604,9 +614,6 @@ static void BuildMonTalkText(u16 species, u32 style, u32 weatherBit)
         break;
     }
     *p = EOS;
-    // Long names said twice don't fit one line of the box: the line goes under the name.
-    if (GetStringWidth(FONT_NORMAL, sMonTalkText, 0) > 208)
-        *gap = CHAR_NEWLINE;
 }
 
 // 2.2-35: the species' written lines, or NULL. Under 400 entries, looked up once a talk.
@@ -620,14 +627,14 @@ static const struct HoennMonLines *FindMonLines(u16 species)
     return NULL;
 }
 
-// 2.2-35: "NAME: " and the written line for this talk. Odd turns show the weather's
-// line when the species has one for the weather that's out (a storm falls back to its
-// rain line); every other talk steps through its five lines.
+// 2.2-35: the written line for this talk (no "NAME: " label since 2.2-42). Odd turns
+// show the weather's line when the species has one for the weather that's out (a storm
+// falls back to its rain line); every other talk steps through its five lines. Each line is two strings
+// (2.2-40): the sound goes in the first box, the narration (if not empty) to its own box.
 static void WrittenMonTalkText(u16 species, const struct HoennMonLines *lines, u32 seed, u32 turn)
 {
     u32 weather = MonTalkWeather(), n, i;
     const u8 *text = lines->text;
-    u8 *p;
 
     if (weather == HOENN_MON_WEATHER_STORM && !(lines->weathers & weather))
         weather = HOENN_MON_WEATHER_RAIN;
@@ -637,16 +644,19 @@ static void WrittenMonTalkText(u16 species, const struct HoennMonLines *lines, u
         n = HOENN_MON_LINES + __builtin_popcount(lines->weathers & (weather - 1));
     else
         n = (seed + (weather != 0 ? turn / 2 : turn)) % HOENN_MON_LINES;
-    for (i = 0; i < n; i++)
+    for (i = 0; i < n * 2; i++)
     {
         while (*text != EOS)
             text++;
         text++;
     }
-    p = StringCopy(sMonTalkText, GetSpeciesName(species));
-    *p++ = CHAR_COLON;
-    *p++ = CHAR_SPACE;
-    StringCopy(p, text);
+    StringCopy(sMonTalkText, text);
+    text += StringLength(text) + 1; // the narration
+    if (*text != EOS)
+    {
+        StringCopy(sMonTalkNarration, text);
+        sMonTalkSecond = sMonTalkNarration;
+    }
 }
 
 // 2.2-35: a built line for a species with nothing written. At night, or in rain,
@@ -675,6 +685,7 @@ static const u8 *MonTalkLine(u16 species, u32 turn)
     u32 seed = species * 7 + gSpecialVar_LastTalked * 13 + gSaveBlock1Ptr->location.mapNum * 3;
     const struct HoennMonLines *lines = FindMonLines(species);
 
+    sMonTalkSecond = NULL;
     if (lines != NULL)
         WrittenMonTalkText(species, lines, seed, turn);
     else
@@ -692,26 +703,38 @@ void HoennSeek_MonTalkText(struct ScriptContext *ctx)
     ctx->data[0] = (uintptr_t)MonTalkLine(species, ++sMonTalkTurn);
 }
 
+// 2.2-40: callnative HoennSeek_MonTalkNarration after the sound's box: VAR_RESULT TRUE
+// and the narration in data[0] for a second `callstd MSGBOX_DEFAULT`, or FALSE for a
+// sound-only talk (HoennSeek_EventScript_MonTalkNarration, hoenn_ow_mons.inc).
+void HoennSeek_MonTalkNarration(struct ScriptContext *ctx)
+{
+    gSpecialVar_Result = (sMonTalkSecond != NULL);
+    if (sMonTalkSecond != NULL)
+        ctx->data[0] = (uintptr_t)sMonTalkSecond;
+}
+
 // 2.2-35b: PANGEA's streamed Pokémon (HoennSeek_PangeaTalk, src/hoenn_pangea_behaviour_b.c)
-// take turns between their vignette's line and a voice line. The same counter moves, so
-// talking to a PANGEA Pokémon and then one outside still steps through the rotation.
-// Returns TRUE for a voice-line talk (the text is in *text) and FALSE for a vignette-line
-// talk; `always` (a vignette with no line) makes every talk a voice line. An alternating
-// voice-line talk passes turn / 2 on, so its own weather/line alternation still sees
-// consecutive turns: in weather, every fourth talk is the weather line.
-bool32 HoennPangeaMonVoiceLine(u16 species, bool32 always, const u8 **text)
+// say a voice line too. Since 2.2-40 every talk is two boxes: the species' sound
+// ("NAME: …", returned in *text) and then what it's doing, which takes turns between
+// its vignette's line (even turns) and the voice line's own narration (odd turns, so
+// in weather the odd turn is the weather line). A sound-only voice line, or one whose
+// narration would come up on an even turn, gives the vignette's line; `vignetteLine`
+// NULL (the test maps) always gives the voice line's. The same counter moves as
+// outside, so talking to a PANGEA Pokémon and then one outside steps on.
+void HoennPangeaMonVoiceLine(u16 species, const u8 *vignetteLine, const u8 **text)
 {
     u32 turn = ++sMonTalkTurn;
 
-    if (always)
-    {
-        *text = MonTalkLine(species, turn);
-        return TRUE;
-    }
-    if (!(turn & 1))
-        return FALSE;
-    *text = MonTalkLine(species, turn / 2);
-    return TRUE;
+    *text = MonTalkLine(species, turn);
+    if (vignetteLine != NULL && (sMonTalkSecond == NULL || !(turn & 1)))
+        sMonTalkSecond = vignetteLine;
+}
+
+// 2.2-40: a talk whose only box isn't a voice line (a dozing PANGEA Pokémon, whose
+// vignette line is all it shows) has no second box.
+void HoennClearMonTalkNarration(void)
+{
+    sMonTalkSecond = NULL;
 }
 
 // 2.1.1: a Pokémon object with no script (Heart & Soul's own overworld Pokémon, 1,300

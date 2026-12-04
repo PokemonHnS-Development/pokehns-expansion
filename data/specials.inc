@@ -868,6 +868,7 @@ gSpecials::
 	def_special HoennPangeaUnlockState @ 2.2-11
 	def_special HoennPangeaDebugUnlock @ 2.2-11
 	def_special HoennPangeaRollCredits @ 2.2-30
+	def_special HoennPangeaCelebiFollows @ 2.2-40
 	@ (end of 2.2 lane A's specials)
 
 	@ Hoenn & Seek 2.2, builder lane B: lane B's 2.2 specials go here
@@ -879,3 +880,15 @@ gSpecials::
 	def_special HoennFestivalOn
 	def_special HoennFestivalLanternGift
 	def_special HoennFestivalDanceFriendship
+	@ Hoenn & Seek 2.3 P16: unique Pokémon come back (hoenn_respawn.c)
+	def_special HoennRespawnBattleEnded
+
+	@ Hoenn & Seek 2.3 P11: OFFICER JENNY (hoenn_jenny.c)
+	def_special HoennJennyState
+	def_special HoennJennyBriefed
+	def_special HoennJennyLeadDone
+	def_special HoennJennyReward
+	def_special HoennJennySolve
+	def_special HoennJennyFinale
+	def_special HoennJennyFinaleOwed
+	def_special HoennJennyCallBegin

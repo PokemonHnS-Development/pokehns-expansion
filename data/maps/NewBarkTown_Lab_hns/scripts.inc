@@ -1014,24 +1014,29 @@ NewBarkTown_Lab_Text_AideExplainBalls:
 	.string "POKéMON to get them.$"
 
 NewBarkTown_Lab_Text_Officer1:
-	.string "I heard a POKéMON was stolen\n"
-	.string "here…\p"
-	.string "I was just getting some\n"
-	.string "information from PROF.ELM.\p"
-	.string "Apparently, it was a young\n"
-	.string "male with long, red hair…\p"
+	@ Hoenn & Seek 2.3 P11: the officer is OFFICER JENNY (Aidan, Dec 4).
+	.string "I'm OFFICER JENNY. I was just\n"
+	.string "posted to JOHTO, and look what\l"
+	.string "my first morning brings me.\p"
+	.string "A POKéMON stolen right out of\n"
+	.string "PROF. ELM's lab…\p"
+	.string "He says it was a young male\n"
+	.string "with long, red hair…\p"
 	.string "What?\p"
-	.string "You battled a trainer like\n"
-	.string "that?\p"
-	.string "Did you happen to get his\n"
-	.string "name?$"
+	.string "You battled a TRAINER\n"
+	.string "like that?\p"
+	.string "Did you happen to\n"
+	.string "get his name?$"
 
 NewBarkTown_Lab_Text_Officer2_1:
 	.string "OK! So {RIVAL} was his name?$"
 
 NewBarkTown_Lab_Text_Officer2:
 	.string "Thanks for helping my\n"
-	.string "investigation!$"
+	.string "investigation, {PLAYER}!\p"
+	.string "I'll be in CHERRYGROVE for\n"
+	.string "a while. If you hear anything,\l"
+	.string "come and find me there!$"
 
 NewBarkTown_Lab_Text_OfficerNo:
 	.string "Surely you got his name?!$"

@@ -43,6 +43,7 @@ GENERATORS=(
     gen_hoenn_newgame        # new-game flags and overrides (after IDs)
     gen_hoenn_battle_bgs     # battle environments per map
     gen_hoenn_battle_art     # battle background art
+    gen_hoenn_jenny          # OFFICER JENNY: case table, texts, her objects and the leads (2.3 P11; before ow mons)
     ow_sheets                # sprite sheet sizes per species (2.2-03; check_screens' tile budget)
     gen_hoenn_ow_mons        # overworld Pokémon (after map objects change)
     gen_hoenn_weekends       # leaders' weekend spots, gym/Dojo flags (2.1-18; before followers)

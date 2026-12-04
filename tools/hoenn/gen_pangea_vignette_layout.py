@@ -90,8 +90,18 @@ LINES = {
 }
 
 
+_NAMES = None
+
+
 def name(sp):
-    return gg.display(sp).upper() if hasattr(gg, "display") else sp[8:]
+    """The species' in-game name (its speciesName, as the message box shows it).
+    2.2-40: it used to be built from the constant, which leaked form names into lines
+    ("DEOXYS ATTACK", "PORYGON Z")."""
+    global _NAMES
+    if _NAMES is None:
+        import gen_hoenn_mon_lines
+        _NAMES = gen_hoenn_mon_lines.species_names()
+    return _NAMES.get(sp[len("SPECIES_"):], gg.display(sp).upper())
 
 
 def reachable(c, w, h, start, surf=False):

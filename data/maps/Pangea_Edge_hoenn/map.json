@@ -28,7 +28,7 @@
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
       "script": "HoennSeek_EventScript_PangeaEdgeCelebi",
-      "flag": "0"
+      "flag": "FLAG_HOENN_PANGEA_HIDE_EDGE_CELEBI"
     },
     {
       "graphics_id": "OBJ_EVENT_GFX_MON_BASE+SPECIES_NONE",
