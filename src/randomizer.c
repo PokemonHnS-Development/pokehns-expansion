@@ -170,18 +170,25 @@ bool32 SetRandomizerSeed(u32 newSeed)
     #endif
 }
 
-// Gen scope filter. When tx_Random_GenScope is set, the randomizer may only roll
-// species belonging to a Gen 1-3 family: anything with a Gen 1-3 National Dex
-// number, plus every form and every evolution reachable from one. That picks up
-// the cross-gen evolutions (Sylveon, Weavile, Magnezone, Mamoswine, Annihilape,
-// Clodsire...), the cross-gen pre-evolutions (Munchlax, Happiny, Mantyke...) and
+// Gen scope filter. The randomizer may only roll species belonging to a family
+// from the chosen generations: GEN 1-4 (tx_Random_GenScope 0) or GEN 1-3 (1).
+// A family is anything with a National Dex number up to the cutoff, plus every
+// form and every evolution reachable from one. That picks up the cross-gen
+// evolutions (Sylveon, Weavile, Magnezone, Mamoswine, Annihilape, Clodsire...),
 // the regional forms listed in this game's obtainable Dex together with their
-// evolutions (Perrserker, Obstagoon, Sneasler, Cursola), and — via the backward
-// sweep below — the
-// cross-gen pre-evolutions whose own Dex number is later than the family they
-// evolve into (Munchlax, Happiny, Mantyke, Budew, Chingling, Bonsly, Mime Jr.).
-// Families that merely start in a later gen stay out (Kingambit off Pawniard,
-// Basculegion off Basculin).
+// evolutions (Perrserker, Obstagoon, Sneasler, Cursola), and -- via the backward
+// sweep below -- the cross-gen pre-evolutions whose own Dex number is later
+// than the family they evolve into (Munchlax, Happiny, Mantyke, Budew,
+// Chingling, Bonsly, Mime Jr. under GEN 1-3).
+//
+// There is no "every generation" setting any more (2.3 P15): 2.3 P5 cut Gen 5-9
+// from the build, so GEN 1-4 is everything the game has. The few later
+// families P5 kept for fixed spots (Noibat, the four Tapus, Regieleki,
+// Regidrago) start after Gen 4, so neither scope rolls them; where they sit in
+// a trainer party or a static encounter they are randomized like anything else.
+// Species switched off in species_enabled.h can never be rolled under either
+// scope: the family walk stops at IsSpeciesEnabled and IsSpeciesValidForRandomizer
+// rejects their zeroed gSpeciesInfo rows.
 #define GEN_SCOPE_MASK_WORDS ((RANDOMIZER_SPECIES_COUNT + 31) / 32)
 
 // Regional forms carry their own National Dex numbers in this build
@@ -205,6 +212,15 @@ static inline bool32 IsRegionalForm(u16 species)
 
 EWRAM_DATA static u32 sGenScopeMask[GEN_SCOPE_MASK_WORDS] = {0};
 EWRAM_DATA static bool8 sGenScopeMaskInitialized = FALSE;
+// Which tx_Random_GenScope value the mask was built for, so flipping the
+// challenge-menu row rebuilds it.
+EWRAM_DATA static u8 sGenScopeMaskBuiltFor = 0;
+
+// The last National Dex number whose family is in scope.
+static inline u32 GenScopeLastDexNum(u32 genScope)
+{
+    return genScope ? NATIONAL_DEX_DEOXYS : NATIONAL_DEX_ARCEUS;
+}
 
 static inline bool32 GenScopeMaskGet(u16 species)
 {
@@ -250,17 +266,18 @@ static void MarkGenScopeFamily(u16 species, u32 stage)
     }
 }
 
-static void BuildGenScopeMask(void)
+static void BuildGenScopeMask(u32 genScope)
 {
     u16 i;
     bool32 changed;
+    u32 lastDexNum = GenScopeLastDexNum(genScope);
 
     memset(sGenScopeMask, 0, sizeof(sGenScopeMask));
 
     for (i = 1; i < RANDOMIZER_SPECIES_COUNT; i++)
     {
         u32 natDexNum = gSpeciesInfo[i].natDexNum;
-        if (natDexNum != NATIONAL_DEX_NONE && natDexNum <= NATIONAL_DEX_DEOXYS)
+        if (natDexNum != NATIONAL_DEX_NONE && natDexNum <= lastDexNum)
         {
             MarkGenScopeFamily(i, 0);
         }
@@ -305,29 +322,31 @@ static void BuildGenScopeMask(void)
         }
     } while (changed);
 
+    sGenScopeMaskBuiltFor = genScope;
     sGenScopeMaskInitialized = TRUE;
 }
 
-static inline bool32 IsGenScopeRestricted(void)
+// 0 = GEN 1-4, 1 = GEN 1-3 (challenge menu GEN SCOPE row).
+static inline u32 GetGenScope(void)
 {
     return gSaveBlock3Ptr->challengeSettings.tx_Random_GenScope;
 }
 
 bool32 IsSpeciesInGenScope(u16 species)
 {
-    if (!IsGenScopeRestricted())
-        return TRUE;
+    u32 genScope = GetGenScope();
+
     if (species >= RANDOMIZER_SPECIES_COUNT)
         return FALSE;
-    if (!sGenScopeMaskInitialized)
-        BuildGenScopeMask();
+    if (!sGenScopeMaskInitialized || sGenScopeMaskBuiltFor != genScope)
+        BuildGenScopeMask(genScope);
 
     return GenScopeMaskGet(species);
 }
 
 // Whether a species can take part in randomization at all. Gates the species
 // being *replaced*, so it deliberately ignores the gen scope: a Noivern in a
-// trainer party still gets randomized when the pool is restricted to Gen 1-3.
+// trainer party still gets randomized although no gen scope includes it.
 static bool32 IsSpeciesValidForRandomizer(u16 species)
 {
     if (species == SPECIES_NONE)
@@ -625,7 +644,7 @@ struct RamSpeciesTable
 {
     enum RandomizerSpeciesMode mode;
     bool8 tableInitialized;
-    bool8 genScopeRestricted;
+    u8 genScope; // tx_Random_GenScope the table was built for
     struct SpeciesTable speciesTable;
 };
 
@@ -771,7 +790,7 @@ static void BuildRandomizerSpeciesTable(enum RandomizerSpeciesMode mode)
 
     sRamSpeciesTable.tableInitialized = TRUE;
     sRamSpeciesTable.mode = mode;
-    sRamSpeciesTable.genScopeRestricted = IsGenScopeRestricted();
+    sRamSpeciesTable.genScope = GetGenScope();
     speciesTable = &sRamSpeciesTable.speciesTable;
 
     switch(mode)
@@ -836,7 +855,7 @@ static const struct SpeciesTable* GetSpeciesTable(enum RandomizerSpeciesMode mod
 {
     if (!sRamSpeciesTable.tableInitialized
         || mode != sRamSpeciesTable.mode
-        || sRamSpeciesTable.genScopeRestricted != IsGenScopeRestricted())
+        || sRamSpeciesTable.genScope != GetGenScope())
         BuildRandomizerSpeciesTable(mode);
 
     return &sRamSpeciesTable.speciesTable;
@@ -862,12 +881,13 @@ static u16 RandomizeMonTableLookup(struct Sfc32State* state, enum RandomizerSpec
 
     if (originalGroup == GROUP_INVALID)
     {
-        // With a restricted gen scope the species being replaced can itself sit
-        // outside the pool, so it has no group to be matched against. Draw from
-        // the entire in-scope pool instead of leaving it unrandomized; BST and
-        // evolution-stage matching are meaningless for a mon that is not in the
-        // pool to begin with.
-        if (!IsGenScopeRestricted() || !IsSpeciesValidForRandomizer(species))
+        // The species being replaced can itself sit outside the gen scope (a
+        // Gen 4 mon under GEN 1-3, or one of the later families 2.3 P5 kept), so
+        // it has no group to be matched against. Draw from the entire in-scope
+        // pool instead of leaving it unrandomized; BST and evolution-stage
+        // matching are meaningless for a mon that is not in the pool to begin
+        // with.
+        if (!IsSpeciesValidForRandomizer(species))
             return species;
 
         GetIndicesFromGroupRange(table, 0, GROUP_INVALID - 1, &minIndex, &maxIndex);

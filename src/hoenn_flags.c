@@ -249,6 +249,7 @@ void HoennClearDailyFlags(void)
             FlagClear(i);
     }
     HoennSwarmRoll(); // 2.1-07: a new day's swarm (src/hoenn_swarm.c)
+    HoennRespawnNewDay(); // 2.3 P16: knocked-out unique Pokémon come back (src/hoenn_respawn.c)
 }
 
 // HoennUpdatePerNight (src/hoenn_time.c) calls this when a new night begins.

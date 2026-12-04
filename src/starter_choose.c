@@ -411,8 +411,9 @@ static void PickOneTypeChallengeStarters(void)
         if (GetSpeciesBit(hasPreEvolution, i))
             continue;
     #if RANDOMIZER_AVAILABLE
-        // Honour the randomizer's Gen 1-3 scope even when nothing else is
-        // being randomized, so a Gen 1-3 game doesn't hand out a Gen 6 starter.
+        // Honour the randomizer's gen scope even when nothing else is being
+        // randomized, so a Gen 1-3 game doesn't hand out a Gen 4 starter and
+        // neither scope hands out one of the later families 2.3 P5 kept.
         if (!IsSpeciesInGenScope(i))
             continue;
     #endif

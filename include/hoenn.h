@@ -79,6 +79,14 @@ void HoennSeek_ChainPoolLine(struct ScriptContext *ctx); // callnative
 // 2.1-30: RYAN and THE LIBRARIAN (src/hoenn_ryan.c)
 void HoennUpdateRyan(void);
 void HoennUpdateFestivals(void); // 2.3 P6: festival days (src/hoenn_festivals.c)
+// 2.3 P16: unique Pokémon come back the day after a knockout (src/hoenn_respawn.c)
+void HoennRespawnBattleEnded(void);
+void HoennRespawnRoamerBattleEnded(u32 roamerIndex);
+void HoennRespawnNewDay(void);
+// 2.3 P11: OFFICER JENNY's city cases (src/hoenn_jenny.c)
+void HoennUpdateJenny(void);
+bool32 HoennJennyCallDue(void);
+void HoennSeek_JennyText(struct ScriptContext *ctx); // callnative
 void HoennRyanMet(void); // special
 void HoennSeek_RyanLine(struct ScriptContext *ctx);      // callnative
 // 2.1-05: the SEEKER'S JOURNAL (src/hoenn_journal.c, lane A)

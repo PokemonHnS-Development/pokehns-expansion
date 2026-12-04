@@ -172,7 +172,7 @@ def trim_to_screen_budget(name, m):
     lim_o, lim_p = (max(base[0], cs.OBJECT_BUDGET), max(base[1], cs.PALETTE_BUDGET)) if base else (cs.OBJECT_BUDGET, cs.PALETTE_BUDGET)
     dropped = 0
     while True:
-        res = [cs.count_map(m, sc) for sc in ("day", "night")]
+        res = [cs.count_map(m, sc) for sc in cs.scenarios()]
         if max(r[0] for r in res) <= lim_o and max(r[1] for r in res) <= lim_p:
             return dropped
         mons = [i for i, o in enumerate(m["object_events"]) if o.get("script") == SCRIPT]

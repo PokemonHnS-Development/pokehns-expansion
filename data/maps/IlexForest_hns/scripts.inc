@@ -251,6 +251,7 @@ IlexForest_EventScript_Celebi_Event::
 waitstate
 	specialvar VAR_RESULT, GetBattleOutcome
 	call_if_eq VAR_RESULT, B_OUTCOME_CAUGHT, IlexForest_EventScript_Shrine_Caught
+	call_if_ne VAR_RESULT, B_OUTCOME_CAUGHT, HoennSeek_EventScript_CelebiComesBack @ Hoenn & Seek 2.3 P16: back tomorrow as the "second" Celebi
 	fadescreenswapbuffers FADE_TO_BLACK
 	removeobject LOCALID_ILEX_FOREST_CELEBI
 	setflag FLAG_HIDE_CELEBI
@@ -291,6 +292,8 @@ IlexForest_EventScript_SecondCelebi::
 	seteventmon SPECIES_CELEBI, 40
 	special BattleSetup_StartLegendaryBattle
 waitstate
+	setvar VAR_0x8004, FLAG_HOENN_RESPAWN_CELEBI @ Hoenn & Seek 2.3 P16: knocked out = back tomorrow
+	special HoennRespawnBattleEnded
 	specialvar VAR_RESULT, GetBattleOutcome
 	goto_if_eq VAR_RESULT, B_OUTCOME_RAN, IlexForest_EventScript_SecondCelebiRan
 	fadescreenswapbuffers FADE_TO_BLACK

@@ -10,6 +10,8 @@ Alola_Poni_BattleGolem::
 	waitmoncry
 	setwildbossbattle species=SPECIES_GOLEM_ALOLA, level=60, move1_1=MOVE_DISCHARGE, move1_2=MOVE_ROCK_BLAST, move1_3=MOVE_THUNDER_PUNCH, move1_4=MOVE_STEALTH_ROCK
 	dowildbattle
+	setvar VAR_0x8004, FLAG_HOENN_RESPAWN_GOLEM_ALOLA @ Hoenn & Seek 2.3 P16: knocked out = back tomorrow
+	special HoennRespawnBattleEnded
 	specialvar VAR_RESULT, GetBattleOutcome
 	compare VAR_RESULT, B_OUTCOME_CAUGHT
 	goto_if_eq Alola_Poni_BattleGolem_2

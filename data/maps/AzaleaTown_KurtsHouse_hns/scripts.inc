@@ -104,6 +104,7 @@ AzaleaTown_KurtsHouse_EventScript_KurtCheckGSBall::
 AzaleaTown_KurtsHouse_EventScript_Kurt::
 	lock
 	faceplayer
+	call HoennSeek_EventScript_JennyMention_TAILS_0 @ Hoenn & Seek 2.3 P11
 	goto_if_eq VAR_AZALEA_TOWN_STATE, 8, AzaleaTown_KurtsHouse_EventScript_KurtGsBall2
 	goto_if_eq VAR_AZALEA_TOWN_STATE, 9, AzaleaTown_KurtsHouse_EventScript_KurtGsBall3
 	msgbox KurtsHouse_Text_KurtAskYouHaveAnApricorn, MSGBOX_DEFAULT
