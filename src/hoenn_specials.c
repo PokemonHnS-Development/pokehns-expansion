@@ -668,23 +668,50 @@ static void BuiltMonTalkText(u16 species, u32 seed, u32 turn)
 // The text has no placeholders, and it isn't gStringVar4, which the message box
 // expands into. The seed (species, local ID and map) picks where an object starts in
 // its rotation, so two Pokémon side by side don't say the same thing.
-void HoennSeek_MonTalkText(struct ScriptContext *ctx)
+// The line for one talk to a Pokémon object (the talked-to one: the seed uses
+// gSpecialVar_LastTalked), written if the species has lines, built otherwise.
+static const u8 *MonTalkLine(u16 species, u32 turn)
 {
-    u8 id = LastTalkedObject();
-    u16 species = (id < OBJECT_EVENTS_COUNT) ? ObjectSpecies(&gObjectEvents[id]) : SPECIES_NONE;
-    u32 seed, turn;
-    const struct HoennMonLines *lines;
+    u32 seed = species * 7 + gSpecialVar_LastTalked * 13 + gSaveBlock1Ptr->location.mapNum * 3;
+    const struct HoennMonLines *lines = FindMonLines(species);
 
-    if (species == SPECIES_NONE)
-        species = SPECIES_PIKACHU; // never reached: only Pokémon objects run this
-    seed = species * 7 + gSpecialVar_LastTalked * 13 + gSaveBlock1Ptr->location.mapNum * 3;
-    turn = ++sMonTalkTurn;
-    lines = FindMonLines(species);
     if (lines != NULL)
         WrittenMonTalkText(species, lines, seed, turn);
     else
         BuiltMonTalkText(species, seed, turn);
-    ctx->data[0] = (uintptr_t)sMonTalkText;
+    return sMonTalkText;
+}
+
+void HoennSeek_MonTalkText(struct ScriptContext *ctx)
+{
+    u8 id = LastTalkedObject();
+    u16 species = (id < OBJECT_EVENTS_COUNT) ? ObjectSpecies(&gObjectEvents[id]) : SPECIES_NONE;
+
+    if (species == SPECIES_NONE)
+        species = SPECIES_PIKACHU; // never reached: only Pokémon objects run this
+    ctx->data[0] = (uintptr_t)MonTalkLine(species, ++sMonTalkTurn);
+}
+
+// 2.2-35b: PANGEA's streamed Pokémon (HoennSeek_PangeaTalk, src/hoenn_pangea_behaviour_b.c)
+// take turns between their vignette's line and a voice line. The same counter moves, so
+// talking to a PANGEA Pokémon and then one outside still steps through the rotation.
+// Returns TRUE for a voice-line talk (the text is in *text) and FALSE for a vignette-line
+// talk; `always` (a vignette with no line) makes every talk a voice line. An alternating
+// voice-line talk passes turn / 2 on, so its own weather/line alternation still sees
+// consecutive turns: in weather, every fourth talk is the weather line.
+bool32 HoennPangeaMonVoiceLine(u16 species, bool32 always, const u8 **text)
+{
+    u32 turn = ++sMonTalkTurn;
+
+    if (always)
+    {
+        *text = MonTalkLine(species, turn);
+        return TRUE;
+    }
+    if (!(turn & 1))
+        return FALSE;
+    *text = MonTalkLine(species, turn / 2);
+    return TRUE;
 }
 
 // 2.1.1: a Pokémon object with no script (Heart & Soul's own overworld Pokémon, 1,300

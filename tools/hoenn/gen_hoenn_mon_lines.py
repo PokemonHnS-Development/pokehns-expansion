@@ -20,7 +20,8 @@ What this does:
 - Checks the lines against where each species is placed: it scans every map in the
   HnS build (game_version hns, or a kept Hoenn map) for Pokémon objects, and each
   map's weather (header, daily cycle in weather_cycles.json, weather zones, map
-  scripts' setweather). It warns about placed species with no lines, weathers a
+  scripts' setweather), plus PANGEA's streamed Pokémon from data/hoenn/pangea/vignettes
+  with their map's weather (2.2-35b). It warns about placed species with no lines, weathers a
   species is seen in without a line, and weather lines for weathers it's never in.
   --strict turns those warnings into errors.
 
@@ -130,7 +131,7 @@ def placements():
     for g in json.load(open(P("data/hoenn/weather_cycles.json")))["groups"]:
         for m in g["maps"]:
             cycles[m] = g["weather"]
-    found = {}
+    found, weathers = {}, {}
     for f in sorted(glob.glob(P("data/maps/*/map.json"))):
         d = json.load(open(f))
         name = os.path.basename(os.path.dirname(f))
@@ -154,6 +155,19 @@ def placements():
             e = found.setdefault(sp, {"count": 0, "weather": set()})
             e["count"] += 1
             e["weather"] |= ws
+        weathers[name] = ws
+    # 2.2-35b: Pangea's streamed Pokémon aren't map.json objects (they fill pool slots
+    # at run time), so they're read from the vignette files, with their map's weather.
+    for f in sorted(glob.glob(P("data/hoenn/pangea/vignettes/*.json"))):
+        d = json.load(open(f))
+        if d["map"].startswith("Pangea_Test"):
+            continue  # the streaming test maps, not reachable in a real game
+        for v in d["vignettes"]:
+            for mem in v["members"]:
+                sp = mem["species"].replace("SPECIES_", "")
+                e = found.setdefault(sp, {"count": 0, "weather": set()})
+                e["count"] += 1
+                e["weather"] |= weathers.get(d["map"], set())
     return found
 
 
