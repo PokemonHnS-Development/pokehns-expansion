@@ -422,6 +422,7 @@ HoennSeek_EventScript_ParkScizor::
 	special HoennOWMonCry
 	callnative HoennSeek_MonTalkText
 	callstd MSGBOX_DEFAULT
+	call HoennSeek_EventScript_MonTalkNarration
 	waitmoncry
 	release
 	end

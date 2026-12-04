@@ -141,6 +141,9 @@
 // The wake-up scene's ETHAN/LYRA object (LOCALID_HOENN_ILEX_NEIGHBOR). Set on
 // every ILEX FOREST load; the scene clears it, walks them in and removes them.
 #define FLAG_HOENN_HIDE_PANGEA_NEIGHBOR (HOENN_22_LANE_A_FLAGS + 0x0A)
+// 2.2-40: THE EDGE's CELEBI, shown only when your own CELEBI can't follow you there
+// (followers switched off, or none in the party); THE EDGE's OnTransition decides it.
+#define FLAG_HOENN_PANGEA_HIDE_EDGE_CELEBI (HOENN_22_LANE_A_FLAGS + 0x0B)
 
 // ==== Lane B (2.2) ==========================================================
 // (2.2 lane B's flags and vars go here: HOENN_22_LANE_B_FLAGS + n,

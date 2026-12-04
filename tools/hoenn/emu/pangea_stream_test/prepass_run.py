@@ -11,7 +11,9 @@ plays it the way a player would, in one go, on the debug ROM and mkbase.sh's sav
      (HnS + Kanto + Hoenn champion, the 416 in-scope species caught, every journal
      entry found, the final RED beaten, the three friends beaten on HARD). With four
      of five, KURT says the shrine stirs and the ILEX shrine is still only a shrine;
-     with all five, ELM calls and CELEBI takes you to THE EDGE.
+     with all five but no CELEBI in the party, the shrine waits for one (2.2-40);
+     with all five and a CELEBI, ELM calls and your CELEBI takes you to THE EDGE
+     and follows you there.
   2. THE JOURNEY: walked, not warped. Every leg is a path on the map's own tiles
      (collision, elevation, water with SURF), from where you stand to a join's edge
      trigger, re-planned whenever a Pokémon wanders into the way. THE DEEP is reached
@@ -38,6 +40,8 @@ ROOT = os.path.normpath(os.path.join(HERE, "..", "..", "..", ".."))
 sys.path.insert(0, os.path.join(HERE, ".."))
 sys.path.insert(0, os.path.join(ROOT, "tools", "hoenn"))
 import pt  # noqa: E402
+import mon  # noqa: E402
+import struct  # noqa: E402
 import gen_hoenn_pangea as gp  # noqa: E402
 from gen_hoenn_ow_mons import MB, WATER  # noqa: E402
 from gen_hoenn_pangea import LAND, SEAWEED  # noqa: E402
@@ -227,7 +231,8 @@ def unlock(state):
     names = ["FLAG_SYS_GAME_CLEAR", "FLAG_IS_KANTO_CHAMPION", "FLAG_HOENN_STAMP_WALLACE",
              "FLAG_HOENN_HARD_BEAT_BRIDGETTE", "FLAG_HOENN_HARD_BEAT_AIDAN", "FLAG_HOENN_HARD_BEAT_BROCK",
              "TRAINER_FLAGS_START", "TRAINER_RED_POSTOBC_HNS", "FLAG_HAS_MATCH_CALL", "FLAG_HOENN_BM_PHONE",
-             "FLAG_HOENN_PANGEA_DEBUG_UNLOCK", "FLAG_SYS_POKEDEX_GET", "FLAG_SYS_POKENAV_GET"]
+             "FLAG_HOENN_PANGEA_DEBUG_UNLOCK", "FLAG_SYS_POKEDEX_GET", "FLAG_SYS_POKENAV_GET",
+             "SPECIES_CELEBI", "FLAG_HOENN_PANGEA_HIDE_EDGE_CELEBI"]
     C = pt.resolve(*names)
     champ = [C["FLAG_SYS_GAME_CLEAR"], C["FLAG_IS_KANTO_CHAMPION"], C["FLAG_HOENN_STAMP_WALLACE"]]
     friends = [C["FLAG_HOENN_HARD_BEAT_BRIDGETTE"], C["FLAG_HOENN_HARD_BEAT_AIDAN"], C["FLAG_HOENN_HARD_BEAT_BROCK"]]
@@ -307,6 +312,14 @@ def unlock(state):
     s = e.poke(s, "_pp_calls.ss", flags_on=[v for v in cv.values() if isinstance(v, int) and v > 0])
     calls = phone_walk("_pp_calls.ss", "_pp_called.ss", "ELM", f"{OUT}/1_elm_call")
     check(any("ELM" in c and "shrine" in c.lower() for c in calls), f"ELM's call rings: {[c for c in calls if 'ELM' in c][:1]}")
+    # 2.2-40: with all five but no CELEBI in the party, the shrine only waits for one.
+    s = e.go("_pp_called.ss", *ilex, 32, 37, "_pp_shrine.ss")
+    t = e.talk(s, "_pp_shrine2.ss", face="UP", presses=4)
+    n, x, y, _ = e.where("_pp_shrine2.ss")
+    check(n.startswith("IlexForest") and any("waiting for" in x and "CELEBI" in x for x in t),
+          f"no CELEBI in the party: the shrine waits for one ({t[:1]})")
+    # Your own CELEBI (the party's last slot rewritten to CELEBI) takes you.
+    party_species("_pp_called.ss", "_pp_called.ss", 5, C["SPECIES_CELEBI"])
     s = e.go("_pp_called.ss", *ilex, 32, 37, "_pp_shrine.ss")
     e.run([f"loadstate {s}", "wait 30", f"shot {OUT}/1_shrine_before.png"])
     e.talk(s, "_pp_celebi.ss", face="UP", presses=8, wait=150, shots=f"{OUT}/1_celebi")
@@ -314,7 +327,31 @@ def unlock(state):
            f"shot {OUT}/1_landed.png", "savestate _pp_edge.ss"])
     n, x, y, _ = e.where("_pp_edge.ss")
     check(n.startswith("Pangea_Edge") and (x, y) == (41, 62), f"CELEBI lands you on THE EDGE (41,62): {n} ({x},{y})")
+    # Your CELEBI follows you (one step brings the follower out); THE EDGE's own is hidden.
+    e.run(["loadstate _pp_edge.ss", "wait 200", "press A 4", "wait 120", "press A 4", "wait 120",
+           "press DOWN 16", "wait 40", "press UP 16", "wait 40", "savestate _pp_edge2.ss"])
+    check(e.getflag("_pp_edge2.ss", C["FLAG_HOENN_PANGEA_HIDE_EDGE_CELEBI"]), "THE EDGE's CELEBI is hidden while yours follows")
+    check(0x4000 + C["SPECIES_CELEBI"] in object_gfx("_pp_edge2.ss"), "your CELEBI follows you on THE EDGE")
     return "_pp_edge.ss"
+
+
+def party_species(state_in, state_out, slot, species):
+    """Rewrites a party Pokémon's species (substruct 0) and its checksum."""
+    base, raw, sec, subs, pers, otid = mon.read_mon(e, state_in, slot)
+    i0 = mon.OFF[0][pers % 24] * 12
+    struct.pack_into("<H", sec, i0, (struct.unpack_from("<H", sec, i0)[0] & ~0x7ff) | species)
+    chk = sum(v + (v >> 16) for v in struct.unpack("<12I", bytes(sec))) & 0xffff
+    key = pers ^ otid
+    cmds = [f"loadstate {state_in}", f"w16 {base + 28:x} {chk}"]
+    cmds += [f"w32 {base + 32 + i * 4:x} {v ^ key}" for i, v in enumerate(struct.unpack("<12I", bytes(sec)))]
+    e.run(cmds + [f"savestate {state_out}"])
+    return state_out
+
+
+def object_gfx(state):
+    """graphicsId of every active object (struct ObjectEvent: 0x24 bytes, graphicsId at +4)."""
+    raw = struct.pack("<144I", *e.read_words(state, e.s("gObjectEvents"), 144))
+    return [struct.unpack_from("<H", raw, i * 0x24 + 4)[0] for i in range(16) if raw[i * 0x24] & 1]
 
 
 # ---------------------------------------------------------------- 2. the journey
@@ -392,17 +429,21 @@ def finale(state):
             break
     check(title is not None, f"the credits end at the title screen (after ~{(title or 0) * 50} s)")
     # Continue.
-    cmds = ["loadstate _pp_cred.ss"]
+    # One START + A at a time until the overworld is up: more presses would
+    # read through the wake-up scene before the test can.
+    st = "_pp_cred.ss"
     for _ in range(12):
-        cmds += ["press START 4", "wait 60", "press A 4", "wait 60"]
-    cmds += ["wait 400", f"shot {OUT}/3_woke.png", "savestate _pp_woke.ss"]
-    e.run(cmds)
+        e.run([f"loadstate {st}", "press START 4", "wait 60", "press A 4", "wait 60", "savestate _pp_cont.ss"])
+        st = "_pp_cont.ss"
+        if "Overworld" in e.callback2(st):
+            break
+    e.run([f"loadstate {st}", f"shot {OUT}/3_woke.png", "savestate _pp_woke.ss"])
     n, x, y, _ = e.where("_pp_woke.ss")
     check(n.startswith("IlexForest") and (x, y) == (32, 37), f"Continue wakes you at the ILEX shrine (32,37): {n} ({x},{y})")
-    t = e.talk("_pp_woke.ss", "_pp_woke2.ss", presses=14, wait=100)
-    print(f"  wake-up line: {t[:2]}", flush=True)
+    t = e.talk("_pp_woke.ss", "_pp_woke2.ss", presses=20, wait=100)
+    print(f"  wake-up line: {t[:1]}", flush=True)
     # 2.2-39: ETHAN or LYRA run in and find you (MAY's call is retired).
-    check(any("There you are" in x for x in t), f"ETHAN or LYRA find you at the shrine: {t[2:4]}")
+    check(any("There you are" in x for x in t), f"ETHAN or LYRA find you at the shrine: {t[1:3]}")
     n, x, y, _ = e.where("_pp_woke2.ss")
     check(n.startswith("IlexForest"), f"the scene ends with you still in ILEX: {n} ({x},{y})")
 

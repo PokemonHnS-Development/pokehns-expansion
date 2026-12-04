@@ -108,6 +108,7 @@ HoennSeek_EventScript_GardenVenusaur::
 	lock
 	faceplayer
 	playmoncry SPECIES_VENUSAUR, CRY_MODE_NORMAL
+	msgbox HoennSeek_Text_GardenVenusaurTalkSound, MSGBOX_DEFAULT
 	msgbox HoennSeek_Text_GardenVenusaurTalk, MSGBOX_DEFAULT
 	waitmoncry
 	release
@@ -288,10 +289,12 @@ HoennSeek_Text_GardenHider::
 	.string "It doesn't want to evolve. It's\n"
 	.string "peeking over at you…$"
 
+HoennSeek_Text_GardenVenusaurTalkSound::
+	.string "VENUSAUR: Saaaur…$"
+
 HoennSeek_Text_GardenVenusaurTalk::
-	.string "VENUSAUR: Saaaur…\p"
-	.string "The sweet smell of its flower\n"
-	.string "fills the whole garden.$"
+	.string "The sweet smell of VENUSAUR's\n"
+	.string "flower fills the whole garden.$"
 
 HoennSeek_Text_GardenBulbasaurTalk::
 	.string "The BULBASAUR is soaking up the\n"
@@ -445,6 +448,7 @@ HoennSeek_EventScript_Route6Squirtle::
 	faceplayer
 	playmoncry SPECIES_SQUIRTLE, CRY_MODE_NORMAL
 	goto_if_eq VAR_HOENN_SQUIRTLE_STATE, 3, HoennSeek_EventScript_Route6SquirtleAfter
+	msgbox HoennSeek_Text_SquadDiggingSound, MSGBOX_DEFAULT
 	msgbox HoennSeek_Text_SquadDigging, MSGBOX_DEFAULT
 	waitmoncry
 	release
@@ -492,6 +496,7 @@ HoennSeek_EventScript_HideoutSquirtle::
 	lock
 	faceplayer
 	playmoncry SPECIES_SQUIRTLE, CRY_MODE_NORMAL
+	msgbox HoennSeek_Text_HideoutSquirtleTalkSound, MSGBOX_DEFAULT
 	msgbox HoennSeek_Text_HideoutSquirtleTalk, MSGBOX_DEFAULT
 	waitmoncry
 	release
@@ -560,6 +565,7 @@ HoennSeek_EventScript_FireStarts:
 	applymovement LOCALID_HOENN_FIRE_LEADER, HoennSeek_Movement_SquadHopUp
 	waitmovement 0
 	waitmoncry
+	msgbox HoennSeek_Text_FireSquadArrivesSound, MSGBOX_DEFAULT
 	msgbox HoennSeek_Text_FireSquadArrives, MSGBOX_DEFAULT
 	closemessage
 	call HoennSeek_EventScript_FireSpray
@@ -678,6 +684,7 @@ HoennSeek_EventScript_FireSquirtle::
 	lock
 	faceplayer
 	playmoncry SPECIES_SQUIRTLE, CRY_MODE_NORMAL
+	msgbox HoennSeek_Text_FireSquirtleTalkSound, MSGBOX_DEFAULT
 	msgbox HoennSeek_Text_FireSquirtleTalk, MSGBOX_DEFAULT
 	waitmoncry
 	release
@@ -755,8 +762,11 @@ HoennSeek_Text_SquadPitfall::
 	.string "Whoa! The ground gave way!\n"
 	.string "It's a pitfall!$"
 
+HoennSeek_Text_SquadDiggingSound::
+	.string "SQUIRTLE: Squirt!$"
+
 HoennSeek_Text_SquadDigging::
-	.string "Squirt! It's scraping at the\n"
+	.string "The SQUIRTLE is scraping at the\n"
 	.string "soft ground by the pond.$"
 
 HoennSeek_Text_SquadBackAtPond::
@@ -787,16 +797,21 @@ HoennSeek_Text_HideoutLeaderTalk::
 	.string "Its sunglasses are scratched,\n"
 	.string "like it's had them a long time.$"
 
+HoennSeek_Text_HideoutSquirtleTalkSound::
+	.string "SQUIRTLE: Squirt!$"
+
 HoennSeek_Text_HideoutSquirtleTalk::
-	.string "Squirt! It's practicing WATER\n"
+	.string "The SQUIRTLE is practicing WATER\n"
 	.string "GUN on the wall of the hideout.$"
 
 HoennSeek_Text_FireSmoke::
 	.string "Smoke is pouring out of that\n"
 	.string "house! It's on fire!$"
 
+HoennSeek_Text_FireSquadArrivesSound::
+	.string "SQUIRTLE: Squirt! Squirt!$"
+
 HoennSeek_Text_FireSquadArrives::
-	.string "Squirt! Squirt!\p"
 	.string "It's the SQUIRTLE SQUAD! The\n"
 	.string "leader is giving the orders!$"
 
@@ -820,8 +835,11 @@ HoennSeek_Text_SquadSalutes::
 	.string "The rest of the SQUIRTLE SQUAD\n"
 	.string "salutes their leader goodbye!$"
 
+HoennSeek_Text_FireSquirtleTalkSound::
+	.string "SQUIRTLE: Squirt!$"
+
 HoennSeek_Text_FireSquirtleTalk::
-	.string "Squirt! It's soaking wet and\n"
+	.string "The SQUIRTLE is soaking wet and\n"
 	.string "very proud of itself.$"
 
 HoennSeek_Text_OfficerPitfalls::

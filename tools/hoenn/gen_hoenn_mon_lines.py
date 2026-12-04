@@ -10,13 +10,17 @@ turns, plus one line for each weather the species can be seen in, shown every ot
 talk while that weather is out.
 
 What this does:
-- Wraps each line to the field message box (216 px of FONT_NORMAL, measured like
-  text_audit.py) with the species name in front ("PIDGEY: "), at most three rows:
-  the first break is \\n, later ones \\l (scroll). A last row of one word pulls a
-  word down (CLAUDE.md: no one-word last lines).
+- Splits each line at " | " into its sound and its narration (2.2-40: two boxes, the
+  sound labeled "NAME: " as HnS's Pokémon talk, the narration on its own as HGSS's
+  follower lines).
+- Wraps each part to the field message box (216 px of FONT_NORMAL, measured like
+  text_audit.py), the sound with the species name in front ("PIDGEY: "), at most
+  three rows each: the first break is \\n, later ones \\l (scroll). A last row of one
+  word pulls a word down (CLAUDE.md: no one-word last lines).
 - Packs a species' lines into one string, separated by EOS ('$' in charmap.txt), so
-  each species costs one pointer: the five lines first, then its weather lines in
-  WEATHER_BITS order. The C side walks to the Nth string.
+  each species costs one pointer: each line is two strings, its sound then its
+  narration (empty for a sound-only line); the five lines first, then its weather
+  lines in WEATHER_BITS order. The C side walks to the 2Nth string.
 - Checks the lines against where each species is placed: it scans every map in the
   HnS build (game_version hns, or a kept Hoenn map) for Pokémon objects, and each
   map's weather (header, daily cycle in weather_cycles.json, weather zones, map
@@ -42,7 +46,7 @@ LINES_PER_SPECIES = 5
 WEATHER_BITS = ["rain", "storm", "fog", "snow", "sand", "sun", "ash"]
 BOX_PX = 216
 MAX_ROWS = 3
-MAX_BYTES = 150          # the line after the name; sMonTalkText is 176 bytes
+MAX_BYTES = 150          # a sound after the name, or a narration; each buffer is 176 bytes
 EMOJI = {"{NOTE}": "{EMOJI_NOTE}", "{HEART}": "{EMOJI_HEART}", "{MOON}": "{EMOJI_MOON}"}
 EMOJI_PX = 10            # the emoji glyphs are about this wide
 
@@ -172,8 +176,9 @@ def placements():
 
 
 def wrap(name, text, widths, codes):
-    """Rows of `text` after "NAME: ", each within BOX_PX; the first row includes the name."""
-    prefix_px = line_px(name + ": ", widths, codes)
+    """Rows of `text` after "NAME: " (no prefix if name is None), each within BOX_PX;
+    the first row includes the name."""
+    prefix_px = line_px(name + ": ", widths, codes) if name is not None else 0
     words, rows, row = text.split(" "), [], []
 
     def px(ws, first):
@@ -231,8 +236,9 @@ def main():
            "// Do not edit by hand. Included by src/hoenn_specials.c (2.2-35).",
            "//",
            "// Each species' lines are one string: 5 lines, then one per weather bit set in",
-           "// .weathers (HOENN_MON_WEATHER_* order), separated by EOS. Rows are pre-wrapped for",
-           "// \"NAME: \" in front.",
+           "// .weathers (HOENN_MON_WEATHER_* order), each line two strings (its sound, then its",
+           "// narration, empty for a sound-only line), all separated by EOS. Sounds are",
+           "// pre-wrapped for \"NAME: \" in front, narrations for a box of their own (2.2-40).",
            ""]
     report, warnings, total_rows = [], [], 0
     for s in sorted(sets):
@@ -246,14 +252,25 @@ def main():
                 t = t.replace(k, v)
             if "$" in t or '"' in t:
                 die("%s: lines can't contain $ or \"" % s)
-            rows = wrap(longest, t, widths, codes)
-            if len(rows) > MAX_ROWS:
-                die("%s: line %s is %d rows: %s" % (s, tag, len(rows), t))
-            if len(t.encode("utf-8")) > MAX_BYTES:
-                die("%s: line %s is too long" % (s, tag))
-            total_rows += len(rows)
-            packed.append(c_string(rows))
-            report.append("  %-5s %s: %s" % (tag, longest, " / ".join(rows)))
+            sound, _, narration = (p.strip() for p in t.partition(" | "))
+            if not sound:
+                die("%s: line %s has no sound before \" | \"" % (s, tag))
+            if " | " in narration:
+                die("%s: line %s has two \" | \"" % (s, tag))
+            for part, prefix in ((sound, longest), (narration, None)):
+                if not part:
+                    packed.append("")
+                    continue
+                rows = wrap(prefix, part, widths, codes)
+                if len(rows) > MAX_ROWS:
+                    die("%s: line %s is %d rows: %s" % (s, tag, len(rows), part))
+                if len(part.encode("utf-8")) > MAX_BYTES:
+                    die("%s: line %s is too long" % (s, tag))
+                total_rows += len(rows)
+                packed.append(c_string(rows))
+            report.append("  %-5s %s: %s" % (tag, longest, " / ".join(wrap(longest, sound, widths, codes))))
+            if narration:
+                report.append("        %s" % " / ".join(wrap(None, narration, widths, codes)))
         out.append('static const u8 sHoennMonLines_%s[] = _("%s");' % (s, "$".join(packed)))
     out += ["", "static const struct HoennMonLines sHoennMonLines[] =", "{"]
     for s in sorted(sets):

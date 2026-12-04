@@ -3,7 +3,8 @@
 @ Joins (data/hoenn/pangea/joins.json): north gap to OLD FOREST (2.2-13),
 @ east gap to RIVERLANDS once it exists.
 @ 2.2-11: CELEBI waits at (42,62), beside the path, to take you home
-@ (HoennSeek_EventScript_PangeaEdgeCelebi, hoenn_pangea_lane_a.inc); the shrine
+@ (HoennSeek_EventScript_PangeaEdgeCelebi, hoenn_pangea_lane_a.inc); since 2.2-40
+@ only when your own CELEBI can't follow you (FLAG_HOENN_PANGEA_HIDE_EDGE_CELEBI). The shrine
 @ lands you at (41,62) with FLAG_HOENN_PANGEA_ARRIVING set, and the frame
 @ script plays the landing.
 Pangea_Edge_hoenn_MapScripts::
@@ -12,6 +13,7 @@ Pangea_Edge_hoenn_MapScripts::
 	.byte 0
 
 Pangea_Edge_hoenn_OnTransition:
+	call HoennSeek_EventScript_PangeaEdgeCelebiArm @ 2.2-40: only when your own CELEBI can't follow
 	call_if_set FLAG_HOENN_PANGEA_ARRIVING, Pangea_Edge_hoenn_EventScript_ArmArrival
 	end
 

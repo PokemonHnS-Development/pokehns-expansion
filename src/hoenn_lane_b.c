@@ -362,6 +362,8 @@ bool32 HoennFollowerOverride(u32 *species, bool32 *shiny, bool32 *female)
 // Talking to the follower: the baby's own script while it follows, else NULL.
 const u8 *HoennFollowerScript(void)
 {
+    if (HoennPangeaCelebiFollowerScript() != NULL) // 2.2-40: your CELEBI in PANGEA takes you home
+        return HoennPangeaCelebiFollowerScript();
     return KangaBabyFollowing() ? HoennSeek_EventScript_KangaBabyFollower : NULL;
 }
 

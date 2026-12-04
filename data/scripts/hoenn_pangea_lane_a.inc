@@ -29,6 +29,7 @@ HoennSeek_EventScript_PangeaSlot::
 HoennSeek_EventScript_PangeaSlotLine:
 	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_PangeaSlotEnd
 	callstd MSGBOX_DEFAULT
+	call HoennSeek_EventScript_MonTalkNarration @ 2.2-40: what it's doing, in its own box
 	closemessage
 HoennSeek_EventScript_PangeaSlotEnd:
 	release
@@ -37,12 +38,22 @@ HoennSeek_EventScript_PangeaSlotEnd:
 @ ---------------------------------------------------------------- 2.2-11 the way in and out
 
 @ The ILEX shrine (HoennSeek_EventScript_IlexShrine, hoenn_johto_legends.inc,
-@ calls this first): with all five unlock conditions met, CELEBI comes out of
-@ the shrine, circles you and takes you to THE EDGE (2.2-06's storyboard).
-@ Otherwise it returns and the shrine's own script runs.
+@ calls this first): with all five unlock conditions met and a CELEBI in the
+@ party (2.2-40: you caught the one CELEBI of your time, so it's yours that
+@ takes you), your CELEBI comes out, circles you and takes you to THE EDGE
+@ (2.2-06's storyboard). With the five met but no CELEBI with you, the shrine
+@ says it's waiting for one. Otherwise it returns and the shrine's own script runs.
 HoennSeek_EventScript_PangeaShrineCheck::
 	specialvar VAR_RESULT, HoennPangeaUnlockState
-	goto_if_eq VAR_RESULT, HOENN_PANGEA_COND_COUNT, HoennSeek_EventScript_PangeaShrine
+	goto_if_ne VAR_RESULT, HOENN_PANGEA_COND_COUNT, HoennSeek_EventScript_PangeaShrineReturn
+	checkspecies SPECIES_CELEBI
+	goto_if_eq VAR_RESULT, TRUE, HoennSeek_EventScript_PangeaShrine
+	lockall
+	msgbox HoennSeek_Text_PangeaShrineNoCelebi, MSGBOX_DEFAULT
+	releaseall
+	end
+
+HoennSeek_EventScript_PangeaShrineReturn:
 	return
 
 HoennSeek_EventScript_PangeaShrine:
@@ -73,14 +84,16 @@ HoennSeek_EventScript_PangeaCelebiFlagBack:
 	clearflag FLAG_HIDE_CELEBI
 	return
 
-@ You step back from the shrine (facing it) and CELEBI appears where you stood.
-@ The scene borrows HnS's own CELEBI object (hidden by FLAG_HIDE_CELEBI once
+@ You step back from the shrine (facing it) and your CELEBI comes out of its
+@ ball where you stood (2.2-40; a follower is put away first, so a CELEBI that
+@ leads the party isn't shown twice). The scene borrows HnS's own CELEBI object (hidden by FLAG_HIDE_CELEBI once
 @ HnS's GS BALL scene is over); its template's spot comes back from the map
 @ header on the next load. KURT shares that flag, but nothing makes the camera
 @ move while it's clear, so he never spawns. VAR_0x8008 remembers whether the
 @ flag was set, so HoennSeek_EventScript_PangeaCelebiAway puts it back as it was
 @ (debug saves have it clear), and setobjectxy moves the object if it was out.
 HoennSeek_EventScript_PangeaCelebiOut:
+	hidefollower
 	applymovement OBJ_EVENT_ID_PLAYER, HoennSeek_Movement_PangeaStepBack
 	waitmovement 0
 	setvar VAR_0x8008, 0
@@ -90,12 +103,13 @@ HoennSeek_EventScript_PangeaCelebiPlace:
 	setobjectxyperm LOCALID_ILEX_FOREST_CELEBI, 32, 37
 	setobjectmovementtype LOCALID_ILEX_FOREST_CELEBI, MOVEMENT_TYPE_FACE_DOWN
 	clearflag FLAG_HIDE_CELEBI
-	playse SE_M_PETAL_DANCE
+	playse SE_BALL_OPEN
 	addobject LOCALID_ILEX_FOREST_CELEBI
 	setobjectxy LOCALID_ILEX_FOREST_CELEBI, 32, 37
 	applymovement LOCALID_ILEX_FOREST_CELEBI, HoennSeek_Movement_PangeaCelebiHop
 	waitmovement 0
 	playmoncry SPECIES_CELEBI, CRY_MODE_NORMAL
+	msgbox HoennSeek_Text_PangeaCelebiComesOut, MSGBOX_DEFAULT
 	waitmoncry
 	return
 
@@ -138,24 +152,68 @@ HoennSeek_Movement_PangeaCelebiCircle:
 	face_down
 	step_end
 
-@ THE EDGE (data/maps/Pangea_Edge_hoenn/scripts.inc): the landing, and CELEBI
-@ waiting beside the path to take you home.
+@ THE EDGE (data/maps/Pangea_Edge_hoenn/scripts.inc): the landing. Since 2.2-40
+@ your CELEBI follows you in PANGEA and takes you home when you talk to it
+@ (HoennSeek_EventScript_PangeaFollowerCelebi); THE EDGE's own CELEBI, beside the
+@ path, only waits there when yours can't follow you (followers off, or none in
+@ the party), and the landing turns you to it then.
 HoennSeek_EventScript_PangeaArrive::
 	lockall
 	setvar VAR_TEMP_1, 0
 	clearflag FLAG_HOENN_PANGEA_ARRIVING
-	turnobject OBJ_EVENT_ID_PLAYER, DIR_EAST @ a warp lands you facing south; turn to CELEBI
+	call_if_unset FLAG_HOENN_PANGEA_HIDE_EDGE_CELEBI, HoennSeek_EventScript_PangeaFaceEdgeCelebi
 	playmoncry SPECIES_CELEBI, CRY_MODE_NORMAL
 	waitmoncry
 	goto_if_set FLAG_HOENN_PANGEA_ENTERED, HoennSeek_EventScript_PangeaArriveAgain
 	setflag FLAG_HOENN_PANGEA_ENTERED
 	msgbox HoennSeek_Text_PangeaArriveFirst, MSGBOX_DEFAULT
+	goto_if_set FLAG_HOENN_PANGEA_HIDE_EDGE_CELEBI, HoennSeek_EventScript_PangeaArriveFollows
+	msgbox HoennSeek_Text_PangeaArriveWaits, MSGBOX_DEFAULT
+	releaseall
+	end
+
+HoennSeek_EventScript_PangeaArriveFollows:
+	msgbox HoennSeek_Text_PangeaArriveFollows, MSGBOX_DEFAULT
 	releaseall
 	end
 
 HoennSeek_EventScript_PangeaArriveAgain:
+	goto_if_set FLAG_HOENN_PANGEA_HIDE_EDGE_CELEBI, HoennSeek_EventScript_PangeaArriveAgainFollows
 	msgbox HoennSeek_Text_PangeaArriveAgain, MSGBOX_DEFAULT
 	releaseall
+	end
+
+HoennSeek_EventScript_PangeaArriveAgainFollows:
+	msgbox HoennSeek_Text_PangeaArriveAgainFollows, MSGBOX_DEFAULT
+	releaseall
+	end
+
+HoennSeek_EventScript_PangeaFaceEdgeCelebi:
+	turnobject OBJ_EVENT_ID_PLAYER, DIR_EAST @ a warp lands you facing south; turn to CELEBI
+	return
+
+@ THE EDGE's OnTransition: its CELEBI waits by the path only when yours can't follow.
+HoennSeek_EventScript_PangeaEdgeCelebiArm::
+	specialvar VAR_RESULT, HoennPangeaCelebiFollows
+	goto_if_eq VAR_RESULT, TRUE, HoennSeek_EventScript_PangeaEdgeCelebiHide
+	clearflag FLAG_HOENN_PANGEA_HIDE_EDGE_CELEBI
+	return
+
+HoennSeek_EventScript_PangeaEdgeCelebiHide:
+	setflag FLAG_HOENN_PANGEA_HIDE_EDGE_CELEBI
+	return
+
+@ 2.2-40: your CELEBI, following you anywhere in PANGEA (HoennPangeaCelebiFollowerScript).
+HoennSeek_EventScript_PangeaFollowerCelebi::
+	lock
+	faceplayer
+	playmoncry SPECIES_CELEBI, CRY_MODE_NORMAL
+	msgbox HoennSeek_Text_PangeaFollowerCelebiSound, MSGBOX_DEFAULT
+	waitmoncry
+	msgbox HoennSeek_Text_PangeaGoHome, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, YES, HoennSeek_EventScript_PangeaGoHome
+	msgbox HoennSeek_Text_PangeaStaySide, MSGBOX_DEFAULT
+	release
 	end
 
 HoennSeek_EventScript_PangeaEdgeCelebi::
@@ -211,22 +269,35 @@ HoennDebug_EventScript_PangeaUnlock::
 @ ---------------------------------------------------------------- 2.2-11 texts
 @ Drafts until the dialogue pass (2.2-33).
 
+HoennSeek_Text_PangeaShrineNoCelebi:
+	.string "The shrine is glowing softly.\p"
+	.string "It feels as if it's waiting for\n"
+	.string "a CELEBI. The one {PLAYER} caught\l"
+	.string "might know what this is about…$"
+
+HoennSeek_Text_PangeaCelebiComesOut:
+	.string "{PLAYER}'s CELEBI came out of\n"
+	.string "its POKé BALL by itself!$"
+
+HoennSeek_Text_PangeaFollowerCelebiSound:
+	.string "CELEBI: Biii!$"
+
 HoennSeek_Text_PangeaShrineGlows:
 	.string "The shrine is glowing softly.\p"
 	.string "It feels as if something inside\n"
 	.string "has been waiting for {PLAYER}.$"
 
 HoennSeek_Text_PangeaCelebiLooks:
-	.string "CELEBI looked at {PLAYER}, then at\n"
-	.string "every POKéMON {PLAYER} carries.\p"
+	.string "CELEBI looked at the shrine, then\n"
+	.string "at every POKéMON {PLAYER} carries.\p"
 	.string "It seems to know every road you've\n"
 	.string "walked, and every friend you made.\p"
 	.string "CELEBI wants to show you something\n"
 	.string "from long, long ago.$"
 
 HoennSeek_Text_PangeaGoAgain:
-	.string "CELEBI wants to take you back to\n"
-	.string "PANGEA. Will you go?$"
+	.string "Your CELEBI wants to take you back\n"
+	.string "to PANGEA. Will you go?$"
 
 HoennSeek_Text_PangeaArriveFirst:
 	.string "The forest is gone. A wide meadow\n"
@@ -235,7 +306,13 @@ HoennSeek_Text_PangeaArriveFirst:
 	.string "to a time when every region was\l"
 	.string "still one land, called PANGEA.\p"
 	.string "There are no trainers here, and no\n"
-	.string "one to catch. Only POKéMON, living.\p"
+	.string "one to catch. Only POKéMON, living.$"
+
+HoennSeek_Text_PangeaArriveFollows:
+	.string "Your CELEBI will stay by your side.\n"
+	.string "Talk to it when you want to go home.$"
+
+HoennSeek_Text_PangeaArriveWaits:
 	.string "CELEBI will wait here by the path.\n"
 	.string "Talk to it when you want to go home.$"
 
@@ -243,12 +320,19 @@ HoennSeek_Text_PangeaArriveAgain:
 	.string "CELEBI settles by the path to wait\n"
 	.string "for {PLAYER}.$"
 
+HoennSeek_Text_PangeaArriveAgainFollows:
+	.string "Your CELEBI floats along at\n"
+	.string "{PLAYER}'s side.$"
+
 HoennSeek_Text_PangeaGoHome:
 	.string "CELEBI is ready to take you home.\n"
 	.string "Go back to ILEX FOREST?$"
 
 HoennSeek_Text_PangeaStay:
 	.string "CELEBI will wait here for you.$"
+
+HoennSeek_Text_PangeaStaySide:
+	.string "CELEBI will stay by your side.$"
 
 HoennSeek_Text_PangeaKurtClose:
 	.string "KURT: {PLAYER}, have you been past\n"
@@ -263,7 +347,7 @@ HoennSeek_Text_PangeaKurtOpen:
 	.string "KURT: {PLAYER}! The shrine in ILEX\n"
 	.string "FOREST is glowing! I saw it myself.\p"
 	.string "That's CELEBI's doing, no doubt.\n"
-	.string "It's been waiting for you. Go!$"
+	.string "Take your own CELEBI along. Go!$"
 
 HoennSeek_Text_CallPangeaElm:
 	.string "Hello, {PLAYER}? It's PROF. ELM!\p"
@@ -274,7 +358,9 @@ HoennSeek_Text_CallPangeaElm:
 	.string "someone. And look at you: every\l"
 	.string "league, a full POKéDEX, and RED!\p"
 	.string "If anyone's being called, it's you.\n"
-	.string "Go and see the shrine, {PLAYER}!$"
+	.string "Go and see the shrine, {PLAYER}!\p"
+	.string "Oh, and take the CELEBI you caught.\n"
+	.string "I bet it knows what's going on.$"
 
 HoennDebug_Text_PangeaUnlock:
 	.string "Every PANGEA unlock condition now\n"
