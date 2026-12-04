@@ -21,7 +21,8 @@ plays it the way a player would, in one go, on the debug ROM and mkbase.sh's sav
         -> HIGHLANDS -> DUNES -> HIGHLANDS -> CAVERNS -> RUINS (the gate opens) -> HEART.
      After each map: its visited flag, a screenshot, and the stream's slot count.
   3. THE END: talk to CLAUDE, say YES, let the credits run, Continue from the title
-     screen; you must wake at the ILEX shrine (32,37), and MAY's call must ring.
+     screen; you must wake at the ILEX shrine (32,37), and ETHAN or LYRA must find you
+     there (2.2-39; MAY's call before that).
 
 CLAUDE's message is never read into this script's output or screenshotted (2.2 plan,
 section 2): during the scene the script only presses A and waits.
@@ -398,11 +399,12 @@ def finale(state):
     e.run(cmds)
     n, x, y, _ = e.where("_pp_woke.ss")
     check(n.startswith("IlexForest") and (x, y) == (32, 37), f"Continue wakes you at the ILEX shrine (32,37): {n} ({x},{y})")
-    t = e.talk("_pp_woke.ss", "_pp_woke2.ss", presses=4, wait=100)
+    t = e.talk("_pp_woke.ss", "_pp_woke2.ss", presses=14, wait=100)
     print(f"  wake-up line: {t[:2]}", flush=True)
-    s = e.go("_pp_woke2.ss", *pt.map_id("MAP_ROUTE34_HNS"), 23, 22, "_pp_r34.ss")
-    calls = phone_walk(s, "_pp_may.ss", "MAY", f"{OUT}/3_may_call")
-    check(any("MAY" in c for c in calls), f"MAY's call rings: {[c for c in calls if 'MAY' in c][:1]}")
+    # 2.2-39: ETHAN or LYRA run in and find you (MAY's call is retired).
+    check(any("There you are" in x for x in t), f"ETHAN or LYRA find you at the shrine: {t[2:4]}")
+    n, x, y, _ = e.where("_pp_woke2.ss")
+    check(n.startswith("IlexForest"), f"the scene ends with you still in ILEX: {n} ({x},{y})")
 
 
 def main():

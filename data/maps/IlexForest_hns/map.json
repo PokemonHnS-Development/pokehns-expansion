@@ -522,6 +522,20 @@
       "trainer_sight_or_berry_tree_id": "0",
       "script": "IlexForest_EventScript_Item_FalseSwipe",
       "flag": "FLAG_ITEM_ILEX_FOREST_TM_FALSE_SWIPE"
+    },
+    {
+      "local_id": "LOCALID_HOENN_ILEX_NEIGHBOR",
+      "graphics_id": "OBJ_EVENT_GFX_VAR_E",
+      "x": 25,
+      "y": 38,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "0x0",
+      "flag": "FLAG_HOENN_HIDE_PANGEA_NEIGHBOR"
     }
   ],
   "warp_events": [

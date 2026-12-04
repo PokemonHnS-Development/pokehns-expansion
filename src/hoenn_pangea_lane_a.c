@@ -342,10 +342,8 @@ u16 Hoenn22LaneADueCall(void)
     if (!FlagGet(FLAG_HOENN_CALL_PANGEA_ELM) && !FlagGet(FLAG_HOENN_PANGEA_ENTERED)
      && !HoennInPangea() && PangeaUnlocked())
         return HOENN_CALL_PANGEA_ELM;
-    // MAY: back from the heart (plan 3.9). PROF. ELM told PROF. BIRCH, who told her.
-    if (!FlagGet(FLAG_HOENN_CALL_PANGEA_MAY) && FlagGet(FLAG_HOENN_PANGEA_CREDITS_SEEN)
-     && FlagGet(FLAG_HOENN_BM_PHONE) && !HoennInPangea())
-        return HOENN_CALL_PANGEA_MAY;
+    // (2.2-39: MAY's call after the heart is gone. ETHAN or LYRA find you at
+    // the ILEX shrine in person instead; Aidan, Dec 4: it happens in Johto.)
     return Hoenn22LaneBDueCall(); // lane B's 2.2 calls come next
 }
 

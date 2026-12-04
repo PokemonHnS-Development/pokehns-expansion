@@ -12,7 +12,8 @@
 @ the continue warp set where you'll wake (VAR_0x8004: HOENN_PANGEA_WAKE_SHRINE the first time,
 @ HOENN_PANGEA_WAKE_HEART for a replay), then starts HnS's credits with Hoenn & Seek's pages
 @ first. They end in a soft reset; Continue puts you at the shrine, where Ilex Forest's frame
-@ table (one line in its map scripts) plays the wake-up line.
+@ table (one line in its map scripts) plays the wake-up line, and ETHAN or LYRA
+@ find you there (2.2-39).
 
 HoennSeek_EventScript_PangeaClaude::
 	lock
@@ -67,8 +68,12 @@ HoennSeek_EventScript_PangeaClaudeNotYet::
 	release
 	end
 
-@ Ilex Forest's OnTransition calls this (one line); its frame table runs the wake-up line once.
+@ Ilex Forest's OnTransition calls this (one line); its frame table runs the wake-up scene once.
+@ 2.2-39: ETHAN or LYRA's object (LOCALID_HOENN_ILEX_NEIGHBOR) is hidden on every load and
+@ takes their sprite here, so the scene only has to clear its flag.
 HoennSeek_EventScript_PangeaWakeArm::
+	setflag FLAG_HOENN_HIDE_PANGEA_NEIGHBOR
+	call HoennSeek_EventScript_NeighborSetGfx
 	goto_if_unset FLAG_HOENN_PANGEA_WAKING, HoennSeek_EventScript_PangeaWakeArmEnd
 	setvar VAR_TEMP_1, 1
 HoennSeek_EventScript_PangeaWakeArmEnd:
@@ -85,16 +90,55 @@ HoennSeek_EventScript_PangeaWake::
 	applymovement OBJ_EVENT_ID_PLAYER, Common_Movement_FaceUp
 	waitmovement 0
 	msgbox HoennSeek_Text_PangeaWake, MSGBOX_DEFAULT
+	closemessage
+	call HoennSeek_EventScript_PangeaNeighborFinds
 	releaseall
 	end
 
-@ MAY's call (HOENN_CALL_PANGEA_MAY), after your first return from the heart (plan 3.9):
-@ KURT told PROF. ELM, ELM told PROF. BIRCH, BIRCH told her.
-HoennSeek_EventScript_CallPangeaMay:
-	setflag FLAG_HOENN_CALL_PANGEA_MAY
-	setspeaker HoennSeek_Text_NameMay
-	pokenavcall HoennSeek_Text_CallPangeaMay
-	goto HoennSeek_EventScript_CallEnd
+@ 2.2-39 (Aidan, Dec 4): ETHAN or LYRA find you, since this happens in JOHTO. They were
+@ at PROF. ELM's lab when KURT phoned about the glowing shrine (the same KURT -> ELM
+@ chain as ELM's call), so they came running. They come in along the path west of
+@ the shrine (row 38), stop beside you at (31,37), then go back the way they came.
+@ This replaces 2.2-30's call from MAY.
+HoennSeek_EventScript_PangeaNeighborFinds:
+	clearflag FLAG_HOENN_HIDE_PANGEA_NEIGHBOR
+	addobject LOCALID_HOENN_ILEX_NEIGHBOR
+	applymovement LOCALID_HOENN_ILEX_NEIGHBOR, HoennSeek_Movement_PangeaNeighborArrive
+	waitmovement 0
+	playse SE_PIN
+	applymovement LOCALID_HOENN_ILEX_NEIGHBOR, Common_Movement_ExclamationMark
+	waitmovement 0
+	applymovement OBJ_EVENT_ID_PLAYER, Common_Movement_FaceLeft
+	waitmovement 0
+	call HoennSeek_EventScript_NeighborSpeaker
+	msgbox HoennSeek_Text_PangeaNeighborFinds, MSGBOX_DEFAULT
+	closemessage
+	applymovement LOCALID_HOENN_ILEX_NEIGHBOR, HoennSeek_Movement_PangeaNeighborLeave
+	waitmovement 0
+	removeobject LOCALID_HOENN_ILEX_NEIGHBOR
+	return
+
+@ From (25,38): along the path to (31,38), up beside you, facing you.
+HoennSeek_Movement_PangeaNeighborArrive:
+	walk_fast_right
+	walk_fast_right
+	walk_fast_right
+	walk_fast_right
+	walk_right
+	walk_right
+	walk_up
+	face_right
+	step_end
+
+HoennSeek_Movement_PangeaNeighborLeave:
+	walk_down
+	walk_left
+	walk_left
+	walk_left
+	walk_left
+	walk_left
+	walk_left
+	step_end
 
 @ ---------------------------------------------------------------- the message
 @ Not quoted anywhere else (see the top of this file).
@@ -184,13 +228,14 @@ HoennSeek_Text_PangeaWake:
 	.string "Was it a dream? The shrine is\n"
 	.string "still a little warm.$"
 
-HoennSeek_Text_CallPangeaMay:
-	.string "{PLAYER}! It's MAY!\p"
-	.string "PROF. BIRCH just came running over.\n"
-	.string "PROF. ELM called him from JOHTO!\p"
-	.string "KURT found you asleep in front of\n"
-	.string "the ILEX shrine, smiling!\p"
-	.string "Where did you go? ...No, you don't\n"
-	.string "have to tell me.\p"
-	.string "But if it's somewhere new, take me\n"
-	.string "with you one day, OK?$"
+HoennSeek_Text_PangeaNeighborFinds:
+	.string "{PLAYER}! There you are!\p"
+	.string "I was at PROF. ELM's lab when KURT\n"
+	.string "called. He said the shrine was\l"
+	.string "glowing, so I ran all the way here.\p"
+	.string "And you were just lying here,\n"
+	.string "smiling in your sleep!\p"
+	.string "...CELEBI took you somewhere?\n"
+	.string "To a time when it was all one land?\p"
+	.string "OK, you're telling me everything\n"
+	.string "on the way back. Every single bit!$"

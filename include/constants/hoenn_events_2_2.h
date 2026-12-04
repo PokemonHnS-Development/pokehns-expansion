@@ -132,10 +132,15 @@
 #define FLAG_HOENN_PANGEA_MET_CLAUDE   (HOENN_22_LANE_A_FLAGS + 0x06) // CLAUDE has given you the message
 #define FLAG_HOENN_PANGEA_CREDITS_SEEN (HOENN_22_LANE_A_FLAGS + 0x07) // the credits have rolled from THE HEART once
 #define FLAG_HOENN_PANGEA_WAKING       (HOENN_22_LANE_A_FLAGS + 0x08) // set before the credits save; the wake-up scene clears it
-#define FLAG_HOENN_CALL_PANGEA_MAY     (HOENN_22_LANE_A_FLAGS + 0x09) // MAY's call after the first return from the heart (call 161)
+#define FLAG_HOENN_CALL_PANGEA_MAY     (HOENN_22_LANE_A_FLAGS + 0x09) // retired in 2.2-39 (MAY's call; ETHAN/LYRA find you in person now). Don't reuse.
 // HoennPangeaRollCredits (VAR_0x8004): where you wake after the credits.
 #define HOENN_PANGEA_WAKE_SHRINE 0 // the ILEX shrine (32,37): the first time, and the plan's "wake at the shrine"
 #define HOENN_PANGEA_WAKE_HEART  1 // beside CLAUDE: a replay from CLAUDE
+
+// ---- 2.2-39: ETHAN or LYRA find you at the ILEX shrine (hoenn_pangea_claude.inc) --
+// The wake-up scene's ETHAN/LYRA object (LOCALID_HOENN_ILEX_NEIGHBOR). Set on
+// every ILEX FOREST load; the scene clears it, walks them in and removes them.
+#define FLAG_HOENN_HIDE_PANGEA_NEIGHBOR (HOENN_22_LANE_A_FLAGS + 0x0A)
 
 // ==== Lane B (2.2) ==========================================================
 // (2.2 lane B's flags and vars go here: HOENN_22_LANE_B_FLAGS + n,
