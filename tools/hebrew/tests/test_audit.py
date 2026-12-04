@@ -240,5 +240,81 @@ class RelearnerBudgetTest(unittest.TestCase):
         self.assertEqual(fonts[0], 'FONT_NORMAL')
 
 
+class SymbolSubstPremisesTest(unittest.TestCase):
+    """audit.SYMBOL_SUBST measures the opposing trainer's two-Pokemon line with species names. These
+    checks read the tree beside the tools and fail if a premise of that exemption stops holding."""
+    REPO = os.path.dirname(os.path.dirname(TOOLS))
+    RECORD_MIX_ENTRIES = ('CableClub_EventScript_RecordCorner', 'CableClub_EventScript_WirelessRecordMix')
+
+    def read(self, rel):
+        p = os.path.join(self.REPO, rel)
+        if not os.path.exists(p):
+            self.skipTest('no %s beside the tools' % rel)
+        with open(p, encoding='utf-8') as f:
+            return f.read()
+
+    def test_every_key_names_a_string_and_a_data_kind(self):
+        import textwidth as tw
+        for key, subst in audit.SYMBOL_SUBST.items():
+            path, sym = key.split(':', 1)
+            self.assertRegex(self.read(path), r'\b%s\[\]\s*=' % re.escape(sym), key)
+            for spec in subst.values():
+                for part in spec.split('+'):
+                    if part.startswith('data:'):
+                        self.assertTrue(tw.data_names(self.REPO, part[5:]), spec)
+
+    def test_no_trainer_party_names_its_pokemon(self):
+        # a Pokemon header is 'Species', 'Species (G)', 'Nickname (Species)' or 'Nickname (Species) (G)'
+        # (tools/trainerproc/main.c parse_pokemon_header): a nickname puts a name of two or more
+        # letters in the first parentheses
+        named = [line for line in self.read('src/data/trainers_hns.party').splitlines()
+                 if re.match(r'^[^\s=#/\-][^:\n]*?\(\s*[^)\s]{2,}\s*\)', line)]
+        self.assertEqual(named, [])
+
+    def test_record_mixing_stays_closed(self):
+        # The Battle Tower's nicknamed record-mixing trainers need the Record Corner. Its entries are
+        # offered only behind goto_if_set FLAG_VISITED_MAUVILLE_CITY, which H&S defines as flag 0.
+        self.assertRegex(self.read('include/constants/flags_hns.h'),
+                         r'(?m)^#define FLAG_VISITED_MAUVILLE_CITY\s+0\s*$')
+        files = {}
+        for top in ('data/scripts', 'data/maps'):
+            for dp, dn, fn in os.walk(os.path.join(self.REPO, top)):
+                for f in fn:
+                    if f.endswith(('.inc', '.s', '.json')):
+                        rel = os.path.relpath(os.path.join(dp, f), self.REPO)
+                        with open(os.path.join(dp, f), encoding='utf-8') as fh:
+                            files[rel] = fh.read()
+        if not files:
+            self.skipTest('no data/ beside the tools')
+
+        def refs(label):
+            """(file, enclosing label, line) of every line that names LABEL without defining it."""
+            out = []
+            for rel, text in files.items():
+                if label not in text:
+                    continue
+                cur = None
+                for line in text.splitlines():
+                    m = re.match(r'^(\w+)::?', line)
+                    if m:
+                        cur = m.group(1)
+                        continue
+                    if re.search(r'\b%s\b' % label, line):
+                        out.append((rel, cur, line.strip()))
+            return out
+        gate = re.compile(r'^goto_if_set FLAG_VISITED_MAUVILLE_CITY, \w+$')
+        for entry in self.RECORD_MIX_ENTRIES:
+            sites = refs(entry)
+            self.assertTrue(sites, entry)
+            for rel, caller, line in sites:
+                into = refs(caller)
+                if rel.endswith('scripts.inc') and rel.startswith('data/maps/'):
+                    self.assertEqual(into, [], '%s names %s and is reached by %s' % (caller, entry, into))
+                else:
+                    self.assertTrue(into, caller)
+                    for _, _, how in into:
+                        self.assertRegex(how, gate, '%s, which names %s' % (caller, entry))
+
+
 if __name__ == '__main__':
     unittest.main()

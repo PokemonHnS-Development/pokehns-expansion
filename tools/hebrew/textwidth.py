@@ -36,6 +36,8 @@ Placeholders ({PLAYER}, {STR_VAR_1}, {B_ATK_NAME_WITH_PREFIX}, ...) are expanded
   Wn          n copies of the widest Hebrew glyph of the font active at that point
   "text"      literal source text
   sym:A|B     the widest of the C strings named A, B in --symtree (e.g. sText_FoePkmnPrefix)
+  data:KIND   the widest name of KIND in --symtree: trainer_class (gTrainerClasses), trainer_name
+              (every fixed trainer name, or 7 letters for a name a player chose), species
   empty       nothing
 
 Library:
@@ -45,6 +47,7 @@ Library:
   m.width('...'), m.byte_length('...'), m.encode('...'), m.decode(b'...')
 """
 import argparse
+import glob
 import json
 import math
 import os
@@ -141,8 +144,12 @@ WORST_CASE = {
     'B_EFF_ABILITY': 'W16',
     'B_TRAINER1_CLASS': 'W12', 'B_TRAINER2_CLASS': 'W12', 'B_PARTNER_CLASS': 'W12', 'B_ATK_TRAINER_CLASS': 'W12',
     'B_TRAINER1_NAME': 'W10', 'B_TRAINER2_NAME': 'W10', 'B_PARTNER_NAME': 'W10', 'B_ATK_TRAINER_NAME': 'W10',
-    'B_TRAINER1_NAME_WITH_CLASS': 'W12+" "+W10', 'B_TRAINER2_NAME_WITH_CLASS': 'W12+" "+W10',
-    'B_PARTNER_NAME_WITH_CLASS': 'W12+" "+W10', 'B_ATK_TRAINER_NAME_WITH_CLASS': 'W12+" "+W10',
+    # the widest trainer class, a space and the widest trainer name a battle can print: the tree's
+    # fixed names, or a 7-letter name a player chose (link, Union Room, rival, record mixing)
+    'B_TRAINER1_NAME_WITH_CLASS': 'data:trainer_class+" "+data:trainer_name',
+    'B_TRAINER2_NAME_WITH_CLASS': 'data:trainer_class+" "+data:trainer_name',
+    'B_PARTNER_NAME_WITH_CLASS': 'data:trainer_class+" "+data:trainer_name',
+    'B_ATK_TRAINER_NAME_WITH_CLASS': 'data:trainer_class+" "+data:trainer_name',
     'B_LINK_PLAYER_NAME': 'W7', 'B_LINK_PARTNER_NAME': 'W7', 'B_LINK_OPPONENT1_NAME': 'W7',
     'B_LINK_OPPONENT2_NAME': 'W7', 'B_LINK_SCR_TRAINER_NAME': 'W7', 'B_PLAYER_NAME': 'W7', 'B_RIVAL_NAME': 'W7',
     'B_PC_CREATOR_NAME': 'sym:sText_Someones|sText_Lanettes|sText_Bills',
@@ -408,6 +415,50 @@ def find_c_string(tree, name, _cache={}):
     return val
 
 
+_DATA_CACHE = {}
+_C_LIT = r'_\("((?:[^"\\]|\\.)*)"\)'
+
+
+PLAYER_NAME_LETTERS = 7      # PLAYER_NAME_LENGTH: link, Union Room, rival and record-mixing names
+
+
+def data_names(tree, kind):
+    """Names a placeholder can print, read from TREE: trainer_class (gTrainerClasses), trainer_name
+    (every fixed trainer name, and 7 copies of the widest letter for a name a player chose) and species.
+    Raises TextError when TREE lacks a file or a kind finds no name, so a wrong tree cannot shrink a fill."""
+    key = (tree, kind)
+    if key in _DATA_CACHE:
+        return _DATA_CACHE[key]
+    if not tree:
+        raise TextError('data:%s needs a source tree (symtree)' % kind)
+
+    def rd(rel):
+        try:
+            return read_text(os.path.join(tree, rel))
+        except OSError as ex:
+            raise TextError('data:%s cannot read %s in %s: %s' % (kind, rel, tree, ex))
+    out = []
+    if kind == 'trainer_class':
+        out = re.findall(r'\[TRAINER_CLASS_\w+\]\s*=\s*\{\s*' + _C_LIT, rd('src/battle_main.c'))
+    elif kind == 'trainer_name':
+        for party in ('src/data/trainers_hns.party', 'src/data/battle_partners.party'):
+            out += [n.strip() for n in re.findall(r'^Name:[ \t]*(.*)$', rd(party), re.M) if '{' not in n]
+        for h in ('src/data/battle_frontier/battle_frontier_trainers.h', 'src/data/battle_frontier/battle_tent.h'):
+            out += re.findall(r'\.trainerName\s*=\s*' + _C_LIT, rd(h))
+        out += re.findall(r'\.name\s*=\s*' + _C_LIT, rd('src/data/battle_frontier/trainer_hill.h'))
+    elif kind == 'species':
+        for p in sorted(glob.glob(os.path.join(tree, 'src/data/pokemon/species_info/*.h'))):
+            out += re.findall(r'\.speciesName\s*=\s*' + _C_LIT, read_text(p))
+    else:
+        raise TextError('unknown data: kind %r' % kind)
+    if not out:
+        raise TextError('data:%s found no names in %s' % (kind, tree))
+    if kind == 'trainer_name':
+        out.append(Fill(PLAYER_NAME_LETTERS, 'max', 'data:trainer_name'))
+    _DATA_CACHE[key] = out
+    return out
+
+
 # ---------------------------------------------------------------------------- the model
 
 class TextModel:
@@ -500,6 +551,8 @@ class TextModel:
                 continue
             if part.startswith('"') and part.endswith('"'):
                 units = self.encode(part[1:-1], errors=errors)
+            elif part.startswith('data:'):
+                units = self._data_units(part[5:], errors)
             elif part.startswith('sym:'):
                 units = self._sym_units(part[4:].split('|'), errors)
             else:
@@ -509,6 +562,17 @@ class TextModel:
                 units = [NBSP if u == SPACE else u for u in units]
             out.extend(units)
         return out
+
+    def _data_units(self, kind, errors):
+        """The widest of the names the tree defines for KIND (data_names), in the active font's widths."""
+        cands = data_names(self.symtree, kind)
+        best, best_w = [], -1
+        for c in cands:
+            units = [c] if isinstance(c, Fill) else self.encode(c, errors=errors)
+            w = self.layout(units, 1)[0].width if units else 0
+            if w > best_w:
+                best, best_w = units, w
+        return best
 
     def _sym_units(self, names, errors):
         best, best_w = [], -1
