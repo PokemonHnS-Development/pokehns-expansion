@@ -975,3 +975,12 @@ Lane B's `## 2.0 part NN` sections go below this line, at the end of the file.
 - [ ] **BLACKTHORN:** after CLAIR's badge, before the Johto title, they walk up near the south exit about ROUTE 45 back to NEW BARK. (Emulator-tested from the north at (21,44).) Can you slip past them along the sides? They don't show in VIOLET, AZALEA, GOLDENROD or ECRUTEAK any more.
 - [ ] LILYCOVE DEPT. STORE 5F's doll clerk sells only Hoenn dolls (8); GOLDENROD's Johto and CELADON's Kanto lists are unchanged. (Emulator-tested.)
 - [ ] ROUTE 111's SECRET POWER man: with TM43 he says one short line and walks off; the SLATEPORT TM salesman shows up after.
+## 2.3 P11a — OFFICER JENNY's Johto cases (Dec 4)
+- [ ] **Play the five Johto cases in story order** (emulator-tested with gates poked, `tools/hoenn/emu/playtest23/jenny_run.py`): CHERRYGROVE (30,16) from the start (SENTRET by ROUTE 30's berry trees), AZALEA (51,12) after BUGSY (the WELL wait line before), OLIVINE (20,44) at 4 badges (ROUTE 40 grunt at (15,8)), GOLDENROD's UNDERGROUND entrance (two wait lines, then the tunnel grunt once the RADIO TOWER is free), BLACKTHORN (20,42) at 7 badges (the ICE PATH SNEASEL hoard). Does each case come up naturally when you first reach the city, and does each lead read well?
+- [ ] Her call rings outdoors after each report (not after the last): does it come at a sensible time, and never after you've already met her in the new city?
+- [ ] Losing to a grunt leaves him there; talking to her meanwhile gives the reminder.
+- [ ] Finishing Johto gives the GROWLITHE (Lv 35, LUXURY BALL, EXTREMESPEED). With party and boxes full she keeps it until you come back (not tested).
+- [ ] SNEASEL hoard taken before she asks: she says "you already did it?" and goes straight to the report (emulator-tested).
+- [ ] Bag full when she gives a reward: she says she owes you one and the case still closes (not tested).
+- [ ] Her placeholder sprite is HnS's male officer: swap in the real JENNY sprite when Aidan's art is ready (one `"gfx"` line per region).
+- [ ] Journal: five "Case:" rows on the Johto page go ??? → heard at her brief → found at her report.

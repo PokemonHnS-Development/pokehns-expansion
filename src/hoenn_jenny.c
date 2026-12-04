@@ -314,7 +314,9 @@ static void SetCallsRung(u32 region, u32 count)
 
 // The region whose call is due, or HOENN_JENNY_REGIONS. A call is due once she has
 // moved on (cases solved > calls rung) and isn't done with the region (the last
-// case's goodbye is said in person, so it's marked rung without a call).
+// case's goodbye is said in person, so it's marked rung without a call). If you
+// reach her new city and she briefs you before the call rings (calls wait for
+// each other), the call would be old news: it's marked rung without ringing.
 static u32 DueCallRegion(void)
 {
     u32 i;
@@ -326,7 +328,7 @@ static u32 DueCallRegion(void)
 
         if (r->caseCount == 0 || CallsRung(i) >= solved)
             continue;
-        if (solved >= r->caseCount)
+        if (solved >= r->caseCount || Step(r) != HOENN_JENNY_STEP_NEW)
         {
             SetCallsRung(i, solved);
             continue;
