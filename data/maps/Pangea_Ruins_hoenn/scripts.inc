@@ -3,9 +3,21 @@
 @ Joins: west gap to CAVERNS, south gap to THE SHORE (data/hoenn/pangea/joins.json); east gap to THE HEART (2.2-23).
 @ The heart's gate: two statues at (61,26-27) and (61,30-31) leave a doorway at (61,28-29), whose triggers turn
 @ you back until the other eleven biomes are visited (plan 3.6; specialvar HoennPangeaHeartGate,
-@ src/hoenn_pangea_lane_a.c). The three chambers are sealed: their doors are solid, with a sign each.
+@ src/hoenn_pangea_lane_a.c) and switch off once it's open (VAR_TEMP_2, 2.2 fixes). The three chambers are sealed: their doors are solid, with a sign each.
 Pangea_Ruins_hoenn_MapScripts::
+	map_script MAP_SCRIPT_ON_TRANSITION, Pangea_Ruins_hoenn_OnTransition
 	.byte 0
+
+@ 2.2 fixes (Dec 4): once the gate is open its doorway triggers switch off, so
+@ passing through no longer runs a script (it was a short lock each time). They
+@ use VAR_TEMP_2, not VAR_TEMP_0: every join trigger on this map needs VAR_TEMP_0 at 0.
+Pangea_Ruins_hoenn_OnTransition:
+	call_if_set FLAG_HOENN_PANGEA_GATE_OPENED, Pangea_Ruins_hoenn_EventScript_GateTriggersOff
+	end
+
+Pangea_Ruins_hoenn_EventScript_GateTriggersOff:
+	setvar VAR_TEMP_2, 1
+	return
 
 Pangea_Ruins_hoenn_EventScript_HeartGate::
 	lockall
@@ -19,6 +31,7 @@ Pangea_Ruins_hoenn_EventScript_HeartGate::
 	end
 
 Pangea_Ruins_hoenn_EventScript_HeartGateOpen::
+	setvar VAR_TEMP_2, 1 @ the doorway's triggers are off from now on
 	goto_if_set FLAG_HOENN_PANGEA_GATE_OPENED, Pangea_Ruins_hoenn_EventScript_HeartGateEnd
 	setflag FLAG_HOENN_PANGEA_GATE_OPENED
 	msgbox Pangea_Ruins_hoenn_Text_HeartGateOpens, MSGBOX_DEFAULT

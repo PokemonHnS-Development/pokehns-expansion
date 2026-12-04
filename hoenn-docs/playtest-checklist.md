@@ -921,6 +921,11 @@ Lane B's `## 2.0 part NN` sections go below this line, at the end of the file.
 - [ ] PANGEA (2.2-35b): talk to a few Pokémon in each biome three or four times. Every other talk should be its own line (NAME: …), with its group's line in between. In the DUNE SEA, EMBER PEAKS and FROSTREACH every fourth talk is about the sand, ash or snow; in OLD FOREST and RIVERLANDS on a rain day, about the rain; in the HIGHLANDS on a fog day, the fog. Claude checked LUNATONE's sand line and CHARMELEON's ash line in the emulator; rain and fog only through the generator. A sleeping Pokémon (GROUDON, TORKOAL, SNORLAX) should keep saying its group's line, and THE HEART's CELEBI should still ask about day and night.
 - [ ] Read the 94 new PANGEA species' lines (end of `data/hoenn/mon_voice_lines.txt`) and say which sound wrong.
 
+### 2.2 fixes (Dec 4)
+- [ ] DIGLETT's holes (TestB or any POP spot in PANGEA): walk over a DIGLETT's tile while it's underground. You should walk right over it, and it shouldn't pop up under you; it comes up once you step off. Claude checked this in the emulator (and that the old build blocked you).
+- [ ] Follower reactions: walk past several groups without stopping. You should never freeze; a reaction that starts as you walk away just ends, and your follower keeps up. Stand still near a group to see the full reaction. THE HEART's CELEBI with a CELEBI lead should still stop you for its long stare.
+- [ ] The heart's gate: once it's open, walk back and forth through the doorway in the SUNKEN RUINS. No pause, no text, and the join into THE HEART works.
+
 ### 2.2 sweep and pre-pass (2.2-31, 32)
 - [ ] Follow Brock's route in `2.2-prepass.md` (2.2-32b) on a real save. Claude's run covered the unlock with the real conditions, every join walked, the gate, the finale, the credits, the wake-up and both calls, not battles, menus or saving inside PANGEA.
 - [ ] The heart's gate with an unannounced AWARDS wallpaper (a chain or a friend win you haven't heard the news for): every new wallpaper is named, then PANGEA.
