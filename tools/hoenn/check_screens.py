@@ -26,7 +26,9 @@ What can't be on screen together counts once:
     and night is reported;
   - objects on the same tile (weekday guardians, lead bull breeds, swapped
     scene objects): one at a time, and its palette only counts if none of its
-    variants' palettes is already on screen.
+    variants' palettes is already on screen;
+  - flag groups that the story never shows together (EXCLUSIVE below, e.g.
+    GOLDENROD's townspeople vs. ROCKET's takeover): the worse side is reported.
 Anything else with a flag is assumed visible (the worst case).
 
 Not counted: reflections of map objects in water (each reflected object needs
@@ -69,6 +71,15 @@ PALETTE_BUDGET = PALETTE_SLOTS - RESERVED_PALETTES   # 9
 WIN_LEFT, WIN_RIGHT, WIN_UP, WIN_DOWN = 9, 10, 7, 9
 
 DAY_FLAG, NIGHT_FLAG = "FLAG_DAY_POKEMON", "FLAG_NIGHT_POKEMON"
+# Flag groups whose objects are never visible at the same time: (side A, side B).
+# Each must be a story fact, checked in the scripts that set the flags.
+EXCLUSIVE = [
+    # 2.3 P11: GOLDENROD during ROCKET's takeover (state 6-9). Mahogany sets
+    # FLAG_HIDE_GOLDENROD_NPCS and clears FLAG_HIDE_GOLDENROD_ROCKETS together;
+    # the RADIO TOWER's rescue sets ROCKETS before it clears NPCS. JENNY's standoff
+    # shows only during state 6-9 (HoennUpdateJenny), when ROCKETS is clear.
+    ({"FLAG_HIDE_GOLDENROD_NPCS"}, {"FLAG_HIDE_GOLDENROD_ROCKETS", "FLAG_HOENN_JENNY_HIDE_STANDOFF"}),
+]
 BASELINE = P("data/hoenn/screen_baseline.json")
 
 
@@ -155,16 +166,28 @@ def coverage(h, w, obj):
     return c
 
 
+def scenarios():
+    """Every combination of day/night and one side of each EXCLUSIVE group hidden."""
+    out = [{DAY_FLAG}, {NIGHT_FLAG}]
+    for a, b in EXCLUSIVE:
+        out = [h | side for h in out for side in (a, b)]
+    return out
+
+
 def count_map(m, scenario):
-    """(objects, palettes, (x, y) of the worst tile) for one scenario ('day' / 'night')."""
+    """(objects, palettes, (x, y) of the worst tile) for one scenario: 'day' / 'night'
+    or a set of flags whose objects are hidden."""
     can = standable(m["layout"])
     h, w = can.shape
-    hidden = NIGHT_FLAG if scenario == "night" else DAY_FLAG
+    if isinstance(scenario, str):
+        hidden = {NIGHT_FLAG if scenario == "night" else DAY_FLAG}
+    else:
+        hidden = scenario
     objs = []
     for o in m.get("object_events", []):
         if o.get("type") == "clone" or "graphics_id" not in o:
             continue
-        if o.get("flag") == hidden:
+        if o.get("flag") in hidden:
             continue
         objs.append(o)
     groups = {}
@@ -208,7 +231,7 @@ def check(only=None):
             continue
         if m["layout"] not in LAYOUTS or not m.get("object_events"):
             continue
-        res = [count_map(m, s) for s in ("day", "night")]
+        res = [count_map(m, s) for s in scenarios()]
         o = max(r[0] for r in res)
         p = max(r[1] for r in res)
         at = max(res, key=lambda r: (r[0], r[1]))[2]

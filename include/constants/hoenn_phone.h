@@ -107,5 +107,6 @@
 #define HOENN_CALL_SABRINA_CHAIN (HOENN_CALL_21_LANE_B_FIRST + 7) // 2.3 P9c: May heard SABRINA's letter story
 #define HOENN_CALL_JUAN_CHAIN (HOENN_CALL_21_LANE_B_FIRST + 8) // 2.3 P9d: May was in JUAN's audience
 #define HOENN_CALL_FESTIVALS   (HOENN_CALL_21_LANE_B_FIRST + 9) // 2.3 P6: Brendan, Hoenn's festival days (+5..+8 are 2.3 P9's chains)
+#define HOENN_CALL_JENNY       (HOENN_CALL_21_LANE_B_FIRST + 10) // 2.3 P11: OFFICER JENNY calls from her new city (all three sisters)
 
 #endif // GUARD_CONSTANTS_HOENN_PHONE_H

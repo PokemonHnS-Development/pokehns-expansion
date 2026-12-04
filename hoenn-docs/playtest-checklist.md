@@ -1006,3 +1006,16 @@ Lane B's `## 2.0 part NN` sections go below this line, at the end of the file.
 ## Evening hours in the text (Dec 4)
 - [ ] Journal → TODAY between 6 and 7 PM: the DESERT SONG, MIRAGE TOWER, CHARMANDER, KANGASKHAN baby and SCIZOR rows say "In the evening, 6 to 7 PM."; the evening + night rows (Feebas pond and friends, ROUTE 120's storm) say "From 6 PM until dawn." Do they read well in the green line?
 - [ ] The hint NPCs for those five (Fallarbor/Route 111 desert, Lavaridge chime lady, Cerulean nurse, National Park, Safari Zone) now name six (to seven). Natural enough?
+
+## 2.3 P11a — OFFICER JENNY's Johto cases (Dec 4)
+- [ ] **Play the five Johto cases in story order** (emulator-tested with gates poked, `tools/hoenn/emu/playtest23/jenny_run.py`): CHERRYGROVE (30,16) from the start (SENTRET by ROUTE 30's berry trees), AZALEA (51,12) after BUGSY (the WELL wait line before), OLIVINE (20,44) at 4 badges (ROUTE 40 grunt at (15,8)), GOLDENROD's UNDERGROUND entrance (two wait lines, then the tunnel grunt once the RADIO TOWER is free), BLACKTHORN (20,42) at 7 badges (the ICE PATH SNEASEL hoard). Does each case come up naturally when you first reach the city, and does each lead read well?
+- [ ] Her call rings outdoors after each report (not after the last): does it come at a sensible time, and never after you've already met her in the new city?
+- [ ] Losing to a grunt leaves him there; talking to her meanwhile gives the reminder.
+- [ ] Finishing Johto gives the GROWLITHE DOLL (emulator-tested). With the PC's decorations full she keeps it until you come back (not tested). Place it in a base.
+- [ ] Story NPCs mention her once after each case (emulator-tested with pokes): ELM, KURT, the CIANWOOD pharmacist, the RADIO TOWER DIRECTOR, CLAIR. Do the lines fit where you meet them in a real playthrough (ELM may be mid-errand)?
+- [ ] ROCKET's takeover (after MAHOGANY): JENNY, ARCANINE, KOFFING and the grunt in front of GOLDENROD's train station (emulator-tested). Check it on a real save from MAHOGANY to the RADIO TOWER's rescue, by day and night, and that she's back at the UNDERGROUND entrance after.
+- [ ] ELM's lab after SILVER's theft: the officer introduces herself as OFFICER JENNY, asks his name and says she'll be in CHERRYGROVE; she isn't in CHERRYGROVE before that scene, and her first brief thanks you for the name. Check on a real new game.
+- [ ] SNEASEL hoard taken before she asks: she says "you already did it?" and goes straight to the report (emulator-tested).
+- [ ] Bag full when she gives a reward: she says she owes you one and the case still closes (not tested).
+- [ ] Her placeholder sprite is HnS's male officer: swap in the real JENNY sprite when Aidan's art is ready (one `"gfx"` line per region).
+- [ ] Journal: five "Case:" rows on the Johto page go ??? → heard at her brief → found at her report.

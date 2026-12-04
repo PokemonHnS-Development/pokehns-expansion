@@ -511,6 +511,66 @@ HoennSeek_Text_JournalMortyWeekendsFoundText::
 HoennSeek_Text_JournalMortyWeekendsWhen::
 	.string "All day.$"
 
+HoennSeek_Text_JournalJennySentretHint::
+	.string "A lost SENTRET?$"
+
+HoennSeek_Text_JournalJennySentretTitle::
+	.string "Case: SENTRET$"
+
+HoennSeek_Text_JournalJennySentretRumor::
+	.string "OFFICER JENNY in CHERRYGROVE is\nlooking for a girl's SENTRET. It\lbolted toward ROUTE 30's\lberry trees.$"
+
+HoennSeek_Text_JournalJennySentretFoundText::
+	.string "A SENTRET by ROUTE 30's berry\ntrees. Once it was found, it ran\lhome by itself.$"
+
+HoennSeek_Text_JournalJennyTailsHint::
+	.string "A tail seller?$"
+
+HoennSeek_Text_JournalJennyTailsTitle::
+	.string "Case: tail seller$"
+
+HoennSeek_Text_JournalJennyTailsRumor::
+	.string "A ROCKET grunt on ROUTE 33 still\nsells SLOWPOKETAILS. OFFICER JENNY\lin AZALEA wants him stopped.$"
+
+HoennSeek_Text_JournalJennyTailsFoundText::
+	.string "The last SLOWPOKE WELL grunt,\nbeaten on ROUTE 33. He gave the\ltails back and went home to\lhis mom.$"
+
+HoennSeek_Text_JournalJennyMedicineHint::
+	.string "Fake medicine?$"
+
+HoennSeek_Text_JournalJennyMedicineTitle::
+	.string "Case: fake potion$"
+
+HoennSeek_Text_JournalJennyMedicineRumor::
+	.string "Someone on ROUTE 40's beach sells\n“SECRETPOTION” that's really sugar\lwater. OFFICER JENNY in OLIVINE\lsuspects ROCKET.$"
+
+HoennSeek_Text_JournalJennyMedicineFoundText::
+	.string "A ROCKET grunt selling sugar water\nas SECRETPOTION. The money was for\l“a radio thing” in GOLDENROD.$"
+
+HoennSeek_Text_JournalJennyUndergroundHint::
+	.string "One grunt short?$"
+
+HoennSeek_Text_JournalJennyUndergroundTitle::
+	.string "Case: last grunt$"
+
+HoennSeek_Text_JournalJennyUndergroundRumor::
+	.string "After the RADIO TOWER, one ROCKET\ngrunt never came out. He's hiding\lin a dead end of\lGOLDENROD's UNDERGROUND.$"
+
+HoennSeek_Text_JournalJennyUndergroundFoundText::
+	.string "The last ROCKET grunt in\nGOLDENROD, beaten in the\lUNDERGROUND. Nobody had told him\lROCKET broke up.$"
+
+HoennSeek_Text_JournalJennyIceThiefHint::
+	.string "Who's the thief?$"
+
+HoennSeek_Text_JournalJennyIceThiefTitle::
+	.string "Case: ice thief$"
+
+HoennSeek_Text_JournalJennyIceThiefRumor::
+	.string "OFFICER JENNY in BLACKTHORN wants\nto know who steals off the ICE\lPATH at night. CLAIR says it's\lclaws, not boots.$"
+
+HoennSeek_Text_JournalJennyIceThiefFoundText::
+	.string "Not ROCKET at all: a SNEASEL.\nROCKET's lost supplies were in its\lhoard, chewed open.$"
+
 HoennSeek_Text_JournalBulbasaurGardenHint::
 	.string "A secret garden?$"
 

@@ -108,6 +108,13 @@ static const u8 DecorDesc_LUVDISC_DOLL[] = _(
         "WALLACE stood up.");
 static const u16 DecorGfx_LUVDISC_DOLL[] = {OBJ_EVENT_GFX_MON_BASE + SPECIES_LUVDISC};
 
+// 2.3 P11: OFFICER JENNY's thanks for the first region's cases you finish.
+static const u8 DecorDesc_GROWLITHE_DOLL[] = _(
+    "The JENNY family's\n"
+        "thank-you. A police\n"
+        "GROWLITHE, on duty.");
+static const u16 DecorGfx_GROWLITHE_DOLL[] = {OBJ_EVENT_GFX_MON_BASE + SPECIES_GROWLITHE};
+
 #define HOENN_DECORATION_HEADERS \
     [DECOR_SUDOWOODO_DOLL] = {.id = DECOR_SUDOWOODO_DOLL, .name = _("SUDOWOODO DOLL"), .permission = DECORPERM_SPRITE, \
         .shape = DECORSHAPE_1x1, .category = DECORCAT_DOLL, .price = 6000, \
@@ -157,6 +164,9 @@ static const u16 DecorGfx_LUVDISC_DOLL[] = {OBJ_EVENT_GFX_MON_BASE + SPECIES_LUV
     [DECOR_LUVDISC_DOLL] = {.id = DECOR_LUVDISC_DOLL, .name = _("LUVDISC DOLL"), .permission = DECORPERM_SPRITE, \
         .shape = DECORSHAPE_1x1, .category = DECORCAT_DOLL, .price = 0, \
         .description = DecorDesc_LUVDISC_DOLL, .tiles = DecorGfx_LUVDISC_DOLL}, \
+    [DECOR_GROWLITHE_DOLL] = {.id = DECOR_GROWLITHE_DOLL, .name = _("GROWLITHE DOLL"), .permission = DECORPERM_SPRITE, \
+        .shape = DECORSHAPE_1x1, .category = DECORCAT_DOLL, .price = 0, \
+        .description = DecorDesc_GROWLITHE_DOLL, .tiles = DecorGfx_GROWLITHE_DOLL}, \
 
 #define HOENN_DECORATION_ICONS \
     [DECOR_SUDOWOODO_DOLL] = {NULL, NULL}, \
@@ -175,3 +185,4 @@ static const u16 DecorGfx_LUVDISC_DOLL[] = {OBJ_EVENT_GFX_MON_BASE + SPECIES_LUV
     [DECOR_GENGAR_DOLL] = {NULL, NULL}, \
     [DECOR_ABRA_DOLL] = {NULL, NULL}, \
     [DECOR_LUVDISC_DOLL] = {NULL, NULL}, \
+    [DECOR_GROWLITHE_DOLL] = {NULL, NULL}, \

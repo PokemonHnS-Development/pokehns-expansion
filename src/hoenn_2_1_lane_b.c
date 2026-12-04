@@ -95,6 +95,7 @@ void HoennUpdateLeaderWeekends(void)
     HoennUpdateFanChains(); // 2.1-21: a chain step can move a leader off their spot
     HoennUpdateRyan();      // 2.1-30: RYAN is in the lobby of today's run
     HoennUpdateFestivals(); // 2.3 P6: today's festivals are out
+    HoennUpdateJenny();     // 2.3 P11: OFFICER JENNY is in her current city
 }
 
 // TRUE while any leader is at their weekend spot (May's call).
@@ -143,6 +144,9 @@ u16 Hoenn21LaneBDueCall(void)
     // 2.3 P6: Brendan's dad took him to Hoenn's festivals as a kid.
     if (FlagGet(FLAG_HOENN_BM_PHONE) && FlagGet(FLAG_VISITED_SLATEPORT_CITY) && !FlagGet(FLAG_HOENN_CALL_FESTIVALS))
         return HOENN_CALL_FESTIVALS;
+    // 2.3 P11: OFFICER JENNY calls from the city she's moved to (she took your number from her report).
+    if (HoennJennyCallDue())
+        return HOENN_CALL_JENNY;
     return HOENN_CALL_NONE; // the end of the chain
 }
 
