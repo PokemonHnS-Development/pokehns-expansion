@@ -15,7 +15,9 @@ EMU_DIR holds a debug ROM as pt.gba/pt.elf, the harness and mkbase.sh's pt/base.
              reaction locked you, so some presses did nothing.
   c_gate     With FLAG_HOENN_PANGEA_GATE_OPENED set, walk east through the heart's
              doorway on Pangea_Ruins_hoenn (61,28). Fixed: no frame of the walk has
-             field controls locked. Before: the doorway trigger ran a script.
+             field controls locked. Before: the doorway trigger ran a script (here
+             the "shut" text, since the test sets only the flag, not the eleven
+             visits; on a real save it was a short pause with no text).
 """
 import os, sys, struct
 ROOT = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..", ".."))
