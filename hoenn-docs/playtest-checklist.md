@@ -1107,4 +1107,5 @@ Tested in the emulator on a Saturday: both voyages watched end to end (LILYCOVE 
 - [ ] BRIDGETTE and AIDAN aboard on their weekends (one friend a weekend, by the week number, among those you've met).
 - [ ] Losing a friend battle aboard: you wake at a POKéMON CENTER and the trip is over (no stuck cruise).
 - [ ] May's call after your first visit to LILYCOVE, and the journal's S.S. TIDAL row (Hoenn page; it counts toward BIRCH's JIRACHI DOLL).
+- [ ] CRUISE TICKET: beat JUAN in a real battle and get it after his BADGE and Rare Candies (only the beaten-before path was run in the emulator); OLIVINE's steward refuses you without it.
 
