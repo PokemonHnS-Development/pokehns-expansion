@@ -124,6 +124,8 @@ enum
 extern const u16 gPokedexOrder_Alphabetical[];
 extern const u16 gPokedexOrder_Height[];
 extern const u16 gPokedexOrder_Weight[];
+extern const u16 gPokedexOrder_HeightCount;
+extern const u16 gPokedexOrder_WeightCount;
 
 // static .rodata strings
 
@@ -2626,7 +2628,7 @@ static void CreatePokedexList(u8 dexMode, u8 order)
         }
         break;
     case ORDER_HEAVIEST:
-        for (i = NATIONAL_DEX_COUNT - 1; i >= 0; i--)
+        for (i = gPokedexOrder_WeightCount - 1; i >= 0; i--)
         {
             temp_dexNum = gPokedexOrder_Weight[i];
 
@@ -2640,7 +2642,7 @@ static void CreatePokedexList(u8 dexMode, u8 order)
         }
         break;
     case ORDER_LIGHTEST:
-        for (i = 0; i < NATIONAL_DEX_COUNT; i++)
+        for (i = 0; i < gPokedexOrder_WeightCount; i++)
         {
             temp_dexNum = gPokedexOrder_Weight[i];
 
@@ -2654,7 +2656,7 @@ static void CreatePokedexList(u8 dexMode, u8 order)
         }
         break;
     case ORDER_TALLEST:
-        for (i = NATIONAL_DEX_COUNT - 1; i >= 0; i--)
+        for (i = gPokedexOrder_HeightCount - 1; i >= 0; i--)
         {
             temp_dexNum = gPokedexOrder_Height[i];
 
@@ -2668,7 +2670,7 @@ static void CreatePokedexList(u8 dexMode, u8 order)
         }
         break;
     case ORDER_SMALLEST:
-        for (i = 0; i < NATIONAL_DEX_COUNT; i++)
+        for (i = 0; i < gPokedexOrder_HeightCount; i++)
         {
             temp_dexNum = gPokedexOrder_Height[i];
 

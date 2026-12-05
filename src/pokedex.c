@@ -330,6 +330,10 @@ static void ClearSearchParameterBoxText(void);
 // const rom data
 #include "data/pokemon/pokedex_orders.h"
 
+// The tables' lengths for pokedex_plus_hgss.c, where ARRAY_COUNT cannot see them.
+const u16 gPokedexOrder_HeightCount = ARRAY_COUNT(gPokedexOrder_Height);
+const u16 gPokedexOrder_WeightCount = ARRAY_COUNT(gPokedexOrder_Weight);
+
 static const struct OamData sOamData_ScrollBar =
 {
     .y = DISPLAY_HEIGHT,
