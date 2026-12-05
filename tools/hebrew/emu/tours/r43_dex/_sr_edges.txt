@@ -1,0 +1,53 @@
+# The search results' two ends and the moves across them, as _edges.txt for the main list.
+include _sr_top.txt
+snap s_top
+tap UP 4                                  # UP on the first result: wraps to the last
+waittaskx pokedex_plus_hgss:Task_HandleSearchResultsInput 120
+30 -
+snap s_top_up_wrap
+tap DOWN 4                                # DOWN on the last result: back to the first
+waittaskx pokedex_plus_hgss:Task_HandleSearchResultsInput 120
+30 -
+snap s_top_down_wrap
+tap DOWN 1
+snap s_down1_mid
+waittaskx pokedex_plus_hgss:Task_HandleSearchResultsInput 120
+30 -
+snap s_down1
+tap UP 1
+snap s_up1_mid
+waittaskx pokedex_plus_hgss:Task_HandleSearchResultsInput 120
+30 -
+snap s_up1
+tap RIGHT 4
+waittaskx pokedex_plus_hgss:Task_HandleSearchResultsInput 120
+30 -
+snap s_right
+tap LEFT 4
+waittaskx pokedex_plus_hgss:Task_HandleSearchResultsInput 120
+30 -
+snap s_left
+include _sr_bottom.txt
+snap s_bottom
+tap UP 1
+snap s_bottom_up1_mid
+waittaskx pokedex_plus_hgss:Task_HandleSearchResultsInput 120
+30 -
+snap s_bottom_up1
+tap DOWN 1
+snap s_bottom_down1_mid
+waittaskx pokedex_plus_hgss:Task_HandleSearchResultsInput 120
+30 -
+snap s_bottom_down1
+tap DOWN 4
+waittaskx pokedex_plus_hgss:Task_HandleSearchResultsInput 120
+30 -
+snap s_bottom_down_wrap
+tap UP 4
+waittaskx pokedex_plus_hgss:Task_HandleSearchResultsInput 120
+30 -
+snap s_bottom_up_wrap
+tap LEFT 4
+waittaskx pokedex_plus_hgss:Task_HandleSearchResultsInput 120
+30 -
+snap s_bottom_left

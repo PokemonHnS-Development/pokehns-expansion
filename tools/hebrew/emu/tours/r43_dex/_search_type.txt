@@ -1,0 +1,12 @@
+# SELECT -> SEARCH -> TYPE (menu row 2): the parameter list is open; the caller picks the type
+tap SELECT 4
+waittaskx pokedex_plus_hgss:Task_HandleSearchTopBarInput 600
+16 -
+tap A 4
+waittaskx pokedex_plus_hgss:Task_HandleSearchMenuInput 120
+tap DOWN 4
+16 -
+tap DOWN 4
+16 -
+tap A 4
+waittaskx pokedex_plus_hgss:Task_HandleSearchParameterInput 120

@@ -1,0 +1,10 @@
+# The main list in alphabetical order (SHIFT > ORDER), Johto save with every entry caught: the
+# list's ends and wraps (DECISIONS.md Q192).
+start saves/menuA_base.sav
+include _open.txt
+include _shift_order.txt
+tap DOWN 4                                # ALPHABETICAL
+16 -
+include _shift_go.txt
+snap oa_open
+include _edges.txt

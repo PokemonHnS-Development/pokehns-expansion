@@ -2711,6 +2711,29 @@ static void PrintMonDexNumAndName_2(u8 windowId, u8 fontId, const u8* str, u8 le
     AddTextPrinterParameterized4(windowId, fontId, left * 8 - 13, (top * 8) + 1, 0, 0, color, TEXT_SKIP_DRAW, str);
 }
 
+#if TEXT_RTL
+// The list draws the selected entry on its middle row with the five entries before and after it,
+// and UP on the first entry selects the last, DOWN on the last the first (TryDoPokedexScroll). So
+// the rows past either end show the entries from the other end, a circle, instead of blank rows;
+// the sprites above and below the selected one follow the rows. Only a list with an entry for every
+// row drawn (11, two of them under the frame) goes round, so that no entry is drawn twice; a
+// shorter list keeps its blank rows. Takes a list index from 5 before the first entry to 5 past
+// the last; one that does not go round stays out of range for the callers' checks.
+#define MON_LIST_ROWS_DRAWN 11
+static s32 GetWrappedMonListEntry(s32 entryNum)
+{
+    s32 count = sPokedexView->pokemonListCount;
+
+    if (count < MON_LIST_ROWS_DRAWN)
+        return entryNum;
+    if (entryNum < 0)
+        return entryNum + count;
+    if (entryNum >= count)
+        return entryNum - count;
+    return entryNum;
+}
+#endif
+
 // u16 ignored is passed but never used
 #define MON_LIST_X 2
 static void CreateMonListEntry(u8 position, u16 b, u16 ignored)
@@ -2726,6 +2749,9 @@ static void CreateMonListEntry(u8 position, u16 b, u16 ignored)
         entryNum = b - 5;
         for (i = 0; i <= 10; i++)
         {
+#if TEXT_RTL
+            entryNum = GetWrappedMonListEntry(b - 5 + i);
+#endif
             if (entryNum < 0 || entryNum >= OBTAINABLE_DEX_COUNT || sPokedexView->pokedexList[entryNum].dexNum == 0xFFFF)
             {
                 ClearMonListEntry(MON_LIST_X, i * 2, ignored);
@@ -2751,6 +2777,9 @@ static void CreateMonListEntry(u8 position, u16 b, u16 ignored)
         break;
     case 1: // Up
         entryNum = b - 5;
+#if TEXT_RTL
+        entryNum = GetWrappedMonListEntry(entryNum);
+#endif
         if (entryNum < 0 || entryNum >= OBTAINABLE_DEX_COUNT || sPokedexView->pokedexList[entryNum].dexNum == 0xFFFF)
         {
             ClearMonListEntry(MON_LIST_X, sPokedexView->listVOffset * 2, ignored);
@@ -2774,6 +2803,9 @@ static void CreateMonListEntry(u8 position, u16 b, u16 ignored)
         break;
     case 2: // Down
         entryNum = b + 5;
+#if TEXT_RTL
+        entryNum = GetWrappedMonListEntry(entryNum);
+#endif
         vOffset = sPokedexView->listVOffset + 10;
         if (vOffset >= LIST_SCROLL_STEP)
             vOffset -= LIST_SCROLL_STEP;
@@ -2868,7 +2900,11 @@ static void CreateMonSpritesAtPos(u16 selectedMon, u16 ignored)
     sPokedexView->selectedMonSpriteId = 0xFFFF;
 
     // Create top mon sprite
+#if TEXT_RTL
+    dexNum = GetPokemonSpriteToDisplay(GetWrappedMonListEntry(selectedMon - 1));
+#else
     dexNum = GetPokemonSpriteToDisplay(selectedMon - 1);
+#endif
     if (dexNum != 0xFFFF)
     {
         spriteId = CreatePokedexMonSprite(dexNum, SCROLLING_MON_X, 0x50);
@@ -2886,7 +2922,11 @@ static void CreateMonSpritesAtPos(u16 selectedMon, u16 ignored)
     }
 
     // Create bottom mon sprite
+#if TEXT_RTL
+    dexNum = GetPokemonSpriteToDisplay(GetWrappedMonListEntry(selectedMon + 1));
+#else
     dexNum = GetPokemonSpriteToDisplay(selectedMon + 1);
+#endif
     if (dexNum != 0xFFFF)
     {
         spriteId = CreatePokedexMonSprite(dexNum, SCROLLING_MON_X, 0x50);
@@ -2952,7 +2992,11 @@ static void CreateScrollingPokemonSprite(u8 direction, u16 selectedMon)
     switch (direction)
     {
     case 1: // up
+#if TEXT_RTL
+        dexNum = GetPokemonSpriteToDisplay(GetWrappedMonListEntry(selectedMon - 1));
+#else
         dexNum = GetPokemonSpriteToDisplay(selectedMon - 1);
+#endif
         if (dexNum != 0xFFFF)
         {
             spriteId = CreatePokedexMonSprite(dexNum, SCROLLING_MON_X, 0x50);
@@ -2965,7 +3009,11 @@ static void CreateScrollingPokemonSprite(u8 direction, u16 selectedMon)
             sPokedexView->listVOffset = LIST_SCROLL_STEP - 1;
         break;
     case 2: // down
+#if TEXT_RTL
+        dexNum = GetPokemonSpriteToDisplay(GetWrappedMonListEntry(selectedMon + 1));
+#else
         dexNum = GetPokemonSpriteToDisplay(selectedMon + 1);
+#endif
         if (dexNum != 0xFFFF)
         {
             spriteId = CreatePokedexMonSprite(dexNum, SCROLLING_MON_X, 0x50);
@@ -4832,7 +4880,7 @@ static u8 PrintCryScreenSpeciesName(u8 windowId, u16 num, u8 left, u8 top)
 #if RTL_STRING_REPORT
         RtlStringReport(GetSpeciesName(num));
 #endif
-#line 4832
+#line 4880
         break;
     case 0:
         for (i = 0; i < 5; i++)
@@ -5481,6 +5529,31 @@ static enum Move GetSelectedMove(u32 species, u32 selected)
     return MOVE_NONE; //It should never get here but it allows us to visually see errors
 }
 
+#if TEXT_RTL
+// The item box beside the move holds the disc icon and the TM/HM name, which English starts 5 px
+// past the icon ('TM40', 19 px). The Hebrew name, 'מ”מ 40', is 30 px and would run over the box's
+// right frame (window x 142). Drop the space after the abbreviation, take a narrower font when the
+// name is wider than the room, and end it 4 px inside the frame, which leaves it 3-4 px off the
+// icon: about the same blank on both sides, as English has. The bag keeps the item name with its space.
+#define MOVES_TOP_MACHINE_NAME_END   138
+#define MOVES_TOP_MACHINE_NAME_WIDTH 22
+static void PrintStatsScreenMachineName(u8 *name, u8 top)
+{
+    static const u8 color[3] = {TEXT_COLOR_TRANSPARENT, TEXT_DYNAMIC_COLOR_6, TEXT_COLOR_LIGHT_GRAY};
+    u8 *space = name;
+    u32 fontId;
+    s32 x;
+
+    while (*space != EOS && *space != CHAR_SPACE)
+        space++;
+    if (*space == CHAR_SPACE)
+        StringCopy(space, space + 1);
+    fontId = GetFontIdToFit(name, FONT_SMALL, 0, MOVES_TOP_MACHINE_NAME_WIDTH);
+    x = MOVES_TOP_MACHINE_NAME_END - GetStringWidth(fontId, name, 0);
+    AddTextPrinterParameterized4(WIN_STATS_MOVES_TOP, fontId, x, top, 0, 0, color, 0, name);
+}
+#endif
+
 static void PrintStatsScreen_Moves_Top(u8 taskId)
 {
     u8 moves_x = 5;
@@ -5521,7 +5594,11 @@ static void PrintStatsScreen_Moves_Top(u8 taskId)
         if (TMHMItemId)
         {
             CopyItemName(TMHMItemId, gStringVar1); //TM name
+#if TEXT_RTL
+            PrintStatsScreenMachineName(gStringVar1, moves_y + 9);
+#else
             PrintStatsScreenTextSmall(WIN_STATS_MOVES_TOP, gStringVar1, moves_x + 113, moves_y + 9);
+#endif
             item = TMHMItemId;
         }
         else
@@ -6740,12 +6817,14 @@ static void HandleTargetSpeciesPrintText(u32 targetSpecies, u32 base_x, u32 base
 }
 
 #if TEXT_RTL
-// The method after a target's name is placed 5 px per name byte (the small font's widest letter)
-// plus a margin past the name's x. Many Hebrew names are wider than that, and the method would
-// cover their colon and last letters. This is the first x past the 'NAME:' that
-// HandleTargetSpeciesPrintText draws at nameX, plus a space's width.
-#define EVO_METHOD_NAME_GAP 3
-static u32 GetEvoMethodMinX(u32 targetSpecies, u32 nameX)
+// English places the method after a target's name 5 px per name byte (the small font's widest
+// letter) plus 8 px and 4 px per depth level past the name's x. Its capitals are mostly 5 px
+// wide, so the method starts 1 px past the 'NAME:' and the colon's own blank makes a gap of 4 px,
+// 8 px a level down. Hebrew letters are narrower or wider than 5 px, so the estimate would leave a
+// wider gap or cover the colon: place the method from the real width of the 'NAME:' that
+// HandleTargetSpeciesPrintText draws at nameX, with English's gap.
+#define EVO_METHOD_NAME_GAP 1
+static u32 GetEvoMethodX(u32 targetSpecies, u32 nameX, u32 depthX)
 {
     bool32 seen = GetSetPokedexFlag(SpeciesToNationalPokedexNum(targetSpecies), FLAG_GET_SEEN);
     u32 fontId = GetSpeciesNameFontId(GetSpeciesNameWidthInChars(GetSpeciesName(targetSpecies)));
@@ -6755,7 +6834,7 @@ static u32 GetEvoMethodMinX(u32 targetSpecies, u32 nameX)
     else
         StringCopy(gStringVar3, gText_ThreeQuestionMarks);
     StringExpandPlaceholders(gStringVar3, sText_EVO_Name);
-    return nameX + GetStringWidth(fontId, gStringVar3, 0) + EVO_METHOD_NAME_GAP;
+    return nameX + GetStringWidth(fontId, gStringVar3, 0) + EVO_METHOD_NAME_GAP + depthX;
 }
 #endif
 
@@ -7090,7 +7169,7 @@ static void PrintEvolutionTargetSpeciesAndMethod(u8 taskId, u16 species, u8 dept
         u32 speciesNameWidth = (speciesNameWidthInChars * speciesNameCharWidth);
         u32 base_x_offset = speciesNameWidth + base_x + depth_offset; // for evo method info
 #if TEXT_RTL
-        base_x_offset = max(base_x_offset, GetEvoMethodMinX(targetSpecies, base_x + depth_x*depth));
+        base_x_offset = GetEvoMethodX(targetSpecies, base_x + depth_x*depth, depth_x*depth);
 #endif
         u32 maxScreenWidth = 230 - base_x_offset;
 

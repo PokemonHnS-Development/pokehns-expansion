@@ -1,0 +1,25 @@
+# How the round-43 Pokedex screens are run (E = tools/hebrew/emu, K = $E/tours/r43_dex, S = the saves
+# folder of the builds repository; HNS_SRC = the ROM's tree, --clip only on an RTL_CLIP_REPORT build).
+# DECISIONS.md Q192, STYLE.md §10.
+#
+# Tours of this folder (HNS_SAVES=$S; every save is at the top of $S):
+#   d43_edges_johto      the list's ends on the Johto save with every entry caught (282): LIST TOP and
+#                        LIST BOTTOM, UP on the first and DOWN on the last, a scroll next to each end
+#                        (and a snap midway), LEFT/RIGHT at and near the ends, the list redrawn on the
+#                        last entry back from its page and after opening the Pokedex again
+#   d43_edges_national   the same on the post-game save, national dex (476 rows, many unseen)
+#   d43_early_badge1     the same after the first badge (14 seen, 66 rows)
+#   d43_early_ecruteak   the same at Ecruteak (39 seen, 271 rows)
+#   d43_order_abc        the same in alphabetical order (SHIFT > ORDER)
+#   d43_order_short      HEAVIEST order at Ecruteak: 9 caught, fewer than the 11 rows drawn, blank rows kept
+#   d43_search_long      search results, TYPE NORMAL on the Johto save (47)
+#   d43_search_fighting  search results, TYPE FIGHTING (12, one more than the rows drawn)
+#   d43_search_dragon    search results, TYPE DRAGON (4: blank rows kept)
+#   d43_search_short     search results, TYPE NORMAL at Ecruteak (2: blank rows kept)
+#   d43_moves_mew        every STATS move of MEW (163, all 92 TMs and 8 HMs): the item box's TM/HM name
+#   d43_evo              EVO pages: Bulbasaur, Magnemite, Eevee, Tyrogue, Abra, Oddish, Poliwag, Azurill,
+#                        Wurmple, Ralts, Nincada, Snorunt
+#       $E/hns.py tour ROM OUT --tours $K [--only RE] [--clip]
+#
+# The release tours that show the list and the entry pages (HNS_SAVES=$S):
+#       $E/hns.py tour ROM OUT --only '^(menu_pokedex|dex_forms)$'

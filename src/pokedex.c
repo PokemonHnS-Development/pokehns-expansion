@@ -4851,7 +4851,7 @@ static u8 PrintCryScreenSpeciesName(u8 windowId, u16 num, u8 left, u8 top)
 #if RTL_STRING_REPORT
         RtlStringReport(GetSpeciesName(num));
 #endif
-#line 4807
+#line 4847
         WrapFontIdToFit(str, str + i, FONT_NORMAL, 60);
         break;
     case 0:

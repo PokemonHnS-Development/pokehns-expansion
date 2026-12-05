@@ -16,8 +16,8 @@
 #
 # Lists for the battle-string forcer, which takes no tour (HNS_SAVES=$S). Each prints the lines with the
 # real expander, printer and window; the variants set the trainer (Mikey, Samson Oak, Ross, the rival,
-# the Union Room Hex Maniac with a 7-letter name, a second opponent, the widest Frontier partner Roberto,
-# Silver as the partner) and the nicknames. Run each with and without
+# the Union Room Hex Maniac with a 7-letter name, a second opponent, Roberto, one of the two widest
+# fixed Frontier partners, Silver as the partner) and the nicknames. Run each with and without
 # --nick 'אבדהחטמסעפשת,MMMMMMMMMMMM':
 #   _bs_sendout_trainer.*   $E/scripts/r16_battle_sweep/bsweep.py ROM OUT --save $S/ladder1_newgame.sav
 #                           --setup $E/tours/r16_battle_sweep/_bs_trainer.txt

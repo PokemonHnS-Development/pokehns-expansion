@@ -1,0 +1,11 @@
+# SELECT -> SHIFT (top bar RIGHT) -> ORDER (the first row): the order list is open; the caller picks
+# the order, then _shift_go.txt
+tap SELECT 4
+waittaskx pokedex_plus_hgss:Task_HandleSearchTopBarInput 600
+16 -
+tap RIGHT 4
+tap A 4
+waittaskx pokedex_plus_hgss:Task_HandleSearchMenuInput 120
+16 -
+tap A 4
+waittaskx pokedex_plus_hgss:Task_HandleSearchParameterInput 120

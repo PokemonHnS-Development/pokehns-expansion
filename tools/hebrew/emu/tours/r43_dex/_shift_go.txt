@@ -1,0 +1,8 @@
+# Order picked: A, DOWN to OK (no MODE row without the national dex), A: the main list in that order
+tap A 4
+waittaskx pokedex_plus_hgss:Task_HandleSearchMenuInput 120
+tap DOWN 4
+16 -
+tap A 4
+waittaskx pokedex_plus_hgss:Task_HandlePokedexInput 900
+30 -

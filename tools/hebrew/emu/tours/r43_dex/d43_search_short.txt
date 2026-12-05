@@ -1,0 +1,11 @@
+# Search results, a short list: TYPE NORMAL on the Ecruteak save (9 caught) (DECISIONS.md Q192).
+# A list shorter than the rows the list draws keeps its blank rows.
+start saves/ladder3_ecruteak.sav
+include _open.txt
+include _search_type.txt
+tap DOWN 4                                # NORMAL
+16 -
+include _search_go.txt
+include _search_show.txt
+snap ss_ec_open
+include _sr_edges.txt

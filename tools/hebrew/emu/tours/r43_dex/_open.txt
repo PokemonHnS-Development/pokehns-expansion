@@ -1,0 +1,9 @@
+# Continue, START, POKEDEX: the list as the save left it (mode and order from the save block,
+# selection sLastSelectedPokemon, 0 after a boot)
+include ../../scripts/continue.txt
+press START 2
+waitptr gMenuCallback HandleStartMenuInput
+startmenu POKEDEX
+waitcb2x CB2_Pokedex 600
+waittaskx pokedex_plus_hgss:Task_HandlePokedexInput 600
+30 -

@@ -1,0 +1,6 @@
+# Ecruteak save (39 seen, 9 caught, the list runs to #271 SUICUNE): the list's ends and wraps
+# (DECISIONS.md Q192).
+start saves/ladder3_ecruteak.sav
+include _open.txt
+snap ec_open
+include _edges.txt
