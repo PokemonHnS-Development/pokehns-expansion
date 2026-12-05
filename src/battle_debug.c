@@ -1492,7 +1492,7 @@ static void PadString(const u8 *src, u8 *dst)
 #if RTL_STRING_REPORT
     RtlStringReport(src);
 #endif
-#line 1465
+#line 1492
     for (i = 0; i < 19 && src[i] != EOS; i++)
         dst[i] = src[i];
 

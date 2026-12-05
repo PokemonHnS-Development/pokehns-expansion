@@ -4317,7 +4317,7 @@ static u8* ReplaceDecimalSeparator(const u8* originalString)
 #if RTL_STRING_REPORT
     RtlStringReport(originalString);
 #endif
-#line 4313
+#line 4317
 
     for (i = 0; i < length; i++)
     {
@@ -4855,7 +4855,7 @@ static u8 PrintCryScreenSpeciesName(u8 windowId, u16 num, u8 left, u8 top)
 #if RTL_STRING_REPORT
         RtlStringReport(GetSpeciesName(num));
 #endif
-#line 4847
+#line 4851
         WrapFontIdToFit(str, str + i, FONT_NORMAL, 60);
         break;
     case 0:
