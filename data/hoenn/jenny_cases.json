@@ -46,7 +46,10 @@
       "hide": "FLAG_HOENN_JENNY_HIDE_KANTO",
       "lead_flag": "FLAG_HOENN_JENNY_LEAD_KANTO",
       "gfx": "OBJ_EVENT_GFX_OFFICER_JENNY",
-      "done": "KANTO's cases are closed. Thank you, {PLAYER}."
+      "done": [
+        "KANTO's quiet, {PLAYER}. Quieter than it's been in three years.",
+        "My sisters owe me a dinner for every case you closed. I'm collecting."
+      ]
     },
     {
       "key": "HOENN",
@@ -368,6 +371,311 @@
           "You know, {PLAYER}, that's every case JOHTO's had for me. ROCKET's gone, and you were there for all of it."
         ],
         "move": "My sisters and I have a little tradition for TRAINERS who help us. Here, take this one with you."
+      }
+    },
+    {
+      "key": "SQUAD",
+      "region": "KANTO",
+      "city": {
+        "map": "VermilionCity_hns",
+        "local_id": "LOCALID_HOENN_VERMILION_OFFICER",
+        "script": "HoennSeek_EventScript_JennyVermilion"
+      },
+      "gate": [],
+      "lead": {
+        "kind": "event",
+        "done": [
+          {
+            "flag": "FLAG_HOENN_SQUIRTLE_DONE"
+          }
+        ]
+      },
+      "reward": [
+        "ITEM_ABILITY_CAPSULE",
+        1
+      ],
+      "mentions": [
+        {
+          "by": "LT. SURGE (VermilionCity_Gym_hns)",
+          "flag": "FLAG_HOENN_JENNY_TOLD_SQUIRTLE",
+          "text": [
+            "Hey, kid! The OFFICER says a gang of SQUIRTLE out-hosed my whole fire drill!",
+            "Those little guys are TOUGH! I'd take 'em in my platoon any day!"
+          ]
+        }
+      ],
+      "texts": {
+        "brief": [
+          "You're {PLAYER}? My little sister in JOHTO says you're good at this. I'm OFFICER JENNY, the eldest.",
+          "Something odd here. People soaked on ROUTE 6, TRAINERS falling into holes, and SQUIRTLE in sunglasses seen around the docks at night.",
+          "Pranks, maybe. Or a gang. I want to know who's leading them."
+        ],
+        "remind": "The SQUIRTLE gang. ROUTE 6 by day, the docks at night. Find out who's in charge.",
+        "already": [
+          "The SQUIRTLE gang? You found them before I did?",
+          "And their leader joined you. The fire brigade's going to be jealous."
+        ],
+        "report": [
+          "Not ROCKET. Just a gang of SQUIRTLE with good hearts. ...Good. I've had enough of ROCKET for one lifetime.",
+          "Here. I confiscated this from a smuggler. It's better in a TRAINER's hands than in my evidence locker."
+        ],
+        "move": "Something's off in CERULEAN. The POWER PLANT, a stolen part, people in black on the cape. I'm heading there."
+      }
+    },
+    {
+      "key": "LOOKOUT",
+      "region": "KANTO",
+      "city": {
+        "map": "CeruleanCity_hns",
+        "x": 35,
+        "y": 8,
+        "facing": "down"
+      },
+      "gate": [
+        {
+          "flag": "FLAG_RETURNED_MACHINE_PART"
+        }
+      ],
+      "lead": {
+        "kind": "trainer",
+        "map": "Route25_hns",
+        "x": 100,
+        "y": 14,
+        "facing": "up",
+        "gfx": "OBJ_EVENT_GFX_PROTON_HNS",
+        "trainer": "TRAINER_LUCAS_2"
+      },
+      "reward": [
+        "ITEM_CHOICE_SCARF",
+        1
+      ],
+      "mentions": [
+        {
+          "by": "the POWER PLANT manager (HoennSeek_EventScript_PowerPlantManager)",
+          "flag": "FLAG_HOENN_JENNY_TOLD_LOOKOUT",
+          "text": "OFFICER JENNY collared the lookout too! The whole crew's behind bars now. The generator's never run so well!"
+        },
+        {
+          "by": "MISTY (CeruleanCity_Gym_EventScript_Misty)",
+          "flag": "FLAG_HOENN_JENNY_TOLD_LOOKOUT_2",
+          "text": "A ROCKET on MY cape, watching MY GYM? Good thing JENNY's on it. And you, I guess."
+        }
+      ],
+      "texts": {
+        "call": "It's OFFICER JENNY, the eldest, in CERULEAN. Someone stole a part from the POWER PLANT. Come by once you're up this way.",
+        "wait": [
+          "The POWER PLANT's down because someone stole a part. That's your first job in this town, not mine.",
+          "Find the part and get it back to the plant. Then come and see me."
+        ],
+        "brief": [
+          "You got the part back. The plant's humming again. Nice work.",
+          "But the thief didn't work alone. Someone was posted on the cape past NUGGET BRIDGE, watching the road.",
+          "Black uniform, and a man who laughed at the guards. That's an executive, not a grunt. Go and see."
+        ],
+        "remind": "The lookout's on ROUTE 25, out by the cape past NUGGET BRIDGE. He's an executive. Be ready.",
+        "lead": [
+          "You! The SLOWPOKE WELL, the RADIO TOWER... and now my cape?",
+          "I'm still the scariest guy in ROCKET, kid. Disbanded or not!"
+        ],
+        "lead_won": "Again?! You again?!",
+        "lead_after": [
+          "Fine! The part was a job for cash. ROCKET's gone...",
+          "But PETREL says the boss will come back, and ARIANA believes him. ...See you, kid!"
+        ],
+        "report": [
+          "He threw a smoke bomb and was gone before I got there? That's PROTON. My sister in JOHTO had his file.",
+          "He'll turn up again. They always do. Take this. A SCARF that fast should be on someone who can keep up."
+        ],
+        "move": "PETREL's next. He loves a disguise, and ROCKET always liked CELADON. I'll meet you there."
+      }
+    },
+    {
+      "key": "BACK_ROOM",
+      "region": "KANTO",
+      "city": {
+        "map": "CeladonCity_hns",
+        "x": 35,
+        "y": 25,
+        "facing": "up"
+      },
+      "gate": [
+        {
+          "badges_min": 12
+        }
+      ],
+      "lead": {
+        "kind": "trainer",
+        "map": "CeladonCity_hns",
+        "x": 41,
+        "y": 16,
+        "facing": "down",
+        "gfx": "OBJ_EVENT_GFX_WORKER_M_HNS",
+        "trainer": "TRAINER_MIKE_1",
+        "appears": [
+          {
+            "time": "night"
+          }
+        ]
+      },
+      "reward": [
+        "ITEM_LIFE_ORB",
+        1
+      ],
+      "mentions": [
+        {
+          "by": "ERIKA (CeladonCity_Gym_EventScript_Erika)",
+          "flag": "FLAG_HOENN_JENNY_TOLD_BACK_ROOM",
+          "text": [
+            "OFFICER JENNY told me she caught someone outside the GAME CORNER...",
+            "I do wish they'd tear that place down and plant a garden instead."
+          ]
+        }
+      ],
+      "texts": {
+        "call": "OFFICER JENNY, in CELADON. Somebody's trying the GAME CORNER's back door at night. Come by when you've a few KANTO BADGES.",
+        "wait": [
+          "You're new to KANTO, aren't you? This one's rough.",
+          "Come back with a few more KANTO BADGES."
+        ],
+        "brief": [
+          "The GAME CORNER was ROCKET's front three years ago, with their hideout right under it. Sealed tight now.",
+          "But somebody's been trying the back door at night. The night janitor says it isn't him.",
+          "Go round the side after dark and take a look. I'll watch the front."
+        ],
+        "remind": "The alley beside the GAME CORNER, after dark. Whoever's in it, he isn't the janitor.",
+        "lead": [
+          "...Evening. Just the janitor. Nothing to see.",
+          "...Bah. You saw through me as the DIRECTOR, too. Fine, no costume this time!",
+          "This was OUR building. GIOVANNI's office was right under your feet!"
+        ],
+        "lead_won": "Unmasked twice by the same kid...",
+        "lead_after": "ARIANA and ARCHER are waiting where it all started. Not that you'll get past them!",
+        "report": [
+          "PETREL slipped off in his mop and overalls while I radioed it in. Of course he did.",
+          "Where it all started... VIRIDIAN. Not yet. They'll keep. Take this ORB. It hits hard, like you."
+        ],
+        "move": "LAVENDER's had reports too, and those are stranger. Meet me there."
+      }
+    },
+    {
+      "key": "SHADOWS",
+      "region": "KANTO",
+      "city": {
+        "map": "LavenderTown_hns",
+        "x": 27,
+        "y": 8,
+        "facing": "left"
+      },
+      "gate": [
+        {
+          "badges_min": 14
+        }
+      ],
+      "lead": {
+        "kind": "event",
+        "done": [
+          {
+            "flag": "FLAG_HOENN_GENGAR_DONE"
+          }
+        ]
+      },
+      "reward": [
+        "ITEM_PP_MAX",
+        2
+      ],
+      "mentions": [
+        {
+          "by": "MR. FUJI (HoennSeek_EventScript_FujiJournal)",
+          "flag": "FLAG_HOENN_JENNY_TOLD_SHADOWS",
+          "text": [
+            "JENNY told me about the GENGAR. It's only lonely, I think.",
+            "LAVENDER is a quiet town for a POKéMON that likes to laugh."
+          ]
+        }
+      ],
+      "texts": {
+        "call": "It's OFFICER JENNY, in LAVENDER. People say their shadows grin at them at night. Come by once you've a few more BADGES.",
+        "wait": [
+          "LAVENDER's a quiet town. Something here isn't, at night.",
+          "Come back with a couple more KANTO BADGES. This one needs a steady TRAINER."
+        ],
+        "brief": [
+          "People here say their shadows grin at them at night. I came thinking ROCKET was spooking the town again.",
+          "They did terrible things in the old tower. But nothing in black's been seen.",
+          "I don't think this one's human. Follow the shadows at night and tell me what you find."
+        ],
+        "remind": "The grinning shadows. At night, here and along ROUTE 8. Follow them.",
+        "already": [
+          "The grinning shadows? You caught the culprit already?",
+          "...A GENGAR. Of course it was."
+        ],
+        "report": [
+          "A GENGAR. Not ROCKET, a GENGAR with a sense of humour. MR. FUJI laughed for a full minute.",
+          "Here. Two PP MAX, for keeping a straight face better than he did."
+        ],
+        "move": [
+          "The last word I've got is VIRIDIAN. ROCKET's old boss ran the GYM there, you know.",
+          "Find me there once you've earned the right to walk in."
+        ]
+      }
+    },
+    {
+      "key": "GAUNTLET",
+      "region": "KANTO",
+      "city": {
+        "map": "ViridianCity_hns",
+        "x": 45,
+        "y": 17,
+        "facing": "down",
+        "script": "HoennSeek_EventScript_JennyViridian"
+      },
+      "gate": [
+        {
+          "badges_min": 15
+        }
+      ],
+      "lead": {
+        "kind": "event",
+        "done": [
+          {
+            "flag": "FLAG_HOENN_JENNY_GAUNTLET_WON"
+          }
+        ]
+      },
+      "reward": [
+        "ITEM_ABILITY_PATCH",
+        1
+      ],
+      "mentions": [
+        {
+          "by": "BLUE (ViridianCity_Gym_EventScript_Blue)",
+          "flag": "FLAG_HOENN_JENNY_TOLD_GAUNTLET",
+          "text": [
+            "JENNY cleared the creeps off my doorstep? About time.",
+            "ARIANA kept asking me when the “real leader” was coming back. As if!"
+          ]
+        }
+      ],
+      "texts": {
+        "call": "OFFICER JENNY. I'm in VIRIDIAN, outside the GYM. Everyone ROCKET has left is gathering here. Come when you can walk into that GYM.",
+        "wait": [
+          "ROCKET's old boss ran this GYM. Everyone they've got left is drifting back here.",
+          "Come back once you've earned the right to walk in. Seven KANTO BADGES."
+        ],
+        "brief": [
+          "The GYM's leader was ROCKET's boss once. Everyone ROCKET has left in KANTO is gathering at his door tonight.",
+          "Grunts, PROTON, PETREL, and ARIANA and ARCHER at the front. They think he's coming back.",
+          "I'm going in, and I want you beside me. Once we start, there's no stopping to heal."
+        ],
+        "remind": "They're still at the GYM's door. Once we start there's no stopping to heal.",
+        "report": [
+          "Their boss had a son. Red hair, a temper. Left home young.",
+          "My sister in JOHTO asked you a boy's name at PROF. ELM's lab. {RIVAL}, wasn't it?",
+          "...Same boy. Funny how things come around. He's not his father. I hope he knows that.",
+          "This is for you. I won't need it. I'm a police officer, not a TRAINER."
+        ],
+        "move": "KANTO's yours to enjoy now, {PLAYER}. Thank you. I mean it.",
+        "already": "They're all beaten already? ...Then you've done my job for me."
       }
     }
   ]

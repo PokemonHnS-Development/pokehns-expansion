@@ -6244,3 +6244,441 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Ice Punch
 - Bullet Punch
 
+=== TRAINER_LUCAS_2 ===
+Name: PROTON
+Class: Rocket Admin Hns
+Pic: Proton Hns
+Gender: Male
+Music: Rocket
+Double Battle: No
+AI: Smart Trainer / Prediction
+Items: Full Restore / Full Restore
+Mugshot: Dark Red
+
+Muk @ Black Sludge
+Level: 60
+Nature: Adamant
+EVs: 252 HP / 252 Atk / 4 SpD
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Gunk Shot
+- Shadow Sneak
+- Ice Punch
+- Curse
+
+Nidoqueen @ Life Orb
+Level: 60
+Nature: Modest
+EVs: 252 HP / 252 SpA / 4 SpD
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Earth Power
+- Sludge Wave
+- Ice Beam
+- Flamethrower
+
+Weezing @ Rocky Helmet
+Level: 61
+Nature: Bold
+EVs: 252 HP / 252 Def / 4 SpD
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Sludge Bomb
+- Will-O-Wisp
+- Flamethrower
+- Pain Split
+
+Crobat @ Sharp Beak
+Level: 61
+Nature: Jolly
+EVs: 252 Atk / 4 SpD / 252 Spe
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Brave Bird
+- Cross Poison
+- U-turn
+- Super Fang
+
+Nidoking @ Expert Belt
+Level: 61
+Nature: Timid
+EVs: 252 SpA / 4 SpD / 252 Spe
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Earth Power
+- Sludge Wave
+- Ice Beam
+- Thunderbolt
+
+Rhyperior @ Sitrus Berry
+Level: 62
+Nature: Adamant
+EVs: 252 HP / 252 Atk / 4 SpD
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Rock Slide
+- Earthquake
+- Megahorn
+- Ice Punch
+
+=== TRAINER_MIKE_1 ===
+Name: PETREL
+Class: Rocket Admin Hns
+Pic: Petrel Hns
+Gender: Male
+Music: Rocket
+Double Battle: No
+AI: Smart Trainer / Prediction
+Items: Full Restore / Full Restore
+Mugshot: Dark Red
+
+Weezing @ Black Sludge
+Level: 64
+Nature: Bold
+EVs: 252 HP / 252 Def / 4 SpD
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Sludge Bomb
+- Will-O-Wisp
+- Fire Blast
+- Toxic Spikes
+
+Forretress @ Leftovers
+Level: 64
+Nature: Relaxed
+EVs: 252 HP / 252 Def / 4 SpD
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Spikes
+- Gyro Ball
+- Volt Switch
+- Rapid Spin
+
+Magcargo @ Charcoal
+Level: 65
+Nature: Modest
+EVs: 252 HP / 252 SpA / 4 SpD
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Flamethrower
+- Earth Power
+- Ancient Power
+- Shell Smash
+
+Cloyster @ King's Rock
+Level: 65
+Nature: Adamant
+EVs: 252 Atk / 4 SpD / 252 Spe
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Icicle Spear
+- Rock Blast
+- Shell Smash
+- Ice Shard
+
+Tyranitar @ Chople Berry
+Level: 66
+Nature: Adamant
+EVs: 252 HP / 252 Atk / 4 SpD
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Stone Edge
+- Crunch
+- Earthquake
+- Dragon Dance
+
+=== TRAINER_GRUNT_UNUSED ===
+Name: GRUNT
+Class: Team Rocket Hns
+Pic: Rocket Grunt M Hns
+Gender: Male
+Music: Rocket
+Double Battle: No
+AI: Smart Trainer
+Items: Hyper Potion
+Mugshot: Dark Red
+
+Raticate @ Silk Scarf
+Level: 64
+Nature: Jolly
+EVs: 252 Atk / 4 SpD / 252 Spe
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Hyper Fang
+- Sucker Punch
+- Crunch
+- U-turn
+
+Golbat @ Eviolite
+Level: 64
+Nature: Impish
+EVs: 252 HP / 252 Def / 4 SpD
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Cross Poison
+- Wing Attack
+- Haze
+- Super Fang
+
+Arbok @ Poison Barb
+Level: 65
+Nature: Adamant
+EVs: 252 Atk / 4 SpD / 252 Spe
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Gunk Shot
+- Crunch
+- Earthquake
+- Glare
+
+=== TRAINER_CINDY_2 ===
+Name: GRUNT
+Class: Team Rocket Hns
+Pic: Rocket Grunt F Hns
+Gender: Female
+Music: Rocket
+Items: Hyper Potion
+Double Battle: No
+AI: Smart Trainer
+Mugshot: Dark Red
+
+Weezing @ Black Sludge
+Level: 64
+Nature: Bold
+EVs: 252 HP / 252 Def / 4 SpD
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Sludge Bomb
+- Will-O-Wisp
+- Clear Smog
+- Fire Blast
+
+Marowak @ Thick Club
+Level: 64
+Nature: Adamant
+EVs: 252 HP / 252 Atk / 4 SpD
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Bonemerang
+- Rock Slide
+- Fire Punch
+- Swords Dance
+
+Hypno @ Leftovers
+Level: 65
+Nature: Calm
+EVs: 252 HP / 252 Def / 4 SpD
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Psychic
+- Hypnosis
+- Nasty Plot
+- Shadow Ball
+
+=== TRAINER_GINA_AND_MIA_2 ===
+Name: GRUNT
+Class: Team Rocket Hns
+Pic: Rocket Grunt M Hns
+Gender: Male
+Music: Rocket
+Double Battle: No
+AI: Smart Trainer
+Items: Full Restore
+Mugshot: Dark Red
+
+Raticate @ Silk Scarf
+Level: 66
+Nature: Jolly
+EVs: 252 Atk / 4 SpD / 252 Spe
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Hyper Fang
+- Sucker Punch
+- Crunch
+- Thunder Wave
+
+Arbok @ Black Sludge
+Level: 66
+Nature: Adamant
+EVs: 252 Atk / 4 SpD / 252 Spe
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Gunk Shot
+- Crunch
+- Earthquake
+- Coil
+
+Weezing @ Rocky Helmet
+Level: 66
+Nature: Bold
+EVs: 252 HP / 252 Def / 4 SpD
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Sludge Bomb
+- Will-O-Wisp
+- Fire Blast
+- Pain Split
+
+Marowak @ Thick Club
+Level: 66
+Nature: Adamant
+EVs: 252 HP / 252 Atk / 4 SpD
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Bonemerang
+- Rock Slide
+- Fire Punch
+- Knock Off
+
+Crobat @ Sharp Beak
+Level: 66
+Nature: Jolly
+EVs: 252 Atk / 4 SpD / 252 Spe
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Brave Bird
+- Cross Poison
+- U-turn
+- Taunt
+
+Houndoom @ Charcoal
+Level: 66
+Nature: Timid
+EVs: 252 SpA / 4 SpD / 252 Spe
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Flamethrower
+- Dark Pulse
+- Sludge Bomb
+- Nasty Plot
+
+=== TRAINER_AMY_AND_LIV_3 ===
+Name: PROTON
+Class: Rocket Admin Hns
+Pic: Proton Hns
+Gender: Male
+Music: Rocket
+Double Battle: No
+AI: Smart Trainer / Prediction
+Items: Full Restore / Full Restore
+Mugshot: Dark Red
+
+Crobat @ Sharp Beak
+Level: 67
+Nature: Jolly
+EVs: 252 Atk / 4 SpD / 252 Spe
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Brave Bird
+- Cross Poison
+- U-turn
+- Tailwind
+
+Nidoking @ Life Orb
+Level: 67
+Nature: Timid
+EVs: 252 SpA / 4 SpD / 252 Spe
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Earth Power
+- Sludge Wave
+- Ice Beam
+- Thunderbolt
+
+Rhyperior @ Sitrus Berry
+Level: 68
+Nature: Adamant
+EVs: 252 HP / 252 Atk / 4 SpD
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Rock Slide
+- Earthquake
+- Megahorn
+- Protect
+
+=== TRAINER_BRENDAN_PLACEHOLDER ===
+Name: PETREL
+Class: Rocket Admin Hns
+Pic: Petrel Hns
+Gender: Male
+Music: Rocket
+Double Battle: No
+Items: Full Restore / Full Restore
+AI: Smart Trainer / Prediction
+Mugshot: Dark Red
+
+Weezing @ Black Sludge
+Level: 67
+Nature: Bold
+EVs: 252 HP / 252 Def / 4 SpD
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Sludge Bomb
+- Will-O-Wisp
+- Fire Blast
+- Protect
+
+Forretress @ Leftovers
+Level: 67
+Nature: Relaxed
+EVs: 252 HP / 252 Def / 4 SpD
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Gyro Ball
+- Volt Switch
+- Explosion
+- Protect
+
+Tyranitar @ Chople Berry
+Level: 68
+Nature: Adamant
+EVs: 252 HP / 252 Atk / 4 SpD
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Rock Slide
+- Crunch
+- Earthquake
+- Dragon Dance
+
+=== TRAINER_LEAF ===
+Name: ARCHER
+Class: Rocket Admin Hns
+Pic: Archer Hns
+Gender: Male
+Music: Rocket
+Double Battle: No
+Items: Full Restore / Full Restore
+AI: Smart Trainer / Prediction
+Mugshot: Dark Red
+
+Weezing @ Black Sludge
+Level: 69
+Nature: Bold
+EVs: 252 HP / 252 Def / 4 SpD
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Sludge Bomb
+- Will-O-Wisp
+- Fire Blast
+- Pain Split
+
+Slowbro @ Leftovers
+Level: 69
+Nature: Bold
+EVs: 252 HP / 252 Def / 4 SpD
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Scald
+- Psychic
+- Slack Off
+- Thunder Wave
+
+Tauros @ Choice Band
+Level: 70
+Nature: Jolly
+EVs: 252 Atk / 4 SpD / 252 Spe
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Double-Edge
+- Earthquake
+- Close Combat
+- Zen Headbutt
+
+Gyarados @ Wacan Berry
+Level: 70
+Nature: Adamant
+EVs: 252 Atk / 4 SpD / 252 Spe
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Waterfall
+- Crunch
+- Earthquake
+- Dragon Dance
+
+Porygon Z @ Choice Specs
+Level: 70
+Nature: Timid
+EVs: 252 SpA / 4 SpD / 252 Spe
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Tri Attack
+- Shadow Ball
+- Thunderbolt
+- Ice Beam
+
+Houndoom @ Life Orb
+Level: 71
+Nature: Timid
+EVs: 252 SpA / 4 SpD / 252 Spe
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Fire Blast
+- Dark Pulse
+- Sludge Bomb
+- Nasty Plot
+

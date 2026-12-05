@@ -1024,3 +1024,13 @@ Lane B's `## 2.0 part NN` sections go below this line, at the end of the file.
 - [ ] JENNY looks right in every case city, walking and turning (CHERRYGROVE, AZALEA, OLIVINE, the GOLDENROD tunnel entrance, BLACKTHORN), at night too; her GROWLITHE stands beside her where it fits.
 - [ ] The GOLDENROD standoff and ELM's lab officer show her new sprite.
 - [ ] Her trainer pic was only checked in a test battle (nothing battles her yet).
+
+## 2.3 P11b: OFFICER JENNY's KANTO cases (Dec 5)
+- [ ] VERMILION: the main-street officer is JENNY; before her brief and while you're on the SQUIRTLE case she still gives the SQUAD hints, and the SQUAD done before she asks gets her "already" line.
+- [ ] CERULEAN (35,8): the wait line until the MACHINE PART is back; PROTON on ROUTE 25's cape (100,14) battles with 6 and is gone after her report.
+- [ ] CELADON (35,25): PETREL's "janitor" is in the GAME CORNER alley only at night (41,16), not by day; 5 Pokémon.
+- [ ] LAVENDER (27,8): the GENGAR chase done before or after her brief.
+- [ ] VIRIDIAN (45,17): NO lets you leave; YES runs all four fights back to back from the GYM's side door (grunt pair, lone grunt with 6, PROTON + PETREL, ARCHER with 6 while JENNY's ARCANINE fights ARIANA's ARBOK beside you). Lose in the middle, come back, and it starts again from the grunt pair with nobody left standing in the street.
+- [ ] The executives' levels feel right at the cap you have when you reach them (they scale up with your progress, never below the party file's 60–71).
+- [ ] The six story mentions (LT. SURGE, the POWER PLANT manager, MISTY, ERIKA, MR. FUJI, BLUE) each show once, before their own lines.
+- [ ] Her calls between Kanto cities, and the region reward (GROWLITHE DOLL if Kanto is the first region you finish, else a FIRE STONE).

@@ -299,4 +299,5 @@ HoennSeek_Text_JennyThanksBagFull:
 	.string "Your BAG's full! Make some room and\n"
 	.string "come back. I'll keep it for you.$"
 
+	.include "data/scripts/hoenn_jenny_kanto.inc"
 	.include "data/scripts/hoenn_jenny_cases.inc"
