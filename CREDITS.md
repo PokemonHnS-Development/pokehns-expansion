@@ -125,6 +125,11 @@ This project follows the [all-contributors](https://github.com/all-contributors/
 - [larryturbo](https://www.deviantart.com/larryturbo)
 - [kidkatt](https://www.deviantart.com/kidkatt)
 
+### Hoenn & Seek Sprite Credits:
+Used with the artists' permission, with credit (`tools/hoenn/install_jenny_sprites.py` converts them).
+- OFFICER JENNY's trainer sprite: [ginzhio](https://www.deviantart.com/ginzhio)
+- OFFICER JENNY's overworld sprite: [Teraneck](https://www.deviantart.com/teraneck), compiled from [kalarie](https://www.deviantart.com/kalarie)'s work
+
 ## Resources
 - [Sugimori Palettes and Sprites](https://www.pokecommunity.com/showthread.php?t=336945)
 - [DS Style Gen VI Sprites](https://www.pokecommunity.com/showthread.php?t=314422)

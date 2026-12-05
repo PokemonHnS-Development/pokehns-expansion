@@ -502,7 +502,7 @@
     },
     {
       "local_id": "LOCALID_HOENN_JENNY_MEDICINE",
-      "graphics_id": "OBJ_EVENT_GFX_OFFICER_HNS",
+      "graphics_id": "OBJ_EVENT_GFX_OFFICER_JENNY",
       "x": 20,
       "y": 44,
       "elevation": 0,

@@ -34,7 +34,7 @@
       "var": "VAR_HOENN_JENNY_JOHTO",
       "hide": "FLAG_HOENN_JENNY_HIDE_JOHTO",
       "lead_flag": "FLAG_HOENN_JENNY_LEAD_JOHTO",
-      "gfx": "OBJ_EVENT_GFX_OFFICER_HNS",
+      "gfx": "OBJ_EVENT_GFX_OFFICER_JENNY",
       "done": [
         "Johto's quieter thanks to you, {PLAYER}. ROCKET's leftovers are behind bars, and the ICE PATH's thief is fed.",
         "If you're ever in KANTO, look for my big sister. Same face, same hair, worse jokes."
@@ -45,7 +45,7 @@
       "var": "VAR_HOENN_JENNY_KANTO",
       "hide": "FLAG_HOENN_JENNY_HIDE_KANTO",
       "lead_flag": "FLAG_HOENN_JENNY_LEAD_KANTO",
-      "gfx": "OBJ_EVENT_GFX_OFFICER_HNS",
+      "gfx": "OBJ_EVENT_GFX_OFFICER_JENNY",
       "done": "KANTO's cases are closed. Thank you, {PLAYER}."
     },
     {
@@ -53,7 +53,7 @@
       "var": "VAR_HOENN_JENNY_HOENN",
       "hide": "FLAG_HOENN_JENNY_HIDE_HOENN",
       "lead_flag": "FLAG_HOENN_JENNY_LEAD_HOENN",
-      "gfx": "OBJ_EVENT_GFX_OFFICER_HNS",
+      "gfx": "OBJ_EVENT_GFX_OFFICER_JENNY",
       "done": "HOENN's cases are closed. Thank you, {PLAYER}."
     }
   ],
