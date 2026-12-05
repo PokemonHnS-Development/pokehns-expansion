@@ -587,7 +587,7 @@
     },
     {
       "local_id": "LOCALID_HOENN_STANDOFF_JENNY",
-      "graphics_id": "OBJ_EVENT_GFX_OFFICER_HNS",
+      "graphics_id": "OBJ_EVENT_GFX_OFFICER_JENNY",
       "x": 21,
       "y": 22,
       "elevation": 0,
