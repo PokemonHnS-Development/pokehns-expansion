@@ -100,11 +100,12 @@ HoennSeek_EventScript_LilycoveFerry::
 	faceplayer
 	message HoennSeek_Text_FerryWhereTo
 	waitmessage
-	dynmultichoice 17, 4, FALSE, 4, 0, DYN_MULTICHOICE_CB_NONE, HoennSeek_Text_DestVermilion, HoennSeek_Text_DestSlateport, HoennSeek_Text_DestFrontier, HoennSeek_Text_DestCancel
+	dynmultichoice 15, 2, FALSE, 5, 0, DYN_MULTICHOICE_CB_NONE, HoennSeek_Text_DestVermilion, HoennSeek_Text_DestSlateport, HoennSeek_Text_DestFrontier, HoennSeek_Text_DestOlivineCruise, HoennSeek_Text_DestCancel
 	switch VAR_RESULT
 	case 0, HoennSeek_EventScript_LilycoveToVermilion
 	case 1, HoennSeek_EventScript_LilycoveToSlateport
 	case 2, HoennSeek_EventScript_LilycoveToFrontier
+	case 3, HoennSeek_EventScript_LilycoveCruise @ 2.3 P17 (hoenn_cruise.inc)
 	goto HoennSeek_EventScript_FerryCancel
 	end
 

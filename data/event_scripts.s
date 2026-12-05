@@ -1150,6 +1150,7 @@ gStdScripts_End::
 	.include "data/scripts/hoenn_chains_23.inc" @ Hoenn & Seek 2.3 P9: more weekend chains
 	.include "data/scripts/hoenn_bases_23.inc" @ Hoenn & Seek 2.3 P2a: secret bases start in GOLDENROD
 	.include "data/scripts/hoenn_jenny.inc" @ Hoenn & Seek 2.3 P11: OFFICER JENNY's city cases
+	.include "data/scripts/hoenn_cruise.inc" @ Hoenn & Seek 2.3 P17: the S.S. TIDAL's weekend cruise
 	.include "data/scripts/hall_of_fame.inc"
 	.include "data/scripts/hall_of_fame_frlg.inc"
 
