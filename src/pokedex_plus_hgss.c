@@ -4880,7 +4880,7 @@ static u8 PrintCryScreenSpeciesName(u8 windowId, u16 num, u8 left, u8 top)
 #if RTL_STRING_REPORT
         RtlStringReport(GetSpeciesName(num));
 #endif
-#line 4832
+#line 4880
         break;
     case 0:
         for (i = 0; i < 5; i++)
