@@ -189,10 +189,10 @@ HoennSeek_EventScript_JennyMention_SNORING_0::
 @ ---------------- texts
 
 HoennSeek_Text_Jenny_JOHTO_Done::
-	.string "Johto's quieter thanks to you,\n{PLAYER}. ROCKET's leftovers are\lbehind bars, and the ICE PATH's\lthief is fed.\pIf you're ever in KANTO, look for\nmy big sister. Same face, same\lhair, worse jokes.$"
+	.string "Johto's quieter thanks to you,\n{PLAYER}. ROCKET's leftovers are\lbehind bars, and the ICE PATH's\lthief is fed.\pIf you ever meet my big sister in\nKANTO, say hi for me.$"
 
 HoennSeek_Text_Jenny_SENTRET_Brief::
-	.string "{PLAYER}! Thanks again for that\nname at PROF. ELM's lab. {RIVAL}'s\lgone to ground, but I'll find him.\pMy sisters work KANTO and HOENN,\nby the way. We all look alike, so\ldon't let it confuse you.\pMeanwhile, a little girl's SENTRET\nbolted this morning. Some men in\lblack came through town, and\lit panicked.\pMen in black... I'll keep an eye\nout. Could you check ROUTE 30's\lberry trees? A hungry SENTRET goes\lwhere the food is.$"
+	.string "{PLAYER}! Thanks again for that\nname at PROF. ELM's lab. {RIVAL}'s\lgone to ground, but I'll find him.\pMeanwhile, a little girl's SENTRET\nbolted this morning. Some men in\lblack came through town, and\lit panicked.\pMen in black... I'll keep an eye\nout. Could you check ROUTE 30's\lberry trees? A hungry SENTRET goes\lwhere the food is.$"
 
 HoennSeek_Text_Jenny_SENTRET_Remind::
 	.string "The SENTRET ran north, toward\nROUTE 30's berry trees. It's small\land brown with a big striped tail.$"
@@ -330,7 +330,7 @@ HoennSeek_Text_Jenny_HOENN_Done::
 	.string "HOENN's sleeping soundly, {PLAYER}.\nMy sisters still don't believe me\labout the WAILORD.\pIf anything comes up, I'll call\nyou first. It'll be a POKéMON,\lthough. It's always a POKéMON.$"
 
 HoennSeek_Text_Jenny_ZIGZAGOON_Brief::
-	.string "Oh! A TRAINER! Hi! I'm OFFICER\nJENNY. The new one. HOENN is my\lvery first posting!\pMy big sisters work JOHTO and\nKANTO, chasing TEAM ROCKET.\lHOENN's a lot quieter. But I've\lgot a case!\pEvery morning, someone leaves\nlittle gifts on OLDALE's\ldoorsteps. A pebble. An ORAN\lBERRY. A shiny bottle cap.\pNobody's hurt and nothing's\nmissing. But a mystery is a\lmystery! The tracks lead to ROUTE\l101. Would you take a look?$"
+	.string "Hi there! I'm OFFICER JENNY!\p...Oh? You look like you know me.\nNo, we've never met! You probably\lmet one of my sisters.\pThis is my very first posting, and\nI've already got a case!\pEvery morning, someone leaves\nlittle gifts on OLDALE's\ldoorsteps. A pebble. An ORAN\lBERRY. A shiny bottle cap.\pNobody's hurt and nothing's\nmissing. But a mystery is a\lmystery! The tracks lead to ROUTE\l101. Would you take a look?$"
 
 HoennSeek_Text_Jenny_ZIGZAGOON_Remind::
 	.string "The tracks zig, then zag, toward\nROUTE 101. Whoever it is has small\lfeet and a lot of energy.$"
@@ -348,7 +348,7 @@ HoennSeek_Text_JennyMention_ZIGZAGOON_0::
 	.string "OFFICER JENNY tells me OLDALE's\nmystery gift-giver was a\lZIGZAGOON. Ha!\pOne chased me up a tree once, you\nknow. Maybe it just wanted to give\lme something.$"
 
 HoennSeek_Text_Jenny_SANDCASTLES_Call::
-	.string "It's OFFICER JENNY, the HOENN one!\nI'm in DEWFORD now. Somebody\lsquashes the kids' sandcastles\levery night. This town needs us!$"
+	.string "It's OFFICER JENNY! I'm in DEWFORD\nnow. Somebody squashes the kids'\lsandcastles every night. This town\lneeds us!$"
 
 HoennSeek_Text_Jenny_SANDCASTLES_Brief::
 	.string "{PLAYER}! Every morning, the\nsandcastles on DEWFORD's beach are\lflat. Squashed right in the\lmiddle, like a giant hand!\pThe kids are heartbroken. Someone\nwas seen on ROUTE 106's beach at\ldawn. Could you go and ask around?$"
