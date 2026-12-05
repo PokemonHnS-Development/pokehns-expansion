@@ -673,7 +673,8 @@ The glossary wins for names, STYLE.md for everything else (`STYLE.md:3-4`). In s
     Shift-style prompt), break before its name, so the name starts the second row, and keep
     English's views (the owner's request and "no extra press", round 42, Q191; STYLE §5, §7).
     The four-player link line gives each trainer's send-out its own row, in English's token order
-    (round 43).
+    (round 43), so neither of its Pokémon starts a row: the one exception, which the owner may still
+    trade for an order that moves a placeholder (Q191, L1).
 
 ### 3.3 Width: what the renderer does and how to measure
 

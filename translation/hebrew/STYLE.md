@@ -117,7 +117,11 @@ Only characters in `charmap.txt`. In particular:
   owner: "no extra press"). Where the break would push a row over, the words move instead (the verb
   to the first row: the link opponent's two Pokémon, the partner intros with צא). The four-player
   link line, two trainers and a Pokémon each, gives each trainer's send-out its own row in English's
-  token order, `מצד {X} יוצא {A}!\nמצד {Y} יוצא {B}!` (`DECISIONS.md` Q191). An older battle
+  token order, `מצד {X} יוצא {A}!\nמצד {Y} יוצא {B}!` (`DECISIONS.md` Q191): the one exception to
+  the name at the start of the second row, as each Pokémon ends its own row. In English's token order
+  a second row that starts with the first Pokémon would also hold the second trainer and Pokémon,
+  217 px before any word, and the orders that fit move a placeholder, which the token rule above does
+  not allow; the owner may still trade L6 for such an order (Q191, L1). An older battle
   line that keeps a `\n` English lacks, with both rows within 208 px at worst case, costs no press and is left
   as it is; a line edited for any other reason loses that `\n` (`DECISIONS.md` Q179). A `\l`
   in a battle line is one more press of A, and the view after the last one stays only until the
