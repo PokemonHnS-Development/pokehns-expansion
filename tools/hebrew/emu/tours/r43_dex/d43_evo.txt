@@ -1,0 +1,409 @@
+# Pokedex entry > EVO, the blank between a target's 'NAME:' and its method (STYLE.md §10):
+# one or two stages, many branches (Eevee), branches a level down (Oddish, Poliwag, Ralts,
+# Wurmple), three stages from a baby (Azurill). Each page, then DOWN through its entries.
+# Save r2dex_mixed, the list in national mode; positions in that list.
+start saves/r2dex_mixed.sav
+include ../../scripts/continue.txt
+w8 @SB2+19@ 1                             # pokedex.mode = national
+w8 @SB2+18@ 0                             # pokedex.order = numerical
+press START 2
+waitptr gMenuCallback HandleStartMenuInput
+# bulbasaur
+w16 @sLastSelectedPokemon@ 0
+startmenu POKEDEX
+waitcb2x CB2_Pokedex 600
+waittaskx pokedex_plus_hgss:Task_HandlePokedexInput 600
+30 -
+tap A 4
+waittaskx pokedex_plus_hgss:Task_HandleInfoScreenInput 600
+waitquiet
+tap RIGHT 4
+waittaskdata Task_HandlePokedexAreaScreenInput 0 1 600
+tap RIGHT 4
+waittaskx pokedex_plus_hgss:Task_HandleStatsScreenInput 600
+waitquiet
+tap RIGHT 4
+waittaskx pokedex_plus_hgss:Task_HandleEvolutionScreenInput 600
+waitquiet
+snap ev_bulbasaur
+tap DOWN 4
+waitquiet
+snap ev_bulbasaur_d1
+tap DOWN 4
+waitquiet
+snap ev_bulbasaur_d2
+tap B 4
+waittaskx pokedex_plus_hgss:Task_HandlePokedexInput 600
+16 -
+tap B 4
+waitcb2x CB2_Overworld 600
+waitptr gMenuCallback HandleStartMenuInput 600
+# magnemite
+w16 @sLastSelectedPokemon@ 58
+startmenu POKEDEX
+waitcb2x CB2_Pokedex 600
+waittaskx pokedex_plus_hgss:Task_HandlePokedexInput 600
+30 -
+tap A 4
+waittaskx pokedex_plus_hgss:Task_HandleInfoScreenInput 600
+waitquiet
+tap RIGHT 4
+waittaskdata Task_HandlePokedexAreaScreenInput 0 1 600
+tap RIGHT 4
+waittaskx pokedex_plus_hgss:Task_HandleStatsScreenInput 600
+waitquiet
+tap RIGHT 4
+waittaskx pokedex_plus_hgss:Task_HandleEvolutionScreenInput 600
+waitquiet
+snap ev_magnemite
+tap DOWN 4
+waitquiet
+snap ev_magnemite_d1
+tap DOWN 4
+waitquiet
+snap ev_magnemite_d2
+tap B 4
+waittaskx pokedex_plus_hgss:Task_HandlePokedexInput 600
+16 -
+tap B 4
+waitcb2x CB2_Overworld 600
+waitptr gMenuCallback HandleStartMenuInput 600
+# eevee
+w16 @sLastSelectedPokemon@ 9E
+startmenu POKEDEX
+waitcb2x CB2_Pokedex 600
+waittaskx pokedex_plus_hgss:Task_HandlePokedexInput 600
+30 -
+tap A 4
+waittaskx pokedex_plus_hgss:Task_HandleInfoScreenInput 600
+waitquiet
+tap RIGHT 4
+waittaskdata Task_HandlePokedexAreaScreenInput 0 1 600
+tap RIGHT 4
+waittaskx pokedex_plus_hgss:Task_HandleStatsScreenInput 600
+waitquiet
+tap RIGHT 4
+waittaskx pokedex_plus_hgss:Task_HandleEvolutionScreenInput 600
+waitquiet
+snap ev_eevee
+tap DOWN 4
+waitquiet
+snap ev_eevee_d1
+tap DOWN 4
+waitquiet
+snap ev_eevee_d2
+tap DOWN 4
+waitquiet
+snap ev_eevee_d3
+tap DOWN 4
+waitquiet
+snap ev_eevee_d4
+tap DOWN 4
+waitquiet
+snap ev_eevee_d5
+tap DOWN 4
+waitquiet
+snap ev_eevee_d6
+tap DOWN 4
+waitquiet
+snap ev_eevee_d7
+tap DOWN 4
+waitquiet
+snap ev_eevee_d8
+tap DOWN 4
+waitquiet
+snap ev_eevee_d9
+tap B 4
+waittaskx pokedex_plus_hgss:Task_HandlePokedexInput 600
+16 -
+tap B 4
+waitcb2x CB2_Overworld 600
+waitptr gMenuCallback HandleStartMenuInput 600
+# tyrogue
+w16 @sLastSelectedPokemon@ 73
+startmenu POKEDEX
+waitcb2x CB2_Pokedex 600
+waittaskx pokedex_plus_hgss:Task_HandlePokedexInput 600
+30 -
+tap A 4
+waittaskx pokedex_plus_hgss:Task_HandleInfoScreenInput 600
+waitquiet
+tap RIGHT 4
+waittaskdata Task_HandlePokedexAreaScreenInput 0 1 600
+tap RIGHT 4
+waittaskx pokedex_plus_hgss:Task_HandleStatsScreenInput 600
+waitquiet
+tap RIGHT 4
+waittaskx pokedex_plus_hgss:Task_HandleEvolutionScreenInput 600
+waitquiet
+snap ev_tyrogue
+tap DOWN 4
+waitquiet
+snap ev_tyrogue_d1
+tap DOWN 4
+waitquiet
+snap ev_tyrogue_d2
+tap DOWN 4
+waitquiet
+snap ev_tyrogue_d3
+tap B 4
+waittaskx pokedex_plus_hgss:Task_HandlePokedexInput 600
+16 -
+tap B 4
+waitcb2x CB2_Overworld 600
+waitptr gMenuCallback HandleStartMenuInput 600
+# abra
+w16 @sLastSelectedPokemon@ 45
+startmenu POKEDEX
+waitcb2x CB2_Pokedex 600
+waittaskx pokedex_plus_hgss:Task_HandlePokedexInput 600
+30 -
+tap A 4
+waittaskx pokedex_plus_hgss:Task_HandleInfoScreenInput 600
+waitquiet
+tap RIGHT 4
+waittaskdata Task_HandlePokedexAreaScreenInput 0 1 600
+tap RIGHT 4
+waittaskx pokedex_plus_hgss:Task_HandleStatsScreenInput 600
+waitquiet
+tap RIGHT 4
+waittaskx pokedex_plus_hgss:Task_HandleEvolutionScreenInput 600
+waitquiet
+snap ev_abra
+tap DOWN 4
+waitquiet
+snap ev_abra_d1
+tap DOWN 4
+waitquiet
+snap ev_abra_d2
+tap B 4
+waittaskx pokedex_plus_hgss:Task_HandlePokedexInput 600
+16 -
+tap B 4
+waitcb2x CB2_Overworld 600
+waitptr gMenuCallback HandleStartMenuInput 600
+# oddish
+w16 @sLastSelectedPokemon@ 2E
+startmenu POKEDEX
+waitcb2x CB2_Pokedex 600
+waittaskx pokedex_plus_hgss:Task_HandlePokedexInput 600
+30 -
+tap A 4
+waittaskx pokedex_plus_hgss:Task_HandleInfoScreenInput 600
+waitquiet
+tap RIGHT 4
+waittaskdata Task_HandlePokedexAreaScreenInput 0 1 600
+tap RIGHT 4
+waittaskx pokedex_plus_hgss:Task_HandleStatsScreenInput 600
+waitquiet
+tap RIGHT 4
+waittaskx pokedex_plus_hgss:Task_HandleEvolutionScreenInput 600
+waitquiet
+snap ev_oddish
+tap DOWN 4
+waitquiet
+snap ev_oddish_d1
+tap DOWN 4
+waitquiet
+snap ev_oddish_d2
+tap DOWN 4
+waitquiet
+snap ev_oddish_d3
+tap B 4
+waittaskx pokedex_plus_hgss:Task_HandlePokedexInput 600
+16 -
+tap B 4
+waitcb2x CB2_Overworld 600
+waitptr gMenuCallback HandleStartMenuInput 600
+# poliwag
+w16 @sLastSelectedPokemon@ 41
+startmenu POKEDEX
+waitcb2x CB2_Pokedex 600
+waittaskx pokedex_plus_hgss:Task_HandlePokedexInput 600
+30 -
+tap A 4
+waittaskx pokedex_plus_hgss:Task_HandleInfoScreenInput 600
+waitquiet
+tap RIGHT 4
+waittaskdata Task_HandlePokedexAreaScreenInput 0 1 600
+tap RIGHT 4
+waittaskx pokedex_plus_hgss:Task_HandleStatsScreenInput 600
+waitquiet
+tap RIGHT 4
+waittaskx pokedex_plus_hgss:Task_HandleEvolutionScreenInput 600
+waitquiet
+snap ev_poliwag
+tap DOWN 4
+waitquiet
+snap ev_poliwag_d1
+tap DOWN 4
+waitquiet
+snap ev_poliwag_d2
+tap DOWN 4
+waitquiet
+snap ev_poliwag_d3
+tap B 4
+waittaskx pokedex_plus_hgss:Task_HandlePokedexInput 600
+16 -
+tap B 4
+waitcb2x CB2_Overworld 600
+waitptr gMenuCallback HandleStartMenuInput 600
+# azurill
+w16 @sLastSelectedPokemon@ D4
+startmenu POKEDEX
+waitcb2x CB2_Pokedex 600
+waittaskx pokedex_plus_hgss:Task_HandlePokedexInput 600
+30 -
+tap A 4
+waittaskx pokedex_plus_hgss:Task_HandleInfoScreenInput 600
+waitquiet
+tap RIGHT 4
+waittaskdata Task_HandlePokedexAreaScreenInput 0 1 600
+tap RIGHT 4
+waittaskx pokedex_plus_hgss:Task_HandleStatsScreenInput 600
+waitquiet
+tap RIGHT 4
+waittaskx pokedex_plus_hgss:Task_HandleEvolutionScreenInput 600
+waitquiet
+snap ev_azurill
+tap DOWN 4
+waitquiet
+snap ev_azurill_d1
+tap DOWN 4
+waitquiet
+snap ev_azurill_d2
+tap B 4
+waittaskx pokedex_plus_hgss:Task_HandlePokedexInput 600
+16 -
+tap B 4
+waitcb2x CB2_Overworld 600
+waitptr gMenuCallback HandleStartMenuInput 600
+# wurmple
+w16 @sLastSelectedPokemon@ 127
+startmenu POKEDEX
+waitcb2x CB2_Pokedex 600
+waittaskx pokedex_plus_hgss:Task_HandlePokedexInput 600
+30 -
+tap A 4
+waittaskx pokedex_plus_hgss:Task_HandleInfoScreenInput 600
+waitquiet
+tap RIGHT 4
+waittaskdata Task_HandlePokedexAreaScreenInput 0 1 600
+tap RIGHT 4
+waittaskx pokedex_plus_hgss:Task_HandleStatsScreenInput 600
+waitquiet
+tap RIGHT 4
+waittaskx pokedex_plus_hgss:Task_HandleEvolutionScreenInput 600
+waitquiet
+snap ev_wurmple
+tap DOWN 4
+waitquiet
+snap ev_wurmple_d1
+tap DOWN 4
+waitquiet
+snap ev_wurmple_d2
+tap DOWN 4
+waitquiet
+snap ev_wurmple_d3
+tap DOWN 4
+waitquiet
+snap ev_wurmple_d4
+tap B 4
+waittaskx pokedex_plus_hgss:Task_HandlePokedexInput 600
+16 -
+tap B 4
+waitcb2x CB2_Overworld 600
+waitptr gMenuCallback HandleStartMenuInput 600
+# ralts
+w16 @sLastSelectedPokemon@ 136
+startmenu POKEDEX
+waitcb2x CB2_Pokedex 600
+waittaskx pokedex_plus_hgss:Task_HandlePokedexInput 600
+30 -
+tap A 4
+waittaskx pokedex_plus_hgss:Task_HandleInfoScreenInput 600
+waitquiet
+tap RIGHT 4
+waittaskdata Task_HandlePokedexAreaScreenInput 0 1 600
+tap RIGHT 4
+waittaskx pokedex_plus_hgss:Task_HandleStatsScreenInput 600
+waitquiet
+tap RIGHT 4
+waittaskx pokedex_plus_hgss:Task_HandleEvolutionScreenInput 600
+waitquiet
+snap ev_ralts
+tap DOWN 4
+waitquiet
+snap ev_ralts_d1
+tap DOWN 4
+waitquiet
+snap ev_ralts_d2
+tap DOWN 4
+waitquiet
+snap ev_ralts_d3
+tap B 4
+waittaskx pokedex_plus_hgss:Task_HandlePokedexInput 600
+16 -
+tap B 4
+waitcb2x CB2_Overworld 600
+waitptr gMenuCallback HandleStartMenuInput 600
+# nincada
+w16 @sLastSelectedPokemon@ 141
+startmenu POKEDEX
+waitcb2x CB2_Pokedex 600
+waittaskx pokedex_plus_hgss:Task_HandlePokedexInput 600
+30 -
+tap A 4
+waittaskx pokedex_plus_hgss:Task_HandleInfoScreenInput 600
+waitquiet
+tap RIGHT 4
+waittaskdata Task_HandlePokedexAreaScreenInput 0 1 600
+tap RIGHT 4
+waittaskx pokedex_plus_hgss:Task_HandleStatsScreenInput 600
+waitquiet
+tap RIGHT 4
+waittaskx pokedex_plus_hgss:Task_HandleEvolutionScreenInput 600
+waitquiet
+snap ev_nincada
+tap DOWN 4
+waitquiet
+snap ev_nincada_d1
+tap DOWN 4
+waitquiet
+snap ev_nincada_d2
+tap B 4
+waittaskx pokedex_plus_hgss:Task_HandlePokedexInput 600
+16 -
+tap B 4
+waitcb2x CB2_Overworld 600
+waitptr gMenuCallback HandleStartMenuInput 600
+# snorunt
+w16 @sLastSelectedPokemon@ 18B
+startmenu POKEDEX
+waitcb2x CB2_Pokedex 600
+waittaskx pokedex_plus_hgss:Task_HandlePokedexInput 600
+30 -
+tap A 4
+waittaskx pokedex_plus_hgss:Task_HandleInfoScreenInput 600
+waitquiet
+tap RIGHT 4
+waittaskdata Task_HandlePokedexAreaScreenInput 0 1 600
+tap RIGHT 4
+waittaskx pokedex_plus_hgss:Task_HandleStatsScreenInput 600
+waitquiet
+tap RIGHT 4
+waittaskx pokedex_plus_hgss:Task_HandleEvolutionScreenInput 600
+waitquiet
+snap ev_snorunt
+tap DOWN 4
+waitquiet
+snap ev_snorunt_d1
+tap DOWN 4
+waitquiet
+snap ev_snorunt_d2
+tap B 4
+waittaskx pokedex_plus_hgss:Task_HandlePokedexInput 600
+16 -
+tap B 4
+waitcb2x CB2_Overworld 600
+waitptr gMenuCallback HandleStartMenuInput 600

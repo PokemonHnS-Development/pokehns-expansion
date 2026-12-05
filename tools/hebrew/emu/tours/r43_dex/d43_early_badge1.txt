@@ -1,0 +1,6 @@
+# Save after the first badge (few entries seen): the list's ends and wraps (DECISIONS.md Q192).
+# A list shorter than the rows the list draws keeps its blank rows.
+start saves/ladder2_badge1.sav
+include _open.txt
+snap b1_open
+include _edges.txt

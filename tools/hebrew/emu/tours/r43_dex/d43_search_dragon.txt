@@ -1,0 +1,41 @@
+# Search results: TYPE DRAGON on the Johto save with every entry caught (DECISIONS.md Q192).
+start saves/menuA_base.sav
+include _open.txt
+include _search_type.txt
+tap DOWN 4                                # 16 rows down: DRAGON
+16 -
+tap DOWN 4
+16 -
+tap DOWN 4
+16 -
+tap DOWN 4
+16 -
+tap DOWN 4
+16 -
+tap DOWN 4
+16 -
+tap DOWN 4
+16 -
+tap DOWN 4
+16 -
+tap DOWN 4
+16 -
+tap DOWN 4
+16 -
+tap DOWN 4
+16 -
+tap DOWN 4
+16 -
+tap DOWN 4
+16 -
+tap DOWN 4
+16 -
+tap DOWN 4
+16 -
+tap DOWN 4
+16 -
+snap sd_type
+include _search_go.txt
+include _search_show.txt
+snap sd_open
+include _sr_edges.txt
