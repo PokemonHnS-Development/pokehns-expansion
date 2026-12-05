@@ -1085,3 +1085,8 @@ Lane B's `## 2.0 part NN` sections go below this line, at the end of the file.
 - [ ] Bag full when she gives a reward: she says she owes you one and the case still closes (not tested).
 - [ ] Her placeholder sprite is HnS's male officer: swap in the real JENNY sprite when Aidan's art is ready (one `"gfx"` line per region).
 - [ ] Journal: five "Case:" rows on the Johto page go ??? → heard at her brief → found at her report.
+
+## 2.3 P11a: OFFICER JENNY's sprites (Dec 4)
+- [ ] JENNY looks right in every case city, walking and turning (CHERRYGROVE, AZALEA, OLIVINE, the GOLDENROD tunnel entrance, BLACKTHORN), at night too; her GROWLITHE stands beside her where it fits.
+- [ ] The GOLDENROD standoff and ELM's lab officer show her new sprite.
+- [ ] Her trainer pic was only checked in a test battle (nothing battles her yet).

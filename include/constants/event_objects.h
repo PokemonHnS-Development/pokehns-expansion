@@ -592,7 +592,9 @@
 // Hoenn & Seek 2.2: RYAN and DAN (src/data/object_events/hoenn_people_*.h)
 #define OBJ_EVENT_GFX_RYAN                      552
 #define OBJ_EVENT_GFX_DAN                       553
-#define NUM_OBJ_EVENT_GFX                        554
+// Hoenn & Seek 2.3 P11: OFFICER JENNY (ginzhio, Teraneck from kalarie; tools/hoenn/install_jenny_sprites.py; 551 on hoenn)
+#define OBJ_EVENT_GFX_OFFICER_JENNY             554
+#define NUM_OBJ_EVENT_GFX                        555
 
 
 // These are dynamic object gfx ids.
@@ -797,6 +799,7 @@
 // Hoenn & Seek 2.2
 #define OBJ_EVENT_PAL_TAG_RYAN                    0x11A1
 #define OBJ_EVENT_PAL_TAG_DAN                     0x11A2
+#define OBJ_EVENT_PAL_TAG_OFFICER_JENNY           0x11A3 // Hoenn & Seek 2.3 P11 (0x11A0 on hoenn)
 
 #if OW_FOLLOWERS_POKEBALLS
 // Vanilla

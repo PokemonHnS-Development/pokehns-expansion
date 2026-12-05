@@ -232,6 +232,7 @@ enum __attribute__((packed)) TrainerPicID
     TRAINER_PIC_FRONT_HYPE_BEAST_BRIDGETTE,
     TRAINER_PIC_FRONT_SKYDIVER_AIDAN,
     TRAINER_PIC_FRONT_ATHLETE_BROCK,
+    TRAINER_PIC_FRONT_OFFICER_JENNY, // Hoenn & Seek 2.3 P11
     TRAINER_PIC_FRONT_COUNT,
     TRAINER_PIC_BACK_BRENDAN = TRAINER_PIC_FRONT_COUNT, // The player back pics are assumed to alternate according to the gender values (MALE/FEMALE)
     TRAINER_PIC_BACK_MAY,
