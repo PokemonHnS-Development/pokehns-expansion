@@ -259,7 +259,7 @@ class Room:
 
 def screen_counts(m):
     res = [CS.count_map(m, s) for s in CS.scenarios()]
-    return max(r[0] for r in res), max(r[1] for r in res)
+    return max(r[0] for r in res), max(r[1] for r in res), max(r[2] for r in res)
 
 
 # ---------------------------------------------------------------- placing
@@ -311,8 +311,9 @@ class Placer:
         self.owner_species = {s for v in self.cfg["owners"].values() for s in v}
         self.room = Room(folder, m)
         self.rng = random.Random(zlib.crc32(folder.encode()))
-        b = baseline.get(folder, [0, 0])
-        self.allow = (max(CS.OBJECT_BUDGET, b[0]), max(CS.PALETTE_BUDGET, b[1]))
+        b = list(baseline.get(folder, [0, 0])) + [0]
+        # Sprite tiles too (2.2-03's budget; a pet loads its species' whole sheet).
+        self.allow = (max(CS.OBJECT_BUDGET, b[0]), max(CS.PALETTE_BUDGET, b[1]), max(CS.TILE_BUDGET, b[2]))
         self.moved = moved_local_ids(folder)
         self.added = []
         self.used = set()
@@ -359,8 +360,8 @@ class Placer:
             return False
         pet = pet_object(species, xy, elev, flag, movement)
         self.m["object_events"].append(pet)
-        o, p = screen_counts(self.m)
-        if o > self.allow[0] or p > self.allow[1]:
+        o, p, t = screen_counts(self.m)
+        if o > self.allow[0] or p > self.allow[1] or t > self.allow[2]:
             self.m["object_events"].pop()
             return False
         self.added.append(pet)
@@ -400,7 +401,12 @@ class Placer:
         for owner in owners:
             if len(self.added) >= pairs:
                 break
-            self.with_owner(owner, self.species_for(self.cfg["owners"][owner["graphics_id"]]))
+            choices = self.species_for(self.cfg["owners"][owner["graphics_id"]])
+            if str(owner.get("local_id", "")).startswith("LOCALID_HOENN_JENNY_"):
+                # 2.3 P11: OFFICER JENNY's partner is a GROWLITHE (her lines say so), or none
+                # where it doesn't fit; never the town's own species.
+                choices = [c for c in choices if c in self.cfg["owners"][owner["graphics_id"]]]
+            self.with_owner(owner, choices)
 
     def interior(self):
         rs = self.cfg["interiors"]["room_species"].get(self.folder)

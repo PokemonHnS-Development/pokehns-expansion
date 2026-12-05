@@ -1,0 +1,335 @@
+{
+  "comment": "HEART's vignettes, drafted by tools/hoenn/gen_pangea_vignette_layout.py from groups.json (8 groups on 4 spots, no two in one view), then hand-checked.",
+  "map": "Pangea_Heart_hoenn",
+  "zones": [
+    {
+      "key": "Z00",
+      "rect": [
+        0,
+        0,
+        19,
+        14
+      ]
+    },
+    {
+      "key": "Z10",
+      "rect": [
+        20,
+        0,
+        39,
+        14
+      ]
+    },
+    {
+      "key": "Z20",
+      "rect": [
+        40,
+        0,
+        55,
+        14
+      ]
+    },
+    {
+      "key": "Z01",
+      "rect": [
+        0,
+        15,
+        19,
+        29
+      ]
+    },
+    {
+      "key": "Z11",
+      "rect": [
+        20,
+        15,
+        39,
+        29
+      ]
+    },
+    {
+      "key": "Z21",
+      "rect": [
+        40,
+        15,
+        55,
+        29
+      ]
+    },
+    {
+      "key": "Z02",
+      "rect": [
+        0,
+        30,
+        19,
+        41
+      ]
+    },
+    {
+      "key": "Z12",
+      "rect": [
+        20,
+        30,
+        39,
+        41
+      ]
+    },
+    {
+      "key": "Z22",
+      "rect": [
+        40,
+        30,
+        55,
+        41
+      ]
+    }
+  ],
+  "vignettes": [
+    {
+      "key": "CLEFFA",
+      "zone": "Z00",
+      "time": "night",
+      "anchor": [
+        14,
+        10
+      ],
+      "area": [
+        11,
+        7,
+        17,
+        13
+      ],
+      "members": [
+        {
+          "species": "SPECIES_CLEFAIRY",
+          "behaviour": "wander",
+          "role": "leader"
+        },
+        {
+          "species": "SPECIES_CLEFFA",
+          "behaviour": "follow",
+          "count": 3
+        },
+        {
+          "species": "SPECIES_CLEFAIRY",
+          "behaviour": "wander"
+        },
+        {
+          "species": "SPECIES_CLEFABLE",
+          "behaviour": "wander"
+        }
+      ],
+      "line": "Wherever CLEFABLE goes, the little ones go too."
+    },
+    {
+      "key": "HAPPINY",
+      "zone": "Z00",
+      "time": "day",
+      "anchor": [
+        14,
+        10
+      ],
+      "area": [
+        11,
+        7,
+        17,
+        13
+      ],
+      "members": [
+        {
+          "species": "SPECIES_CHANSEY",
+          "behaviour": "graze",
+          "role": "leader"
+        },
+        {
+          "species": "SPECIES_HAPPINY",
+          "behaviour": "follow",
+          "count": 3
+        },
+        {
+          "species": "SPECIES_CHANSEY",
+          "behaviour": "graze"
+        },
+        {
+          "species": "SPECIES_BLISSEY",
+          "behaviour": "graze"
+        }
+      ],
+      "line": "BLISSEY keeps looking back to check nobody's been left behind."
+    },
+    {
+      "key": "PORYGON",
+      "zone": "Z20",
+      "time": "day",
+      "anchor": [
+        47,
+        12
+      ],
+      "area": [
+        44,
+        9,
+        50,
+        15
+      ],
+      "members": [
+        {
+          "species": "SPECIES_PORYGON",
+          "behaviour": "wander",
+          "count": 3
+        },
+        {
+          "species": "SPECIES_PORYGON2",
+          "behaviour": "wander",
+          "count": 2
+        },
+        {
+          "species": "SPECIES_PORYGON_Z",
+          "behaviour": "wander"
+        }
+      ],
+      "line": "PORYGON-Z floats about, curious about everything."
+    },
+    {
+      "key": "MEW",
+      "zone": "Z02",
+      "time": "day",
+      "anchor": [
+        14,
+        37
+      ],
+      "area": [
+        11,
+        34,
+        17,
+        40
+      ],
+      "members": [
+        {
+          "species": "SPECIES_MEW",
+          "behaviour": "wander"
+        }
+      ],
+      "line": "MEW sniffs the air, then goes back to exploring."
+    },
+    {
+      "key": "TOGEPI",
+      "zone": "Z20",
+      "time": "night",
+      "anchor": [
+        47,
+        12
+      ],
+      "area": [
+        44,
+        9,
+        50,
+        15
+      ],
+      "members": [
+        {
+          "species": "SPECIES_TOGEPI",
+          "behaviour": "wander",
+          "count": 3
+        },
+        {
+          "species": "SPECIES_TOGETIC",
+          "behaviour": "fly",
+          "count": 2
+        },
+        {
+          "species": "SPECIES_TOGEKISS",
+          "behaviour": "fly"
+        }
+      ],
+      "perches": [
+        [
+          45,
+          10
+        ],
+        [
+          49,
+          14
+        ],
+        [
+          49,
+          10
+        ],
+        [
+          45,
+          14
+        ],
+        [
+          47,
+          9
+        ]
+      ],
+      "line": "They hop from perch to perch, keeping an eye on you."
+    },
+    {
+      "key": "CELEBI",
+      "zone": "Z11",
+      "time": "always",
+      "anchor": [
+        21,
+        18
+      ],
+      "area": [
+        19,
+        18,
+        24,
+        20
+      ],
+      "members": [
+        {
+          "species": "SPECIES_CELEBI",
+          "behaviour": "idle"
+        }
+      ],
+      "line": "CELEBI hovers by the spring."
+    },
+    {
+      "key": "JIRACHI",
+      "zone": "Z02",
+      "time": "night",
+      "anchor": [
+        14,
+        37
+      ],
+      "area": [
+        11,
+        34,
+        17,
+        40
+      ],
+      "members": [
+        {
+          "species": "SPECIES_JIRACHI",
+          "behaviour": "doze"
+        }
+      ],
+      "line": "JIRACHI is fast asleep. Best not to wake it."
+    },
+    {
+      "key": "DEOXYS_ATTACK",
+      "zone": "Z22",
+      "time": "night",
+      "anchor": [
+        41,
+        36
+      ],
+      "area": [
+        38,
+        33,
+        44,
+        39
+      ],
+      "members": [
+        {
+          "species": "SPECIES_DEOXYS_ATTACK",
+          "behaviour": "wander"
+        }
+      ],
+      "line": "DEOXYS is in no hurry to be anywhere."
+    }
+  ]
+}

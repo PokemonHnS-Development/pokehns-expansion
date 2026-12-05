@@ -327,6 +327,21 @@ gStdScripts_End::
 	.include "data/maps/ShoalCave_IceChamber_hoenn/scripts.inc" @ Hoenn & Seek 2.0 part 26a
 	.include "data/maps/RuinsOfAlph_Sanctum_hoenn/scripts.inc" @ Hoenn & Seek 2.0 part 28
 	.include "data/maps/Route41_Lagoon_hoenn/scripts.inc" @ Hoenn & Seek 2.0 part 32
+	.include "data/maps/Pangea_Edge_hoenn/scripts.inc" @ Hoenn & Seek 2.2-12
+	.include "data/maps/Pangea_Highlands_hoenn/scripts.inc" @ Hoenn & Seek 2.2-14
+	.include "data/maps/Pangea_Dunes_hoenn/scripts.inc" @ Hoenn & Seek 2.2-15
+	.include "data/maps/Pangea_Ember_hoenn/scripts.inc" @ Hoenn & Seek 2.2-16
+	.include "data/maps/Pangea_Frost_hoenn/scripts.inc" @ Hoenn & Seek 2.2-17
+	.include "data/maps/Pangea_Forest_hoenn/scripts.inc" @ Hoenn & Seek 2.2-13
+	.include "data/maps/Pangea_Riverlands_hoenn/scripts.inc" @ Hoenn & Seek 2.2-18
+	.include "data/maps/Pangea_Shore_hoenn/scripts.inc" @ Hoenn & Seek 2.2-19
+	.include "data/maps/Pangea_Deep_hoenn/scripts.inc" @ Hoenn & Seek 2.2-20
+	.include "data/maps/Pangea_Caverns_hoenn/scripts.inc" @ Hoenn & Seek 2.2-21
+	.include "data/maps/Pangea_Ruins_hoenn/scripts.inc" @ Hoenn & Seek 2.2-22
+	.include "data/maps/Pangea_Heart_hoenn/scripts.inc" @ Hoenn & Seek 2.2-23
+	.include "data/scripts/hoenn_pangea_joins.inc" @ Hoenn & Seek 2.2-13: edge triggers between Pangea maps (generated)
+	.include "data/maps/Pangea_Test_hoenn/scripts.inc" @ Hoenn & Seek 2.2-07 (streaming test map)
+	.include "data/maps/Pangea_TestB_hoenn/scripts.inc" @ Hoenn & Seek 2.2-09 (behaviours B test map)
 	.include "data/maps/LilycoveCity_ContestHall/scripts.inc"
 	.include "data/maps/LilycoveCity_ContestHall_hns/scripts.inc"
 	.include "data/maps/LilycoveCity_PokemonCenter_1F/scripts.inc"
@@ -1124,6 +1139,10 @@ gStdScripts_End::
 	.include "data/scripts/hoenn_wallpapers.inc" @ Hoenn & Seek 2.1-33 (lane A): box wallpapers' news
 	.include "data/scripts/hoenn_2_1_lane_b.inc" @ Hoenn & Seek 2.1, builder lane B
 	.include "data/scripts/hoenn_tweaks.inc" @ Hoenn & Seek 2.1.3: small changes from playtests
+	.include "data/scripts/hoenn_pangea_lane_a.inc" @ Hoenn & Seek 2.2 (Pangea), builder lane A
+	.include "data/scripts/hoenn_pangea_claude.inc" @ Hoenn & Seek 2.2-30: CLAUDE, the finale and the credits (lane A)
+	.include "data/scripts/hoenn_pangea_lane_b.inc" @ Hoenn & Seek 2.2 (Pangea), builder lane B
+	.include "data/scripts/hoenn_pangea_lines.inc" @ Hoenn & Seek 2.2-09: what Pangea Pokémon say (generated)
 	.include "data/scripts/hoenn_hm10.inc" @ Hoenn & Seek 2.3 P13: SABRINA gives HM10 TELEPORT
 	.include "data/scripts/hoenn_post_emerald.inc" @ Hoenn & Seek 2.3 P10: post-Emerald Hoenn on display
 	.include "data/scripts/hoenn_festivals.inc" @ Hoenn & Seek 2.3 P6: festival days

@@ -1,0 +1,434 @@
+{
+  "comment": "DEEP's vignettes, drafted by tools/hoenn/gen_pangea_vignette_layout.py from groups.json (6 groups on 4 spots, no two in one view), then hand-checked.",
+  "map": "Pangea_Deep_hoenn",
+  "zones": [
+    {
+      "key": "Z00",
+      "rect": [
+        0,
+        0,
+        4,
+        14
+      ]
+    },
+    {
+      "key": "Z10",
+      "rect": [
+        5,
+        0,
+        24,
+        14
+      ]
+    },
+    {
+      "key": "Z20",
+      "rect": [
+        25,
+        0,
+        44,
+        14
+      ]
+    },
+    {
+      "key": "Z30",
+      "rect": [
+        45,
+        0,
+        63,
+        14
+      ]
+    },
+    {
+      "key": "Z01",
+      "rect": [
+        0,
+        15,
+        4,
+        29
+      ]
+    },
+    {
+      "key": "Z11",
+      "rect": [
+        5,
+        15,
+        24,
+        29
+      ]
+    },
+    {
+      "key": "Z21",
+      "rect": [
+        25,
+        15,
+        44,
+        29
+      ]
+    },
+    {
+      "key": "Z31",
+      "rect": [
+        45,
+        15,
+        63,
+        29
+      ]
+    },
+    {
+      "key": "Z02",
+      "rect": [
+        0,
+        30,
+        4,
+        44
+      ]
+    },
+    {
+      "key": "Z12",
+      "rect": [
+        5,
+        30,
+        24,
+        44
+      ]
+    },
+    {
+      "key": "Z22",
+      "rect": [
+        25,
+        30,
+        44,
+        44
+      ]
+    },
+    {
+      "key": "Z32",
+      "rect": [
+        45,
+        30,
+        63,
+        44
+      ]
+    },
+    {
+      "key": "Z03",
+      "rect": [
+        0,
+        45,
+        4,
+        55
+      ]
+    },
+    {
+      "key": "Z13",
+      "rect": [
+        5,
+        45,
+        24,
+        55
+      ]
+    },
+    {
+      "key": "Z23",
+      "rect": [
+        25,
+        45,
+        44,
+        55
+      ]
+    },
+    {
+      "key": "Z33",
+      "rect": [
+        45,
+        45,
+        63,
+        55
+      ]
+    }
+  ],
+  "vignettes": [
+    {
+      "key": "HORSEA_CHINCHOU_HORSEA",
+      "zone": "Z31",
+      "time": "night",
+      "anchor": [
+        51,
+        20
+      ],
+      "area": [
+        48,
+        17,
+        54,
+        23
+      ],
+      "members": [
+        {
+          "species": "SPECIES_HORSEA",
+          "behaviour": "wander"
+        },
+        {
+          "species": "SPECIES_SEADRA",
+          "behaviour": "wander"
+        },
+        {
+          "species": "SPECIES_KINGDRA",
+          "behaviour": "wander"
+        }
+      ],
+      "line": "KINGDRA pads about, curious about everything."
+    },
+    {
+      "key": "HORSEA_CHINCHOU_CHINCHOU",
+      "zone": "Z31",
+      "time": "night",
+      "anchor": [
+        48,
+        21
+      ],
+      "area": [
+        48,
+        17,
+        54,
+        23
+      ],
+      "members": [
+        {
+          "species": "SPECIES_CHINCHOU",
+          "behaviour": "wander",
+          "count": 2
+        },
+        {
+          "species": "SPECIES_LANTURN",
+          "behaviour": "wander",
+          "count": 2
+        }
+      ],
+      "line": "LANTURN sniffs the air, then goes back to exploring."
+    },
+    {
+      "key": "FOSSIL_POOL_RELICANTH_OMANYTE",
+      "zone": "Z10",
+      "time": "day",
+      "anchor": [
+        12,
+        8
+      ],
+      "area": [
+        9,
+        5,
+        15,
+        11
+      ],
+      "members": [
+        {
+          "species": "SPECIES_OMANYTE",
+          "behaviour": "wander"
+        },
+        {
+          "species": "SPECIES_OMASTAR",
+          "behaviour": "wander"
+        }
+      ],
+      "line": "OMASTAR is in no hurry to be anywhere."
+    },
+    {
+      "key": "FOSSIL_POOL_RELICANTH_KABUTO",
+      "zone": "Z10",
+      "time": "day",
+      "anchor": [
+        9,
+        9
+      ],
+      "area": [
+        9,
+        5,
+        15,
+        11
+      ],
+      "members": [
+        {
+          "species": "SPECIES_KABUTO",
+          "behaviour": "wander",
+          "count": 2
+        },
+        {
+          "species": "SPECIES_KABUTOPS",
+          "behaviour": "wander",
+          "count": 2
+        }
+      ],
+      "line": "KABUTOPS pads about, curious about everything."
+    },
+    {
+      "key": "FOSSIL_POOL_RELICANTH_RELICANTH",
+      "zone": "Z10",
+      "time": "day",
+      "anchor": [
+        15,
+        9
+      ],
+      "area": [
+        9,
+        5,
+        15,
+        11
+      ],
+      "members": [
+        {
+          "species": "SPECIES_RELICANTH",
+          "behaviour": "wander"
+        }
+      ],
+      "line": "RELICANTH sniffs the air, then goes back to exploring."
+    },
+    {
+      "key": "REEF_CLAMPERL_CORSOLA",
+      "zone": "Z31",
+      "time": "day",
+      "anchor": [
+        51,
+        20
+      ],
+      "area": [
+        48,
+        17,
+        54,
+        23
+      ],
+      "members": [
+        {
+          "species": "SPECIES_CORSOLA",
+          "behaviour": "wander"
+        }
+      ],
+      "line": "CORSOLA is in no hurry to be anywhere."
+    },
+    {
+      "key": "REEF_CLAMPERL_LUVDISC",
+      "zone": "Z31",
+      "time": "day",
+      "anchor": [
+        48,
+        21
+      ],
+      "area": [
+        48,
+        17,
+        54,
+        23
+      ],
+      "members": [
+        {
+          "species": "SPECIES_LUVDISC",
+          "behaviour": "wander",
+          "count": 2
+        }
+      ],
+      "line": "LUVDISC pads about, curious about everything."
+    },
+    {
+      "key": "REEF_CLAMPERL_CLAMPERL",
+      "zone": "Z31",
+      "time": "day",
+      "anchor": [
+        54,
+        21
+      ],
+      "area": [
+        48,
+        17,
+        54,
+        23
+      ],
+      "members": [
+        {
+          "species": "SPECIES_CLAMPERL",
+          "behaviour": "wander",
+          "count": 2
+        },
+        {
+          "species": "SPECIES_HUNTAIL",
+          "behaviour": "wander"
+        },
+        {
+          "species": "SPECIES_GOREBYSS",
+          "behaviour": "wander"
+        }
+      ],
+      "line": "HUNTAIL sniffs the air, then goes back to exploring."
+    },
+    {
+      "key": "REMORAID",
+      "zone": "Z10",
+      "time": "night",
+      "anchor": [
+        12,
+        8
+      ],
+      "area": [
+        9,
+        5,
+        15,
+        11
+      ],
+      "members": [
+        {
+          "species": "SPECIES_REMORAID",
+          "behaviour": "wander",
+          "count": 3
+        },
+        {
+          "species": "SPECIES_OCTILLERY",
+          "behaviour": "wander",
+          "count": 2
+        }
+      ],
+      "line": "OCTILLERY is in no hurry to be anywhere."
+    },
+    {
+      "key": "LUGIA",
+      "zone": "Z12",
+      "time": "day",
+      "anchor": [
+        19,
+        40
+      ],
+      "area": [
+        16,
+        37,
+        22,
+        43
+      ],
+      "members": [
+        {
+          "species": "SPECIES_LUGIA",
+          "behaviour": "wander"
+        }
+      ],
+      "line": "LUGIA pads about, curious about everything."
+    },
+    {
+      "key": "KYOGRE",
+      "zone": "Z12",
+      "time": "night",
+      "anchor": [
+        19,
+        40
+      ],
+      "area": [
+        16,
+        37,
+        22,
+        43
+      ],
+      "members": [
+        {
+          "species": "SPECIES_KYOGRE",
+          "behaviour": "wander"
+        }
+      ],
+      "line": "KYOGRE sniffs the air, then goes back to exploring."
+    }
+  ]
+}

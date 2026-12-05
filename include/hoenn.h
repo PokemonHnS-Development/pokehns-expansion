@@ -20,8 +20,16 @@ static inline bool32 IsHoennMapSec(u32 mapSecId)
             return TRUE;
     return FALSE;
 }
+
+// 2.2 (Pangea): true for the twelve biome sections (2.2-01). They sit after
+// every Hoenn section, so IsHoennMapSec is FALSE for them.
+static inline bool32 IsPangeaMapSec(u32 mapSecId)
+{
+    return mapSecId >= HOENN_PANGEA_MAPSEC_FIRST && mapSecId <= HOENN_PANGEA_MAPSEC_LAST;
+}
 #else
 static inline bool32 IsHoennMapSec(u32 mapSecId) { (void)mapSecId; return FALSE; }
+static inline bool32 IsPangeaMapSec(u32 mapSecId) { (void)mapSecId; return FALSE; }
 #endif
 
 // Trainer card stamps and gym level scaling (src/hoenn_scaling.c, part 9).
@@ -57,6 +65,8 @@ u16 HoennSpeciesDueCall(void);
 u16 HoennHiddenDueCall(void);
 u16 HoennLaneADueCall(void); // src/hoenn_lane_a.c (lane setup, Nov 27)
 u32 HoennObjectPaletteSpecies(u32 species); // src/hoenn_lane_a.c (part 27b)
+struct ObjectEvent;
+bool32 HoennPangeaPassesThrough(const struct ObjectEvent *obj); // src/hoenn_pangea_stream.c (2.2 fixes, Dec 4)
 bool32 HoennLaneAOnStep(void); // src/hoenn_lane_a.c (part 32: the Ampharos ride)
 bool32 HoennLaneAFollowerOverride(u32 *species, bool32 *shiny, bool32 *female); // src/hoenn_lane_a.c (part 32)
 u16 HoennLaneBDueCall(void); // src/hoenn_lane_b.c
@@ -69,6 +79,41 @@ const u8 *HoennCatchTutorialString(u32 stringId, const u8 *str);
 const u8 *HoennCatchTutorialWhatWill(const u8 *str);
 void HoennUpdateLeaderWeekends(void); // 2.1-18: leaders' weekends (src/hoenn_2_1_lane_b.c)
 u16 Hoenn21LaneBDueCall(void); // src/hoenn_2_1_lane_b.c (2.1-02)
+// 2.2 (Pangea, hoenn-docs/2.2-plan.md)
+void HoennPangeaOnMapLoad(void);        // 2.2-01: every map load, before OnTransition (src/hoenn_pangea.c)
+void HoennPangeaStreamOnMapLoad(void); // 2.2-07, src/hoenn_pangea_stream.c
+void HoennPangeaStreamUpdate(void);
+bool32 HoennInPangea(void);             // 2.2-01: the current map is a Pangea biome map
+u16 HoennPangeaVisitedCount(void);      // 2.2-01: specialvar, biomes visited (THE HEART counts too)
+s32 HoennPangeaForcedHour(void);        // 2.2-38: the hour CELEBI's flip shows in PANGEA, or -1
+void HoennPangeaTimeOnMapLoad(void);    // 2.2-38: leaving PANGEA clears the flip
+bool32 HoennPangeaIsTimeCelebi(u16 graphicsId); // 2.2-38: THE HEART's CELEBI
+u16 Hoenn22LaneADueCall(void);          // src/hoenn_pangea_lane_a.c (2.2-01)
+u16 Hoenn22LaneBDueCall(void);          // src/hoenn_pangea_lane_b.c (2.2-01)
+u16 HoennPangeaHeartGate(void);          // src/hoenn_pangea_lane_a.c (2.2-22): specialvar, the heart's gate is open; STR_VAR_1 = biomes visited
+// 2.2-11, src/hoenn_pangea_lane_a.c: the unlock (bit n = HOENN_PANGEA_COND_n) and the journal's PANGEA tab
+#define HOENN_PANGEA_ROW_COND  0xE0 // journal row ids of the PANGEA tab: the five conditions,
+#define HOENN_PANGEA_ROW_BIOME 0xE8 // then the twelve biomes (entry ids stay below 0xE0)
+#define HOENN_PANGEA_ROW_NIGHT 0xF4 // 2.2-37, TODAY rows: Pangea by night,
+#define HOENN_PANGEA_ROW_SHINY 0xF5 // and where today's shiny is
+u32 HoennPangeaJournalTodayRows(u8 *rows);   // 2.2-37: TODAY's Pangea rows
+s32 HoennPangeaShinyBiomeToday(void);        // 2.2-37, src/hoenn_pangea_stream.c: a visited biome with a shiny out today, or -1
+u32 HoennPangeaUnlockMask(void);
+u16 HoennPangeaUnlockState(void);          // specialvar: conditions met (5 = open)
+void HoennPangeaDebugUnlock(void);         // special (debug menu)
+bool32 HoennPangeaJournalShown(void);
+const u8 *HoennPangeaJournalTabName(void);
+u32 HoennPangeaJournalRows(u8 *rows);
+bool32 HoennPangeaJournalRowDone(u32 row);
+const u8 *HoennPangeaJournalRowName(u32 row, u8 *dest);
+const u8 *HoennPangeaJournalRowText(u32 row);
+void HoennPangeaJournalInfo(u8 *ready, u8 *seen);
+void HoennPangeaRollCredits(void);         // 2.2-30, special: save (wake at VAR_0x8004's HOENN_PANGEA_WAKE_*), then the credits
+bool32 HoennPangeaCelebiFollowerOverride(u32 *species, bool32 *shiny, bool32 *female); // 2.2-40: your CELEBI follows you in PANGEA
+const u8 *HoennPangeaCelebiFollowerScript(void); // 2.2-40: its talk script there, else NULL
+u16 HoennPangeaCelebiFollows(void);           // 2.2-40, specialvar: a CELEBI in the party and followers on
+u8 HoennCreditsPageCount(void);            // 2.2-30, src/credits_hns.c: Hoenn & Seek's pages before HnS's (0 unless rolled from THE HEART)
+const u8 *HoennCreditsLine(u8 page, u8 line, bool8 *isTitle);
 // 2.1-21 to 23: fan-favorite chains (src/hoenn_fan_chains.c)
 void HoennUpdateFanChains(void);
 bool32 HoennChainCallDue(u32 chain, u16 callFlag);
@@ -129,6 +174,8 @@ extern const u8 HoennSeek_EventScript_SilverStarter[];
 // 2.1.1: every Pokémon object talks (src/hoenn_specials.c)
 extern const u8 HoennSeek_EventScript_OWMon[];
 const u8 *HoennMonTalkScript(u8 objectEventId, const u8 *script);
+void HoennPangeaMonVoiceLine(u16 species, const u8 *vignetteLine, const u8 **text); // 2.2-35b, 2.2-40
+void HoennClearMonTalkNarration(void); // 2.2-40
 // 2.1-12: the friend trainers (src/hoenn_friends.c)
 struct Trainer;
 bool32 HoennIsFriendTrainer(const struct Trainer *trainer);
@@ -176,6 +223,7 @@ bool32 HoennSafariScriptedBattleEnd(void); // 2.0 part 30b: CB2_EndSafariBattle 
 const u8 *HoennFollowerScript(void);
 extern const u8 HoennSeek_EventScript_StampedeHit[];
 extern const u8 HoennSeek_EventScript_KangaBabyFollower[];
+extern const u8 HoennSeek_EventScript_PangeaFollowerCelebi[]; // 2.2-40, hoenn_pangea_lane_a.inc
 bool8 HoennMirageTowerRung(void); // 2.0 part 24b
 u16 HoennCipherDueCall(void);      // 2.0 part 27a (src/hoenn_cipher.c)
 u32 HoennNightWeekday(void);       // 27r: a night's weekday, dusk to dawn (src/hoenn_cipher.c)

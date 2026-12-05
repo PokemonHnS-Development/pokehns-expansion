@@ -21,6 +21,9 @@
   "SkyPillar_": "MOUNTAIN",
   "ShoalCave_LowTideIceRoom": "SNOW_CAVE",
   "ShoalCave_IceChamber_hoenn": "SNOW_CAVE",
+  "Pangea_Dunes_hoenn": "SAND",
+  "Pangea_Ember_hoenn": "MOUNTAIN",
+  "Pangea_Frost_hoenn": "ROCK_SNOW",
   "AquaHideout_": "BLUE_BUILDING",
   "NewMauville_": "BLUE_BUILDING",
   "MossdeepCity_SpaceCenter_": "BLUE_BUILDING",
@@ -276,7 +279,17 @@
     "background": "desert"
    },
    {
+    "map": "Pangea_Dunes_hoenn",
+    "environment": "SAND",
+    "background": "desert"
+   },
+   {
     "map": "Route113",
+    "environment": "MOUNTAIN",
+    "background": "ash"
+   },
+   {
+    "map": "Pangea_Ember_hoenn",
     "environment": "MOUNTAIN",
     "background": "ash"
    },

@@ -12,7 +12,7 @@
 #
 # The order (each line's notes are in CLAUDE.md):
 #   lists → mapsecs → wild tables (+ item upgrades) → weather cycles → weather
-#   tables → strait → base entrances → base spots → composed maps → gym rugs → trainers →
+#   tables → strait → base entrances → base spots → Pangea mockups → composed maps → gym rugs → trainers →
 #   IDs → gyms, new-game state → battle backgrounds and art → overworld
 #   Pokémon → trainer followers → buildings → hints → light paths → Unown
 #   tiles → radio segments, then the living dex check.
@@ -32,7 +32,10 @@ GENERATORS=(
     gen_hoenn_strait         # Tidal Strait maps, Route 41 rocks
     gen_hoenn_base_entrances # Johto/Kanto base entrance metatiles (before spots)
     gen_hoenn_base_spots     # secret base spots, chamber-bases
+    gen_pangea_metatiles     # 2.2 extra metatiles for Pangea maps (before the composed maps that draw them)
+    gen_pangea_mockups       # 2.2 biome mockups (their .bin is the base of each Pangea map; before composed maps)
     gen_hoenn_composed_maps  # maps and patches painted from other layouts
+    gen_pangea_joins         # edge triggers between Pangea maps (2.2-13; after the composed maps)
     gen_hoenn_gym_rugs       # leaders' rooms: side-by-side pairs on rugs (2.1-25; before followers)
     gen_hoenn_trainers       # trainer curation (before gen_hoenn_ids)
     gen_hoenn_ids            # Hoenn flag/var/trainer IDs
@@ -41,6 +44,7 @@ GENERATORS=(
     gen_hoenn_battle_bgs     # battle environments per map
     gen_hoenn_battle_art     # battle background art
     gen_hoenn_jenny          # OFFICER JENNY: case table, texts, her objects and the leads (2.3 P11; before ow mons)
+    ow_sheets                # sprite sheet sizes per species (2.2-03; check_screens' tile budget)
     gen_hoenn_ow_mons        # overworld Pokémon (after map objects change)
     gen_hoenn_weekends       # leaders' weekend spots, gym/Dojo flags (2.1-18; before followers)
     gen_hoenn_chains         # fan-favorite chains: tables and pool texts (2.1-21; after weekends)
@@ -55,6 +59,9 @@ GENERATORS=(
     gen_hoenn_dan            # DAN's episodes: table and texts (2.1-31)
     gen_hoenn_wallpapers     # box wallpapers: pictures and tables (2.1-33)
     gen_hoenn_radio          # radio segments (2.1-02)
+    gen_hoenn_pangea         # Pangea vignettes + streamed maps' pools (2.2-07; after ow_sheets)
+    gen_hoenn_credits        # Hoenn & Seek's credits pages (2.2-30)
+    gen_hoenn_mon_lines      # Pokémon voice lines (2.2-35; after everything that places Pokémon)
 )
 
 # What changed, by content: `git status` also lists the battle-art .pal files
@@ -80,7 +87,18 @@ done
 # still has a source and the one-of-a-kind ones only have their event. It
 # rewrites hoenn-docs/living-dex.md and stops the run if the check fails.
 echo "== living_dex"
-python3 tools/hoenn/living_dex.py --report hoenn-docs/living-dex.md
+python3 tools/hoenn/living_dex.py --report hoenn-docs/living-dex.md --scope-header src/data/hoenn_pangea_dex_scope.h
+
+# 2.2-04: Pangea's species groups. Reads the in-scope list living_dex.py just
+# wrote, so it runs after it; stops the run if a species is missing or doubled.
+echo "== gen_hoenn_pangea_groups"
+python3 tools/hoenn/gen_hoenn_pangea_groups.py
+
+# 2.2-31 (sweep): every in-scope species is in some PANGEA vignette, in its
+# group's biome, at its group's time, with a line, where you can walk up to it.
+# Stops the run if not.
+echo "== check_pangea_coverage"
+python3 tools/hoenn/check_pangea_coverage.py
 
 # Part 38: every Hoenn & Seek text fits the message box (216 px) and no box ends
 # on a one-word line. Stops the run if anything is found.

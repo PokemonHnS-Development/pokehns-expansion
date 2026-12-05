@@ -632,8 +632,8 @@ const u16 gTrainerPalette_YoungsterHns[] = INCBIN_U16("graphics/trainers/palette
 const u32 gTrainerFrontPic_SamsonOakHns[] = INCBIN_U32("graphics/trainers/front_pics/samson_oak_hns.4bpp.smol");
 const u16 gTrainerPalette_SamsonOakHns[] = INCBIN_U16("graphics/trainers/front_pics/samson_oak_hns.gbapal");
 // Hoenn & Seek 2.1-13: the friend trainers (tools/hoenn/install_friend_sprites.py)
-const u32 gTrainerFrontPic_ExplorerBridgette[] = INCBIN_U32("graphics/hoenn/friends/bridgette_front_pic.4bpp.smol");
-const u16 gTrainerPalette_ExplorerBridgette[] = INCBIN_U16("graphics/hoenn/friends/bridgette_front_pic.gbapal");
+const u32 gTrainerFrontPic_HypeBeastBridgette[] = INCBIN_U32("graphics/hoenn/friends/bridgette_front_pic.4bpp.smol");
+const u16 gTrainerPalette_HypeBeastBridgette[] = INCBIN_U16("graphics/hoenn/friends/bridgette_front_pic.gbapal");
 const u32 gTrainerFrontPic_SkydiverAidan[] = INCBIN_U32("graphics/hoenn/friends/aidan_front_pic.4bpp.smol");
 const u16 gTrainerPalette_SkydiverAidan[] = INCBIN_U16("graphics/hoenn/friends/aidan_front_pic.gbapal");
 const u32 gTrainerFrontPic_AthleteBrock[] = INCBIN_U32("graphics/hoenn/friends/brock_front_pic.4bpp.smol");
@@ -895,7 +895,7 @@ const struct TrainerSprite gTrainerSprites[] =
     TRAINER_SPRITE(TRAINER_PIC_FRONT_TWINS_HNS, gTrainerFrontPic_TwinsHns, gTrainerPalette_TwinsHns),
     TRAINER_SPRITE(TRAINER_PIC_FRONT_YOUNGSTER_HNS, gTrainerFrontPic_YoungsterHns, gTrainerPalette_YoungsterHns),
     TRAINER_SPRITE(TRAINER_PIC_FRONT_SAMSON_OAK_HNS, gTrainerFrontPic_SamsonOakHns, gTrainerPalette_SamsonOakHns),
-    TRAINER_SPRITE(TRAINER_PIC_FRONT_EXPLORER_BRIDGETTE, gTrainerFrontPic_ExplorerBridgette, gTrainerPalette_ExplorerBridgette),
+    TRAINER_SPRITE(TRAINER_PIC_FRONT_HYPE_BEAST_BRIDGETTE, gTrainerFrontPic_HypeBeastBridgette, gTrainerPalette_HypeBeastBridgette),
     TRAINER_SPRITE(TRAINER_PIC_FRONT_SKYDIVER_AIDAN, gTrainerFrontPic_SkydiverAidan, gTrainerPalette_SkydiverAidan),
     TRAINER_SPRITE(TRAINER_PIC_FRONT_ATHLETE_BROCK, gTrainerFrontPic_AthleteBrock, gTrainerPalette_AthleteBrock),
     TRAINER_SPRITE(TRAINER_PIC_FRONT_OFFICER_JENNY, gTrainerFrontPic_OfficerJenny, gTrainerPalette_OfficerJenny),

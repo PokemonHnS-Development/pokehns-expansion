@@ -317,9 +317,12 @@ HoennSeek_Text_CruiseWatch:
 HoennSeek_Text_CruiseRelax:
 	.string "RELAX ON BOARD$"
 
+@ Shared by LILYCOVE's attendant and OLIVINE's steward, so it names both ports
+@ (full playtest, Dec 5: "to JOHTO" read wrong from OLIVINE's pier).
 HoennSeek_Text_CruiseNoTicket:
-	.string "The S.S. TIDAL's weekend cruise to\n"
-	.string "JOHTO is by CRUISE TICKET only.\p"
+	.string "The S.S. TIDAL's weekend cruise\n"
+	.string "between LILYCOVE and OLIVINE is by\l"
+	.string "CRUISE TICKET only.\p"
 	.string "SOOTOPOLIS's GYM LEADER, JUAN,\n"
 	.string "gives them to trainers who've beaten\l"
 	.string "him. He and the captain are old friends.$"
@@ -414,8 +417,8 @@ HoennSeek_Text_CruiseDeckhand:
 
 HoennSeek_Text_CruiseBridgette:
 	.string "{PLAYER}! Fancy meeting you here!\p"
-	.string "I'm off to see JOHTO's ruins.\n"
-	.string "The desert can wait a weekend.$"
+	.string "My friends bailed on the cruise,\n"
+	.string "so it's just me. JOHTO, fr fr.$"
 
 HoennSeek_Text_CruiseAidan:
 	.string "Hey, {PLAYER}! A whole weekend\n"

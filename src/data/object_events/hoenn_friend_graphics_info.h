@@ -1,17 +1,17 @@
 // Hoenn & Seek 2.1-13: frame tables and graphics info of the friend trainers' sprites
 // (pics in hoenn_friend_pics.h). Same shape as HnS's 16x32 trainers, own palette each.
-static const struct SpriteFrameImage sPicTable_ExplorerBridgette[] = {
-    overworld_frame(gObjectEventPic_ExplorerBridgette, 2, 4, 0),
-    overworld_frame(gObjectEventPic_ExplorerBridgette, 2, 4, 1),
-    overworld_frame(gObjectEventPic_ExplorerBridgette, 2, 4, 2),
-    overworld_frame(gObjectEventPic_ExplorerBridgette, 2, 4, 3),
-    overworld_frame(gObjectEventPic_ExplorerBridgette, 2, 4, 4),
-    overworld_frame(gObjectEventPic_ExplorerBridgette, 2, 4, 5),
-    overworld_frame(gObjectEventPic_ExplorerBridgette, 2, 4, 6),
-    overworld_frame(gObjectEventPic_ExplorerBridgette, 2, 4, 7),
-    overworld_frame(gObjectEventPic_ExplorerBridgette, 2, 4, 8),
+static const struct SpriteFrameImage sPicTable_HypeBeastBridgette[] = {
+    overworld_frame(gObjectEventPic_HypeBeastBridgette, 2, 4, 0),
+    overworld_frame(gObjectEventPic_HypeBeastBridgette, 2, 4, 1),
+    overworld_frame(gObjectEventPic_HypeBeastBridgette, 2, 4, 2),
+    overworld_frame(gObjectEventPic_HypeBeastBridgette, 2, 4, 3),
+    overworld_frame(gObjectEventPic_HypeBeastBridgette, 2, 4, 4),
+    overworld_frame(gObjectEventPic_HypeBeastBridgette, 2, 4, 5),
+    overworld_frame(gObjectEventPic_HypeBeastBridgette, 2, 4, 6),
+    overworld_frame(gObjectEventPic_HypeBeastBridgette, 2, 4, 7),
+    overworld_frame(gObjectEventPic_HypeBeastBridgette, 2, 4, 8),
 };
-const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_ExplorerBridgette = {TAG_NONE, OBJ_EVENT_PAL_TAG_EXPLORER_BRIDGETTE, OBJ_EVENT_PAL_TAG_NONE, 256, 16, 32, 5, SHADOW_SIZE_M, FALSE, FALSE, TRACKS_FOOT, &gObjectEventBaseOam_16x32, sOamTables_16x32, sAnimTable_Standard, sPicTable_ExplorerBridgette, gDummySpriteAffineAnimTable};
+const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_HypeBeastBridgette = {TAG_NONE, OBJ_EVENT_PAL_TAG_HYPE_BEAST_BRIDGETTE, OBJ_EVENT_PAL_TAG_NONE, 256, 16, 32, 5, SHADOW_SIZE_M, FALSE, FALSE, TRACKS_FOOT, &gObjectEventBaseOam_16x32, sOamTables_16x32, sAnimTable_Standard, sPicTable_HypeBeastBridgette, gDummySpriteAffineAnimTable};
 
 static const struct SpriteFrameImage sPicTable_SkydiverAidan[] = {
     overworld_frame(gObjectEventPic_SkydiverAidan, 2, 4, 0),

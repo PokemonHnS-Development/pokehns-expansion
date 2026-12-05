@@ -21,8 +21,7 @@ HoennSeek_EventScript_PhoneEvent21LaneB::
 	case HOENN_CALL_FESTIVALS, HoennSeek_EventScript_CallFestivals @ 2.3 P6 (hoenn_festivals.inc)
 	case HOENN_CALL_JENNY, HoennSeek_EventScript_CallJenny @ 2.3 P11 (hoenn_jenny.inc)
 	case HOENN_CALL_CRUISE, HoennSeek_EventScript_CallCruise @ 2.3 P17 (hoenn_cruise.inc)
-	releaseall @ no call matched: the end of the chain
-	end
+	goto HoennSeek_EventScript_PhoneEvent22LaneA @ 2.2's calls (hoenn_pangea_lane_a.inc)
 
 @ ---------------------------------------------------------------- 2.1-34: Teleport to your secret base
 @ Design: src/hoenn_2_1_lane_b.c. Teleport from the party menu runs this once
@@ -800,7 +799,14 @@ HoennSeek_EventScript_Ryan::
 	faceplayer
 	goto_if_unset FLAG_HOENN_RYAN_MET, HoennSeek_EventScript_RyanFirst
 	callnative HoennSeek_RyanLine
+@ A rant is a few texts in a row (the message buffer, gStringVar4, holds
+@ 1,000 bytes, and a long rant is more). HoennSeek_RyanPart hands out the next
+@ one, sets its speaker (the crowd's line in the movie rant gets a name box)
+@ and leaves VAR_0x8004 TRUE while more follow.
+HoennSeek_EventScript_RyanPart:
+	callnative HoennSeek_RyanPart
 	callstd MSGBOX_DEFAULT
+	goto_if_eq VAR_0x8004, TRUE, HoennSeek_EventScript_RyanPart
 	release
 	end
 
@@ -826,7 +832,7 @@ HoennSeek_Text_RyanFirst:
 	.string "Wǒ měi tiān zài yí ge bù yíyàng de dìfang.\n"
 	.string "Jīntiān zài zhèr, míngtiān jiù bú zài le.\p"
 	.string "Wǒ yǒu hěn duō huà yào shuō.\p"
-	.string "Hǎo, wǒ shuō wán le.$"
+	.string "Zhè jiù shì Dào.$"
 
 @ ---- Lock in (2.1-36e: Bryan's pasted video transcript; "get it twisted" is
 @ the speaker's mangled "don't get it twisted", so RYAN drops the 别 of 别搞错)
@@ -858,7 +864,9 @@ HoennSeek_Text_RyanLockIn::
 	.string "diào de língtóu.\p"
 	.string "Nǐ shì Shìjiè Wǔbǎi Qiáng gōngsī\n"
 	.string "zhàng shang de liǎng fēn qián,\l"
-	.string "tāmen yìdiǎnr dōu bú zàihu nǐ.\p"
+	.string "tāmen yìdiǎnr dōu bú zàihu nǐ.$"
+
+HoennSeek_Text_RyanLockIn2::
 	.string "Gěi wǒ gǎocuò! Zhè bèizi, měi ge rén\n"
 	.string "dōu huì dédào zìjǐ yīng dé de.\p"
 	.string "Zhǐyào nǔlì,\n"
@@ -873,7 +881,7 @@ HoennSeek_Text_RyanLockIn::
 	.string "nǐ de rénmài, nǐ de shēngyi,\l"
 	.string "nǐ de zīlì…\p"
 	.string "Tā māde!\p"
-	.string "Hǎo, wǒ shuō wán le.$"
+	.string "Zhè jiù shì Dào.$"
 
 @ ---- Coffee and sushi (2.1-36e: Bryan's topics and edits)
 HoennSeek_Text_RyanCoffeeSushi::
@@ -897,7 +905,7 @@ HoennSeek_Text_RyanCoffeeSushi::
 	.string "Bú duì, wǒ shuō de shì\n"
 	.string "tā bèi gāogū le. Zhè yǒu qūbié.\p"
 	.string "Wǒ háishi bú yànnǚ.\p"
-	.string "Hǎo, wǒ shuō wán le.$"
+	.string "Zhè jiù shì Dào.$"
 
 @ ---- The stationary bike (2.1-36e: Bryan's text, told from RYAN's side)
 HoennSeek_Text_RyanBike::
@@ -921,7 +929,7 @@ HoennSeek_Text_RyanBike::
 	.string "wēihài wǒ!”\p"
 	.string "Zhège nǐ zěnme kàn,\n"
 	.string "nǐ zhège àojiāo bāgā?\p"
-	.string "Hǎo, wǒ shuō wán le.$"
+	.string "Zhè jiù shì Dào.$"
 
 @ ---- Vacation jokes (2.1-36e: Bryan's jokes, the ones that work in Chinese;
 @ Han Solo is 汉·索罗, and 汉 means Han Chinese)
@@ -952,13 +960,251 @@ HoennSeek_Text_RyanVacationJokes::
 	.string "Yǒu ge rén diǎn tiěbǎnshāo wàimài.\p"
 	.string "Dì-yī cì yuēhuì, tiěbǎnshāo shīfu\n"
 	.string "tài lìhai le, nán de yǒudiǎnr pà.\l"
-	.string "Ránhòu nǚ de gēn shīfu zǒu le.\p"
+	.string "Ránhòu nǚ de gēn shīfu zǒu le.$"
+
+HoennSeek_Text_RyanVacationJokes2::
 	.string "Yí ge jiè le yǐn de rén,\n"
 	.string "zhǐ hē wú jiǔjīng de xǐshǒuyè.\p"
 	.string "Zìzhùcān de “wù wàng nǐ zhōng yǒu\n"
 	.string "yì sǐ”: jìzhù, zǒng yǒu yì tiān\l"
 	.string "nǐ huì zài è de.\p"
-	.string "Hǎo, wǒ shuō wán le.$"
+	.string "Zhè jiù shì Dào.$"
+
+@ ---- Unmarried men (2.2: Bryan's bit, the crowd heckle and all; the heckler's
+@ question is put to RYAN by the player. 绿旗/红旗 are dating's green and red
+@ flags, 菜 (cài) is gamer slang for a skill issue)
+HoennSeek_Text_RyanUnmarriedMen::
+	.string "Wǒ kěyǐ shuō yí jù ma?\p"
+	.string "Yí ge sìshí suì de nán de lí guo hūn,\n"
+	.string "bǐ méi lí guo hūn gèng suàn lǜqí.\p"
+	.string "Dàn zhè jù huà wǒ bù néng zài shuō le.\n"
+	.string "Shàng cì dàgài yìbǎi ge rén shuō:\l"
+	.string "“Wǒ wán le.”\p"
+	.string "Bǐrú wǒ rènshi yí ge rén, tā shuō:\n"
+	.string "“Wǒ sìshí suì le, lí guo hūn.”\l"
+	.string "Wǒ shuō: “Cháng yǒu de shì.”\p"
+	.string "Dànshì yí ge sìshí suì de nán de\n"
+	.string "shuō: “Wǒ cónglái méi jié guo hūn.”\l"
+	.string "Wǒ jiù huì shuō: “Yí cì dōu méiyǒu?”\p"
+	.string "Dàgē, nǐ yǒu èrshí'èr nián de\n"
+	.string "shíjiān qù dǔ yì bǎ a!\p"
+	.string "Wǒ jiù shì shuō, lián shìshí hūnyīn\n"
+	.string "yě méiyǒu?\p"
+	.string "Wǒ bú shì shuō dānqīn fùmǔ cúnzài,\n"
+	.string "wǒ shì shuō zhè shì lǜqí!\p"
+	.string "Wǒ bú shì shuō, nǐ sìshí suì le,\n"
+	.string "cónglái méi bù xiǎoxīn jìnrù guo\l"
+	.string "shìshí hūnyīn, yě méi gǔqǐ yǒngqì\l"
+	.string "zìjǐ jié guo hūn, nǐ jiù shì huàirén.\p"
+	.string "Dàn nǐ bǎ méi jié guo hūn de nà ge,\n"
+	.string "gēn yí ge sìshí suì lí guo hūn de\l"
+	.string "nán de bǐ yì bǐ…$"
+
+HoennSeek_Text_RyanUnmarriedMen2::
+	.string "Wǒ juéde wǒ gèng xiǎng gēn lí guo\n"
+	.string "hūn de nà ge hē bēi píjiǔ.\p"
+	.string "Yīnwèi lìng yí ge yǒudiǎnr bú duìjìn.\n"
+	.string "Tā jiù xiàng Dékèsītè, huòzhě\l"
+	.string "bīngqílín chē shāshǒu.\p"
+	.string "Zhìshǎo lí guo hūn de nà ge, tā bèi\n"
+	.string "hūnyīn zhè tái xiàngpíní jǐyājī jǐ\l"
+	.string "guo yí biàn. Chūlái de shíhou,\l"
+	.string "tā huì xǐ wǎn, huì àn shí qǐchuáng.\p"
+	.string "Dànyuàn ba.\p"
+	.string "Wǒ cónglái méi jiàn guo nǐmen zhème\n"
+	.string "shēngqì. Wǒ zhǐshì shuō shíhuà.\p"
+	.string "… Shénme? Nǐ wèn:\n"
+	.string "“Nà lí guo liǎng cì hūn de ne?”\p"
+	.string "Hǎo ba, fǎnzhèng wǒ yǐjīng dézuì rén\n"
+	.string "le. Nà gèng xiàng hóngqí.\p"
+	.string "Sìshí suì lí liǎng cì hūn?\n"
+	.string "Shuō bái le, jiù shì cài.\p"
+	.string "Dì-yī cì nǐ shàng le, gǎo zá le.\n"
+	.string "Dì-èr cì jiù shì:\p"
+	.string "“Lái ma, xiōngdì, yàobù xiān\n"
+	.string "xiūxi ge shí nián ba.”\p"
+	.string "Zhè jiù shì Dào.$"
+
+@ ---- Showers (2.2: Bryan's bit, in place of the planned landlords rant; the
+@ Peloton is 动感单车, the stationary bike's word; Steve Jobs is 乔布斯)
+HoennSeek_Text_RyanShowers::
+	.string "Wǒ kěyǐ shuō yí jù ma?\p"
+	.string "Zhè huà wǒ dōu bù xiǎng shuō, dàn wǒ\n"
+	.string "zuìjìn yì tiān xǐ liǎng dào sān cì zǎo.\p"
+	.string "Zǎoshang xǐ yí cì. Xiàwǔ yùndòng\n"
+	.string "yíxià, zài xǐ yí cì. Zhè jiù liǎng cì le.\p"
+	.string "Jīntiān kěnéng shì sān cì, yīnwèi\n"
+	.string "wǎnfàn qián wǒ hái yǒu ge yúlè\l"
+	.string "huódòng, wán le hái děi xǐ.\p"
+	.string "Wǒ bù néng xiàwǔ liǎng diǎn yùndòng,\n"
+	.string "ránhòu chòu dào dì-èr tiān zǎoshang\l"
+	.string "bā diǎn. Zhè shì shénjīngbìng!\p"
+	.string "Yǒu rén shuō wǒ de pífū yídìng hěn\n"
+	.string "gān. Nǐmen yòng de shì shénme línyù?\p"
+	.string "Nǐmen zhù zài Hè'ěrxīnjī ma?\p"
+	.string "Wǒ de pífū tiāntiān pào zài shuǐ lǐ,\n"
+	.string "zěnme huì gān?\p"
+	.string "Hái yǒu rén wèn: “Nǐ wèi shénme bù\n"
+	.string "wǎnshang xǐ, zǎoshang bù xǐ?”\p"
+	.string "Hǎo zhǔyi a! Wǒ qí jiǔshí fēnzhōng\n"
+	.string "de dònggǎn dānchē, chū yì shēn dà\l"
+	.string "hàn, ránhòu jiù zài hàn lǐ mèn dào\l"
+	.string "wǎnshang shíyī diǎn.\p"
+	.string "Nǐ yǐwéi wǒ shì shéi, Qiáobùsī ma?$"
+
+HoennSeek_Text_RyanShowers2::
+	.string "Wǒ shēnbiān yǒu rén, wǒ shì zhēn de\n"
+	.string "xīwàng tāmen duì wǒ yǒu hǎo\l"
+	.string "yìnxiàng de.\p"
+	.string "Qí wán yí ge bàn dào liǎng ge xiǎoshí\n"
+	.string "de chē, nà ge wèidào, wǒ lián gēn\l"
+	.string "jiārén dāi zài yìqǐ dōu bù xíng,\l"
+	.string "gèng bié shuō jiàn mòshēngrén le.\p"
+	.string "Nǐ děi xuéhuì: zuò dàrén, kěyǐ zěnme\n"
+	.string "fāngbiàn zěnme guò.\p"
+	.string "Bú yòng wèile shǎo xǐ jǐ cì zǎo, bǎ\n"
+	.string "zhěng ge rénshēng dōu ānpái hǎo.\p"
+	.string "Nǐ jǐ suì a? Shíliù?\p"
+	.string "Zhè jiù xiàng dà-yī xīnshēng xiǎng:\n"
+	.string "“Nǐ zhīdào shénme néng gǎibiàn wǒ de\l"
+	.string "rénshēng ma?\p"
+	.string "Bú shì wǎnshang shuì qī ge xiǎoshí,\n"
+	.string "ér shì měi liǎng ge xiǎoshí shuì\l"
+	.string "èrshí fēnzhōng!”\p"
+	.string "Nǐ yǒu bìng ba? Yǒu bāshí yì ge\n"
+	.string "shùjù diǎn dōu zài gàosu nǐ:\l"
+	.string "nǐ hěn bèn.\p"
+	.string "Méiyǒu nǎ ge jìhuà néng huó guò gēn\n"
+	.string "dírén de jiāofēng.\p"
+	.string "Búxìng de shì, nǐ de dírén shì\n"
+	.string "zhēnshí shìjiè.\p"
+	.string "Zhè jiù shì Dào.$"
+
+@ ---- We all die someday (2.2: Bryan's text, cleaned up with him, Dec 1;
+@ "degauss the monitor" became 世界重启, "the world restarts"; the Joker is 小丑)
+HoennSeek_Text_RyanDeath::
+	.string "Wǒ kěyǐ shuō yí jù ma?\p"
+	.string "Lǎotiānyé de dìqiú shang, měi yì tiān\n"
+	.string "dōu yǒudiǎnr bù yíyàng.\l"
+	.string "Nǐ yǒngyuǎn bù zhīdào\l"
+	.string "huì pèngdào shénme.\p"
+	.string "Érqiě jù wǒmen suǒ zhī, zhè shì\n"
+	.string "yǒngjiǔ sǐwáng móshì.\p"
+	.string "Fójiàotú men bié jièyì, dàn wǒ hěn\n"
+	.string "jiǔ méi jiàndào nǎinai le.\p"
+	.string "“Bié zài gēn wǒmen shuō wǒmen huì sǐ,\n"
+	.string "ránhòu yǒngyuǎn xiāoshī le.”\p"
+	.string "Bù xíng. Nǐ děi tīng, yīnwèi tā huì\n"
+	.string "gǎibiàn nǐ de juédìng.\p"
+	.string "Tā jiù bu liǎo nǐ de mìng, dàn tā\n"
+	.string "yīnggāi shì nǐ měi ge juédìng\l"
+	.string "de bèijǐngyīn.\p"
+	.string "Bǐ “yǒu yì tiān wǒ bú zài le” gèng\n"
+	.string "cǎn de shì: jiùsuàn nǐ yǒudiǎnr\l"
+	.string "míngqi, yìbǎi nián yǐhòu, yě méi rén\l"
+	.string "zhīdào nǐ tā mā de shì shéi.\p"
+	.string "Pǔtōng rén yěxǔ zhīdào yí ge shíqī\n"
+	.string "shìjì de rén. Shísān shìjì de?\l"
+	.string "Yí ge dōu bù zhīdào.\p"
+	.string "Měi guò yìbǎi nián zuǒyòu,\n"
+	.string "shìjiè jiù chóngqǐ yí cì.\p"
+	.string "Suǒyǐ xià cì nǐ wèile fā yì fēng\n"
+	.string "yóujiàn yālì hěn dà de shíhou,\l"
+	.string "jìzhù: nǐ huì sǐ.$"
+
+HoennSeek_Text_RyanDeath2::
+	.string "Nǐ lǎobǎn huì sǐ. Nǐ suǒyǒu de kèhù\n"
+	.string "dōu huì sǐ.\p"
+	.string "Nǐ xiànzài zuò de yíqiè, liǎng dài rén\n"
+	.string "yǐhòu dōu shì ge xiàohua.\p"
+	.string "Wǒ zuò de shì, kěnéng liǎng nián yǐhòu\n"
+	.string "jiù shì ge xiàohua le.\p"
+	.string "Xiǎohái huì shuō: “Hái jìde yǐqián\n"
+	.string "dàjiā zhème gàn ma?”\p"
+	.string "Wǒ yě bù zhīdào. Wǒ xiǎng shuō de\n"
+	.string "shì… wǒ shì Xiǎochǒu.\l"
+	.string "Wǒ yǐqián juéde zhè pò shì\l"
+	.string "shì ge bēijù.\p"
+	.string "Dàn qíshí ne? Zhè shì xǐjù a,\n"
+	.string "xiōngdi. Shì xǐjù, wǒ měi yì fēnzhōng\l"
+	.string "dōu hěn xiǎngshòu.\p"
+	.string "Zhè jiù shì Dào.$"
+
+@ The movie rant (2.2): box 17 is someone in the crowd, so it's three texts.
+@ HoennSeek_RyanLine sets VAR_0x8004 to 1 after part one.
+HoennSeek_Text_RyanMovie::
+	.string "Wǒ kěyǐ shuō yí jù ma?\p"
+	.string "Yǒu ge gēmenr pǎo lái gēn wǒ shuō: “Wǒ\n"
+	.string "yǐwéi Nuǎnnuǎn Nèihán Guāng shì xǐjù,\l"
+	.string "jiéguǒ bǎ wǒ de dì yī cì yuēhuì huǐ le.”\p"
+	.string "Wǒ bù néng zài lái yí cì le. Wǒ bù néng\n"
+	.string "dāng nà ge gěi nǚshēng kàn le yí bù hǎo\l"
+	.string "diànyǐng, jiéguǒ bǎ yuēhuì gǎozá de rén.\p"
+	.string "Yīnggāi méishì ba. Wǒ zhǐ néng xiāngxìn\n"
+	.string "tā yìngzhe tóupí kàn wán le, ránhòu\l"
+	.string "shuō: “Zhè diànyǐng búcuò. Xièxie nǐ dài\l"
+	.string "wǒ lái.”\p"
+	.string "Ránhòu yòu yǒu ge gēmenr gēn wǒ shuō:\n"
+	.string "“Wǒ péngyou ràng wǒ tuījiàn diànyǐng,\l"
+	.string "wǒ shuō Dēngtǎ. Dì èr tiān tā qì sǐ le,\l"
+	.string "yīnwèi nà shì yuēhuì.”\p"
+	.string "Shuō zhēn de? Shénjīng diǎnxíng de rén\n"
+	.string "hái hǎo ma? Dēngtǎ shì hěn bàng de\l"
+	.string "yuēhuì diànyǐng. Tā gěi nǐmen liáotiān\l"
+	.string "de huàtí a!\p"
+	.string "Bù kāi wánxiào, jiù shì zhège shùjù ràng\n"
+	.string "wǒ juéde wǒ nǎozi li yǒu diǎnr fēngkuáng\l"
+	.string "de dōngxi. Yīnwèi duì wǒ lái shuō, zhè\l"
+	.string "gēnběn bú shì wèntí!$"
+
+HoennSeek_Text_RyanMovie2::
+	.string "“Kěnéng shì měirényú nà chǎng xì. Hái\n"
+	.string "yǒu fàngpì.” Hǎo, suǒyǐ nǐ xiǎng shuō\l"
+	.string "shénme? “Yuēhuì kàn bù héshì.”\p"
+	.string "Nǐ… tā mā de… Nǐ zhīdào shénme ràng wǒ\n"
+	.string "huǒdà ma? Nǐmen dōu shì wúshénlùnzhě!\l"
+	.string "Ránhòu yòu shuō: “Fàngpì? Yuēhuì de\l"
+	.string "shíhou? Huì shānghài wǒmen cuìruò\l"
+	.string "de gǎnqíng!”\p"
+	.string "Nǐmen nà tào “nǎxiē diànyǐng néng gēn\n"
+	.string "nǚshēng yìqǐ kàn” de guīju, shuō zhēn\l"
+	.string "de, cái shì yànnǚ!\p"
+	.string "Ránhòu nǐmen shuō wǒ yànnǚ, jiù yīnwèi\n"
+	.string "wǒ bù zhīdào Nèilì Tàiluò Luósī 1924\l"
+	.string "nián yíng le Huái’émíng zhōuzhǎng\l"
+	.string "xuǎnjǔ, xiōngdì!\p"
+	.string "Wǒ yào fēng le! Gēn wǒ yìqǐ kàn diànyǐng\n"
+	.string "de měi ge rén, wǒ dōu xiāngxìn tāmen shì\l"
+	.string "chéngniánrén. Tāmen zìjǐ de shì zìjǐ\l"
+	.string "néng gǎodìng.\p"
+	.string "Nǐ zhīdào wǒ kàn guo duōshao yǒu\n"
+	.string "chuángxì de diànyǐng ma? Wǒ shísì suì\l"
+	.string "de shíhou gēn wǒ bà mā zuò zài shāfā\l"
+	.string "shang kàn de! Wǒ tā mā de\l"
+	.string "bú zàihu, xiōngdì!$"
+
+HoennSeek_Text_RyanMovie3::
+	.string "Chéngniánrén kàn huòjiǎng de R jí\n"
+	.string "diànyǐng, chuángxì de shíhou hái wǔ\l"
+	.string "yǎnjing? Jiù tā mā de kàn diànyǐng! Nà\l"
+	.string "bú shì zhēn de! Nà shì diànyǐng!\p"
+	.string "Nǐ bù xiāngxìn nǐ yuēhuì de nà ge rén,\n"
+	.string "kěnéng huì àishang de rén, kěnéng huì\l"
+	.string "yìqǐ chéngjiā de rén, shì yí ge yǒu zìjǐ\l"
+	.string "xiǎngfǎ de zhēn rén.\p"
+	.string "Nǐ yǐwéi zhǐ yǒu nǐ shì zhēn rén! Nǐ\n"
+	.string "kànzhe rénkǒu tǒngjì shuō: “Hāi, zhè\l"
+	.string "bù diànyǐng bú shìhé tāmen kàn!”$"
+
+HoennSeek_Text_RyanMovieCrowd::
+	.string "Tā fāfēng de shíhou kàn qǐlai hǎo\n"
+	.string "shòu a.$"
+
+HoennSeek_Text_RyanMovieEnd::
+	.string "Wǒ de tiān. Zhè shì biérén duì wǒ shuō\n"
+	.string "guo de zuì hǎotīng de huà.\p"
+	.string "Zhè jiù shì Dào.$"
+
 
 @ ---- May's call (2.1-30): BRENDAN saw you meet RYAN
 HoennSeek_Text_CallRyan:

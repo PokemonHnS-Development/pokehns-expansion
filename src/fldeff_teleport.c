@@ -17,7 +17,7 @@ bool32 SetUpFieldMove_Teleport(void)
     if (!CheckFollowerNPCFlag(FOLLOWER_NPC_FLAG_CAN_LEAVE_ROUTE))
         return FALSE;
 
-    if (Overworld_MapTypeAllowsTeleportAndFly(gMapHeader.mapType) == TRUE)
+    if (Overworld_MapTypeAllowsTeleportAndFly(gMapHeader.mapType) == TRUE && !IsPangeaMapSec(gMapHeader.regionMapSectionId)) // Hoenn & Seek 2.2-11: no Teleport out of Pangea
     {
         gFieldCallback2 = FieldCallback_PrepareFadeInForTeleport;
         gPostMenuFieldCallback = FieldCallback_Teleport;

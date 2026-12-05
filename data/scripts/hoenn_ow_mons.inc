@@ -7,6 +7,17 @@ HoennSeek_EventScript_OWMon::
 	special HoennOWMonCry
 	callnative HoennSeek_MonTalkText
 	callstd MSGBOX_DEFAULT
+	call HoennSeek_EventScript_MonTalkNarration
 	waitmoncry
 	release
 	end
+
+@ 2.2-40: what the Pokémon is doing, in a box of its own after its sound (HnS's own
+@ Pokémon only say "NAME: cry"; HGSS's followers are described without a label).
+@ Sound-only talks have none. Called after the sound's `callstd MSGBOX_DEFAULT`.
+HoennSeek_EventScript_MonTalkNarration::
+	callnative HoennSeek_MonTalkNarration
+	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_MonTalkNarrationNone
+	callstd MSGBOX_DEFAULT
+HoennSeek_EventScript_MonTalkNarrationNone:
+	return

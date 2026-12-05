@@ -8,7 +8,9 @@
 //   2.0  hoennEventFlags / hoennEventVars   hand-defined flags for 2.0's events,
 //                                           allocated by phase in constants/hoenn_events.h
 //   2.1  hoenn21Flags / hoenn21Vars         hand-defined flags for 2.1, allocated
-//                                           by lane in constants/hoenn_events_2_1.h
+//                                           by lane in constants/hoenn_events_2_1.h;
+//                                           2.2 uses the same arrays, by lane in
+//                                           constants/hoenn_events_2_2.h
 //
 // The ID ranges are documented in constants/hoenn_layout.h. GetFlagPointer and
 // GetVarPointer (src/event_data.c) call the two functions below for any Hoenn
@@ -23,6 +25,7 @@
 #include "constants/vars.h"
 #include "constants/hoenn_events.h"
 #include "constants/hoenn_events_2_1.h"
+#include "constants/hoenn_events_2_2.h"
 
 #if IS_HNS
 
@@ -128,6 +131,29 @@ LANE_FITS(HOENN_21_LANE_A_WEEKLY, HOENN_21_LANE_A_WEEKLY_COUNT, HOENN_21_WEEKLY_
 LANE_FITS(HOENN_21_LANE_B_WEEKLY, HOENN_21_LANE_B_WEEKLY_COUNT, HOENN_21_LANE_A_WEEKLY + HOENN_21_LANE_A_WEEKLY_COUNT, HOENN_21_WEEKLY_SPARE);
 LANE_FITS(HOENN_21_LANE_A_VARS, HOENN_21_LANE_A_VARS_COUNT, HOENN_21_LANE_A_VARS, HOENN_21_LANE_B_VARS);
 LANE_FITS(HOENN_21_LANE_B_VARS, HOENN_21_LANE_B_VARS_COUNT, HOENN_21_LANE_B_VARS, HOENN_21_VARS_SPARE);
+
+// 2.2 (2.2-01): no block of its own. It takes the top of each 2.1 lane, 2.1's
+// spare blocks and the spare daily/weekly halves (constants/hoenn_events_2_2.h),
+// so each 2.2 slice must sit between the end of the 2.1 slice below it and the
+// next 2.1 block, and the 2.1 slices must stop where 2.2's start.
+LANE_FITS(HOENN_22_LANE_A_FLAGS, HOENN_22_LANE_A_FLAGS_COUNT, HOENN_21_LANE_A_FLAGS + HOENN_21_LANE_A_FLAGS_COUNT, HOENN_21_LANE_B_FLAGS);
+LANE_FITS(HOENN_22_LANE_B_FLAGS, HOENN_22_LANE_B_FLAGS_COUNT, HOENN_21_LANE_B_FLAGS + HOENN_21_LANE_B_FLAGS_COUNT, HOENN_21_JOURNAL_FLAGS);
+LANE_FITS(HOENN_22_FLAGS_SHARED, HOENN_22_FLAGS_SHARED_COUNT, HOENN_21_JOURNAL_FLAGS + HOENN_21_JOURNAL_FLAGS_COUNT, HOENN_21_FLAGS_BLOCKS_END);
+LANE_FITS(HOENN_22_LANE_A_DAILY, HOENN_22_LANE_A_DAILY_COUNT, HOENN_21_DAILY_SPARE, HOENN_22_LANE_B_DAILY);
+LANE_FITS(HOENN_22_LANE_B_DAILY, HOENN_22_LANE_B_DAILY_COUNT, HOENN_22_LANE_A_DAILY + HOENN_22_LANE_A_DAILY_COUNT, HOENN_22_SHARED_DAILY);
+LANE_FITS(HOENN_22_SHARED_DAILY, HOENN_22_SHARED_DAILY_COUNT, HOENN_22_LANE_B_DAILY + HOENN_22_LANE_B_DAILY_COUNT, HOENN_21_DAILY_FLAGS_END + 1);
+LANE_FITS(HOENN_22_LANE_A_WEEKLY, HOENN_22_LANE_A_WEEKLY_COUNT, HOENN_21_WEEKLY_SPARE, HOENN_22_LANE_B_WEEKLY);
+LANE_FITS(HOENN_22_LANE_B_WEEKLY, HOENN_22_LANE_B_WEEKLY_COUNT, HOENN_22_LANE_A_WEEKLY + HOENN_22_LANE_A_WEEKLY_COUNT, HOENN_22_SHARED_WEEKLY);
+LANE_FITS(HOENN_22_SHARED_WEEKLY, HOENN_22_SHARED_WEEKLY_COUNT, HOENN_22_LANE_B_WEEKLY + HOENN_22_LANE_B_WEEKLY_COUNT, HOENN_21_WEEKLY_FLAGS_END + 1);
+LANE_FITS(HOENN_22_LANE_A_VARS, HOENN_22_LANE_A_VARS_COUNT, HOENN_21_LANE_A_VARS + HOENN_21_LANE_A_VARS_COUNT, HOENN_21_LANE_B_VARS);
+LANE_FITS(HOENN_22_LANE_B_VARS, HOENN_22_LANE_B_VARS_COUNT, HOENN_21_LANE_B_VARS + HOENN_21_LANE_B_VARS_COUNT, HOENN_21_VARS_SPARE);
+LANE_FITS(HOENN_22_VARS_SHARED, HOENN_22_VARS_SHARED_COUNT, HOENN_21_VARS_SPARE, HOENN_21_VARS_BLOCKS_END);
+// The biome-visited flags fill the start of the shared block.
+STATIC_ASSERT(FLAG_HOENN_PANGEA_VISITED_FIRST + HOENN_PANGEA_BIOME_COUNT <= HOENN_22_FLAGS_SHARED + HOENN_22_FLAGS_SHARED_COUNT, PangeaVisitedFlagsFit);
+// The highest 2.1 IDs in use when 2.2 started must still be inside the shrunk
+// 2.1 slices (2.1 fixes add below these, inside the same slice).
+STATIC_ASSERT(FLAG_HOENN_CALL_DAN < HOENN_22_LANE_A_FLAGS, Hoenn21LaneAFlagsBelow2_2);
+STATIC_ASSERT(FLAG_HOENN_RYAN_HIDE_PYRAMID < HOENN_22_LANE_B_FLAGS, Hoenn21LaneBFlagsBelow2_2);
 #undef LANE_FITS
 #undef BLOCK_ORDER
 

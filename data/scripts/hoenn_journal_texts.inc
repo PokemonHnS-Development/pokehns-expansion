@@ -1424,7 +1424,7 @@ HoennSeek_Text_JournalRyanRunsRumor::
 	.string "A man at the BATTLE FRONTIER only\nspeaks Mandarin, and he has a lot\lto say. He's in a different\lbuilding each day.$"
 
 HoennSeek_Text_JournalRyanRunsFoundText::
-	.string "RYAN only speaks Mandarin. He\nalways asks if he can say one\lthing, then says a lot more:\llocking in, coffee, PIZZA,\lbikes, jokes...$"
+	.string "RYAN only speaks Mandarin. He\nalways asks if he can say one\lthing, then says a lot more:\llocking in, coffee, PIZZA, bikes,\ljokes, divorce, showers...$"
 
 HoennSeek_Text_JournalFestivalLanternsHint::
 	.string "Lanterns at night?$"
@@ -1532,19 +1532,19 @@ HoennSeek_Text_JournalJennySnoringFoundText::
 	.string "A WAILORD, snoring in the rocks\noff ROUTE 131. PACIFIDLOG sleeps\lthrough the night now.$"
 
 HoennSeek_Text_JournalFriendBridgetteHint::
-	.string "An explorer?$"
+	.string "Still waiting?$"
 
 HoennSeek_Text_JournalFriendBridgetteTitle::
-	.string "EXPLORER BRIDGETTE$"
+	.string "BRIDGETTE$"
 
 HoennSeek_Text_JournalFriendBridgetteRumor::
-	.string "An explorer from SINNOH camps in\nthe ROUTE 111 desert, right by the\lDESERT RUINS. She battles anyone\lwho finds her.$"
+	.string "A girl from SINNOH stands outside\nthe LILYCOVE DEPT. STORE on her\lPOKéGEAR, waiting for friends who\lare always late. She battles\lanyone who stops to talk.$"
 
 HoennSeek_Text_JournalFriendBridgetteFoundText::
-	.string "BRIDGETTE, the explorer by the\nDESERT RUINS. One battle a day, if\lyou're up for it.$"
+	.string "BRIDGETTE, still waiting on her\nfriends outside the LILYCOVE DEPT.\lSTORE. One battle a day, then\lshe's off to touch some grass,\lfr fr.$"
 
 HoennSeek_Text_JournalFriendBridgetteWhen::
-	.string "Once a day, by the DESERT RUINS.$"
+	.string "Once a day, outside the LILYCOVE\nDEPT. STORE.$"
 
 HoennSeek_Text_JournalFriendAidanHint::
 	.string "A skydiver?$"

@@ -584,12 +584,17 @@
 #define OBJ_EVENT_GFX_SKIER_M_HNS               546
 #define OBJ_EVENT_GFX_ALOLA_OAK_HNS             547
 // Hoenn & Seek 2.1-13: the friend trainers (src/data/object_events/hoenn_friend_*.h)
-#define OBJ_EVENT_GFX_EXPLORER_BRIDGETTE        548
+#define OBJ_EVENT_GFX_HYPE_BEAST_BRIDGETTE        548
 #define OBJ_EVENT_GFX_SKYDIVER_AIDAN            549
 #define OBJ_EVENT_GFX_ATHLETE_BROCK             550
-// Hoenn & Seek 2.3 P11: OFFICER JENNY (ginzhio, Teraneck from kalarie; tools/hoenn/install_jenny_sprites.py)
-#define OBJ_EVENT_GFX_OFFICER_JENNY             551
-#define NUM_OBJ_EVENT_GFX                        552
+// Hoenn & Seek 2.2-30: CLAUDE in THE HEART (src/data/object_events/hoenn_claude*.h)
+#define OBJ_EVENT_GFX_CLAUDE                    551
+// Hoenn & Seek 2.2: RYAN and DAN (src/data/object_events/hoenn_people_*.h)
+#define OBJ_EVENT_GFX_RYAN                      552
+#define OBJ_EVENT_GFX_DAN                       553
+// Hoenn & Seek 2.3 P11: OFFICER JENNY (ginzhio, Teraneck from kalarie; tools/hoenn/install_jenny_sprites.py; 551 on hoenn)
+#define OBJ_EVENT_GFX_OFFICER_JENNY             554
+#define NUM_OBJ_EVENT_GFX                        555
 
 
 // These are dynamic object gfx ids.
@@ -786,10 +791,15 @@
 #define OBJ_EVENT_PAL_TAG_KRIS_REFLECTION_HNS     0x119B
 #define OBJ_EVENT_PAL_TAG_ALOLA_OAK_HNS           0x119C
 // Hoenn & Seek 2.1-13
-#define OBJ_EVENT_PAL_TAG_EXPLORER_BRIDGETTE      0x119D
+#define OBJ_EVENT_PAL_TAG_HYPE_BEAST_BRIDGETTE      0x119D
 #define OBJ_EVENT_PAL_TAG_SKYDIVER_AIDAN          0x119E
 #define OBJ_EVENT_PAL_TAG_ATHLETE_BROCK           0x119F
-#define OBJ_EVENT_PAL_TAG_OFFICER_JENNY           0x11A0 // Hoenn & Seek 2.3 P11
+// Hoenn & Seek 2.2-30: CLAUDE is a light, so the night tint leaves its palette alone (BLEND_IMMUNE_FLAG, include/palette.h)
+#define OBJ_EVENT_PAL_TAG_CLAUDE                  (0x11A0 | (1 << 15))
+// Hoenn & Seek 2.2
+#define OBJ_EVENT_PAL_TAG_RYAN                    0x11A1
+#define OBJ_EVENT_PAL_TAG_DAN                     0x11A2
+#define OBJ_EVENT_PAL_TAG_OFFICER_JENNY           0x11A3 // Hoenn & Seek 2.3 P11 (0x11A0 on hoenn)
 
 #if OW_FOLLOWERS_POKEBALLS
 // Vanilla

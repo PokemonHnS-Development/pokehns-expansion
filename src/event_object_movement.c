@@ -263,6 +263,8 @@ static void (*const sCameraObjectFuncs[])(struct Sprite *) = {
 
 #include "data/object_events/object_event_graphics.h"
 #include "data/object_events/hoenn_friend_pics.h" // Hoenn & Seek 2.1-13
+#include "data/object_events/hoenn_claude.h" // Hoenn & Seek 2.2-30
+#include "data/object_events/hoenn_people_pics.h" // Hoenn & Seek 2.2
 
 // movement type callbacks
 static void (*const sMovementTypeCallbacks[])(struct Sprite *) =
@@ -491,6 +493,8 @@ const u8 gInitialMovementTypeFacingDirections[NUM_MOVEMENT_TYPES] = {
 #include "data/object_events/object_event_graphics_info.h"
 #include "data/object_events/object_event_graphics_info_followers.h"
 #include "data/object_events/hoenn_friend_graphics_info.h" // Hoenn & Seek 2.1-13
+#include "data/object_events/hoenn_claude_graphics_info.h" // Hoenn & Seek 2.2-30
+#include "data/object_events/hoenn_people_graphics_info.h" // Hoenn & Seek 2.2
 #if IS_HNS
 #include "data/hoenn_kanga_baby.h" // Hoenn & Seek (2.0 part 30a)
 #endif
@@ -592,9 +596,12 @@ static const struct SpritePalette sObjectEventSpritePalettes[] = {
     {gObjectEventPal_Kris_hns, OBJ_EVENT_PAL_TAG_KRIS_HNS},
     {gObjectEventPal_KrisReflection_hns, OBJ_EVENT_PAL_TAG_KRIS_REFLECTION_HNS},
     {gObjectEventPal_AlolaOak_hns, OBJ_EVENT_PAL_TAG_ALOLA_OAK_HNS},
-    {gObjectEventPal_ExplorerBridgette, OBJ_EVENT_PAL_TAG_EXPLORER_BRIDGETTE}, // Hoenn & Seek 2.1-13
+    {gObjectEventPal_HypeBeastBridgette, OBJ_EVENT_PAL_TAG_HYPE_BEAST_BRIDGETTE}, // Hoenn & Seek 2.1-13
     {gObjectEventPal_SkydiverAidan, OBJ_EVENT_PAL_TAG_SKYDIVER_AIDAN},
     {gObjectEventPal_AthleteBrock, OBJ_EVENT_PAL_TAG_ATHLETE_BROCK},
+    {gObjectEventPal_Claude, OBJ_EVENT_PAL_TAG_CLAUDE}, // Hoenn & Seek 2.2-30
+    {gObjectEventPal_Ryan, OBJ_EVENT_PAL_TAG_RYAN}, // Hoenn & Seek 2.2
+    {gObjectEventPal_Dan, OBJ_EVENT_PAL_TAG_DAN},
     {gObjectEventPal_OfficerJenny, OBJ_EVENT_PAL_TAG_OFFICER_JENNY}, // Hoenn & Seek 2.3 P11
 #endif // IS_HNS
 #if OW_FOLLOWERS_POKEBALLS
@@ -7044,6 +7051,9 @@ u32 GetObjectObjectCollidesWith(struct ObjectEvent *objectEvent, s16 x, s16 y, b
         curObject = &gObjectEvents[i];
         if (curObject->active && (curObject->movementType != MOVEMENT_TYPE_FOLLOW_PLAYER || objectEvent != &gObjectEvents[gPlayerAvatar.objectEventId]) && curObject != objectEvent
          && !FollowerNPC_IsCollisionExempt(curObject, objectEvent)
+#if IS_HNS
+         && !HoennPangeaPassesThrough(curObject) // Hoenn & Seek 2.2 fixes: an underground DIGLETT doesn't block its tile
+#endif
          )
         {
             // check for collision if curObject is active, not the object in question, and not exempt from collisions

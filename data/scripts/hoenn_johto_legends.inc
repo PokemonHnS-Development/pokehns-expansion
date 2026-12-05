@@ -279,6 +279,7 @@ HoennSeek_EventScript_SoilTaken::
 @ The shrine takes the GS BALL only once the three glowing berries are in its
 @ dishes; then HnS's Celebi scene runs as it always did.
 HoennSeek_EventScript_IlexShrine::
+	call HoennSeek_EventScript_PangeaShrineCheck @ 2.2-11: CELEBI takes you to PANGEA once everything's done
 	goto_if_ne VAR_AZALEA_TOWN_STATE, 9, IlexForest_EventScript_Shrine
 	goto_if_set FLAG_HOENN_SHRINE_OFFERED, IlexForest_EventScript_Shrine
 	lock

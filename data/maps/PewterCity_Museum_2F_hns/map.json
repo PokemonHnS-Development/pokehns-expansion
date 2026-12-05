@@ -55,7 +55,7 @@
     },
     {
       "local_id": "LOCALID_HOENN_DAN",
-      "graphics_id": "OBJ_EVENT_GFX_GENTLEMAN_HNS",
+      "graphics_id": "OBJ_EVENT_GFX_DAN",
       "x": 12,
       "y": 4,
       "elevation": 0,

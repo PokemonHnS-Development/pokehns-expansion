@@ -954,6 +954,7 @@ void LoadMapFromCameraTransition(u8 mapGroup, u8 mapNum)
     Overworld_ClearSavedMusic();
 #if IS_HNS
     HoennUpdateLeaderWeekends(); // Hoenn & Seek 2.1-18: leaders away on weekends (before objects spawn)
+    HoennPangeaOnMapLoad(); // Hoenn & Seek 2.2-01: Pangea's visited flags (and 2.2-07's scenes)
 #endif
     RunOnTransitionMapScript();
     InitMap();
@@ -1027,6 +1028,7 @@ static void LoadMapFromWarp(bool32 a1)
     Overworld_ClearSavedMusic();
 #if IS_HNS
     HoennUpdateLeaderWeekends(); // Hoenn & Seek 2.1-18: leaders away on weekends (before objects spawn)
+    HoennPangeaOnMapLoad(); // Hoenn & Seek 2.2-01: Pangea's visited flags (and 2.2-07's scenes)
 #endif
     RunOnTransitionMapScript();
     UpdateLocationHistoryForRoamer();
@@ -1755,6 +1757,13 @@ void UpdateTimeOfDay(void)
     RtcCalcLocalTime();
     hours = sHoursOverride ? sHoursOverride : gLocalTime.hours;
     minutes = sHoursOverride ? 0 : gLocalTime.minutes;
+#if IS_HNS
+    if (!sHoursOverride && HoennPangeaForcedHour() >= 0) // Hoenn & Seek 2.2-38: CELEBI's day and night in PANGEA
+    {
+        hours = HoennPangeaForcedHour();
+        minutes = 0;
+    }
+#endif
 
     if (IsBetweenHours(hours, MORNING_HOUR_BEGIN, MORNING_HOUR_MIDDLE)) // night->morning
     {
@@ -1909,6 +1918,7 @@ static void OverworldBasic(void)
     RunTasks();
 #if IS_HNS
     HoennSilverStarterUpdate(); // Hoenn & Seek (2.1-09)
+    HoennPangeaStreamUpdate(); // Hoenn & Seek (2.2-07)
     HoennCruiseUpdate(); // Hoenn & Seek (2.3 P17): the S.S. TIDAL's voyage shots
 #endif
     AnimateSprites();
