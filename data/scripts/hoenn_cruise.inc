@@ -11,6 +11,7 @@
 @ ---------------------------------------------------------------- LILYCOVE: the attendant's menu
 HoennSeek_EventScript_LilycoveCruise::
 	setflag FLAG_HOENN_HEARD_SS_TIDAL_CRUISE
+	call HoennSeek_EventScript_CruiseNeedsTicket
 	specialvar VAR_RESULT, HoennCruiseIsSailingDay
 	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_CruiseNotToday
 	message HoennSeek_Text_CruiseFromLilycove
@@ -24,6 +25,34 @@ HoennSeek_EventScript_LilycoveCruise::
 
 HoennSeek_EventScript_CruiseHowMenu::
 	dynmultichoice 15, 6, FALSE, 3, 0, DYN_MULTICHOICE_CB_NONE, HoennSeek_Text_CruiseWatch, HoennSeek_Text_CruiseRelax, HoennSeek_Text_DestCancel
+	return
+
+@ No CRUISE TICKET: say where it comes from and end the talk.
+HoennSeek_EventScript_CruiseNeedsTicket::
+	checkitem ITEM_CRUISE_TICKET
+	goto_if_eq VAR_RESULT, TRUE, HoennSeek_EventScript_CruiseHasTicket
+	msgbox HoennSeek_Text_CruiseNoTicket, MSGBOX_DEFAULT
+	release
+	end
+
+HoennSeek_EventScript_CruiseHasTicket::
+	return
+
+@ ---------------------------------------------------------------- JUAN's CRUISE TICKET
+@ Given with his BADGE (SootopolisCity_Gym_1F's defeat script), and at the top
+@ of his after-battle talk to anyone who beat him before the cruise was added.
+HoennSeek_EventScript_JuanCruiseTicket::
+	msgbox HoennSeek_Text_JuanGiveTicket, MSGBOX_DEFAULT
+	giveitem ITEM_CRUISE_TICKET
+	msgbox HoennSeek_Text_JuanExplainTicket, MSGBOX_DEFAULT
+	return
+
+HoennSeek_EventScript_JuanCruiseTicketLate::
+	checkitem ITEM_CRUISE_TICKET
+	goto_if_eq VAR_RESULT, TRUE, HoennSeek_EventScript_CruiseHasTicket
+	msgbox HoennSeek_Text_JuanGiveTicketLate, MSGBOX_DEFAULT
+	giveitem ITEM_CRUISE_TICKET
+	msgbox HoennSeek_Text_JuanExplainTicket, MSGBOX_DEFAULT
 	return
 
 HoennSeek_EventScript_CruiseNotToday::
@@ -52,6 +81,7 @@ HoennSeek_EventScript_CruiseOlivineSteward::
 	lock
 	faceplayer
 	setflag FLAG_HOENN_HEARD_SS_TIDAL_CRUISE
+	call HoennSeek_EventScript_CruiseNeedsTicket
 	specialvar VAR_RESULT, HoennCruiseIsSailingDay
 	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_CruiseNotToday
 	message HoennSeek_Text_CruiseFromOlivine
@@ -287,6 +317,36 @@ HoennSeek_Text_CruiseWatch:
 HoennSeek_Text_CruiseRelax:
 	.string "RELAX ON BOARD$"
 
+HoennSeek_Text_CruiseNoTicket:
+	.string "The S.S. TIDAL's weekend cruise to\n"
+	.string "JOHTO is by CRUISE TICKET only.\p"
+	.string "SOOTOPOLIS's GYM LEADER, JUAN,\n"
+	.string "gives them to trainers who've beaten\l"
+	.string "him. He and the captain are old friends.$"
+
+HoennSeek_Text_JuanGiveTicket:
+	.string "One thing more, my dear.\p"
+	.string "The S.S. TIDAL's captain is an old\n"
+	.string "friend. He keeps a few cabins on his\l"
+	.string "weekend cruise to JOHTO for me.\p"
+	.string "A trainer of your elegance should\n"
+	.string "have one. Take this.$"
+
+HoennSeek_Text_JuanGiveTicketLate:
+	.string "JUAN: Ah, you've returned.\p"
+	.string "The S.S. TIDAL's captain is an old\n"
+	.string "friend. He keeps a few cabins on his\l"
+	.string "weekend cruise to JOHTO for me.\p"
+	.string "A trainer of your elegance should\n"
+	.string "have one. Take this.$"
+
+HoennSeek_Text_JuanExplainTicket:
+	.string "Show that CRUISE TICKET at\n"
+	.string "LILYCOVE's harbor on a SATURDAY or\l"
+	.string "a SUNDAY, and the ship is yours.\p"
+	.string "It sails to OLIVINE and back.\n"
+	.string "Do enjoy the sea air.$"
+
 HoennSeek_Text_CruiseNotToday:
 	.string "The S.S. TIDAL's cruise between\n"
 	.string "LILYCOVE and OLIVINE in JOHTO sails\l"
@@ -435,5 +495,7 @@ HoennSeek_Text_CallCruise:
 	.string "Every weekend it goes from LILYCOVE\n"
 	.string "to OLIVINE and back. My mom saw the\l"
 	.string "posters at the harbor.\p"
-	.string "You can watch it sail, or just nap\n"
+	.string "You need a CRUISE TICKET from JUAN,\n"
+	.string "the SOOTOPOLIS GYM LEADER, though.\p"
+	.string "Then you can watch it sail, or nap\n"
 	.string "in a cabin. I'd nap, honestly!$"

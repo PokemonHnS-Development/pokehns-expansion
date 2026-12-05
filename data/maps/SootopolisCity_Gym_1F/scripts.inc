@@ -89,6 +89,7 @@ SootopolisCity_Gym_1F_EventScript_Juan::
 	trainerbattle_single TRAINER_JUAN_1, SootopolisCity_Gym_1F_Text_JuanIntro, SootopolisCity_Gym_1F_Text_JuanDefeat, SootopolisCity_Gym_1F_EventScript_JuanDefeated, NO_MUSIC
 	specialvar VAR_RESULT, ShouldTryRematchBattle
 	goto_if_eq VAR_RESULT, TRUE, SootopolisCity_Gym_1F_EventScript_JuanRematch
+	call HoennSeek_EventScript_JuanCruiseTicketLate @ Hoenn & Seek 2.3 P17 (hoenn_cruise.inc)
 	goto_if_unset FLAG_RECEIVED_TM_WATER_PULSE, SootopolisCity_Gym_1F_EventScript_GiveWaterPulse2
 	goto_if_set FLAG_HOENN_STAMP_WALLACE, HoennSeek_EventScript_RematchJuan @ Hoenn & Seek (13b)
 	msgbox SootopolisCity_Gym_1F_Text_JuanPostBattle, MSGBOX_DEFAULT
@@ -111,6 +112,7 @@ SootopolisCity_Gym_1F_EventScript_JuanDefeated::
 	call Common_EventScript_SetGymTrainers
 	call SootopolisCity_Gym_1F_EventScript_GiveWaterPulse
 	call HoennSeek_EventScript_GymRareCandies @ Hoenn & Seek (13b)
+	call HoennSeek_EventScript_JuanCruiseTicket @ Hoenn & Seek 2.3 P17 (hoenn_cruise.inc)
 	closemessage
 	delay 30
 	@ Hoenn & Seek: no PokéNav registration.
