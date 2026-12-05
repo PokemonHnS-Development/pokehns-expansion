@@ -5533,9 +5533,9 @@ static enum Move GetSelectedMove(u32 species, u32 selected)
 // The item box beside the move holds the disc icon and the TM/HM name, which English starts 5 px
 // past the icon ('TM40', 19 px). The Hebrew name, 'מ”מ 40', is 30 px and would run over the box's
 // right frame (window x 142). Drop the space after the abbreviation, take a narrower font when the
-// name is wider than the room, and end it 5 px inside the frame, as far as English starts past the
-// icon. The room keeps it 2 px off the icon. The bag keeps the item name with its space.
-#define MOVES_TOP_MACHINE_NAME_END   137
+// name is wider than the room, and end it 4 px inside the frame, which leaves it 3-4 px off the
+// icon: about the same blank on both sides, as English has. The bag keeps the item name with its space.
+#define MOVES_TOP_MACHINE_NAME_END   138
 #define MOVES_TOP_MACHINE_NAME_WIDTH 22
 static void PrintStatsScreenMachineName(u8 *name, u8 top)
 {
