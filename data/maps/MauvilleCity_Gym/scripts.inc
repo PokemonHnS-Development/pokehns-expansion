@@ -74,6 +74,7 @@ MauvilleCity_Gym_EventScript_DeactivatePuzzle::
 	end
 
 MauvilleCity_Gym_EventScript_Wattson::
+	call HoennSeek_EventScript_JennyMention_SHOPLIFTER_0 @ Hoenn & Seek 2.3 P11c
 	call HoennSeek_EventScript_WattsonGate @ Hoenn & Seek (13b): New Mauville first
 	trainerbattle_single TRAINER_WATTSON_1, MauvilleCity_Gym_Text_WattsonIntro, MauvilleCity_Gym_Text_WattsonDefeat, MauvilleCity_Gym_EventScript_WattsonDefeated, NO_MUSIC
 	specialvar VAR_RESULT, ShouldTryRematchBattle

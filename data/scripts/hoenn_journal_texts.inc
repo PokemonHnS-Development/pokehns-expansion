@@ -1411,6 +1411,66 @@ HoennSeek_Text_JournalSsTidalCruiseFoundText::
 HoennSeek_Text_JournalSsTidalCruiseWhen::
 	.string "From LILYCOVE's harbor or\nOLIVINE's pier.$"
 
+HoennSeek_Text_JournalJennyZigzagoonHint::
+	.string "Doorstep gifts?$"
+
+HoennSeek_Text_JournalJennyZigzagoonTitle::
+	.string "Case: gifts$"
+
+HoennSeek_Text_JournalJennyZigzagoonRumor::
+	.string "OFFICER JENNY in OLDALE wants to\nknow who leaves little gifts on\lthe town's doorsteps every\lmorning. The tracks lead to\lROUTE 101.$"
+
+HoennSeek_Text_JournalJennyZigzagoonFoundText::
+	.string "A ZIGZAGOON with PICKUP, leaving\npresents for people it likes.\lOLDALE put out a water bowl\lfor it.$"
+
+HoennSeek_Text_JournalJennySandcastlesHint::
+	.string "Squashed castles?$"
+
+HoennSeek_Text_JournalJennySandcastlesTitle::
+	.string "Case: sandcastles$"
+
+HoennSeek_Text_JournalJennySandcastlesRumor::
+	.string "Someone squashes the sandcastles\non DEWFORD's beach every night.\lOFFICER JENNY wants ROUTE 106's\lbeach checked.$"
+
+HoennSeek_Text_JournalJennySandcastlesFoundText::
+	.string "One of BRAWLY's MAKUHITA,\npracticing ARM THRUST. The kids\lgot a fort out of it.$"
+
+HoennSeek_Text_JournalJennyShoplifterHint::
+	.string "An empty shop?$"
+
+HoennSeek_Text_JournalJennyShoplifterTitle::
+	.string "Case: shoplifter$"
+
+HoennSeek_Text_JournalJennyShoplifterRumor::
+	.string "Snacks vanish off MAUVILLE's MART\nshelves with nobody inside. A\ltrail of crumbs leads east, to\lROUTE 118.$"
+
+HoennSeek_Text_JournalJennyShoplifterFoundText::
+	.string "A KECLEON, invisible and stuffed\nwith LAVA COOKIES. The MART has a\lsign up now.$"
+
+HoennSeek_Text_JournalJennyBadLuckHint::
+	.string "A bad-luck omen?$"
+
+HoennSeek_Text_JournalJennyBadLuckTitle::
+	.string "Case: bad luck$"
+
+HoennSeek_Text_JournalJennyBadLuckRumor::
+	.string "FORTREE says a white POKéMON on\nROUTE 120's ridge brings disaster.\lOFFICER JENNY doesn't believe in\lbad luck.$"
+
+HoennSeek_Text_JournalJennyBadLuckFoundText::
+	.string "An ABSOL, warning people before\nthe storms. A boy in FORTREE made\lit a thank-you sign.$"
+
+HoennSeek_Text_JournalJennySnoringHint::
+	.string "The sea snores?$"
+
+HoennSeek_Text_JournalJennySnoringTitle::
+	.string "Case: the snoring$"
+
+HoennSeek_Text_JournalJennySnoringRumor::
+	.string "PACIFIDLOG's rafts rock every\nnight to a deep rumble from the\lwest. OFFICER JENNY thinks\lsomething big is asleep out there.$"
+
+HoennSeek_Text_JournalJennySnoringFoundText::
+	.string "A WAILORD, snoring in the rocks\noff ROUTE 131. PACIFIDLOG sleeps\lthrough the night now.$"
+
 HoennSeek_Text_JournalFriendBridgetteHint::
 	.string "Still waiting?$"
 

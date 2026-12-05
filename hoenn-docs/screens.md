@@ -134,8 +134,8 @@ Measured in the emulator (2.2-03; each Pokémon's loaded range matched the table
 | NewSinjoh_House4_hns | 9 | 9 | 336 | (12, 4), (12, 4) |
 | Route15_hns | 9 | 9 | 432 | (38, 5), (38, 5) |
 | UnionRoom_hns | 9 | 9 | 144 | (2, 2), (2, 2) |
+| MauvilleCity | 13 | 8 | 544 | (18, 10), (13, 7) |
 | Route39_hns | 13 | 8 | 408 | (21, 24), (22, 33) |
-| MauvilleCity | 12 | 8 | 544 | (13, 7), (13, 7) |
 | CinnabarIsland_hns | 6 | 6 | 640 | (49, 16), (49, 16) |
 | AkalaIsle_hns | 8 | 8 | 608 | (15, 17), (15, 17) |
 | PalletTown_hns | 8 | 8 | 608 | (9, 12), (9, 12) |
