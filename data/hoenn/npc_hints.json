@@ -190,7 +190,7 @@
     "STORY_FESTIVAL_DANCE": {"kind": "story", "if": [{"not_flag": "FLAG_HOENN_FESTIVAL_SEEN_DANCE"}], "text": "On FRIDAY evenings the KIMONO GIRLS dance outside the theater. My POKéMON love watching them."},
     "STORY_FESTIVAL_LANTERNS": {"kind": "story", "if": [{"not_flag": "FLAG_HOENN_FESTIVAL_SEEN_LANTERNS"}], "text": "On MONDAY nights you can see lanterns glowing all over MT. PYRE from here. People climb up to remember their POKéMON."},
     "STORY_FESTIVAL_FISH": {"kind": "story", "if": [{"not_flag": "FLAG_HOENN_FESTIVAL_SEEN_FISH"}], "text": "SLATEPORT's fish market opens at dawn on TUESDAYS, THURSDAYS and SATURDAYS. It's gone by ten!"},
-    "STORY_SS_TIDAL_CRUISE": {"kind": "story", "if": [{"not_flag": "FLAG_HOENN_CRUISE_TAKEN"}], "text": "On weekends the S.S. TIDAL sails a cruise between LILYCOVE and OLIVINE. You can watch it cross the sea, or just nap in a cabin!"},
+    "STORY_SS_TIDAL_CRUISE": {"kind": "story", "if": [{"not_flag": "FLAG_HOENN_CRUISE_TAKEN"}], "text": "On weekends the S.S. TIDAL sails a cruise between LILYCOVE and OLIVINE. You need a CRUISE TICKET, and they say SOOTOPOLIS's GYM LEADER, JUAN, hands them out!"},
     "RUMOR_REGI_DOORS": {"kind": "rumor", "rumor": "REGI_DOORS"},
     "RUMOR_UNOWN_CIPHER": {"kind": "rumor", "rumor": "UNOWN_CIPHER"},
     "RUMOR_ICE_THIEF": {"kind": "rumor", "rumor": "ICE_THIEF"},
