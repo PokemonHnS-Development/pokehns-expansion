@@ -1097,6 +1097,7 @@ enum __attribute__((packed)) Item
     ITEM_ENIGMA_STONE, // Hoenn & Seek 2.0 part 36 (lane B): Southern Island's shards, joined at the Pewter Museum; calls the island's Lati
     ITEM_SEEKERS_JOURNAL, // Hoenn & Seek 2.1-05: Elm's aide's event tracker (src/hoenn_journal.c)
     ITEM_HM10_SLOT, // Hoenn & Seek 2.3 P13: must equal ITEM_HM10 (checked in src/data/items.h)
+    ITEM_CRUISE_TICKET, // Hoenn & Seek 2.3 P17: JUAN's ticket for the S.S. TIDAL's weekend cruise to OLIVINE
 #endif
 
     ITEMS_COUNT,

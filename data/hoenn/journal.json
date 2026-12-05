@@ -590,7 +590,7 @@
      "heard": {"lines": ["STORY_FESTIVAL_FISH"]},
      "when": {"days": ["TUE", "THU", "SAT"], "times": ["morning"], "repeat": true, "text": "By the harbor, 6 to 10 AM."}},
     {"key": "SS_TIDAL_CRUISE", "page": "hoenn", "hint": "A ship to JOHTO?", "title": "S.S. TIDAL cruise",
-     "rumor": "On SATURDAYS and SUNDAYS the S.S. TIDAL sails between LILYCOVE's harbor and OLIVINE in JOHTO. Watch it cross the sea, or nap in a cabin.",
+     "rumor": "On SATURDAYS and SUNDAYS the S.S. TIDAL sails between LILYCOVE's harbor and OLIVINE in JOHTO, for anyone with a CRUISE TICKET. SOOTOPOLIS's GYM LEADER, JUAN, gives them out.",
      "found_text": "The weekend cruise from LILYCOVE to OLIVINE and back. Passengers aboard, and sometimes a friend.",
      "found": [{"flag": "FLAG_HOENN_CRUISE_TAKEN"}],
      "heard": {"calls": ["HOENN_CALL_CRUISE"], "lines": ["STORY_SS_TIDAL_CRUISE"]},

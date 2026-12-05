@@ -1403,7 +1403,7 @@ HoennSeek_Text_JournalSsTidalCruiseTitle::
 	.string "S.S. TIDAL cruise$"
 
 HoennSeek_Text_JournalSsTidalCruiseRumor::
-	.string "On SATURDAYS and SUNDAYS the S.S.\nTIDAL sails between LILYCOVE's\lharbor and OLIVINE in JOHTO. Watch\lit cross the sea, or nap in\la cabin.$"
+	.string "On SATURDAYS and SUNDAYS the S.S.\nTIDAL sails between LILYCOVE's\lharbor and OLIVINE in JOHTO, for\lanyone with a CRUISE TICKET.\lSOOTOPOLIS's GYM LEADER, JUAN,\lgives them out.$"
 
 HoennSeek_Text_JournalSsTidalCruiseFoundText::
 	.string "The weekend cruise from LILYCOVE\nto OLIVINE and back. Passengers\laboard, and sometimes a friend.$"
