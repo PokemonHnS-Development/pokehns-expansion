@@ -6817,12 +6817,14 @@ static void HandleTargetSpeciesPrintText(u32 targetSpecies, u32 base_x, u32 base
 }
 
 #if TEXT_RTL
-// The method after a target's name is placed 5 px per name byte (the small font's widest letter)
-// plus a margin past the name's x. Many Hebrew names are wider than that, and the method would
-// cover their colon and last letters. This is the first x past the 'NAME:' that
-// HandleTargetSpeciesPrintText draws at nameX, plus a space's width.
-#define EVO_METHOD_NAME_GAP 3
-static u32 GetEvoMethodMinX(u32 targetSpecies, u32 nameX)
+// English places the method after a target's name 5 px per name byte (the small font's widest
+// letter) plus 8 px and 4 px per depth level past the name's x. Its capitals are mostly 5 px
+// wide, so the method starts 1 px past the 'NAME:' and the colon's own blank makes a gap of 4 px,
+// 8 px a level down. Hebrew letters are narrower or wider than 5 px, so the estimate left a wider
+// gap or covered the colon: place the method from the real width of the 'NAME:' that
+// HandleTargetSpeciesPrintText draws at nameX, with English's gap.
+#define EVO_METHOD_NAME_GAP 1
+static u32 GetEvoMethodX(u32 targetSpecies, u32 nameX, u32 depthX)
 {
     bool32 seen = GetSetPokedexFlag(SpeciesToNationalPokedexNum(targetSpecies), FLAG_GET_SEEN);
     u32 fontId = GetSpeciesNameFontId(GetSpeciesNameWidthInChars(GetSpeciesName(targetSpecies)));
@@ -6832,7 +6834,7 @@ static u32 GetEvoMethodMinX(u32 targetSpecies, u32 nameX)
     else
         StringCopy(gStringVar3, gText_ThreeQuestionMarks);
     StringExpandPlaceholders(gStringVar3, sText_EVO_Name);
-    return nameX + GetStringWidth(fontId, gStringVar3, 0) + EVO_METHOD_NAME_GAP;
+    return nameX + GetStringWidth(fontId, gStringVar3, 0) + EVO_METHOD_NAME_GAP + depthX;
 }
 #endif
 
@@ -7167,7 +7169,7 @@ static void PrintEvolutionTargetSpeciesAndMethod(u8 taskId, u16 species, u8 dept
         u32 speciesNameWidth = (speciesNameWidthInChars * speciesNameCharWidth);
         u32 base_x_offset = speciesNameWidth + base_x + depth_offset; // for evo method info
 #if TEXT_RTL
-        base_x_offset = max(base_x_offset, GetEvoMethodMinX(targetSpecies, base_x + depth_x*depth));
+        base_x_offset = GetEvoMethodX(targetSpecies, base_x + depth_x*depth, depth_x*depth);
 #endif
         u32 maxScreenWidth = 230 - base_x_offset;
 
