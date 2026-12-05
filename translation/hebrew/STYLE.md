@@ -121,7 +121,7 @@ Only characters in `charmap.txt`. In particular:
   the name at the start of the second row, as each Pokémon ends its own row. In English's token order
   a second row that starts with the first Pokémon would also hold the second trainer and Pokémon,
   217 px before any word, and the orders that fit move a placeholder, which the token rule above does
-  not allow; the owner may still trade L6 for such an order (Q191, L1). An older battle
+  not allow (Q191: L6 is chosen over L1, which moves one, and L7, which has no verb). An older battle
   line that keeps a `\n` English lacks, with both rows within 208 px at worst case, costs no press and is left
   as it is; a line edited for any other reason loses that `\n` (`DECISIONS.md` Q179). A `\l`
   in a battle line is one more press of A, and the view after the last one stays only until the
@@ -261,11 +261,11 @@ keeps upstream's pen and mirrors what it draws (`docs/hebrew_translation.md`, wi
   as close as its width allows, and stays off the tag's outline rows: ק stops on the last letter
   row. Only the lamed's ascender and the final pe's stem use an outline row, because those letters
   need them to be read (Q154).
-- A label beside an icon in a fixed box (`WINDOW_RTL_IN_PLACE`) ends as far inside the box's other
-  frame as English starts past the icon. A label wider than the room drops the space inside it before
-  it takes the fallback font, and never runs onto the icon or the frame: the Pokédex STATS item box's
-  TM/HM name, `מ”מ40` and `מ”נ05` in the narrowest small font, 5 px inside the frame and 2-3 px off the
-  disc, where English's `TM40` is 5 px off both; the bag keeps `מ”מ 40`.
+- A label beside an icon in a fixed box (`WINDOW_RTL_IN_PLACE`) keeps about the same blank on the
+  icon's side and the frame's, as English does. A label wider than the room drops the space inside it
+  before it takes the fallback font, and never runs onto the icon or the frame: the Pokédex STATS item
+  box's TM/HM name, `מ”מ40` and `מ”נ05` in the narrowest small font, 4 px inside the frame and 3-4 px
+  off the disc, where English's `TM40` is 5 px off both; the bag keeps `מ”מ 40`.
 - Text placed after a name measures the Hebrew name, not English's estimate of it (5 px a byte), and
   keeps English's gap: the Pokédex EVO page's method starts 1 px past the drawn 'NAME:', a 4 px blank
   after the colon, 8 px a level down, as English's 5-px capitals give.
