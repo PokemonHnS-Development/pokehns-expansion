@@ -16,7 +16,7 @@
 #   d43_search_fighting  search results, TYPE FIGHTING (12, one more than the rows drawn)
 #   d43_search_dragon    search results, TYPE DRAGON (4: blank rows kept)
 #   d43_search_short     search results, TYPE NORMAL at Ecruteak (2: blank rows kept)
-#   d43_moves_mew        every STATS move of MEW (183, all 92 TMs and 8 HMs): the item box's TM/HM name
+#   d43_moves_mew        every STATS move of MEW (163, all 92 TMs and 8 HMs): the item box's TM/HM name
 #   d43_evo              EVO pages: Bulbasaur, Magnemite, Eevee, Tyrogue, Abra, Oddish, Poliwag, Azurill,
 #                        Wurmple, Ralts, Nincada, Snorunt
 #       $E/hns.py tour ROM OUT --tours $K [--only RE] [--clip]

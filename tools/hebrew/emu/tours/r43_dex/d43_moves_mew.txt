@@ -1,6 +1,6 @@
 # Pokedex entry > STATS, every move of #151 MEW, who learns every TM and HM: the item box
 # beside the move, the TM/HM label (STYLE.md §10). One snap per move, to
-# the last move (183). Save r2dex_mixed (national).
+# the last move (163). Save r2dex_mixed (national).
 start saves/r2dex_mixed.sav
 include ../../scripts/continue.txt
 w8 @SB2+19@ 1                             # pokedex.mode = national
@@ -507,66 +507,6 @@ snap mv_mew_162
 tap DOWN 4
 waitquiet
 snap mv_mew_163
-tap DOWN 4
-waitquiet
-snap mv_mew_164
-tap DOWN 4
-waitquiet
-snap mv_mew_165
-tap DOWN 4
-waitquiet
-snap mv_mew_166
-tap DOWN 4
-waitquiet
-snap mv_mew_167
-tap DOWN 4
-waitquiet
-snap mv_mew_168
-tap DOWN 4
-waitquiet
-snap mv_mew_169
-tap DOWN 4
-waitquiet
-snap mv_mew_170
-tap DOWN 4
-waitquiet
-snap mv_mew_171
-tap DOWN 4
-waitquiet
-snap mv_mew_172
-tap DOWN 4
-waitquiet
-snap mv_mew_173
-tap DOWN 4
-waitquiet
-snap mv_mew_174
-tap DOWN 4
-waitquiet
-snap mv_mew_175
-tap DOWN 4
-waitquiet
-snap mv_mew_176
-tap DOWN 4
-waitquiet
-snap mv_mew_177
-tap DOWN 4
-waitquiet
-snap mv_mew_178
-tap DOWN 4
-waitquiet
-snap mv_mew_179
-tap DOWN 4
-waitquiet
-snap mv_mew_180
-tap DOWN 4
-waitquiet
-snap mv_mew_181
-tap DOWN 4
-waitquiet
-snap mv_mew_182
-tap DOWN 4
-waitquiet
-snap mv_mew_183
 tap B 4
 waittaskx pokedex_plus_hgss:Task_HandlePokedexInput 600
 16 -
