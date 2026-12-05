@@ -2711,6 +2711,29 @@ static void PrintMonDexNumAndName_2(u8 windowId, u8 fontId, const u8* str, u8 le
     AddTextPrinterParameterized4(windowId, fontId, left * 8 - 13, (top * 8) + 1, 0, 0, color, TEXT_SKIP_DRAW, str);
 }
 
+#if TEXT_RTL
+// The list draws the selected entry on its middle row with the five entries before and after it,
+// and UP on the first entry selects the last, DOWN on the last the first (TryDoPokedexScroll). So
+// the rows past either end show the entries from the other end, a circle, instead of blank rows;
+// the sprites above and below the selected one follow the rows. Only a list with an entry for every
+// row drawn (11, two of them under the frame) goes round, so that no entry is drawn twice; a
+// shorter list keeps its blank rows. Takes a list index from 5 before the first entry to 5 past
+// the last; one that does not go round stays out of range for the callers' checks.
+#define MON_LIST_ROWS_DRAWN 11
+static s32 GetWrappedMonListEntry(s32 entryNum)
+{
+    s32 count = sPokedexView->pokemonListCount;
+
+    if (count < MON_LIST_ROWS_DRAWN)
+        return entryNum;
+    if (entryNum < 0)
+        return entryNum + count;
+    if (entryNum >= count)
+        return entryNum - count;
+    return entryNum;
+}
+#endif
+
 // u16 ignored is passed but never used
 #define MON_LIST_X 2
 static void CreateMonListEntry(u8 position, u16 b, u16 ignored)
@@ -2726,6 +2749,9 @@ static void CreateMonListEntry(u8 position, u16 b, u16 ignored)
         entryNum = b - 5;
         for (i = 0; i <= 10; i++)
         {
+#if TEXT_RTL
+            entryNum = GetWrappedMonListEntry(b - 5 + i);
+#endif
             if (entryNum < 0 || entryNum >= OBTAINABLE_DEX_COUNT || sPokedexView->pokedexList[entryNum].dexNum == 0xFFFF)
             {
                 ClearMonListEntry(MON_LIST_X, i * 2, ignored);
@@ -2751,6 +2777,9 @@ static void CreateMonListEntry(u8 position, u16 b, u16 ignored)
         break;
     case 1: // Up
         entryNum = b - 5;
+#if TEXT_RTL
+        entryNum = GetWrappedMonListEntry(entryNum);
+#endif
         if (entryNum < 0 || entryNum >= OBTAINABLE_DEX_COUNT || sPokedexView->pokedexList[entryNum].dexNum == 0xFFFF)
         {
             ClearMonListEntry(MON_LIST_X, sPokedexView->listVOffset * 2, ignored);
@@ -2774,6 +2803,9 @@ static void CreateMonListEntry(u8 position, u16 b, u16 ignored)
         break;
     case 2: // Down
         entryNum = b + 5;
+#if TEXT_RTL
+        entryNum = GetWrappedMonListEntry(entryNum);
+#endif
         vOffset = sPokedexView->listVOffset + 10;
         if (vOffset >= LIST_SCROLL_STEP)
             vOffset -= LIST_SCROLL_STEP;
@@ -2868,7 +2900,11 @@ static void CreateMonSpritesAtPos(u16 selectedMon, u16 ignored)
     sPokedexView->selectedMonSpriteId = 0xFFFF;
 
     // Create top mon sprite
+#if TEXT_RTL
+    dexNum = GetPokemonSpriteToDisplay(GetWrappedMonListEntry(selectedMon - 1));
+#else
     dexNum = GetPokemonSpriteToDisplay(selectedMon - 1);
+#endif
     if (dexNum != 0xFFFF)
     {
         spriteId = CreatePokedexMonSprite(dexNum, SCROLLING_MON_X, 0x50);
@@ -2886,7 +2922,11 @@ static void CreateMonSpritesAtPos(u16 selectedMon, u16 ignored)
     }
 
     // Create bottom mon sprite
+#if TEXT_RTL
+    dexNum = GetPokemonSpriteToDisplay(GetWrappedMonListEntry(selectedMon + 1));
+#else
     dexNum = GetPokemonSpriteToDisplay(selectedMon + 1);
+#endif
     if (dexNum != 0xFFFF)
     {
         spriteId = CreatePokedexMonSprite(dexNum, SCROLLING_MON_X, 0x50);
@@ -2952,7 +2992,11 @@ static void CreateScrollingPokemonSprite(u8 direction, u16 selectedMon)
     switch (direction)
     {
     case 1: // up
+#if TEXT_RTL
+        dexNum = GetPokemonSpriteToDisplay(GetWrappedMonListEntry(selectedMon - 1));
+#else
         dexNum = GetPokemonSpriteToDisplay(selectedMon - 1);
+#endif
         if (dexNum != 0xFFFF)
         {
             spriteId = CreatePokedexMonSprite(dexNum, SCROLLING_MON_X, 0x50);
@@ -2965,7 +3009,11 @@ static void CreateScrollingPokemonSprite(u8 direction, u16 selectedMon)
             sPokedexView->listVOffset = LIST_SCROLL_STEP - 1;
         break;
     case 2: // down
+#if TEXT_RTL
+        dexNum = GetPokemonSpriteToDisplay(GetWrappedMonListEntry(selectedMon + 1));
+#else
         dexNum = GetPokemonSpriteToDisplay(selectedMon + 1);
+#endif
         if (dexNum != 0xFFFF)
         {
             spriteId = CreatePokedexMonSprite(dexNum, SCROLLING_MON_X, 0x50);
