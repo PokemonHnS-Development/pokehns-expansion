@@ -4,6 +4,7 @@ ViridianCity_Gym_hns_MapScripts::
 ViridianCity_Gym_EventScript_Blue::
 	lock
 	faceplayer
+	call HoennSeek_EventScript_JennyMention_GAUNTLET_0 @ Hoenn & Seek 2.3 P11b: JENNY's KANTO case
 	goto_if_unset FLAG_HIDE_DOJO_BLUE, ViridianCity_Gym_EventScript_BlueAtDojo
 	goto_if_set FLAG_DEFEATED_VIRIDIAN_GYM, ViridianCity_Gym_EventScript_BlueGotoDojo
 	goto_if_set FLAG_DEFEATED_VIRIDIAN_GYM, ViridianCity_Gym_EventScript_Blue_Defeated

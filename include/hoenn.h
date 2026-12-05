@@ -258,6 +258,7 @@ u16 HoennAbsolState(void);
 u16 HoennWakeAbsol(void);
 u16 HoennAbsolIsOut(void);
 #define HOENN_TRAINER_MON_LEVEL(trainer, level) HoennScaleTrainerMonLevel(trainer, level)
+bool32 HoennIsJennyTrainer(const struct Trainer *trainer); // 2.3 P11b: JENNY's KANTO cases (src/hoenn_jenny.c)
 #else
 static inline bool32 HoennIsAbsolRoamer(u32 roamerIndex) { (void)roamerIndex; return FALSE; }
 static inline bool32 HoennAbsolIsAt(u32 roamerIndex, u8 mapGroup, u8 mapNum) { return FALSE; }
