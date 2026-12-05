@@ -1160,9 +1160,9 @@ that holds it: `saves/r8` for round 8, a folder under `saves/r10/` or `saves/r11
 rounds, `saves/r4_bag` for `r20_names`' `n20_bag` and `n20_dexsearch` (both start from
 `menuA_base_copy.sav`), `saves/r7/saves_aug` for rounds 3-7 and `verify_ctxdpad`, and
 `saves/r7/saves_aug` or `saves/r10/stores` for `r41_keeps` (its `_runs.txt` names which tour takes
-which) (`<builds>/README.md`). Of the 83 round-tour folders
-(82 `r<N>_*` and `verify_ctxdpad`), 57 need no subfolder and 26 need one
-(`<private>/scratch/screens/r42/b/measure/savecount.txt`); `<builds>/README.md` still says 53 of 78
+which) (`<builds>/README.md`). Of the 84 round-tour folders
+(83 `r<N>_*` and `verify_ctxdpad`), 58 need no subfolder and 26 need one
+(`<private>/scratch/screens/r43/impl_dex/measure/savecount.txt`); `<builds>/README.md` still says 53 of 78
 and 25.
 
 On the English ROM, 70 of the 71 tours report OK. `naming_nickname` stops with ERROR at its first
@@ -2502,12 +2502,20 @@ is the build of the merge (below). Scratch in `<private>/scratch/screens/r25/`, 
   old list exits 1 (`rc24_review_check.txt`; section 8.1).
 - **The round-tour save rule** of `<builds>/README.md` (`savecount.py`, `savecount.txt`): of the
   78 folders under `tools/hebrew/emu/tours/` then, 53 find every save they name at the top of
-  `<builds>/saves` and 25 need a subfolder (83, 57 and 26 at round 42, section 4.5); `r20_names` needs `menuA_base_copy.sav`, which is in
+  `<builds>/saves` and 25 need a subfolder (84, 58 and 26 at round 43, section 4.5); `r20_names` needs `menuA_base_copy.sav`, which is in
   `saves/r4_bag` (and `saves/r4_fixes/r4_bag`).
 - **GitHub** (`lsremote.txt`, `gh_release_1.0.txt`, `gh_pr39.txt`, `gh_runs.txt`,
   `ci_43102206527.log`): the branches of section 1.2; the GitHub Release `1.0` of the builds
   repository, its three assets with the SHA-256 of the files in `<builds>` `20a8d79`; PR #39 open
   with head `he/main`; CI as in section 0.
+
+**Verified in round 43** (`he/fix-r43`; the Pokédex audit's findings and the owner's request, applied and checked on the branch's build and clip build beside `he/fix-r42`'s and English; scratch in `<private>/scratch/screens/r43/`, the audit in `dex/`, the work in `impl_dex/`):
+
+- **The list's ends (Q192).** The owner: "also the space at the start and end in the pokemon list". The list goes round its ends as its UP and DOWN already do; a list shorter than the 11 rows it draws keeps its blank rows. `tours/r43_dex/` (12 tours, `_runs.txt`): the Johto save with every entry caught, the post-game national dex, the badge-1 and Ecruteak saves, the alphabetical and HEAVIEST orders, search results of 47, 12, 4 and 2 entries; all OK on the three ROMs, 0 clip records. The 12 TYPE FIGHTING results cut to 11 and to 10 entries (`impl_dex/probe_tours/p_threshold.txt`, a scratch op that sets the list's length) go round and keep the blank rows.
+- **The TM/HM name in the STATS item box (STYLE §10).** All 183 moves of MEW (`d43_moves_mew`: all 92 TMs and 8 HMs, 100 different labels): every name inside the box, its ink ending at x 231 as English's TM names do, 5 px inside the frame at x 238, and starting at x 211 or 212, 2-3 px off the disc; the frame column is whole on every shot, where the build before broke it on all 100 machine moves and the clip build logged 100 records (0 now).
+- **The EVO page's gap (STYLE §10).** `d43_evo` (12 pages) and the EVO page of every one of the 482 list entries of `r2dex_all.sav` (`impl_dex/sweep_tours/s_evo.txt`, scratch) on the build before and after: the blank after the colon is 4 px on 281 lines and 8 px on 82 lines a level down, where it was 6 to 19 px; one page (EXEGGCUTE) draws its first method in a wider font in the room this leaves, on the same row; no page gains a row; the sweep on the clip build logs 0 clip records.
+- **The English build.** The three engine commits cherry-picked onto `he/renderer` `99a470d794` in a copy of round 41's proof clone, each with its source's patch-id, built with `TEXT_RTL` FALSE after each: `nm -S` the same after each; 19, 8 and 4 bytes differ, the line numbers of allocation-site strings of `src/pokedex_plus_hgss.c` only (`impl_dex/engproof/PROOF.md`). `drift.py` against `he/renderer` fails `src/pokedex_plus_hgss.c` (STRUCTURE) until the three are picked; against the proof clone with them it prints `708 files, 0 FAIL, 334 with warnings only`.
+- **The branch.** `make hns` (SHA-1 `07672c1d…`) and the clip build (`67b1a9b1…`); only functions of `src/pokedex_plus_hgss.c` change size. The release tours `menu_pokedex` and `dex_forms` OK, 0 clipped, 7 of their 36 shots different from `he/fix-r42`'s build (4 list shots, 3 EVO pages, Q192). Not run: the other release tours, `make check`, the audit.
 
 **Verified in round 42** (`he/fix-r42`; one design, re-read by two second readers who tried to reject it, a language reader and a fit reader, then applied and checked on the branch's clip build beside 1.0's clip build and English; scratch in `<private>/scratch/screens/r42/`, the design in `design/`, the readers in `verify_language/` and `verify_fit/`, the applied run in `apply/`):
 

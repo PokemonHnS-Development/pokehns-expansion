@@ -131,6 +131,7 @@ Each entry is one open question from the review of the first release candidate: 
 | [Q189](#q189) | The owner: the words still drawn in English in pictures players see, the PokéGear title and footer 'POKéMON GEAR', the boot screen's 'POWERED BY' and the summary SKILLS tabs '[R] IVS' / '[L] EVS'. | A. פוקיגיר in the title bar and its footer, מבוסס על at boot, the tabs as IV and EV (owner's decision) | changed |
 | [Q190](#q190) | The credits print the 39 Game Freak and Nintendo staff names in Latin; FireRed writes its staff names in Hebrew letters. | A. Keep them as written (the owner's keep) | no change |
 | [Q191](#q191) | The owner: when a trainer sends out a Pokémon, and in the line that says which Pokémon comes next, the Pokémon's name should start the second line. | A. At the owner's request, a `\n` before the name in every send-out line and in the Shift-style prompt, which reads 'הפוקימון הבא של X,\nY, עומד לצאת לקרב.'; the link opponent's two-Pokémon line and the partner intros with צא put the verb on the first row, the in-game partner's as 'יוצא:'; the four-player link line stays auto-wrapped, left for the owner (its token order) | changed |
+| [Q192](#q192) | The owner: the blank rows at the start and the end of the Pokédex list (above the first entry and below the last, where the list keeps the selected entry on its middle row). | A. The list goes round its ends, as UP on the first entry and DOWN on the last already do: the rows above the first entry show the last entries, the rows below the last the first, and the sprites above and below the selected one follow; a list shorter than the 11 rows it draws keeps its blank rows (owner's request) | changed |
 
 ## K1
 
@@ -3454,6 +3455,32 @@ Of the 2,061 release-tour shots, these lines change only the 10 that show the GB
 - The multi battle with Lance (`r42_multi`, and the release tour `bv_multi`): 'הפוקימון של אלוף לאנס יוצא: / דרגונייט! צא, טיפלוז'ן!'. Against rc37 the release tours differ in `bv_multi_intro_04` and `_05` (this line; in `_04` Golbat's sprite is one animation frame on, as the shorter line ends sooner) besides the two prompt shots above; `bv_multi` takes 8,087 frames against 8,093.
 
 *Changed:* `src/battle_message.c`, `tools/hebrew/textwidth.py`, `tools/hebrew/audit.py`, `tools/hebrew/tests/test_textwidth.py`, `tools/hebrew/tests/test_audit.py`, `tools/hebrew/data/budgets.json`, `tools/hebrew/emu/scripts/r16_battle_sweep/bsweep.py` (the `opponentB`, `pokes` and `bnicks` settings), `tools/hebrew/emu/tours/r42_sentout/`, `translation/hebrew/STYLE.md` (§5, §7, §11)
+
+## Q192
+
+**Question.** The owner, round 43: "also the space at the start and end in the pokemon list". The Pokédex list keeps the selected entry on its middle row, so on the first entry the rows above it are blank, and on the last entry the rows below it.
+
+*Source:* the owner, round 43, after the Pokédex audit listed the blank rows among the screens that are the same as English.
+
+**Analysis.**
+- How the list is drawn. `CreateMonListEntry` (`src/pokedex_plus_hgss.c`) draws the selected entry on the middle row with the five entries before and after it, 11 rows, the top and the bottom one under the frame, so nine are in view; a row whose entry is outside the list is cleared. The highlight bar is background art on the middle row, and the sprite column shows the selected Pokémon with the one before it above and the one after it below. English 2.0.6 draws the same blank rows (the audit's pairs, `<private>/scratch/screens/r43/dex/listblank/pairs/`).
+- The list already goes round: UP on the first entry selects the last and DOWN on the last the first (`TryDoPokedexScroll`); LEFT and RIGHT jump 7 entries and stop at the ends.
+- Where rows are drawn: every full draw (opening the Pokédex, back from an entry, the two wraps, LEFT and RIGHT, LIST TOP and LIST BOTTOM all go through `CreateMonSpritesAtPos`), one new row per scroll up or down, and one new sprite per scroll (`CreateScrollingPokemonSprite`). The search results and every SHIFT order use the same functions.
+- List lengths. Numerical order runs to the highest entry seen, unseen rows included (66 rows with 14 seen after the first badge, 271 with 39 at Ecruteak, 476 in the post-game national dex). The search results and the weight and height orders hold only what matches: on the saves tried 2 (TYPE NORMAL at Ecruteak), 4 (TYPE DRAGON with every Johto entry caught), 9 (HEAVIEST at Ecruteak) and 12 (TYPE FIGHTING).
+
+| Option | How | Risk |
+|---|---|---|
+| A. The list goes round | under `TEXT_RTL`, one index wrap for the rows past either end in `CreateMonListEntry`, and the same for the sprites above and below the selected one; only a list with an entry for each of the 11 rows drawn | The first entry no longer looks like the top of the list; the scroll arrows and the scroll bar still mark the ends, as in English |
+| B. Stop the window at the ends | the selection bar moves off the middle row on the first and last five entries | The bar is background art and the sprite column is centred on it: a rework of the list's drawing, scrolling and highlight that the owner did not ask for |
+| C. Keep the blank rows | no change | English's behaviour; against the owner's request |
+
+**Chosen:** A, at the owner's request. The navigation already goes round its ends, so the drawn list follows it, sprites included; a list shorter than the rows it draws keeps its blank rows, because a circle of fewer entries would draw one entry twice. Seen on the branch's build beside the build before it (`he/fix-r42`) and English (`tools/hebrew/emu/tours/r43_dex/`, 12 tours, all OK on the three ROMs and on the clip build with 0 clip records):
+- Johto with every entry caught (282), the post-game national dex, the badge-1 and Ecruteak saves, the alphabetical order and the TYPE NORMAL search: on the first entry the rows above show the last entries ('279' to '282' above '001' on the Johto save) and the sprite above is the last entry's, on the last entry the rows below show the first; the wraps, the scrolls next to either end (snapped midway too), LEFT and RIGHT at and near the ends, LIST TOP and LIST BOTTOM, and the list redrawn back from an entry and on opening the Pokédex again.
+- TYPE FIGHTING, 12 results, one more than the rows drawn: no result is drawn twice, midway through a scroll either. The same results forced to 11 go round and forced to 10 keep the blank rows (`<private>/scratch/screens/r43/impl_dex/probe_tours/p_threshold.txt`, a scratch op that sets the list's length).
+- The short lists (2, 4 and 9 entries) keep their blank rows, as before and in English.
+- The release tours `menu_pokedex` and `dex_forms` (36 shots with `menu_00_setup`): 7 differ from the build before: 4 list shots only in the rows above the first entry and, on the first entry, the sprite above it (the list on '001' and on '004', where only the top row changes, the START menu over it, and the search results on their first entry), and 3 EVO pages (STYLE §10).
+
+*Changed:* `src/pokedex_plus_hgss.c` (`GetWrappedMonListEntry`, under `TEXT_RTL`), `tools/hebrew/emu/tours/r43_dex/`, `translation/hebrew/STYLE.md` (§10), `docs/hebrew_translation.md`
 
 ## Proposed names
 

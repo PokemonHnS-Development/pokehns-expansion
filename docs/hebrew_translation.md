@@ -83,6 +83,9 @@ order and printed left to right in its English position.
 - The Pokédex name search groups the Hebrew alphabet three letters at a time; the list falls
   back to the narrower font when a name is wider than its column; the A–Z order is generated from
   the Hebrew names (`gen_dex_alpha.py`).
+- The Pokédex list goes round its ends, as UP on the first entry and DOWN on the last already do:
+  the rows above the first entry show the last entries and the rows below the last the first. A list
+  with fewer entries than the 11 rows it draws keeps its blank rows.
 - The Easy Chat group lists follow the Hebrew order of the words, generated from the word texts
   (`gen_ec_order.py`, `src/data/easy_chat/easy_chat_order_rtl.h`). The ABC keyboard shows the
   Hebrew letters, each opening the words, species and moves whose Hebrew text starts with it

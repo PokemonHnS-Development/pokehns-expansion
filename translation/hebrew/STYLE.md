@@ -257,6 +257,18 @@ keeps upstream's pen and mirrors what it draws (`docs/hebrew_translation.md`, wi
   as close as its width allows, and stays off the tag's outline rows: ק stops on the last letter
   row. Only the lamed's ascender and the final pe's stem use an outline row, because those letters
   need them to be read (Q154).
+- A label beside an icon in a fixed box (`WINDOW_RTL_IN_PLACE`) ends as far inside the box's other
+  frame as English starts past the icon. A label wider than the room drops the space inside it before
+  it takes the fallback font, and never runs onto the icon or the frame: the Pokédex STATS item box's
+  TM/HM name, `מ”מ40` and `מ”נ05` in the narrowest small font, 5 px inside the frame and 2-3 px off the
+  disc, where English's `TM40` is 5 px off both; the bag keeps `מ”מ 40`.
+- Text placed after a name measures the Hebrew name, not English's estimate of it (5 px a byte), and
+  keeps English's gap: the Pokédex EVO page's method starts 1 px past the drawn 'NAME:', a 4 px blank
+  after the colon, 8 px a level down, as English's 5-px capitals give.
+- The Pokédex list goes round its ends: the rows above the first entry show the last entries and the
+  rows below the last the first, and so do the sprites above and below the selected one, because UP on
+  the first entry and DOWN on the last already go round. A list with fewer entries than the 11 rows it
+  draws keeps its blank rows, so no entry is drawn twice (`DECISIONS.md` Q192).
 
 ## 11. Native-ear checklist
 
