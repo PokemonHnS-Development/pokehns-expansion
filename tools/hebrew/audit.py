@@ -553,6 +553,16 @@ def battle_only_moves(tree):
     return set(re.findall(r'\b(MOVE_[A-Z0-9_]+)\s*(?:=|,)', m.group(1))) if m else set()
 
 
+# Placeholders a string can only fill with narrower names than the global worst case. An opposing NPC
+# or facility trainer's two Pokemon carry species names: no trainer party names its Pokemon, Frontier,
+# Factory and Pyramid Pokemon take their species name, and the nicknamed record-mixing trainers of the
+# Battle Tower need the Record Corner, which H&S never opens; the Trainer Hill's doubles print the
+# two-trainer line, and an e-Reader trainer battles alone. tests/test_audit.py checks these premises.
+SYMBOL_SUBST = {
+    'src/battle_message.c:sText_Trainer1SentOutTwoPkmn': {'B_OPPONENT_MON1_NAME': 'data:species', 'B_OPPONENT_MON2_NAME': 'data:species'},
+}
+
+
 def check_entry(model, kinds, e):
     out = []
     if e.note:
@@ -561,7 +571,7 @@ def check_entry(model, kinds, e):
     k = kinds.get(e.kind, kinds['unclassified'])
     errs = []
     battle = k.get('battle')
-    units = model.encode(e.text, nbsp=bool(battle), errors=errs)
+    units = model.encode(e.text, SYMBOL_SUBST.get(e.key), nbsp=bool(battle), errors=errs)
     if errs:
         out.append(finding(e, 'error', 'CHARSET', detail='; '.join(sorted(set(errs)))))
         return out

@@ -28,8 +28,12 @@ Additions to btw_strings.py:
                   window, with the battle's current placeholders). A forced stand-in for lines the
                   engine picks only in link or partner battles.
   cfg keys        flags_or (hex mask OR-ed into gBattleTypeFlags while the entry is prepared and
-                  printed, then restored), opponentA (TRAINER_* written to the trainer battle
-                  parameter, restored), partner (gPartnerTrainerId), atk / scr (battlers).
+                  printed, then restored), opponentA and opponentB (TRAINER_* or a number written to
+                  the trainer battle parameter, restored), partner (gPartnerTrainerId), atk / scr
+                  (battlers), pokes ([[SYMBOL, OFFSET, WIDTH, VALUE], ...]: memory writes, e.g. a
+                  faked gLinkPlayers field, restored), bnicks ([[BATTLER, "HE|EN"], ...]: a nickname
+                  for the Pokemon BATTLER has out, HE or, when HNS_SRC's charmap has no Hebrew, EN;
+                  the party slot is restored). Restores run in reverse order after the entry.
   --worst         the longest Hebrew names by FONT_NORMAL width (textwidth.py) in every move,
                   item and ability placeholder: MOVE_DARKEST_LARIAT, ITEM_ODD_KEYSTONE,
                   ABILITY_TANGLED_FEET.
@@ -62,6 +66,7 @@ BMON_SIZE = 0x88
 STAT = dict(HP=0, ATK=1, DEF=2, SPEED=3, SPATK=4, SPDEF=5, ACC=6, EVASION=7)
 OFF_BSTRUCT_SLIDEMSG = 0x2CC              # struct BattleStruct: trainerSlideMsg (probe, both trees)
 OFF_TBP_OPPONENT_A = 2                    # gTrainerBattleParameter (packed): opponentA
+OFF_TBP_OPPONENT_B = 17                   # opponentB, unaligned (include/battle_setup.h)
 MON_SIZE, BOX_NICK, BOX_SECURE = 0x64, 0x08, 0x20     # struct Pokemon / BoxPokemon (probe, both trees)
 WORST = dict(move="MOVE_DARKEST_LARIAT", item="ITEM_ODD_KEYSTONE", ability="ABILITY_TANGLED_FEET")
 
@@ -417,6 +422,32 @@ class Sweep(object):
             v = cfg["opponentA"]
             e.w16(a, c(v) if isinstance(v, str) else v)
             self.restore.append((16, a, old))
+        if cfg.get("opponentB") is not None:
+            a = e.sym("gTrainerBattleParameter") + OFF_TBP_OPPONENT_B
+            old = e.r8(a) | (e.r8(a + 1) << 8)
+            v = cfg["opponentB"]
+            v = c(v) if isinstance(v, str) else v
+            e.w8(a, v & 0xFF)
+            e.w8(a + 1, v >> 8)
+            self.restore.append((8, a, old & 0xFF))
+            self.restore.append((8, a + 1, old >> 8))
+        for sym, off, width, v in cfg.get("pokes", []):
+            a = e.sym(sym) + off
+            old = {8: e.r8, 16: e.r16, 32: e.r32}[width](a)
+            v = c(v) if isinstance(v, str) else v
+            e.w(width, a, v)
+            self.restore.append((width, a, old))
+        for battler, text in cfg.get("bnicks", []):
+            he, en = (text.split("|", 1) + [""])[:2]
+            try:
+                nb = encode(self.src, he)
+            except KeyError:
+                nb = encode(self.src, en)
+            idx = e.r16(e.sym("gBattlerPartyIndexes") + 2 * battler)
+            mon = e.sym("gEnemyParty" if battler & 1 else "gPlayerParty") + MON_SIZE * idx
+            for i in range(0, 0x50, 4):
+                self.restore.append((32, mon + i, e.r32(mon + i)))
+            set_nickname(e, mon, nb)
         if cfg.get("partner") is not None:
             a = e.sym("gPartnerTrainerId")
             old = e.r16(a)
@@ -464,7 +495,7 @@ class Sweep(object):
         try:
             return self._show(sid, tag, maxf)
         finally:
-            for width, a, old in self.restore:
+            for width, a, old in reversed(self.restore):
                 if e.p.poll() is None:
                     e.w(width, a, old)
 

@@ -30,7 +30,7 @@ fresh clone.
 | [`tools/hebrew/release/README.md`](tools/hebrew/release/README.md) | the release scripts; [`REVIEW.md`](tools/hebrew/release/REVIEW.md) there is the screenshot review |
 | [`tools/hebrew/testmsgs/README.md`](tools/hebrew/testmsgs/README.md) | the Hebrew battle-test message table |
 | [`translation/hebrew/STYLE.md`](translation/hebrew/STYLE.md) | the binding style rules |
-| [`translation/hebrew/DECISIONS.md`](translation/hebrew/DECISIONS.md) | 120 recorded decisions, up to Q190, and the names review |
+| [`translation/hebrew/DECISIONS.md`](translation/hebrew/DECISIONS.md) | 121 recorded decisions, up to Q191, and the names review |
 | [`translation/hebrew/transliteration_rules.md`](translation/hebrew/transliteration_rules.md) | how names are transliterated |
 | [`translation/hebrew/STATUS.md`](translation/hebrew/STATUS.md) | per-file state (generated) |
 | [`translation/hebrew/glossary.csv`](translation/hebrew/glossary.csv) | every name and fixed term |
@@ -325,7 +325,7 @@ Reference machine: Apple Silicon, macOS.
 | libpng, pkg-config | Homebrew libpng 1.6.58 | `brew install libpng pkg-config`; Linux: `libpng-dev` |
 | GNU make | macOS ships 3.81 | 3.81 builds fine but has no `-O` (section 6.1) |
 | git | any | the build refuses to run without git history (section 6.1) |
-| Python 3 | 3.9 or newer: the 236 tool tests pass on 3.9.6 and 3.11.9 (199 also on 3.14.7 at `1124d9661d`), and all 248 scripts under `tools/hebrew` compile with every warning turned into an error on 3.9.6, 3.11.9 and 3.14.7 (`he/main` `1124d9661d`; CI: Ubuntu 26.04's python3) | standard library only, except the picture tools |
+| Python 3 | 3.9 or newer: the 244 tool tests pass on 3.9.6 and 3.11.9 (199 also on 3.14.7 at `1124d9661d`), and all 248 scripts under `tools/hebrew` compile with every warning turned into an error on 3.9.6, 3.11.9 and 3.14.7 (`he/main` `1124d9661d`; CI: Ubuntu 26.04's python3) | standard library only, except the picture tools |
 | Pillow | 12.2.0 | `python3 -m pip install Pillow`. Needed by `fontcells.py`, `tools/hebrew/graphics/`, the font previews and the review-sheet scripts; the harness writes PNGs itself |
 | numpy | any recent | only `tools/hebrew/inventory/` |
 | cmake | 4.4.3 | only for building mGBA for the harness |
@@ -669,6 +669,10 @@ The glossary wins for names, STYLE.md for everything else (`STYLE.md:3-4`). In s
     the multipliers פי N (Q187); GB PLAYER נגן גיים בוי, the Game Link cable כבל קישור משחק and the
     game's own title הארט אנד סול (Q188); the PokéGear title פוקיגיר, POWERED BY מבוסס על and the
     summary tabs IV and EV (Q189). The credits' staff names stay as written (Q190).
+  - the lines that name the Pokémon a trainer or a partner sends into battle, or is about to (the
+    Shift-style prompt), break before its name, so the name starts the second row, and keep
+    English's views (the owner's request and "no extra press", round 42, Q191; STYLE §5, §7).
+    The four-player link line is the one left auto-wrapped, for the owner (its token order).
 
 ### 3.3 Width: what the renderer does and how to measure
 
@@ -947,6 +951,12 @@ Apply a decision in this order:
   EXEGGUTOR-A is visible in H&S's list.
 - `namecheck.py --all` keys rows on `(kind, constant)` and reports a key that appears twice in
   `glossary.csv` as `DUPKEY` (exit 1). It cannot detect a lost row or a truncated Hebrew value.
+- **A battle line's rows are measured one by one** once it has a manual `\n` (the battle wrap is then
+  off for that page). The audit fills a trainer with class with the widest class and name the tree
+  defines (`textwidth.py` `data:` fills) and measures the NPC two-Pokémon line with species names
+  (`audit.py` `SYMBOL_SUBST`, its premises checked by `tests/test_audit.py`). `checkunits.py` keeps
+  its own model, so a chunk check of `sText_Trainer1SentOutTwoPkmn` reports 241 px: edit that line
+  directly (`DECISIONS.md` Q191).
 - **Battle text has test expectations.** Changing a string listed in
   `test/hebrew_battle_messages.h` (66 entries) gives a `NEW FAILURE` in `make check` until the
   table is rebuilt (`tools/hebrew/testmsgs/README.md`).
@@ -965,7 +975,7 @@ Apply a decision in this order:
 | whole tree | `audit.py --baseline ../pokehns-en` | WIDTH, LINES, BUFFER, BYTES, TERMINATOR, CHARSET | 28 s |
 | glossary | `namecheck.py --all --warnings` | byte limits, final letters, duplicates; warnings for FireRed differences, transliteration slips, two-way names | instant |
 | generated data | `gen_dex_alpha.py`, `gen_ec_order.py`, `gen_ec_letters.py`, `flag_gates.py`, each `--check` | a stale A–Z order, Easy Chat list or live-label list | instant |
-| tool tests | `python3 -m unittest discover -s tools/hebrew/tests` | the tools themselves (236 tests) | 16 s |
+| tool tests | `python3 -m unittest discover -s tools/hebrew/tests` | the tools themselves (244 tests) | 16 s |
 | game logic | `make check BUILD=hns` + `check_tests.py` | a test that passes upstream but fails in Hebrew | about 4 min at `-j12` in the release worktree (rc5, rc20: `make_check.log` created to last written; 15 hydra runners), 13 to 20 min in CI |
 | screens | `hns.py tour` (71 tours) | crashes, timeouts, wrong typed bytes; screenshots for review | about 3 min |
 | glyphs outside windows | `hns.py tour --clip`, `sweep.py` on the clip ROM | every glyph drawn outside its window | about 2.5 min: 6,611 labels in 150 s on rc21's clip ROM (191 s with a cold cache) |
@@ -1011,7 +1021,7 @@ python3 tools/hebrew/gen_ec_letters.py --check    # gen_ec_letters: 23 lists, th
 python3 tools/hebrew/flag_gates.py --check        # total: live 6585, flag_off 451, not_built 147 / no change
 # 5. tool tests (hebrew.yml:73-74)
 python3 -m unittest discover -s tools/hebrew/tests
-#    Ran 236 tests ... OK   (no skip with tools/preproc built, ../pokehns-en/pokehns.gba present,
+#    Ran 244 tests ... OK   (no skip with tools/preproc built, ../pokehns-en/pokehns.gba present,
 #                            devkitARM's arm-none-eabi-gcc and a host cc; tools/hebrew/README.md)
 # not in CI: item plurals
 python3 tools/hebrew/plurals.py                   # items 902, stackable 693, problems 0
@@ -1148,8 +1158,12 @@ menu. The release tours start from saves at the top of `<builds>/saves`. A round
 (`tours/<round>/`) that names a save found only in a subfolder needs `HNS_SAVES` set to the folder
 that holds it: `saves/r8` for round 8, a folder under `saves/r10/` or `saves/r11/` for those
 rounds, `saves/r4_bag` for `r20_names`' `n20_bag` and `n20_dexsearch` (both start from
-`menuA_base_copy.sav`), and `saves/r7/saves_aug` for rounds 3-7 and `verify_ctxdpad`
-(`<builds>/README.md`). Of the 78 round-tour folders, 53 need no subfolder and 25 need one.
+`menuA_base_copy.sav`), `saves/r7/saves_aug` for rounds 3-7 and `verify_ctxdpad`, and
+`saves/r7/saves_aug` or `saves/r10/stores` for `r41_keeps` (its `_runs.txt` names which tour takes
+which) (`<builds>/README.md`). Of the 83 round-tour folders
+(82 `r<N>_*` and `verify_ctxdpad`), 57 need no subfolder and 26 need one
+(`<private>/scratch/screens/r42/b/measure/savecount.txt`); `<builds>/README.md` still says 53 of 78
+and 25.
 
 On the English ROM, 70 of the 71 tours report OK. `naming_nickname` stops with ERROR at its first
 check of the typed Hebrew bytes (`tours/naming_nickname.txt:71`), and `naming_player` reports OK
@@ -1976,7 +1990,8 @@ again in `<private>/scratch/screens/r25/docs/`.
   name `saves/r4_bag`, which two `r20_names` tours need. Section 4.5 and the emu README name it
   now, and so does `<builds>/README.md` since `<builds>` `092617f` (not pushed yet; section 0),
   which also counts 53 of the 78 round-tour folders that need no subfolder and 25 that need one,
-  where it said 51 of 75 and 24 (`<private>/scratch/screens/r26/docs/savecount.txt`).
+  where it said 51 of 75 and 24 (`<private>/scratch/screens/r26/docs/savecount.txt`). With the
+  folders of rounds 28 to 42 the tree has 83: 57 and 26 (section 4.5).
 - **Static checks:** `static_checks` is typed from section 4.2 run locally with the FireRed tree,
   not from CI, whose namecheck prints `warnings 1, allowlisted 27` (sections 4.2 and 5, the release
   README); CI's tool tests were 186 with 4 skipped at `47669d9f06`, not 137 with 2 (section 4.2
@@ -2486,13 +2501,20 @@ is the build of the merge (below). Scratch in `<private>/scratch/screens/r25/`, 
   (`rc25_reproduced_TESTING.md`); rc24 with its own review gives its shipped `TESTING.md`, and the
   old list exits 1 (`rc24_review_check.txt`; section 8.1).
 - **The round-tour save rule** of `<builds>/README.md` (`savecount.py`, `savecount.txt`): of the
-  78 folders under `tools/hebrew/emu/tours/`, 53 find every save they name at the top of
-  `<builds>/saves` and 25 need a subfolder; `r20_names` needs `menuA_base_copy.sav`, which is in
+  78 folders under `tools/hebrew/emu/tours/` then, 53 find every save they name at the top of
+  `<builds>/saves` and 25 need a subfolder (83, 57 and 26 at round 42, section 4.5); `r20_names` needs `menuA_base_copy.sav`, which is in
   `saves/r4_bag` (and `saves/r4_fixes/r4_bag`).
 - **GitHub** (`lsremote.txt`, `gh_release_1.0.txt`, `gh_pr39.txt`, `gh_runs.txt`,
   `ci_43102206527.log`): the branches of section 1.2; the GitHub Release `1.0` of the builds
   repository, its three assets with the SHA-256 of the files in `<builds>` `20a8d79`; PR #39 open
   with head `he/main`; CI as in section 0.
+
+**Verified in round 42** (`he/fix-r42`; one design, re-read by two second readers who tried to reject it, a language reader and a fit reader, then applied and checked on the branch's clip build beside 1.0's clip build and English; scratch in `<private>/scratch/screens/r42/`, the design in `design/`, the readers in `verify_language/` and `verify_fit/`, the applied run in `apply/`):
+
+- **The send-out lines and the Shift-style prompt (Q191).** The owner's two requests: every line that names the Pokémon a trainer or a partner sends out, or is about to, starts the second row with its name. 80 bsweep entries per ROM (`tours/r42_sentout/_bs_sendout_*`: trainer, link with 7-letter names and multi with Lance, species names and 12-letter nicknames): none needs more views than 1.0; the three that need more than English are unchanged lines, as in 1.0; the only clip records are the synthetic two-nickname NPC line (7), which no battle prints. Real battles (`tours/r42_sentout/`, `_runs.txt`): the battle style set to SHIFT in the options and Ross's prompt and next send-out, the rival as SILVER and with 7 widest letters, two NPC doubles with replacements, the multi with Lance with replacements on every side; 0 clip records. Sheets in `apply/sheets/`.
+- **The partner intros with צא, after the owner's "no extra press" (Q191).** 'הפוקימון של X יוצא לקרב:\nA! צא, B!' for the link partner and 'הפוקימון של X יוצא:\nA! צא, B!' for the in-game partner, whose placeholder carries the class (P2: dropping the class with `{B_PARTNER_NAME}` fits, but `drift.py` fails the swapped placeholder). 62 bsweep entries per ROM on the branch's clip build, 1.0's clip build and English (`tours/r42_sentout/_bs_sendout_link.*`, `_bs_sendout_multi.*`, `_bs_sendout_multi_rival7.*`: Lance, Roberto, Roberto with two 12-letter names, Silver with the rival named with 7 widest letters; species names and 12-letter nicknames): every partner intro one view as English, where 1.0 needed 2 in 10 of the 20; no entry needs more views than 1.0; the only clip records are the synthetic NPC line's, as before. `r42_multi` and `bv_multi` show Lance's intro on all three ROMs, 0 clip records; against rc37, 4 of the 2,061 release shots differ (the two prompt shots and `bv_multi_intro_04`/`_05`); only the four changed strings change size in the ROM. Scratch in `<private>/scratch/screens/r42/b/`, sheets in `b/sheets/`.
+- **The tools.** `textwidth.py`'s `data:` fills (a trainer with class 121 px, from the tree) and `audit.py`'s `SYMBOL_SUBST` with the test of its premises: the audit of the new text is 0 errors, 70 warnings and 97 suppressed, 39,110 strings (24,884 translated), the same report as 1.0's after its first line; old tools on the new text gave 10 WIDTH errors.
+- **The branch.** `make hns` (SHA-1 `dc12ec42…`) and the clip build (`135dbc8f…`, the design's prototype byte for byte); only two ROM symbols change size (the prompt's literal +12 bytes, the link two-Pokémon line -1); 71 release tours OK, 2 of the 2,061 shots different from rc37 (`battle_trainer_turn1_05`, the prompt, and `battle_trainer_next_01`, Mikey's Sentret on the second row), `battle_trainer` 3,491 frames against 3,483; the clip tours 71 OK, 0 clipped, the same 2 shots different from rc37's; `make check` as 1.0 (5,074 results, 1,899 failing, all known upstream failures); drift 708 files, 0 FAIL; namecheck 7,141 rows, 0 problems; 244 tool tests OK on 3.9.6 and 3.11.9.
 
 **Verified in round 41** (`he/fix-r41`, merged as `726170c936`; four designs, each re-read by a second reader who tried to reject it, then applied together and checked on the branch's clip build beside 1.0's and English, then an independent check of the branch; scratch in `<private>/scratch/screens/r41/`, the integrated run in `apply/`, the check in `check/`):
 
@@ -2566,6 +2588,7 @@ is the build of the merge (below). Scratch in `<private>/scratch/screens/r25/`, 
   kept), RETURN and DOUBLE TEAM in Q178. Open for the owner: round 33's list (female trainer classes, ROCKET GRUNT,
   ANTIDOTE, ETHER, NUGGET, SODA POP, the nature IMPISH), and Kurt's plural lines, which a script change
   (`bufferitemnameplural`) would let read 'הכנתי לך {STR_VAR_1}' (Q181).
+- Of round 42: a real link, Union Room or recorded battle (the link lines were forced with `gLinkPlayers` faked), a Frontier battle on screen (measured only) and a native read of the reworded prompt 'הפוקימון הבא של X,\nY, עומד לצאת לקרב.' and the link line 'הפוקימונים של X יוצאים לקרב:\nA ו-B!'. A native read of the partner intros 'הפוקימון של X יוצא:\nA! צא, B!' and 'הפוקימון של X יוצא לקרב:\nA! צא, B!'. Open for the owner: the four-player link line needs more views than English, as in 1.0, and fits one view only with the two trainers together, which the token rule (STYLE §5) does not allow (`DECISIONS.md` Q191); the withdraw lines keep the one-row shape. Silver as partner (the debug menu's Silver Multi only) prints no name in every build: his name is `{B_RIVAL_NAME}`, which the printer skips (an upstream gap, not changed).
 - Of round 41: shown forced, not reached: the cable club's RECORD CORNER row, the first-time wireless explanation and
   the contest hall's link lines (their flags or receptionist are not in H&S play), and the Exchange Corner scroll lists
   (Emerald only; every row and the BP window, 0 clip records, `<private>/scratch/screens/r41/check/`). Measured, not

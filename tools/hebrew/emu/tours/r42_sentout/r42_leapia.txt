@@ -1,0 +1,23 @@
+# A trainer double battle with replacements after a faint: Twins Lea & Pia (Dragonair, Gyarados,
+# Dragonair, Gyarados; TRAINER_LEA_AND_PIA_HNS), started in RAM, both leads at 1 HP. Typhlosion's Swift
+# faints both; the left replacement prints sText_Trainer1SentOutPkmn (B_OPPONENT_MON1_NAME), the right
+# one sText_Trainer1SentOutPkmn2 (B_BUFF1): each with the Pokemon's name starting the second row.
+start saves/ladder1_newgame.sav
+include ../_battle_base.txt
+ev givemon SPECIES_TYPHLOSION, 60, move1=MOVE_SWIFT; givemon SPECIES_CYNDAQUIL, 60, move1=MOVE_SWIFT; end
+pinrng
+evstart trainerbattle_no_intro TRAINER_LEA_AND_PIA_HNS, 0x@Debug_Text_ArianaDefeat@; end
+waitbattle 1800
+sethp enemy 0 1
+sethp enemy 1 1
+bwalk r42_lp_intro input:HandleInputChooseAction
+baction FIGHT
+bmove 0
+bwalk r42_lp_tgt1 input:HandleInputShowTargets|input:HandleInputChooseTarget|input:HandleInputShowEntireFieldTargets
+tap A 4
+bactionb 2 FIGHT
+bmoveb 2 0
+bwalk r42_lp_tgt2 input:HandleInputShowTargets#2|input:HandleInputChooseTarget#2|input:HandleInputShowEntireFieldTargets#2
+tap A 4
+bwalk r42_lp_turn1 input:HandleInputChooseAction|free
+snap r42_lp_after1

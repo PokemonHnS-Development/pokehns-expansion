@@ -1,0 +1,27 @@
+# Include (not a tour) for scripts/r16_battle_sweep/bsweep.py: the multi battle of
+# ../r16_battle_sweep/_bs_multi.txt with the rival named with 7 copies of the widest letter, as
+# r42_rival7.txt names him (gSaveBlock2Ptr->rivalName, SaveBlock2 + 0xF2C, where ladder save 1 holds
+# SILVER; MMMMMMM, then 7 x alef on a build with the RTL renderer). The partner variant
+# PARTNER_SILVER_*_HNS takes its name from that field ({B_RIVAL_NAME}, src/data/battle_partners.party).
+# Save: ladder1_newgame.sav.
+start saves/ladder1_newgame.sav
+include ../_battle_base.txt
+expect8 @SB2+F2C@ CD
+w32 @SB2+F2C@ C7C7C7C7
+w32 @SB2+F30@ FFC7C7C7
+ifsym RtlNeedsPrefixMaqaf
+w32 @SB2+F2C@ 3A3A3A3A
+w32 @SB2+F30@ FF3A3A3A
+endif
+ev givemon SPECIES_SANDSLASH_ALOLA, 50, abilityNum=0, move1=MOVE_GROWL, move2=MOVE_ICICLE_CRASH; givemon SPECIES_STARAPTOR, 50, move1=MOVE_GROWL; end
+w8 @gSelectedOrderFromParty@ 1
+w8 @gSelectedOrderFromParty+1@ 2
+w8 @gSelectedOrderFromParty+2@ 0
+pinrng
+evstart multi_2_vs_2 TRAINER_ARIANA_1_HNS, 0x@Debug_Text_ArianaDefeat@, TRAINER_GRUNT_23_HNS, 0x@Debug_Text_Grunt23Defeat@, PARTNER_LANCE_HNS; end
+waitbattle
+bwalk bs_intro input:HandleInputChooseAction
+baction FIGHT
+bmove 0
+waitquiet
+tap A 4

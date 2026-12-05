@@ -8295,7 +8295,7 @@
     "src/battle_message.c:3704-3713 inserted names: spaces become NBSP (never split)",
     "test/text.c:563-821 upstream test: each line <= 208 (+1)"
    ],
-   "notes": "Write battle strings WITHOUT manual \\n to get automatic wrapping at <= 200 px/line; manual lines must be <= 208, and lines ending in \\p/\\l <= 200 (arrow). Budget with worst-case expansions: 12-char nickname, 'The opposing ' prefix, long move/ability/item names (test/text.c:571-580)."
+   "notes": "Write battle strings WITHOUT manual \\n to get automatic wrapping at <= 200 px/line; manual lines must be <= 208, and lines ending in \\p/\\l <= 200 (arrow). Budget with worst-case expansions: 12-char nickname, 'The opposing ' prefix, long move/ability/item names (test/text.c:571-580). The Hebrew send-out lines and the Shift-style prompt keep a manual \\n before the Pokemon's name (STYLE.md section 5), so each row must fit on its own: a trainer with class is measured as the widest class and name the tree defines (textwidth.py data: fills), and the NPC two-Pokemon line with species names (audit.py SYMBOL_SUBST)."
   },
   "battle_action_prompt": {
    "group": "Battle",

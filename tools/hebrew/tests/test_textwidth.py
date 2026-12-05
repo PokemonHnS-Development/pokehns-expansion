@@ -90,5 +90,80 @@ class TextWidthTest(unittest.TestCase):
         self.assertEqual([l['width'] for l in d['results'][0]['lines']], [12, 6])
 
 
+def write_name_data(root, frontier_name='בג'):
+    """The files data:trainer_class, data:trainer_name and data:species read, with fixture widths:
+    Hebrew letters 7 px, ש 8 px, space 3 px (FONT_NORMAL)."""
+    from fixtures import write
+    write(root, 'src/battle_main.c', '\n'.join([
+        'const struct TrainerClass gTrainerClasses[TRAINER_CLASS_COUNT] =',
+        '{',
+        '    [TRAINER_CLASS_PKMN_TRAINER_1] = { _("אבג") },',
+        '    [TRAINER_CLASS_WIDE] = { _("שששש ש"), 10, BALL_POKE },',
+        '};', '']))
+    write(root, 'src/data/trainers_hns.party', '\n'.join([
+        '=== TRAINER_A ===', 'Name: אבגד', 'Class: Wide', '', 'Rattata', 'Level: 4', '',
+        '=== TRAINER_RIVAL ===', 'Name: {RIVAL}', 'Class: Pkmn Trainer 1', '', 'Totodile', 'Level: 5', '']))
+    write(root, 'src/data/battle_partners.party', '=== PARTNER_A ===\nName: דה\n\nDragonite\nLevel: 40\n')
+    write(root, 'src/data/battle_frontier/battle_frontier_trainers.h',
+          '    [FRONTIER_TRAINER_A] = {\n        .trainerName = _("%s"),\n    },\n' % frontier_name)
+    write(root, 'src/data/battle_frontier/battle_tent.h', '    { .trainerName = _("א"), },\n')
+    write(root, 'src/data/battle_frontier/trainer_hill.h',
+          '                .name = __("シゲノブ$$$$   "),\n                .name = _("בב"),\n')
+    write(root, 'src/data/pokemon/species_info/gen_1_families.h',
+          '        .speciesName = _("אאא"),\n        .speciesName = _("שששש"),\n')
+
+
+class DataFillTest(unittest.TestCase):
+    """data:KIND fills: the widest trainer class and name, and the widest species, read from the tree."""
+
+    def model(self, symtree):
+        return tw.TextModel(self.fonts, symtree=symtree, hebrew_widths='table', reference_tree=None)
+
+    def setUp(self):
+        self.tmp = TempTree(kind='fonts')
+        self.fonts = self.tmp.__enter__()
+
+    def tearDown(self):
+        self.tmp.__exit__(None, None, None)
+
+    def test_class_and_a_chosen_name(self):
+        write_name_data(self.fonts)
+        self.assertEqual(tw.data_names(self.fonts, 'trainer_class'), ['אבג', 'שששש ש'])
+        m = self.model(self.fonts)
+        # the widest class (4*8+3+8 = 43), a space and 7 widest letters (56): no fixed name is wider
+        self.assertEqual(m.width('{B_TRAINER1_NAME_WITH_CLASS}$'), 43 + 3 + 7 * 8)
+        self.assertEqual(m.width('{B_PARTNER_NAME_WITH_CLASS}$'), 43 + 3 + 7 * 8)
+        self.assertEqual(m.width('{B_ATK_TRAINER_NAME_WITH_CLASS}$'), 102)
+
+    def test_a_fixed_name_wider_than_seven_letters(self):
+        write_name_data(self.fonts, frontier_name='ששששששששש')       # 9 * 8 = 72 px
+        m = self.model(self.fonts)
+        self.assertEqual(m.width('{B_TRAINER1_NAME_WITH_CLASS}$'), 43 + 3 + 72)
+        self.assertNotIn('{RIVAL}', tw.data_names(self.fonts, 'trainer_name'))
+
+    def test_species(self):
+        write_name_data(self.fonts)
+        m = self.model(self.fonts)
+        sub = {'B_OPPONENT_MON1_NAME': 'data:species'}
+        self.assertEqual(m.width('{B_OPPONENT_MON1_NAME}$', subst=sub), 4 * 8)
+        self.assertEqual(m.width('{B_OPPONENT_MON1_NAME}$'), 12 * 8)      # the nickname fill elsewhere
+
+    def test_a_missing_tree_fails_loudly(self):
+        for symtree in (os.path.join(self.fonts, 'no-such-tree'), None):
+            with self.assertRaises(tw.TextError):
+                self.model(symtree).width('{B_TRAINER1_NAME_WITH_CLASS}$')
+        with self.assertRaises(tw.TextError):
+            self.model(self.fonts).width('{B_OPPONENT_MON1_NAME}$', subst={'B_OPPONENT_MON1_NAME': 'data:species'})
+
+    def test_a_tree_without_names_fails_loudly(self):
+        write_name_data(self.fonts)
+        from fixtures import write
+        write(self.fonts, 'src/battle_main.c', 'const struct TrainerClass gTrainerClasses[] = {};\n')
+        with self.assertRaises(tw.TextError):
+            tw.data_names(self.fonts, 'trainer_class')
+        with self.assertRaises(tw.TextError):
+            tw.data_names(self.fonts, 'no_such_kind')
+
+
 if __name__ == '__main__':
     unittest.main()

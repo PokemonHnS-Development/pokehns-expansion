@@ -107,7 +107,18 @@ Only characters in `charmap.txt`. In particular:
 - Line breaks: `\n` = next line, `\l` = scroll one line, `\p` = new page. You may move `\n`/`\l` to
   re-wrap Hebrew, and add or remove `\p` only when a page would otherwise not fit; keep the number of
   pages close to the English. Battle strings without any manual break in English are auto-wrapped:
-  keep them without breaks, except the stat-change lines that name no ability or item (§7). An older battle
+  keep them without breaks, except the stat-change lines that name no ability or item (§7) and the lines
+  that name the Pokémon a trainer or a partner sends into battle or is about to send (the send-out lines
+  and the Shift-style prompt, §7): these break before the Pokémon's name, so the name starts the second
+  row (the owner's request, `DECISIONS.md` Q191). Each of their rows fits 208 px (200 before a prompt)
+  with the widest trainer class and name a battle can print and a 12-letter nickname, or the widest
+  species name where no nickname can reach the line (the NPC two-Pokémon intro; `SYMBOL_SUBST` in
+  `tools/hebrew/audit.py`), and the line keeps English's views, with no page English lacks (the
+  owner: "no extra press"). Where the break would push a row over, the words move instead (the verb
+  to the first row: the link opponent's two Pokémon, the partner intros with צא). The four-player
+  link line stays auto-wrapped: in English's token order its second row would hold two Pokémon and
+  a trainer, and the order that fits needs an exception to the token rule above, which the owner
+  has not given (`DECISIONS.md` Q191). An older battle
   line that keeps a `\n` English lacks, with both rows within 208 px at worst case, costs no press and is left
   as it is; a line edited for any other reason loses that `\n` (`DECISIONS.md` Q179). A `\l`
   in a battle line is one more press of A, and the view after the last one stays only until the
@@ -181,6 +192,14 @@ Only characters in `charmap.txt`. In particular:
   and where the same `{B_BUFF1}` holds an item or a move on another path (Rough Skin and Rocky Helmet share
   `בגלל {B_BUFF1}`, Quick Draw and Quick Claw share `בזכות {B_BUFF1}`). A `{B_BUFF}` can hold an ability too:
   check the `PREPARE_ABILITY_BUFFER` calls (Trace's `את היכולת {B_BUFF2}`).
+- A send-out line has the Pokémon as its subject, so its verb agrees with the Pokémon whatever the
+  trainer (`DECISIONS.md` Q123): `הפוקימון של {X},\n{Y}, יוצא לקרב!`, for two Pokémon
+  `הפוקימונים של {X},\n{Y} ו{Z}, יוצאים לקרב!`, and the Shift-style prompt
+  `הפוקימון הבא של {X},\n{Y}, עומד לצאת לקרב.`. A link opponent's two Pokémon can carry 12-letter
+  nicknames, so that line puts the verb on the first row: `הפוקימונים של {X} יוצאים לקרב:\n{Y} ו{Z}!` (§5, Q191).
+  The partner intros that also send out the player's Pokémon do the same: `הפוקימון של {X} יוצא לקרב:\n{Y}! צא, {Z}!`
+  for the link partner, and `הפוקימון של {X} יוצא:\n{Y}! צא, {Z}!` for the in-game partner, whose `{X}` carries
+  a class.
 - `{B_DEF_PARTNER_NAME}` is a bare name on either side, so the line ties it to the first target with
   `שלצידו`: `נגד {B_DEF_NAME_WITH_PREFIX2} ו{B_DEF_PARTNER_NAME} שלצידו!`. A second foe then does not
   read as the player's Pokémon, and the line still reads right when the targets are the player's (Q146).
@@ -268,8 +287,11 @@ and check it against this list before it ships (`DECISIONS.md` Q159-Q172).
    the line with each (Q160: דיוק is masculine, the other stats feminine; a vitamin's verb follows
    the Pokémon, Q170). Fixed names agree too: חמישה כוכבים, יען משולש, פנדה מנוקדת (Q169).
 6. **No more boxes or presses of A than English.** A battle line without a manual break in English
-   gets none (STYLE §5): with FAST BATTLES on, the last view is wiped 8 frames after its last
-   letter (Q163). Lay a battle line out with the longest names and a 12-letter nickname.
+   gets none (STYLE §5, except its stat-change and send-out lines): with FAST BATTLES on, the last
+   view is wiped 8 frames after its last letter (Q163). A send-out line's break never costs a view:
+   where it would, the words change, not the pages (the owner: "no extra press", Q191); the
+   four-player link line, which needs more views than English as in 1.0, waits for the owner. Lay a
+   battle line out with the longest names and a 12-letter nickname.
 7. **What the player sees most matters most:** battles, the bag, menus, the Pokémon Center, Mart and
    PC, and the early story. One verb for one action everywhere: HP and PP that are restored say עלו
    in the field and in every battle line, whatever restored them ('הנ”ח של X עלו מעט בזכות שאריות!',

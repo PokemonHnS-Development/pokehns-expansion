@@ -1,0 +1,29 @@
+# The rival battle of r42_rival.txt with the rival named with 7 copies of the widest letter, the
+# longest name the naming screen allows: gSaveBlock2Ptr->rivalName (SaveBlock2 + 0xF2C, where ladder
+# save 1 holds SILVER) rewritten before the battle, MMMMMMM and then, on a build with the RTL renderer
+# (RtlNeedsPrefixMaqaf is defined only there), 7 x alef. 'מאמן פוקימון' and 7 letters is the widest
+# trainer that can print the Shift-style prompt (link and Frontier battles skip it), so this shows that
+# prompt's widest first row.
+start saves/ladder1_newgame.sav
+include ../_battle_base.txt
+expect8 @SB2+F2C@ CD
+w32 @SB2+F2C@ C7C7C7C7
+w32 @SB2+F30@ FFC7C7C7
+ifsym RtlNeedsPrefixMaqaf
+w32 @SB2+F2C@ 3A3A3A3A
+w32 @SB2+F30@ FF3A3A3A
+endif
+ev givemon SPECIES_TYPHLOSION, 60, move1=MOVE_FLAMETHROWER; givemon SPECIES_PIKACHU, 30, move1=MOVE_THUNDERBOLT; end
+pinrng
+evstart trainerbattle_no_intro TRAINER_RIVAL_CHIKORITA_2_HNS, 0x@Debug_Text_ArianaDefeat@; end
+waitbattle 1800
+bwalk r42_rv7_intro input:HandleInputChooseAction
+snap r42_rv7_action
+baction FIGHT
+bmove 0
+bwalk r42_rv7_turn1 prompt:Cmd_yesnobox
+snap r42_rv7_switch_prompt
+tap DOWN 4
+tap A 4
+bwalk r42_rv7_next input:HandleInputChooseAction
+snap r42_rv7_next_action

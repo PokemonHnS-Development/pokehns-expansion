@@ -101,8 +101,9 @@ with `start save:NAME`, a save that an earlier tour exported with `keepsave NAME
 repository's `saves/`. A round tour (`tours/<round>/`) that names a save found only in a subfolder
 needs `HNS_SAVES` set to the folder that holds it: `saves/r8` for round 8, a folder under
 `saves/r10/` or `saves/r11/` for those rounds, `saves/r4_bag` for `r20_names`' `n20_bag` and
-`n20_dexsearch` (both start from `menuA_base_copy.sav`), and `saves/r7/saves_aug` for rounds 3-7
-and `verify_ctxdpad` (the builds repository's README).
+`n20_dexsearch` (both start from `menuA_base_copy.sav`), `saves/r7/saves_aug` for rounds 3-7
+and `verify_ctxdpad`, and `saves/r7/saves_aug` or `saves/r10/stores` for `r41_keeps` (its
+`_runs.txt` says which tour takes which; the builds repository's README).
 
 A step that only one build has goes between `ifsym SYMBOL` and `endif`: those lines run only when
 the ELF defines SYMBOL. The Hebrew build asks "give up learning the move?" before a Pokémon gives up

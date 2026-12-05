@@ -1,0 +1,5 @@
+STRINGID_ENEMYABOUTTOSWITCHPKMN
+slide:sText_Trainer1SentOutPkmn
+slide:sText_Trainer1SentOutPkmn2
+slide:sText_Trainer2SentOutPkmn
+slide:sText_TwoTrainersSentPkmn
