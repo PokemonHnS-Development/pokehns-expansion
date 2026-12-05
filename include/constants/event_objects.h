@@ -587,7 +587,9 @@
 #define OBJ_EVENT_GFX_EXPLORER_BRIDGETTE        548
 #define OBJ_EVENT_GFX_SKYDIVER_AIDAN            549
 #define OBJ_EVENT_GFX_ATHLETE_BROCK             550
-#define NUM_OBJ_EVENT_GFX                        551
+// Hoenn & Seek 2.3 P11: OFFICER JENNY (ginzhio, Teraneck from kalarie; tools/hoenn/install_jenny_sprites.py)
+#define OBJ_EVENT_GFX_OFFICER_JENNY             551
+#define NUM_OBJ_EVENT_GFX                        552
 
 
 // These are dynamic object gfx ids.
@@ -787,6 +789,7 @@
 #define OBJ_EVENT_PAL_TAG_EXPLORER_BRIDGETTE      0x119D
 #define OBJ_EVENT_PAL_TAG_SKYDIVER_AIDAN          0x119E
 #define OBJ_EVENT_PAL_TAG_ATHLETE_BROCK           0x119F
+#define OBJ_EVENT_PAL_TAG_OFFICER_JENNY           0x11A0 // Hoenn & Seek 2.3 P11
 
 #if OW_FOLLOWERS_POKEBALLS
 // Vanilla
