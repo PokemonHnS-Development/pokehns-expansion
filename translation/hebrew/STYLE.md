@@ -116,9 +116,8 @@ Only characters in `charmap.txt`. In particular:
   `tools/hebrew/audit.py`), and the line keeps English's views, with no page English lacks (the
   owner: "no extra press"). Where the break would push a row over, the words move instead (the verb
   to the first row: the link opponent's two Pokémon, the partner intros with צא). The four-player
-  link line stays auto-wrapped: in English's token order its second row would hold two Pokémon and
-  a trainer, and the order that fits needs an exception to the token rule above, which the owner
-  has not given (`DECISIONS.md` Q191). An older battle
+  link line, two trainers and a Pokémon each, gives each trainer's send-out its own row in English's
+  token order, `מצד {X} יוצא {A}!\nמצד {Y} יוצא {B}!` (`DECISIONS.md` Q191). An older battle
   line that keeps a `\n` English lacks, with both rows within 208 px at worst case, costs no press and is left
   as it is; a line edited for any other reason loses that `\n` (`DECISIONS.md` Q179). A `\l`
   in a battle line is one more press of A, and the view after the last one stays only until the
@@ -199,7 +198,8 @@ Only characters in `charmap.txt`. In particular:
   nicknames, so that line puts the verb on the first row: `הפוקימונים של {X} יוצאים לקרב:\n{Y} ו{Z}!` (§5, Q191).
   The partner intros that also send out the player's Pokémon do the same: `הפוקימון של {X} יוצא לקרב:\n{Y}! צא, {Z}!`
   for the link partner, and `הפוקימון של {X} יוצא:\n{Y}! צא, {Z}!` for the in-game partner, whose `{X}` carries
-  a class.
+  a class. The four-player link line keeps each Pokémon the subject of its own row:
+  `מצד {X} יוצא {A}!\nמצד {Y} יוצא {B}!`.
 - `{B_DEF_PARTNER_NAME}` is a bare name on either side, so the line ties it to the first target with
   `שלצידו`: `נגד {B_DEF_NAME_WITH_PREFIX2} ו{B_DEF_PARTNER_NAME} שלצידו!`. A second foe then does not
   read as the player's Pokémon, and the line still reads right when the targets are the player's (Q146).
@@ -302,7 +302,7 @@ and check it against this list before it ships (`DECISIONS.md` Q159-Q172).
    gets none (STYLE §5, except its stat-change and send-out lines): with FAST BATTLES on, the last
    view is wiped 8 frames after its last letter (Q163). A send-out line's break never costs a view:
    where it would, the words change, not the pages (the owner: "no extra press", Q191); the
-   four-player link line, which needs more views than English as in 1.0, waits for the owner. Lay a
+   four-player link line gives each trainer's send-out its own row. Lay a
    battle line out with the longest names and a 12-letter nickname.
 7. **What the player sees most matters most:** battles, the bag, menus, the Pokémon Center, Mart and
    PC, and the early story. One verb for one action everywhere: HP and PP that are restored say עלו
