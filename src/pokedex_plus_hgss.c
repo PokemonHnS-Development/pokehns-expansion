@@ -5531,10 +5531,10 @@ static enum Move GetSelectedMove(u32 species, u32 selected)
 
 #if TEXT_RTL
 // The item box beside the move holds the disc icon and the TM/HM name, which English starts 5 px
-// past the icon ('TM40', 19 px). The Hebrew name, 'מ”מ 40', is 30 px and ran over the box's right
-// frame (window x 142). Drop the space after the abbreviation, take a narrower font when the name is
-// wider than the room, and end it 5 px inside the frame, as far as English starts past the icon.
-// The room keeps it 2 px off the icon. The bag keeps the item name with its space.
+// past the icon ('TM40', 19 px). The Hebrew name, 'מ”מ 40', is 30 px and would run over the box's
+// right frame (window x 142). Drop the space after the abbreviation, take a narrower font when the
+// name is wider than the room, and end it 5 px inside the frame, as far as English starts past the
+// icon. The room keeps it 2 px off the icon. The bag keeps the item name with its space.
 #define MOVES_TOP_MACHINE_NAME_END   137
 #define MOVES_TOP_MACHINE_NAME_WIDTH 22
 static void PrintStatsScreenMachineName(u8 *name, u8 top)
@@ -6820,8 +6820,8 @@ static void HandleTargetSpeciesPrintText(u32 targetSpecies, u32 base_x, u32 base
 // English places the method after a target's name 5 px per name byte (the small font's widest
 // letter) plus 8 px and 4 px per depth level past the name's x. Its capitals are mostly 5 px
 // wide, so the method starts 1 px past the 'NAME:' and the colon's own blank makes a gap of 4 px,
-// 8 px a level down. Hebrew letters are narrower or wider than 5 px, so the estimate left a wider
-// gap or covered the colon: place the method from the real width of the 'NAME:' that
+// 8 px a level down. Hebrew letters are narrower or wider than 5 px, so the estimate would leave a
+// wider gap or cover the colon: place the method from the real width of the 'NAME:' that
 // HandleTargetSpeciesPrintText draws at nameX, with English's gap.
 #define EVO_METHOD_NAME_GAP 1
 static u32 GetEvoMethodX(u32 targetSpecies, u32 nameX, u32 depthX)
