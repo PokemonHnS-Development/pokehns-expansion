@@ -1098,3 +1098,13 @@ Every background was checked in a test battle in the emulator (one tile per plac
 - [ ] Surfing in a Hoenn cave (cave water) and real dives on every Underwater route.
 - [ ] TIN TOWER's roof with HO-OH; SKY PILLAR's top with RAYQUAZA.
 - [ ] The classic-backgrounds option still shows the old art everywhere.
+
+## 2.3 P17: the S.S. TIDAL's weekend cruise (Dec 4)
+Tested in the emulator on a Saturday: both voyages watched end to end (LILYCOVE → OLIVINE, OLIVINE → LILYCOVE), the relax trip (board, welcome chime, nap, the exit sailor puts you on OLIVINE's pier), BROCK aboard with his greeting and battle offer and gone from ROUTE 115 that weekend, the welcome card, the weekday answer at LILYCOVE and an empty pier at OLIVINE on a TUESDAY. Still to see in a real playthrough:
+- [ ] The voyage at night and in each weather (ROUTE 41's thunderstorm flashes white during one fade; that's its lightning).
+- [ ] With a follower and while your lead is a surf-mount Pokémon: nothing of you should show in the shots.
+- [ ] Every passenger's line, the lower deck's MEOWTH, and the TM SNATCH man in the top-right cabin (Emerald's, untouched).
+- [ ] BRIDGETTE and AIDAN aboard on their weekends (one friend a weekend, by the week number, among those you've met).
+- [ ] Losing a friend battle aboard: you wake at a POKéMON CENTER and the trip is over (no stuck cruise).
+- [ ] May's call after your first visit to LILYCOVE, and the journal's S.S. TIDAL row (Hoenn page; it counts toward BIRCH's JIRACHI DOLL).
+

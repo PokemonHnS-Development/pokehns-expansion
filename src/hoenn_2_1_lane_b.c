@@ -96,6 +96,7 @@ void HoennUpdateLeaderWeekends(void)
     HoennUpdateFanChains(); // 2.1-21: a chain step can move a leader off their spot
     HoennUpdateRyan();      // 2.1-30: RYAN is in the lobby of today's run
     HoennUpdateFestivals(); // 2.3 P6: today's festivals are out
+    HoennUpdateCruise(); // 2.3 P17: the S.S. TIDAL is in on weekends (src/hoenn_cruise.c)
     HoennUpdateJenny();     // 2.3 P11: OFFICER JENNY is in her current city
 }
 
@@ -148,6 +149,9 @@ u16 Hoenn21LaneBDueCall(void)
     // 2.3 P11: OFFICER JENNY calls from the city she's moved to (she took your number from her report).
     if (HoennJennyCallDue())
         return HOENN_CALL_JENNY;
+    // 2.3 P17: May, the S.S. TIDAL's weekend cruise to JOHTO (her mom saw LILYCOVE's posters).
+    if (FlagGet(FLAG_HOENN_BM_PHONE) && FlagGet(FLAG_VISITED_LILYCOVE_CITY) && !FlagGet(FLAG_HOENN_CALL_CRUISE))
+        return HOENN_CALL_CRUISE;
     return Hoenn22LaneADueCall(); // 2.2's calls come next (src/hoenn_pangea_lane_a.c)
 }
 

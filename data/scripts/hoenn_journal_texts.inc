@@ -1396,6 +1396,21 @@ HoennSeek_Text_JournalFestivalFishFoundText::
 HoennSeek_Text_JournalFestivalFishWhen::
 	.string "By the harbor, 6 to 10 AM.$"
 
+HoennSeek_Text_JournalSsTidalCruiseHint::
+	.string "A ship to JOHTO?$"
+
+HoennSeek_Text_JournalSsTidalCruiseTitle::
+	.string "S.S. TIDAL cruise$"
+
+HoennSeek_Text_JournalSsTidalCruiseRumor::
+	.string "On SATURDAYS and SUNDAYS the S.S.\nTIDAL sails between LILYCOVE's\lharbor and OLIVINE in JOHTO. Watch\lit cross the sea, or nap in\la cabin.$"
+
+HoennSeek_Text_JournalSsTidalCruiseFoundText::
+	.string "The weekend cruise from LILYCOVE\nto OLIVINE and back. Passengers\laboard, and sometimes a friend.$"
+
+HoennSeek_Text_JournalSsTidalCruiseWhen::
+	.string "From LILYCOVE's harbor or\nOLIVINE's pier.$"
+
 HoennSeek_Text_JournalFriendBridgetteHint::
 	.string "Still waiting?$"
 
