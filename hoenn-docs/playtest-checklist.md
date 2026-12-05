@@ -1043,3 +1043,11 @@ Tested in the emulator on a Saturday: both voyages watched end to end (LILYCOVE 
 - [ ] May's call after your first visit to LILYCOVE, and the journal's S.S. TIDAL row (Hoenn page; it counts toward BIRCH's JIRACHI DOLL).
 - [ ] CRUISE TICKET: beat JUAN in a real battle and get it after his BADGE and Rare Candies (only the beaten-before path was run in the emulator); OLIVINE's steward refuses you without it.
 
+
+## 2.3 P11c: HOENN's OFFICER JENNY (Dec 5)
+- [ ] **Play the five Hoenn cases in story order** (emulator-tested with BADGES poked, `tools/hoenn/emu/playtest23/jenny_hoenn_run.py`): OLDALE (7,11) from your first visit (the ZIGZAGOON on ROUTE 101), DEWFORD (5,12) at 2 Hoenn BADGES (BRAWLY's MAKUHITA on ROUTE 106's beach), MAUVILLE (25,15) at 3 (the KECLEON on ROUTE 118), FORTREE (8,8) at 5 (ROUTE 120's ABSOL), PACIFIDLOG (10,17) at 7 (the atoll WAILORD). Does she read as a different, younger JENNY, and are the cases low-stakes enough?
+- [ ] Only her DEWFORD call was tested: check the MAUVILLE, FORTREE and PACIFIDLOG calls ring outdoors after each report.
+- [ ] Running from the KECLEON leaves it there with the "fades into the grass" line (only the knockout was tested).
+- [ ] The real ABSOL ridge scene and the real WAILORD wake-up close cases 4 and 5 (tested with the flags poked); doing them before she asks gives her "already" line (case 4 tested).
+- [ ] BRAWLY, WATTSON and WINONA say their JENNY line once, before their own talk; if a leader isn't beaten yet the line comes before their battle. Only BIRCH and the PACIFIDLOG girl were tested.
+- [ ] Finishing Hoenn gives that region's finale (the GROWLITHE DOLL if it's your first region; tested), and BIRCH's JIRACHI DOLL now also needs these five journal rows.
