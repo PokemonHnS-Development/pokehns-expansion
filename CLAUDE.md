@@ -12,7 +12,7 @@ Update them in the same PR as the code. 1.0 background (design decisions, audit,
 
 ## Starting a new session (after 1.0)
 Hoenn & Seek 1.0 is parts 1–20a (merged into `hoenn`). New work starts here:
-0. **2.1 shipped on Nov 29** (`hoenn-2.1` merged into `hoenn`, tag `v2.1`). **2.2 (Pangea, Nov 29 on) is built on the `hoenn-2.2` branch**, cut from `hoenn` after 2.1 shipped (`v2.2-NN-<slug>` branches, PRs into `hoenn-2.2`); its plan is `hoenn-docs/2.2-plan.md`, its lanes, split and ID ranges `hoenn-docs/lanes/2.2-lanes.md`. 2.1 fixes go into `hoenn`, which is then merged into `hoenn-2.2`.
+0. **2.1 shipped on Nov 29** (`hoenn-2.1` merged into `hoenn`; no `v2.1` tag was ever pushed). **v2.2 was published Dec 5 as a GitHub pre-release** (tag `v2.2`, `hoenn-2.2` merged into `hoenn`, playtest switches off). **2.2 (Pangea, Nov 29 on) is built on the `hoenn-2.2` branch**, cut from `hoenn` after 2.1 shipped (`v2.2-NN-<slug>` branches, PRs into `hoenn-2.2`); its plan is `hoenn-docs/2.2-plan.md`, its lanes, split and ID ranges `hoenn-docs/lanes/2.2-lanes.md`. 2.1 fixes go into `hoenn`, which is then merged into `hoenn-2.2`.
 0. **2.1 (Nov 28 on) is built on the `hoenn-2.1` branch** (`v2.1-NN-<slug>` branches, PRs into `hoenn-2.1`); its lanes, split and ID ranges are in `hoenn-docs/lanes/2.1-lanes.md`. 2.0 fixes still go into `hoenn`.
 0. **Since Nov 27 there are two builder lanes and a reviewer** (three Claude accounts). Read `hoenn-docs/lanes/README.md` first and find your lane's file; it overrides the one-part-at-a-time flow below where they differ (the reviewer merges, builders never do).
 1. **Repo:** clone `itsbliusclues-collab/hoenn-and-seek`, `git checkout hoenn`, branch `v2-NN-<slug>` for 2.0 parts (`v1.1-<slug>` for 1.0 fixes). PRs go into `hoenn`; never commit to `master`. 1.0 is tag `1.0` (commit `c0c62f19`, PR #26's merge).
@@ -239,6 +239,7 @@ Phase G sizes (38 on, one part at a time; measured on `hoenn` with every lane pa
 | HOENN's OFFICER JENNY into 2.2 (`hoenn` at #258, 2.3 P11c: the youngest sister's five low-stakes cases; +8,864 B release, +8,864 B debug) | 25,674,548 / 7,695 KB | 25,807,892 / 7,564 KB | 255,744 B (97.56%, release) |
 | JENNY intros into 2.2 (`hoenn` at #260: a later sister says you probably met one of her sisters; −144 B release, −144 B debug) | 25,674,404 / 7,695 KB | 25,807,748 / 7,565 KB | 255,744 B (97.56%, release) |
 | P11b into 2.2 (`hoenn` at #251: OFFICER JENNY's 5 KANTO cases, 8 trainers appended after 2.1's friends, no 2.2 ID moved: +14,768 B release, +14,528 B debug) | 25,689,172 / 7,680 KB | 25,822,276 / 7,550 KB | 255,744 B (97.56%, release) |
+| v2.2 release prep (Dec 5, full playthrough: the clock's YES/NO starts on NO, the cruise's no-ticket line names both ports, `HOENN_PLAYTEST_UNLOCK_SETTINGS` FALSE; on `hoenn-2.2` at #262: +336 B release, +192 B debug) | 25,689,508 / 7,680 KB | 25,822,468 / 7,550 KB | 255,740 B (97.56%, release) |
 
 2.2 lane B sizes:
 

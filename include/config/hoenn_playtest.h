@@ -8,6 +8,6 @@
 // Every challenge setting can be changed mid-game from the PC's challenge
 // viewer, both ways. Heart & Soul only lets most of them be loosened (and the
 // Nuzlocke RARE CANDY not at all) once the game has started.
-#define HOENN_PLAYTEST_UNLOCK_SETTINGS TRUE
+#define HOENN_PLAYTEST_UNLOCK_SETTINGS FALSE
 
 #endif // GUARD_CONFIG_HOENN_PLAYTEST_H
