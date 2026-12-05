@@ -238,6 +238,7 @@ Phase G sizes (38 on, one part at a time; measured on `hoenn` with every lane pa
 | CRUISE TICKET into 2.2 (`hoenn` at #256: JUAN's ticket for the cruise; +1,328 B release, +1,104 B debug) | 25,665,684 / 7,704 KB | 25,799,028 / 7,573 KB | 255,748 B (97.56%, release) |
 | HOENN's OFFICER JENNY into 2.2 (`hoenn` at #258, 2.3 P11c: the youngest sister's five low-stakes cases; +8,864 B release, +8,864 B debug) | 25,674,548 / 7,695 KB | 25,807,892 / 7,564 KB | 255,744 B (97.56%, release) |
 | JENNY intros into 2.2 (`hoenn` at #260: a later sister says you probably met one of her sisters; −144 B release, −144 B debug) | 25,674,404 / 7,695 KB | 25,807,748 / 7,565 KB | 255,744 B (97.56%, release) |
+| P11b into 2.2 (`hoenn` at #251: OFFICER JENNY's 5 KANTO cases, 8 trainers appended after 2.1's friends, no 2.2 ID moved: +14,768 B release, +14,528 B debug) | 25,689,172 / 7,680 KB | 25,822,276 / 7,550 KB | 255,744 B (97.56%, release) |
 
 2.2 lane B sizes:
 
