@@ -5,3 +5,4 @@ slide:sText_Trainer1SentOutTwoPkmn
 slide:sText_InGamePartnerSentOutPkmn1
 slide:sText_InGamePartnerSentOutPkmn2
 slide:sText_InGamePartnerSentOutZGoN
+slide:sText_InGamePartnerSentOutNGoZ

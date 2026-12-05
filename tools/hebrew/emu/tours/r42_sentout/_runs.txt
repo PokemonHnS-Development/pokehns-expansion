@@ -9,14 +9,16 @@
 #   r42_rival7    the rival named with 7 widest letters: the prompt's widest first row
 #   r42_jozoe     an NPC double battle's two-Pokemon intro
 #   r42_leapia    an NPC double battle: the intro, then replacements on both sides after a faint
-#   r42_multi     the multi battle with Lance: the two-trainer intro, then replacements for both
+#   r42_multi     the multi battle with Lance: the two-trainer intro, Lance's intro that also sends
+#                 out the player's Pokemon (sText_InGamePartnerSentOutZGoN), then replacements for both
 #                 opponents and for the partner
 #       $E/hns.py tour ROM OUT --tours $K --only '^r42_' [--clip]
 #
 # Lists for the battle-string forcer, which takes no tour (HNS_SAVES=$S). Each prints the lines with the
 # real expander, printer and window; the variants set the trainer (Mikey, Samson Oak, Ross, the rival,
-# the Union Room Hex Maniac with a 7-letter name, a second opponent, the widest Frontier partner) and the
-# nicknames. Run each with and without --nick 'אבדהחטמסעפשת,MMMMMMMMMMMM':
+# the Union Room Hex Maniac with a 7-letter name, a second opponent, the widest Frontier partner Roberto,
+# Silver as the partner) and the nicknames. Run each with and without
+# --nick 'אבדהחטמסעפשת,MMMMMMMMMMMM':
 #   _bs_sendout_trainer.*   $E/scripts/r16_battle_sweep/bsweep.py ROM OUT --save $S/ladder1_newgame.sav
 #                           --setup $E/tours/r16_battle_sweep/_bs_trainer.txt
 #                           --names $K/_bs_sendout_trainer.txt --variants $K/_bs_sendout_trainer.json [--clip]
@@ -24,7 +26,12 @@
 #                           Hebrew build, en on English) --names/--variants $K/_bs_sendout_link.*
 #   _bs_sendout_multi.*     the same with --setup $E/tours/r16_battle_sweep/_bs_multi.txt
 #                           --names/--variants $K/_bs_sendout_multi.*
+#   _bs_sendout_multi_rival7.*  the same with --setup $K/_bs_multi_rival7.txt (the rival named with 7
+#                           widest letters) and the partner set to PARTNER_SILVER_MEGANIUM_HNS, whose name is
+#                           {B_RIVAL_NAME}; the printer skips that placeholder byte, so every build prints
+#                           the class with no name (the debug menu's Silver Multi is its only use)
 #
 # The release tours that show these lines (HNS_SAVES=$S): battle_trainer (Mikey's intro, the Shift-style
-# prompt, the next send-out), bv_double, bv_multi, bv_gym, battle_whiteout:
+# prompt, the next send-out), bv_double, bv_multi (Lance's intro with the player's Pokemon), bv_gym,
+# battle_whiteout:
 #       $E/hns.py tour ROM OUT

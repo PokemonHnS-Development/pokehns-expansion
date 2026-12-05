@@ -1,6 +1,7 @@
 # The multi battle with a partner of tours/bv_multi.txt (Lance and the player against Executive Ariana
 # and a Grunt, Debug_EventScript_Lance_Multi), with replacements on every side: after the intro
-# (sText_TwoTrainersSentPkmn, one page per trainer) both foes and Lance's Pokemon are set to 1 HP
+# (sText_TwoTrainersSentPkmn, one page per trainer, then Lance's sText_InGamePartnerSentOutZGoN, which
+# also sends out the player's Pokemon) both foes and Lance's Pokemon are set to 1 HP
 # (gBattleMons[1..3].hp: struct BattlePokemon is 0x88 bytes, hp at 0x2A) and Typhlosion's Surf, which
 # hits the ally too, faints all three. Ariana's next Pokemon prints sText_Trainer1SentOutPkmn, Lance's
 # sText_InGamePartnerSentOutPkmn2 and the Grunt's sText_Trainer2SentOutPkmn.

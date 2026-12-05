@@ -2,5 +2,7 @@
  "slide:sText_Trainer2SentOutPkmn": [["", {"b1": ["nick", 3, 0]}]],
  "slide:sText_Trainer1SentOutTwoPkmn": [["", {}], ["widesp", {"bnicks": [[1, "אקזגקיוטר-א|EXEGGUTOR-A"], [3, "מיאוסקראדה|MEOWSCARADA"]]}], ["synthW12", {"bnicks": [[1, "אאאאאאאאאאאא|MMMMMMMMMMMM"], [3, "אאאאאאאאאאאא|MMMMMMMMMMMM"]]}]],
  "slide:sText_InGamePartnerSentOutPkmn1": [["", {}], ["roberto", {"partner": "FRONTIER_TRAINER_ROBERTO"}]],
- "slide:sText_InGamePartnerSentOutPkmn2": [["", {}], ["roberto", {"partner": "FRONTIER_TRAINER_ROBERTO"}]]
+ "slide:sText_InGamePartnerSentOutPkmn2": [["", {}], ["roberto", {"partner": "FRONTIER_TRAINER_ROBERTO"}]],
+ "slide:sText_InGamePartnerSentOutZGoN": [["", {}], ["roberto", {"partner": "FRONTIER_TRAINER_ROBERTO"}], ["roberto_w12", {"partner": "FRONTIER_TRAINER_ROBERTO", "bnicks": [[0, "אאאאאאאאאאאא|MMMMMMMMMMMM"], [2, "אאאאאאאאאאאא|MMMMMMMMMMMM"]]}]],
+ "slide:sText_InGamePartnerSentOutNGoZ": [["", {}], ["roberto", {"partner": "FRONTIER_TRAINER_ROBERTO"}], ["roberto_w12", {"partner": "FRONTIER_TRAINER_ROBERTO", "bnicks": [[0, "אאאאאאאאאאאא|MMMMMMMMMMMM"], [2, "אאאאאאאאאאאא|MMMMMMMMMMMM"]]}]]
 }
