@@ -1,0 +1,10 @@
+# START on the search results -> LIST BOTTOM (menu row 2)
+tap START 4
+waittaskx pokedex_plus_hgss:Task_HandleSearchResultsStartMenuInput 120
+16 -
+tap DOWN 4
+tap DOWN 4
+16 -
+tap A 4
+waittaskx pokedex_plus_hgss:Task_HandleSearchResultsInput 120
+30 -

@@ -1,0 +1,12 @@
+# Search results, a long list: TYPE NORMAL on the Johto save with every entry caught; the results'
+# ends, wraps, scrolls and page jumps (DECISIONS.md Q192).
+start saves/menuA_base.sav
+include _open.txt
+include _search_type.txt
+tap DOWN 4                                # NORMAL (the 2nd row, after NONE)
+16 -
+include _search_go.txt
+snap sl_menu_ok
+include _search_show.txt
+snap sl_open
+include _sr_edges.txt

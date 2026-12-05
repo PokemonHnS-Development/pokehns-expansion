@@ -1,0 +1,6 @@
+# A on OK, A on 'search complete': the results list
+tap A 4
+waittaskx pokedex_plus_hgss:Task_SearchCompleteWaitForInput 600
+tap A 4
+waittaskx pokedex_plus_hgss:Task_HandleSearchResultsInput 600
+30 -

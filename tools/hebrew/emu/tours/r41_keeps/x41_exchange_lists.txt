@@ -1,0 +1,117 @@
+# The four Exchange Service Corner scroll lists, which only the Emerald map selects, forced on an H&S
+# map with the BP window beside them; every row selected once (DECISIONS.md Q187).
+# Save: ladder6_postgame.sav.
+start saves/ladder6_postgame.sav
+include ../../scripts/continue.txt
+warptoloose MAP_BATTLE_FRONTIER_LOUNGE7_HNS 4 9
+waitnotask map_name_popup:Task_MapNamePopUpWindow 600
+evstart lockall; special ShowBattlePointsWindow; setvar VAR_0x8004, SCROLL_MULTI_BF_EXCHANGE_CORNER_DECOR_VENDOR_1; setvar VAR_0x8006, 0; special ShowScrollableMultichoice; waitstate; special CloseBattlePointsWindow; releaseall; end
+talk dec1_m 40 - field_specials:ScrollableMultichoice_ProcessInput
+snap dec1_r01
+tap DOWN 4
+waitquiet
+snap dec1_r02
+tap DOWN 4
+waitquiet
+snap dec1_r03
+tap DOWN 4
+waitquiet
+snap dec1_r04
+tap DOWN 4
+waitquiet
+snap dec1_r05
+tap DOWN 4
+waitquiet
+snap dec1_r06
+tap DOWN 4
+waitquiet
+snap dec1_r07
+tap DOWN 4
+waitquiet
+snap dec1_r08
+tap DOWN 4
+waitquiet
+snap dec1_r09
+tap DOWN 4
+waitquiet
+snap dec1_r10
+tap DOWN 4
+waitquiet
+snap dec1_r11
+tap B 0
+waitctl 900
+evstart lockall; special ShowBattlePointsWindow; setvar VAR_0x8004, SCROLL_MULTI_BF_EXCHANGE_CORNER_DECOR_VENDOR_2; setvar VAR_0x8006, 0; special ShowScrollableMultichoice; waitstate; special CloseBattlePointsWindow; releaseall; end
+talk dec2_m 40 - field_specials:ScrollableMultichoice_ProcessInput
+snap dec2_r01
+tap DOWN 4
+waitquiet
+snap dec2_r02
+tap DOWN 4
+waitquiet
+snap dec2_r03
+tap DOWN 4
+waitquiet
+snap dec2_r04
+tap DOWN 4
+waitquiet
+snap dec2_r05
+tap DOWN 4
+waitquiet
+snap dec2_r06
+tap B 0
+waitctl 900
+evstart lockall; special ShowBattlePointsWindow; setvar VAR_0x8004, SCROLL_MULTI_BF_EXCHANGE_CORNER_VITAMIN_VENDOR; setvar VAR_0x8006, 0; special ShowScrollableMultichoice; waitstate; special CloseBattlePointsWindow; releaseall; end
+talk vit_m 40 - field_specials:ScrollableMultichoice_ProcessInput
+snap vit_r01
+tap DOWN 4
+waitquiet
+snap vit_r02
+tap DOWN 4
+waitquiet
+snap vit_r03
+tap DOWN 4
+waitquiet
+snap vit_r04
+tap DOWN 4
+waitquiet
+snap vit_r05
+tap DOWN 4
+waitquiet
+snap vit_r06
+tap DOWN 4
+waitquiet
+snap vit_r07
+tap B 0
+waitctl 900
+evstart lockall; special ShowBattlePointsWindow; setvar VAR_0x8004, SCROLL_MULTI_BF_EXCHANGE_CORNER_HOLD_ITEM_VENDOR; setvar VAR_0x8006, 0; special ShowScrollableMultichoice; waitstate; special CloseBattlePointsWindow; releaseall; end
+talk hold_m 40 - field_specials:ScrollableMultichoice_ProcessInput
+snap hold_r01
+tap DOWN 4
+waitquiet
+snap hold_r02
+tap DOWN 4
+waitquiet
+snap hold_r03
+tap DOWN 4
+waitquiet
+snap hold_r04
+tap DOWN 4
+waitquiet
+snap hold_r05
+tap DOWN 4
+waitquiet
+snap hold_r06
+tap DOWN 4
+waitquiet
+snap hold_r07
+tap DOWN 4
+waitquiet
+snap hold_r08
+tap DOWN 4
+waitquiet
+snap hold_r09
+tap DOWN 4
+waitquiet
+snap hold_r10
+tap B 0
+waitctl 900

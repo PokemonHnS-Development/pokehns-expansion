@@ -1,0 +1,8 @@
+# Type picked: A, then DOWN twice to OK (TYPE -> ORDER -> OK; with the national dex a MODE row comes
+# before OK and needs one DOWN more). _search_show.txt then runs the search.
+tap A 4
+waittaskx pokedex_plus_hgss:Task_HandleSearchMenuInput 120
+tap DOWN 4
+16 -
+tap DOWN 4
+16 -

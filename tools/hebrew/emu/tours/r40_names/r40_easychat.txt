@@ -1,0 +1,18 @@
+# Round 40 (run with scripts/r18_easy_chat/ec18.py tour): the MOVE 1 group (PSYBEAM, PSYWAVE) and every
+# alphabet list paged to its end (PSYWAVE now under gimel, PSYBEAM still under qof).
+start saves/ladder6_postgame.sav
+include ../../scripts/continue.txt
+ev setflag FLAG_SYS_GAME_CLEAR; setvar VAR_HAS_ENTERED_BATTLE_FRONTIER, 1; end
+evstart setvar VAR_0x8004, EASY_CHAT_TYPE_BATTLE_START; call Common_ShowEasyChatScreen; end
+waitcb2x CB2_EasyChatScreen 900
+ecwait
+ec A
+ecstate
+snap r40_ec_groups
+ecgroup EC_GROUP_MOVE_1
+ec A
+eclist r40_ec_move1 80
+ec B
+ec SELECT
+ecstate
+ecabclists r40_ec_abc 80

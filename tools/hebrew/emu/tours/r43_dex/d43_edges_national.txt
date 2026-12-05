@@ -1,0 +1,6 @@
+# The Pokedex list at both ends, national dex on the post-game save (476 entries, many unseen
+# rows): the same steps as d43_edges_johto (DECISIONS.md Q192).
+start saves/ladder6_postgame.sav
+include _open.txt
+snap n_open
+include _edges.txt

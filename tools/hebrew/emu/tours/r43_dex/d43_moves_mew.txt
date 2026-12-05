@@ -1,0 +1,515 @@
+# Pokedex entry > STATS, every move of #151 MEW, who learns every TM and HM: the item box
+# beside the move, the TM/HM label (STYLE.md §10). One snap per move, to
+# the last move (163). Save r2dex_mixed (national).
+start saves/r2dex_mixed.sav
+include ../../scripts/continue.txt
+w8 @SB2+19@ 1                             # pokedex.mode = national
+w8 @SB2+18@ 0                             # pokedex.order = numerical
+press START 2
+waitptr gMenuCallback HandleStartMenuInput
+w16 @sLastSelectedPokemon@ B8
+startmenu POKEDEX
+waitcb2x CB2_Pokedex 600
+waittaskx pokedex_plus_hgss:Task_HandlePokedexInput 600
+30 -
+tap A 4
+waittaskx pokedex_plus_hgss:Task_HandleInfoScreenInput 600
+waitquiet
+tap RIGHT 4
+waittaskdata Task_HandlePokedexAreaScreenInput 0 1 600
+tap RIGHT 4
+waittaskx pokedex_plus_hgss:Task_HandleStatsScreenInput 600
+waitquiet
+snap mv_mew_001
+tap DOWN 4
+waitquiet
+snap mv_mew_002
+tap DOWN 4
+waitquiet
+snap mv_mew_003
+tap DOWN 4
+waitquiet
+snap mv_mew_004
+tap DOWN 4
+waitquiet
+snap mv_mew_005
+tap DOWN 4
+waitquiet
+snap mv_mew_006
+tap DOWN 4
+waitquiet
+snap mv_mew_007
+tap DOWN 4
+waitquiet
+snap mv_mew_008
+tap DOWN 4
+waitquiet
+snap mv_mew_009
+tap DOWN 4
+waitquiet
+snap mv_mew_010
+tap DOWN 4
+waitquiet
+snap mv_mew_011
+tap DOWN 4
+waitquiet
+snap mv_mew_012
+tap DOWN 4
+waitquiet
+snap mv_mew_013
+tap DOWN 4
+waitquiet
+snap mv_mew_014
+tap DOWN 4
+waitquiet
+snap mv_mew_015
+tap DOWN 4
+waitquiet
+snap mv_mew_016
+tap DOWN 4
+waitquiet
+snap mv_mew_017
+tap DOWN 4
+waitquiet
+snap mv_mew_018
+tap DOWN 4
+waitquiet
+snap mv_mew_019
+tap DOWN 4
+waitquiet
+snap mv_mew_020
+tap DOWN 4
+waitquiet
+snap mv_mew_021
+tap DOWN 4
+waitquiet
+snap mv_mew_022
+tap DOWN 4
+waitquiet
+snap mv_mew_023
+tap DOWN 4
+waitquiet
+snap mv_mew_024
+tap DOWN 4
+waitquiet
+snap mv_mew_025
+tap DOWN 4
+waitquiet
+snap mv_mew_026
+tap DOWN 4
+waitquiet
+snap mv_mew_027
+tap DOWN 4
+waitquiet
+snap mv_mew_028
+tap DOWN 4
+waitquiet
+snap mv_mew_029
+tap DOWN 4
+waitquiet
+snap mv_mew_030
+tap DOWN 4
+waitquiet
+snap mv_mew_031
+tap DOWN 4
+waitquiet
+snap mv_mew_032
+tap DOWN 4
+waitquiet
+snap mv_mew_033
+tap DOWN 4
+waitquiet
+snap mv_mew_034
+tap DOWN 4
+waitquiet
+snap mv_mew_035
+tap DOWN 4
+waitquiet
+snap mv_mew_036
+tap DOWN 4
+waitquiet
+snap mv_mew_037
+tap DOWN 4
+waitquiet
+snap mv_mew_038
+tap DOWN 4
+waitquiet
+snap mv_mew_039
+tap DOWN 4
+waitquiet
+snap mv_mew_040
+tap DOWN 4
+waitquiet
+snap mv_mew_041
+tap DOWN 4
+waitquiet
+snap mv_mew_042
+tap DOWN 4
+waitquiet
+snap mv_mew_043
+tap DOWN 4
+waitquiet
+snap mv_mew_044
+tap DOWN 4
+waitquiet
+snap mv_mew_045
+tap DOWN 4
+waitquiet
+snap mv_mew_046
+tap DOWN 4
+waitquiet
+snap mv_mew_047
+tap DOWN 4
+waitquiet
+snap mv_mew_048
+tap DOWN 4
+waitquiet
+snap mv_mew_049
+tap DOWN 4
+waitquiet
+snap mv_mew_050
+tap DOWN 4
+waitquiet
+snap mv_mew_051
+tap DOWN 4
+waitquiet
+snap mv_mew_052
+tap DOWN 4
+waitquiet
+snap mv_mew_053
+tap DOWN 4
+waitquiet
+snap mv_mew_054
+tap DOWN 4
+waitquiet
+snap mv_mew_055
+tap DOWN 4
+waitquiet
+snap mv_mew_056
+tap DOWN 4
+waitquiet
+snap mv_mew_057
+tap DOWN 4
+waitquiet
+snap mv_mew_058
+tap DOWN 4
+waitquiet
+snap mv_mew_059
+tap DOWN 4
+waitquiet
+snap mv_mew_060
+tap DOWN 4
+waitquiet
+snap mv_mew_061
+tap DOWN 4
+waitquiet
+snap mv_mew_062
+tap DOWN 4
+waitquiet
+snap mv_mew_063
+tap DOWN 4
+waitquiet
+snap mv_mew_064
+tap DOWN 4
+waitquiet
+snap mv_mew_065
+tap DOWN 4
+waitquiet
+snap mv_mew_066
+tap DOWN 4
+waitquiet
+snap mv_mew_067
+tap DOWN 4
+waitquiet
+snap mv_mew_068
+tap DOWN 4
+waitquiet
+snap mv_mew_069
+tap DOWN 4
+waitquiet
+snap mv_mew_070
+tap DOWN 4
+waitquiet
+snap mv_mew_071
+tap DOWN 4
+waitquiet
+snap mv_mew_072
+tap DOWN 4
+waitquiet
+snap mv_mew_073
+tap DOWN 4
+waitquiet
+snap mv_mew_074
+tap DOWN 4
+waitquiet
+snap mv_mew_075
+tap DOWN 4
+waitquiet
+snap mv_mew_076
+tap DOWN 4
+waitquiet
+snap mv_mew_077
+tap DOWN 4
+waitquiet
+snap mv_mew_078
+tap DOWN 4
+waitquiet
+snap mv_mew_079
+tap DOWN 4
+waitquiet
+snap mv_mew_080
+tap DOWN 4
+waitquiet
+snap mv_mew_081
+tap DOWN 4
+waitquiet
+snap mv_mew_082
+tap DOWN 4
+waitquiet
+snap mv_mew_083
+tap DOWN 4
+waitquiet
+snap mv_mew_084
+tap DOWN 4
+waitquiet
+snap mv_mew_085
+tap DOWN 4
+waitquiet
+snap mv_mew_086
+tap DOWN 4
+waitquiet
+snap mv_mew_087
+tap DOWN 4
+waitquiet
+snap mv_mew_088
+tap DOWN 4
+waitquiet
+snap mv_mew_089
+tap DOWN 4
+waitquiet
+snap mv_mew_090
+tap DOWN 4
+waitquiet
+snap mv_mew_091
+tap DOWN 4
+waitquiet
+snap mv_mew_092
+tap DOWN 4
+waitquiet
+snap mv_mew_093
+tap DOWN 4
+waitquiet
+snap mv_mew_094
+tap DOWN 4
+waitquiet
+snap mv_mew_095
+tap DOWN 4
+waitquiet
+snap mv_mew_096
+tap DOWN 4
+waitquiet
+snap mv_mew_097
+tap DOWN 4
+waitquiet
+snap mv_mew_098
+tap DOWN 4
+waitquiet
+snap mv_mew_099
+tap DOWN 4
+waitquiet
+snap mv_mew_100
+tap DOWN 4
+waitquiet
+snap mv_mew_101
+tap DOWN 4
+waitquiet
+snap mv_mew_102
+tap DOWN 4
+waitquiet
+snap mv_mew_103
+tap DOWN 4
+waitquiet
+snap mv_mew_104
+tap DOWN 4
+waitquiet
+snap mv_mew_105
+tap DOWN 4
+waitquiet
+snap mv_mew_106
+tap DOWN 4
+waitquiet
+snap mv_mew_107
+tap DOWN 4
+waitquiet
+snap mv_mew_108
+tap DOWN 4
+waitquiet
+snap mv_mew_109
+tap DOWN 4
+waitquiet
+snap mv_mew_110
+tap DOWN 4
+waitquiet
+snap mv_mew_111
+tap DOWN 4
+waitquiet
+snap mv_mew_112
+tap DOWN 4
+waitquiet
+snap mv_mew_113
+tap DOWN 4
+waitquiet
+snap mv_mew_114
+tap DOWN 4
+waitquiet
+snap mv_mew_115
+tap DOWN 4
+waitquiet
+snap mv_mew_116
+tap DOWN 4
+waitquiet
+snap mv_mew_117
+tap DOWN 4
+waitquiet
+snap mv_mew_118
+tap DOWN 4
+waitquiet
+snap mv_mew_119
+tap DOWN 4
+waitquiet
+snap mv_mew_120
+tap DOWN 4
+waitquiet
+snap mv_mew_121
+tap DOWN 4
+waitquiet
+snap mv_mew_122
+tap DOWN 4
+waitquiet
+snap mv_mew_123
+tap DOWN 4
+waitquiet
+snap mv_mew_124
+tap DOWN 4
+waitquiet
+snap mv_mew_125
+tap DOWN 4
+waitquiet
+snap mv_mew_126
+tap DOWN 4
+waitquiet
+snap mv_mew_127
+tap DOWN 4
+waitquiet
+snap mv_mew_128
+tap DOWN 4
+waitquiet
+snap mv_mew_129
+tap DOWN 4
+waitquiet
+snap mv_mew_130
+tap DOWN 4
+waitquiet
+snap mv_mew_131
+tap DOWN 4
+waitquiet
+snap mv_mew_132
+tap DOWN 4
+waitquiet
+snap mv_mew_133
+tap DOWN 4
+waitquiet
+snap mv_mew_134
+tap DOWN 4
+waitquiet
+snap mv_mew_135
+tap DOWN 4
+waitquiet
+snap mv_mew_136
+tap DOWN 4
+waitquiet
+snap mv_mew_137
+tap DOWN 4
+waitquiet
+snap mv_mew_138
+tap DOWN 4
+waitquiet
+snap mv_mew_139
+tap DOWN 4
+waitquiet
+snap mv_mew_140
+tap DOWN 4
+waitquiet
+snap mv_mew_141
+tap DOWN 4
+waitquiet
+snap mv_mew_142
+tap DOWN 4
+waitquiet
+snap mv_mew_143
+tap DOWN 4
+waitquiet
+snap mv_mew_144
+tap DOWN 4
+waitquiet
+snap mv_mew_145
+tap DOWN 4
+waitquiet
+snap mv_mew_146
+tap DOWN 4
+waitquiet
+snap mv_mew_147
+tap DOWN 4
+waitquiet
+snap mv_mew_148
+tap DOWN 4
+waitquiet
+snap mv_mew_149
+tap DOWN 4
+waitquiet
+snap mv_mew_150
+tap DOWN 4
+waitquiet
+snap mv_mew_151
+tap DOWN 4
+waitquiet
+snap mv_mew_152
+tap DOWN 4
+waitquiet
+snap mv_mew_153
+tap DOWN 4
+waitquiet
+snap mv_mew_154
+tap DOWN 4
+waitquiet
+snap mv_mew_155
+tap DOWN 4
+waitquiet
+snap mv_mew_156
+tap DOWN 4
+waitquiet
+snap mv_mew_157
+tap DOWN 4
+waitquiet
+snap mv_mew_158
+tap DOWN 4
+waitquiet
+snap mv_mew_159
+tap DOWN 4
+waitquiet
+snap mv_mew_160
+tap DOWN 4
+waitquiet
+snap mv_mew_161
+tap DOWN 4
+waitquiet
+snap mv_mew_162
+tap DOWN 4
+waitquiet
+snap mv_mew_163
+tap B 4
+waittaskx pokedex_plus_hgss:Task_HandlePokedexInput 600
+16 -
+tap B 4
+waitcb2x CB2_Overworld 600
+waitptr gMenuCallback HandleStartMenuInput 600

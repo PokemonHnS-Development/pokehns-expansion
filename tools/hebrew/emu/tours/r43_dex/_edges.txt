@@ -1,0 +1,72 @@
+# The main list's two ends and the moves across them, from LIST TOP. A snap right after a short tap
+# catches a scroll midway, when a row past the frame's top or bottom edge is in view.
+include _top.txt
+snap e_top
+tap UP 4                                  # UP on the first entry: the selection wraps to the last
+waittaskx pokedex_plus_hgss:Task_HandlePokedexInput 120
+30 -
+snap e_top_up_wrap
+tap DOWN 4                                # DOWN on the last entry: back to the first
+waittaskx pokedex_plus_hgss:Task_HandlePokedexInput 120
+30 -
+snap e_top_down_wrap
+tap DOWN 1                                # scroll from the first entry to the second, midway
+snap e_down1_mid
+waittaskx pokedex_plus_hgss:Task_HandlePokedexInput 120
+30 -
+snap e_down1
+tap UP 1                                  # and back up to the first, midway
+snap e_up1_mid
+waittaskx pokedex_plus_hgss:Task_HandlePokedexInput 120
+30 -
+snap e_up1
+tap RIGHT 4                               # page down: 7 entries
+waittaskx pokedex_plus_hgss:Task_HandlePokedexInput 120
+30 -
+snap e_right
+tap LEFT 4                                # page up: back to the first entry
+waittaskx pokedex_plus_hgss:Task_HandlePokedexInput 120
+30 -
+snap e_left
+tap DOWN 4
+waittaskx pokedex_plus_hgss:Task_HandlePokedexInput 120
+tap DOWN 4
+waittaskx pokedex_plus_hgss:Task_HandlePokedexInput 120
+tap DOWN 4
+waittaskx pokedex_plus_hgss:Task_HandlePokedexInput 120
+30 -
+tap LEFT 4                                # page up from the fourth entry: stops at the first
+waittaskx pokedex_plus_hgss:Task_HandlePokedexInput 120
+30 -
+snap e_left_clamp
+include _bottom.txt
+snap e_bottom
+tap UP 1                                  # scroll up from the last entry, midway
+snap e_bottom_up1_mid
+waittaskx pokedex_plus_hgss:Task_HandlePokedexInput 120
+30 -
+snap e_bottom_up1
+tap DOWN 1                                # and down to the last again, midway
+snap e_bottom_down1_mid
+waittaskx pokedex_plus_hgss:Task_HandlePokedexInput 120
+30 -
+snap e_bottom_down1
+tap DOWN 4                                # DOWN on the last entry: wraps to the first
+waittaskx pokedex_plus_hgss:Task_HandlePokedexInput 120
+30 -
+snap e_bottom_down_wrap
+tap UP 4                                  # UP on the first: wraps to the last
+waittaskx pokedex_plus_hgss:Task_HandlePokedexInput 120
+30 -
+snap e_bottom_up_wrap
+tap LEFT 4                                # page up from the last entry
+waittaskx pokedex_plus_hgss:Task_HandlePokedexInput 120
+30 -
+snap e_bottom_left
+tap DOWN 4
+waittaskx pokedex_plus_hgss:Task_HandlePokedexInput 120
+30 -
+tap RIGHT 4                               # page down from 6 above the last: stops at the last
+waittaskx pokedex_plus_hgss:Task_HandlePokedexInput 120
+30 -
+snap e_bottom_right_clamp

@@ -1,0 +1,4 @@
+slide:sText_InGamePartnerSentOutZGoN
+slide:sText_InGamePartnerSentOutNGoZ
+slide:sText_InGamePartnerSentOutPkmn1
+slide:sText_InGamePartnerSentOutPkmn2

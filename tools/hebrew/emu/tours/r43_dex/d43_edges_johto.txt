@@ -1,0 +1,23 @@
+# The Pokedex list at both ends, Johto dex, every entry seen and caught (282): the rows above the
+# first entry and below the last (DECISIONS.md Q192), the wraps UP on the first and DOWN on the last,
+# the scrolls next to an end, midway too, the page jumps (LEFT/RIGHT) at and near the ends, LIST TOP
+# and LIST BOTTOM; then the list redrawn on the last entry, back from its page and opened again.
+start saves/menuA_base.sav
+include _open.txt
+snap j_open
+include _edges.txt
+tap A 4                                   # the last entry's page and back: the list redrawn on it
+waittaskx pokedex_plus_hgss:Task_HandleInfoScreenInput 600
+waitquiet
+tap B 4
+waittaskx pokedex_plus_hgss:Task_HandlePokedexInput 600
+30 -
+snap j_back_from_entry_last
+tap B 4                                   # close and open again: the list opens on the last entry
+waitcb2x CB2_Overworld 600
+waitptr gMenuCallback HandleStartMenuInput 600
+startmenu POKEDEX
+waitcb2x CB2_Pokedex 600
+waittaskx pokedex_plus_hgss:Task_HandlePokedexInput 600
+30 -
+snap j_reopen_last

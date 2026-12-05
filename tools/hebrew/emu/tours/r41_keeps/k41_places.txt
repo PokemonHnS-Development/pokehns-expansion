@@ -1,0 +1,29 @@
+# The changed lines where a player meets them: the console in the New Bark bedroom (sign at 4,2) and
+# in Red's room (4,2), read facing up; the Violet Trainer School twin (4,13) and the Goldenrod
+# Department Store 4F Game Boy kid (11,5), talked to. Save: r2menus_postgame.sav.
+start saves/r2menus_postgame.sav
+include ../../scripts/continue.txt
+warptoloose MAP_NEW_BARK_TOWN_PLAYERS_HOUSE_2F_HNS 4 3
+waitnotask map_name_popup:Task_MapNamePopUpWindow 600
+waitctl 600 B
+face UP
+talk nes_newbark 10 A
+waitctl 600 B
+warptoloose MAP_PALLET_TOWN_REDS_HOUSE_2F_HNS 4 3
+waitnotask map_name_popup:Task_MapNamePopUpWindow 600
+waitctl 600 B
+face UP
+talk nes_red 10 A
+waitctl 600 B
+warptoloose MAP_VIOLET_CITY_TRAINER_SCHOOL_HNS 4 12
+waitnotask map_name_popup:Task_MapNamePopUpWindow 600
+waitctl 600 B
+face DOWN
+talk twin 20 A
+waitctl 600 B
+warptoloose MAP_GOLDENROD_CITY_DEPARTMENT_STORE_4F_HNS 11 6
+waitnotask map_name_popup:Task_MapNamePopUpWindow 600
+waitctl 600 B
+face UP
+talk gbkid 20 A
+waitctl 600 B

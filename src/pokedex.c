@@ -330,6 +330,10 @@ static void ClearSearchParameterBoxText(void);
 // const rom data
 #include "data/pokemon/pokedex_orders.h"
 
+// The tables' lengths for pokedex_plus_hgss.c, where ARRAY_COUNT cannot see them.
+const u16 gPokedexOrder_HeightCount = ARRAY_COUNT(gPokedexOrder_Height);
+const u16 gPokedexOrder_WeightCount = ARRAY_COUNT(gPokedexOrder_Weight);
+
 static const struct OamData sOamData_ScrollBar =
 {
     .y = DISPLAY_HEIGHT,
@@ -4240,6 +4244,12 @@ void PrintMonMeasurements(u16 species, u32 owned)
         PrintUnknownMonMeasurements();
 }
 
+#if TEXT_RTL
+// The HGSS info window spans the screen and is mirrored around the screen width. Shift the HT/WT
+// columns so they mirror inside the white interior of their own box (x 152-236) instead.
+#define DEX_HGSS_RTL_MEASUREMENT_SHIFT (152 + 237 - DISPLAY_WIDTH)
+#endif
+
 static u32 GetMeasurementTextPositions(u32 textElement)
 {
     if (!POKEDEX_PLUS_HGSS)
@@ -4248,14 +4258,22 @@ static u32 GetMeasurementTextPositions(u32 textElement)
     switch (textElement)
     {
     case DEX_HEADER_X:
+#if TEXT_RTL
+        return (DEX_HEADER_X + DEX_HGSS_HEADER_X_PADDING - DEX_HGSS_RTL_MEASUREMENT_SHIFT);
+#else
         return (DEX_HEADER_X + DEX_HGSS_HEADER_X_PADDING);
+#endif
     case DEX_Y_TOP:
         return (DEX_Y_TOP + DEX_HGSS_Y_TOP_PADDING);
     case DEX_Y_BOTTOM:
         return (DEX_Y_BOTTOM + DEX_HGSS_Y_BOTTOM_PADDING);
     default:
     case DEX_MEASUREMENT_X:
+#if TEXT_RTL
+        return (DEX_MEASUREMENT_X + DEX_HGSS_MEASUREMENT_X_PADDING - DEX_HGSS_RTL_MEASUREMENT_SHIFT);
+#else
         return (DEX_MEASUREMENT_X + DEX_HGSS_MEASUREMENT_X_PADDING);
+#endif
     }
 }
 
@@ -4296,6 +4314,10 @@ static u8* ReplaceDecimalSeparator(const u8* originalString)
     bool32 replaced = FALSE;
     u32 length = StringLength(originalString), i;
     u8* modifiedString = Alloc(WEIGHT_HEIGHT_STR_MEM);
+#if RTL_STRING_REPORT
+    RtlStringReport(originalString);
+#endif
+#line 4317
 
     for (i = 0; i < length; i++)
     {
@@ -4376,7 +4398,13 @@ static u8* ConvertMonHeightToImperialString(u32 height)
     heightString[index++] = EXT_CTRL_CODE_CLEAR_TO;
     if (feet / 10 == 0)
     {
+#if TEXT_RTL
+        // Mirrored, the inch mark (put first below) is drawn at the clear-to point, so one digit
+        // of feet keeps the two-digit point and its marks line up with every other height's.
+        heightString[index++] = INCHES_IN_FOOT;
+#else
         heightString[index++] = INCHES_IN_ONE_AND_HALF_FOOT;
+#endif
         heightString[index++] = feet + CHAR_0;
     }
     else
@@ -4388,19 +4416,55 @@ static u8* ConvertMonHeightToImperialString(u32 height)
     heightString[index++] = CHAR_SGL_QUOTE_RIGHT;
     heightString[index++] = (inches / 10) + CHAR_0;
     heightString[index++] = (inches % 10) + CHAR_0;
+#if TEXT_RTL
+    // The inch mark goes in front of the digits (after the 3-byte {CLEAR_TO}), as in gText_UnkHeight:
+    // right to left, a neutral after a number is drawn at its left end, one before it at its right end.
+    memmove(&heightString[4], &heightString[3], index - 3);
+    heightString[3] = CHAR_DBL_QUOTE_RIGHT;
+    index++;
+#else
     heightString[index++] = CHAR_DBL_QUOTE_RIGHT;
+#endif
     heightString[index++] = EOS;
 
     return heightString;
 }
+
+#if TEXT_RTL
+// Strings in the Hebrew build, so the units can be translated; the English build keeps the bytes.
+static const u8 sText_MetresUnit[] = _("מ'");
+static const u8 sText_KilogramsUnit[] = _("ק”ג");
+static const u8 sText_PoundsUnit[] = _("ליב'");
+// The number before a unit takes at most 6 bytes in metric ("999.9 ") and 7 in imperial ("2204.4 ").
+STATIC_ASSERT(6 + sizeof(sText_MetresUnit) <= WEIGHT_HEIGHT_STR_MEM, MetresUnitFits);
+STATIC_ASSERT(6 + sizeof(sText_KilogramsUnit) <= WEIGHT_HEIGHT_STR_MEM, KilogramsUnitFits);
+STATIC_ASSERT(7 + sizeof(sText_PoundsUnit) <= WEIGHT_HEIGHT_STR_MEM, PoundsUnitFits);
+
+// Mirrored, a measurement is drawn leftwards from its label. The spacers that right-align a short
+// number in English would stand between the label and the number, so they are dropped: every number
+// then ends next to the label, the decimal points line up as English's do, and the unit follows.
+static u32 DropLeadingSpacers(u8 *str, u32 length)
+{
+    u32 start = 0;
+
+    while (start < length && str[start] == CHAR_SPACER)
+        start++;
+    memmove(str, &str[start], length - start);
+    return length - start;
+}
+#endif
 
 static u8* ConvertMonHeightToMetricString(u32 height)
 {
     u32 index = 0;
     u8* heightString = ConvertMeasurementToMetricString(height, &index);
 
+#if TEXT_RTL
+    StringCopy(&heightString[index], sText_MetresUnit);
+#else
     heightString[index++] = CHAR_m;
     heightString[index++] = EOS;
+#endif
     return heightString;
 }
 
@@ -4451,11 +4515,16 @@ static u8* ConvertMonWeightToImperialString(u32 weight)
     weightString[index++] = CHAR_DEC_SEPARATOR;
     weightString[index++] = (lbs / 10) + CHAR_0;
     weightString[index++] = CHAR_SPACE;
+#if TEXT_RTL
+    index = DropLeadingSpacers(weightString, index);
+    StringCopy(&weightString[index], sText_PoundsUnit);
+#else
     weightString[index++] = CHAR_l;
     weightString[index++] = CHAR_b;
     weightString[index++] = CHAR_s;
     weightString[index++] = CHAR_PERIOD;
     weightString[index++] = EOS;
+#endif
 
     return weightString;
 }
@@ -4465,10 +4534,14 @@ static u8* ConvertMonWeightToMetricString(u32 weight)
     u32 index = 0;
     u8* weightString = ConvertMeasurementToMetricString(weight, &index);
 
+#if TEXT_RTL
+    StringCopy(&weightString[index], sText_KilogramsUnit);
+#else
     weightString[index++] = CHAR_k;
     weightString[index++] = CHAR_g;
     weightString[index++] = CHAR_PERIOD;
     weightString[index++] = EOS;
+#endif
     return weightString;
 }
 
@@ -4506,6 +4579,9 @@ static u8* ConvertMeasurementToMetricString(u32 num, u32* index)
     string[(*index)++] = CHAR_DEC_SEPARATOR;
     string[(*index)++] = CHAR_0 + ((num % 1000) % 100) % 10;
     string[(*index)++] = CHAR_SPACE;
+#if TEXT_RTL
+    *index = DropLeadingSpacers(string, *index);
+#endif
 
     return string;
 }
@@ -4776,6 +4852,10 @@ static u8 PrintCryScreenSpeciesName(u8 windowId, u16 num, u8 left, u8 top)
     default:
         for (i = 0; GetSpeciesName(num)[i] != EOS && i < POKEMON_NAME_LENGTH; i++)
             str[i] = GetSpeciesName(num)[i];
+#if RTL_STRING_REPORT
+        RtlStringReport(GetSpeciesName(num));
+#endif
+#line 4851
         WrapFontIdToFit(str, str + i, FONT_NORMAL, 60);
         break;
     case 0:

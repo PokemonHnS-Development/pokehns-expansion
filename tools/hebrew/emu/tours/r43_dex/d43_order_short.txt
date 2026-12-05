@@ -1,0 +1,12 @@
+# The main list in HEAVIEST order (SHIFT > ORDER), which lists caught entries only: 9 on the Ecruteak
+# save, a list shorter than the rows the list draws, which keeps its blank rows (DECISIONS.md Q192).
+start saves/ladder3_ecruteak.sav
+include _open.txt
+include _shift_order.txt
+tap DOWN 4                                # ALPHABETICAL
+16 -
+tap DOWN 4                                # HEAVIEST
+16 -
+include _shift_go.txt
+snap oh_open
+include _edges.txt

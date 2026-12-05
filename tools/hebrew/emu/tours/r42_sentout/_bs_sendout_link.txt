@@ -1,0 +1,11 @@
+STRINGID_ENEMYABOUTTOSWITCHPKMN
+slide:sText_Trainer1SentOutPkmn
+slide:sText_LinkTrainerSentOutPkmn
+slide:sText_LinkTrainerSentOutPkmn2
+slide:sText_LinkTrainer2SentOutPkmn2
+slide:sText_LinkTrainerSentOutTwoPkmn
+slide:sText_LinkPartnerSentOutPkmn1
+slide:sText_LinkPartnerSentOutPkmn2
+slide:sText_TwoLinkTrainersSentOutPkmn
+slide:sText_LinkPartnerSentOutPkmn1GoPkmn
+slide:sText_LinkPartnerSentOutPkmn2GoPkmn

@@ -1,0 +1,13 @@
+# Round 40 (run with scripts/r16_items/items16.py tour): PSYCHIC SEED's plural זרעים על-חושיים in the field
+# obtain line ('Obtained 2 X!', bufferitemnameplural) and the put-away line, as tours/r16_items/it_obtain_a.txt does
+# for every item; and 3 of them deposited in the PC item box (the PC lines with a count).
+start saves/menuA_base.sav
+include ../../scripts/continue.txt
+pclist r40_plural.json
+setpocket POCKET_ITEMS
+setpocket POCKET_MEDICINE
+setpocket POCKET_POKE_BALLS
+setpocket POCKET_TM_HM
+setpocket POCKET_BERRIES
+setpocket POCKET_KEY_ITEMS
+obtainrows 0 1 r40_ob 2

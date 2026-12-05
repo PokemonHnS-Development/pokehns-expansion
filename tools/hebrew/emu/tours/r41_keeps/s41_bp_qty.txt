@@ -1,0 +1,9 @@
+# 156 Ability Patches (64 BP each) with 9999 BP: the widest quantity-box total and the question
+# 'זה יעלה 9984 נ”ק.'. Save: st_l6.sav (saves/r10/stores).
+start saves/st_l6.sav
+include _base.txt
+setbp 9999
+visit MAP_BATTLE_FRONTIER_EXCHANGE_SERVICE_CORNER_HNS
+clerk 9 5 vq
+buywait vq_buy
+buy vq_b8 8 155 NO
