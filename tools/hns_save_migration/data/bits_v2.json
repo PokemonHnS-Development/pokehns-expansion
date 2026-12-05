@@ -1,0 +1,344 @@
+{
+"PokemonSubstruct0.species": [
+0,
+11
+],
+"PokemonSubstruct0.teraType": [
+11,
+5
+],
+"PokemonSubstruct0.heldItem": [
+16,
+10
+],
+"PokemonSubstruct0.experience": [
+32,
+21
+],
+"PokemonSubstruct0.nickname11": [
+53,
+8
+],
+"PokemonSubstruct0.ppBonuses": [
+64,
+8
+],
+"PokemonSubstruct0.friendship": [
+72,
+8
+],
+"PokemonSubstruct0.pokeball": [
+80,
+6
+],
+"PokemonSubstruct0.nickname12": [
+86,
+8
+],
+"PokemonSubstruct1.move1": [
+0,
+11
+],
+"PokemonSubstruct1.evolutionTracker1": [
+11,
+5
+],
+"PokemonSubstruct1.move2": [
+16,
+11
+],
+"PokemonSubstruct1.evolutionTracker2": [
+27,
+5
+],
+"PokemonSubstruct1.move3": [
+32,
+11
+],
+"PokemonSubstruct1.move4": [
+48,
+11
+],
+"PokemonSubstruct1.hyperTrainedHP": [
+62,
+1
+],
+"PokemonSubstruct1.hyperTrainedAttack": [
+63,
+1
+],
+"PokemonSubstruct1.pp1": [
+64,
+7
+],
+"PokemonSubstruct1.hyperTrainedDefense": [
+71,
+1
+],
+"PokemonSubstruct1.pp2": [
+72,
+7
+],
+"PokemonSubstruct1.hyperTrainedSpeed": [
+79,
+1
+],
+"PokemonSubstruct1.pp3": [
+80,
+7
+],
+"PokemonSubstruct1.hyperTrainedSpAttack": [
+87,
+1
+],
+"PokemonSubstruct1.pp4": [
+88,
+7
+],
+"PokemonSubstruct1.hyperTrainedSpDefense": [
+95,
+1
+],
+"PokemonSubstruct2.hpEV": [
+0,
+8
+],
+"PokemonSubstruct2.attackEV": [
+8,
+8
+],
+"PokemonSubstruct2.defenseEV": [
+16,
+8
+],
+"PokemonSubstruct2.speedEV": [
+24,
+8
+],
+"PokemonSubstruct2.spAttackEV": [
+32,
+8
+],
+"PokemonSubstruct2.spDefenseEV": [
+40,
+8
+],
+"PokemonSubstruct2.cool": [
+48,
+8
+],
+"PokemonSubstruct2.beauty": [
+56,
+8
+],
+"PokemonSubstruct2.cute": [
+64,
+8
+],
+"PokemonSubstruct2.smart": [
+72,
+8
+],
+"PokemonSubstruct2.tough": [
+80,
+8
+],
+"PokemonSubstruct2.sheen": [
+88,
+8
+],
+"PokemonSubstruct3.pokerus": [
+0,
+8
+],
+"PokemonSubstruct3.metLocation": [
+8,
+8
+],
+"PokemonSubstruct3.metLevel": [
+16,
+7
+],
+"PokemonSubstruct3.metGame": [
+23,
+4
+],
+"PokemonSubstruct3.dynamaxLevel": [
+27,
+4
+],
+"PokemonSubstruct3.otGender": [
+31,
+1
+],
+"PokemonSubstruct3.hpIV": [
+32,
+5
+],
+"PokemonSubstruct3.attackIV": [
+37,
+5
+],
+"PokemonSubstruct3.defenseIV": [
+42,
+5
+],
+"PokemonSubstruct3.speedIV": [
+47,
+5
+],
+"PokemonSubstruct3.spAttackIV": [
+52,
+5
+],
+"PokemonSubstruct3.spDefenseIV": [
+57,
+5
+],
+"PokemonSubstruct3.isEgg": [
+62,
+1
+],
+"PokemonSubstruct3.gigantamaxFactor": [
+63,
+1
+],
+"PokemonSubstruct3.coolRibbon": [
+64,
+3
+],
+"PokemonSubstruct3.beautyRibbon": [
+67,
+3
+],
+"PokemonSubstruct3.cuteRibbon": [
+70,
+3
+],
+"PokemonSubstruct3.smartRibbon": [
+73,
+3
+],
+"PokemonSubstruct3.toughRibbon": [
+76,
+3
+],
+"PokemonSubstruct3.championRibbon": [
+79,
+1
+],
+"PokemonSubstruct3.winningRibbon": [
+80,
+1
+],
+"PokemonSubstruct3.victoryRibbon": [
+81,
+1
+],
+"PokemonSubstruct3.artistRibbon": [
+82,
+1
+],
+"PokemonSubstruct3.effortRibbon": [
+83,
+1
+],
+"PokemonSubstruct3.marineRibbon": [
+84,
+1
+],
+"PokemonSubstruct3.landRibbon": [
+85,
+1
+],
+"PokemonSubstruct3.skyRibbon": [
+86,
+1
+],
+"PokemonSubstruct3.countryRibbon": [
+87,
+1
+],
+"PokemonSubstruct3.nationalRibbon": [
+88,
+1
+],
+"PokemonSubstruct3.earthRibbon": [
+89,
+1
+],
+"PokemonSubstruct3.worldRibbon": [
+90,
+1
+],
+"PokemonSubstruct3.isShadow": [
+91,
+1
+],
+"PokemonSubstruct3.abilityNum": [
+93,
+2
+],
+"PokemonSubstruct3.modernFatefulEncounter": [
+95,
+1
+],
+"BoxPokemon.personality": [
+0,
+32
+],
+"BoxPokemon.otId": [
+32,
+32
+],
+"BoxPokemon.nickname": null,
+"BoxPokemon.language": [
+144,
+3
+],
+"BoxPokemon.hiddenNatureModifier": [
+147,
+5
+],
+"BoxPokemon.isBadEgg": [
+152,
+1
+],
+"BoxPokemon.hasSpecies": [
+153,
+1
+],
+"BoxPokemon.isEgg": [
+154,
+1
+],
+"BoxPokemon.blockBoxRS": [
+155,
+1
+],
+"BoxPokemon.daysSinceFormChange": [
+156,
+3
+],
+"BoxPokemon.otName": null,
+"BoxPokemon.markings": [
+216,
+4
+],
+"BoxPokemon.compressedStatus": [
+220,
+4
+],
+"BoxPokemon.checksum": [
+224,
+16
+],
+"BoxPokemon.hpLost": [
+240,
+14
+],
+"BoxPokemon.shinyModifier": [
+254,
+1
+]
+}
