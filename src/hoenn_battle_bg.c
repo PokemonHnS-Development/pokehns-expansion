@@ -3,6 +3,8 @@
 // Part 20a of 1.0 gave Hoenn maps battle environments from HnS's art (Route 111 and
 // Mt. Pyre got the mountain, Route 113 the snowy mountain). This adds three
 // backgrounds made for Hoenn: the desert, the ash fields and Mt. Pyre's graves.
+// 2.3 P7 (Dec 4) added 30 more from other artists' art (Hoenn, Johto and Kanto places;
+// credits in CREDITS.md), through the same table.
 //
 // THE ART
 //   tools/hoenn/gen_hoenn_battle_art.py builds each one from an HnS modern background
