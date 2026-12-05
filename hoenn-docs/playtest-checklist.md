@@ -1025,6 +1025,33 @@ Lane B's `## 2.0 part NN` sections go below this line, at the end of the file.
 - [ ] The GOLDENROD standoff and ELM's lab officer show her new sprite.
 - [ ] Her trainer pic was only checked in a test battle (nothing battles her yet).
 
+## 2.3 P7: battle backgrounds (Dec 4)
+Every background was checked in a test battle in the emulator (one tile per place, wild battles; ROXANNE as a stand-in leader in the gyms; WALLACE through his walk-in). Still to see in a real playthrough:
+- [ ] The Hoenn gym leaders' arenas with the real leaders (RUSTBORO/FORTREE green, DEWFORD/PETALBURG/LAVARIDGE red, MOSSDEEP/SOOTOPOLIS purple, MAUVILLE virtual), and the gym trainers on the gym floor.
+- [ ] Evening and night on ROUTE 111, ROUTE 113, MT. PYRE, SKY PILLAR's top, the woods, ROUTE 39, the SAFARI ZONE and the beaches.
+- [ ] Surfing in a Hoenn cave (cave water) and real dives on every Underwater route.
+- [ ] TIN TOWER's roof with HO-OH; SKY PILLAR's top with RAYQUAZA.
+- [ ] The classic-backgrounds option still shows the old art everywhere.
+
+## 2.3 P17: the S.S. TIDAL's weekend cruise (Dec 4)
+Tested in the emulator on a Saturday: both voyages watched end to end (LILYCOVE → OLIVINE, OLIVINE → LILYCOVE), the relax trip (board, welcome chime, nap, the exit sailor puts you on OLIVINE's pier), BROCK aboard with his greeting and battle offer and gone from ROUTE 115 that weekend, the welcome card, the weekday answer at LILYCOVE and an empty pier at OLIVINE on a TUESDAY. Still to see in a real playthrough:
+- [ ] The voyage at night and in each weather (ROUTE 41's thunderstorm flashes white during one fade; that's its lightning).
+- [ ] With a follower and while your lead is a surf-mount Pokémon: nothing of you should show in the shots.
+- [ ] Every passenger's line, the lower deck's MEOWTH, and the TM SNATCH man in the top-right cabin (Emerald's, untouched).
+- [ ] BRIDGETTE and AIDAN aboard on their weekends (one friend a weekend, by the week number, among those you've met).
+- [ ] Losing a friend battle aboard: you wake at a POKéMON CENTER and the trip is over (no stuck cruise).
+- [ ] May's call after your first visit to LILYCOVE, and the journal's S.S. TIDAL row (Hoenn page; it counts toward BIRCH's JIRACHI DOLL).
+- [ ] CRUISE TICKET: beat JUAN in a real battle and get it after his BADGE and Rare Candies (only the beaten-before path was run in the emulator); OLIVINE's steward refuses you without it.
+
+
+## 2.3 P11c: HOENN's OFFICER JENNY (Dec 5)
+- [ ] **Play the five Hoenn cases in story order** (emulator-tested with BADGES poked, `tools/hoenn/emu/playtest23/jenny_hoenn_run.py`): OLDALE (7,11) from your first visit (the ZIGZAGOON on ROUTE 101), DEWFORD (5,12) at 2 Hoenn BADGES (BRAWLY's MAKUHITA on ROUTE 106's beach), MAUVILLE (25,15) at 3 (the KECLEON on ROUTE 118), FORTREE (8,8) at 5 (ROUTE 120's ABSOL), PACIFIDLOG (10,17) at 7 (the atoll WAILORD). Does she read as a different, younger JENNY, and are the cases low-stakes enough?
+- [ ] Only her DEWFORD call was tested: check the MAUVILLE, FORTREE and PACIFIDLOG calls ring outdoors after each report.
+- [ ] Running from the KECLEON leaves it there with the "fades into the grass" line (only the knockout was tested).
+- [ ] The real ABSOL ridge scene and the real WAILORD wake-up close cases 4 and 5 (tested with the flags poked); doing them before she asks gives her "already" line (case 4 tested).
+- [ ] BRAWLY, WATTSON and WINONA say their JENNY line once, before their own talk; if a leader isn't beaten yet the line comes before their battle. Only BIRCH and the PACIFIDLOG girl were tested.
+- [ ] Finishing Hoenn gives that region's finale (the GROWLITHE DOLL if it's your first region; tested), and BIRCH's JIRACHI DOLL now also needs these five journal rows.
+
 ## 2.3 P11b: OFFICER JENNY's KANTO cases (Dec 5)
 - [ ] VERMILION: the main-street officer is JENNY; before her brief and while you're on the SQUIRTLE case she still gives the SQUAD hints, and the SQUAD done before she asks gets her "already" line.
 - [ ] CERULEAN (35,8): the wait line until the MACHINE PART is back; PROTON on ROUTE 25's cape (100,14) battles with 6 and is gone after her report.
@@ -1034,3 +1061,4 @@ Lane B's `## 2.0 part NN` sections go below this line, at the end of the file.
 - [ ] The executives' levels feel right at the cap you have when you reach them (they scale up with your progress, never below the party file's 60–71).
 - [ ] The six story mentions (LT. SURGE, the POWER PLANT manager, MISTY, ERIKA, MR. FUJI, BLUE) each show once, before their own lines.
 - [ ] Her calls between Kanto cities, and the region reward (GROWLITHE DOLL if Kanto is the first region you finish, else a FIRE STONE).
+- [ ] VERMILION's first brief opens with the not-meta intro ("you probably met one of my sisters") and CERULEAN's call no longer says "the eldest" (changed at the merge with P11c).

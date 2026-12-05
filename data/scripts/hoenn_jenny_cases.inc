@@ -176,13 +176,107 @@ HoennSeek_EventScript_JennyMention_GAUNTLET_0::
 	closemessage
 	return
 
+@ PROF. BIRCH (his lab, HoennSeek_EventScript_Birch)
+HoennSeek_EventScript_JennyMention_ZIGZAGOON_0::
+	goto_if_set FLAG_HOENN_JENNY_TOLD_ZIGZAGOON, HoennSeek_EventScript_JennyMentionReturn
+	goto_if_lt VAR_HOENN_JENNY_HOENN, 4, HoennSeek_EventScript_JennyMentionReturn
+	lock
+	faceplayer
+	msgbox HoennSeek_Text_JennyMention_ZIGZAGOON_0, MSGBOX_DEFAULT
+	setflag FLAG_HOENN_JENNY_TOLD_ZIGZAGOON
+	closemessage
+	return
+
+HoennSeek_EventScript_JennyLead_ZIGZAGOON::
+	lock
+	faceplayer
+	playmoncry SPECIES_ZIGZAGOON, CRY_MODE_NORMAL
+	msgbox HoennSeek_Text_Jenny_ZIGZAGOON_Lead, MSGBOX_DEFAULT
+	waitmoncry
+	setvar VAR_0x8004, HOENN_JENNY_HOENN
+	goto HoennSeek_EventScript_JennyLeadDone
+
+@ BRAWLY (DewfordTown_Gym)
+HoennSeek_EventScript_JennyMention_SANDCASTLES_0::
+	goto_if_set FLAG_HOENN_JENNY_TOLD_SANDCASTLES, HoennSeek_EventScript_JennyMentionReturn
+	goto_if_lt VAR_HOENN_JENNY_HOENN, 8, HoennSeek_EventScript_JennyMentionReturn
+	lock
+	faceplayer
+	msgbox HoennSeek_Text_JennyMention_SANDCASTLES_0, MSGBOX_DEFAULT
+	setflag FLAG_HOENN_JENNY_TOLD_SANDCASTLES
+	closemessage
+	return
+
+HoennSeek_EventScript_JennyLead_SANDCASTLES::
+	lock
+	faceplayer
+	playmoncry SPECIES_MAKUHITA, CRY_MODE_NORMAL
+	msgbox HoennSeek_Text_Jenny_SANDCASTLES_Lead, MSGBOX_DEFAULT
+	waitmoncry
+	setvar VAR_0x8004, HOENN_JENNY_HOENN
+	goto HoennSeek_EventScript_JennyLeadDone
+
+@ WATTSON (MauvilleCity_Gym)
+HoennSeek_EventScript_JennyMention_SHOPLIFTER_0::
+	goto_if_set FLAG_HOENN_JENNY_TOLD_SHOPLIFTER, HoennSeek_EventScript_JennyMentionReturn
+	goto_if_lt VAR_HOENN_JENNY_HOENN, 12, HoennSeek_EventScript_JennyMentionReturn
+	lock
+	faceplayer
+	msgbox HoennSeek_Text_JennyMention_SHOPLIFTER_0, MSGBOX_DEFAULT
+	setflag FLAG_HOENN_JENNY_TOLD_SHOPLIFTER
+	closemessage
+	return
+
+HoennSeek_EventScript_JennyLead_SHOPLIFTER::
+	lock
+	faceplayer
+	playmoncry SPECIES_KECLEON, CRY_MODE_ENCOUNTER
+	msgbox HoennSeek_Text_Jenny_SHOPLIFTER_Lead, MSGBOX_DEFAULT
+	waitmoncry
+	setwildbattle SPECIES_KECLEON, 48
+	dowildbattle
+	specialvar VAR_RESULT, GetBattleOutcome
+	goto_if_eq VAR_RESULT, B_OUTCOME_RAN, HoennSeek_EventScript_JennyLead_SHOPLIFTER_Fled
+	goto_if_eq VAR_RESULT, B_OUTCOME_PLAYER_TELEPORTED, HoennSeek_EventScript_JennyLead_SHOPLIFTER_Fled
+	goto_if_eq VAR_RESULT, B_OUTCOME_MON_FLED, HoennSeek_EventScript_JennyLead_SHOPLIFTER_Fled
+	msgbox HoennSeek_Text_Jenny_SHOPLIFTER_LeadAfter, MSGBOX_DEFAULT
+	setvar VAR_0x8004, HOENN_JENNY_HOENN
+	goto HoennSeek_EventScript_JennyLeadDone
+
+HoennSeek_EventScript_JennyLead_SHOPLIFTER_Fled:
+	msgbox HoennSeek_Text_Jenny_SHOPLIFTER_LeadFled, MSGBOX_DEFAULT
+	release
+	end
+
+@ WINONA (FortreeCity_Gym)
+HoennSeek_EventScript_JennyMention_BAD_LUCK_0::
+	goto_if_set FLAG_HOENN_JENNY_TOLD_BAD_LUCK, HoennSeek_EventScript_JennyMentionReturn
+	goto_if_lt VAR_HOENN_JENNY_HOENN, 16, HoennSeek_EventScript_JennyMentionReturn
+	lock
+	faceplayer
+	msgbox HoennSeek_Text_JennyMention_BAD_LUCK_0, MSGBOX_DEFAULT
+	setflag FLAG_HOENN_JENNY_TOLD_BAD_LUCK
+	closemessage
+	return
+
+@ the girl on PACIFIDLOG's south raft (PacifidlogTown_EventScript_Girl)
+HoennSeek_EventScript_JennyMention_SNORING_0::
+	goto_if_set FLAG_HOENN_JENNY_TOLD_SNORING, HoennSeek_EventScript_JennyMentionReturn
+	goto_if_lt VAR_HOENN_JENNY_HOENN, 20, HoennSeek_EventScript_JennyMentionReturn
+	lock
+	faceplayer
+	msgbox HoennSeek_Text_JennyMention_SNORING_0, MSGBOX_DEFAULT
+	setflag FLAG_HOENN_JENNY_TOLD_SNORING
+	closemessage
+	return
+
 @ ---------------- texts
 
 HoennSeek_Text_Jenny_JOHTO_Done::
-	.string "Johto's quieter thanks to you,\n{PLAYER}. ROCKET's leftovers are\lbehind bars, and the ICE PATH's\lthief is fed.\pIf you're ever in KANTO, look for\nmy big sister. Same face, same\lhair, worse jokes.$"
+	.string "Johto's quieter thanks to you,\n{PLAYER}. ROCKET's leftovers are\lbehind bars, and the ICE PATH's\lthief is fed.\pIf you ever meet my big sister in\nKANTO, say hi for me.$"
 
 HoennSeek_Text_Jenny_SENTRET_Brief::
-	.string "{PLAYER}! Thanks again for that\nname at PROF. ELM's lab. {RIVAL}'s\lgone to ground, but I'll find him.\pMy sisters work KANTO and HOENN,\nby the way. We all look alike, so\ldon't let it confuse you.\pMeanwhile, a little girl's SENTRET\nbolted this morning. Some men in\lblack came through town, and\lit panicked.\pMen in black... I'll keep an eye\nout. Could you check ROUTE 30's\lberry trees? A hungry SENTRET goes\lwhere the food is.$"
+	.string "{PLAYER}! Thanks again for that\nname at PROF. ELM's lab. {RIVAL}'s\lgone to ground, but I'll find him.\pMeanwhile, a little girl's SENTRET\nbolted this morning. Some men in\lblack came through town, and\lit panicked.\pMen in black... I'll keep an eye\nout. Could you check ROUTE 30's\lberry trees? A hungry SENTRET goes\lwhere the food is.$"
 
 HoennSeek_Text_Jenny_SENTRET_Remind::
 	.string "The SENTRET ran north, toward\nROUTE 30's berry trees. It's small\land brown with a big striped tail.$"
@@ -317,7 +411,7 @@ HoennSeek_Text_Jenny_KANTO_Done::
 	.string "KANTO's quiet, {PLAYER}. Quieter\nthan it's been in three years.\pMy sisters owe me a dinner for\nevery case you closed.\lI'm collecting.$"
 
 HoennSeek_Text_Jenny_SQUAD_Brief::
-	.string "You're {PLAYER}? My little sister\nin JOHTO says you're good at this.\lI'm OFFICER JENNY, the eldest.\pSomething odd here. People soaked\non ROUTE 6, TRAINERS falling into\lholes, and SQUIRTLE in sunglasses\lseen around the docks at night.\pPranks, maybe. Or a gang. I want\nto know who's leading them.$"
+	.string "Hi, I'm OFFICER JENNY! ...Oh? No,\nwe haven't met before. You\lprobably met one of my sisters!\pYou're {PLAYER}? My little sister\nin JOHTO wrote that you're good\lat this.\pSomething odd here. People soaked\non ROUTE 6, TRAINERS falling into\lholes, and SQUIRTLE in sunglasses\lseen around the docks at night.\pPranks, maybe. Or a gang. I want\nto know who's leading them.$"
 
 HoennSeek_Text_Jenny_SQUAD_Remind::
 	.string "The SQUIRTLE gang. ROUTE 6 by day,\nthe docks at night. Find out who's\lin charge.$"
@@ -335,7 +429,7 @@ HoennSeek_Text_JennyMention_SQUAD_0::
 	.string "Hey, kid! The OFFICER says a gang\nof SQUIRTLE out-hosed my whole\lfire drill!\pThose little guys are TOUGH! I'd\ntake 'em in my platoon any day!$"
 
 HoennSeek_Text_Jenny_LOOKOUT_Call::
-	.string "It's OFFICER JENNY, the eldest, in\nCERULEAN. Someone stole a part\lfrom the POWER PLANT. Come by once\lyou're up this way.$"
+	.string "It's OFFICER JENNY, in CERULEAN.\nSomeone stole a part from the\lPOWER PLANT. Come by once you're\lup this way.$"
 
 HoennSeek_Text_Jenny_LOOKOUT_Brief::
 	.string "You got the part back. The plant's\nhumming again. Nice work.\pBut the thief didn't work alone.\nSomeone was posted on the cape\lpast NUGGET BRIDGE, watching\lthe road.\pBlack uniform, and a man who\nlaughed at the guards. That's an\lexecutive, not a grunt. Go\land see.$"
@@ -446,4 +540,124 @@ HoennSeek_Text_JennyMention_GAUNTLET_0::
 	.string "JENNY cleared the creeps off my\ndoorstep? About time.\pARIANA kept asking me when the\n“real leader” was coming back.\lAs if!$"
 
 HoennSeek_Text_Jenny_HOENN_Done::
-	.string "HOENN's cases are closed. Thank\nyou, {PLAYER}.$"
+	.string "HOENN's sleeping soundly, {PLAYER}.\nMy sisters still don't believe me\labout the WAILORD.\pIf anything comes up, I'll call\nyou first. It'll be a POKéMON,\lthough. It's always a POKéMON.$"
+
+HoennSeek_Text_Jenny_ZIGZAGOON_Brief::
+	.string "Hi there! I'm OFFICER JENNY!\p...Oh? You look like you know me.\nNo, we've never met! You probably\lmet one of my sisters.\pThis is my very first posting, and\nI've already got a case!\pEvery morning, someone leaves\nlittle gifts on OLDALE's\ldoorsteps. A pebble. An ORAN\lBERRY. A shiny bottle cap.\pNobody's hurt and nothing's\nmissing. But a mystery is a\lmystery! The tracks lead to ROUTE\l101. Would you take a look?$"
+
+HoennSeek_Text_Jenny_ZIGZAGOON_Remind::
+	.string "The tracks zig, then zag, toward\nROUTE 101. Whoever it is has small\lfeet and a lot of energy.$"
+
+HoennSeek_Text_Jenny_ZIGZAGOON_Lead::
+	.string "The ZIGZAGOON drops a shiny bottle\ncap at your feet, wags its tail\land zigzags off toward OLDALE!$"
+
+HoennSeek_Text_Jenny_ZIGZAGOON_Report::
+	.string "A ZIGZAGOON? With PICKUP! It finds\nthings and brings them to people\lit likes. That's not a crime.\lThat's adorable!\pOLDALE's putting out a water bowl\nfor it. Case closed! My first one!\lHere, it left this on my\ldoorstep too.$"
+
+HoennSeek_Text_Jenny_ZIGZAGOON_Move::
+	.string "I took your POKéGEAR number for my\nreport, by the way. Partners keep\lin touch!\pThey're sending me to DEWFORD\nnext. Somebody keeps squashing the\lkids' sandcastles!$"
+
+HoennSeek_Text_JennyMention_ZIGZAGOON_0::
+	.string "OFFICER JENNY tells me OLDALE's\nmystery gift-giver was a\lZIGZAGOON. Ha!\pOne chased me up a tree once, you\nknow. Maybe it just wanted to give\lme something.$"
+
+HoennSeek_Text_Jenny_SANDCASTLES_Call::
+	.string "It's OFFICER JENNY! I'm in DEWFORD\nnow. Somebody squashes the kids'\lsandcastles every night. This town\lneeds us!$"
+
+HoennSeek_Text_Jenny_SANDCASTLES_Brief::
+	.string "{PLAYER}! Every morning, the\nsandcastles on DEWFORD's beach are\lflat. Squashed right in the\lmiddle, like a giant hand!\pThe kids are heartbroken. Someone\nwas seen on ROUTE 106's beach at\ldawn. Could you go and ask around?$"
+
+HoennSeek_Text_Jenny_SANDCASTLES_Remind::
+	.string "Try ROUTE 106's beach, west of\ntown, past GRANITE CAVE. Look for\lanyone with really big hands.$"
+
+HoennSeek_Text_Jenny_SANDCASTLES_Lead::
+	.string "The MAKUHITA slaps the sand.\nThwack! Thwack! It sees you, bows\lpolitely and waddles off toward\lthe GYM.$"
+
+HoennSeek_Text_Jenny_SANDCASTLES_Report::
+	.string "One of BRAWLY's MAKUHITA,\npracticing ARM THRUST on the\lsandcastles! It thought they were\ltraining targets.\pBRAWLY bought the kids a bucket\neach and promised them a fort.\lThey made this for you, to\lsay thanks.$"
+
+HoennSeek_Text_Jenny_SANDCASTLES_Move::
+	.string "I'm off to MAUVILLE next. Things\nkeep vanishing off the MART's\lshelves, and nobody's ever there!\pA real whodunit! Well, probably a\nPOKéMON again. But still!$"
+
+HoennSeek_Text_Jenny_SANDCASTLES_Wait0::
+	.string "It's OFFICER JENNY! DEWFORD's kids\nare upset, but I need a partner\lwho knows HOENN. Come back once\lyou've earned two HOENN BADGES!$"
+
+HoennSeek_Text_JennyMention_SANDCASTLES_0::
+	.string "JENNY told me my MAKUHITA's been\nbeating up the kids' sandcastles.\lIt's got the spirit, at least!\pWe're building them a real fort\nthis weekend. Big wave, big fort!$"
+
+HoennSeek_Text_Jenny_SHOPLIFTER_Call::
+	.string "OFFICER JENNY, in MAUVILLE! Things\nvanish off the MART's shelves with\lnobody in the shop. I stayed up\lall night and saw nothing!$"
+
+HoennSeek_Text_Jenny_SHOPLIFTER_Brief::
+	.string "{PLAYER}! POKéBLOCKS, BERRIES, a\nwhole box of LAVA COOKIES... all\lgone from the MART, and nobody\lwas inside!\pBut there's a trail of crumbs\nheading east, toward ROUTE 118.\lWould you follow it? I'll keep an\leye on the shelves.$"
+
+HoennSeek_Text_Jenny_SHOPLIFTER_Remind::
+	.string "Follow the crumbs east to ROUTE\n118's grass. Look for anything\lthat doesn't quite blend in.$"
+
+HoennSeek_Text_Jenny_SHOPLIFTER_Lead::
+	.string "A patch of grass has a red zigzag\non it... The grass blinks! A\lKECLEON, cheeks stuffed with\lLAVA COOKIES!$"
+
+HoennSeek_Text_Jenny_SHOPLIFTER_LeadAfter::
+	.string "The KECLEON drops the rest of the\nsnacks. Its cheeks are still full.$"
+
+HoennSeek_Text_Jenny_SHOPLIFTER_LeadFled::
+	.string "The KECLEON fades into the grass.\nIts red stripe still shows,\lthough. It's around\lhere somewhere.$"
+
+HoennSeek_Text_Jenny_SHOPLIFTER_Report::
+	.string "A KECLEON! It turned invisible and\nhelped itself. No wonder I never\lsaw anyone!\pThe MART put up a sign: NO\nSHOPLIFTING. THAT MEANS YOU,\lKECLEON. The owner wanted you to\lhave these.$"
+
+HoennSeek_Text_Jenny_SHOPLIFTER_Move::
+	.string "Next stop, FORTREE. People there\nsay a POKéMON brings bad luck.\pI don't believe in bad luck. But\nI'd better go and check!$"
+
+HoennSeek_Text_Jenny_SHOPLIFTER_Wait0::
+	.string "It's OFFICER JENNY. I'm staking\nout the MART, but it's slow going.\lCome back once you've earned three\lHOENN BADGES!$"
+
+HoennSeek_Text_JennyMention_SHOPLIFTER_0::
+	.string "Wahahahaha! JENNY says the MART's\nthief was a KECLEON!\lInvisible, eh?\pMaybe I'll hire one to sweep the\nstatic off my GYM floor! Wahahaha,\lI'm kidding!$"
+
+HoennSeek_Text_Jenny_BAD_LUCK_Call::
+	.string "It's OFFICER JENNY, up in FORTREE!\nA boy here won't leave his\ltreehouse. He says a white POKéMON\lon ROUTE 120 brings disasters!$"
+
+HoennSeek_Text_Jenny_BAD_LUCK_Brief::
+	.string "{PLAYER}! People say a white\nPOKéMON with a black horn stands\lon ROUTE 120's ridge, and then\lsomething bad happens.\pA little boy here is too scared to\ngo outside. I don't do scared.\lOr rumors.\pIt shows up on stormy evenings. On\nROUTE 120's storm day, would you\lfind it and see what it's\lreally doing?$"
+
+HoennSeek_Text_Jenny_BAD_LUCK_Remind::
+	.string "The white POKéMON stands on ROUTE\n120's ridge when a storm rolls in.\lEvenings or nights, on the\lstorm day.$"
+
+HoennSeek_Text_Jenny_BAD_LUCK_Already::
+	.string "Wait, you've seen it already? The\nwhite one on ROUTE 120's ridge?\lIt's an ABSOL!\pAnd it shows up BEFORE the storms.\nBefore! Hang on, let me write\lthat down.$"
+
+HoennSeek_Text_Jenny_BAD_LUCK_Report::
+	.string "An ABSOL. It senses disasters\ncoming and tries to warn people.\lIt isn't the bad luck. It's\lthe warning!\pI told the boy, and he's making a\nsign for the ridge: THANK YOU,\lABSOL. Here's a lucky charm for\lyou. Well, a SCOPE LENS.$"
+
+HoennSeek_Text_Jenny_BAD_LUCK_Move::
+	.string "Last stop: PACIFIDLOG. The whole\ntown floats, and every night the\lhouses rock like cradles. Nobody\lcan sleep!\pMy sisters would laugh, but a case\nis a case!$"
+
+HoennSeek_Text_Jenny_BAD_LUCK_Wait0::
+	.string "OFFICER JENNY here! FORTREE's so\npretty. The trees! But ROUTE 120\lis rough for a rookie. Come back\lwith five HOENN BADGES.$"
+
+HoennSeek_Text_JennyMention_BAD_LUCK_0::
+	.string "OFFICER JENNY asked me about ROUTE\n120's ABSOL. I've seen it from the\lsky, right before storms.\pI always land when I do. The sky\ntells you things, if you listen.$"
+
+HoennSeek_Text_Jenny_SNORING_Call::
+	.string "OFFICER JENNY, in PACIFIDLOG! The\nrafts rock all night, and there's\la low rumble from the west.\lLike... snoring?$"
+
+HoennSeek_Text_Jenny_SNORING_Brief::
+	.string "{PLAYER}! Every night the rafts\nrock, and there's a deep rumble\lfrom the west. Brrrrr... Brrrrr...\pThe old folks say the sea is\nsnoring. The sea doesn't snore.\lSomething IN the sea does.\pIt's coming from the rocks off\nROUTE 131. Would you go and find\lit? Bring something that knows\lbig POKéMON.$"
+
+HoennSeek_Text_Jenny_SNORING_Remind::
+	.string "The rumble comes from the rocks\noff ROUTE 131, west of here.\lSomething big sleeps there. A\lWAILMER might know how to wake it.$"
+
+HoennSeek_Text_Jenny_SNORING_Already::
+	.string "The sleeping WAILORD off ROUTE\n131? You've woken it already?\pSo THAT's our snorer! I'll update\nmy notes.$"
+
+HoennSeek_Text_Jenny_SNORING_Report::
+	.string "A sleeping WAILORD, snoring so\nhard it rocked the whole town! Now\lit's awake and back at its atoll,\land PACIFIDLOG can sleep.\pFive cases, {PLAYER}. A ZIGZAGOON,\na MAKUHITA, a KECLEON, an ABSOL\land a WAILORD. Not one villain!$"
+
+HoennSeek_Text_Jenny_SNORING_Move::
+	.string "I'm staying in PACIFIDLOG. The\npeople are kind, the sea is quiet,\land somebody has to watch\lthe rafts.\pMy sisters can keep TEAM ROCKET.\nThis job is perfect for me.\lThanks, partner.$"
+
+HoennSeek_Text_Jenny_SNORING_Wait0::
+	.string "OFFICER JENNY! PACIFIDLOG floats,\ndid you know? The rocking keeps\leveryone up. Come back with seven\lHOENN BADGES and help me listen.$"
+
+HoennSeek_Text_JennyMention_SNORING_0::
+	.string "OFFICER JENNY says the sea wasn't\nsnoring. It was a WAILORD!\pI slept all night last night. The\nwhole town did!$"

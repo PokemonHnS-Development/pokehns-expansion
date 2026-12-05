@@ -875,3 +875,15 @@ gSpecials::
 	def_special HoennJennyFinale
 	def_special HoennJennyFinaleOwed
 	def_special HoennJennyCallBegin
+
+	@ Hoenn & Seek 2.3 P17: the S.S. TIDAL's weekend cruise (hoenn_cruise.c)
+	def_special HoennCruiseIsSailingDay
+	def_special HoennCruiseBegin
+	def_special HoennCruiseBoard
+	def_special HoennCruiseDisembark
+	def_special HoennCruiseTripState
+	def_special HoennCruiseNap
+	def_special HoennCruiseShotSetup
+	def_special HoennCruiseSail
+	def_special HoennCruiseNextShot
+	def_special HoennCruiseArrive

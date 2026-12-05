@@ -37,7 +37,7 @@
       "gfx": "OBJ_EVENT_GFX_OFFICER_JENNY",
       "done": [
         "Johto's quieter thanks to you, {PLAYER}. ROCKET's leftovers are behind bars, and the ICE PATH's thief is fed.",
-        "If you're ever in KANTO, look for my big sister. Same face, same hair, worse jokes."
+        "If you ever meet my big sister in KANTO, say hi for me."
       ]
     },
     {
@@ -57,7 +57,10 @@
       "hide": "FLAG_HOENN_JENNY_HIDE_HOENN",
       "lead_flag": "FLAG_HOENN_JENNY_LEAD_HOENN",
       "gfx": "OBJ_EVENT_GFX_OFFICER_JENNY",
-      "done": "HOENN's cases are closed. Thank you, {PLAYER}."
+      "done": [
+        "HOENN's sleeping soundly, {PLAYER}. My sisters still don't believe me about the WAILORD.",
+        "If anything comes up, I'll call you first. It'll be a POKéMON, though. It's always a POKéMON."
+      ]
     }
   ],
   "cases": [
@@ -103,7 +106,6 @@
       "texts": {
         "brief": [
           "{PLAYER}! Thanks again for that name at PROF. ELM's lab. {RIVAL}'s gone to ground, but I'll find him.",
-          "My sisters work KANTO and HOENN, by the way. We all look alike, so don't let it confuse you.",
           "Meanwhile, a little girl's SENTRET bolted this morning. Some men in black came through town, and it panicked.",
           "Men in black... I'll keep an eye out. Could you check ROUTE 30's berry trees? A hungry SENTRET goes where the food is."
         ],
@@ -406,7 +408,8 @@
       ],
       "texts": {
         "brief": [
-          "You're {PLAYER}? My little sister in JOHTO says you're good at this. I'm OFFICER JENNY, the eldest.",
+          "Hi, I'm OFFICER JENNY! ...Oh? No, we haven't met before. You probably met one of my sisters!",
+          "You're {PLAYER}? My little sister in JOHTO wrote that you're good at this.",
           "Something odd here. People soaked on ROUTE 6, TRAINERS falling into holes, and SQUIRTLE in sunglasses seen around the docks at night.",
           "Pranks, maybe. Or a gang. I want to know who's leading them."
         ],
@@ -462,7 +465,7 @@
         }
       ],
       "texts": {
-        "call": "It's OFFICER JENNY, the eldest, in CERULEAN. Someone stole a part from the POWER PLANT. Come by once you're up this way.",
+        "call": "It's OFFICER JENNY, in CERULEAN. Someone stole a part from the POWER PLANT. Come by once you're up this way.",
         "wait": [
           "The POWER PLANT's down because someone stole a part. That's your first job in this town, not mine.",
           "Find the part and get it back to the plant. Then come and see me."
@@ -676,6 +679,292 @@
         ],
         "move": "KANTO's yours to enjoy now, {PLAYER}. Thank you. I mean it.",
         "already": "They're all beaten already? ...Then you've done my job for me."
+      }
+    },
+    {
+      "key": "ZIGZAGOON",
+      "region": "HOENN",
+      "city": {
+        "map": "OldaleTown",
+        "x": 7,
+        "y": 11,
+        "facing": "down"
+      },
+      "gate": [],
+      "lead": {
+        "kind": "talk",
+        "map": "Route101",
+        "x": 17,
+        "y": 10,
+        "facing": "left",
+        "gfx": "OBJ_EVENT_GFX_MON_BASE+SPECIES_ZIGZAGOON",
+        "species": "ZIGZAGOON"
+      },
+      "reward": [
+        "ITEM_NUGGET",
+        1
+      ],
+      "mentions": [
+        {
+          "by": "PROF. BIRCH (his lab, HoennSeek_EventScript_Birch)",
+          "flag": "FLAG_HOENN_JENNY_TOLD_ZIGZAGOON",
+          "text": [
+            "OFFICER JENNY tells me OLDALE's mystery gift-giver was a ZIGZAGOON. Ha!",
+            "One chased me up a tree once, you know. Maybe it just wanted to give me something."
+          ]
+        }
+      ],
+      "texts": {
+        "brief": [
+          "Hi there! I'm OFFICER JENNY!",
+          "...Oh? You look like you know me. No, we've never met! You probably met one of my sisters.",
+          "This is my very first posting, and I've already got a case!",
+          "Every morning, someone leaves little gifts on OLDALE's doorsteps. A pebble. An ORAN BERRY. A shiny bottle cap.",
+          "Nobody's hurt and nothing's missing. But a mystery is a mystery! The tracks lead to ROUTE 101. Would you take a look?"
+        ],
+        "remind": "The tracks zig, then zag, toward ROUTE 101. Whoever it is has small feet and a lot of energy.",
+        "lead": "The ZIGZAGOON drops a shiny bottle cap at your feet, wags its tail and zigzags off toward OLDALE!",
+        "report": [
+          "A ZIGZAGOON? With PICKUP! It finds things and brings them to people it likes. That's not a crime. That's adorable!",
+          "OLDALE's putting out a water bowl for it. Case closed! My first one! Here, it left this on my doorstep too."
+        ],
+        "move": [
+          "I took your POKéGEAR number for my report, by the way. Partners keep in touch!",
+          "They're sending me to DEWFORD next. Somebody keeps squashing the kids' sandcastles!"
+        ]
+      }
+    },
+    {
+      "key": "SANDCASTLES",
+      "region": "HOENN",
+      "city": {
+        "map": "DewfordTown",
+        "x": 5,
+        "y": 12,
+        "facing": "down"
+      },
+      "gate": [
+        {
+          "stamps_min": 2
+        }
+      ],
+      "lead": {
+        "kind": "talk",
+        "map": "Route106",
+        "x": 57,
+        "y": 12,
+        "facing": "down",
+        "gfx": "OBJ_EVENT_GFX_MON_BASE+SPECIES_MAKUHITA",
+        "species": "MAKUHITA"
+      },
+      "reward": [
+        "ITEM_SHELL_BELL",
+        1
+      ],
+      "mentions": [
+        {
+          "by": "BRAWLY (DewfordTown_Gym)",
+          "flag": "FLAG_HOENN_JENNY_TOLD_SANDCASTLES",
+          "text": [
+            "JENNY told me my MAKUHITA's been beating up the kids' sandcastles. It's got the spirit, at least!",
+            "We're building them a real fort this weekend. Big wave, big fort!"
+          ]
+        }
+      ],
+      "texts": {
+        "call": "It's OFFICER JENNY! I'm in DEWFORD now. Somebody squashes the kids' sandcastles every night. This town needs us!",
+        "wait": "It's OFFICER JENNY! DEWFORD's kids are upset, but I need a partner who knows HOENN. Come back once you've earned two HOENN BADGES!",
+        "brief": [
+          "{PLAYER}! Every morning, the sandcastles on DEWFORD's beach are flat. Squashed right in the middle, like a giant hand!",
+          "The kids are heartbroken. Someone was seen on ROUTE 106's beach at dawn. Could you go and ask around?"
+        ],
+        "remind": "Try ROUTE 106's beach, west of town, past GRANITE CAVE. Look for anyone with really big hands.",
+        "lead": "The MAKUHITA slaps the sand. Thwack! Thwack! It sees you, bows politely and waddles off toward the GYM.",
+        "report": [
+          "One of BRAWLY's MAKUHITA, practicing ARM THRUST on the sandcastles! It thought they were training targets.",
+          "BRAWLY bought the kids a bucket each and promised them a fort. They made this for you, to say thanks."
+        ],
+        "move": [
+          "I'm off to MAUVILLE next. Things keep vanishing off the MART's shelves, and nobody's ever there!",
+          "A real whodunit! Well, probably a POKéMON again. But still!"
+        ]
+      }
+    },
+    {
+      "key": "SHOPLIFTER",
+      "region": "HOENN",
+      "city": {
+        "map": "MauvilleCity",
+        "x": 25,
+        "y": 15,
+        "facing": "down"
+      },
+      "gate": [
+        {
+          "stamps_min": 3
+        }
+      ],
+      "lead": {
+        "kind": "wild",
+        "map": "Route118",
+        "x": 4,
+        "y": 8,
+        "facing": "down",
+        "gfx": "OBJ_EVENT_GFX_MON_BASE+SPECIES_KECLEON",
+        "species": "KECLEON",
+        "level": 48
+      },
+      "reward": [
+        "ITEM_MAX_POTION",
+        3
+      ],
+      "mentions": [
+        {
+          "by": "WATTSON (MauvilleCity_Gym)",
+          "flag": "FLAG_HOENN_JENNY_TOLD_SHOPLIFTER",
+          "text": [
+            "Wahahahaha! JENNY says the MART's thief was a KECLEON! Invisible, eh?",
+            "Maybe I'll hire one to sweep the static off my GYM floor! Wahahaha, I'm kidding!"
+          ]
+        }
+      ],
+      "texts": {
+        "call": "OFFICER JENNY, in MAUVILLE! Things vanish off the MART's shelves with nobody in the shop. I stayed up all night and saw nothing!",
+        "wait": "It's OFFICER JENNY. I'm staking out the MART, but it's slow going. Come back once you've earned three HOENN BADGES!",
+        "brief": [
+          "{PLAYER}! POKéBLOCKS, BERRIES, a whole box of LAVA COOKIES... all gone from the MART, and nobody was inside!",
+          "But there's a trail of crumbs heading east, toward ROUTE 118. Would you follow it? I'll keep an eye on the shelves."
+        ],
+        "remind": "Follow the crumbs east to ROUTE 118's grass. Look for anything that doesn't quite blend in.",
+        "lead": "A patch of grass has a red zigzag on it... The grass blinks! A KECLEON, cheeks stuffed with LAVA COOKIES!",
+        "lead_after": "The KECLEON drops the rest of the snacks. Its cheeks are still full.",
+        "lead_fled": "The KECLEON fades into the grass. Its red stripe still shows, though. It's around here somewhere.",
+        "report": [
+          "A KECLEON! It turned invisible and helped itself. No wonder I never saw anyone!",
+          "The MART put up a sign: NO SHOPLIFTING. THAT MEANS YOU, KECLEON. The owner wanted you to have these."
+        ],
+        "move": [
+          "Next stop, FORTREE. People there say a POKéMON brings bad luck.",
+          "I don't believe in bad luck. But I'd better go and check!"
+        ]
+      }
+    },
+    {
+      "key": "BAD_LUCK",
+      "region": "HOENN",
+      "city": {
+        "map": "FortreeCity",
+        "x": 8,
+        "y": 8,
+        "facing": "down"
+      },
+      "gate": [
+        {
+          "stamps_min": 5
+        }
+      ],
+      "lead": {
+        "kind": "event",
+        "done": [
+          {
+            "flag": "FLAG_HOENN_ABSOL_WOKEN"
+          }
+        ]
+      },
+      "reward": [
+        "ITEM_SCOPE_LENS",
+        1
+      ],
+      "mentions": [
+        {
+          "by": "WINONA (FortreeCity_Gym)",
+          "flag": "FLAG_HOENN_JENNY_TOLD_BAD_LUCK",
+          "text": [
+            "OFFICER JENNY asked me about ROUTE 120's ABSOL. I've seen it from the sky, right before storms.",
+            "I always land when I do. The sky tells you things, if you listen."
+          ]
+        }
+      ],
+      "texts": {
+        "call": "It's OFFICER JENNY, up in FORTREE! A boy here won't leave his treehouse. He says a white POKéMON on ROUTE 120 brings disasters!",
+        "wait": "OFFICER JENNY here! FORTREE's so pretty. The trees! But ROUTE 120 is rough for a rookie. Come back with five HOENN BADGES.",
+        "brief": [
+          "{PLAYER}! People say a white POKéMON with a black horn stands on ROUTE 120's ridge, and then something bad happens.",
+          "A little boy here is too scared to go outside. I don't do scared. Or rumors.",
+          "It shows up on stormy evenings. On ROUTE 120's storm day, would you find it and see what it's really doing?"
+        ],
+        "remind": "The white POKéMON stands on ROUTE 120's ridge when a storm rolls in. Evenings or nights, on the storm day.",
+        "already": [
+          "Wait, you've seen it already? The white one on ROUTE 120's ridge? It's an ABSOL!",
+          "And it shows up BEFORE the storms. Before! Hang on, let me write that down."
+        ],
+        "report": [
+          "An ABSOL. It senses disasters coming and tries to warn people. It isn't the bad luck. It's the warning!",
+          "I told the boy, and he's making a sign for the ridge: THANK YOU, ABSOL. Here's a lucky charm for you. Well, a SCOPE LENS."
+        ],
+        "move": [
+          "Last stop: PACIFIDLOG. The whole town floats, and every night the houses rock like cradles. Nobody can sleep!",
+          "My sisters would laugh, but a case is a case!"
+        ]
+      }
+    },
+    {
+      "key": "SNORING",
+      "region": "HOENN",
+      "city": {
+        "map": "PacifidlogTown",
+        "x": 10,
+        "y": 17,
+        "facing": "down"
+      },
+      "gate": [
+        {
+          "stamps_min": 7
+        }
+      ],
+      "lead": {
+        "kind": "event",
+        "done": [
+          {
+            "flag": "FLAG_HOENN_WAILORD_MOVED"
+          }
+        ]
+      },
+      "reward": [
+        "ITEM_NONE",
+        0
+      ],
+      "mentions": [
+        {
+          "by": "the girl on PACIFIDLOG's south raft (PacifidlogTown_EventScript_Girl)",
+          "flag": "FLAG_HOENN_JENNY_TOLD_SNORING",
+          "text": [
+            "OFFICER JENNY says the sea wasn't snoring. It was a WAILORD!",
+            "I slept all night last night. The whole town did!"
+          ]
+        }
+      ],
+      "texts": {
+        "call": "OFFICER JENNY, in PACIFIDLOG! The rafts rock all night, and there's a low rumble from the west. Like... snoring?",
+        "wait": "OFFICER JENNY! PACIFIDLOG floats, did you know? The rocking keeps everyone up. Come back with seven HOENN BADGES and help me listen.",
+        "brief": [
+          "{PLAYER}! Every night the rafts rock, and there's a deep rumble from the west. Brrrrr... Brrrrr...",
+          "The old folks say the sea is snoring. The sea doesn't snore. Something IN the sea does.",
+          "It's coming from the rocks off ROUTE 131. Would you go and find it? Bring something that knows big POKéMON."
+        ],
+        "remind": "The rumble comes from the rocks off ROUTE 131, west of here. Something big sleeps there. A WAILMER might know how to wake it.",
+        "already": [
+          "The sleeping WAILORD off ROUTE 131? You've woken it already?",
+          "So THAT's our snorer! I'll update my notes."
+        ],
+        "report": [
+          "A sleeping WAILORD, snoring so hard it rocked the whole town! Now it's awake and back at its atoll, and PACIFIDLOG can sleep.",
+          "Five cases, {PLAYER}. A ZIGZAGOON, a MAKUHITA, a KECLEON, an ABSOL and a WAILORD. Not one villain!"
+        ],
+        "move": [
+          "I'm staying in PACIFIDLOG. The people are kind, the sea is quiet, and somebody has to watch the rafts.",
+          "My sisters can keep TEAM ROCKET. This job is perfect for me. Thanks, partner."
+        ]
       }
     }
   ]

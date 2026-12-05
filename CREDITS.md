@@ -130,6 +130,12 @@ Used with the artists' permission, with credit (`tools/hoenn/install_jenny_sprit
 - OFFICER JENNY's trainer sprite: [ginzhio](https://www.deviantart.com/ginzhio)
 - OFFICER JENNY's overworld sprite: [Teraneck](https://www.deviantart.com/teraneck), compiled from [kalarie](https://www.deviantart.com/kalarie)'s work
 
+### Hoenn & Seek Battle Background Credits:
+Free to use with credit. `tools/hoenn/gen_hoenn_battle_art.py` converts them; the files as received are in `graphics/hoenn/battle_bg_src/`.
+- Arnie: SKY PILLAR, the SOUL HOUSE graves, the gray, crystal, ice, sea and volcano caves, the seafloor, the gym, the three arenas, the virtual room, the ship hold, the BURNED TOWER, the tower roof, the woods, the farm, the savanna, the beach, cave water and the dive. Found in [LibertyTwins' GBA Sprites Pack](https://www.pokecommunity.com/threads/rom-hacking-sprites-pack-battle-backgrounds-overworlds-trainer-sprites-and-more-updated-2026.527581/) (the creators of Pokémon Aesthetic Red).
+- All the CFRU folks ([Complete FireRed Upgrade](https://github.com/Skeli789/Complete-Fire-Red-Upgrade), [CFRU expansion](https://github.com/Shiny-Miner/CFRU-expansion)): the desert, the snowy field (recoloured into ROUTE 113's ash), the mountain (MT. PYRE, with Arnie's gravestones), the forest and the slate cave, from LibertyTwins' pack and [Team Aqua's Asset Repo](https://github.com/TeamAquasHideout/Team-Aquas-Asset-Repo).
+- RavePossum and Ruki: the palettes for SIDNEY's, PHOEBE's, GLACIA's, DRAKE's and WALLACE's rooms and AQUA HIDEOUT, from [Team Aqua's Asset Repo](https://github.com/TeamAquasHideout/Team-Aquas-Asset-Repo).
+
 ## Resources
 - [Sugimori Palettes and Sprites](https://www.pokecommunity.com/showthread.php?t=336945)
 - [DS Style Gen VI Sprites](https://www.pokecommunity.com/showthread.php?t=314422)

@@ -14631,6 +14631,24 @@ const struct ItemInfo gItemsInfo[] =
         .iconPic = gItemIcon_FameChecker,
         .iconPalette = gItemIconPalette_FameChecker,
     },
+
+    // Hoenn & Seek 2.3 P17: JUAN gives it with his BADGE (data/scripts/hoenn_cruise.inc);
+    // LILYCOVE's attendant and OLIVINE's steward ask for it.
+    [ITEM_CRUISE_TICKET] =
+    {
+        .name = ITEM_NAME("CRUISE TICKET"),
+        .price = 0,
+        .description = COMPOUND_STRING(
+            "The S.S. TIDAL's\n"
+            "weekend cruise from\n"
+            "LILYCOVE to OLIVINE."),
+        .importance = 1,
+        .pocket = POCKET_KEY_ITEMS,
+        .type = ITEM_USE_BAG_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
+        .iconPic = gItemIcon_EonTicket,
+        .iconPalette = gItemIconPalette_EonTicket,
+    },
 #endif
 
     [ITEM_EON_TICKET] =

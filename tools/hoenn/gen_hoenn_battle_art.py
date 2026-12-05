@@ -22,6 +22,26 @@ palette with optional morning/night ones), then:
     palette the tile already uses).
 
 A background can hold several "styles" (mockups); "style" picks the one that is built.
+A style may take "pal_from", a .pal file used as its day, morning and night palette before
+the overrides (the RavePossum E4, WALLACE and AQUA rooms are HnS's stadium/building art
+with his palettes).
+
+A background with "import" is a finished picture instead (Dec 4: Arnie's, the CFRU team's
+and RavePossum's art from LibertyTwins' GBA Sprites Pack and Team Aqua's Asset Repo; credits
+in graphics/hoenn/battle_bg_src/README.md): a 256x512 sheet whose top half is the scene's
+left screen block and whose bottom half its right one, as those packs ship them. It is
+cut into tiles, its colours packed into the scene's two palettes (nearest colours merged
+until every tile fits one palette of 15), and given:
+  * "evening"/"night": the same sheet recoloured (CFRU's Palette_Only files): each colour
+    takes the colour its pixels have there;
+  * otherwise "tint": "outdoor" makes evening and night palettes by tinting the day one
+    (indoor and cave pictures keep their day palette at every hour);
+  * "recolor": a named colour transform applied to the day colours before any "tint" ("ash": CFRU's snowy
+    field turned into ROUTE 113's ash fields; "fog": MT. PYRE's mist);
+  * "overlays": boxes of other sheets pasted on, {"from", "box": [x, y, w, h], "to": [x, y],
+    "clear": colours left out} (MT. PYRE: the SOUL HOUSE's gravestones on CFRU's mountain);
+  * "entry": the HnS background whose entry strip (and third palette) it uses.
+Columns a sheet leaves empty at its right edge (a 240-wide picture) repeat its last column.
 The scene is re-tiled afterwards (identical and mirrored tiles shared), so stamps cost
 only the tiles they touch. Output goes to graphics/battle_environment/hoenn_<name>/,
 src/data/graphics/hoenn_battle_environment.h (INCBINs) and src/data/hoenn_battle_art.h
@@ -146,13 +166,13 @@ class Scene:
         return tiles, ents
 
 
-def palettes(base, over):
+def palettes(base, over, pal_from=None):
     """The three palettes of a background with its overrides applied."""
     out = {}
-    day = read_pal(f"{GFX}/{base}/palette.pal")
+    day = read_pal(pal_from or f"{GFX}/{base}/palette.pal")
     for f in PAL_FILES:
         path = f"{GFX}/{base}/{f}.pal"
-        pal = read_pal(path) if os.path.exists(P(path)) else list(day)
+        pal = list(day) if pal_from or not os.path.exists(P(path)) else read_pal(path)
         pal = pal + [(0, 0, 0)] * (48 - len(pal))
         for i, rgb in over.get(f, {}).items():
             pal[int(i)] = tuple(rgb)
@@ -170,7 +190,174 @@ def build(name, bg, sprites, style_name):
         scene.ridge(r)
     for s in style.get("stamps", []):
         scene.stamp(sprites[s["sprite"]], *s["at"])
-    return scene, palettes(base, style.get("palettes", {})), base
+    return scene, palettes(base, style.get("palettes", {}), style.get("pal_from")), base
+
+
+# --- Imported pictures (Dec 4) ---------------------------------------------------------
+
+KEEP_ROWS = 20  # tile rows of each block that can show (the text box covers 112-159); the rest stay blank
+
+
+def load_sheet(path):
+    """A 256x512 sheet as rows of (r, g, b) in GBA 5-bit steps, right-edge padding filled."""
+    im = Image.open(P(path)).convert("RGBA")
+    w, h = im.size
+    assert (w, h) == (256, 512), (path, im.size)
+    px = im.load()
+    rows = [[(r >> 3 << 3, g >> 3 << 3, b >> 3 << 3) for (r, g, b, a) in (px[x, y] for x in range(w))] for y in range(h)]
+    for half in (0, 256):
+        top = rows[half:half + 112]
+        last = w
+        while last > 200 and all(r[last - 1] == top[0][last - 1] for r in top) \
+                and top[0][last - 1] in ((0, 0, 0), (248, 0, 248)):
+            last -= 1
+        for r in rows[half:half + 256]:
+            for x in range(last, w):
+                r[x] = r[last - 1]
+    return rows
+
+
+def recolor(c, how):
+    import colorsys
+    if how == "fog":
+        # MT. PYRE's mist: colours pulled toward a cool grey-lilac, a little paler.
+        h, s, v = colorsys.rgb_to_hsv(*(x / 255 for x in c))
+        r, g, b = colorsys.hsv_to_rgb(h, s * 0.55, v)
+        mist = (0.62, 0.62, 0.70)
+        r, g, b = (r * 0.72 + mist[0] * 0.28, g * 0.72 + mist[1] * 0.28, b * 0.72 + mist[2] * 0.28)
+        return tuple(min(248, int(x * 255) >> 3 << 3) for x in (r, g, b))
+    if how == "ash":
+        h, s, v = colorsys.rgb_to_hsv(*(x / 255 for x in c))
+        # Everything greys toward a warm ash: snow becomes pale ash, sky a yellowish haze.
+        s = s * 0.22 + 0.07
+        v = v * 0.86 + 0.04
+        r, g, b = colorsys.hsv_to_rgb(0.09, s, v)
+        return tuple(min(248, int(x * 255) >> 3 << 3) for x in (r, g, b))
+    raise ValueError(how)
+
+
+def tint(c, when):
+    r, g, b = c
+    if when == "palette_morning":  # evening light
+        r, g, b = r * 1.0 + 10, g * 0.86, b * 0.74
+    else:  # night
+        r, g, b = r * 0.42, g * 0.48, b * 0.72 + 16
+    return tuple(max(0, min(248, int(x))) >> 3 << 3 for x in (r, g, b))
+
+
+def pack(tilesets, n_pals=2, size=15):
+    """Assign each tile's colour set to one of n_pals palettes of `size`, or None."""
+    pals = []
+    order = sorted(set(tilesets), key=lambda t: (-len(t), sorted(t)))
+    where = {}
+    for ts in order:
+        best = None
+        for i, p in enumerate(pals):
+            u = len(p | ts)
+            if u <= size and (best is None or u - len(p) < best[0]):
+                best = (u - len(p), i)
+        if best is None:
+            if len(pals) == n_pals or len(ts) > size:
+                return None
+            pals.append(set(ts))
+            where[ts] = len(pals) - 1
+        else:
+            pals[best[1]] |= ts
+            where[ts] = best[1]
+    return [sorted(p) for p in pals], where
+
+
+def overlay(sheet, ov):
+    """Copy a box of another sheet onto this one (both halves), skipping its "clear" colours."""
+    src = load_sheet(ov["from"])
+    sx, sy, w, h = ov["box"]
+    clear = {tuple(c) for c in ov.get("clear", [[0, 0, 0]])}
+    for half in (0, 256):
+        tx, ty = ov["to"]
+        for y in range(h):
+            for x in range(w):
+                c = src[sy + y][sx + x]
+                if c not in clear:
+                    sheet[half + ty + y][tx + x] = c
+
+
+def build_import(name, bg):
+    day = load_sheet(bg["import"])
+    for ov in bg.get("overlays", []):
+        overlay(day, ov)
+    variants = {}
+    for f, key in (("palette_morning", "evening"), ("palette_night", "night")):
+        if key in bg:
+            v = load_sheet(bg[key])
+            votes = {}
+            for y in range(512):
+                for x in range(256):
+                    votes.setdefault(day[y][x], {}).setdefault(v[y][x], 0)
+                    votes[day[y][x]][v[y][x]] += 1
+            variants[f] = {c: max(m, key=m.get) for c, m in votes.items()}
+    # The 8x8 tiles that can show, as (block, col, row) -> pixels.
+    cells = {}
+    for col in range(COLS):
+        for row in range(KEEP_ROWS):
+            x0, y0 = (col % 32) * 8, (col // 32) * 256 + row * 8
+            cells[col, row] = [day[y0 + y][x0:x0 + 8] for y in range(8)]
+    merged = {}  # colour -> colour it was merged into
+
+    def rep(c):
+        while c in merged:
+            c = merged[c]
+        return c
+    while True:
+        sets = [frozenset(rep(c) for line in t for c in line) for t in cells.values()]
+        res = pack(sets)
+        if res:
+            break
+        # Merge the two closest colours (weighted RGB distance) and try again.
+        cols = sorted({c for t in sets for c in t})
+        d = lambda a, b: 3 * (a[0] - b[0]) ** 2 + 4 * (a[1] - b[1]) ** 2 + 2 * (a[2] - b[2]) ** 2
+        a, b = min(((a, b) for i, a in enumerate(cols) for b in cols[i + 1:]), key=lambda ab: d(*ab))
+        merged[b] = a
+    pals, where = res
+    while len(pals) < 2:
+        pals.append([])
+    scene = Scene.__new__(Scene)
+    scene.cells = {}
+    for col in range(COLS):
+        for row in range(ROWS):
+            if row >= KEEP_ROWS:
+                scene.cells[col, row] = [[[0] * 8 for _ in range(8)], 2]
+                continue
+            t = cells[col, row]
+            ts = frozenset(rep(c) for line in t for c in line)
+            p = where[ts]
+            scene.cells[col, row] = [[[pals[p].index(rep(c)) + 1 for c in line] for line in t], 2 + p]
+    entry = bg["entry"]
+    out = {}
+    for f in PAL_FILES:
+        path = f"{GFX}/{entry}/{f}.pal"
+        third = (read_pal(path) if os.path.exists(P(path)) else read_pal(f"{GFX}/{entry}/palette.pal"))
+        third = (third + [(0, 0, 0)] * 48)[32:48]
+        rows = []
+        for p in pals:
+            cs = [p[0] if p else (0, 0, 0)] + p
+            if f in variants:
+                cs = [variants[f].get(c, c) for c in cs]
+            else:
+                if "recolor" in bg:  # recoloured first, so evening and night darken the new colours
+                    cs = [recolor(c, bg["recolor"]) for c in cs]
+                if f != "palette" and bg.get("tint") == "outdoor":
+                    cs = [tint(c, f) for c in cs]
+            rows += cs + [(0, 0, 0)] * (16 - len(cs))
+        out[f] = rows + third
+    if merged:
+        print(f"  {name}: merged {len(merged)} colours to fit two palettes")
+    return scene, out, entry
+
+
+def build_any(name, bg, sprites, style_name=None):
+    if "import" in bg:
+        return build_import(name, bg)
+    return build(name, bg, sprites, style_name or bg["style"])
 
 
 def save_sheet(path, tiles, pal):
@@ -194,8 +381,8 @@ def mock(outdir):
     os.makedirs(outdir, exist_ok=True)
     for name, bg in cfg["backgrounds"].items():
         shots = []
-        for style_name in bg["styles"]:
-            scene, pals, _ = build(name, bg, cfg["sprites"], style_name)
+        for style_name in bg.get("styles", [None]):
+            scene, pals, _ = build_any(name, bg, cfg["sprites"], style_name)
             for f in PAL_FILES:
                 # Two 240x112 views (the area above the text box): the left edge and the far half.
                 im = scene.image(pals[f])
@@ -205,7 +392,7 @@ def mock(outdir):
         for i, s in enumerate(shots):
             grid.paste(s, ((i % 2) * 240, (i // 2) * 112))
         grid.resize((grid.width * 2, grid.height * 2), Image.NEAREST).save(os.path.join(outdir, f"{name}.png"))
-        print(name, "->", os.path.join(outdir, f"{name}.png"), "styles:", list(bg["styles"]))
+        print(name, "->", os.path.join(outdir, f"{name}.png"), "styles:", list(bg.get("styles", ["import"])))
 
 
 def main():
@@ -215,7 +402,7 @@ def main():
     art = cfg["art"]
     incbins, table, ids = [], [], {}
     for n, (name, bg) in enumerate(art["backgrounds"].items()):
-        scene, pals, base = build(name, bg, art["sprites"], bg["style"])
+        scene, pals, base = build_any(name, bg, art["sprites"])
         tiles, ents = scene.retile()
         out = f"{GFX}/hoenn_{name}"
         os.makedirs(P(out), exist_ok=True)
@@ -224,7 +411,7 @@ def main():
         for f in PAL_FILES:
             write_pal(f"{out}/{f}.pal", pals[f])
         for f in ["anim_tiles.png", "anim_map.bin"]:
-            shutil.copyfile(P(f"{GFX}/{base}/{f}"), P(f"{out}/{f}"))
+            shutil.copyfile(P(f"{GFX}/{bg.get('entry', base)}/{f}"), P(f"{out}/{f}"))
         c = "Hoenn" + camel(name)
         incbins += [
             f'const u32 gBattleEnvironmentTiles_{c}[] = INCBIN_U32("{out}/tiles.4bpp.smol");',
@@ -239,17 +426,30 @@ def main():
                      f"gBattleEnvironmentAnimTiles_{c}, gBattleEnvironmentAnimTilemap_{c}, "
                      f"{{gBattleEnvironmentPalette_{c}, gBattleEnvironmentPalette_{c}Morning, gBattleEnvironmentPalette_{c}Night}}}},")
         ids[name] = n
-        print(f"{name}: style {bg['style']}, {len(tiles)} tiles")
+        print(f"{name}: {bg.get('style', 'import')}, {len(tiles)} tiles")
 
     import gen_hoenn_battle_bgs as B  # map constants and rule lookup, shared with part 20a's generator
-    kept = json.load(open(P("data/hoenn/maps.json")))["items"]
-    rows = []
+    # Kept Hoenn maps, and (Dec 4) HnS's own maps and Hoenn & Seek's new ones.
+    kept = set(json.load(open(P("data/hoenn/maps.json")))["items"])
+    kept |= {n for n in os.listdir(P("data/maps")) if n.endswith(("_hns", "_hoenn"))}
+    rows, seen = [], set()
     for rule in art["maps"]:
-        for name in sorted(kept):
-            if name == rule["map"] or (rule["map"].endswith("_") and name.startswith(rule["map"])):
-                m = json.load(open(P("data/maps", name, "map.json")))
+        pats = rule["map"] if isinstance(rule["map"], list) else [rule["map"]]
+        names = [n for n in sorted(kept)
+                 if any(n == m or (m.endswith("_") and n.startswith(m)) for m in pats)]
+        assert names, "no map matches %s" % pats
+        assert rule["background"] in ids or rule["background"] == "none", rule["background"]
+        envs = rule["environment"] if isinstance(rule["environment"], list) else [rule["environment"]]
+        for name in names:
+            m = json.load(open(P("data/maps", name, "map.json")))
+            for env in envs:
+                if (m["id"], env) in seen:  # the first rule that names a map and environment wins
+                    continue
+                seen.add((m["id"], env))
+                if rule["background"] == "none":  # keeps a later prefix rule off this map
+                    continue
                 time = rule.get("time", "HOENN_BATTLE_BG_ANY_TIME")
-                rows.append(f"    {{{m['id']}, BATTLE_ENVIRONMENT_{rule['environment']}, "
+                rows.append(f"    {{{m['id']}, BATTLE_ENVIRONMENT_{env}, "
                             f"HOENN_BATTLE_BG_{rule['background'].upper()}, {time}}},")
 
     with open(P("src/data/graphics/hoenn_battle_environment.h"), "w") as f:

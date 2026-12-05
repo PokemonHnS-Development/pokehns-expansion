@@ -263,8 +263,8 @@ HoennSeek_Text_JennyBagFull:
 	.string "Case closed all the same!$"
 
 HoennSeek_Text_JennyDollOffer:
-	.string "Every JENNY has a GROWLITHE partner,\n"
-	.string "and every partner has a plush twin.\p"
+	.string "Every officer in my family has a\n"
+	.string "GROWLITHE, and every one has a plush.\p"
 	.string "My sisters and I give one to each\n"
 	.string "TRAINER who helps us out. Here!$"
 
@@ -292,7 +292,7 @@ HoennSeek_Text_JennyThirdOffer:
 	.string "My sisters said to give you these.$"
 
 HoennSeek_Text_JennyThirdAfter:
-	.string "Three regions, three JENNYs. If you\n"
+	.string "Three regions, three sisters. If you\n"
 	.string "ever want a badge, just say the word!$"
 
 HoennSeek_Text_JennyThanksBagFull:
