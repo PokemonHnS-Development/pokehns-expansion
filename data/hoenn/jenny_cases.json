@@ -37,7 +37,7 @@
       "gfx": "OBJ_EVENT_GFX_OFFICER_JENNY",
       "done": [
         "Johto's quieter thanks to you, {PLAYER}. ROCKET's leftovers are behind bars, and the ICE PATH's thief is fed.",
-        "If you're ever in KANTO, look for my big sister. Same face, same hair, worse jokes."
+        "If you ever meet my big sister in KANTO, say hi for me."
       ]
     },
     {
@@ -103,7 +103,6 @@
       "texts": {
         "brief": [
           "{PLAYER}! Thanks again for that name at PROF. ELM's lab. {RIVAL}'s gone to ground, but I'll find him.",
-          "My sisters work KANTO and HOENN, by the way. We all look alike, so don't let it confuse you.",
           "Meanwhile, a little girl's SENTRET bolted this morning. Some men in black came through town, and it panicked.",
           "Men in black... I'll keep an eye out. Could you check ROUTE 30's berry trees? A hungry SENTRET goes where the food is."
         ],
@@ -408,8 +407,9 @@
       ],
       "texts": {
         "brief": [
-          "Oh! A TRAINER! Hi! I'm OFFICER JENNY. The new one. HOENN is my very first posting!",
-          "My big sisters work JOHTO and KANTO, chasing TEAM ROCKET. HOENN's a lot quieter. But I've got a case!",
+          "Hi there! I'm OFFICER JENNY!",
+          "...Oh? You look like you know me. No, we've never met! You probably met one of my sisters.",
+          "This is my very first posting, and I've already got a case!",
           "Every morning, someone leaves little gifts on OLDALE's doorsteps. A pebble. An ORAN BERRY. A shiny bottle cap.",
           "Nobody's hurt and nothing's missing. But a mystery is a mystery! The tracks lead to ROUTE 101. Would you take a look?"
         ],
@@ -463,7 +463,7 @@
         }
       ],
       "texts": {
-        "call": "It's OFFICER JENNY, the HOENN one! I'm in DEWFORD now. Somebody squashes the kids' sandcastles every night. This town needs us!",
+        "call": "It's OFFICER JENNY! I'm in DEWFORD now. Somebody squashes the kids' sandcastles every night. This town needs us!",
         "wait": "It's OFFICER JENNY! DEWFORD's kids are upset, but I need a partner who knows HOENN. Come back once you've earned two HOENN BADGES!",
         "brief": [
           "{PLAYER}! Every morning, the sandcastles on DEWFORD's beach are flat. Squashed right in the middle, like a giant hand!",
