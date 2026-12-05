@@ -49,8 +49,11 @@
 #include "event_data.h"
 #include "hoenn.h"
 #include "hoenn_hints.h"
+#include "rtc.h"
 #include "script.h"
+#include "data.h"
 #include "constants/items.h"
+#include "constants/opponents.h"
 #include "constants/hoenn_events.h"
 #include "constants/hoenn_events_2_1.h"
 
@@ -86,6 +89,8 @@ struct HoennJennyCase
     u8 gateCount;
     const struct HoennHintCond *done; // event leads: done when these hold
     u8 doneCount;
+    const struct HoennHintCond *leadAppears; // the lead object is only out while these hold (P11b: PETREL at night)
+    u8 leadAppearsCount;
     const struct HoennJennyWait *waits; // the first whose conditions hold (the last always does)
     u8 waitCount;
     const u8 *texts[HOENN_JENNY_TEXT_COUNT]; // HOENN_JENNY_TEXT_* (TEXT_WAIT and TEXT_DONE come from elsewhere)
@@ -176,14 +181,38 @@ void HoennUpdateJenny(void)
          && !(i == HOENN_JENNY_JOHTO && takeover && Solved(r) < r->caseCount))
             FlagClear(r->hideFlag);
         if (Solved(r) < r->caseCount && Step(r) == HOENN_JENNY_STEP_BRIEFED
-         && c->leadKind != JENNY_LEAD_EVENT && c->leadMap == map)
+         && c->leadKind != JENNY_LEAD_EVENT && c->leadMap == map
+         && HoennHintConditionsHold(c->leadAppears, c->leadAppearsCount))
             FlagClear(r->leadFlag);
     }
+    // P11b: VIRIDIAN's gauntlet objects only come out during its scene (hoenn_jenny.inc).
+    FlagSet(FLAG_HOENN_JENNY_HIDE_GAUNTLET_1);
+    FlagSet(FLAG_HOENN_JENNY_HIDE_GAUNTLET_2);
+    FlagSet(FLAG_HOENN_JENNY_HIDE_GAUNTLET_3);
+    FlagSet(FLAG_HOENN_JENNY_HIDE_GAUNTLET_4);
     // Aidan, Dec 4: she isn't idle while ROCKET holds the city.
     if (takeover && Solved(&sJennyRegions[HOENN_JENNY_JOHTO]) < sJennyRegions[HOENN_JENNY_JOHTO].caseCount)
         FlagClear(FLAG_HOENN_JENNY_HIDE_STANDOFF);
     else
         FlagSet(FLAG_HOENN_JENNY_HIDE_STANDOFF);
+}
+
+// P11b: KANTO's executives and grunts (Emerald's unused slots, gen_hoenn_ids.py's
+// LATE_TRAINERS). src/hoenn_scaling.c gives them the progress ladder, never below
+// their own levels (60-71), so a case done late still fights at your level.
+static const u16 sJennyTrainers[] = {
+    TRAINER_LUCAS_2, TRAINER_MIKE_1, TRAINER_GRUNT_UNUSED, TRAINER_CINDY_2, TRAINER_GINA_AND_MIA_2,
+    TRAINER_AMY_AND_LIV_3, TRAINER_BRENDAN_PLACEHOLDER, TRAINER_LEAF,
+};
+
+bool32 HoennIsJennyTrainer(const struct Trainer *trainer)
+{
+    u32 i;
+
+    for (i = 0; i < ARRAY_COUNT(sJennyTrainers); i++)
+        if (GetTrainerStructFromId(sJennyTrainers[i]) == trainer)
+            return TRUE;
+    return FALSE;
 }
 
 // specialvar VAR_RESULT, HoennJennyState (VAR_0x8004 = HOENN_JENNY_<REGION>):
@@ -254,6 +283,7 @@ void HoennJennyBriefed(void)
 
     if (Solved(r) < r->caseCount && Step(r) == HOENN_JENNY_STEP_NEW)
         VarSet(r->var, Solved(r) * HOENN_JENNY_STEPS + HOENN_JENNY_STEP_BRIEFED);
+    HoennUpdateJenny(); // a lead on this very map comes out once you move (P11b: PETREL)
 }
 
 // special HoennJennyLeadDone (VAR_0x8004 = region): the lead's script finished

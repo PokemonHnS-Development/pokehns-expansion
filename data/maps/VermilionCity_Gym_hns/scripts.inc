@@ -257,6 +257,7 @@ VermilionCity_Gym_EventScript_Horton::
 VermilionCity_Gym_EventScript_Surge::
 	lock
 	faceplayer
+	call HoennSeek_EventScript_JennyMention_SQUAD_0 @ Hoenn & Seek 2.3 P11b: JENNY's KANTO case
 	goto_if_set FLAG_DEFEATED_VERMILION_GYM, VermilionCity_Gym_EventScript_Surge_Defeated
 	msgbox VermilionGym_Text_LtSurgeIntro, MSGBOX_DEFAULT
 	trainerbattle_no_intro TRAINER_LTSURGE_HNS, VermilionGym_Text_LtSurgeWinLoss

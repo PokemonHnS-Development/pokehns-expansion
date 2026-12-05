@@ -92,6 +92,90 @@ HoennSeek_EventScript_JennyMention_ICE_THIEF_0::
 	closemessage
 	return
 
+@ LT. SURGE (VermilionCity_Gym_hns)
+HoennSeek_EventScript_JennyMention_SQUAD_0::
+	goto_if_set FLAG_HOENN_JENNY_TOLD_SQUIRTLE, HoennSeek_EventScript_JennyMentionReturn
+	goto_if_lt VAR_HOENN_JENNY_KANTO, 4, HoennSeek_EventScript_JennyMentionReturn
+	lock
+	faceplayer
+	msgbox HoennSeek_Text_JennyMention_SQUAD_0, MSGBOX_DEFAULT
+	setflag FLAG_HOENN_JENNY_TOLD_SQUIRTLE
+	closemessage
+	return
+
+@ the POWER PLANT manager (HoennSeek_EventScript_PowerPlantManager)
+HoennSeek_EventScript_JennyMention_LOOKOUT_0::
+	goto_if_set FLAG_HOENN_JENNY_TOLD_LOOKOUT, HoennSeek_EventScript_JennyMentionReturn
+	goto_if_lt VAR_HOENN_JENNY_KANTO, 8, HoennSeek_EventScript_JennyMentionReturn
+	lock
+	faceplayer
+	msgbox HoennSeek_Text_JennyMention_LOOKOUT_0, MSGBOX_DEFAULT
+	setflag FLAG_HOENN_JENNY_TOLD_LOOKOUT
+	closemessage
+	return
+
+@ MISTY (CeruleanCity_Gym_EventScript_Misty)
+HoennSeek_EventScript_JennyMention_LOOKOUT_1::
+	goto_if_set FLAG_HOENN_JENNY_TOLD_LOOKOUT_2, HoennSeek_EventScript_JennyMentionReturn
+	goto_if_lt VAR_HOENN_JENNY_KANTO, 8, HoennSeek_EventScript_JennyMentionReturn
+	lock
+	faceplayer
+	msgbox HoennSeek_Text_JennyMention_LOOKOUT_1, MSGBOX_DEFAULT
+	setflag FLAG_HOENN_JENNY_TOLD_LOOKOUT_2
+	closemessage
+	return
+
+HoennSeek_EventScript_JennyLead_LOOKOUT::
+	lock
+	faceplayer
+	msgbox HoennSeek_Text_Jenny_LOOKOUT_Lead, MSGBOX_DEFAULT
+	trainerbattle_no_intro TRAINER_LUCAS_2, HoennSeek_Text_Jenny_LOOKOUT_LeadWon
+	msgbox HoennSeek_Text_Jenny_LOOKOUT_LeadAfter, MSGBOX_DEFAULT
+	setvar VAR_0x8004, HOENN_JENNY_KANTO
+	goto HoennSeek_EventScript_JennyLeadDone
+
+@ ERIKA (CeladonCity_Gym_EventScript_Erika)
+HoennSeek_EventScript_JennyMention_BACK_ROOM_0::
+	goto_if_set FLAG_HOENN_JENNY_TOLD_BACK_ROOM, HoennSeek_EventScript_JennyMentionReturn
+	goto_if_lt VAR_HOENN_JENNY_KANTO, 12, HoennSeek_EventScript_JennyMentionReturn
+	lock
+	faceplayer
+	msgbox HoennSeek_Text_JennyMention_BACK_ROOM_0, MSGBOX_DEFAULT
+	setflag FLAG_HOENN_JENNY_TOLD_BACK_ROOM
+	closemessage
+	return
+
+HoennSeek_EventScript_JennyLead_BACK_ROOM::
+	lock
+	faceplayer
+	msgbox HoennSeek_Text_Jenny_BACK_ROOM_Lead, MSGBOX_DEFAULT
+	trainerbattle_no_intro TRAINER_MIKE_1, HoennSeek_Text_Jenny_BACK_ROOM_LeadWon
+	msgbox HoennSeek_Text_Jenny_BACK_ROOM_LeadAfter, MSGBOX_DEFAULT
+	setvar VAR_0x8004, HOENN_JENNY_KANTO
+	goto HoennSeek_EventScript_JennyLeadDone
+
+@ MR. FUJI (HoennSeek_EventScript_FujiJournal)
+HoennSeek_EventScript_JennyMention_SHADOWS_0::
+	goto_if_set FLAG_HOENN_JENNY_TOLD_SHADOWS, HoennSeek_EventScript_JennyMentionReturn
+	goto_if_lt VAR_HOENN_JENNY_KANTO, 16, HoennSeek_EventScript_JennyMentionReturn
+	lock
+	faceplayer
+	msgbox HoennSeek_Text_JennyMention_SHADOWS_0, MSGBOX_DEFAULT
+	setflag FLAG_HOENN_JENNY_TOLD_SHADOWS
+	closemessage
+	return
+
+@ BLUE (ViridianCity_Gym_EventScript_Blue)
+HoennSeek_EventScript_JennyMention_GAUNTLET_0::
+	goto_if_set FLAG_HOENN_JENNY_TOLD_GAUNTLET, HoennSeek_EventScript_JennyMentionReturn
+	goto_if_lt VAR_HOENN_JENNY_KANTO, 20, HoennSeek_EventScript_JennyMentionReturn
+	lock
+	faceplayer
+	msgbox HoennSeek_Text_JennyMention_GAUNTLET_0, MSGBOX_DEFAULT
+	setflag FLAG_HOENN_JENNY_TOLD_GAUNTLET
+	closemessage
+	return
+
 @ PROF. BIRCH (his lab, HoennSeek_EventScript_Birch)
 HoennSeek_EventScript_JennyMention_ZIGZAGOON_0::
 	goto_if_set FLAG_HOENN_JENNY_TOLD_ZIGZAGOON, HoennSeek_EventScript_JennyMentionReturn
@@ -324,7 +408,136 @@ HoennSeek_Text_JennyMention_ICE_THIEF_0::
 	.string "OFFICER JENNY told me about her\nICE PATH thief. A SNEASEL, just as\lI said.\pClaws, not boots. A dragon TAMER\nlearns to read tracks long before\lshe learns to battle.$"
 
 HoennSeek_Text_Jenny_KANTO_Done::
-	.string "KANTO's cases are closed. Thank\nyou, {PLAYER}.$"
+	.string "KANTO's quiet, {PLAYER}. Quieter\nthan it's been in three years.\pMy sisters owe me a dinner for\nevery case you closed.\lI'm collecting.$"
+
+HoennSeek_Text_Jenny_SQUAD_Brief::
+	.string "Hi, I'm OFFICER JENNY! ...Oh? No,\nwe haven't met before. You\lprobably met one of my sisters!\pYou're {PLAYER}? My little sister\nin JOHTO wrote that you're good\lat this.\pSomething odd here. People soaked\non ROUTE 6, TRAINERS falling into\lholes, and SQUIRTLE in sunglasses\lseen around the docks at night.\pPranks, maybe. Or a gang. I want\nto know who's leading them.$"
+
+HoennSeek_Text_Jenny_SQUAD_Remind::
+	.string "The SQUIRTLE gang. ROUTE 6 by day,\nthe docks at night. Find out who's\lin charge.$"
+
+HoennSeek_Text_Jenny_SQUAD_Already::
+	.string "The SQUIRTLE gang? You found them\nbefore I did?\pAnd their leader joined you. The\nfire brigade's going to\lbe jealous.$"
+
+HoennSeek_Text_Jenny_SQUAD_Report::
+	.string "Not ROCKET. Just a gang of\nSQUIRTLE with good hearts.\l...Good. I've had enough of ROCKET\lfor one lifetime.\pHere. I confiscated this from a\nsmuggler. It's better in a\lTRAINER's hands than in my\levidence locker.$"
+
+HoennSeek_Text_Jenny_SQUAD_Move::
+	.string "Something's off in CERULEAN. The\nPOWER PLANT, a stolen part, people\lin black on the cape. I'm\lheading there.$"
+
+HoennSeek_Text_JennyMention_SQUAD_0::
+	.string "Hey, kid! The OFFICER says a gang\nof SQUIRTLE out-hosed my whole\lfire drill!\pThose little guys are TOUGH! I'd\ntake 'em in my platoon any day!$"
+
+HoennSeek_Text_Jenny_LOOKOUT_Call::
+	.string "It's OFFICER JENNY, in CERULEAN.\nSomeone stole a part from the\lPOWER PLANT. Come by once you're\lup this way.$"
+
+HoennSeek_Text_Jenny_LOOKOUT_Brief::
+	.string "You got the part back. The plant's\nhumming again. Nice work.\pBut the thief didn't work alone.\nSomeone was posted on the cape\lpast NUGGET BRIDGE, watching\lthe road.\pBlack uniform, and a man who\nlaughed at the guards. That's an\lexecutive, not a grunt. Go\land see.$"
+
+HoennSeek_Text_Jenny_LOOKOUT_Remind::
+	.string "The lookout's on ROUTE 25, out by\nthe cape past NUGGET BRIDGE. He's\lan executive. Be ready.$"
+
+HoennSeek_Text_Jenny_LOOKOUT_Lead::
+	.string "You! The SLOWPOKE WELL, the RADIO\nTOWER... and now my cape?\pI'm still the scariest guy in\nROCKET, kid. Disbanded or not!$"
+
+HoennSeek_Text_Jenny_LOOKOUT_LeadWon::
+	.string "Again?! You again?!$"
+
+HoennSeek_Text_Jenny_LOOKOUT_LeadAfter::
+	.string "Fine! The part was a job for cash.\nROCKET's gone...\pBut PETREL says the boss will come\nback, and ARIANA believes him.\l...See you, kid!$"
+
+HoennSeek_Text_Jenny_LOOKOUT_Report::
+	.string "He threw a smoke bomb and was gone\nbefore I got there? That's PROTON.\lMy sister in JOHTO had his file.\pHe'll turn up again. They always\ndo. Take this. A SCARF that fast\lshould be on someone who can\lkeep up.$"
+
+HoennSeek_Text_Jenny_LOOKOUT_Move::
+	.string "PETREL's next. He loves a\ndisguise, and ROCKET always liked\lCELADON. I'll meet you there.$"
+
+HoennSeek_Text_Jenny_LOOKOUT_Wait0::
+	.string "The POWER PLANT's down because\nsomeone stole a part. That's your\lfirst job in this town, not mine.\pFind the part and get it back to\nthe plant. Then come and see me.$"
+
+HoennSeek_Text_JennyMention_LOOKOUT_0::
+	.string "OFFICER JENNY collared the lookout\ntoo! The whole crew's behind bars\lnow. The generator's never run\lso well!$"
+
+HoennSeek_Text_JennyMention_LOOKOUT_1::
+	.string "A ROCKET on MY cape, watching MY\nGYM? Good thing JENNY's on it. And\lyou, I guess.$"
+
+HoennSeek_Text_Jenny_BACK_ROOM_Call::
+	.string "OFFICER JENNY, in CELADON.\nSomebody's trying the GAME\lCORNER's back door at night. Come\lby when you've a few KANTO BADGES.$"
+
+HoennSeek_Text_Jenny_BACK_ROOM_Brief::
+	.string "The GAME CORNER was ROCKET's front\nthree years ago, with their\lhideout right under it. Sealed\ltight now.\pBut somebody's been trying the\nback door at night. The night\ljanitor says it isn't him.\pGo round the side after dark and\ntake a look. I'll watch the front.$"
+
+HoennSeek_Text_Jenny_BACK_ROOM_Remind::
+	.string "The alley beside the GAME CORNER,\nafter dark. Whoever's in it, he\lisn't the janitor.$"
+
+HoennSeek_Text_Jenny_BACK_ROOM_Lead::
+	.string "...Evening. Just the janitor.\nNothing to see.\p...Bah. You saw through me as the\nDIRECTOR, too. Fine, no costume\lthis time!\pThis was OUR building. GIOVANNI's\noffice was right under your feet!$"
+
+HoennSeek_Text_Jenny_BACK_ROOM_LeadWon::
+	.string "Unmasked twice by the same kid...$"
+
+HoennSeek_Text_Jenny_BACK_ROOM_LeadAfter::
+	.string "ARIANA and ARCHER are waiting\nwhere it all started. Not that\lyou'll get past them!$"
+
+HoennSeek_Text_Jenny_BACK_ROOM_Report::
+	.string "PETREL slipped off in his mop and\noveralls while I radioed it in. Of\lcourse he did.\pWhere it all started... VIRIDIAN.\nNot yet. They'll keep. Take this\lORB. It hits hard, like you.$"
+
+HoennSeek_Text_Jenny_BACK_ROOM_Move::
+	.string "LAVENDER's had reports too, and\nthose are stranger. Meet me there.$"
+
+HoennSeek_Text_Jenny_BACK_ROOM_Wait0::
+	.string "You're new to KANTO, aren't you?\nThis one's rough.\pCome back with a few more\nKANTO BADGES.$"
+
+HoennSeek_Text_JennyMention_BACK_ROOM_0::
+	.string "OFFICER JENNY told me she caught\nsomeone outside the GAME CORNER...\pI do wish they'd tear that place\ndown and plant a garden instead.$"
+
+HoennSeek_Text_Jenny_SHADOWS_Call::
+	.string "It's OFFICER JENNY, in LAVENDER.\nPeople say their shadows grin at\lthem at night. Come by once you've\la few more BADGES.$"
+
+HoennSeek_Text_Jenny_SHADOWS_Brief::
+	.string "People here say their shadows grin\nat them at night. I came thinking\lROCKET was spooking the\ltown again.\pThey did terrible things in the\nold tower. But nothing in black's\lbeen seen.\pI don't think this one's human.\nFollow the shadows at night and\ltell me what you find.$"
+
+HoennSeek_Text_Jenny_SHADOWS_Remind::
+	.string "The grinning shadows. At night,\nhere and along ROUTE 8.\lFollow them.$"
+
+HoennSeek_Text_Jenny_SHADOWS_Already::
+	.string "The grinning shadows? You caught\nthe culprit already?\p...A GENGAR. Of course it was.$"
+
+HoennSeek_Text_Jenny_SHADOWS_Report::
+	.string "A GENGAR. Not ROCKET, a GENGAR\nwith a sense of humour. MR. FUJI\llaughed for a full minute.\pHere. Two PP MAX, for keeping a\nstraight face better than he did.$"
+
+HoennSeek_Text_Jenny_SHADOWS_Move::
+	.string "The last word I've got is\nVIRIDIAN. ROCKET's old boss ran\lthe GYM there, you know.\pFind me there once you've earned\nthe right to walk in.$"
+
+HoennSeek_Text_Jenny_SHADOWS_Wait0::
+	.string "LAVENDER's a quiet town. Something\nhere isn't, at night.\pCome back with a couple more KANTO\nBADGES. This one needs a\lsteady TRAINER.$"
+
+HoennSeek_Text_JennyMention_SHADOWS_0::
+	.string "JENNY told me about the GENGAR.\nIt's only lonely, I think.\pLAVENDER is a quiet town for a\nPOKéMON that likes to laugh.$"
+
+HoennSeek_Text_Jenny_GAUNTLET_Call::
+	.string "OFFICER JENNY. I'm in VIRIDIAN,\noutside the GYM. Everyone ROCKET\lhas left is gathering here. Come\lwhen you can walk into that GYM.$"
+
+HoennSeek_Text_Jenny_GAUNTLET_Brief::
+	.string "The GYM's leader was ROCKET's boss\nonce. Everyone ROCKET has left in\lKANTO is gathering at his\ldoor tonight.\pGrunts, PROTON, PETREL, and ARIANA\nand ARCHER at the front. They\lthink he's coming back.\pI'm going in, and I want you\nbeside me. Once we start, there's\lno stopping to heal.$"
+
+HoennSeek_Text_Jenny_GAUNTLET_Remind::
+	.string "They're still at the GYM's door.\nOnce we start there's no stopping\lto heal.$"
+
+HoennSeek_Text_Jenny_GAUNTLET_Report::
+	.string "Their boss had a son. Red hair, a\ntemper. Left home young.\pMy sister in JOHTO asked you a\nboy's name at PROF. ELM's lab.\l{RIVAL}, wasn't it?\p...Same boy. Funny how things come\naround. He's not his father. I\lhope he knows that.\pThis is for you. I won't need it.\nI'm a police officer, not\la TRAINER.$"
+
+HoennSeek_Text_Jenny_GAUNTLET_Move::
+	.string "KANTO's yours to enjoy now,\n{PLAYER}. Thank you. I mean it.$"
+
+HoennSeek_Text_Jenny_GAUNTLET_Already::
+	.string "They're all beaten already?\n...Then you've done my job for me.$"
+
+HoennSeek_Text_Jenny_GAUNTLET_Wait0::
+	.string "ROCKET's old boss ran this GYM.\nEveryone they've got left is\ldrifting back here.\pCome back once you've earned the\nright to walk in. Seven\lKANTO BADGES.$"
+
+HoennSeek_Text_JennyMention_GAUNTLET_0::
+	.string "JENNY cleared the creeps off my\ndoorstep? About time.\pARIANA kept asking me when the\n“real leader” was coming back.\lAs if!$"
 
 HoennSeek_Text_Jenny_HOENN_Done::
 	.string "HOENN's sleeping soundly, {PLAYER}.\nMy sisters still don't believe me\labout the WAILORD.\pIf anything comes up, I'll call\nyou first. It'll be a POKéMON,\lthough. It's always a POKéMON.$"
