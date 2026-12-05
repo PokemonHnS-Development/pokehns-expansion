@@ -108,5 +108,6 @@
 #define HOENN_CALL_JUAN_CHAIN (HOENN_CALL_21_LANE_B_FIRST + 8) // 2.3 P9d: May was in JUAN's audience
 #define HOENN_CALL_FESTIVALS   (HOENN_CALL_21_LANE_B_FIRST + 9) // 2.3 P6: Brendan, Hoenn's festival days (+5..+8 are 2.3 P9's chains)
 #define HOENN_CALL_JENNY       (HOENN_CALL_21_LANE_B_FIRST + 10) // 2.3 P11: OFFICER JENNY calls from her new city (all three sisters)
+#define HOENN_CALL_CRUISE      (HOENN_CALL_21_LANE_B_FIRST + 11) // 2.3 P17: May, the S.S. TIDAL sails weekend cruises to JOHTO
 
 #endif // GUARD_CONSTANTS_HOENN_PHONE_H

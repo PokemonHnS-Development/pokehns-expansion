@@ -26,7 +26,7 @@
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
-      "script": "SSTidalCorridor_EventScript_ExitSailor",
+      "script": "HoennSeek_EventScript_CruiseExitSailor",
       "flag": "0"
     },
     {
@@ -39,48 +39,48 @@
       "movement_range_y": 2,
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
-      "script": "SSTidalCorridor_EventScript_Sailor",
+      "script": "HoennSeek_EventScript_CruiseDeckhand",
       "flag": "0"
     },
     {
-      "graphics_id": "OBJ_EVENT_GFX_EXPERT_M",
+      "graphics_id": "OBJ_EVENT_GFX_EXPLORER_BRIDGETTE",
       "x": 9,
       "y": 2,
       "elevation": 3,
-      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
-      "movement_range_x": 1,
-      "movement_range_y": 1,
-      "trainer_type": "TRAINER_TYPE_NONE",
-      "trainer_sight_or_berry_tree_id": "0",
-      "script": "SSTidalCorridor_EventScript_Briney",
-      "flag": "FLAG_HIDE_SS_TIDAL_CORRIDOR_MR_BRINEY"
-    },
-    {
-      "graphics_id": "OBJ_EVENT_GFX_WINGULL",
-      "x": 7,
-      "y": 2,
-      "elevation": 3,
-      "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
-      "movement_range_x": 1,
-      "movement_range_y": 1,
-      "trainer_type": "TRAINER_TYPE_NONE",
-      "trainer_sight_or_berry_tree_id": "0",
-      "script": "SSTidalCorridor_EventScript_Peeko",
-      "flag": "FLAG_HIDE_SS_TIDAL_CORRIDOR_MR_BRINEY"
-    },
-    {
-      "local_id": "LOCALID_SS_TIDAL_SCOTT",
-      "graphics_id": "OBJ_EVENT_GFX_SCOTT",
-      "x": 9,
-      "y": 10,
-      "elevation": 3,
-      "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
+      "movement_type": "MOVEMENT_TYPE_FACE_UP",
       "movement_range_x": 0,
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
-      "script": "0x0",
-      "flag": "FLAG_HIDE_SS_TIDAL_CORRIDOR_SCOTT"
+      "script": "HoennSeek_EventScript_CruiseBridgette",
+      "flag": "FLAG_HOENN_CRUISE_HIDE_BRIDGETTE"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_SKYDIVER_AIDAN",
+      "x": 13,
+      "y": 2,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_UP",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "HoennSeek_EventScript_CruiseAidan",
+      "flag": "FLAG_HOENN_CRUISE_HIDE_AIDAN"
+    },
+    {
+      "local_id": "LOCALID_SS_TIDAL_SCOTT",
+      "graphics_id": "OBJ_EVENT_GFX_ATHLETE_BROCK",
+      "x": 9,
+      "y": 10,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "HoennSeek_EventScript_CruiseBrock",
+      "flag": "FLAG_HOENN_CRUISE_HIDE_BROCK"
     }
   ],
   "warp_events": [

@@ -170,6 +170,7 @@ static void UpdateSurfMonOverlay(struct Sprite *sprite)
     subpriority = gSprites[gPlayerAvatar.spriteId].subpriority - 1;
     sprite->subpriority = subpriority;
 
+    sprite->invisible = linkedSprite->invisible; // Hoenn & Seek (2.3 P17): hidden with the player (hideplayer, the cruise's voyage shots)
     if (linkedSprite->animNum < MOVEMENT_ACTION_DELAY_16)
     {
         sprite->x = linkedSprite->x;

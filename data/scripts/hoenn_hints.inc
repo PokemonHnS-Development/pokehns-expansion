@@ -1610,6 +1610,9 @@ HoennSeek_Text_Hint_LineStoryFestivalLanterns::
 HoennSeek_Text_Hint_LineStoryFestivalFish::
 	.string "SLATEPORT's fish market opens at\ndawn on TUESDAYS, THURSDAYS and\lSATURDAYS. It's gone by ten!$"
 
+HoennSeek_Text_Hint_LineStorySsTidalCruise::
+	.string "On weekends the S.S. TIDAL sails a\ncruise between LILYCOVE and\lOLIVINE. You can watch it cross\lthe sea, or just nap in a cabin!$"
+
 HoennSeek_Text_Hint_LineStorySquirtleSquad::
 	.string "Have you been down ROUTE 6? A gang\nof SQUIRTLE plays south of the\lpond, mornings and days.\pTheir leader wears sunglasses!\nWatch your step around\lthem, though.$"
 

@@ -322,7 +322,7 @@
 #define FLAG_HOENN_RYAN_HIDE_PYRAMID (HOENN_21_LANE_B_FLAGS + 0x5D)
 // (HOENN_21_LANE_B_DAILY + 0) is free again since 2.1-36c (it was RYAN's run of the day).
 #define VAR_HOENN_RYAN_TURN          (HOENN_21_LANE_B_VARS + 10)    // rants said (they take turns)
-// (HOENN_21_LANE_B_VARS + 11..13) are free again since 2.1-36c (THE LIBRARIAN's phrase, entry and turn).
+// (HOENN_21_LANE_B_VARS + 11) is free again since 2.1-36c (THE LIBRARIAN's phrase); +12 and +13 are 2.3 P17's cruise vars.
 // 2.3 P6: festival days (src/hoenn_festivals.c). Shared flags +0x0A-0x0F and +0x38-0x3B,
 // 2.1 lane B weekly +0/+1 (other 2.3 parts took shared +0x08/0x09, +0x10-0x37).
 #define FLAG_HOENN_FESTIVAL_HIDE_MARKET   (HOENN_21_FLAGS_SHARED + 0x0A) // set = GOLDENROD's market is packed away (every map load)
@@ -395,5 +395,30 @@
 #define HOENN_JENNY_TEXT_DONE     5 // the region's line once every case is solved
 #define HOENN_JENNY_TEXT_ALREADY  6 // BRIEF_DONE: "you already did it?"
 #define HOENN_JENNY_TEXT_CALL     7 // the move-on call, from her new city (the case she's on now)
+
+// 2.3 P17: the S.S. TIDAL's weekend cruise between LILYCOVE and OLIVINE
+// (src/hoenn_cruise.c explains it). Lane B's free flags +0x60 on, and two of its
+// free vars (+12, +13; +11 stays free).
+#define HOENN_23_CRUISE_FLAGS              (HOENN_21_LANE_B_FLAGS + 0x60) // 16 flags: +0x60-0x6F
+#define FLAG_HOENN_CRUISE_HIDE_DOCKED      (HOENN_23_CRUISE_FLAGS + 0)  // set = no S.S. TIDAL or steward at OLIVINE's pier (weekdays; every map load)
+#define FLAG_HOENN_CRUISE_TAKEN            (HOENN_23_CRUISE_FLAGS + 1)  // finished a cruise (the journal's found)
+#define FLAG_HOENN_CALL_CRUISE             (HOENN_23_CRUISE_FLAGS + 2)  // May's call about the cruise rang
+#define FLAG_HOENN_CRUISE_AWAY_BRIDGETTE   (HOENN_23_CRUISE_FLAGS + 3)  // set = she's on the cruise this weekend, not on ROUTE 111 (every map load)
+#define FLAG_HOENN_CRUISE_AWAY_AIDAN       (HOENN_23_CRUISE_FLAGS + 4)
+#define FLAG_HOENN_CRUISE_AWAY_BROCK       (HOENN_23_CRUISE_FLAGS + 5)
+#define FLAG_HOENN_CRUISE_HIDE_BRIDGETTE   (HOENN_23_CRUISE_FLAGS + 6)  // set = she isn't aboard (every map load)
+#define FLAG_HOENN_CRUISE_HIDE_AIDAN       (HOENN_23_CRUISE_FLAGS + 7)
+#define FLAG_HOENN_CRUISE_HIDE_BROCK       (HOENN_23_CRUISE_FLAGS + 8)
+#define FLAG_HOENN_CRUISE_ANNOUNCED        (HOENN_23_CRUISE_FLAGS + 9)  // the corridor's welcome chime has played this trip
+#define VAR_HOENN_CRUISE_SCENE             (HOENN_21_LANE_B_VARS + 12) // watching the voyage: trip << 4 | shot + 1 (0 = no scene)
+#define VAR_HOENN_CRUISE_TRIP              (HOENN_21_LANE_B_VARS + 13) // aboard to relax: HOENN_CRUISE_TO_* (| HOENN_CRUISE_ARRIVED after the nap; 0 = not aboard)
+// Trips (VAR_0x8004 for HoennCruiseBegin, the low bits of VAR_HOENN_CRUISE_TRIP).
+#define HOENN_CRUISE_TO_OLIVINE    1
+#define HOENN_CRUISE_TO_LILYCOVE   2
+#define HOENN_CRUISE_ARRIVED       0x10
+// The voyage's shots (VAR_0x8007 after HoennCruiseShotSetup).
+#define HOENN_CRUISE_SHOT_PASS     0 // the ship sails across the screen, then the next shot
+#define HOENN_CRUISE_SHOT_ARRIVE   1 // the ship sails in to the pier and stops: the trip ends here
+#define HOENN_CRUISE_SHOT_HARBOR   2 // LILYCOVE's harbor: the ship is already in, the trip ends here
 
 #endif // GUARD_CONSTANTS_HOENN_EVENTS_2_1_H
