@@ -20,6 +20,7 @@ HoennSeek_EventScript_PhoneEvent21LaneB::
 	case HOENN_CALL_JUAN_CHAIN, HoennSeek_EventScript_CallJuanChain @ 2.3 P9d
 	case HOENN_CALL_FESTIVALS, HoennSeek_EventScript_CallFestivals @ 2.3 P6 (hoenn_festivals.inc)
 	case HOENN_CALL_JENNY, HoennSeek_EventScript_CallJenny @ 2.3 P11 (hoenn_jenny.inc)
+	case HOENN_CALL_CRUISE, HoennSeek_EventScript_CallCruise @ 2.3 P17 (hoenn_cruise.inc)
 	releaseall @ no call matched: the end of the chain
 	end
 

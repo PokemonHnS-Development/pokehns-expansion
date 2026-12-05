@@ -1909,6 +1909,7 @@ static void OverworldBasic(void)
     RunTasks();
 #if IS_HNS
     HoennSilverStarterUpdate(); // Hoenn & Seek (2.1-09)
+    HoennCruiseUpdate(); // Hoenn & Seek (2.3 P17): the S.S. TIDAL's voyage shots
 #endif
     AnimateSprites();
     CameraUpdate();

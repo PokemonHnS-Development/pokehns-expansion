@@ -199,6 +199,7 @@ extern const u8 HoennSeek_Text_Hint_LineStoryFestivalMarket[];
 extern const u8 HoennSeek_Text_Hint_LineStoryFestivalDance[];
 extern const u8 HoennSeek_Text_Hint_LineStoryFestivalLanterns[];
 extern const u8 HoennSeek_Text_Hint_LineStoryFestivalFish[];
+extern const u8 HoennSeek_Text_Hint_LineStorySsTidalCruise[];
 extern const u8 HoennSeek_Text_Hint_LineStorySquirtleSquad[];
 extern const u8 HoennSeek_Text_Hint_ReactFollowShiny[];
 extern const u8 HoennSeek_Text_Hint_ReactFollowPikachu[];
@@ -451,6 +452,7 @@ static const struct HoennHintLine sHintLines[] = {
     { (const struct HoennHintCond[]){{HINT_IF_NOT_FLAG, FLAG_HOENN_FESTIVAL_SEEN_DANCE, 0}}, 1, HoennSeek_Text_Hint_LineStoryFestivalDance, HINT_STORY, 0 }, // STORY_FESTIVAL_DANCE
     { (const struct HoennHintCond[]){{HINT_IF_NOT_FLAG, FLAG_HOENN_FESTIVAL_SEEN_LANTERNS, 0}}, 1, HoennSeek_Text_Hint_LineStoryFestivalLanterns, HINT_STORY, 0 }, // STORY_FESTIVAL_LANTERNS
     { (const struct HoennHintCond[]){{HINT_IF_NOT_FLAG, FLAG_HOENN_FESTIVAL_SEEN_FISH, 0}}, 1, HoennSeek_Text_Hint_LineStoryFestivalFish, HINT_STORY, 0 }, // STORY_FESTIVAL_FISH
+    { (const struct HoennHintCond[]){{HINT_IF_NOT_FLAG, FLAG_HOENN_CRUISE_TAKEN, 0}}, 1, HoennSeek_Text_Hint_LineStorySsTidalCruise, HINT_STORY, 0 }, // STORY_SS_TIDAL_CRUISE
     { NULL, 0, NULL, HINT_RUMOR, 41 }, // RUMOR_REGI_DOORS
     { NULL, 0, NULL, HINT_RUMOR, 42 }, // RUMOR_UNOWN_CIPHER
     { NULL, 0, NULL, HINT_RUMOR, 43 }, // RUMOR_ICE_THIEF
@@ -465,30 +467,30 @@ static const struct HoennHintLine sHintLines[] = {
 
 static const struct HoennHintNpc sHintNpcs[] = {
     { (const u8[]){2, 4}, 2, FALSE, FALSE }, // CherrygroveCity_PokemonCenter_hns
-    { (const u8[]){5, 2, 142}, 3, FALSE, FALSE }, // VioletCity_PokemonCenter_hns
+    { (const u8[]){5, 2, 143}, 3, FALSE, FALSE }, // VioletCity_PokemonCenter_hns
     { (const u8[]){16, 47, 42}, 3, FALSE, FALSE }, // AzaleaTown_PokemonCenter_hns
-    { (const u8[]){8, 45, 147, 137}, 4, FALSE, FALSE }, // GoldenrodCity_PokemonCenter_hns
-    { (const u8[]){6, 146, 138}, 3, FALSE, FALSE }, // EcruteakCity_PokemonCenter_hns
-    { (const u8[]){32, 7, 145}, 3, FALSE, FALSE }, // OlivineCity_PokemonCenter_hns
-    { (const u8[]){5, 6, 44, 144}, 4, FALSE, FALSE }, // CianwoodPokecenter_hns
-    { (const u8[]){42, 44, 143}, 3, FALSE, FALSE }, // MahoganyTown_PokemonCenter_hns
+    { (const u8[]){8, 45, 148, 137}, 4, FALSE, FALSE }, // GoldenrodCity_PokemonCenter_hns
+    { (const u8[]){6, 147, 138}, 3, FALSE, FALSE }, // EcruteakCity_PokemonCenter_hns
+    { (const u8[]){32, 7, 146}, 3, FALSE, FALSE }, // OlivineCity_PokemonCenter_hns
+    { (const u8[]){5, 6, 44, 145}, 4, FALSE, FALSE }, // CianwoodPokecenter_hns
+    { (const u8[]){42, 44, 144}, 3, FALSE, FALSE }, // MahoganyTown_PokemonCenter_hns
     { (const u8[]){16, 7}, 2, FALSE, FALSE }, // BlackthornCity_PokemonCenter_hns
     { (const u8[]){16, 5, 2, 3}, 4, FALSE, FALSE }, // PewterCity_PokemonCenter_hns
     { (const u8[]){31, 6}, 2, FALSE, FALSE }, // CeruleanCity_PokemonCenter_hns
     { (const u8[]){32, 2, 33}, 3, FALSE, FALSE }, // VermilionCity_PokemonCenter_hns
     { (const u8[]){46, 7}, 2, FALSE, FALSE }, // LavenderTown_PokemonCenter_hns
-    { (const u8[]){149, 8}, 2, FALSE, FALSE }, // SaffronCity_PokemonCenter_hns
+    { (const u8[]){150, 8}, 2, FALSE, FALSE }, // SaffronCity_PokemonCenter_hns
     { (const u8[]){32, 5, 2}, 3, FALSE, FALSE }, // CeladonCity_PokemonCenter_hns
     { (const u8[]){41, 58}, 2, FALSE, FALSE }, // OldaleTown_PokemonCenter_1F
     { (const u8[]){35, 10, 55, 34, 140}, 5, FALSE, FALSE }, // SlateportCity_PokemonCenter_1F
     { (const u8[]){36, 39, 57}, 3, FALSE, FALSE }, // MauvilleCity_PokemonCenter_1F
     { (const u8[]){37, 48, 49, 52, 9, 17}, 6, FALSE, FALSE }, // FallarborTown_PokemonCenter_1F
     { (const u8[]){38, 40, 51, 56}, 4, FALSE, FALSE }, // FortreeCity_PokemonCenter_1F
-    { (const u8[]){40, 17, 53, 89, 139}, 5, FALSE, FALSE }, // LilycoveCity_PokemonCenter_1F
+    { (const u8[]){40, 17, 53, 89, 139, 141}, 6, FALSE, FALSE }, // LilycoveCity_PokemonCenter_1F
     { (const u8[]){37, 11, 5, 54, 86}, 5, FALSE, FALSE }, // MossdeepCity_PokemonCenter_1F
-    { (const u8[]){150}, 1, TRUE, FALSE }, // Route119_WeatherInstitute_1F
+    { (const u8[]){151}, 1, TRUE, FALSE }, // Route119_WeatherInstitute_1F
     { (const u8[]){12, 13, 14}, 3, FALSE, FALSE }, // CianwoodCity_hns
-    { (const u8[]){12, 13, 14}, 3, FALSE, FALSE }, // OlivineCity_hns
+    { (const u8[]){12, 13, 14, 141}, 4, FALSE, FALSE }, // OlivineCity_hns
     { (const u8[]){15}, 1, FALSE, FALSE }, // DewfordTown
     { (const u8[]){18, 19, 20}, 3, FALSE, FALSE }, // IndigoPlateau_PokemonCenter_hns
     { (const u8[]){21, 22, 23}, 3, FALSE, FALSE }, // NewBarkTown_PlayersHouse_1F_hns
@@ -518,10 +520,10 @@ static const struct HoennHintNpc sHintNpcs[] = {
     { (const u8[]){81, 82}, 2, FALSE, FALSE }, // LavaridgeTown
     { (const u8[]){84, 85, 87}, 3, FALSE, FALSE }, // MossdeepCity
     { (const u8[]){90, 94, 93, 91}, 4, FALSE, FALSE }, // ShoalCave_LowTideEntranceRoom
-    { (const u8[]){113, 92, 148}, 3, FALSE, FALSE }, // PacifidlogTown_PokemonCenter_1F
+    { (const u8[]){113, 92, 149}, 3, FALSE, FALSE }, // PacifidlogTown_PokemonCenter_1F
     { (const u8[]){115, 116, 114}, 3, FALSE, FALSE }, // RuinsOfAlph_Lab_hns
     { (const u8[]){99}, 1, FALSE, FALSE }, // BlackthornCity_Mart_hns
-    { (const u8[]){150, 100}, 2, FALSE, FALSE }, // Route10_PowerPlantEntrance_hns
+    { (const u8[]){151, 100}, 2, FALSE, FALSE }, // Route10_PowerPlantEntrance_hns
     { (const u8[]){101}, 1, FALSE, FALSE }, // Route113_GlassWorkshop
     { (const u8[]){102}, 1, FALSE, FALSE }, // LavenderTown_hns
     { (const u8[]){103}, 1, FALSE, FALSE }, // VioletCity_hns
@@ -539,7 +541,7 @@ static const struct HoennHintNpc sHintNpcs[] = {
     { (const u8[]){122, 112}, 2, FALSE, FALSE }, // OlivineCity_PokemonCenter_hns
     { (const u8[]){123, 124, 125}, 3, FALSE, FALSE }, // MossdeepCity_SpaceCenter_1F
     { (const u8[]){126, 127}, 2, FALSE, FALSE }, // MossdeepCity_SpaceCenter_1F
-    { (const u8[]){130, 129, 128, 141}, 4, FALSE, FALSE }, // SinjohRuins_House1_hns
+    { (const u8[]){130, 129, 128, 142}, 4, FALSE, FALSE }, // SinjohRuins_House1_hns
     { (const u8[]){131, 132}, 2, FALSE, FALSE }, // Route132
     { (const u8[]){133, 134}, 2, FALSE, FALSE }, // MtChimney
     { (const u8[]){135, 136}, 2, FALSE, FALSE }, // SootopolisCity

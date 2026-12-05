@@ -118,7 +118,11 @@ u32 HoennSilverTier(void);
 u16 HoennSilverTierForScript(void); // specialvar
 // 2.1-09: SILVER's starter walks behind him (src/hoenn_silver_starter.c)
 #define LOCALID_HOENN_SILVER_STARTER 250 // spawned, no template (IDs from 0xF0 need no map)
+#define LOCALID_HOENN_CRUISE_SHIP_SPAWN 246 // 2.3 P17: the S.S. TIDAL sailing through a voyage shot (spawned, no template)
 void HoennSilverStarterUpdate(void);
+// 2.3 P17 (src/hoenn_cruise.c): the S.S. TIDAL's weekend cruise.
+void HoennCruiseUpdate(void);
+void HoennUpdateCruise(void);
 u16 HoennSilverStarterSpecies(void);
 u16 HoennSilverStarterForScript(void); // specialvar
 extern const u8 HoennSeek_EventScript_SilverStarter[];
