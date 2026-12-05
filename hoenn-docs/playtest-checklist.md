@@ -1024,3 +1024,11 @@ Lane B's `## 2.0 part NN` sections go below this line, at the end of the file.
 - [ ] JENNY looks right in every case city, walking and turning (CHERRYGROVE, AZALEA, OLIVINE, the GOLDENROD tunnel entrance, BLACKTHORN), at night too; her GROWLITHE stands beside her where it fits.
 - [ ] The GOLDENROD standoff and ELM's lab officer show her new sprite.
 - [ ] Her trainer pic was only checked in a test battle (nothing battles her yet).
+
+## 2.3 P7: battle backgrounds (Dec 4)
+Every background was checked in a test battle in the emulator (one tile per place, wild battles; ROXANNE as a stand-in leader in the gyms; WALLACE through his walk-in). Still to see in a real playthrough:
+- [ ] The Hoenn gym leaders' arenas with the real leaders (RUSTBORO/FORTREE green, DEWFORD/PETALBURG/LAVARIDGE red, MOSSDEEP/SOOTOPOLIS purple, MAUVILLE virtual), and the gym trainers on the gym floor.
+- [ ] Evening and night on ROUTE 111, ROUTE 113, MT. PYRE, SKY PILLAR's top, the woods, ROUTE 39, the SAFARI ZONE and the beaches.
+- [ ] Surfing in a Hoenn cave (cave water) and real dives on every Underwater route.
+- [ ] TIN TOWER's roof with HO-OH; SKY PILLAR's top with RAYQUAZA.
+- [ ] The classic-backgrounds option still shows the old art everywhere.
