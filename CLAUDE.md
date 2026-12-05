@@ -233,6 +233,7 @@ Phase G sizes (38 on, one part at a time; measured on `hoenn` with every lane pa
 | 2.2-42 (no "NAME: " label on a Pokémon's sound, Aidan; the five sound-only voice lines got a description; on top of 2.2-40 + 41: −208 B release, −80 B debug) | 33,096,692 / 447 KB | 33,240,468 / 306 KB | 255,756 B, 97.56 % (unchanged) |
 | Dec 4 merge (2.2-39–42 + `hoenn` at #246: 2.1.4, the Gen 5–9 cut and every 2.3 part so far come into 2.2; #242's ILEX object renamed `LOCALID_HOENN_ILEX_PANGEA_NEIGHBOR`, P2a's lesson on `VAR_TEMP_2`; −7,618,176 B release, −7,627,616 B debug, nearly all the Gen 5–9 cut) | 25,478,516 / 7,886 KB | 25,612,852 / 7,755 KB | 255,740 B (97.56%) |
 | JENNY's sprites into 2.2 (`hoenn` at #248; her object is 554 / 0x11A3 here, after CLAUDE, RYAN and DAN; a credits page for ginzhio, Teraneck and kalarie: +3,168 B release, +3,168 B debug) | 25,481,684 / 7,883 KB | 25,616,020 / 7,752 KB | 255,740 B (97.56%) |
+| Battle backgrounds into 2.2 (`hoenn` at #252, 2.3 P7; PANGEA's DUNE SEA and EMBER PEAKS rules kept; a credits page for the backgrounds: +175,520 B release, +175,504 B debug) | 25,657,204 / 7,712 KB | 25,791,524 / 7,581 KB | 255,740 B (97.56%) |
 
 2.2 lane B sizes:
 
