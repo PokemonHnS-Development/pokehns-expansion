@@ -1128,3 +1128,9 @@ Tested in the emulator on a Saturday: both voyages watched end to end (LILYCOVE 
 - [ ] The six story mentions (LT. SURGE, the POWER PLANT manager, MISTY, ERIKA, MR. FUJI, BLUE) each show once, before their own lines.
 - [ ] Her calls between Kanto cities, and the region reward (GROWLITHE DOLL if Kanto is the first region you finish, else a FIRE STONE).
 - [ ] VERMILION's first brief opens with the not-meta intro ("you probably met one of my sisters") and CERULEAN's call no longer says "the eldest" (changed at the merge with P11c).
+
+## v2.2 pre-release (Dec 5, Claude's full playthrough, `2.2-full-playtest.md`)
+- [ ] A wall clock's "Change the day?" starts on NO: A opens the clock, YES asks for the day.
+- [ ] OLIVINE's cruise steward without a CRUISE TICKET names both ports.
+- [ ] On the published patch, the PC's CHALLENGES can't turn RANDOMIZER or NUZLOCKE on mid-game.
+- [ ] Still open from 2.2: the dialogue pass (2.2-33) and the items under "Not covered" in `2.2-full-playtest.md`.

@@ -49,8 +49,13 @@ HoennSeek_EventScript_AskWeekdayAtStart_Menu:
 @ MALE or FEMALE (the clock face's colors), so nothing here touches it.
 HoennSeek_EventScript_WallClock::
 	special HoennBufferWeekdayName
-	msgbox HoennSeek_Text_CalendarChangeDay, MSGBOX_YESNO
-	goto_if_eq VAR_RESULT, NO, HoennSeek_EventScript_WallClock_View
+	@ YES/NO with the cursor on NO (full playtest, Dec 5): with MSGBOX_YESNO the
+	@ cursor started on YES, so mashing A at a clock asked for the day again.
+	@ MULTI_YESNO: 0 = YES, 1 = NO, B = MULTI_B_PRESSED; only YES changes the day.
+	message HoennSeek_Text_CalendarChangeDay
+	waitmessage
+	multichoicedefault 20, 8, MULTI_YESNO, 1, FALSE
+	goto_if_ne VAR_RESULT, 0, HoennSeek_EventScript_WallClock_View
 	msgbox HoennSeek_Text_CalendarWhatDay, MSGBOX_DEFAULT
 	multichoice 20, 0, MULTI_DAYS_OF_WEEK, FALSE
 	@ EXIT or B: leave the day as it was and go straight to the clock.
