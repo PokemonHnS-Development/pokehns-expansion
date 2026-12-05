@@ -571,6 +571,66 @@ HoennSeek_Text_JournalJennyIceThiefRumor::
 HoennSeek_Text_JournalJennyIceThiefFoundText::
 	.string "Not ROCKET at all: a SNEASEL.\nROCKET's lost supplies were in its\lhoard, chewed open.$"
 
+HoennSeek_Text_JournalJennySquadHint::
+	.string "A SQUIRTLE gang?$"
+
+HoennSeek_Text_JournalJennySquadTitle::
+	.string "Case: SQUIRTLES$"
+
+HoennSeek_Text_JournalJennySquadRumor::
+	.string "OFFICER JENNY in VERMILION wants\nto know who leads the SQUIRTLE\lsoaking people on ROUTE 6.$"
+
+HoennSeek_Text_JournalJennySquadFoundText::
+	.string "Not ROCKET: the SQUIRTLE SQUAD.\nTheir leader joined you,\lsunglasses and all.$"
+
+HoennSeek_Text_JournalJennyLookoutHint::
+	.string "Who kept watch?$"
+
+HoennSeek_Text_JournalJennyLookoutTitle::
+	.string "Case: lookout$"
+
+HoennSeek_Text_JournalJennyLookoutRumor::
+	.string "OFFICER JENNY in CERULEAN says the\nPOWER PLANT thief had a lookout on\lROUTE 25's cape. An executive, by\lthe sound of it.$"
+
+HoennSeek_Text_JournalJennyLookoutFoundText::
+	.string "PROTON, posted on ROUTE 25's cape.\nThe part was a job for cash, and\lhe got away in smoke.$"
+
+HoennSeek_Text_JournalJennyBackRoomHint::
+	.string "Who's the janitor?$"
+
+HoennSeek_Text_JournalJennyBackRoomTitle::
+	.string "Case: back door$"
+
+HoennSeek_Text_JournalJennyBackRoomRumor::
+	.string "Someone tries the GAME CORNER's\nback door in CELADON at night.\lOFFICER JENNY doesn't think it's\lthe janitor.$"
+
+HoennSeek_Text_JournalJennyBackRoomFoundText::
+	.string "PETREL in a janitor's overalls,\nbehind the GAME CORNER at night.\lARIANA and ARCHER wait where it\lall started.$"
+
+HoennSeek_Text_JournalJennyShadowsHint::
+	.string "Grinning shadows?$"
+
+HoennSeek_Text_JournalJennyShadowsTitle::
+	.string "Case: shadows$"
+
+HoennSeek_Text_JournalJennyShadowsRumor::
+	.string "In LAVENDER, people's shadows grin\nat them at night. OFFICER JENNY\ldoesn't think it's ROCKET\lthis time.$"
+
+HoennSeek_Text_JournalJennyShadowsFoundText::
+	.string "A GENGAR with a sense of humour.\nMR. FUJI laughed for a\lfull minute.$"
+
+HoennSeek_Text_JournalJennyGauntletHint::
+	.string "ROCKET regroups?$"
+
+HoennSeek_Text_JournalJennyGauntletTitle::
+	.string "Case: last stand$"
+
+HoennSeek_Text_JournalJennyGauntletRumor::
+	.string "OFFICER JENNY in VIRIDIAN says\neveryone ROCKET has left is\lgathering at the GYM's door,\lwaiting for their old boss.$"
+
+HoennSeek_Text_JournalJennyGauntletFoundText::
+	.string "Grunts, PROTON, PETREL, ARIANA and\nARCHER, beaten one after another\lat VIRIDIAN's GYM. The boss\lnever came.$"
+
 HoennSeek_Text_JournalBulbasaurGardenHint::
 	.string "A secret garden?$"
 

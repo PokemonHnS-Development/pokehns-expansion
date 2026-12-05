@@ -5,6 +5,7 @@ CeladonCity_Gym_hns_MapScripts::
 CeladonCity_Gym_EventScript_Erika::
 	lock
 	faceplayer
+	call HoennSeek_EventScript_JennyMention_BACK_ROOM_0 @ Hoenn & Seek 2.3 P11b: JENNY's KANTO case
 	goto_if_set FLAG_DEFEATED_CELADON_GYM, CeladonCity_Gym_EventScript_Erika_Defeated
 	msgbox CeladonCity_Gym_Text_ErikaBeforeBattle, MSGBOX_DEFAULT
 	trainerbattle_no_intro TRAINER_ERIKA_HNS, CeladonCity_Gym_Text_ErikaBeaten

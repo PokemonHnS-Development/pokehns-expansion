@@ -81,7 +81,7 @@ Maps checked: 877. Over budget: 59 (all recorded in `data/hoenn/screen_baseline.
 | Route40_hns | 12 | 9 | (20, 15) |
 | BattleFrontier_OutsideWest_hns | 11 | 9 | (11, 11) |
 | BurnedTower_1F_hns | 11 | 9 | (10, 10) |
-| CeladonCity_hns | 11 | 9 | (16, 18) |
+| CeladonCity_hns | 11 | 9 | (33, 15) |
 | CherrygroveCity_hns | 11 | 9 | (20, 11) |
 | FuchsiaCity_SafariZoneEntrance_hns | 10 | 9 | (4, 4) |
 | SafariZoneGate_SafariZoneEntrance_hns | 10 | 9 | (8, 2) |

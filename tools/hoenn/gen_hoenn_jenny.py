@@ -12,8 +12,10 @@ Reads data/hoenn/jenny_cases.json (its comment explains the format) and writes:
     if there, appended if not, and removed from maps the data no longer names. So
     re-runs are idempotent and moving a case moves its objects.
 Checks: every text a case can reach exists, no map holds two of one region's
-JENNYs or leads (they share one hide flag per region), the lead isn't on her own
-map (a lead appears on the next map load after the brief).
+JENNYs or leads (they share one hide flag per region).
+P11b: a city may name an existing object ("local_id": only its script, flag and
+graphics change) and a script of its own ("script"); a lead may have "appears"
+conditions (out only while they hold).
 Deterministic; regen_all.sh runs it. Re-run after editing the JSON, then rebuild.
 """
 import glob, json, os, re, sys
@@ -180,15 +182,24 @@ def main():
                               for s in TEXT_SLOTS if s in t and s not in ("wait", "done"))
             city = c["city"]
             lead_map = map_id(lead["map"]) if lead["kind"] != "event" else "MAP_UNDEFINED"
-            if lead["kind"] != "event" and lead["map"] == city["map"]:
-                sys.exit(f"{key}: the lead can't be on her own map")
+            # A lead on her own map (P11b: PETREL behind the GAME CORNER) comes out after the
+            # brief: HoennJennyBriefed re-runs HoennUpdateJenny, and the object spawns
+            # once you move. Put it out of her sight so it doesn't pop in on screen.
             reward = c.get("reward") or ["ITEM_NONE", 0]
-            rows.append("    {%s, %s, %s, %d, %s, %s, %s, %s, %s, %d, {%s}},  // %s %d: %s"
+            rows.append("    {%s, %s, %s, %d, %s, %s, %s, %s, %s, %s, %d, {%s}},  // %s %d: %s"
                         % (map_id(city["map"]), lead_map, KINDS[lead["kind"]], reward[1], reward[0],
                            conds_c(c.get("appears", [])), conds_c(c["gate"]), conds_c(lead.get("done", [])),
+                           conds_c(lead.get("appears", [])),
                            "sJennyWaits_%s" % key if wrows else "NULL", len(wrows), slots, r["key"], n + 1, key))
-            place(city["map"], obj("%s_%s" % (LOCAL_PREFIX, key), r["gfx"], city["x"], city["y"], city["facing"],
-                                   "HoennSeek_EventScript_Jenny_%s" % r["key"], r["hide"], map_elevation(city["map"])))
+            script = city.get("script", "HoennSeek_EventScript_Jenny_%s" % r["key"])
+            if "local_id" in city:
+                # P11b: an object the map already has becomes her (VERMILION's officer):
+                # only its script, flag and graphics change.
+                place(city["map"], {"existing": city["local_id"], "local_id": city["local_id"],
+                                    "graphics_id": r["gfx"], "script": script, "flag": r["hide"]})
+            else:
+                place(city["map"], obj("%s_%s" % (LOCAL_PREFIX, key), r["gfx"], city["x"], city["y"], city["facing"],
+                                       script, r["hide"], map_elevation(city["map"])))
             # Story NPCs' one-time lines once this case is solved (tracker >= (n + 1) * 4).
             for i, m in enumerate(c.get("mentions", [])):
                 lbl = "HoennSeek_Text_JennyMention_%s_%d" % (key, i)
@@ -225,9 +236,14 @@ def main():
         for w in want:
             for i, o in enumerate(kept):
                 if o.get("local_id") == w["local_id"]:
-                    kept[i] = w
+                    if "existing" in w:
+                        kept[i] = dict(o, **{k: v for k, v in w.items() if k != "existing"})
+                    else:
+                        kept[i] = w
                     break
             else:
+                if "existing" in w:
+                    sys.exit(f"{m}: no object {w['existing']} to make JENNY")
                 kept.append(w)
         if kept != objs:
             d["object_events"] = kept

@@ -1051,3 +1051,14 @@ Tested in the emulator on a Saturday: both voyages watched end to end (LILYCOVE 
 - [ ] The real ABSOL ridge scene and the real WAILORD wake-up close cases 4 and 5 (tested with the flags poked); doing them before she asks gives her "already" line (case 4 tested).
 - [ ] BRAWLY, WATTSON and WINONA say their JENNY line once, before their own talk; if a leader isn't beaten yet the line comes before their battle. Only BIRCH and the PACIFIDLOG girl were tested.
 - [ ] Finishing Hoenn gives that region's finale (the GROWLITHE DOLL if it's your first region; tested), and BIRCH's JIRACHI DOLL now also needs these five journal rows.
+
+## 2.3 P11b: OFFICER JENNY's KANTO cases (Dec 5)
+- [ ] VERMILION: the main-street officer is JENNY; before her brief and while you're on the SQUIRTLE case she still gives the SQUAD hints, and the SQUAD done before she asks gets her "already" line.
+- [ ] CERULEAN (35,8): the wait line until the MACHINE PART is back; PROTON on ROUTE 25's cape (100,14) battles with 6 and is gone after her report.
+- [ ] CELADON (35,25): PETREL's "janitor" is in the GAME CORNER alley only at night (41,16), not by day; 5 Pokémon.
+- [ ] LAVENDER (27,8): the GENGAR chase done before or after her brief.
+- [ ] VIRIDIAN (45,17): NO lets you leave; YES runs all four fights back to back from the GYM's side door (grunt pair, lone grunt with 6, PROTON + PETREL, ARCHER with 6 while JENNY's ARCANINE fights ARIANA's ARBOK beside you). Lose in the middle, come back, and it starts again from the grunt pair with nobody left standing in the street.
+- [ ] The executives' levels feel right at the cap you have when you reach them (they scale up with your progress, never below the party file's 60–71).
+- [ ] The six story mentions (LT. SURGE, the POWER PLANT manager, MISTY, ERIKA, MR. FUJI, BLUE) each show once, before their own lines.
+- [ ] Her calls between Kanto cities, and the region reward (GROWLITHE DOLL if Kanto is the first region you finish, else a FIRE STONE).
+- [ ] VERMILION's first brief opens with the not-meta intro ("you probably met one of my sisters") and CERULEAN's call no longer says "the eldest" (changed at the merge with P11c).

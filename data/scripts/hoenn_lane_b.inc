@@ -662,6 +662,7 @@ HoennSeek_EventScript_BillMoltresCaught:
 @ ---- Zapdos: the Power Plant manager's feather ----------------------------------
 
 HoennSeek_EventScript_PowerPlantManager::
+	call HoennSeek_EventScript_JennyMention_LOOKOUT_0 @ Hoenn & Seek 2.3 P11b: JENNY's KANTO case
 	goto_if_lt VAR_KANTO_ROCKET_STORY_STATE, 7, Route10_PowerPlantBackRoom_EventScript_Manager
 	lock
 	faceplayer
@@ -2567,6 +2568,7 @@ HoennSeek_EventScript_JournalCountAll:
 HoennSeek_EventScript_FujiJournal::
 	lock
 	faceplayer
+	call HoennSeek_EventScript_JennyMention_SHADOWS_0 @ Hoenn & Seek 2.3 P11b: JENNY's KANTO case
 	goto_if_set FLAG_HOENN_JOURNAL_PAGE_6, HoennSeek_EventScript_FujiAfter
 	specialvar VAR_RESULT, HoennJournalPageCount
 	goto_if_eq VAR_RESULT, 0, LavenderTownSoulHouse_EventScript_MrFuji

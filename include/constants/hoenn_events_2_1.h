@@ -366,13 +366,29 @@
 #define FLAG_HOENN_JENNY_HIDE_STANDOFF    (HOENN_23_JENNY_FLAGS + 14) // clear while ROCKET holds GOLDENROD: JENNY + ARCANINE vs a grunt
 // (+0x0F spare)
 // P11c: HOENN's story NPCs' lines (the JENNY block above is full). 2.1 lane A flags +0x50-0x5F,
-// free on hoenn and hoenn-2.2 (which starts at +0x80); +0x55 on is left for KANTO's (P11b).
-#define HOENN_23_JENNY_MENTION_FLAGS      (HOENN_21_LANE_A_FLAGS + 0x50) // 16 flags: +0x50-0x5F
+// free on hoenn and hoenn-2.2 (which starts at +0x80); +0x55-0x5F are KANTO's (P11b, below).
+#define HOENN_23_JENNY_MENTION_FLAGS      (HOENN_21_LANE_A_FLAGS + 0x50) // 5 flags: +0x50-0x54
 #define FLAG_HOENN_JENNY_TOLD_ZIGZAGOON   (HOENN_23_JENNY_MENTION_FLAGS + 0) // PROF. BIRCH
 #define FLAG_HOENN_JENNY_TOLD_SANDCASTLES (HOENN_23_JENNY_MENTION_FLAGS + 1) // BRAWLY
 #define FLAG_HOENN_JENNY_TOLD_SHOPLIFTER  (HOENN_23_JENNY_MENTION_FLAGS + 2) // WATTSON
 #define FLAG_HOENN_JENNY_TOLD_BAD_LUCK    (HOENN_23_JENNY_MENTION_FLAGS + 3) // WINONA
 #define FLAG_HOENN_JENNY_TOLD_SNORING     (HOENN_23_JENNY_MENTION_FLAGS + 4) // the PACIFIDLOG girl
+// 2.3 P11b: KANTO's cases. 2.1 lane A flags +0x55-0x5F, after HOENN's five (exactly 11).
+#define HOENN_23_JENNY_KANTO_FLAGS        (HOENN_21_LANE_A_FLAGS + 0x55) // 11 flags: +0x55-0x5F
+#define FLAG_HOENN_JENNY_TOLD_SQUIRTLE    (HOENN_23_JENNY_KANTO_FLAGS + 0)  // LT. SURGE
+#define FLAG_HOENN_JENNY_TOLD_LOOKOUT     (HOENN_23_JENNY_KANTO_FLAGS + 1)  // the POWER PLANT manager
+#define FLAG_HOENN_JENNY_TOLD_LOOKOUT_2   (HOENN_23_JENNY_KANTO_FLAGS + 2)  // MISTY
+#define FLAG_HOENN_JENNY_TOLD_BACK_ROOM   (HOENN_23_JENNY_KANTO_FLAGS + 3)  // ERIKA
+#define FLAG_HOENN_JENNY_TOLD_SHADOWS     (HOENN_23_JENNY_KANTO_FLAGS + 4)  // MR. FUJI
+#define FLAG_HOENN_JENNY_TOLD_GAUNTLET    (HOENN_23_JENNY_KANTO_FLAGS + 5)  // BLUE
+#define FLAG_HOENN_JENNY_GAUNTLET_WON     (HOENN_23_JENNY_KANTO_FLAGS + 6)  // VIRIDIAN's gauntlet won (the last case's lead)
+// The gauntlet's objects in VIRIDIAN (hand-placed, LOCALID_HOENN_GAUNTLET_*): set on every
+// map load (HoennUpdateJenny); the scene clears one group at a time and addobjects it.
+#define FLAG_HOENN_JENNY_HIDE_GAUNTLET_1  (HOENN_23_JENNY_KANTO_FLAGS + 7)  // the grunt pair
+#define FLAG_HOENN_JENNY_HIDE_GAUNTLET_2  (HOENN_23_JENNY_KANTO_FLAGS + 8)  // the single grunt
+#define FLAG_HOENN_JENNY_HIDE_GAUNTLET_3  (HOENN_23_JENNY_KANTO_FLAGS + 9)  // PROTON and PETREL
+#define FLAG_HOENN_JENNY_HIDE_GAUNTLET_4  (HOENN_23_JENNY_KANTO_FLAGS + 10) // ARCHER, ARIANA, her ARBOK and JENNY's ARCANINE
+// (block full)
 #define VAR_HOENN_JENNY_JOHTO            (HOENN_21_LANE_A_VARS + 0x0C) // cases solved * 4 + step (HOENN_JENNY_STEP_*)
 #define VAR_HOENN_JENNY_KANTO            (HOENN_21_LANE_A_VARS + 0x0D)
 #define VAR_HOENN_JENNY_HOENN            (HOENN_21_LANE_A_VARS + 0x0E)

@@ -66,6 +66,15 @@ LATE_TRAINERS = [
     "TRAINER_KAYLEE",   # 2.1-12: EXPLORER BRIDGETTE
     "TRAINER_DUDLEY",   # 2.1-14: SKYDIVER AIDAN
     "TRAINER_TERRY",    # 2.1-14: ATHLETE BROCK
+    # 2.3 P11b: JENNY's KANTO cases (data/hoenn/jenny_cases.json, data/scripts/hoenn_jenny.inc)
+    "TRAINER_LUCAS_2",              # PROTON on ROUTE 25 (case 2)
+    "TRAINER_MIKE_1",               # PETREL behind the GAME CORNER (case 3)
+    "TRAINER_GRUNT_UNUSED",         # the gauntlet's grunt pair (with CINDY_2)
+    "TRAINER_CINDY_2",
+    "TRAINER_GINA_AND_MIA_2",       # the gauntlet's single grunt
+    "TRAINER_AMY_AND_LIV_3",        # PROTON at the GYM steps (with BRENDAN_PLACEHOLDER)
+    "TRAINER_BRENDAN_PLACEHOLDER",  # PETREL at the GYM steps
+    "TRAINER_LEAF",                 # ARCHER, the climax
 ]
 
 def rd(p):
