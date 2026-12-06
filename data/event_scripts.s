@@ -297,6 +297,32 @@ gStdScripts_End::
 	.include "data/maps/LilycoveCity_ContestLobby_hns/scripts.inc"
 	.include "data/maps/LilycoveCity_ContestLobby_hoenn/scripts.inc" @ Hoenn & Seek
 	.include "data/maps/LilycoveCity_ContestHall_hoenn/scripts.inc" @ Hoenn & Seek
+	.include "data/maps/SaffronCity_ReporterHouse_hoenn/scripts.inc" @ Hoenn & Seek 2.0 (generated building)
+	.include "data/maps/SaffronCity_PsychicFamily_hoenn/scripts.inc" @ Hoenn & Seek 2.0 (generated building)
+	.include "data/maps/SaffronCity_SilphFamily_hoenn/scripts.inc" @ Hoenn & Seek 2.0 (generated building)
+	.include "data/maps/SaffronCity_DojoMaster_hoenn/scripts.inc" @ Hoenn & Seek 2.0 (generated building)
+	.include "data/maps/SaffronCity_DollHouse_hoenn/scripts.inc" @ Hoenn & Seek 2.0 (generated building)
+	.include "data/maps/SaffronCity_TrainStaff_2F_hoenn/scripts.inc" @ Hoenn & Seek 2.0 (generated building)
+	.include "data/maps/SaffronCity_TrainStaff_1F_hoenn/scripts.inc" @ Hoenn & Seek 2.0 (generated building)
+	.include "data/maps/SaffronCity_PsychicSchool_2F_hoenn/scripts.inc" @ Hoenn & Seek 2.0 (generated building)
+	.include "data/maps/SaffronCity_PsychicSchool_1F_hoenn/scripts.inc" @ Hoenn & Seek 2.0 (generated building)
+	.include "data/maps/SaffronCity_SilphAnnex_2F_hoenn/scripts.inc" @ Hoenn & Seek 2.0 (generated building)
+	.include "data/maps/SaffronCity_SilphAnnex_1F_hoenn/scripts.inc" @ Hoenn & Seek 2.0 (generated building)
+	.include "data/maps/CeladonCity_ArtStudio_hoenn/scripts.inc" @ Hoenn & Seek 2.0 (generated building)
+	.include "data/maps/CeladonCity_StaffDorm_hoenn/scripts.inc" @ Hoenn & Seek 2.0 (generated building)
+	.include "data/maps/CeladonCity_StockHouse_hoenn/scripts.inc" @ Hoenn & Seek 2.0 (generated building)
+	.include "data/maps/CeladonCity_Perfumer_hoenn/scripts.inc" @ Hoenn & Seek 2.0 (generated building)
+	.include "data/maps/ViridianCity_Herbalist_hoenn/scripts.inc" @ Hoenn & Seek 2.0 (generated building)
+	.include "data/maps/VermilionCity_Bunkhouse_hoenn/scripts.inc" @ Hoenn & Seek 2.0 (generated building)
+	.include "data/maps/CeruleanCity_FieldStation_hoenn/scripts.inc" @ Hoenn & Seek 2.0 (generated building)
+	.include "data/maps/CeruleanCity_BerryFarmer_hoenn/scripts.inc" @ Hoenn & Seek 2.0 (generated building)
+	.include "data/maps/CeruleanCity_SwimCoach_hoenn/scripts.inc" @ Hoenn & Seek 2.0 (generated building)
+	.include "data/maps/EcruteakCity_WoodsmansHut_hoenn/scripts.inc" @ Hoenn & Seek 2.0 (generated building)
+	.include "data/maps/EcruteakCity_LanternMaker_hoenn/scripts.inc" @ Hoenn & Seek 2.0 (generated building)
+	.include "data/maps/EcruteakCity_CalligraphySchool_hoenn/scripts.inc" @ Hoenn & Seek 2.0 (generated building)
+	.include "data/maps/EcruteakCity_TeaHouse_2F_hoenn/scripts.inc" @ Hoenn & Seek 2.0 (generated building)
+	.include "data/maps/EcruteakCity_TeaHouse_1F_hoenn/scripts.inc" @ Hoenn & Seek 2.0 (generated building)
+	.include "data/maps/CianwoodCity_ShellHouse_hoenn/scripts.inc" @ Hoenn & Seek 2.0 (generated building)
 	.include "data/maps/Route45_BeekeeperHouse_hoenn/scripts.inc" @ Hoenn & Seek 2.0 (generated building)
 	.include "data/maps/MelemeleIsle_SurfShop_hoenn/scripts.inc" @ Hoenn & Seek 2.0 (generated building)
 	.include "data/maps/MelemeleIsle_IslandHome_hoenn/scripts.inc" @ Hoenn & Seek 2.0 (generated building)
@@ -1149,6 +1175,7 @@ gStdScripts_End::
 	.include "data/scripts/hoenn_respawn.inc" @ Hoenn & Seek 2.3 P16: unique Pokémon come back
 	.include "data/scripts/hoenn_chains_23.inc" @ Hoenn & Seek 2.3 P9: more weekend chains
 	.include "data/scripts/hoenn_bases_23.inc" @ Hoenn & Seek 2.3 P2a: secret bases start in GOLDENROD
+	.include "data/scripts/hoenn_221.inc" @ Hoenn & Seek 2.2.1: Brock's v2.2 playtest fixes (trade-evolution rewards)
 	.include "data/scripts/hoenn_jenny.inc" @ Hoenn & Seek 2.3 P11: OFFICER JENNY's city cases
 	.include "data/scripts/hoenn_cruise.inc" @ Hoenn & Seek 2.3 P17: the S.S. TIDAL's weekend cruise
 	.include "data/scripts/hall_of_fame.inc"

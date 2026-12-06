@@ -129,7 +129,7 @@ GoldenrodCity_RadioTower_4F4_Text_DJMaryAfter:
 	.string "OAK'S POKéMON TALK show!$"
 
 GoldenrodCity_RadioTower_4F4_Text_Meowth:
-	.string "MEOWTH: Meowth…$"
+	.string "Meowth…$"
 
 GoldenrodCity_RadioTower_4F4_Text_GruntM10Seen:
 	.string "You plan to rescue the DIRECTOR?\p"

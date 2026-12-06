@@ -674,7 +674,7 @@ IlexForest_Text_ItsTheMissingPokemon:
 	.string "It's the missing POKéMON!$"
 
 IlexForest_Text_Kwaaaa:
-	.string "FARFETCH'D: Kwaa!$"
+	.string "Kwaa!$"
 
 IlexForest_Text_CharcoalMasterIntro:
 	.string "Ah! My FARFETCH'D!\p"

@@ -287,10 +287,10 @@ Route41_EventScript_TentacruelAttack4::
 	end
 
 Route41_Text_Tentacruel:
-	.string "TENTACRUEL: Cruooo...$"
+	.string "Cruooo...$"
 
 Route41_Text_TentacruelAttack:
-	.string "TENTACRUEL: CRUOOOOOO!$"
+	.string "CRUOOOOOO!$"
 
 Route41_Text_TentacruelHeal:
 	.string "The TENTACRUEL used RECOVER!\n"

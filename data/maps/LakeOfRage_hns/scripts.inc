@@ -240,7 +240,7 @@ LakeOfRage_Movement_DragoniteLeave:
 	step_end
 
 LakeOfRage_Text_Dragonite:
-	.string "DRAGONITE: Gyafooha!$"
+	.string "Gyafooha!$"
 
 LakeOfRage_Text_LanceForcedToEvolve:
     .string "This lake is full of GYARADOS\n"
@@ -285,7 +285,7 @@ LakeOfRage_Text_LanceAskHelp:
     .string "us?$"
 
 LakeOfRage_Text_GyaradosCry:
-    .string "GYARADOS: Gyashaa!$"
+    .string "Gyashaa!$"
 
 LakeOfRage_Text_Gramps:
     .string "The GYARADOS are angry!\p"

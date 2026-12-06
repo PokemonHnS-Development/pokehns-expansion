@@ -524,6 +524,62 @@
       "elevation": 0,
       "dest_map": "MAP_SAFFRON_CITY_HOUSE1_HNS",
       "dest_warp_id": "0"
+    },
+    {
+      "x": 14,
+      "y": 30,
+      "elevation": 0,
+      "dest_map": "MAP_SAFFRON_CITY_SILPH_ANNEX_1_F_HOENN",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 18,
+      "y": 30,
+      "elevation": 0,
+      "dest_map": "MAP_SAFFRON_CITY_PSYCHIC_SCHOOL_1_F_HOENN",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 24,
+      "y": 30,
+      "elevation": 0,
+      "dest_map": "MAP_SAFFRON_CITY_TRAIN_STAFF_1_F_HOENN",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 14,
+      "y": 38,
+      "elevation": 0,
+      "dest_map": "MAP_SAFFRON_CITY_DOLL_HOUSE_HOENN",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 23,
+      "y": 38,
+      "elevation": 0,
+      "dest_map": "MAP_SAFFRON_CITY_DOJO_MASTER_HOENN",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 14,
+      "y": 44,
+      "elevation": 0,
+      "dest_map": "MAP_SAFFRON_CITY_SILPH_FAMILY_HOENN",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 18,
+      "y": 44,
+      "elevation": 0,
+      "dest_map": "MAP_SAFFRON_CITY_PSYCHIC_FAMILY_HOENN",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 22,
+      "y": 44,
+      "elevation": 0,
+      "dest_map": "MAP_SAFFRON_CITY_REPORTER_HOUSE_HOENN",
+      "dest_warp_id": "0"
     }
   ],
   "coord_events": [],

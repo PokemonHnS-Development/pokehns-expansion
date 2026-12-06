@@ -123,9 +123,12 @@ HoennSeek_Text_Route111ManHasTM:
 	.string "off to find the best one. Bye!$"
 
 @ ---- ETHAN or LYRA's SECRET POWER lesson in ILEX FOREST ---------------------
-@ The trigger is (25,26), the one tile every way north to GOLDENROD crosses.
-@ They come down from (31,24), lead you to the base tree (entrance (36,15),
-@ used from (36,16)), open it with their MARILL's SECRET POWER
+@ 2.2.1 (Brock's v2.2 playtest): the trigger was (25,26), south of the pond,
+@ and the walk to the tree crossed the water and skipped the forest's east
+@ loop, so you had to walk back. Now it's row 14 at x 33-35, the gap every
+@ way north to GOLDENROD crosses a step from the tree. You're moved to
+@ (35,14); they come along row 16 from (26,16), lead you round to the base
+@ tree (entrance (36,15), used from (36,16)), open it with their MARILL's SECRET POWER
 @ (special HoennToggleBaseEntranceAt), give you TM43, close it again and go.
 @ Skipped if you already have a base (you know how they work).
 
@@ -149,11 +152,14 @@ HoennSeek_EventScript_IlexBaseLesson::
 	setvar VAR_TEMP_2, 0
 	setflag FLAG_HOENN_NEIGHBOR_BASE_SCENE
 	call HoennSeek_EventScript_NeighborSpeaker
+	getplayerxy VAR_0x8004, VAR_0x8005
+	call_if_eq VAR_0x8004, 33, HoennSeek_EventScript_IlexPlayerFrom33
+	call_if_eq VAR_0x8004, 34, HoennSeek_EventScript_IlexPlayerFrom34
 	clearflag FLAG_HOENN_HIDE_NEIGHBOR_TOWN
 	addobject LOCALID_HOENN_ILEX_NEIGHBOR
 	applymovement LOCALID_HOENN_ILEX_NEIGHBOR, HoennSeek_Movement_IlexNeighborArrive
 	waitmovement 0
-	applymovement OBJ_EVENT_ID_PLAYER, Common_Movement_FaceRight
+	applymovement OBJ_EVENT_ID_PLAYER, Common_Movement_FaceDown
 	waitmovement 0
 	msgbox HoennSeek_Text_IlexNeighborHello, MSGBOX_DEFAULT
 	closemessage
@@ -211,6 +217,21 @@ HoennSeek_EventScript_IlexBaseLessonExplain:
 	releaseall
 	end
 
+@ Line you up on (35,14), above the way down to the tree.
+HoennSeek_EventScript_IlexPlayerFrom33:
+	applymovement OBJ_EVENT_ID_PLAYER, HoennSeek_Movement_IlexPlayerRight2
+	waitmovement 0
+	return
+HoennSeek_EventScript_IlexPlayerFrom34:
+	applymovement OBJ_EVENT_ID_PLAYER, Common_Movement_WalkRight
+	waitmovement 0
+	return
+
+HoennSeek_Movement_IlexPlayerRight2:
+	walk_right
+	walk_right
+	step_end
+
 @ Only seen if a script stops halfway; the object hides on the next load.
 HoennSeek_EventScript_IlexNeighborTalk::
 	lock
@@ -220,63 +241,31 @@ HoennSeek_EventScript_IlexNeighborTalk::
 	release
 	end
 
-@ From (31,24): down to the path, then left to stand beside you at (26,26).
+@ From (26,16) along row 16, then up to (35,15), just below you at (35,14).
 HoennSeek_Movement_IlexNeighborArrive:
-	walk_down
-	walk_down
-	walk_left
-	walk_left
-	walk_left
-	walk_left
-	walk_left
+	walk_right
+	walk_right
+	walk_right
+	walk_right
+	walk_right
+	walk_right
+	walk_right
+	walk_right
+	walk_right
+	walk_up
+	face_up
 	step_end
 
-@ (26,26) to the tree's front (36,16); you follow a step behind to (35,16).
+@ (35,15) to the tree's front (36,16); you follow a step behind to (35,16).
 HoennSeek_Movement_IlexNeighborToTree:
-	walk_right
-	walk_right
-	walk_right
-	walk_right
-	walk_right
-	walk_up
-	walk_up
-	walk_right
-	walk_right
-	walk_right
-	walk_up
-	walk_up
-	walk_up
-	walk_up
-	walk_up
-	walk_up
-	walk_up
-	walk_up
-	walk_right
+	walk_down
 	walk_right
 	face_up
 	step_end
 
 HoennSeek_Movement_IlexPlayerToTree:
-	walk_right
-	walk_right
-	walk_right
-	walk_right
-	walk_right
-	walk_right
-	walk_up
-	walk_up
-	walk_right
-	walk_right
-	walk_right
-	walk_up
-	walk_up
-	walk_up
-	walk_up
-	walk_up
-	walk_up
-	walk_up
-	walk_up
-	walk_right
+	walk_down
+	walk_down
 	face_right
 	step_end
 
@@ -286,15 +275,18 @@ HoennSeek_Movement_IlexPlayerStepAside:
 	face_down
 	step_end
 
-@ Back down the corridor toward AZALEA.
+@ West along row 16, toward the gate to ROUTE 34, out of sight.
 HoennSeek_Movement_IlexNeighborLeave:
 	walk_left
 	walk_left
-	walk_down
-	walk_down
-	walk_down
-	walk_down
-	walk_down
+	walk_left
+	walk_left
+	walk_left
+	walk_left
+	walk_left
+	walk_left
+	walk_left
+	walk_left
 	step_end
 
 HoennSeek_Text_IlexNeighborHello:

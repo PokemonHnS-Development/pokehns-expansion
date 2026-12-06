@@ -761,6 +761,13 @@
       "elevation": 0,
       "dest_map": "MAP_VERMILION_CITY_HOUSE3_HNS",
       "dest_warp_id": "0"
+    },
+    {
+      "x": 37,
+      "y": 4,
+      "elevation": 0,
+      "dest_map": "MAP_VERMILION_CITY_BUNKHOUSE_HOENN",
+      "dest_warp_id": "0"
     }
   ],
   "coord_events": [

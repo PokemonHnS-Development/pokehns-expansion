@@ -148,14 +148,14 @@ Route39_Text_BarnTwinFeedingMoomoo:
 	.string "Thank you!$"
 
 Route39_Text_MoomooWeakMoo:
-	.string "MILTANK: …Moo…$"
+	.string "…Moo…$"
 
 Route39_Text_BarnCryIsWeak:
 	.string "Its cry is weak…\n"
 	.string "Give an ORAN BERRY to MILTANK?$"
 
 Route39_Text_MoomooHappyMoo:
-	.string "MILTANK: Mooo!$"
+	.string "Mooo!$"
 
 Route39_Text_BarnGaveBerry:
 	.string "{PLAYER} gave an ORAN BERRY to\n"

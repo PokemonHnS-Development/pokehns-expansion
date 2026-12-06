@@ -20,7 +20,7 @@ PewterCity_PokemonCenter1F_Text_Teacher:
 	.string "…Yes? I'm on the phone. Go away!$"
 
 PewterCity_PokemonCenter1F_Text_Jigglypuff:
-	.string "JIGGLYPUFF: Puu pupuu.$"
+	.string "Puu pupuu.$"
 
 PewterCity_PokemonCenter_EventScript_Mondo::
 	lock

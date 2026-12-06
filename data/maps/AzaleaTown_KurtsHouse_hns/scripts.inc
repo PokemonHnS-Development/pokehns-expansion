@@ -383,7 +383,7 @@ KurtsHouse_Text_Forest:
 	.string "It sounds very restless.$"
 
 KurtsHouse_Text_Slowpoke:
-	.string "SLOWPOKE: … Yawn?$"
+	.string "… Yawn?$"
 
 KurtsHouse_Text_OakPhoto:
 	.string "…A young PROF. OAK?$"

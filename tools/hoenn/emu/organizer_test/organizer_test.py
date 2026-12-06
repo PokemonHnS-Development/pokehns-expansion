@@ -24,8 +24,8 @@ def recs(words):
         sp,dex,lv,egg,ty,has,pers=struct.unpack_from('<HHBBBBI',b,i*12)
         out.append(dict(species=sp,dex=dex,level=lv,egg=egg,type=ty,has=has,pers=pers))
     return out
-def run(state, seed, mode, skip, fill, out_state):
-    cmds=[f"loadstate {state}", f"w32 {T:x} {seed}", f"w8 {T+4:x} {mode}", f"w8 {T+5:x} {skip}", f"w8 {T+6:x} {fill}", f"w8 {T+7:x} 0"]
+def run(state, seed, mode, skip, fill, out_state, dex=0):
+    cmds=[f"loadstate {state}", f"w32 {T:x} {seed}", f"w8 {T+4:x} {mode}", f"w8 {T+5:x} {skip}", f"w8 {T+6:x} {fill}", f"w8 {T+7:x} 0", f"w16 {T+10:x} {dex}"]
     cmds+=["press DOWN 4","wait 10"]*5+["press A 4","wait 30"]+["press DOWN 4","wait 10"]*6+["press A 4","wait 200", f"savestate {out_state}"]
     E_.run(cmds)
     w=E_.read_words(out_state, T, 4)
@@ -72,8 +72,8 @@ def expnames(post, skip):
         if nth==1 and shared: suf=' +'
         res[b]=(nm[:8-len(suf)]+suf, WP[g])
     return res
-def check(label, state, seed, mode, skip, fill, prev=None):
-    done,result,pre,post,names,wps=run(state,seed,mode,skip,fill,f"pt/o_{label}.ss")
+def check(label, state, seed, mode, skip, fill, prev=None, dex=0):
+    done,result,pre,post,names,wps=run(state,seed,mode,skip,fill,f"pt/o_{label}.ss",dex)
     exp,packed=expected(pre,mode,skip)
     errs=[]
     if not done: errs.append('not done')
@@ -112,6 +112,10 @@ check('skip13',B,17,2,13,90)
 check('skip17',B,19,1,17,90)  # only the last box (2.1-36d)
 nm99=check('type99',B,20,1,0,99)  # all 18 boxes nearly full: BY TYPE packs, names boxes 16-18 too
 check('empty',B,18,0,0,0)
+# 2.2.1: BY NUMBER in the JOHTO, KANTO and HOENN POKéDEX's order (others after, national order)
+check('johto',B,21,0,0,80,dex=1)
+check('kanto',B,22,0,2,80,dex=2)
+check('hoenn',B,23,0,0,95,dex=3)
 # second sort on the type-sorted boxes: names she wrote go back to BOX<n>
 # (after type99, that includes boxes 16-18, whose bits are in VAR_HOENN_ORGANIZER_NAMED_HI)
 E_.menu('pt/o_type99.ss','pt/o_type99m.ss')

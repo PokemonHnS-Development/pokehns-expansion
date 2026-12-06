@@ -117,6 +117,7 @@ HoennSeek_EventScript_CallStrait::
 @ Cyndaquil at the Burned Tower.
 HoennSeek_EventScript_CallElm::
 	setflag FLAG_HOENN_CALL_ELM
+	call HoennSeek_EventScript_HideEscapeeBall @ 2.2.1
 	setspeaker HoennSeek_Text_NameElm
 	goto_if_eq VAR_STARTER_MON, 1, HoennSeek_EventScript_CallElmChikorita
 	goto_if_eq VAR_STARTER_MON, 2, HoennSeek_EventScript_CallElmCyndaquil
@@ -128,6 +129,24 @@ HoennSeek_EventScript_CallElmChikorita:
 HoennSeek_EventScript_CallElmCyndaquil:
 	pokenavcall HoennSeek_Text_CallElmCyndaquil
 	goto HoennSeek_EventScript_CallEnd
+
+@ 2.2.1 (Brock's v2.2 playtest): the escapee's POKé BALL no longer sits on
+@ Elm's table once he's called to say it got loose (Birch sent it; the rival
+@ took his, you took yours). Also called by the lab's OnTransition for saves
+@ that heard the call before this fix.
+HoennSeek_EventScript_HideEscapeeBall::
+	goto_if_unset FLAG_HOENN_CALL_ELM, HoennSeek_EventScript_HideEscapeeBallDone
+	goto_if_eq VAR_STARTER_MON, 1, HoennSeek_EventScript_HideEscapeeChikorita
+	goto_if_eq VAR_STARTER_MON, 2, HoennSeek_EventScript_HideEscapeeCyndaquil
+	setflag FLAG_HIDE_TOTODILEBALL
+	return
+HoennSeek_EventScript_HideEscapeeChikorita:
+	setflag FLAG_HIDE_CHIKORITABALL
+	return
+HoennSeek_EventScript_HideEscapeeCyndaquil:
+	setflag FLAG_HIDE_CYNDAQUILBALL
+HoennSeek_EventScript_HideEscapeeBallDone:
+	return
 
 @ Elm (2.0 part 15a, Brendan's until 17r): his lab's escapee is with you.
 HoennSeek_EventScript_CallStarterFound::

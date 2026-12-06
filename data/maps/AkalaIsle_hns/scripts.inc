@@ -504,7 +504,7 @@ Alola_Akala_House_Sign_Text_0:
 	.string "on AKALA ISLE.$"
 
 Alola_Akala_Natu_Text_0:
-	.string "NATU: TUUUUU!$"
+	.string "TUUUUU!$"
 
 Alola_Akala_OldManOnBench_Text_0:
 	.string "Ah the weather is so nice today,\n"

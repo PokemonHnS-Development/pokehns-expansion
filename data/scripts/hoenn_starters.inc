@@ -58,7 +58,7 @@ HoennSeek_EventScript_Route46Aroma::
 	releaseall
 	end
 
-@ Meadow trigger tiles (row 5): the first sighting, once.
+@ Meadow trigger tiles (row 11 since 2.2.1 grew the map; row 5 before): the first sighting, once.
 HoennSeek_EventScript_MeadowFirstSight::
 	setvar VAR_TEMP_1, 1
 	goto_if_set FLAG_HOENN_CHIKORITA_SCENE, HoennSeek_EventScript_StarterEnd

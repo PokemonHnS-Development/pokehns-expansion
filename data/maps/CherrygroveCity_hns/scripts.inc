@@ -384,13 +384,13 @@ CherrygroveCity_Text_GuideGentsHouseSign:
 	.string "GUIDE GENT'S HOUSE$"
 
 CherryGroveCity_Text_Staryu:
-	.string "STARYU: Yuuuuuuuu.$"
+	.string "Yuuuuuuuu.$"
 
 CherryGroveCity_Text_Corsola:
-	.string "CORSOLA: Corsola! La!$"
+	.string "Corsola! La!$"
 
 CherryGroveCity_Text_Krabby:
-	.string "KRABBY: KOOOOKEEE!$"
+	.string "KOOOOKEEE!$"
 
 CherryGroveCity_Movement_Trigger_Gent:
 	walk_down

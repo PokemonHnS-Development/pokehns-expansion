@@ -25,9 +25,9 @@ tatami(a, 8, 4, 5, 4, cushions=[(1, 1), (3, 1), (1, 2), (3, 2)]); a.stamp(9, 5, 
 up(a, 12); npc(a, 7, 4, "tea master"); npc(a, 3, 8, "guest"); npc(a, 11, 8, "hint")
 T(a, 1, 3, 778)
 b = th_room(15, 8); dn(b, 11)
-tatami(b, 2, 3, 6, 4, cushions=[(4, 1)]); b.stamp(3, 4, 'LH', [[966, 967], [974, 975], [982, 983]], 'f')
+tatami(b, 2, 3, 6, 4, cushions=[(4, 1), (1, 3)]); b.stamp(2, 4, 'TH', LOWTABLE, 't')  # P4 step 2: the lighthouse bed can't share a map with theater tiles
 npc(b, 6, 5, "grandma"); T(b, 9, 6, 780); P(b, 12, 6, 115, 116, k='PH')
-B = building('EcruteakCity_hns', (18, 29, 6, 5), "B  Tea house (new door)", "Biggest house, two-tier roof = 2 floors. 1F two tatami tea rooms with low tables; 2F the owner's family room (futon = bed stand-in).",
+B = building('EcruteakCity_hns', (18, 29, 6, 5), "B  Tea house (new door)", "Biggest house, two-tier roof = 2 floors. 1F two tatami tea rooms with low tables; 2F the owner's family room (a low table and cushions; the bed was the lighthouse's tile and was dropped when the room was built).",
              [("1F tea room", a), ("2F family room", b)])
 
 # C calligraphy school ------------------------------------------------------

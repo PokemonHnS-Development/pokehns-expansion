@@ -164,7 +164,7 @@ GoldenrodCity_RadioTower_2F_Text_TeacherRockets:
 	.string "the RADIO TOWER?$"
 
 GoldenrodCity_RadioTower_2F_Text_Jigglypuff:
-	.string "JIGGLYPUFF: Jiggly…$"
+	.string "Jiggly…$"
 
 GoldenrodCity_RadioTower_2F_Text_BlackBelt1:
 	.string "Sorry. Authorized personnel only\n"

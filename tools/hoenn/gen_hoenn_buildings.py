@@ -16,6 +16,11 @@ Most HnS houses are the same room (a rug and a table in the middle), so a buildi
 name its own "layout": a copy of the template house painted in data/hoenn/composed_maps.json
 with the furniture moved (2.0 part 38, review item 2). Objects are then checked against
 that layout's collision.
+2.3 P4 step 2: a building with no "template" is one of tools/hoenn/gen_hoenn_interiors.py's
+rooms (the P3 mockups): its layout is LAYOUT_<NAME>, its entrance and stair tiles come from
+data/hoenn/interior_warps.json, and it has no signs unless it lists them. A 2F names its 1F in
+"upstairs_of" instead of a "door": the 1F gets a second warp on its stair (to the 2F's warp 0)
+and the 2F's only warp, on its stair, leads back to it (1F warp 1). List a 2F after its 1F.
 NPCs with "hints" are picked up by tools/hoenn/gen_hoenn_hints.py (run it afterwards).
 Re-runs rewrite the generated files and leave everything else alone. tools/hoenn/
 find_fake_doors.py lists the doors; hoenn-docs/buildings.md is the plan per building.
@@ -102,31 +107,61 @@ def daily_gift(name, k, g):
     return sc, tx
 
 
+def interior_layout(name):
+    """2.3 P4 step 2: the layout gen_hoenn_interiors.py wrote for a mockup room."""
+    lid = "LAYOUT_" + map_const(name)[4:]
+    if not any(l.get("id") == lid for l in load("data/layouts/layouts.json")["layouts"]):
+        sys.exit("%s: no %s (run tools/hoenn/gen_hoenn_interiors.py first)" % (name, lid))
+    return lid
+
+
 def build(b, templates):
     name = b["name"]
-    tpl = load("data/maps/%s/map.json" % templates[b["template"]]["from"])
-    outside = load("data/maps/%s/map.json" % b["door"]["map"])
-    dx, dy = b["door"]["x"], b["door"]["y"]
-
-    # 1. The door: a warp on the outside map (reused if a re-run already added it).
-    warps = outside.setdefault("warp_events", [])
-    idx = next((i for i, w in enumerate(warps) if (w["x"], w["y"]) == (dx, dy)), None)
     mid = map_const(name)
-    if idx is None:
-        warps.append({"x": dx, "y": dy, "elevation": 0, "dest_map": mid, "dest_warp_id": "0"})
-        idx = len(warps) - 1
-    elif warps[idx]["dest_map"] != mid:
-        sys.exit("%s: %s already has a warp at %d,%d to %s" % (name, b["door"]["map"], dx, dy, warps[idx]["dest_map"]))
-    outside["bg_events"] = [e for e in outside.get("bg_events") or []
-                            if not ((e["x"], e["y"]) == (dx, dy) and e.get("script") in LOCKED_SIGNS)]
-    save("data/maps/%s/map.json" % b["door"]["map"], outside)
+    tpl = load("data/maps/%s/map.json" % templates[b["template"]]["from"]) if "template" in b else None
+    room = None if tpl else load("data/hoenn/interior_warps.json")[name]
+    if room:
+        b = dict(b, layout=interior_layout(name))
+    extra_warps = []  # a 1F's stair up (2.3 P4)
+    if "upstairs_of" in b:
+        # A 2F: its stair down leads to the 1F's warp 1 (the stair up), written just before.
+        below = load("data/maps/%s/map.json" % b["upstairs_of"])
+        if len(below["warp_events"]) < 2 or below["warp_events"][1]["dest_map"] != mid:
+            sys.exit("%s: %s has no stair up to it (list the 1F first)" % (name, b["upstairs_of"]))
+        outside, idx = below, 1
+        entrance = {"x": room["down"][0], "y": room["down"][1]}
+        taken_extra = {(entrance["x"], entrance["y"] + 1), (entrance["x"] + 1, entrance["y"])}
+    else:
+        outside = load("data/maps/%s/map.json" % b["door"]["map"])
+        dx, dy = b["door"]["x"], b["door"]["y"]
 
-    # 2. The interior map: the template's layout, signs and entrance tile.
-    entrance = tpl["warp_events"][0]
+        # 1. The door: a warp on the outside map (reused if a re-run already added it).
+        warps = outside.setdefault("warp_events", [])
+        idx = next((i for i, w in enumerate(warps) if (w["x"], w["y"]) == (dx, dy)), None)
+        if idx is None:
+            warps.append({"x": dx, "y": dy, "elevation": 0, "dest_map": mid, "dest_warp_id": "0"})
+            idx = len(warps) - 1
+        elif warps[idx]["dest_map"] != mid:
+            sys.exit("%s: %s already has a warp at %d,%d to %s" % (name, b["door"]["map"], dx, dy, warps[idx]["dest_map"]))
+        outside["bg_events"] = [e for e in outside.get("bg_events") or []
+                                if not ((e["x"], e["y"]) == (dx, dy) and e.get("script") in LOCKED_SIGNS)]
+        save("data/maps/%s/map.json" % b["door"]["map"], outside)
+
+        # 2. The interior map: the template's layout, signs and entrance tile (or the
+        # mockup room's exit mat).
+        entrance = tpl["warp_events"][0] if tpl else {"x": room["exit"][0], "y": room["exit"][1]}
+        taken_extra = set()
+        if room and room["up"]:
+            ux, uy = room["up"]
+            if "upstairs" not in b:
+                sys.exit("%s: the room has a stair up but no \"upstairs\" map" % name)
+            extra_warps.append({"x": ux, "y": uy, "elevation": 0, "dest_map": map_const(b["upstairs"]),
+                                "dest_warp_id": "0"})
+            taken_extra = {(ux, uy), (ux - 1, uy), (ux, uy + 1)}
     # A building may have its own layout (a composed copy of the template house with
     # the furniture moved, review item 2): then its own blocks decide the free tiles.
     g = layout_grid(b["layout"]) if "layout" in b else grid(templates[b["template"]]["from"])
-    taken = {(entrance["x"], entrance["y"]), (entrance["x"], entrance["y"] - 1)}  # keep the way in clear
+    taken = {(entrance["x"], entrance["y"]), (entrance["x"], entrance["y"] - 1)} | taken_extra  # keep the ways in clear
     objects, scripts = [], ["@ Generated by tools/hoenn/gen_hoenn_buildings.py from data/hoenn/buildings.json. Do not edit.",
                             "@ %s: %s" % (name, b["purpose"]), "",
                             "%s_MapScripts::" % name, "\t.byte 0", ""]
@@ -171,12 +206,12 @@ def build(b, templates):
             bg.append({"type": "sign", "x": sgn["x"], "y": sgn["y"], "elevation": 0,
                        "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY", "script": label})
     else:
-        bg = tpl.get("bg_events") or []
+        bg = (tpl.get("bg_events") or []) if tpl else []
     # Named texts for hand-written scripts: <name>_Text_<Key>.
     for key, text in b.get("texts", {}).items():
         texts += ["%s_Text_%s::" % (name, key), '\t.string "%s$"' % wrap(text), ""]
     interior = {
-        "id": mid, "name": name, "layout": b.get("layout", tpl["layout"]),
+        "id": mid, "name": name, "layout": b["layout"] if "layout" in b else tpl["layout"],
         "music": b.get("music", outside["music"]),
         "region_map_section": outside["region_map_section"],
         "requires_flash": False, "weather": "WEATHER_NONE", "map_type": "MAP_TYPE_INDOOR",
@@ -184,7 +219,7 @@ def build(b, templates):
         "battle_scene": "MAP_BATTLE_SCENE_NORMAL", "connections": None,
         "object_events": objects,
         "warp_events": [{"x": entrance["x"], "y": entrance["y"], "elevation": entrance.get("elevation", 0),
-                         "dest_map": outside["id"], "dest_warp_id": str(idx)}],
+                         "dest_map": outside["id"], "dest_warp_id": str(idx)}] + extra_warps,
         "coord_events": [],
         "bg_events": bg,
         "game_version": "hns",

@@ -1134,3 +1134,17 @@ Tested in the emulator on a Saturday: both voyages watched end to end (LILYCOVE 
 - [ ] OLIVINE's cruise steward without a CRUISE TICKET names both ports.
 - [ ] On the published patch, the PC's CHALLENGES can't turn RANDOMIZER or NUZLOCKE on mid-game.
 - [ ] Still open from 2.2: the dialogue pass (2.2-33) and the items under "Not covered" in `2.2-full-playtest.md`.
+
+## 2.2.1 fixes (Dec 6, `2.2.1-fixes.md`)
+- [ ] GOLDENROD GAME CORNER: the PORYGON prize also gives an UP-GRADE (once).
+- [ ] ROUTE 34 DAY-CARE: after hatching any egg, the lady offers a HAPPINY egg and an OVAL STONE; with a full party she asks you to come back.
+- [ ] Cherrygrove at night on real hardware / mGBA: the blossom trees look dim, not too dark.
+- [ ] ILEX FOREST: the SECRET POWER lesson starts on the north path and doesn't cross water.
+- [ ] Chikorita meadow: ELM's "joined you" call rings only after you leave ROUTE 46.
+
+## 2.3 P4: buildings that open (Dec 6, `2.3-doorless-buildings.md`)
+- [ ] Each new door in CIANWOOD, ECRUTEAK (4), CERULEAN (3), VERMILION, VIRIDIAN, CELADON (4) and SAFFRON (8) goes in and back out to the same spot.
+- [ ] Stairs in ECRUTEAK's tea house and SAFFRON's SILPH annex, psychic school and train staff house: RIGHT on the mat goes up, LEFT on the 2F mat comes down.
+- [ ] Daily gifts: CIANWOOD shell collector, CERULEAN berry farmer, VIRIDIAN herbalist give one item a day.
+- [ ] SAFFRON's railing gaps and brick walk look right next to the buildings.
+- [ ] No NPC or pet blocks a door, a table seat you'd expect to stand on, or the stairs.

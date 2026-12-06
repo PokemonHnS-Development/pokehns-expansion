@@ -9,6 +9,7 @@
 #include "item.h"
 #include "list_menu.h"
 #include "malloc.h"
+#include "overworld.h"
 #include "pokemon.h"
 #include "pokemon_storage_system.h"
 #include "rtc.h"
@@ -21,6 +22,7 @@
 #include "constants/metatile_behaviors.h"
 #include "constants/event_objects.h"
 #include "constants/items.h"
+#include "constants/game_stat.h"
 #include "constants/weather.h"
 #include "constants/opponents.h"
 #include "constants/hoenn_custom.h"
@@ -48,6 +50,14 @@ void HoennSeek_EndScriptIfSeeing(struct ScriptContext *ctx)
 u16 HoennGetStampCount(void)
 {
     return HoennCountStamps();
+}
+
+// 2.2.1: specialvar VAR_RESULT, HoennHatchedEggCount: eggs you've hatched (the
+// Route 34 DAY-CARE lady's HAPPINY egg waits for your first).
+u16 HoennHatchedEggCount(void)
+{
+    u32 n = GetGameStat(GAME_STAT_HATCHED_EGGS);
+    return n > 0xFFFF ? 0xFFFF : n;
 }
 
 // specialvar VAR_RESULT, HoennBufferFollower: TRUE if a Pokémon is following

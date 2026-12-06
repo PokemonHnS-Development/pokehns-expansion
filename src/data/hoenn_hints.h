@@ -589,6 +589,19 @@ static const struct HoennHintNpc sHintNpcs[] = {
     { (const u8[]){5}, 1, FALSE, FALSE }, // MelemeleIsle_IslandHome_hoenn
     { (const u8[]){6}, 1, FALSE, FALSE }, // MelemeleIsle_SurfShop_hoenn
     { (const u8[]){98, 97, 96, 95}, 4, FALSE, FALSE }, // Route45_BeekeeperHouse_hoenn
+    { (const u8[]){148}, 1, FALSE, FALSE }, // EcruteakCity_TeaHouse_1F_hoenn
+    { (const u8[]){114, 115, 143}, 3, FALSE, FALSE }, // EcruteakCity_CalligraphySchool_hoenn
+    { (const u8[]){138}, 1, FALSE, FALSE }, // EcruteakCity_LanternMaker_hoenn
+    { (const u8[]){147}, 1, FALSE, FALSE }, // EcruteakCity_WoodsmansHut_hoenn
+    { (const u8[]){109}, 1, FALSE, FALSE }, // CeruleanCity_FieldStation_hoenn
+    { (const u8[]){150, 32}, 2, FALSE, FALSE }, // VermilionCity_Bunkhouse_hoenn
+    { (const u8[]){148}, 1, FALSE, FALSE }, // ViridianCity_Herbalist_hoenn
+    { (const u8[]){30}, 1, FALSE, FALSE }, // CeladonCity_Perfumer_hoenn
+    { (const u8[]){105}, 1, FALSE, FALSE }, // CeladonCity_StockHouse_hoenn
+    { (const u8[]){46}, 1, FALSE, FALSE }, // CeladonCity_StaffDorm_hoenn
+    { (const u8[]){127}, 1, FALSE, FALSE }, // SaffronCity_SilphAnnex_1F_hoenn
+    { (const u8[]){110}, 1, FALSE, FALSE }, // SaffronCity_PsychicSchool_2F_hoenn
+    { (const u8[]){100, 101}, 2, FALSE, FALSE }, // SaffronCity_ReporterHouse_hoenn
 };
 
 static const struct HoennHintReaction sHintReactions[] = {

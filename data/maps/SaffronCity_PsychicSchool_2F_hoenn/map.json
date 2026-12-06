@@ -1,0 +1,73 @@
+{
+  "id": "MAP_SAFFRON_CITY_PSYCHIC_SCHOOL_2_F_HOENN",
+  "name": "SaffronCity_PsychicSchool_2F_hoenn",
+  "layout": "LAYOUT_SAFFRON_CITY_PSYCHIC_SCHOOL_2_F_HOENN",
+  "music": "MUS_HG_PEWTER",
+  "region_map_section": "MAPSEC_SAFFRON_CITY",
+  "requires_flash": false,
+  "weather": "WEATHER_NONE",
+  "map_type": "MAP_TYPE_INDOOR",
+  "allow_cycling": false,
+  "allow_escaping": false,
+  "allow_running": true,
+  "show_map_name": false,
+  "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
+  "connections": null,
+  "object_events": [
+    {
+      "local_id": "LOCALID_SAFFRON_CITY_PSYCHIC_SCHOOL_2_F_HOENN_0",
+      "graphics_id": "OBJ_EVENT_GFX_CHANNELER_HNS",
+      "x": 4,
+      "y": 5,
+      "elevation": 0,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "SaffronCity_PsychicSchool_2F_hoenn_EventScript_Npc0",
+      "flag": "0"
+    },
+    {
+      "local_id": "LOCALID_SAFFRON_CITY_PSYCHIC_SCHOOL_2_F_HOENN_1",
+      "graphics_id": "OBJ_EVENT_GFX_MON_BASE+SPECIES_ABRA",
+      "x": 6,
+      "y": 6,
+      "elevation": 0,
+      "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "HoennSeek_EventScript_HousePet",
+      "flag": "0"
+    },
+    {
+      "local_id": "LOCALID_SAFFRON_CITY_PSYCHIC_SCHOOL_2_F_HOENN_2",
+      "graphics_id": "OBJ_EVENT_GFX_PSYCHIC_M_HNS",
+      "x": 3,
+      "y": 8,
+      "elevation": 0,
+      "movement_type": "MOVEMENT_TYPE_FACE_UP",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "HoennSeek_EventScript_Hint_SaffronCity_PsychicSchool_2F_hoenn_Npc2",
+      "flag": "0"
+    }
+  ],
+  "warp_events": [
+    {
+      "x": 11,
+      "y": 1,
+      "elevation": 0,
+      "dest_map": "MAP_SAFFRON_CITY_PSYCHIC_SCHOOL_1_F_HOENN",
+      "dest_warp_id": "1"
+    }
+  ],
+  "coord_events": [],
+  "bg_events": [],
+  "game_version": "hns",
+  "region": "REGION_KANTO"
+}

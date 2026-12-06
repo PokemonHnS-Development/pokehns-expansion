@@ -253,4 +253,4 @@ Route30_Text_Elm_Disaster:
 
 
 Route30_Text_Poliwag:
-	.string "POLIWAG: Wag waag!$"
+	.string "Wag waag!$"

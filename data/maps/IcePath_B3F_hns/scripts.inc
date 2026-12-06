@@ -147,7 +147,7 @@ IcePath_B3F_Movement_StuckSwinubJump:
 	step_end
 
 IcePath_B3F_Text_Swinub:
-	.string "SWINUB: Swiiiiii!$"
+	.string "Swiiiiii!$"
 IcePath_B3F_Text_SwinubBerry:
 	.string "Give the SWINUB a BERRY?$"
 IcePath_B3F_Text_SwinubAteBerry:
@@ -156,7 +156,7 @@ IcePath_B3F_Text_SwinubTurnedAway:
 	.string "SWINUB doesn't like it!$"
 
 IcePath_B3F_Text_Delibird:
-	.string "DELIBIRD: SKWAAAAA!$"
+	.string "SKWAAAAA!$"
 IcePath_B3F_Text_DelibirdBerry:
 	.string "Give the DELIBIRD a BERRY?$"
 IcePath_B3F_Text_DelibirdAteBerry:

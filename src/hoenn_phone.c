@@ -28,6 +28,7 @@
 #include "constants/hoenn_events.h"
 #include "constants/secret_bases.h"
 #include "constants/hoenn_phone.h"
+#include "constants/map_groups.h"
 
 extern const u8 HoennSeek_EventScript_PhoneEvent[];
 extern const u8 HoennSeek_Text_WallyCall1[];
@@ -72,6 +73,18 @@ static bool32 HoennFoundBirchStarter(void)
     }
 }
 
+// 2.2.1 (Brock's v2.2 playtest): Elm's "it's with you" call waits until you've
+// left the place it joined you, so it doesn't ring over the scene's last line.
+static bool32 HoennOnStarterEventMap(void)
+{
+    u16 map = (gSaveBlock1Ptr->location.mapGroup << 8) | gSaveBlock1Ptr->location.mapNum;
+
+    return map == MAP_ROUTE46_MEADOW_HOENN
+        || map == MAP_BURNED_TOWER_1F_HNS
+        || map == MAP_BURNED_TOWER_B1F_HNS
+        || map == MAP_LAKE_OF_RAGE_HNS;
+}
+
 static u16 GetDueEventCall(void)
 {
     if (FlagGet(FLAG_HOENN_BM_PHONE) && !FlagGet(FLAG_HOENN_STAMP_WALLACE))
@@ -104,7 +117,7 @@ static u16 GetDueEventCall(void)
     if (FlagGet(FLAG_HOENN_BM_PHONE) && GetGameStat(GAME_STAT_WON_CONTEST) > 0 && !FlagGet(FLAG_HOENN_CALL_CONTEST))
         return HOENN_CALL_CONTEST;
     // 2.0 part 15a (Elm's call since 17r): the escapee from Elm's lab is with you.
-    if (HoennFoundBirchStarter() && !FlagGet(FLAG_HOENN_CALL_STARTER_FOUND))
+    if (HoennFoundBirchStarter() && !FlagGet(FLAG_HOENN_CALL_STARTER_FOUND) && !HoennOnStarterEventMap())
         return HOENN_CALL_STARTER_FOUND;
     // 2.0 part 16: Bill told Birch that a Kanto starter chose you (Bulbasaur in
     // the garden behind his house, Charmander at Nugget Bridge), or Birch's aide heard

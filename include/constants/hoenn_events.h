@@ -931,5 +931,12 @@
 // Roamers (Raikou, Entei, the Kanto Latias/Latios): one flag per roamer slot,
 // set when a knockout takes the roamer off the map (src/hoenn_respawn.c).
 #define FLAG_HOENN_RESPAWN_ROAMER_0      (HOENN_RESPAWN_FLAGS + 0x1C) // + slot (ROAMER_COUNT is 4)
+
+// 2.2.1 (Brock's v2.2 playtest: PORYGON2, PORYGON-Z and HAPPINY were too hard
+// to find): three one-time rewards (data/scripts/hoenn_221.inc). HOENN_FLAGS_SPARE
+// + 0x20-0x22; 77 spare flags left after these.
+#define FLAG_HOENN_GOT_PRIZE_UPGRADE     (HOENN_FLAGS_SPARE + 0x20) // Goldenrod Game Corner, with the PORYGON prize
+#define FLAG_HOENN_GOT_DIRECTOR_DISC     (HOENN_FLAGS_SPARE + 0x21) // Radio Tower director, after Team Rocket leaves
+#define FLAG_HOENN_GOT_HAPPINY_EGG       (HOENN_FLAGS_SPARE + 0x22) // Route 34 DAY-CARE lady, after your first hatched egg
 #define HOENN_RESPAWN_FLAGS_COUNT        0x20
 #endif // GUARD_CONSTANTS_HOENN_EVENTS_H

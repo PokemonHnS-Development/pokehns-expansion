@@ -161,4 +161,4 @@ IndigoPlateau_Text_TeleportGuyNo:
     .string "OK, OK. The best of luck to you!$"
 
 IndigoPlateau_Text_Abra:
-    .string "ABRA: Aabra…$"
+    .string "Aabra…$"

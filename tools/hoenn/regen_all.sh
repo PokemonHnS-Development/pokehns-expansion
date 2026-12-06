@@ -34,6 +34,7 @@ GENERATORS=(
     gen_hoenn_base_spots     # secret base spots, chamber-bases
     gen_pangea_metatiles     # 2.2 extra metatiles for Pangea maps (before the composed maps that draw them)
     gen_pangea_mockups       # 2.2 biome mockups (their .bin is the base of each Pangea map; before composed maps)
+    gen_hoenn_interiors      # 2.3 P4 rooms from the P3 mockups (layouts + tileset metatiles; before buildings)
     gen_hoenn_composed_maps  # maps and patches painted from other layouts
     gen_pangea_joins         # edge triggers between Pangea maps (2.2-13; after the composed maps)
     gen_hoenn_gym_rugs       # leaders' rooms: side-by-side pairs on rugs (2.1-25; before followers)

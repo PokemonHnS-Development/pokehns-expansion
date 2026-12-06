@@ -1,5 +1,6 @@
 @ Hoenn & Seek 2.1-32: ANAMARIA, the professional organizer (Cherrygrove House 3).
-@ She sorts your PC boxes BY NUMBER, BY TYPE or BY LEVEL (src/hoenn_organizer.c,
+@ She sorts your PC boxes BY NUMBER (NATIONAL, JOHTO, KANTO or HOENN POKéDEX
+@ numbers since 2.2.1), BY TYPE or BY LEVEL (src/hoenn_organizer.c,
 @ HoennOrganizeBoxes), leaving your first few boxes alone if you ask; she remembers
 @ how many (VAR_HOENN_ORGANIZER_SKIP = boxes + 1, 0 = never asked). Her SKITTY plays
 @ its cry (HoennSeek_EventScript_HousePet). The youngster who used to live here drops
@@ -22,6 +23,9 @@ HoennSeek_EventScript_AnamariaMenu::
 	dynmultichoice 17, 0, FALSE, 4, 0, DYN_MULTICHOICE_CB_NONE, HoennSeek_Text_OrganizeByNumber, HoennSeek_Text_OrganizeByType, HoennSeek_Text_OrganizeByLevel, HoennSeek_Text_OrganizeNotNow
 	goto_if_gt VAR_RESULT, HOENN_ORGANIZE_BY_LEVEL, HoennSeek_EventScript_AnamariaBye
 	copyvar VAR_0x8006, VAR_RESULT
+	setvar VAR_TEMP_8, HOENN_ORGANIZE_DEX_NATIONAL
+	call_if_eq VAR_0x8006, HOENN_ORGANIZE_BY_NUMBER, HoennSeek_EventScript_AnamariaWhichDex
+	goto_if_gt VAR_TEMP_8, HOENN_ORGANIZE_DEX_HOENN, HoennSeek_EventScript_AnamariaBye
 	goto_if_eq VAR_HOENN_ORGANIZER_SKIP, 0, HoennSeek_EventScript_AnamariaAskSkip
 	@ "Like last time?"
 	copyvar VAR_0x8005, VAR_HOENN_ORGANIZER_SKIP
@@ -59,6 +63,7 @@ HoennSeek_EventScript_AnamariaSort::
 	playmoncry SPECIES_SKITTY, CRY_MODE_NORMAL
 	waitmoncry
 	copyvar VAR_0x8004, VAR_0x8006
+	copyvar VAR_0x8007, VAR_TEMP_8
 	specialvar VAR_RESULT, HoennOrganizeBoxes
 	playse SE_PC_LOGIN
 	waitse
@@ -71,6 +76,15 @@ HoennSeek_EventScript_AnamariaSort::
 	msgbox HoennSeek_Text_AnamariaDoneNumber, MSGBOX_DEFAULT
 	release
 	end
+
+@ 2.2.1 (Brock's v2.2 playtest): BY NUMBER asks which POKéDEX's numbers.
+@ VAR_TEMP_8 = HOENN_ORGANIZE_DEX_* (above HOENN = she was told not now).
+HoennSeek_EventScript_AnamariaWhichDex::
+	message HoennSeek_Text_AnamariaWhichDex
+	waitmessage
+	dynmultichoice 17, 0, FALSE, 5, 0, DYN_MULTICHOICE_CB_NONE, HoennSeek_Text_OrganizeDexNational, HoennSeek_Text_OrganizeDexJohto, HoennSeek_Text_OrganizeDexKanto, HoennSeek_Text_OrganizeDexHoenn, HoennSeek_Text_OrganizeNotNow
+	copyvar VAR_TEMP_8, VAR_RESULT
+	return
 
 HoennSeek_EventScript_AnamariaDoneType::
 	msgbox HoennSeek_Text_AnamariaDoneType, MSGBOX_DEFAULT
@@ -134,6 +148,21 @@ HoennSeek_Text_AnamariaHow:
 
 HoennSeek_Text_OrganizeByNumber:
 	.string "BY NUMBER$"
+
+HoennSeek_Text_AnamariaWhichDex:
+	.string "Which POKéDEX's numbers?$"
+
+HoennSeek_Text_OrganizeDexNational:
+	.string "NATIONAL$"
+
+HoennSeek_Text_OrganizeDexJohto:
+	.string "JOHTO$"
+
+HoennSeek_Text_OrganizeDexKanto:
+	.string "KANTO$"
+
+HoennSeek_Text_OrganizeDexHoenn:
+	.string "HOENN$"
 
 HoennSeek_Text_OrganizeByType:
 	.string "BY TYPE$"

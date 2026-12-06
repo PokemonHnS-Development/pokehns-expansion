@@ -7,6 +7,8 @@ NewBarkTown_Lab_hns_MapScripts::
 
 NewBarkTown_Lab_OnTransition::
 	call HoennSeek_EventScript_LabNeighborArm @ Hoenn & Seek 2.1-15
+	call HoennSeek_EventScript_ElmAideJournalArm @ Hoenn & Seek 2.2.1: she walks up with the journal
+	call HoennSeek_EventScript_HideEscapeeBall @ Hoenn & Seek 2.2.1: the escapee's ball is gone after Elm's call
 	goto_if_eq VAR_NEWBARKTOWN_LABSTATE, 6, NewBarkTown_Lab_EventScript_ElmAtComputer
 	goto_if_eq VAR_NEWBARKTOWN_LABSTATE, 2, NewBarkTown_Lab_EventScript_ElmAtComputer
 	goto_if_eq VAR_NEWBARKTOWN_LABSTATE, 3, NewBarkTown_Lab_EventScript_ElmAtComputer
@@ -14,6 +16,7 @@ NewBarkTown_Lab_OnTransition::
 	
 NewBarkTown_Lab_OnFrame::
 	map_script_2 VAR_NEWBARKTOWN_LABSTATE, 4, NewBarkTown_Lab_EventScript_PoliceEpisode
+	map_script_2 VAR_TEMP_5, 1, HoennSeek_EventScript_ElmAideJournalWalkUp @ Hoenn & Seek 2.2.1
 	.2byte 0
 
 NewBarkTown_Lab_EventScript_ElmAtComputer::

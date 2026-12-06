@@ -83,7 +83,7 @@ Route12_EventScript_Tentacruel::
 	end
 
 Route12_Text_Magikarp:
-	.string "MAGIKARP: Kaaaarp.$"
+	.string "Kaaaarp.$"
 
 Route12_Text_NewFisher:
 	.string "Careful, something vicious lives in\n"

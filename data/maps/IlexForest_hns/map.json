@@ -526,10 +526,10 @@
     {
       "local_id": "LOCALID_HOENN_ILEX_NEIGHBOR",
       "graphics_id": "OBJ_EVENT_GFX_VAR_E",
-      "x": 31,
-      "y": 24,
+      "x": 26,
+      "y": 16,
       "elevation": 3,
-      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
       "movement_range_x": 0,
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
@@ -605,8 +605,26 @@
     },
     {
       "type": "trigger",
-      "x": 25,
-      "y": 26,
+      "x": 33,
+      "y": 14,
+      "elevation": 3,
+      "var": "VAR_TEMP_2",
+      "var_value": "1",
+      "script": "HoennSeek_EventScript_IlexBaseLesson"
+    },
+    {
+      "type": "trigger",
+      "x": 34,
+      "y": 14,
+      "elevation": 3,
+      "var": "VAR_TEMP_2",
+      "var_value": "1",
+      "script": "HoennSeek_EventScript_IlexBaseLesson"
+    },
+    {
+      "type": "trigger",
+      "x": 35,
+      "y": 14,
       "elevation": 3,
       "var": "VAR_TEMP_2",
       "var_value": "1",
