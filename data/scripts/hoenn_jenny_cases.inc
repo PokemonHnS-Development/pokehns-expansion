@@ -290,11 +290,23 @@ HoennSeek_Text_Jenny_SENTRET_Report::
 HoennSeek_Text_Jenny_SENTRET_Move::
 	.string "Now, about those men in black.\nPeople say they're TEAM ROCKET.\lROCKET broke up three years ago...\ldidn't it?\pI'm being sent south, to AZALEA\nTOWN. Something's going on at the\lSLOWPOKE WELL.$"
 
+HoennSeek_Text_Jenny_SENTRET_Move1::
+	.string "Now, about those men in black.\nPeople say they're TEAM ROCKET.\lROCKET broke up three years ago...\ldidn't it?\pI'm being sent south, to AZALEA\nTOWN. ROCKET was in the SLOWPOKE\lWELL, but a TRAINER already chased\lthem out. ...That was you,\lwasn't it?\pThen I'll go and round up whatever\nthey left behind.$"
+
 HoennSeek_Text_JennyMention_SENTRET_0::
 	.string "OFFICER JENNY phoned me! You\nremember her, the one who asked\lyou about {RIVAL}?\pShe says you found a runaway\nSENTRET for her. She asked about\lmen in black, too. Please be\lcareful out there.$"
 
 HoennSeek_Text_Jenny_TAILS_Call::
 	.string "It's OFFICER JENNY, in AZALEA\nTOWN. The WELL is full of TEAM\lROCKET! KURT went in alone. If you\lcome this way, help him!$"
+
+HoennSeek_Text_Jenny_TAILS_Call1::
+	.string "It's OFFICER JENNY, in AZALEA\nTOWN. KURT told me who cleared\lROCKET out of the WELL. Thank you!\lOne of them got away, though. Come\lsee me when you're by.$"
+
+HoennSeek_Text_Jenny_TAILS_Wait::
+	.string "TEAM ROCKET is cutting off\nSLOWPOKETAILS down in the WELL to\lsell them. KURT's gone after them.\pI'm on my own here until backup\ncomes. Once the WELL is clear and\lthe GYM is safe, come find me.$"
+
+HoennSeek_Text_Jenny_TAILS_Wait1::
+	.string "You cleared ROCKET out of the WELL\nbefore I even got here! KURT can't\lstop talking about it.\pOne of them got away, though. Take\non BUGSY's GYM first, then come\lfind me. I may need you.$"
 
 HoennSeek_Text_Jenny_TAILS_Brief::
 	.string "You cleared out the WELL! And beat\nBUGSY, too. AZALEA owes you.\pBut one grunt got away. Travellers\nsay a man in black on ROUTE 33 is\lstill selling SLOWPOKETAILS.\pI can't leave the WELL unguarded.\nWould you go and stop him?$"
@@ -317,14 +329,14 @@ HoennSeek_Text_Jenny_TAILS_Report::
 HoennSeek_Text_Jenny_TAILS_Move::
 	.string "The grunt talked. He said ROCKET\nis raising money all over JOHTO.\lSelling things that aren't what\lthey say.\pI'm off to OLIVINE next. It's a\nport, and money moves\lthrough ports.$"
 
-HoennSeek_Text_Jenny_TAILS_Wait0::
-	.string "TEAM ROCKET is cutting off\nSLOWPOKETAILS down in the WELL to\lsell them. KURT's gone after them.\pI'm on my own here until backup\ncomes. Once the WELL is clear and\lthe GYM is safe, come find me.$"
-
 HoennSeek_Text_JennyMention_TAILS_0::
 	.string "JENNY tells me you caught the last\nof the tail sellers. Good.\pThe SLOWPOKE will grow their tails\nback. Trusting people again, that\ltakes longer.$"
 
 HoennSeek_Text_Jenny_MEDICINE_Call::
 	.string "OFFICER JENNY here, in OLIVINE.\nPeople are paying a fortune for\lsome “SECRETPOTION” by the beach.\lCome by when you can.$"
+
+HoennSeek_Text_Jenny_MEDICINE_Wait::
+	.string "It's OFFICER JENNY. Quiet port,\nOLIVINE. Too quiet. Come back once\lyou've earned a few more BADGES,\land I may have work for you.$"
 
 HoennSeek_Text_Jenny_MEDICINE_Brief::
 	.string "{PLAYER}! Good timing. You've heard\nthe LIGHTHOUSE's AMPHAROS is sick?\pSomeone on the path to ROUTE 40's\nbeach is selling “SECRETPOTION” to\lworried TRAINERS. The real one\lonly comes from\lCIANWOOD's PHARMACY.\pI tested a bottle. Sugar water.\nI'd bet my badge it's ROCKET\lagain. Go and shut that\lstall down.$"
@@ -347,14 +359,23 @@ HoennSeek_Text_Jenny_MEDICINE_Report::
 HoennSeek_Text_Jenny_MEDICINE_Move::
 	.string "“A radio thing in GOLDENROD”... I\ndon't like the sound of that.\pI'm being moved to GOLDENROD to\nwatch the RADIO TOWER. I'll set up\lin the UNDERGROUND's entrance,\lwhere I can see both ways.$"
 
-HoennSeek_Text_Jenny_MEDICINE_Wait0::
-	.string "It's OFFICER JENNY. Quiet port,\nOLIVINE. Too quiet. Come back once\lyou've earned a few more BADGES,\land I may have work for you.$"
+HoennSeek_Text_Jenny_MEDICINE_Move1::
+	.string "The grunt said “a radio thing in\nGOLDENROD”. But you already ran\lROCKET out of the RADIO TOWER!\pI'm being moved to GOLDENROD\nanyway. Grunts scatter after a\lbeating like that. I'll set up in\lthe UNDERGROUND's entrance and\lround up the stragglers.$"
 
 HoennSeek_Text_JennyMention_MEDICINE_0::
 	.string "OFFICER JENNY sent me a bottle of\nthat fake SECRETPOTION to test.\lSugar water!\pThe real medicine comes only from\nthis shop. Anyone selling it\lanywhere else is lying.$"
 
 HoennSeek_Text_Jenny_UNDERGROUND_Call::
 	.string "It's OFFICER JENNY, in GOLDENROD's\nUNDERGROUND entrance. I've got\leyes on the RADIO TOWER.\lSomething's about to happen.$"
+
+HoennSeek_Text_Jenny_UNDERGROUND_Call1::
+	.string "It's OFFICER JENNY, at GOLDENROD's\nUNDERGROUND entrance. The RADIO\lTOWER is free, and everyone says\lit was you! We're one grunt short,\lthough. Come see me.$"
+
+HoennSeek_Text_Jenny_UNDERGROUND_Call2::
+	.string "OFFICER JENNY! I'm in GOLDENROD.\nROCKET has the RADIO TOWER, and my\lARCANINE is holding one of them in\lthe street. Hurry!$"
+
+HoennSeek_Text_Jenny_UNDERGROUND_Wait::
+	.string "It's OFFICER JENNY. I'm watching\nthe RADIO TOWER from down here.\lThat grunt in OLIVINE said “a\lradio thing”.\pNothing yet. If ROCKET makes a\nmove on GOLDENROD, I'll be the\lfirst to know. Keep earning\lthose BADGES.$"
 
 HoennSeek_Text_Jenny_UNDERGROUND_Brief::
 	.string "You did it! The RADIO TOWER is\nfree, and ROCKET's leaders ran\loff. GOLDENROD is cheering\lfor you.\pBut we counted the grunts on the\nway out, and we're one short.\pShopkeepers in the UNDERGROUND say\nsomeone's hiding in a dead end\ldown there. Would you check\lit out?$"
@@ -377,14 +398,14 @@ HoennSeek_Text_Jenny_UNDERGROUND_Report::
 HoennSeek_Text_Jenny_UNDERGROUND_Move::
 	.string "One more lead. The grunts said\nthey'd lost things in the cold up\lnorth. Supplies left on the ICE\lPATH, gone overnight.\pI'm heading to BLACKTHORN. If\nROCKET has a stash up there, I\lwant it.$"
 
-HoennSeek_Text_Jenny_UNDERGROUND_Wait0::
-	.string "It's OFFICER JENNY. I'm watching\nthe RADIO TOWER from down here.\lThat grunt in OLIVINE said “a\lradio thing”.\pNothing yet. If ROCKET makes a\nmove on GOLDENROD, I'll be the\lfirst to know. Keep earning\lthose BADGES.$"
-
 HoennSeek_Text_JennyMention_UNDERGROUND_0::
 	.string "OFFICER JENNY tells me you found\nthe last grunt hiding in\lthe UNDERGROUND.\pYou and that officer are the talk\nof GOLDENROD. Our listeners will\lhear all about it!$"
 
 HoennSeek_Text_Jenny_ICE_THIEF_Call::
 	.string "OFFICER JENNY, in BLACKTHORN. Brr!\nCLAIR says the ICE PATH thief\lisn't ROCKET at all. Come see me\lwhen you're up here.$"
+
+HoennSeek_Text_Jenny_ICE_THIEF_Wait::
+	.string "It's OFFICER JENNY. The ICE PATH\nis closed to anyone without the\lright BADGES. Come back once you\lcan get through it.$"
 
 HoennSeek_Text_Jenny_ICE_THIEF_Brief::
 	.string "{PLAYER}! Things keep vanishing off\nthe ICE PATH's ice, but only at\lnight. I thought it was\lROCKET's leftovers.\pCLAIR thinks it's a POKéMON.\nClaws, not boots, she says. Would\lyou go and see, some night?\pIf it's a POKéMON, find where it\nhides its haul. That'll close\lthe case.$"
@@ -400,9 +421,6 @@ HoennSeek_Text_Jenny_ICE_THIEF_Report::
 
 HoennSeek_Text_Jenny_ICE_THIEF_Move::
 	.string "My sisters and I have a little\ntradition for TRAINERS who help\lus. Here, take this one with you.$"
-
-HoennSeek_Text_Jenny_ICE_THIEF_Wait0::
-	.string "It's OFFICER JENNY. The ICE PATH\nis closed to anyone without the\lright BADGES. Come back once you\lcan get through it.$"
 
 HoennSeek_Text_JennyMention_ICE_THIEF_0::
 	.string "OFFICER JENNY told me about her\nICE PATH thief. A SNEASEL, just as\lI said.\pClaws, not boots. A dragon TAMER\nlearns to read tracks long before\lshe learns to battle.$"
@@ -425,11 +443,29 @@ HoennSeek_Text_Jenny_SQUAD_Report::
 HoennSeek_Text_Jenny_SQUAD_Move::
 	.string "Something's off in CERULEAN. The\nPOWER PLANT, a stolen part, people\lin black on the cape. I'm\lheading there.$"
 
+HoennSeek_Text_Jenny_SQUAD_Move1::
+	.string "Something's off in CERULEAN. A\nROCKET stole a part from the POWER\lPLANT, and a TRAINER beat him and\lbrought it back. You, I'd guess.\pBut a thief like that never works\nalone. I'm heading there to find\lout who was watching his back.$"
+
+HoennSeek_Text_Jenny_SQUAD_Move2::
+	.string "Something's off in CERULEAN. A\nROCKET stole a part from the POWER\lPLANT. ...You already beat him on\lROUTE 24?\pThen the part's somewhere in town.\nGet it back to the plant. I'm\lheading there to find out who he\lwas working with.$"
+
 HoennSeek_Text_JennyMention_SQUAD_0::
 	.string "Hey, kid! The OFFICER says a gang\nof SQUIRTLE out-hosed my whole\lfire drill!\pThose little guys are TOUGH! I'd\ntake 'em in my platoon any day!$"
 
 HoennSeek_Text_Jenny_LOOKOUT_Call::
 	.string "It's OFFICER JENNY, in CERULEAN.\nSomeone stole a part from the\lPOWER PLANT. Come by once you're\lup this way.$"
+
+HoennSeek_Text_Jenny_LOOKOUT_Call1::
+	.string "It's OFFICER JENNY, in CERULEAN.\nThe POWER PLANT is humming again,\lthanks to you. But the thief had a\lfriend. Come by once you're up\lthis way.$"
+
+HoennSeek_Text_Jenny_LOOKOUT_Call2::
+	.string "It's OFFICER JENNY, in CERULEAN.\nYou beat the part thief already?\lThen get that part back to the\lPOWER PLANT and come see me.$"
+
+HoennSeek_Text_Jenny_LOOKOUT_Wait::
+	.string "The POWER PLANT's down because\nsomeone stole a part. That's your\lfirst job in this town, not mine.\pFind the part and get it back to\nthe plant. Then come and see me.$"
+
+HoennSeek_Text_Jenny_LOOKOUT_Wait1::
+	.string "You beat the ROCKET who stole the\npart? Nice. Now get the part\litself back to the POWER PLANT.\pThen come and see me.$"
 
 HoennSeek_Text_Jenny_LOOKOUT_Brief::
 	.string "You got the part back. The plant's\nhumming again. Nice work.\pBut the thief didn't work alone.\nSomeone was posted on the cape\lpast NUGGET BRIDGE, watching\lthe road.\pBlack uniform, and a man who\nlaughed at the guards. That's an\lexecutive, not a grunt. Go\land see.$"
@@ -452,9 +488,6 @@ HoennSeek_Text_Jenny_LOOKOUT_Report::
 HoennSeek_Text_Jenny_LOOKOUT_Move::
 	.string "PETREL's next. He loves a\ndisguise, and ROCKET always liked\lCELADON. I'll meet you there.$"
 
-HoennSeek_Text_Jenny_LOOKOUT_Wait0::
-	.string "The POWER PLANT's down because\nsomeone stole a part. That's your\lfirst job in this town, not mine.\pFind the part and get it back to\nthe plant. Then come and see me.$"
-
 HoennSeek_Text_JennyMention_LOOKOUT_0::
 	.string "OFFICER JENNY collared the lookout\ntoo! The whole crew's behind bars\lnow. The generator's never run\lso well!$"
 
@@ -463,6 +496,9 @@ HoennSeek_Text_JennyMention_LOOKOUT_1::
 
 HoennSeek_Text_Jenny_BACK_ROOM_Call::
 	.string "OFFICER JENNY, in CELADON.\nSomebody's trying the GAME\lCORNER's back door at night. Come\lby when you've a few KANTO BADGES.$"
+
+HoennSeek_Text_Jenny_BACK_ROOM_Wait::
+	.string "You're new to KANTO, aren't you?\nThis one's rough.\pCome back with a few more\nKANTO BADGES.$"
 
 HoennSeek_Text_Jenny_BACK_ROOM_Brief::
 	.string "The GAME CORNER was ROCKET's front\nthree years ago, with their\lhideout right under it. Sealed\ltight now.\pBut somebody's been trying the\nback door at night. The night\ljanitor says it isn't him.\pGo round the side after dark and\ntake a look. I'll watch the front.$"
@@ -485,14 +521,14 @@ HoennSeek_Text_Jenny_BACK_ROOM_Report::
 HoennSeek_Text_Jenny_BACK_ROOM_Move::
 	.string "LAVENDER's had reports too, and\nthose are stranger. Meet me there.$"
 
-HoennSeek_Text_Jenny_BACK_ROOM_Wait0::
-	.string "You're new to KANTO, aren't you?\nThis one's rough.\pCome back with a few more\nKANTO BADGES.$"
-
 HoennSeek_Text_JennyMention_BACK_ROOM_0::
 	.string "OFFICER JENNY told me she caught\nsomeone outside the GAME CORNER...\pI do wish they'd tear that place\ndown and plant a garden instead.$"
 
 HoennSeek_Text_Jenny_SHADOWS_Call::
 	.string "It's OFFICER JENNY, in LAVENDER.\nPeople say their shadows grin at\lthem at night. Come by once you've\la few more BADGES.$"
+
+HoennSeek_Text_Jenny_SHADOWS_Wait::
+	.string "LAVENDER's a quiet town. Something\nhere isn't, at night.\pCome back with a couple more KANTO\nBADGES. This one needs a\lsteady TRAINER.$"
 
 HoennSeek_Text_Jenny_SHADOWS_Brief::
 	.string "People here say their shadows grin\nat them at night. I came thinking\lROCKET was spooking the\ltown again.\pThey did terrible things in the\nold tower. But nothing in black's\lbeen seen.\pI don't think this one's human.\nFollow the shadows at night and\ltell me what you find.$"
@@ -509,14 +545,14 @@ HoennSeek_Text_Jenny_SHADOWS_Report::
 HoennSeek_Text_Jenny_SHADOWS_Move::
 	.string "The last word I've got is\nVIRIDIAN. ROCKET's old boss ran\lthe GYM there, you know.\pFind me there once you've earned\nthe right to walk in.$"
 
-HoennSeek_Text_Jenny_SHADOWS_Wait0::
-	.string "LAVENDER's a quiet town. Something\nhere isn't, at night.\pCome back with a couple more KANTO\nBADGES. This one needs a\lsteady TRAINER.$"
-
 HoennSeek_Text_JennyMention_SHADOWS_0::
 	.string "JENNY told me about the GENGAR.\nIt's only lonely, I think.\pLAVENDER is a quiet town for a\nPOKéMON that likes to laugh.$"
 
 HoennSeek_Text_Jenny_GAUNTLET_Call::
 	.string "OFFICER JENNY. I'm in VIRIDIAN,\noutside the GYM. Everyone ROCKET\lhas left is gathering here. Come\lwhen you can walk into that GYM.$"
+
+HoennSeek_Text_Jenny_GAUNTLET_Wait::
+	.string "ROCKET's old boss ran this GYM.\nEveryone they've got left is\ldrifting back here.\pCome back once you've earned the\nright to walk in. Seven\lKANTO BADGES.$"
 
 HoennSeek_Text_Jenny_GAUNTLET_Brief::
 	.string "The GYM's leader was ROCKET's boss\nonce. Everyone ROCKET has left in\lKANTO is gathering at his\ldoor tonight.\pGrunts, PROTON, PETREL, and ARIANA\nand ARCHER at the front. They\lthink he's coming back.\pI'm going in, and I want you\nbeside me. Once we start, there's\lno stopping to heal.$"
@@ -532,9 +568,6 @@ HoennSeek_Text_Jenny_GAUNTLET_Move::
 
 HoennSeek_Text_Jenny_GAUNTLET_Already::
 	.string "They're all beaten already?\n...Then you've done my job for me.$"
-
-HoennSeek_Text_Jenny_GAUNTLET_Wait0::
-	.string "ROCKET's old boss ran this GYM.\nEveryone they've got left is\ldrifting back here.\pCome back once you've earned the\nright to walk in. Seven\lKANTO BADGES.$"
 
 HoennSeek_Text_JennyMention_GAUNTLET_0::
 	.string "JENNY cleared the creeps off my\ndoorstep? About time.\pARIANA kept asking me when the\n“real leader” was coming back.\lAs if!$"
@@ -563,6 +596,9 @@ HoennSeek_Text_JennyMention_ZIGZAGOON_0::
 HoennSeek_Text_Jenny_SANDCASTLES_Call::
 	.string "It's OFFICER JENNY! I'm in DEWFORD\nnow. Somebody squashes the kids'\lsandcastles every night. This town\lneeds us!$"
 
+HoennSeek_Text_Jenny_SANDCASTLES_Wait::
+	.string "It's OFFICER JENNY! DEWFORD's kids\nare upset, but I need a partner\lwho knows HOENN. Come back once\lyou've earned two HOENN BADGES!$"
+
 HoennSeek_Text_Jenny_SANDCASTLES_Brief::
 	.string "{PLAYER}! Every morning, the\nsandcastles on DEWFORD's beach are\lflat. Squashed right in the\lmiddle, like a giant hand!\pThe kids are heartbroken. Someone\nwas seen on ROUTE 106's beach at\ldawn. Could you go and ask around?$"
 
@@ -578,14 +614,14 @@ HoennSeek_Text_Jenny_SANDCASTLES_Report::
 HoennSeek_Text_Jenny_SANDCASTLES_Move::
 	.string "I'm off to MAUVILLE next. Things\nkeep vanishing off the MART's\lshelves, and nobody's ever there!\pA real whodunit! Well, probably a\nPOKéMON again. But still!$"
 
-HoennSeek_Text_Jenny_SANDCASTLES_Wait0::
-	.string "It's OFFICER JENNY! DEWFORD's kids\nare upset, but I need a partner\lwho knows HOENN. Come back once\lyou've earned two HOENN BADGES!$"
-
 HoennSeek_Text_JennyMention_SANDCASTLES_0::
 	.string "JENNY told me my MAKUHITA's been\nbeating up the kids' sandcastles.\lIt's got the spirit, at least!\pWe're building them a real fort\nthis weekend. Big wave, big fort!$"
 
 HoennSeek_Text_Jenny_SHOPLIFTER_Call::
 	.string "OFFICER JENNY, in MAUVILLE! Things\nvanish off the MART's shelves with\lnobody in the shop. I stayed up\lall night and saw nothing!$"
+
+HoennSeek_Text_Jenny_SHOPLIFTER_Wait::
+	.string "It's OFFICER JENNY. I'm staking\nout the MART, but it's slow going.\lCome back once you've earned three\lHOENN BADGES!$"
 
 HoennSeek_Text_Jenny_SHOPLIFTER_Brief::
 	.string "{PLAYER}! POKéBLOCKS, BERRIES, a\nwhole box of LAVA COOKIES... all\lgone from the MART, and nobody\lwas inside!\pBut there's a trail of crumbs\nheading east, toward ROUTE 118.\lWould you follow it? I'll keep an\leye on the shelves.$"
@@ -608,14 +644,14 @@ HoennSeek_Text_Jenny_SHOPLIFTER_Report::
 HoennSeek_Text_Jenny_SHOPLIFTER_Move::
 	.string "Next stop, FORTREE. People there\nsay a POKéMON brings bad luck.\pI don't believe in bad luck. But\nI'd better go and check!$"
 
-HoennSeek_Text_Jenny_SHOPLIFTER_Wait0::
-	.string "It's OFFICER JENNY. I'm staking\nout the MART, but it's slow going.\lCome back once you've earned three\lHOENN BADGES!$"
-
 HoennSeek_Text_JennyMention_SHOPLIFTER_0::
 	.string "Wahahahaha! JENNY says the MART's\nthief was a KECLEON!\lInvisible, eh?\pMaybe I'll hire one to sweep the\nstatic off my GYM floor! Wahahaha,\lI'm kidding!$"
 
 HoennSeek_Text_Jenny_BAD_LUCK_Call::
 	.string "It's OFFICER JENNY, up in FORTREE!\nA boy here won't leave his\ltreehouse. He says a white POKéMON\lon ROUTE 120 brings disasters!$"
+
+HoennSeek_Text_Jenny_BAD_LUCK_Wait::
+	.string "OFFICER JENNY here! FORTREE's so\npretty. The trees! But ROUTE 120\lis rough for a rookie. Come back\lwith five HOENN BADGES.$"
 
 HoennSeek_Text_Jenny_BAD_LUCK_Brief::
 	.string "{PLAYER}! People say a white\nPOKéMON with a black horn stands\lon ROUTE 120's ridge, and then\lsomething bad happens.\pA little boy here is too scared to\ngo outside. I don't do scared.\lOr rumors.\pIt shows up on stormy evenings. On\nROUTE 120's storm day, would you\lfind it and see what it's\lreally doing?$"
@@ -632,14 +668,14 @@ HoennSeek_Text_Jenny_BAD_LUCK_Report::
 HoennSeek_Text_Jenny_BAD_LUCK_Move::
 	.string "Last stop: PACIFIDLOG. The whole\ntown floats, and every night the\lhouses rock like cradles. Nobody\lcan sleep!\pMy sisters would laugh, but a case\nis a case!$"
 
-HoennSeek_Text_Jenny_BAD_LUCK_Wait0::
-	.string "OFFICER JENNY here! FORTREE's so\npretty. The trees! But ROUTE 120\lis rough for a rookie. Come back\lwith five HOENN BADGES.$"
-
 HoennSeek_Text_JennyMention_BAD_LUCK_0::
 	.string "OFFICER JENNY asked me about ROUTE\n120's ABSOL. I've seen it from the\lsky, right before storms.\pI always land when I do. The sky\ntells you things, if you listen.$"
 
 HoennSeek_Text_Jenny_SNORING_Call::
 	.string "OFFICER JENNY, in PACIFIDLOG! The\nrafts rock all night, and there's\la low rumble from the west.\lLike... snoring?$"
+
+HoennSeek_Text_Jenny_SNORING_Wait::
+	.string "OFFICER JENNY! PACIFIDLOG floats,\ndid you know? The rocking keeps\leveryone up. Come back with seven\lHOENN BADGES and help me listen.$"
 
 HoennSeek_Text_Jenny_SNORING_Brief::
 	.string "{PLAYER}! Every night the rafts\nrock, and there's a deep rumble\lfrom the west. Brrrrr... Brrrrr...\pThe old folks say the sea is\nsnoring. The sea doesn't snore.\lSomething IN the sea does.\pIt's coming from the rocks off\nROUTE 131. Would you go and find\lit? Bring something that knows\lbig POKéMON.$"
@@ -655,9 +691,6 @@ HoennSeek_Text_Jenny_SNORING_Report::
 
 HoennSeek_Text_Jenny_SNORING_Move::
 	.string "I'm staying in PACIFIDLOG. The\npeople are kind, the sea is quiet,\land somebody has to watch\lthe rafts.\pMy sisters can keep TEAM ROCKET.\nThis job is perfect for me.\lThanks, partner.$"
-
-HoennSeek_Text_Jenny_SNORING_Wait0::
-	.string "OFFICER JENNY! PACIFIDLOG floats,\ndid you know? The rocking keeps\leveryone up. Come back with seven\lHOENN BADGES and help me listen.$"
 
 HoennSeek_Text_JennyMention_SNORING_0::
 	.string "OFFICER JENNY says the sea wasn't\nsnoring. It was a WAILORD!\pI slept all night last night. The\nwhole town did!$"

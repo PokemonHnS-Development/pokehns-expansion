@@ -78,7 +78,8 @@ def walk_for_call(s, m, x, y, name):
     w = E.go(s, g, n, x, y, f"{OUT}/_c.ss")
     out = f"{OUT}/{name}.ss"
     t = []
-    for _ in range(3):
+    # 6 x 80 steps: a call that rang just before waits 256 steps for the next (EVENT_CALL_GAP).
+    for _ in range(6):
         t += E.walk_read(w, out, "LR" * 40, shots=f"{OUT}/{name}", after=10)
         E.steps(out, out, [("A", 4), ("wait", 40)] * 6 + [("B", 4), ("wait", 40)] * 3)
         if any("JENNY" in x for x in t):
@@ -132,7 +133,7 @@ if __name__ == "__main__":
         s = jenny(s, "SQUAD", "k1_remind", keys=["A"] * 6)
         s = E.poke(s, f"{OUT}/k1_done.ss", flags_on=[C["FLAG_HOENN_SQUIRTLE_DONE"]])
         s = jenny(s, "SQUAD", "k1_report", keys=["A"] * 20)
-        s = walk_for_call(s, "VermilionCity_hns", 26, 18, "k1_call")
+        s = walk_for_call(s, "CeruleanCity_hns", 20, 23, "k1_call")  # Dec 6: her call rings near her NEW city
         talk_at(s, "VermilionCity_Gym_hns", 5, 2, "m1_surge", keys=["A"] * 4 + ["B"] * 6)
         # 2 LOOKOUT
         s = jenny(s, "LOOKOUT", "k2_wait", keys=["A"] * 5)
@@ -140,7 +141,7 @@ if __name__ == "__main__":
         s = jenny(s, "LOOKOUT", "k2_brief")
         s = lead(s, "LOOKOUT", "k2_lead")
         s = jenny(s, "LOOKOUT", "k2_report", keys=["A"] * 20)
-        s = walk_for_call(s, "CeruleanCity_hns", 20, 23, "k2_call")
+        s = walk_for_call(s, "CeladonCity_hns", 35, 27, "k2_call")  # Dec 6: her call rings near her NEW city
         talk_at(s, "CeruleanCity_Gym_hns", 7, 6, "m2_misty", keys=["A"] * 4 + ["B"] * 6)
         E.steps(s, f"{OUT}/k2_saved.ss", [("wait", 2)])
     if stage == "3":

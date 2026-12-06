@@ -6,7 +6,11 @@ extern const u8 HoennSeek_Text_Jenny_SENTRET_Remind[];
 extern const u8 HoennSeek_Text_Jenny_SENTRET_Lead[];
 extern const u8 HoennSeek_Text_Jenny_SENTRET_Report[];
 extern const u8 HoennSeek_Text_Jenny_SENTRET_Move[];
+extern const u8 HoennSeek_Text_Jenny_SENTRET_Move1[];
 extern const u8 HoennSeek_Text_Jenny_TAILS_Call[];
+extern const u8 HoennSeek_Text_Jenny_TAILS_Call1[];
+extern const u8 HoennSeek_Text_Jenny_TAILS_Wait[];
+extern const u8 HoennSeek_Text_Jenny_TAILS_Wait1[];
 extern const u8 HoennSeek_Text_Jenny_TAILS_Brief[];
 extern const u8 HoennSeek_Text_Jenny_TAILS_Remind[];
 extern const u8 HoennSeek_Text_Jenny_TAILS_Lead[];
@@ -14,8 +18,8 @@ extern const u8 HoennSeek_Text_Jenny_TAILS_LeadWon[];
 extern const u8 HoennSeek_Text_Jenny_TAILS_LeadAfter[];
 extern const u8 HoennSeek_Text_Jenny_TAILS_Report[];
 extern const u8 HoennSeek_Text_Jenny_TAILS_Move[];
-extern const u8 HoennSeek_Text_Jenny_TAILS_Wait0[];
 extern const u8 HoennSeek_Text_Jenny_MEDICINE_Call[];
+extern const u8 HoennSeek_Text_Jenny_MEDICINE_Wait[];
 extern const u8 HoennSeek_Text_Jenny_MEDICINE_Brief[];
 extern const u8 HoennSeek_Text_Jenny_MEDICINE_Remind[];
 extern const u8 HoennSeek_Text_Jenny_MEDICINE_Lead[];
@@ -23,8 +27,11 @@ extern const u8 HoennSeek_Text_Jenny_MEDICINE_LeadWon[];
 extern const u8 HoennSeek_Text_Jenny_MEDICINE_LeadAfter[];
 extern const u8 HoennSeek_Text_Jenny_MEDICINE_Report[];
 extern const u8 HoennSeek_Text_Jenny_MEDICINE_Move[];
-extern const u8 HoennSeek_Text_Jenny_MEDICINE_Wait0[];
+extern const u8 HoennSeek_Text_Jenny_MEDICINE_Move1[];
 extern const u8 HoennSeek_Text_Jenny_UNDERGROUND_Call[];
+extern const u8 HoennSeek_Text_Jenny_UNDERGROUND_Call1[];
+extern const u8 HoennSeek_Text_Jenny_UNDERGROUND_Call2[];
+extern const u8 HoennSeek_Text_Jenny_UNDERGROUND_Wait[];
 extern const u8 HoennSeek_Text_Jenny_UNDERGROUND_Brief[];
 extern const u8 HoennSeek_Text_Jenny_UNDERGROUND_Remind[];
 extern const u8 HoennSeek_Text_Jenny_UNDERGROUND_Lead[];
@@ -32,21 +39,26 @@ extern const u8 HoennSeek_Text_Jenny_UNDERGROUND_LeadWon[];
 extern const u8 HoennSeek_Text_Jenny_UNDERGROUND_LeadAfter[];
 extern const u8 HoennSeek_Text_Jenny_UNDERGROUND_Report[];
 extern const u8 HoennSeek_Text_Jenny_UNDERGROUND_Move[];
-extern const u8 HoennSeek_Text_Jenny_UNDERGROUND_Wait0[];
 extern const u8 HoennSeek_Text_Jenny_ICE_THIEF_Call[];
+extern const u8 HoennSeek_Text_Jenny_ICE_THIEF_Wait[];
 extern const u8 HoennSeek_Text_Jenny_ICE_THIEF_Brief[];
 extern const u8 HoennSeek_Text_Jenny_ICE_THIEF_Already[];
 extern const u8 HoennSeek_Text_Jenny_ICE_THIEF_Remind[];
 extern const u8 HoennSeek_Text_Jenny_ICE_THIEF_Report[];
 extern const u8 HoennSeek_Text_Jenny_ICE_THIEF_Move[];
-extern const u8 HoennSeek_Text_Jenny_ICE_THIEF_Wait0[];
 extern const u8 HoennSeek_Text_Jenny_KANTO_Done[];
 extern const u8 HoennSeek_Text_Jenny_SQUAD_Brief[];
 extern const u8 HoennSeek_Text_Jenny_SQUAD_Remind[];
 extern const u8 HoennSeek_Text_Jenny_SQUAD_Already[];
 extern const u8 HoennSeek_Text_Jenny_SQUAD_Report[];
 extern const u8 HoennSeek_Text_Jenny_SQUAD_Move[];
+extern const u8 HoennSeek_Text_Jenny_SQUAD_Move1[];
+extern const u8 HoennSeek_Text_Jenny_SQUAD_Move2[];
 extern const u8 HoennSeek_Text_Jenny_LOOKOUT_Call[];
+extern const u8 HoennSeek_Text_Jenny_LOOKOUT_Call1[];
+extern const u8 HoennSeek_Text_Jenny_LOOKOUT_Call2[];
+extern const u8 HoennSeek_Text_Jenny_LOOKOUT_Wait[];
+extern const u8 HoennSeek_Text_Jenny_LOOKOUT_Wait1[];
 extern const u8 HoennSeek_Text_Jenny_LOOKOUT_Brief[];
 extern const u8 HoennSeek_Text_Jenny_LOOKOUT_Remind[];
 extern const u8 HoennSeek_Text_Jenny_LOOKOUT_Lead[];
@@ -54,8 +66,8 @@ extern const u8 HoennSeek_Text_Jenny_LOOKOUT_LeadWon[];
 extern const u8 HoennSeek_Text_Jenny_LOOKOUT_LeadAfter[];
 extern const u8 HoennSeek_Text_Jenny_LOOKOUT_Report[];
 extern const u8 HoennSeek_Text_Jenny_LOOKOUT_Move[];
-extern const u8 HoennSeek_Text_Jenny_LOOKOUT_Wait0[];
 extern const u8 HoennSeek_Text_Jenny_BACK_ROOM_Call[];
+extern const u8 HoennSeek_Text_Jenny_BACK_ROOM_Wait[];
 extern const u8 HoennSeek_Text_Jenny_BACK_ROOM_Brief[];
 extern const u8 HoennSeek_Text_Jenny_BACK_ROOM_Remind[];
 extern const u8 HoennSeek_Text_Jenny_BACK_ROOM_Lead[];
@@ -63,21 +75,20 @@ extern const u8 HoennSeek_Text_Jenny_BACK_ROOM_LeadWon[];
 extern const u8 HoennSeek_Text_Jenny_BACK_ROOM_LeadAfter[];
 extern const u8 HoennSeek_Text_Jenny_BACK_ROOM_Report[];
 extern const u8 HoennSeek_Text_Jenny_BACK_ROOM_Move[];
-extern const u8 HoennSeek_Text_Jenny_BACK_ROOM_Wait0[];
 extern const u8 HoennSeek_Text_Jenny_SHADOWS_Call[];
+extern const u8 HoennSeek_Text_Jenny_SHADOWS_Wait[];
 extern const u8 HoennSeek_Text_Jenny_SHADOWS_Brief[];
 extern const u8 HoennSeek_Text_Jenny_SHADOWS_Remind[];
 extern const u8 HoennSeek_Text_Jenny_SHADOWS_Already[];
 extern const u8 HoennSeek_Text_Jenny_SHADOWS_Report[];
 extern const u8 HoennSeek_Text_Jenny_SHADOWS_Move[];
-extern const u8 HoennSeek_Text_Jenny_SHADOWS_Wait0[];
 extern const u8 HoennSeek_Text_Jenny_GAUNTLET_Call[];
+extern const u8 HoennSeek_Text_Jenny_GAUNTLET_Wait[];
 extern const u8 HoennSeek_Text_Jenny_GAUNTLET_Brief[];
 extern const u8 HoennSeek_Text_Jenny_GAUNTLET_Remind[];
 extern const u8 HoennSeek_Text_Jenny_GAUNTLET_Report[];
 extern const u8 HoennSeek_Text_Jenny_GAUNTLET_Move[];
 extern const u8 HoennSeek_Text_Jenny_GAUNTLET_Already[];
-extern const u8 HoennSeek_Text_Jenny_GAUNTLET_Wait0[];
 extern const u8 HoennSeek_Text_Jenny_HOENN_Done[];
 extern const u8 HoennSeek_Text_Jenny_ZIGZAGOON_Brief[];
 extern const u8 HoennSeek_Text_Jenny_ZIGZAGOON_Remind[];
@@ -85,13 +96,14 @@ extern const u8 HoennSeek_Text_Jenny_ZIGZAGOON_Lead[];
 extern const u8 HoennSeek_Text_Jenny_ZIGZAGOON_Report[];
 extern const u8 HoennSeek_Text_Jenny_ZIGZAGOON_Move[];
 extern const u8 HoennSeek_Text_Jenny_SANDCASTLES_Call[];
+extern const u8 HoennSeek_Text_Jenny_SANDCASTLES_Wait[];
 extern const u8 HoennSeek_Text_Jenny_SANDCASTLES_Brief[];
 extern const u8 HoennSeek_Text_Jenny_SANDCASTLES_Remind[];
 extern const u8 HoennSeek_Text_Jenny_SANDCASTLES_Lead[];
 extern const u8 HoennSeek_Text_Jenny_SANDCASTLES_Report[];
 extern const u8 HoennSeek_Text_Jenny_SANDCASTLES_Move[];
-extern const u8 HoennSeek_Text_Jenny_SANDCASTLES_Wait0[];
 extern const u8 HoennSeek_Text_Jenny_SHOPLIFTER_Call[];
+extern const u8 HoennSeek_Text_Jenny_SHOPLIFTER_Wait[];
 extern const u8 HoennSeek_Text_Jenny_SHOPLIFTER_Brief[];
 extern const u8 HoennSeek_Text_Jenny_SHOPLIFTER_Remind[];
 extern const u8 HoennSeek_Text_Jenny_SHOPLIFTER_Lead[];
@@ -99,86 +111,90 @@ extern const u8 HoennSeek_Text_Jenny_SHOPLIFTER_LeadAfter[];
 extern const u8 HoennSeek_Text_Jenny_SHOPLIFTER_LeadFled[];
 extern const u8 HoennSeek_Text_Jenny_SHOPLIFTER_Report[];
 extern const u8 HoennSeek_Text_Jenny_SHOPLIFTER_Move[];
-extern const u8 HoennSeek_Text_Jenny_SHOPLIFTER_Wait0[];
 extern const u8 HoennSeek_Text_Jenny_BAD_LUCK_Call[];
+extern const u8 HoennSeek_Text_Jenny_BAD_LUCK_Wait[];
 extern const u8 HoennSeek_Text_Jenny_BAD_LUCK_Brief[];
 extern const u8 HoennSeek_Text_Jenny_BAD_LUCK_Remind[];
 extern const u8 HoennSeek_Text_Jenny_BAD_LUCK_Already[];
 extern const u8 HoennSeek_Text_Jenny_BAD_LUCK_Report[];
 extern const u8 HoennSeek_Text_Jenny_BAD_LUCK_Move[];
-extern const u8 HoennSeek_Text_Jenny_BAD_LUCK_Wait0[];
 extern const u8 HoennSeek_Text_Jenny_SNORING_Call[];
+extern const u8 HoennSeek_Text_Jenny_SNORING_Wait[];
 extern const u8 HoennSeek_Text_Jenny_SNORING_Brief[];
 extern const u8 HoennSeek_Text_Jenny_SNORING_Remind[];
 extern const u8 HoennSeek_Text_Jenny_SNORING_Already[];
 extern const u8 HoennSeek_Text_Jenny_SNORING_Report[];
 extern const u8 HoennSeek_Text_Jenny_SNORING_Move[];
-extern const u8 HoennSeek_Text_Jenny_SNORING_Wait0[];
 
-static const struct HoennJennyWait sJennyWaits_TAILS[] = {
-    {NULL, 0, HoennSeek_Text_Jenny_TAILS_Wait0},
+static const struct HoennJennyVariant sJennyVariants_SENTRET[] = {
+    {HOENN_JENNY_TEXT_MOVE, 1, (const struct HoennHintCond[]){{HINT_IF_VAR_MIN, VAR_AZALEA_TOWN_STATE, 3}}, HoennSeek_Text_Jenny_SENTRET_Move1},
 };
 
-static const struct HoennJennyWait sJennyWaits_MEDICINE[] = {
-    {NULL, 0, HoennSeek_Text_Jenny_MEDICINE_Wait0},
+static const struct HoennJennyVariant sJennyVariants_TAILS[] = {
+    {HOENN_JENNY_TEXT_CALL, 1, (const struct HoennHintCond[]){{HINT_IF_VAR_MIN, VAR_AZALEA_TOWN_STATE, 3}}, HoennSeek_Text_Jenny_TAILS_Call1},
+    {HOENN_JENNY_TEXT_WAIT, 1, (const struct HoennHintCond[]){{HINT_IF_VAR_MIN, VAR_AZALEA_TOWN_STATE, 3}}, HoennSeek_Text_Jenny_TAILS_Wait1},
 };
 
-static const struct HoennJennyWait sJennyWaits_UNDERGROUND[] = {
-    {NULL, 0, HoennSeek_Text_Jenny_UNDERGROUND_Wait0},
+static const u16 sJennyCallMaps_TAILS[] = {MAP_AZALEA_TOWN_HNS, MAP_ROUTE33_HNS};
+
+static const struct HoennJennyVariant sJennyVariants_MEDICINE[] = {
+    {HOENN_JENNY_TEXT_MOVE, 1, (const struct HoennHintCond[]){{HINT_IF_VAR_MIN, VAR_GOLDENROD_CITY_STATE, 10}}, HoennSeek_Text_Jenny_MEDICINE_Move1},
 };
 
-static const struct HoennJennyWait sJennyWaits_ICE_THIEF[] = {
-    {NULL, 0, HoennSeek_Text_Jenny_ICE_THIEF_Wait0},
+static const u16 sJennyCallMaps_MEDICINE[] = {MAP_OLIVINE_CITY_HNS, MAP_ROUTE40_HNS, MAP_OLIVINE_CITY_PORT_OUTSIDE_HNS, MAP_ROUTE39_HNS};
+
+static const struct HoennJennyVariant sJennyVariants_UNDERGROUND[] = {
+    {HOENN_JENNY_TEXT_CALL, 1, (const struct HoennHintCond[]){{HINT_IF_VAR_MIN, VAR_GOLDENROD_CITY_STATE, 10}}, HoennSeek_Text_Jenny_UNDERGROUND_Call1},
+    {HOENN_JENNY_TEXT_CALL, 2, (const struct HoennHintCond[]){{HINT_IF_VAR_MIN, VAR_GOLDENROD_CITY_STATE, 6}, {HINT_IF_VAR_BELOW, VAR_GOLDENROD_CITY_STATE, 10}}, HoennSeek_Text_Jenny_UNDERGROUND_Call2},
 };
 
-static const struct HoennJennyWait sJennyWaits_LOOKOUT[] = {
-    {NULL, 0, HoennSeek_Text_Jenny_LOOKOUT_Wait0},
+static const u16 sJennyCallMaps_UNDERGROUND[] = {MAP_GOLDENROD_CITY_HNS, MAP_ROUTE34_HNS, MAP_ROUTE35_HNS};
+
+static const u16 sJennyCallMaps_ICE_THIEF[] = {MAP_BLACKTHORN_CITY_HNS, MAP_ROUTE44_HNS, MAP_ROUTE45_HNS};
+
+static const struct HoennJennyVariant sJennyVariants_SQUAD[] = {
+    {HOENN_JENNY_TEXT_MOVE, 1, (const struct HoennHintCond[]){{HINT_IF_FLAG, FLAG_RETURNED_MACHINE_PART, 0}}, HoennSeek_Text_Jenny_SQUAD_Move1},
+    {HOENN_JENNY_TEXT_MOVE, 1, (const struct HoennHintCond[]){{HINT_IF_VAR_MIN, VAR_KANTO_ROCKET_STORY_STATE, 5}}, HoennSeek_Text_Jenny_SQUAD_Move2},
 };
 
-static const struct HoennJennyWait sJennyWaits_BACK_ROOM[] = {
-    {NULL, 0, HoennSeek_Text_Jenny_BACK_ROOM_Wait0},
+static const struct HoennJennyVariant sJennyVariants_LOOKOUT[] = {
+    {HOENN_JENNY_TEXT_CALL, 1, (const struct HoennHintCond[]){{HINT_IF_FLAG, FLAG_RETURNED_MACHINE_PART, 0}}, HoennSeek_Text_Jenny_LOOKOUT_Call1},
+    {HOENN_JENNY_TEXT_CALL, 1, (const struct HoennHintCond[]){{HINT_IF_VAR_MIN, VAR_KANTO_ROCKET_STORY_STATE, 5}}, HoennSeek_Text_Jenny_LOOKOUT_Call2},
+    {HOENN_JENNY_TEXT_WAIT, 1, (const struct HoennHintCond[]){{HINT_IF_VAR_MIN, VAR_KANTO_ROCKET_STORY_STATE, 5}}, HoennSeek_Text_Jenny_LOOKOUT_Wait1},
 };
 
-static const struct HoennJennyWait sJennyWaits_SHADOWS[] = {
-    {NULL, 0, HoennSeek_Text_Jenny_SHADOWS_Wait0},
-};
+static const u16 sJennyCallMaps_LOOKOUT[] = {MAP_CERULEAN_CITY_HNS, MAP_ROUTE4_HNS, MAP_ROUTE5_HNS, MAP_ROUTE9_HNS, MAP_ROUTE24_HNS};
 
-static const struct HoennJennyWait sJennyWaits_GAUNTLET[] = {
-    {NULL, 0, HoennSeek_Text_Jenny_GAUNTLET_Wait0},
-};
+static const u16 sJennyCallMaps_BACK_ROOM[] = {MAP_CELADON_CITY_HNS, MAP_ROUTE7_HNS, MAP_ROUTE16_HNS};
 
-static const struct HoennJennyWait sJennyWaits_SANDCASTLES[] = {
-    {NULL, 0, HoennSeek_Text_Jenny_SANDCASTLES_Wait0},
-};
+static const u16 sJennyCallMaps_SHADOWS[] = {MAP_LAVENDER_TOWN_HNS, MAP_ROUTE10_HNS, MAP_ROUTE8_HNS, MAP_ROUTE12_HNS};
 
-static const struct HoennJennyWait sJennyWaits_SHOPLIFTER[] = {
-    {NULL, 0, HoennSeek_Text_Jenny_SHOPLIFTER_Wait0},
-};
+static const u16 sJennyCallMaps_GAUNTLET[] = {MAP_VIRIDIAN_CITY_HNS, MAP_ROUTE22_HNS, MAP_ROUTE1_HNS, MAP_ROUTE2_HNS};
 
-static const struct HoennJennyWait sJennyWaits_BAD_LUCK[] = {
-    {NULL, 0, HoennSeek_Text_Jenny_BAD_LUCK_Wait0},
-};
+static const u16 sJennyCallMaps_SANDCASTLES[] = {MAP_DEWFORD_TOWN, MAP_ROUTE106, MAP_ROUTE107};
 
-static const struct HoennJennyWait sJennyWaits_SNORING[] = {
-    {NULL, 0, HoennSeek_Text_Jenny_SNORING_Wait0},
-};
+static const u16 sJennyCallMaps_SHOPLIFTER[] = {MAP_MAUVILLE_CITY, MAP_ROUTE111, MAP_ROUTE110, MAP_ROUTE117, MAP_ROUTE118};
+
+static const u16 sJennyCallMaps_BAD_LUCK[] = {MAP_FORTREE_CITY, MAP_ROUTE119, MAP_ROUTE120};
+
+static const u16 sJennyCallMaps_SNORING[] = {MAP_PACIFIDLOG_TOWN, MAP_ROUTE132, MAP_ROUTE131};
 
 static const struct HoennJennyCase sJennyCases[] = {
-    {MAP_CHERRYGROVE_CITY_HNS, MAP_ROUTE30_HNS, JENNY_LEAD_TALK, 3, ITEM_POTION, (const struct HoennHintCond[]){{HINT_IF_VAR_MIN, VAR_NEWBARKTOWN_LABSTATE, 5}}, 1, NULL, 0, NULL, 0, NULL, 0, NULL, 0, {[HOENN_JENNY_TEXT_BRIEF] = HoennSeek_Text_Jenny_SENTRET_Brief, [HOENN_JENNY_TEXT_REMIND] = HoennSeek_Text_Jenny_SENTRET_Remind, [HOENN_JENNY_TEXT_REPORT] = HoennSeek_Text_Jenny_SENTRET_Report, [HOENN_JENNY_TEXT_MOVE] = HoennSeek_Text_Jenny_SENTRET_Move}},  // JOHTO 1: SENTRET
-    {MAP_AZALEA_TOWN_HNS, MAP_ROUTE33_HNS, JENNY_LEAD_TRAINER, 2, ITEM_SUPER_POTION, NULL, 0, (const struct HoennHintCond[]){{HINT_IF_VAR_MIN, VAR_AZALEA_TOWN_STATE, 5}}, 1, NULL, 0, NULL, 0, sJennyWaits_TAILS, 1, {[HOENN_JENNY_TEXT_BRIEF] = HoennSeek_Text_Jenny_TAILS_Brief, [HOENN_JENNY_TEXT_REMIND] = HoennSeek_Text_Jenny_TAILS_Remind, [HOENN_JENNY_TEXT_REPORT] = HoennSeek_Text_Jenny_TAILS_Report, [HOENN_JENNY_TEXT_MOVE] = HoennSeek_Text_Jenny_TAILS_Move, [HOENN_JENNY_TEXT_CALL] = HoennSeek_Text_Jenny_TAILS_Call}},  // JOHTO 2: TAILS
-    {MAP_OLIVINE_CITY_HNS, MAP_ROUTE40_HNS, JENNY_LEAD_TRAINER, 3, ITEM_FULL_HEAL, NULL, 0, (const struct HoennHintCond[]){{HINT_IF_BADGES_MIN, 0, 4}}, 1, NULL, 0, NULL, 0, sJennyWaits_MEDICINE, 1, {[HOENN_JENNY_TEXT_BRIEF] = HoennSeek_Text_Jenny_MEDICINE_Brief, [HOENN_JENNY_TEXT_REMIND] = HoennSeek_Text_Jenny_MEDICINE_Remind, [HOENN_JENNY_TEXT_REPORT] = HoennSeek_Text_Jenny_MEDICINE_Report, [HOENN_JENNY_TEXT_MOVE] = HoennSeek_Text_Jenny_MEDICINE_Move, [HOENN_JENNY_TEXT_CALL] = HoennSeek_Text_Jenny_MEDICINE_Call}},  // JOHTO 3: MEDICINE
-    {MAP_GOLDENROD_CITY_UNDERGROUND_ENTRANCE_HNS, MAP_GOLDENROD_CITY_UNDERGROUND_TUNNEL_HNS, JENNY_LEAD_TRAINER, 3, ITEM_ULTRA_BALL, NULL, 0, (const struct HoennHintCond[]){{HINT_IF_VAR_MIN, VAR_GOLDENROD_CITY_STATE, 10}}, 1, NULL, 0, NULL, 0, sJennyWaits_UNDERGROUND, 1, {[HOENN_JENNY_TEXT_BRIEF] = HoennSeek_Text_Jenny_UNDERGROUND_Brief, [HOENN_JENNY_TEXT_REMIND] = HoennSeek_Text_Jenny_UNDERGROUND_Remind, [HOENN_JENNY_TEXT_REPORT] = HoennSeek_Text_Jenny_UNDERGROUND_Report, [HOENN_JENNY_TEXT_MOVE] = HoennSeek_Text_Jenny_UNDERGROUND_Move, [HOENN_JENNY_TEXT_CALL] = HoennSeek_Text_Jenny_UNDERGROUND_Call}},  // JOHTO 4: UNDERGROUND
-    {MAP_BLACKTHORN_CITY_HNS, MAP_UNDEFINED, JENNY_LEAD_EVENT, 0, ITEM_NONE, NULL, 0, (const struct HoennHintCond[]){{HINT_IF_BADGES_MIN, 0, 7}}, 1, (const struct HoennHintCond[]){{HINT_IF_FLAG, FLAG_HOENN_SNEASEL_STASH, 0}}, 1, NULL, 0, sJennyWaits_ICE_THIEF, 1, {[HOENN_JENNY_TEXT_BRIEF] = HoennSeek_Text_Jenny_ICE_THIEF_Brief, [HOENN_JENNY_TEXT_REMIND] = HoennSeek_Text_Jenny_ICE_THIEF_Remind, [HOENN_JENNY_TEXT_REPORT] = HoennSeek_Text_Jenny_ICE_THIEF_Report, [HOENN_JENNY_TEXT_MOVE] = HoennSeek_Text_Jenny_ICE_THIEF_Move, [HOENN_JENNY_TEXT_ALREADY] = HoennSeek_Text_Jenny_ICE_THIEF_Already, [HOENN_JENNY_TEXT_CALL] = HoennSeek_Text_Jenny_ICE_THIEF_Call}},  // JOHTO 5: ICE_THIEF
-    {MAP_VERMILION_CITY_HNS, MAP_UNDEFINED, JENNY_LEAD_EVENT, 1, ITEM_ABILITY_CAPSULE, NULL, 0, NULL, 0, (const struct HoennHintCond[]){{HINT_IF_FLAG, FLAG_HOENN_SQUIRTLE_DONE, 0}}, 1, NULL, 0, NULL, 0, {[HOENN_JENNY_TEXT_BRIEF] = HoennSeek_Text_Jenny_SQUAD_Brief, [HOENN_JENNY_TEXT_REMIND] = HoennSeek_Text_Jenny_SQUAD_Remind, [HOENN_JENNY_TEXT_REPORT] = HoennSeek_Text_Jenny_SQUAD_Report, [HOENN_JENNY_TEXT_MOVE] = HoennSeek_Text_Jenny_SQUAD_Move, [HOENN_JENNY_TEXT_ALREADY] = HoennSeek_Text_Jenny_SQUAD_Already}},  // KANTO 1: SQUAD
-    {MAP_CERULEAN_CITY_HNS, MAP_ROUTE25_HNS, JENNY_LEAD_TRAINER, 1, ITEM_CHOICE_SCARF, NULL, 0, (const struct HoennHintCond[]){{HINT_IF_FLAG, FLAG_RETURNED_MACHINE_PART, 0}}, 1, NULL, 0, NULL, 0, sJennyWaits_LOOKOUT, 1, {[HOENN_JENNY_TEXT_BRIEF] = HoennSeek_Text_Jenny_LOOKOUT_Brief, [HOENN_JENNY_TEXT_REMIND] = HoennSeek_Text_Jenny_LOOKOUT_Remind, [HOENN_JENNY_TEXT_REPORT] = HoennSeek_Text_Jenny_LOOKOUT_Report, [HOENN_JENNY_TEXT_MOVE] = HoennSeek_Text_Jenny_LOOKOUT_Move, [HOENN_JENNY_TEXT_CALL] = HoennSeek_Text_Jenny_LOOKOUT_Call}},  // KANTO 2: LOOKOUT
-    {MAP_CELADON_CITY_HNS, MAP_CELADON_CITY_HNS, JENNY_LEAD_TRAINER, 1, ITEM_LIFE_ORB, NULL, 0, (const struct HoennHintCond[]){{HINT_IF_BADGES_MIN, 0, 12}}, 1, NULL, 0, (const struct HoennHintCond[]){{HINT_IF_TIME, TIME_NIGHT, 0}}, 1, sJennyWaits_BACK_ROOM, 1, {[HOENN_JENNY_TEXT_BRIEF] = HoennSeek_Text_Jenny_BACK_ROOM_Brief, [HOENN_JENNY_TEXT_REMIND] = HoennSeek_Text_Jenny_BACK_ROOM_Remind, [HOENN_JENNY_TEXT_REPORT] = HoennSeek_Text_Jenny_BACK_ROOM_Report, [HOENN_JENNY_TEXT_MOVE] = HoennSeek_Text_Jenny_BACK_ROOM_Move, [HOENN_JENNY_TEXT_CALL] = HoennSeek_Text_Jenny_BACK_ROOM_Call}},  // KANTO 3: BACK_ROOM
-    {MAP_LAVENDER_TOWN_HNS, MAP_UNDEFINED, JENNY_LEAD_EVENT, 2, ITEM_PP_MAX, NULL, 0, (const struct HoennHintCond[]){{HINT_IF_BADGES_MIN, 0, 14}}, 1, (const struct HoennHintCond[]){{HINT_IF_FLAG, FLAG_HOENN_GENGAR_DONE, 0}}, 1, NULL, 0, sJennyWaits_SHADOWS, 1, {[HOENN_JENNY_TEXT_BRIEF] = HoennSeek_Text_Jenny_SHADOWS_Brief, [HOENN_JENNY_TEXT_REMIND] = HoennSeek_Text_Jenny_SHADOWS_Remind, [HOENN_JENNY_TEXT_REPORT] = HoennSeek_Text_Jenny_SHADOWS_Report, [HOENN_JENNY_TEXT_MOVE] = HoennSeek_Text_Jenny_SHADOWS_Move, [HOENN_JENNY_TEXT_ALREADY] = HoennSeek_Text_Jenny_SHADOWS_Already, [HOENN_JENNY_TEXT_CALL] = HoennSeek_Text_Jenny_SHADOWS_Call}},  // KANTO 4: SHADOWS
-    {MAP_VIRIDIAN_CITY_HNS, MAP_UNDEFINED, JENNY_LEAD_EVENT, 1, ITEM_ABILITY_PATCH, NULL, 0, (const struct HoennHintCond[]){{HINT_IF_BADGES_MIN, 0, 15}}, 1, (const struct HoennHintCond[]){{HINT_IF_FLAG, FLAG_HOENN_JENNY_GAUNTLET_WON, 0}}, 1, NULL, 0, sJennyWaits_GAUNTLET, 1, {[HOENN_JENNY_TEXT_BRIEF] = HoennSeek_Text_Jenny_GAUNTLET_Brief, [HOENN_JENNY_TEXT_REMIND] = HoennSeek_Text_Jenny_GAUNTLET_Remind, [HOENN_JENNY_TEXT_REPORT] = HoennSeek_Text_Jenny_GAUNTLET_Report, [HOENN_JENNY_TEXT_MOVE] = HoennSeek_Text_Jenny_GAUNTLET_Move, [HOENN_JENNY_TEXT_ALREADY] = HoennSeek_Text_Jenny_GAUNTLET_Already, [HOENN_JENNY_TEXT_CALL] = HoennSeek_Text_Jenny_GAUNTLET_Call}},  // KANTO 5: GAUNTLET
-    {MAP_OLDALE_TOWN, MAP_ROUTE101, JENNY_LEAD_TALK, 1, ITEM_NUGGET, NULL, 0, NULL, 0, NULL, 0, NULL, 0, NULL, 0, {[HOENN_JENNY_TEXT_BRIEF] = HoennSeek_Text_Jenny_ZIGZAGOON_Brief, [HOENN_JENNY_TEXT_REMIND] = HoennSeek_Text_Jenny_ZIGZAGOON_Remind, [HOENN_JENNY_TEXT_REPORT] = HoennSeek_Text_Jenny_ZIGZAGOON_Report, [HOENN_JENNY_TEXT_MOVE] = HoennSeek_Text_Jenny_ZIGZAGOON_Move}},  // HOENN 1: ZIGZAGOON
-    {MAP_DEWFORD_TOWN, MAP_ROUTE106, JENNY_LEAD_TALK, 1, ITEM_SHELL_BELL, NULL, 0, (const struct HoennHintCond[]){{HINT_IF_STAMPS_MIN, 0, 2}}, 1, NULL, 0, NULL, 0, sJennyWaits_SANDCASTLES, 1, {[HOENN_JENNY_TEXT_BRIEF] = HoennSeek_Text_Jenny_SANDCASTLES_Brief, [HOENN_JENNY_TEXT_REMIND] = HoennSeek_Text_Jenny_SANDCASTLES_Remind, [HOENN_JENNY_TEXT_REPORT] = HoennSeek_Text_Jenny_SANDCASTLES_Report, [HOENN_JENNY_TEXT_MOVE] = HoennSeek_Text_Jenny_SANDCASTLES_Move, [HOENN_JENNY_TEXT_CALL] = HoennSeek_Text_Jenny_SANDCASTLES_Call}},  // HOENN 2: SANDCASTLES
-    {MAP_MAUVILLE_CITY, MAP_ROUTE118, JENNY_LEAD_WILD, 3, ITEM_MAX_POTION, NULL, 0, (const struct HoennHintCond[]){{HINT_IF_STAMPS_MIN, 0, 3}}, 1, NULL, 0, NULL, 0, sJennyWaits_SHOPLIFTER, 1, {[HOENN_JENNY_TEXT_BRIEF] = HoennSeek_Text_Jenny_SHOPLIFTER_Brief, [HOENN_JENNY_TEXT_REMIND] = HoennSeek_Text_Jenny_SHOPLIFTER_Remind, [HOENN_JENNY_TEXT_REPORT] = HoennSeek_Text_Jenny_SHOPLIFTER_Report, [HOENN_JENNY_TEXT_MOVE] = HoennSeek_Text_Jenny_SHOPLIFTER_Move, [HOENN_JENNY_TEXT_CALL] = HoennSeek_Text_Jenny_SHOPLIFTER_Call}},  // HOENN 3: SHOPLIFTER
-    {MAP_FORTREE_CITY, MAP_UNDEFINED, JENNY_LEAD_EVENT, 1, ITEM_SCOPE_LENS, NULL, 0, (const struct HoennHintCond[]){{HINT_IF_STAMPS_MIN, 0, 5}}, 1, (const struct HoennHintCond[]){{HINT_IF_FLAG, FLAG_HOENN_ABSOL_WOKEN, 0}}, 1, NULL, 0, sJennyWaits_BAD_LUCK, 1, {[HOENN_JENNY_TEXT_BRIEF] = HoennSeek_Text_Jenny_BAD_LUCK_Brief, [HOENN_JENNY_TEXT_REMIND] = HoennSeek_Text_Jenny_BAD_LUCK_Remind, [HOENN_JENNY_TEXT_REPORT] = HoennSeek_Text_Jenny_BAD_LUCK_Report, [HOENN_JENNY_TEXT_MOVE] = HoennSeek_Text_Jenny_BAD_LUCK_Move, [HOENN_JENNY_TEXT_ALREADY] = HoennSeek_Text_Jenny_BAD_LUCK_Already, [HOENN_JENNY_TEXT_CALL] = HoennSeek_Text_Jenny_BAD_LUCK_Call}},  // HOENN 4: BAD_LUCK
-    {MAP_PACIFIDLOG_TOWN, MAP_UNDEFINED, JENNY_LEAD_EVENT, 0, ITEM_NONE, NULL, 0, (const struct HoennHintCond[]){{HINT_IF_STAMPS_MIN, 0, 7}}, 1, (const struct HoennHintCond[]){{HINT_IF_FLAG, FLAG_HOENN_WAILORD_MOVED, 0}}, 1, NULL, 0, sJennyWaits_SNORING, 1, {[HOENN_JENNY_TEXT_BRIEF] = HoennSeek_Text_Jenny_SNORING_Brief, [HOENN_JENNY_TEXT_REMIND] = HoennSeek_Text_Jenny_SNORING_Remind, [HOENN_JENNY_TEXT_REPORT] = HoennSeek_Text_Jenny_SNORING_Report, [HOENN_JENNY_TEXT_MOVE] = HoennSeek_Text_Jenny_SNORING_Move, [HOENN_JENNY_TEXT_ALREADY] = HoennSeek_Text_Jenny_SNORING_Already, [HOENN_JENNY_TEXT_CALL] = HoennSeek_Text_Jenny_SNORING_Call}},  // HOENN 5: SNORING
+    {MAP_CHERRYGROVE_CITY_HNS, MAP_ROUTE30_HNS, JENNY_LEAD_TALK, 3, ITEM_POTION, (const struct HoennHintCond[]){{HINT_IF_VAR_MIN, VAR_NEWBARKTOWN_LABSTATE, 5}}, 1, NULL, 0, NULL, 0, NULL, 0, sJennyVariants_SENTRET, 1, NULL, 0, {[HOENN_JENNY_TEXT_BRIEF] = HoennSeek_Text_Jenny_SENTRET_Brief, [HOENN_JENNY_TEXT_REMIND] = HoennSeek_Text_Jenny_SENTRET_Remind, [HOENN_JENNY_TEXT_REPORT] = HoennSeek_Text_Jenny_SENTRET_Report, [HOENN_JENNY_TEXT_MOVE] = HoennSeek_Text_Jenny_SENTRET_Move}},  // JOHTO 1: SENTRET
+    {MAP_AZALEA_TOWN_HNS, MAP_ROUTE33_HNS, JENNY_LEAD_TRAINER, 2, ITEM_SUPER_POTION, NULL, 0, (const struct HoennHintCond[]){{HINT_IF_VAR_MIN, VAR_AZALEA_TOWN_STATE, 5}}, 1, NULL, 0, NULL, 0, sJennyVariants_TAILS, 2, sJennyCallMaps_TAILS, 2, {[HOENN_JENNY_TEXT_WAIT] = HoennSeek_Text_Jenny_TAILS_Wait, [HOENN_JENNY_TEXT_BRIEF] = HoennSeek_Text_Jenny_TAILS_Brief, [HOENN_JENNY_TEXT_REMIND] = HoennSeek_Text_Jenny_TAILS_Remind, [HOENN_JENNY_TEXT_REPORT] = HoennSeek_Text_Jenny_TAILS_Report, [HOENN_JENNY_TEXT_MOVE] = HoennSeek_Text_Jenny_TAILS_Move, [HOENN_JENNY_TEXT_CALL] = HoennSeek_Text_Jenny_TAILS_Call}},  // JOHTO 2: TAILS
+    {MAP_OLIVINE_CITY_HNS, MAP_ROUTE40_HNS, JENNY_LEAD_TRAINER, 3, ITEM_FULL_HEAL, NULL, 0, (const struct HoennHintCond[]){{HINT_IF_BADGES_MIN, 0, 4}}, 1, NULL, 0, NULL, 0, sJennyVariants_MEDICINE, 1, sJennyCallMaps_MEDICINE, 4, {[HOENN_JENNY_TEXT_WAIT] = HoennSeek_Text_Jenny_MEDICINE_Wait, [HOENN_JENNY_TEXT_BRIEF] = HoennSeek_Text_Jenny_MEDICINE_Brief, [HOENN_JENNY_TEXT_REMIND] = HoennSeek_Text_Jenny_MEDICINE_Remind, [HOENN_JENNY_TEXT_REPORT] = HoennSeek_Text_Jenny_MEDICINE_Report, [HOENN_JENNY_TEXT_MOVE] = HoennSeek_Text_Jenny_MEDICINE_Move, [HOENN_JENNY_TEXT_CALL] = HoennSeek_Text_Jenny_MEDICINE_Call}},  // JOHTO 3: MEDICINE
+    {MAP_GOLDENROD_CITY_UNDERGROUND_ENTRANCE_HNS, MAP_GOLDENROD_CITY_UNDERGROUND_TUNNEL_HNS, JENNY_LEAD_TRAINER, 3, ITEM_ULTRA_BALL, NULL, 0, (const struct HoennHintCond[]){{HINT_IF_VAR_MIN, VAR_GOLDENROD_CITY_STATE, 10}}, 1, NULL, 0, NULL, 0, sJennyVariants_UNDERGROUND, 2, sJennyCallMaps_UNDERGROUND, 3, {[HOENN_JENNY_TEXT_WAIT] = HoennSeek_Text_Jenny_UNDERGROUND_Wait, [HOENN_JENNY_TEXT_BRIEF] = HoennSeek_Text_Jenny_UNDERGROUND_Brief, [HOENN_JENNY_TEXT_REMIND] = HoennSeek_Text_Jenny_UNDERGROUND_Remind, [HOENN_JENNY_TEXT_REPORT] = HoennSeek_Text_Jenny_UNDERGROUND_Report, [HOENN_JENNY_TEXT_MOVE] = HoennSeek_Text_Jenny_UNDERGROUND_Move, [HOENN_JENNY_TEXT_CALL] = HoennSeek_Text_Jenny_UNDERGROUND_Call}},  // JOHTO 4: UNDERGROUND
+    {MAP_BLACKTHORN_CITY_HNS, MAP_UNDEFINED, JENNY_LEAD_EVENT, 0, ITEM_NONE, NULL, 0, (const struct HoennHintCond[]){{HINT_IF_BADGES_MIN, 0, 7}}, 1, (const struct HoennHintCond[]){{HINT_IF_FLAG, FLAG_HOENN_SNEASEL_STASH, 0}}, 1, NULL, 0, NULL, 0, sJennyCallMaps_ICE_THIEF, 3, {[HOENN_JENNY_TEXT_WAIT] = HoennSeek_Text_Jenny_ICE_THIEF_Wait, [HOENN_JENNY_TEXT_BRIEF] = HoennSeek_Text_Jenny_ICE_THIEF_Brief, [HOENN_JENNY_TEXT_REMIND] = HoennSeek_Text_Jenny_ICE_THIEF_Remind, [HOENN_JENNY_TEXT_REPORT] = HoennSeek_Text_Jenny_ICE_THIEF_Report, [HOENN_JENNY_TEXT_MOVE] = HoennSeek_Text_Jenny_ICE_THIEF_Move, [HOENN_JENNY_TEXT_ALREADY] = HoennSeek_Text_Jenny_ICE_THIEF_Already, [HOENN_JENNY_TEXT_CALL] = HoennSeek_Text_Jenny_ICE_THIEF_Call}},  // JOHTO 5: ICE_THIEF
+    {MAP_VERMILION_CITY_HNS, MAP_UNDEFINED, JENNY_LEAD_EVENT, 1, ITEM_ABILITY_CAPSULE, NULL, 0, NULL, 0, (const struct HoennHintCond[]){{HINT_IF_FLAG, FLAG_HOENN_SQUIRTLE_DONE, 0}}, 1, NULL, 0, sJennyVariants_SQUAD, 2, NULL, 0, {[HOENN_JENNY_TEXT_BRIEF] = HoennSeek_Text_Jenny_SQUAD_Brief, [HOENN_JENNY_TEXT_REMIND] = HoennSeek_Text_Jenny_SQUAD_Remind, [HOENN_JENNY_TEXT_REPORT] = HoennSeek_Text_Jenny_SQUAD_Report, [HOENN_JENNY_TEXT_MOVE] = HoennSeek_Text_Jenny_SQUAD_Move, [HOENN_JENNY_TEXT_ALREADY] = HoennSeek_Text_Jenny_SQUAD_Already}},  // KANTO 1: SQUAD
+    {MAP_CERULEAN_CITY_HNS, MAP_ROUTE25_HNS, JENNY_LEAD_TRAINER, 1, ITEM_CHOICE_SCARF, NULL, 0, (const struct HoennHintCond[]){{HINT_IF_FLAG, FLAG_RETURNED_MACHINE_PART, 0}}, 1, NULL, 0, NULL, 0, sJennyVariants_LOOKOUT, 3, sJennyCallMaps_LOOKOUT, 5, {[HOENN_JENNY_TEXT_WAIT] = HoennSeek_Text_Jenny_LOOKOUT_Wait, [HOENN_JENNY_TEXT_BRIEF] = HoennSeek_Text_Jenny_LOOKOUT_Brief, [HOENN_JENNY_TEXT_REMIND] = HoennSeek_Text_Jenny_LOOKOUT_Remind, [HOENN_JENNY_TEXT_REPORT] = HoennSeek_Text_Jenny_LOOKOUT_Report, [HOENN_JENNY_TEXT_MOVE] = HoennSeek_Text_Jenny_LOOKOUT_Move, [HOENN_JENNY_TEXT_CALL] = HoennSeek_Text_Jenny_LOOKOUT_Call}},  // KANTO 2: LOOKOUT
+    {MAP_CELADON_CITY_HNS, MAP_CELADON_CITY_HNS, JENNY_LEAD_TRAINER, 1, ITEM_LIFE_ORB, NULL, 0, (const struct HoennHintCond[]){{HINT_IF_BADGES_MIN, 0, 12}}, 1, NULL, 0, (const struct HoennHintCond[]){{HINT_IF_TIME, TIME_NIGHT, 0}}, 1, NULL, 0, sJennyCallMaps_BACK_ROOM, 3, {[HOENN_JENNY_TEXT_WAIT] = HoennSeek_Text_Jenny_BACK_ROOM_Wait, [HOENN_JENNY_TEXT_BRIEF] = HoennSeek_Text_Jenny_BACK_ROOM_Brief, [HOENN_JENNY_TEXT_REMIND] = HoennSeek_Text_Jenny_BACK_ROOM_Remind, [HOENN_JENNY_TEXT_REPORT] = HoennSeek_Text_Jenny_BACK_ROOM_Report, [HOENN_JENNY_TEXT_MOVE] = HoennSeek_Text_Jenny_BACK_ROOM_Move, [HOENN_JENNY_TEXT_CALL] = HoennSeek_Text_Jenny_BACK_ROOM_Call}},  // KANTO 3: BACK_ROOM
+    {MAP_LAVENDER_TOWN_HNS, MAP_UNDEFINED, JENNY_LEAD_EVENT, 2, ITEM_PP_MAX, NULL, 0, (const struct HoennHintCond[]){{HINT_IF_BADGES_MIN, 0, 14}}, 1, (const struct HoennHintCond[]){{HINT_IF_FLAG, FLAG_HOENN_GENGAR_DONE, 0}}, 1, NULL, 0, NULL, 0, sJennyCallMaps_SHADOWS, 4, {[HOENN_JENNY_TEXT_WAIT] = HoennSeek_Text_Jenny_SHADOWS_Wait, [HOENN_JENNY_TEXT_BRIEF] = HoennSeek_Text_Jenny_SHADOWS_Brief, [HOENN_JENNY_TEXT_REMIND] = HoennSeek_Text_Jenny_SHADOWS_Remind, [HOENN_JENNY_TEXT_REPORT] = HoennSeek_Text_Jenny_SHADOWS_Report, [HOENN_JENNY_TEXT_MOVE] = HoennSeek_Text_Jenny_SHADOWS_Move, [HOENN_JENNY_TEXT_ALREADY] = HoennSeek_Text_Jenny_SHADOWS_Already, [HOENN_JENNY_TEXT_CALL] = HoennSeek_Text_Jenny_SHADOWS_Call}},  // KANTO 4: SHADOWS
+    {MAP_VIRIDIAN_CITY_HNS, MAP_UNDEFINED, JENNY_LEAD_EVENT, 1, ITEM_ABILITY_PATCH, NULL, 0, (const struct HoennHintCond[]){{HINT_IF_BADGES_MIN, 0, 15}}, 1, (const struct HoennHintCond[]){{HINT_IF_FLAG, FLAG_HOENN_JENNY_GAUNTLET_WON, 0}}, 1, NULL, 0, NULL, 0, sJennyCallMaps_GAUNTLET, 4, {[HOENN_JENNY_TEXT_WAIT] = HoennSeek_Text_Jenny_GAUNTLET_Wait, [HOENN_JENNY_TEXT_BRIEF] = HoennSeek_Text_Jenny_GAUNTLET_Brief, [HOENN_JENNY_TEXT_REMIND] = HoennSeek_Text_Jenny_GAUNTLET_Remind, [HOENN_JENNY_TEXT_REPORT] = HoennSeek_Text_Jenny_GAUNTLET_Report, [HOENN_JENNY_TEXT_MOVE] = HoennSeek_Text_Jenny_GAUNTLET_Move, [HOENN_JENNY_TEXT_ALREADY] = HoennSeek_Text_Jenny_GAUNTLET_Already, [HOENN_JENNY_TEXT_CALL] = HoennSeek_Text_Jenny_GAUNTLET_Call}},  // KANTO 5: GAUNTLET
+    {MAP_OLDALE_TOWN, MAP_ROUTE101, JENNY_LEAD_TALK, 1, ITEM_NUGGET, NULL, 0, NULL, 0, NULL, 0, NULL, 0, NULL, 0, NULL, 0, {[HOENN_JENNY_TEXT_BRIEF] = HoennSeek_Text_Jenny_ZIGZAGOON_Brief, [HOENN_JENNY_TEXT_REMIND] = HoennSeek_Text_Jenny_ZIGZAGOON_Remind, [HOENN_JENNY_TEXT_REPORT] = HoennSeek_Text_Jenny_ZIGZAGOON_Report, [HOENN_JENNY_TEXT_MOVE] = HoennSeek_Text_Jenny_ZIGZAGOON_Move}},  // HOENN 1: ZIGZAGOON
+    {MAP_DEWFORD_TOWN, MAP_ROUTE106, JENNY_LEAD_TALK, 1, ITEM_SHELL_BELL, NULL, 0, (const struct HoennHintCond[]){{HINT_IF_STAMPS_MIN, 0, 2}}, 1, NULL, 0, NULL, 0, NULL, 0, sJennyCallMaps_SANDCASTLES, 3, {[HOENN_JENNY_TEXT_WAIT] = HoennSeek_Text_Jenny_SANDCASTLES_Wait, [HOENN_JENNY_TEXT_BRIEF] = HoennSeek_Text_Jenny_SANDCASTLES_Brief, [HOENN_JENNY_TEXT_REMIND] = HoennSeek_Text_Jenny_SANDCASTLES_Remind, [HOENN_JENNY_TEXT_REPORT] = HoennSeek_Text_Jenny_SANDCASTLES_Report, [HOENN_JENNY_TEXT_MOVE] = HoennSeek_Text_Jenny_SANDCASTLES_Move, [HOENN_JENNY_TEXT_CALL] = HoennSeek_Text_Jenny_SANDCASTLES_Call}},  // HOENN 2: SANDCASTLES
+    {MAP_MAUVILLE_CITY, MAP_ROUTE118, JENNY_LEAD_WILD, 3, ITEM_MAX_POTION, NULL, 0, (const struct HoennHintCond[]){{HINT_IF_STAMPS_MIN, 0, 3}}, 1, NULL, 0, NULL, 0, NULL, 0, sJennyCallMaps_SHOPLIFTER, 5, {[HOENN_JENNY_TEXT_WAIT] = HoennSeek_Text_Jenny_SHOPLIFTER_Wait, [HOENN_JENNY_TEXT_BRIEF] = HoennSeek_Text_Jenny_SHOPLIFTER_Brief, [HOENN_JENNY_TEXT_REMIND] = HoennSeek_Text_Jenny_SHOPLIFTER_Remind, [HOENN_JENNY_TEXT_REPORT] = HoennSeek_Text_Jenny_SHOPLIFTER_Report, [HOENN_JENNY_TEXT_MOVE] = HoennSeek_Text_Jenny_SHOPLIFTER_Move, [HOENN_JENNY_TEXT_CALL] = HoennSeek_Text_Jenny_SHOPLIFTER_Call}},  // HOENN 3: SHOPLIFTER
+    {MAP_FORTREE_CITY, MAP_UNDEFINED, JENNY_LEAD_EVENT, 1, ITEM_SCOPE_LENS, NULL, 0, (const struct HoennHintCond[]){{HINT_IF_STAMPS_MIN, 0, 5}}, 1, (const struct HoennHintCond[]){{HINT_IF_FLAG, FLAG_HOENN_ABSOL_WOKEN, 0}}, 1, NULL, 0, NULL, 0, sJennyCallMaps_BAD_LUCK, 3, {[HOENN_JENNY_TEXT_WAIT] = HoennSeek_Text_Jenny_BAD_LUCK_Wait, [HOENN_JENNY_TEXT_BRIEF] = HoennSeek_Text_Jenny_BAD_LUCK_Brief, [HOENN_JENNY_TEXT_REMIND] = HoennSeek_Text_Jenny_BAD_LUCK_Remind, [HOENN_JENNY_TEXT_REPORT] = HoennSeek_Text_Jenny_BAD_LUCK_Report, [HOENN_JENNY_TEXT_MOVE] = HoennSeek_Text_Jenny_BAD_LUCK_Move, [HOENN_JENNY_TEXT_ALREADY] = HoennSeek_Text_Jenny_BAD_LUCK_Already, [HOENN_JENNY_TEXT_CALL] = HoennSeek_Text_Jenny_BAD_LUCK_Call}},  // HOENN 4: BAD_LUCK
+    {MAP_PACIFIDLOG_TOWN, MAP_UNDEFINED, JENNY_LEAD_EVENT, 0, ITEM_NONE, NULL, 0, (const struct HoennHintCond[]){{HINT_IF_STAMPS_MIN, 0, 7}}, 1, (const struct HoennHintCond[]){{HINT_IF_FLAG, FLAG_HOENN_WAILORD_MOVED, 0}}, 1, NULL, 0, NULL, 0, sJennyCallMaps_SNORING, 3, {[HOENN_JENNY_TEXT_WAIT] = HoennSeek_Text_Jenny_SNORING_Wait, [HOENN_JENNY_TEXT_BRIEF] = HoennSeek_Text_Jenny_SNORING_Brief, [HOENN_JENNY_TEXT_REMIND] = HoennSeek_Text_Jenny_SNORING_Remind, [HOENN_JENNY_TEXT_REPORT] = HoennSeek_Text_Jenny_SNORING_Report, [HOENN_JENNY_TEXT_MOVE] = HoennSeek_Text_Jenny_SNORING_Move, [HOENN_JENNY_TEXT_ALREADY] = HoennSeek_Text_Jenny_SNORING_Already, [HOENN_JENNY_TEXT_CALL] = HoennSeek_Text_Jenny_SNORING_Call}},  // HOENN 5: SNORING
 };
 
 static const struct HoennJennyRegion sJennyRegions[] = {
