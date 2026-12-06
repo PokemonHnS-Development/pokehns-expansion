@@ -74,7 +74,8 @@ def walk_for_call(s, m, x, y, name):
     w = E.go(s, g, n, x, y, f"{OUT}/_c.ss")
     out = f"{OUT}/{name}.ss"
     t = []
-    for _ in range(3):
+    # 6 x 80 steps: a call that rang just before waits 256 steps for the next (EVENT_CALL_GAP).
+    for _ in range(6):
         t += E.walk_read(w, out, "LR" * 40, shots=f"{OUT}/{name}", after=10)
         E.steps(out, out, [("A", 4), ("wait", 40)] * 6 + [("B", 4), ("wait", 40)] * 3)
         if any("JENNY" in x for x in t):
@@ -104,7 +105,7 @@ s = jenny(s, "ZIGZAGOON", "c1_remind", keys=["A"] * 4)
 s = lead(s, "ZIGZAGOON", "c1_lead", keys=["A"] * 6)
 s = jenny(s, "ZIGZAGOON", "c1_report", keys=["A"] * 24)
 look(s, "OldaleTown", 7, 13, "c1_gone")
-s = walk_for_call(s, "OldaleTown", 10, 14, "c1_call")
+s = walk_for_call(s, "DewfordTown", 8, 13, "c1_call")  # Dec 6: her call rings near her NEW city
 b = E.poke(s, f"{OUT}/m1_pre.ss", flags_on=[C["FLAG_HOENN_RECEIVED_MUDKIP"]])  # past BIRCH's MUDKIP gift
 m1 = talk_at(b, "LittlerootTown_ProfessorBirchsLab", 6, 4, "m1_birch", keys=["A"] * 6 + ["B"] * 4)
 talk_at(m1, "LittlerootTown_ProfessorBirchsLab", 6, 4, "m1_birch_again", keys=["A"] * 4 + ["B"] * 4)

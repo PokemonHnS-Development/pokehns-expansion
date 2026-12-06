@@ -116,8 +116,25 @@
           "I wrote your name in my report, so I have your POKéGEAR number now. Here, for your trouble."
         ],
         "move": [
-          "Now, about those men in black. People say they're TEAM ROCKET. ROCKET broke up three years ago... didn't it?",
-          "I'm being sent south, to AZALEA TOWN. Something's going on at the SLOWPOKE WELL."
+          {
+            "if": [
+              {
+                "var": "VAR_AZALEA_TOWN_STATE",
+                "min": 3
+              }
+            ],
+            "text": [
+              "Now, about those men in black. People say they're TEAM ROCKET. ROCKET broke up three years ago... didn't it?",
+              "I'm being sent south, to AZALEA TOWN. ROCKET was in the SLOWPOKE WELL, but a TRAINER already chased them out. ...That was you, wasn't it?",
+              "Then I'll go and round up whatever they left behind."
+            ]
+          },
+          {
+            "text": [
+              "Now, about those men in black. People say they're TEAM ROCKET. ROCKET broke up three years ago... didn't it?",
+              "I'm being sent south, to AZALEA TOWN. Something's going on at the SLOWPOKE WELL."
+            ]
+          }
         ]
       }
     },
@@ -160,10 +177,39 @@
         }
       ],
       "texts": {
-        "call": "It's OFFICER JENNY, in AZALEA TOWN. The WELL is full of TEAM ROCKET! KURT went in alone. If you come this way, help him!",
+        "call": [
+          {
+            "if": [
+              {
+                "var": "VAR_AZALEA_TOWN_STATE",
+                "min": 3
+              }
+            ],
+            "text": "It's OFFICER JENNY, in AZALEA TOWN. KURT told me who cleared ROCKET out of the WELL. Thank you! One of them got away, though. Come see me when you're by."
+          },
+          {
+            "text": "It's OFFICER JENNY, in AZALEA TOWN. The WELL is full of TEAM ROCKET! KURT went in alone. If you come this way, help him!"
+          }
+        ],
         "wait": [
-          "TEAM ROCKET is cutting off SLOWPOKETAILS down in the WELL to sell them. KURT's gone after them.",
-          "I'm on my own here until backup comes. Once the WELL is clear and the GYM is safe, come find me."
+          {
+            "if": [
+              {
+                "var": "VAR_AZALEA_TOWN_STATE",
+                "min": 3
+              }
+            ],
+            "text": [
+              "You cleared ROCKET out of the WELL before I even got here! KURT can't stop talking about it.",
+              "One of them got away, though. Take on BUGSY's GYM first, then come find me. I may need you."
+            ]
+          },
+          {
+            "text": [
+              "TEAM ROCKET is cutting off SLOWPOKETAILS down in the WELL to sell them. KURT's gone after them.",
+              "I'm on my own here until backup comes. Once the WELL is clear and the GYM is safe, come find me."
+            ]
+          }
         ],
         "brief": [
           "You cleared out the WELL! And beat BUGSY, too. AZALEA owes you.",
@@ -244,8 +290,24 @@
           "This is for you. The real stuff, from my own kit."
         ],
         "move": [
-          "“A radio thing in GOLDENROD”... I don't like the sound of that.",
-          "I'm being moved to GOLDENROD to watch the RADIO TOWER. I'll set up in the UNDERGROUND's entrance, where I can see both ways."
+          {
+            "if": [
+              {
+                "var": "VAR_GOLDENROD_CITY_STATE",
+                "min": 10
+              }
+            ],
+            "text": [
+              "The grunt said “a radio thing in GOLDENROD”. But you already ran ROCKET out of the RADIO TOWER!",
+              "I'm being moved to GOLDENROD anyway. Grunts scatter after a beating like that. I'll set up in the UNDERGROUND's entrance and round up the stragglers."
+            ]
+          },
+          {
+            "text": [
+              "“A radio thing in GOLDENROD”... I don't like the sound of that.",
+              "I'm being moved to GOLDENROD to watch the RADIO TOWER. I'll set up in the UNDERGROUND's entrance, where I can see both ways."
+            ]
+          }
         ]
       }
     },
@@ -288,7 +350,33 @@
         }
       ],
       "texts": {
-        "call": "It's OFFICER JENNY, in GOLDENROD's UNDERGROUND entrance. I've got eyes on the RADIO TOWER. Something's about to happen.",
+        "call": [
+          {
+            "if": [
+              {
+                "var": "VAR_GOLDENROD_CITY_STATE",
+                "min": 10
+              }
+            ],
+            "text": "It's OFFICER JENNY, at GOLDENROD's UNDERGROUND entrance. The RADIO TOWER is free, and everyone says it was you! We're one grunt short, though. Come see me."
+          },
+          {
+            "if": [
+              {
+                "var": "VAR_GOLDENROD_CITY_STATE",
+                "min": 6
+              },
+              {
+                "var": "VAR_GOLDENROD_CITY_STATE",
+                "below": 10
+              }
+            ],
+            "text": "OFFICER JENNY! I'm in GOLDENROD. ROCKET has the RADIO TOWER, and my ARCANINE is holding one of them in the street. Hurry!"
+          },
+          {
+            "text": "It's OFFICER JENNY, in GOLDENROD's UNDERGROUND entrance. I've got eyes on the RADIO TOWER. Something's about to happen."
+          }
+        ],
         "wait": [
           {
             "text": [
@@ -317,7 +405,12 @@
           "One more lead. The grunts said they'd lost things in the cold up north. Supplies left on the ICE PATH, gone overnight.",
           "I'm heading to BLACKTHORN. If ROCKET has a stash up there, I want it."
         ]
-      }
+      },
+      "call_near": [
+        "GoldenrodCity_hns",
+        "Route34_hns",
+        "Route35_hns"
+      ]
     },
     {
       "key": "ICE_THIEF",
@@ -422,7 +515,34 @@
           "Not ROCKET. Just a gang of SQUIRTLE with good hearts. ...Good. I've had enough of ROCKET for one lifetime.",
           "Here. I confiscated this from a smuggler. It's better in a TRAINER's hands than in my evidence locker."
         ],
-        "move": "Something's off in CERULEAN. The POWER PLANT, a stolen part, people in black on the cape. I'm heading there."
+        "move": [
+          {
+            "if": [
+              {
+                "flag": "FLAG_RETURNED_MACHINE_PART"
+              }
+            ],
+            "text": [
+              "Something's off in CERULEAN. A ROCKET stole a part from the POWER PLANT, and a TRAINER beat him and brought it back. You, I'd guess.",
+              "But a thief like that never works alone. I'm heading there to find out who was watching his back."
+            ]
+          },
+          {
+            "if": [
+              {
+                "var": "VAR_KANTO_ROCKET_STORY_STATE",
+                "min": 5
+              }
+            ],
+            "text": [
+              "Something's off in CERULEAN. A ROCKET stole a part from the POWER PLANT. ...You already beat him on ROUTE 24?",
+              "Then the part's somewhere in town. Get it back to the plant. I'm heading there to find out who he was working with."
+            ]
+          },
+          {
+            "text": "Something's off in CERULEAN. The POWER PLANT, a stolen part, people in black on the cape. I'm heading there."
+          }
+        ]
       }
     },
     {
@@ -465,10 +585,47 @@
         }
       ],
       "texts": {
-        "call": "It's OFFICER JENNY, in CERULEAN. Someone stole a part from the POWER PLANT. Come by once you're up this way.",
+        "call": [
+          {
+            "if": [
+              {
+                "flag": "FLAG_RETURNED_MACHINE_PART"
+              }
+            ],
+            "text": "It's OFFICER JENNY, in CERULEAN. The POWER PLANT is humming again, thanks to you. But the thief had a friend. Come by once you're up this way."
+          },
+          {
+            "if": [
+              {
+                "var": "VAR_KANTO_ROCKET_STORY_STATE",
+                "min": 5
+              }
+            ],
+            "text": "It's OFFICER JENNY, in CERULEAN. You beat the part thief already? Then get that part back to the POWER PLANT and come see me."
+          },
+          {
+            "text": "It's OFFICER JENNY, in CERULEAN. Someone stole a part from the POWER PLANT. Come by once you're up this way."
+          }
+        ],
         "wait": [
-          "The POWER PLANT's down because someone stole a part. That's your first job in this town, not mine.",
-          "Find the part and get it back to the plant. Then come and see me."
+          {
+            "if": [
+              {
+                "var": "VAR_KANTO_ROCKET_STORY_STATE",
+                "min": 5
+              }
+            ],
+            "text": [
+              "You beat the ROCKET who stole the part? Nice. Now get the part itself back to the POWER PLANT.",
+              "Then come and see me."
+            ]
+          },
+          {
+            "text": [
+              "The POWER PLANT's down because someone stole a part. That's your first job in this town, not mine.",
+              "Find the part and get it back to the plant. Then come and see me."
+            ]
+          }
         ],
         "brief": [
           "You got the part back. The plant's humming again. Nice work.",

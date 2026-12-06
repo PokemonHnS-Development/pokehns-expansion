@@ -78,7 +78,8 @@ def walk_for_call(s, m, x, y, name):
     w = E.go(s, g, n, x, y, f"{OUT}/_c.ss")
     out = f"{OUT}/{name}.ss"
     t = []
-    for _ in range(3):
+    # 6 x 80 steps: a call that rang just before waits 256 steps for the next (EVENT_CALL_GAP).
+    for _ in range(6):
         t += E.walk_read(w, out, "LR" * 40, shots=f"{OUT}/{name}", after=10)
         E.steps(out, out, [("A", 4), ("wait", 40)] * 6 + [("B", 4), ("wait", 40)] * 3)
         if any("JENNY" in x for x in t):
@@ -102,7 +103,7 @@ s = jenny(s, "SENTRET", "c1_brief")
 s = jenny(s, "SENTRET", "c1_remind", keys=["A"] * 4)
 s = lead(s, "SENTRET", "c1_lead")
 s = jenny(s, "SENTRET", "c1_report", keys=["A"] * 24)
-s = walk_for_call(s, "CherrygroveCity_hns", 36, 10, "c1_call")
+s = walk_for_call(s, "AzaleaTown_hns", 40, 18, "c1_call")  # Dec 6: her call rings near her NEW city
 # PROF. ELM mentions her once (then his own talk), and only once.
 m1 = talk_at(s, "NewBarkTown_Lab_hns", 6, 3, "m1_elm", keys=["A"] * 6 + ["B"] * 4)
 talk_at(m1, "NewBarkTown_Lab_hns", 6, 3, "m1_elm_again", keys=["A"] * 4)
@@ -117,7 +118,7 @@ s = E.poke(s, f"{OUT}/c2_gate.ss", vars_={C["VAR_AZALEA_TOWN_STATE"]: 5})
 s = jenny(s, "TAILS", "c2_brief")
 s = lead(s, "TAILS", "c2_lead")
 s = jenny(s, "TAILS", "c2_report", keys=["A"] * 24)
-s = walk_for_call(s, "AzaleaTown_hns", 40, 18, "c2_call")
+s = walk_for_call(s, "OlivineCity_hns", 20, 46, "c2_call")  # Dec 6: her call rings near her NEW city
 k = E.poke(s, f"{OUT}/m2_pre.ss", flags_on=[C["FLAG_HIDE_KURT_1"]], flags_off=[C["FLAG_HIDE_KURT_2"]])
 talk_at(k, "AzaleaTown_KurtsHouse_hns", 15, 3, "m2_kurt", keys=["A"] * 4 + ["B"] * 6)
 
@@ -125,7 +126,7 @@ talk_at(k, "AzaleaTown_KurtsHouse_hns", 15, 3, "m2_kurt", keys=["A"] * 4 + ["B"]
 s = jenny(s, "MEDICINE", "c3_brief")
 s = lead(s, "MEDICINE", "c3_lead")
 s = jenny(s, "MEDICINE", "c3_report", keys=["A"] * 24)
-s = walk_for_call(s, "OlivineCity_hns", 20, 46, "c3_call")
+s = walk_for_call(s, "GoldenrodCity_hns", 22, 24, "c3_call")  # Dec 6: her call rings near her NEW city
 talk_at(s, "CianwoodShop_hns", 8, 7, "m3_pharmacist", keys=["A"] * 8 + ["B"] * 4)
 
 # 4 UNDERGROUND: both waits (before and during the takeover), then the brief.

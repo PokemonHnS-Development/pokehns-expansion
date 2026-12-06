@@ -16,6 +16,12 @@ JENNYs or leads (they share one hide flag per region).
 P11b: a city may name an existing object ("local_id": only its script, flag and
 graphics change) and a script of its own ("script"); a lead may have "appears"
 conditions (out only while they hold).
+Dec 6 (Brock): any text may be a list of variants, [{"if": [...], "text": ...}, ...,
+{"text": fallback}] (the first that holds wins; the old wait-only form, now for every
+text), so she can say the city she's off to was already cleared of TEAM ROCKET. Her
+call from a city rings only near it: on the city or a map connected to it (from
+map.json), or the maps in the case's "call_near" (a city indoors, like GOLDENROD's
+UNDERGROUND entrance, has no connections of its own).
 Deterministic; regen_all.sh runs it. Re-run after editing the JSON, then rebuild.
 """
 import glob, json, os, re, sys
@@ -47,6 +53,35 @@ def label(key, slot):
 
 def text_block(lbl, text):
     return ["%s::" % lbl, '\t.string "%s$"' % wrap(text), ""]
+
+
+def map_connections(name):
+    """MAP_* of every map joined to `name` at its edges."""
+    d = json.load(open(P("data/maps", name, "map.json")))
+    return [c["map"] for c in (d.get("connections") or [])]
+
+
+def call_maps(c):
+    """Where her call from this case's city may ring (Brock, Dec 6: once you're near it)."""
+    if "call_near" in c:
+        return [map_id(m) for m in c["call_near"]]
+    near = [map_id(c["city"]["map"])] + map_connections(c["city"]["map"])
+    if len(near) == 1:
+        sys.exit(f"{c['key']}: {c['city']['map']} has no connections; give the case a \"call_near\" list")
+    return near
+
+
+def variants(key, slot, value):
+    """(fallback text, [(conditions, text)]) of one text: a string or list of strings, or
+    [{"if": [...], "text": ...}, ..., {"text": fallback}]."""
+    if not (isinstance(value, list) and value and isinstance(value[0], dict)):
+        return value, []
+    if "if" in value[-1]:
+        sys.exit(f"{key}: the last {slot!r} variant is the fallback; give it no \"if\"")
+    for v in value[:-1]:
+        if not v.get("if"):
+            sys.exit(f"{key}: every {slot!r} variant but the last needs an \"if\"")
+    return value[-1]["text"], [(v["if"], v["text"]) for v in value[:-1]]
 
 
 def map_elevation(name):
@@ -159,38 +194,47 @@ def main():
             for need in needed_texts(c, n == 0):
                 if need not in t:
                     sys.exit(f"{key}: needs a {need!r} text")
-            for slot, text in t.items():
-                if slot != "wait":
-                    lbl = label(key, slot)
-                    head.append("extern const u8 %s[];" % lbl)
-                    texts_out += text_block(lbl, text)
-            # wait: a text, or [{if, text}, ...] (the first that holds; the last is the fallback)
-            waits = t.get("wait")
-            if waits is None:
-                waits = []
-            elif not (isinstance(waits, list) and waits and isinstance(waits[0], dict)):
-                waits = [{"text": waits}]
-            wrows = []
-            for i, w in enumerate(waits):
-                lbl = "%s%d" % (label(key, "wait"), i)
+            # Each text, and its variants (Dec 6) in a table checked before it.
+            vrows = []
+            for slot, value in t.items():
+                fallback, vs = variants(key, slot, value)
+                lbl = label(key, slot)
                 head.append("extern const u8 %s[];" % lbl)
-                texts_out += text_block(lbl, w["text"])
-                wrows.append("    {%s, %s}," % (conds_c(w.get("if", [])), lbl))
-            if wrows:
-                tables += ["static const struct HoennJennyWait sJennyWaits_%s[] = {" % key] + wrows + ["};", ""]
+                texts_out += text_block(lbl, fallback)
+                if vs and slot not in TEXT_SLOTS:
+                    sys.exit(f"{key}: only {TEXT_SLOTS} texts can have variants, not {slot!r}")
+                for i, (conds, text) in enumerate(vs, 1):
+                    vlbl = "%s%d" % (lbl, i)
+                    head.append("extern const u8 %s[];" % vlbl)
+                    texts_out += text_block(vlbl, text)
+                    cond, count = conds_c(conds).rsplit(", ", 1)
+                    vrows.append("    {HOENN_JENNY_TEXT_%s, %s, %s, %s}," % (slot.upper(), count, cond, vlbl))
+            if vrows:
+                tables += ["static const struct HoennJennyVariant sJennyVariants_%s[] = {" % key] + vrows + ["};", ""]
+            # Her call from this city (every case but the region's first) rings near it.
+            near = "NULL, 0"
+            if n > 0:
+                cm = call_maps(c)
+                prev = map_id(rc[n - 1]["city"]["map"])
+                if prev in cm:
+                    sys.exit(f"{key}: the last city, {rc[n - 1]['city']['map']}, is near this one, so the call "
+                             "would ring right after the report; give it a \"call_near\" without it")
+                tables += ["static const u16 sJennyCallMaps_%s[] = {%s};" % (key, ", ".join(cm)), ""]
+                near = "sJennyCallMaps_%s, %d" % (key, len(cm))
             slots = ", ".join("[HOENN_JENNY_TEXT_%s] = %s" % (s.upper(), label(key, s))
-                              for s in TEXT_SLOTS if s in t and s not in ("wait", "done"))
+                              for s in TEXT_SLOTS if s in t and s != "done")
             city = c["city"]
             lead_map = map_id(lead["map"]) if lead["kind"] != "event" else "MAP_UNDEFINED"
             # A lead on her own map (P11b: PETREL behind the GAME CORNER) comes out after the
             # brief: HoennJennyBriefed re-runs HoennUpdateJenny, and the object spawns
             # once you move. Put it out of her sight so it doesn't pop in on screen.
             reward = c.get("reward") or ["ITEM_NONE", 0]
-            rows.append("    {%s, %s, %s, %d, %s, %s, %s, %s, %s, %s, %d, {%s}},  // %s %d: %s"
+            rows.append("    {%s, %s, %s, %d, %s, %s, %s, %s, %s, %s, %d, %s, {%s}},  // %s %d: %s"
                         % (map_id(city["map"]), lead_map, KINDS[lead["kind"]], reward[1], reward[0],
                            conds_c(c.get("appears", [])), conds_c(c["gate"]), conds_c(lead.get("done", [])),
                            conds_c(lead.get("appears", [])),
-                           "sJennyWaits_%s" % key if wrows else "NULL", len(wrows), slots, r["key"], n + 1, key))
+                           "sJennyVariants_%s" % key if vrows else "NULL", len(vrows), near,
+                           slots, r["key"], n + 1, key))
             script = city.get("script", "HoennSeek_EventScript_Jenny_%s" % r["key"])
             if "local_id" in city:
                 # P11b: an object the map already has becomes her (VERMILION's officer):
