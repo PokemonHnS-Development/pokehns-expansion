@@ -31,7 +31,7 @@
     {
       "local_id": "LOCALID_CELADON_CITY_STOCK_HOUSE_HOENN_1",
       "graphics_id": "OBJ_EVENT_GFX_WORKER_M_HNS",
-      "x": 4,
+      "x": 7,
       "y": 9,
       "elevation": 0,
       "movement_type": "MOVEMENT_TYPE_FACE_UP",
@@ -46,7 +46,7 @@
   "warp_events": [
     {
       "x": 5,
-      "y": 11,
+      "y": 10,
       "elevation": 0,
       "dest_map": "MAP_CELADON_CITY_HNS",
       "dest_warp_id": "11"

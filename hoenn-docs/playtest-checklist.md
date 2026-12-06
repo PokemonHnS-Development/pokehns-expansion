@@ -1156,3 +1156,5 @@ Tested in the emulator on a Saturday: both voyages watched end to end (LILYCOVE 
 - [ ] A weekend chain (e.g. BROCK): after each weekend the entry names where the leader will be next.
 - [ ] UNOWN words/rings, JIRACHI's wishes, the feathers, the MANSION pages: counts and missing names read right and fit the box.
 - [ ] An event you found before hearing its hint now shows in the journal (no longer ???).
+- [ ] Cleanup (Dec 6, Aidan): every room's walls, corners and door mat are whole, no furniture is cut off, and the staircases are drawn whole on both floors. Before/afters: `hoenn-2.3/p4-cleanup/` in project files.
+- [ ] Cleanup: you can't walk onto the Ecruteak low tables, cushions, bonsai or lanterns, or onto any table, sofa or shelf in the Kanto rooms; the tile below each up-stairs mat and the down-stairs mat itself are walkable.

@@ -54,3 +54,19 @@ class Room:
                     else:
                         t = p.top(m); im.paste(t, (x*16, y*16), t)
         return im.convert("RGB")
+
+
+# HnS's own staircases (NewBarkTown_PlayersHouse_1F/2F), stacked on the room's wall and floor so
+# the room's own colours show around them (2.3 P4 cleanup). gen_hoenn_interiors.py builds each
+# stacked cell as a new metatile and finds the warps from the mats' behaviours.
+STAIRS_UP_PH = [[235, 236], [243, 244], [251, 252]]   # rows 1-3, two columns
+STAIRS_DOWN_PH = [[218, 219, 220], [226, 227, 228]]   # 220 is the mat (west-arrow warp)
+def up_stairs(r, x, mark=True):
+    """Stairs up at columns x, x+1 (rows 1-3); the mat is at (x-1, 2) with its lower edge below."""
+    r.stamp(x, 1, 'PH', STAIRS_UP_PH)
+    r.add(x - 1, 2, ('PH', 242, 't')); r.add(x - 1, 3, ('PH', 250, 't'))
+    if mark: r.mark(x, 4, "to 2F", (60, 140, 220))
+def down_stairs(r, x, y=2, mark=True):
+    """Stairs down at columns x..x+2, rows y, y+1; the mat is the right column's top."""
+    r.stamp(x, y, 'PH', STAIRS_DOWN_PH)
+    if mark: r.mark(x + 1, y + 2, "to 1F", (60, 140, 220))

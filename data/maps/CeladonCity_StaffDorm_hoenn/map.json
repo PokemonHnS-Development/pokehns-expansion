@@ -17,8 +17,8 @@
     {
       "local_id": "LOCALID_CELADON_CITY_STAFF_DORM_HOENN_0",
       "graphics_id": "OBJ_EVENT_GFX_MAN_HNS",
-      "x": 8,
-      "y": 5,
+      "x": 4,
+      "y": 6,
       "elevation": 0,
       "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
       "movement_range_x": 0,
@@ -31,8 +31,8 @@
     {
       "local_id": "LOCALID_CELADON_CITY_STAFF_DORM_HOENN_1",
       "graphics_id": "OBJ_EVENT_GFX_WOMAN_2_HNS",
-      "x": 6,
-      "y": 10,
+      "x": 7,
+      "y": 9,
       "elevation": 0,
       "movement_type": "MOVEMENT_TYPE_FACE_UP",
       "movement_range_x": 0,
@@ -46,7 +46,7 @@
   "warp_events": [
     {
       "x": 5,
-      "y": 11,
+      "y": 10,
       "elevation": 0,
       "dest_map": "MAP_CELADON_CITY_HNS",
       "dest_warp_id": "12"

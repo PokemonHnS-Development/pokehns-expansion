@@ -17,10 +17,10 @@
     {
       "local_id": "LOCALID_SAFFRON_CITY_TRAIN_STAFF_1_F_HOENN_0",
       "graphics_id": "OBJ_EVENT_GFX_MART_EMPLOYEE_HNS",
-      "x": 6,
-      "y": 8,
+      "x": 3,
+      "y": 4,
       "elevation": 0,
-      "movement_type": "MOVEMENT_TYPE_FACE_UP",
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
       "movement_range_x": 0,
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
@@ -46,14 +46,14 @@
   "warp_events": [
     {
       "x": 6,
-      "y": 11,
+      "y": 10,
       "elevation": 0,
       "dest_map": "MAP_SAFFRON_CITY_HNS",
       "dest_warp_id": "16"
     },
     {
       "x": 8,
-      "y": 3,
+      "y": 2,
       "elevation": 0,
       "dest_map": "MAP_SAFFRON_CITY_TRAIN_STAFF_2_F_HOENN",
       "dest_warp_id": "0"
