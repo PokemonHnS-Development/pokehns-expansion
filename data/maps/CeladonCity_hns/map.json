@@ -502,6 +502,34 @@
       "elevation": 0,
       "dest_map": "MAP_CELADON_CITY_FLORISTS_HOUSE_HOENN",
       "dest_warp_id": "0"
+    },
+    {
+      "x": 45,
+      "y": 19,
+      "elevation": 0,
+      "dest_map": "MAP_CELADON_CITY_PERFUMER_HOENN",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 49,
+      "y": 19,
+      "elevation": 0,
+      "dest_map": "MAP_CELADON_CITY_STOCK_HOUSE_HOENN",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 45,
+      "y": 29,
+      "elevation": 0,
+      "dest_map": "MAP_CELADON_CITY_STAFF_DORM_HOENN",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 49,
+      "y": 29,
+      "elevation": 0,
+      "dest_map": "MAP_CELADON_CITY_ART_STUDIO_HOENN",
+      "dest_warp_id": "0"
     }
   ],
   "coord_events": [],

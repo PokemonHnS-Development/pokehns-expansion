@@ -1,0 +1,150 @@
+{
+ "_comment": [
+  "Hoenn & Seek 2.3 P4 step 2: the doorless buildings' rooms (tools/hoenn/gen_hoenn_interiors.py explains the format).",
+  "Each room is a floor of a P3 mockup building (tools/hoenn/p3_mockups, approved Dec 4); name is the map folder, mockup the start of the building's title, floor 0 = 1F."
+ ],
+ "rooms": [
+  {
+   "name": "CianwoodCity_ShellHouse_hoenn",
+   "mockup": "F  Cianwood"
+  },
+  {
+   "name": "EcruteakCity_TeaHouse_1F_hoenn",
+   "mockup": "B  Tea house",
+   "floor": 0
+  },
+  {
+   "name": "EcruteakCity_TeaHouse_2F_hoenn",
+   "mockup": "B  Tea house",
+   "floor": 1
+  },
+  {
+   "name": "EcruteakCity_CalligraphySchool_hoenn",
+   "mockup": "C  Calligraphy"
+  },
+  {
+   "name": "EcruteakCity_LanternMaker_hoenn",
+   "mockup": "D  Lantern"
+  },
+  {
+   "name": "EcruteakCity_WoodsmansHut_hoenn",
+   "mockup": "E  Woodsman",
+   "solid": [
+    [
+     0,
+     2
+    ],
+    [
+     0,
+     3
+    ],
+    [
+     0,
+     4
+    ],
+    [
+     0,
+     5
+    ],
+    [
+     0,
+     6
+    ],
+    [
+     0,
+     7
+    ]
+   ]
+  },
+  {
+   "name": "CeruleanCity_SwimCoach_hoenn",
+   "mockup": "Cerulean A"
+  },
+  {
+   "name": "CeruleanCity_BerryFarmer_hoenn",
+   "mockup": "Cerulean B"
+  },
+  {
+   "name": "CeruleanCity_FieldStation_hoenn",
+   "mockup": "Cerulean C"
+  },
+  {
+   "name": "VermilionCity_Bunkhouse_hoenn",
+   "mockup": "Vermilion",
+   "exit": [
+    5,
+    9
+   ]
+  },
+  {
+   "name": "ViridianCity_Herbalist_hoenn",
+   "mockup": "Viridian"
+  },
+  {
+   "name": "CeladonCity_Perfumer_hoenn",
+   "mockup": "Celadon 1"
+  },
+  {
+   "name": "CeladonCity_StockHouse_hoenn",
+   "mockup": "Celadon 2"
+  },
+  {
+   "name": "CeladonCity_StaffDorm_hoenn",
+   "mockup": "Celadon 3"
+  },
+  {
+   "name": "CeladonCity_ArtStudio_hoenn",
+   "mockup": "Celadon 4"
+  },
+  {
+   "name": "SaffronCity_SilphAnnex_1F_hoenn",
+   "mockup": "Saffron 1",
+   "floor": 0
+  },
+  {
+   "name": "SaffronCity_SilphAnnex_2F_hoenn",
+   "mockup": "Saffron 1",
+   "floor": 1
+  },
+  {
+   "name": "SaffronCity_PsychicSchool_1F_hoenn",
+   "mockup": "Saffron 2",
+   "floor": 0
+  },
+  {
+   "name": "SaffronCity_PsychicSchool_2F_hoenn",
+   "mockup": "Saffron 2",
+   "floor": 1
+  },
+  {
+   "name": "SaffronCity_TrainStaff_1F_hoenn",
+   "mockup": "Saffron 3",
+   "floor": 0
+  },
+  {
+   "name": "SaffronCity_TrainStaff_2F_hoenn",
+   "mockup": "Saffron 3",
+   "floor": 1
+  },
+  {
+   "name": "SaffronCity_DollHouse_hoenn",
+   "mockup": "Saffron 4"
+  },
+  {
+   "name": "SaffronCity_DojoMaster_hoenn",
+   "mockup": "Saffron 5"
+  },
+  {
+   "name": "SaffronCity_SilphFamily_hoenn",
+   "mockup": "Saffron 6"
+  },
+  {
+   "name": "SaffronCity_PsychicFamily_hoenn",
+   "mockup": "Saffron 7"
+  },
+  {
+   "name": "SaffronCity_ReporterHouse_hoenn",
+   "mockup": "Saffron 8"
+  }
+ ]
+}

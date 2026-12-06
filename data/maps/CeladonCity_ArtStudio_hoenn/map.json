@@ -1,0 +1,59 @@
+{
+  "id": "MAP_CELADON_CITY_ART_STUDIO_HOENN",
+  "name": "CeladonCity_ArtStudio_hoenn",
+  "layout": "LAYOUT_CELADON_CITY_ART_STUDIO_HOENN",
+  "music": "MUS_HG_CELADON",
+  "region_map_section": "MAPSEC_CELADON_CITY",
+  "requires_flash": false,
+  "weather": "WEATHER_NONE",
+  "map_type": "MAP_TYPE_INDOOR",
+  "allow_cycling": false,
+  "allow_escaping": false,
+  "allow_running": true,
+  "show_map_name": false,
+  "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
+  "connections": null,
+  "object_events": [
+    {
+      "local_id": "LOCALID_CELADON_CITY_ART_STUDIO_HOENN_0",
+      "graphics_id": "OBJ_EVENT_GFX_GIRL_1_HNS",
+      "x": 7,
+      "y": 4,
+      "elevation": 0,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "CeladonCity_ArtStudio_hoenn_EventScript_Npc0",
+      "flag": "0"
+    },
+    {
+      "local_id": "LOCALID_CELADON_CITY_ART_STUDIO_HOENN_1",
+      "graphics_id": "OBJ_EVENT_GFX_MON_BASE+SPECIES_SMEARGLE",
+      "x": 7,
+      "y": 7,
+      "elevation": 0,
+      "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "HoennSeek_EventScript_HousePet",
+      "flag": "0"
+    }
+  ],
+  "warp_events": [
+    {
+      "x": 5,
+      "y": 11,
+      "elevation": 0,
+      "dest_map": "MAP_CELADON_CITY_HNS",
+      "dest_warp_id": "13"
+    }
+  ],
+  "coord_events": [],
+  "bg_events": [],
+  "game_version": "hns",
+  "region": "REGION_KANTO"
+}

@@ -1,0 +1,594 @@
+{
+ "CianwoodCity_ShellHouse_hoenn": {
+  "exit": [
+   4,
+   7
+  ],
+  "up": null,
+  "down": null,
+  "marks": [
+   [
+    1,
+    6,
+    "shell man"
+   ],
+   [
+    8,
+    6,
+    "Corsola"
+   ],
+   [
+    7,
+    2,
+    "shells"
+   ]
+  ]
+ },
+ "EcruteakCity_TeaHouse_1F_hoenn": {
+  "exit": [
+   7,
+   9
+  ],
+  "up": [
+   11,
+   3
+  ],
+  "down": null,
+  "marks": [
+   [
+    7,
+    4,
+    "tea master"
+   ],
+   [
+    3,
+    8,
+    "guest"
+   ],
+   [
+    11,
+    8,
+    "hint"
+   ]
+  ]
+ },
+ "EcruteakCity_TeaHouse_2F_hoenn": {
+  "exit": null,
+  "up": null,
+  "down": [
+   13,
+   1
+  ],
+  "marks": [
+   [
+    6,
+    5,
+    "grandma"
+   ]
+  ]
+ },
+ "EcruteakCity_CalligraphySchool_hoenn": {
+  "exit": [
+   6,
+   9
+  ],
+  "up": null,
+  "down": null,
+  "marks": [
+   [
+    2,
+    6,
+    "pupil"
+   ],
+   [
+    5,
+    6,
+    "pupil"
+   ],
+   [
+    8,
+    6,
+    "pupil"
+   ],
+   [
+    6,
+    3,
+    "sensei"
+   ]
+  ]
+ },
+ "EcruteakCity_LanternMaker_hoenn": {
+  "exit": [
+   6,
+   9
+  ],
+  "up": null,
+  "down": null,
+  "marks": [
+   [
+    6,
+    5,
+    "lantern maker"
+   ],
+   [
+    9,
+    5,
+    "apprentice"
+   ],
+   [
+    3,
+    6,
+    "lanterns"
+   ],
+   [
+    9,
+    8,
+    "hint"
+   ]
+  ]
+ },
+ "EcruteakCity_WoodsmansHut_hoenn": {
+  "exit": [
+   16,
+   7
+  ],
+  "up": null,
+  "down": null,
+  "marks": [
+   [
+    9,
+    5,
+    "old woodsman"
+   ],
+   [
+    13,
+    6,
+    "Hoothoot"
+   ]
+  ]
+ },
+ "CeruleanCity_SwimCoach_hoenn": {
+  "exit": [
+   4,
+   8
+  ],
+  "up": null,
+  "down": null,
+  "marks": [
+   [
+    3,
+    7,
+    "swim coach"
+   ],
+   [
+    8,
+    6,
+    "Psyduck"
+   ],
+   [
+    8,
+    3,
+    "trophies"
+   ]
+  ]
+ },
+ "CeruleanCity_BerryFarmer_hoenn": {
+  "exit": [
+   4,
+   8
+  ],
+  "up": null,
+  "down": null,
+  "marks": [
+   [
+    2,
+    7,
+    "berry farmer"
+   ],
+   [
+    10,
+    7,
+    "Oddish"
+   ],
+   [
+    7,
+    8,
+    "berry gift"
+   ]
+  ]
+ },
+ "CeruleanCity_FieldStation_hoenn": {
+  "exit": [
+   8,
+   8
+  ],
+  "up": null,
+  "down": null,
+  "marks": [
+   [
+    4,
+    7,
+    "researcher"
+   ],
+   [
+    12,
+    7,
+    "assistant"
+   ],
+   [
+    15,
+    4,
+    "hint"
+   ]
+  ]
+ },
+ "VermilionCity_Bunkhouse_hoenn": {
+  "exit": [
+   5,
+   9
+  ],
+  "up": null,
+  "down": null,
+  "marks": [
+   [
+    3,
+    6,
+    "old sailor"
+   ],
+   [
+    6,
+    7,
+    "Wingull"
+   ],
+   [
+    4,
+    8,
+    "hint"
+   ]
+  ]
+ },
+ "ViridianCity_Herbalist_hoenn": {
+  "exit": [
+   5,
+   9
+  ],
+  "up": null,
+  "down": null,
+  "marks": [
+   [
+    6,
+    4,
+    "herbalist"
+   ],
+   [
+    6,
+    7,
+    "Bellsprout"
+   ],
+   [
+    2,
+    4,
+    "herbs"
+   ]
+  ]
+ },
+ "CeladonCity_Perfumer_hoenn": {
+  "exit": [
+   5,
+   11
+  ],
+  "up": null,
+  "down": null,
+  "marks": [
+   [
+    6,
+    6,
+    "perfumer"
+   ],
+   [
+    3,
+    8,
+    "hint"
+   ]
+  ]
+ },
+ "CeladonCity_StockHouse_hoenn": {
+  "exit": [
+   5,
+   11
+  ],
+  "up": null,
+  "down": null,
+  "marks": [
+   [
+    5,
+    4,
+    "stock clerk"
+   ],
+   [
+    4,
+    9,
+    "hint"
+   ]
+  ]
+ },
+ "CeladonCity_StaffDorm_hoenn": {
+  "exit": [
+   5,
+   11
+  ],
+  "up": null,
+  "down": null,
+  "marks": [
+   [
+    8,
+    5,
+    "dealer"
+   ],
+   [
+    6,
+    10,
+    "hint"
+   ]
+  ]
+ },
+ "CeladonCity_ArtStudio_hoenn": {
+  "exit": [
+   5,
+   11
+  ],
+  "up": null,
+  "down": null,
+  "marks": [
+   [
+    7,
+    4,
+    "artist"
+   ],
+   [
+    7,
+    7,
+    "Smeargle"
+   ]
+  ]
+ },
+ "SaffronCity_SilphAnnex_1F_hoenn": {
+  "exit": [
+   5,
+   11
+  ],
+  "up": [
+   6,
+   3
+  ],
+  "down": null,
+  "marks": [
+   [
+    2,
+    7,
+    "scientist"
+   ],
+   [
+    6,
+    7,
+    "scientist"
+   ],
+   [
+    4,
+    10,
+    "hint"
+   ]
+  ]
+ },
+ "SaffronCity_SilphAnnex_2F_hoenn": {
+  "exit": null,
+  "up": null,
+  "down": [
+   9,
+   1
+  ],
+  "marks": [
+   [
+    4,
+    6,
+    "Porygon"
+   ],
+   [
+    2,
+    7,
+    "engineer"
+   ]
+  ]
+ },
+ "SaffronCity_PsychicSchool_1F_hoenn": {
+  "exit": [
+   6,
+   11
+  ],
+  "up": [
+   8,
+   3
+  ],
+  "down": null,
+  "marks": [
+   [
+    7,
+    4,
+    "teacher"
+   ],
+   [
+    4,
+    7,
+    "pupil"
+   ],
+   [
+    7,
+    9,
+    "pupil"
+   ]
+  ]
+ },
+ "SaffronCity_PsychicSchool_2F_hoenn": {
+  "exit": null,
+  "up": null,
+  "down": [
+   11,
+   1
+  ],
+  "marks": [
+   [
+    4,
+    5,
+    "medium"
+   ],
+   [
+    6,
+    6,
+    "Abra"
+   ],
+   [
+    3,
+    8,
+    "hint"
+   ]
+  ]
+ },
+ "SaffronCity_TrainStaff_1F_hoenn": {
+  "exit": [
+   6,
+   11
+  ],
+  "up": [
+   8,
+   3
+  ],
+  "down": null,
+  "marks": [
+   [
+    6,
+    8,
+    "station clerk"
+   ],
+   [
+    9,
+    6,
+    "commuter"
+   ]
+  ]
+ },
+ "SaffronCity_TrainStaff_2F_hoenn": {
+  "exit": null,
+  "up": null,
+  "down": [
+   11,
+   1
+  ],
+  "marks": [
+   [
+    7,
+    6,
+    "engineer's wife"
+   ]
+  ]
+ },
+ "SaffronCity_DollHouse_hoenn": {
+  "exit": [
+   4,
+   10
+  ],
+  "up": null,
+  "down": null,
+  "marks": [
+   [
+    7,
+    9,
+    "doll collector"
+   ],
+   [
+    3,
+    9,
+    "Clefairy doll"
+   ]
+  ]
+ },
+ "SaffronCity_DojoMaster_hoenn": {
+  "exit": [
+   4,
+   8
+  ],
+  "up": null,
+  "down": null,
+  "marks": [
+   [
+    3,
+    7,
+    "old karateka"
+   ],
+   [
+    8,
+    6,
+    "Machop"
+   ]
+  ]
+ },
+ "SaffronCity_SilphFamily_hoenn": {
+  "exit": [
+   4,
+   8
+  ],
+  "up": null,
+  "down": null,
+  "marks": [
+   [
+    3,
+    7,
+    "Silph worker"
+   ],
+   [
+    7,
+    7,
+    "kid"
+   ]
+  ]
+ },
+ "SaffronCity_PsychicFamily_hoenn": {
+  "exit": [
+   4,
+   8
+  ],
+  "up": null,
+  "down": null,
+  "marks": [
+   [
+    3,
+    7,
+    "psychic girl"
+   ],
+   [
+    8,
+    6,
+    "Natu"
+   ]
+  ]
+ },
+ "SaffronCity_ReporterHouse_hoenn": {
+  "exit": [
+   4,
+   8
+  ],
+  "up": null,
+  "down": null,
+  "marks": [
+   [
+    3,
+    7,
+    "news reporter"
+   ],
+   [
+    7,
+    7,
+    "hint"
+   ]
+  ]
+ }
+}

@@ -1141,3 +1141,10 @@ Tested in the emulator on a Saturday: both voyages watched end to end (LILYCOVE 
 - [ ] Cherrygrove at night on real hardware / mGBA: the blossom trees look dim, not too dark.
 - [ ] ILEX FOREST: the SECRET POWER lesson starts on the north path and doesn't cross water.
 - [ ] Chikorita meadow: ELM's "joined you" call rings only after you leave ROUTE 46.
+
+## 2.3 P4: buildings that open (Dec 6, `2.3-doorless-buildings.md`)
+- [ ] Each new door in CIANWOOD, ECRUTEAK (4), CERULEAN (3), VERMILION, VIRIDIAN, CELADON (4) and SAFFRON (8) goes in and back out to the same spot.
+- [ ] Stairs in ECRUTEAK's tea house and SAFFRON's SILPH annex, psychic school and train staff house: RIGHT on the mat goes up, LEFT on the 2F mat comes down.
+- [ ] Daily gifts: CIANWOOD shell collector, CERULEAN berry farmer, VIRIDIAN herbalist give one item a day.
+- [ ] SAFFRON's railing gaps and brick walk look right next to the buildings.
+- [ ] No NPC or pet blocks a door, a table seat you'd expect to stand on, or the stairs.

@@ -988,6 +988,110 @@ HoennSeek_EventScript_Hint_Route45_BeekeeperHouse_hoenn_Npc1::
 	callstd MSGBOX_NPC
 	end
 
+@ EcruteakCity_TeaHouse_1F_hoenn
+HoennSeek_EventScript_Hint_EcruteakCity_TeaHouse_1F_hoenn_Npc2::
+	callnative HoennSeek_NpcHint
+	.2byte 123
+	goto_if_eq VAR_RESULT, FALSE, EcruteakCity_TeaHouse_1F_hoenn_EventScript_Npc2
+	callstd MSGBOX_NPC
+	end
+
+@ EcruteakCity_CalligraphySchool_hoenn
+HoennSeek_EventScript_Hint_EcruteakCity_CalligraphySchool_hoenn_Npc3::
+	callnative HoennSeek_NpcHint
+	.2byte 124
+	goto_if_eq VAR_RESULT, FALSE, EcruteakCity_CalligraphySchool_hoenn_EventScript_Npc3
+	callstd MSGBOX_NPC
+	end
+
+@ EcruteakCity_LanternMaker_hoenn
+HoennSeek_EventScript_Hint_EcruteakCity_LanternMaker_hoenn_Npc2::
+	callnative HoennSeek_NpcHint
+	.2byte 125
+	goto_if_eq VAR_RESULT, FALSE, EcruteakCity_LanternMaker_hoenn_EventScript_Npc2
+	callstd MSGBOX_NPC
+	end
+
+@ EcruteakCity_WoodsmansHut_hoenn
+HoennSeek_EventScript_Hint_EcruteakCity_WoodsmansHut_hoenn_Npc0::
+	callnative HoennSeek_NpcHint
+	.2byte 126
+	goto_if_eq VAR_RESULT, FALSE, EcruteakCity_WoodsmansHut_hoenn_EventScript_Npc0
+	callstd MSGBOX_NPC
+	end
+
+@ CeruleanCity_FieldStation_hoenn
+HoennSeek_EventScript_Hint_CeruleanCity_FieldStation_hoenn_Npc2::
+	callnative HoennSeek_NpcHint
+	.2byte 127
+	goto_if_eq VAR_RESULT, FALSE, CeruleanCity_FieldStation_hoenn_EventScript_Npc2
+	callstd MSGBOX_NPC
+	end
+
+@ VermilionCity_Bunkhouse_hoenn
+HoennSeek_EventScript_Hint_VermilionCity_Bunkhouse_hoenn_Npc2::
+	callnative HoennSeek_NpcHint
+	.2byte 128
+	goto_if_eq VAR_RESULT, FALSE, VermilionCity_Bunkhouse_hoenn_EventScript_Npc2
+	callstd MSGBOX_NPC
+	end
+
+@ ViridianCity_Herbalist_hoenn
+HoennSeek_EventScript_Hint_ViridianCity_Herbalist_hoenn_Npc2::
+	callnative HoennSeek_NpcHint
+	.2byte 129
+	goto_if_eq VAR_RESULT, FALSE, ViridianCity_Herbalist_hoenn_EventScript_Npc2
+	callstd MSGBOX_NPC
+	end
+
+@ CeladonCity_Perfumer_hoenn
+HoennSeek_EventScript_Hint_CeladonCity_Perfumer_hoenn_Npc1::
+	callnative HoennSeek_NpcHint
+	.2byte 130
+	goto_if_eq VAR_RESULT, FALSE, CeladonCity_Perfumer_hoenn_EventScript_Npc1
+	callstd MSGBOX_NPC
+	end
+
+@ CeladonCity_StockHouse_hoenn
+HoennSeek_EventScript_Hint_CeladonCity_StockHouse_hoenn_Npc1::
+	callnative HoennSeek_NpcHint
+	.2byte 131
+	goto_if_eq VAR_RESULT, FALSE, CeladonCity_StockHouse_hoenn_EventScript_Npc1
+	callstd MSGBOX_NPC
+	end
+
+@ CeladonCity_StaffDorm_hoenn
+HoennSeek_EventScript_Hint_CeladonCity_StaffDorm_hoenn_Npc1::
+	callnative HoennSeek_NpcHint
+	.2byte 132
+	goto_if_eq VAR_RESULT, FALSE, CeladonCity_StaffDorm_hoenn_EventScript_Npc1
+	callstd MSGBOX_NPC
+	end
+
+@ SaffronCity_SilphAnnex_1F_hoenn
+HoennSeek_EventScript_Hint_SaffronCity_SilphAnnex_1F_hoenn_Npc2::
+	callnative HoennSeek_NpcHint
+	.2byte 133
+	goto_if_eq VAR_RESULT, FALSE, SaffronCity_SilphAnnex_1F_hoenn_EventScript_Npc2
+	callstd MSGBOX_NPC
+	end
+
+@ SaffronCity_PsychicSchool_2F_hoenn
+HoennSeek_EventScript_Hint_SaffronCity_PsychicSchool_2F_hoenn_Npc2::
+	callnative HoennSeek_NpcHint
+	.2byte 134
+	goto_if_eq VAR_RESULT, FALSE, SaffronCity_PsychicSchool_2F_hoenn_EventScript_Npc2
+	callstd MSGBOX_NPC
+	end
+
+@ SaffronCity_ReporterHouse_hoenn
+HoennSeek_EventScript_Hint_SaffronCity_ReporterHouse_hoenn_Npc1::
+	callnative HoennSeek_NpcHint
+	.2byte 135
+	goto_if_eq VAR_RESULT, FALSE, SaffronCity_ReporterHouse_hoenn_EventScript_Npc1
+	callstd MSGBOX_NPC
+	end
+
 @ Field notes (Birch's aide): how many rumors you've found, then a vague hint for the next.
 HoennSeek_EventScript_FieldNotes::
 	lock

@@ -326,6 +326,10 @@
 #define FLAG_HOENN_RYAN_HIDE_PIKE    (HOENN_21_LANE_B_FLAGS + 0x5C)
 #define FLAG_HOENN_RYAN_HIDE_PYRAMID (HOENN_21_LANE_B_FLAGS + 0x5D)
 // (HOENN_21_LANE_B_DAILY + 0) is free again since 2.1-36c (it was RYAN's run of the day).
+// 2.3 P4 step 2: the doorless buildings' once-a-day gifts (data/hoenn/buildings.json). +0 stays free.
+#define FLAG_HOENN_DAILY_BERRY_FARMER  (HOENN_21_LANE_B_DAILY + 1)    // CERULEAN's berry farmer gave today's berry
+#define FLAG_HOENN_DAILY_HERBALIST     (HOENN_21_LANE_B_DAILY + 2)    // VIRIDIAN's herbalist gave today's herb
+#define FLAG_HOENN_DAILY_SHELL_HOUSE   (HOENN_21_LANE_B_DAILY + 3)    // CIANWOOD's shell collector gave today's find
 #define VAR_HOENN_RYAN_TURN          (HOENN_21_LANE_B_VARS + 10)    // rants said (they take turns)
 // (HOENN_21_LANE_B_VARS + 11) is free again since 2.1-36c (THE LIBRARIAN's phrase); +12 and +13 are 2.3 P17's cruise vars.
 // 2.3 P6: festival days (src/hoenn_festivals.c). Shared flags +0x0A-0x0F and +0x38-0x3B,

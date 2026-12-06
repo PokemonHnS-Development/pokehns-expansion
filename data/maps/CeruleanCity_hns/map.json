@@ -579,6 +579,27 @@
       "elevation": 0,
       "dest_map": "MAP_CERULEAN_CITY_BIKE_SHOP_HNS",
       "dest_warp_id": "0"
+    },
+    {
+      "x": 47,
+      "y": 20,
+      "elevation": 0,
+      "dest_map": "MAP_CERULEAN_CITY_SWIM_COACH_HOENN",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 30,
+      "y": 40,
+      "elevation": 0,
+      "dest_map": "MAP_CERULEAN_CITY_BERRY_FARMER_HOENN",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 36,
+      "y": 40,
+      "elevation": 0,
+      "dest_map": "MAP_CERULEAN_CITY_FIELD_STATION_HOENN",
+      "dest_warp_id": "0"
     }
   ],
   "coord_events": [],

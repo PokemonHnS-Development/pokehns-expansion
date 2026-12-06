@@ -17,6 +17,8 @@
     "   (7 item names without ITEM_, Sunday first), intro, after, full (bag full), done} instead of text,",
     "   hints (optional: hint line ids from data/hoenn/npc_hints.json, makes them a hint NPC)}",
     "  or {type: mon, species, x, y, facing}: a Pokémon object that plays its cry (house pets).",
+    "  2.3 P4 step 2: a building with no template is a mockup room (tools/hoenn/gen_hoenn_interiors.py, data/hoenn/interiors.json);",
+    "  its 1F names its 2F in upstairs, and the 2F names its 1F in upstairs_of instead of a door (list the 1F first).",
     "  Every object must stand on a free floor tile, not on or right above the entrance. In the 13x10",
     "  houses the chairs (left and right of the table, and the row above them) are walkable: keep NPCs off them."
   ],
@@ -1086,6 +1088,961 @@
           "facing": "look"
         }
       ]
+    },
+    {
+      "name": "CianwoodCity_ShellHouse_hoenn",
+      "purpose": "2.3 P4 step 2: the shell collector's cliff house; a beachcombing find every day, a CORSOLA.",
+      "objects": [
+        {
+          "type": "npc",
+          "gfx": "OBJ_EVENT_GFX_OLD_MAN_HNS",
+          "x": 1,
+          "y": 6,
+          "facing": "right",
+          "daily_gift": {
+            "flag": "FLAG_HOENN_DAILY_SHELL_HOUSE",
+            "items": [
+              "BIG_PEARL",
+              "PEARL",
+              "SHOAL_SHELL",
+              "PEARL",
+              "SHOAL_SALT",
+              "HEART_SCALE",
+              "PEARL"
+            ],
+            "intro": [
+              "I walk the beach under the cliffs every morning. The tide always leaves something behind.",
+              "I've more than I can keep. Take today's find!"
+            ],
+            "after": "Pearls on SUNDAY, shells and salt in the week. The sea keeps a calendar of its own.",
+            "full": "Your BAG's full to the brim. Come back when there's room.",
+            "done": "That's all the sea gave me today. Come back tomorrow!"
+          }
+        },
+        {
+          "type": "mon",
+          "species": "CORSOLA",
+          "x": 8,
+          "y": 6,
+          "facing": "look"
+        }
+      ],
+      "signs": [
+        {
+          "x": 1,
+          "y": 1,
+          "text": "Rows of shells, each with a note in neat handwriting: the beach, the day and the weather."
+        }
+      ],
+      "door": {
+        "map": "CianwoodCity_hns",
+        "x": 14,
+        "y": 51
+      }
+    },
+    {
+      "name": "EcruteakCity_TeaHouse_1F_hoenn",
+      "purpose": "2.3 P4 step 2: a tea house with two tatami rooms; the owner's family lives upstairs.",
+      "objects": [
+        {
+          "type": "npc",
+          "gfx": "OBJ_EVENT_GFX_KIMONO_HNS",
+          "x": 7,
+          "y": 4,
+          "facing": "down",
+          "text": [
+            "Welcome. Sit wherever you like.",
+            "Tea is best when no one hurries. That's the only rule of this house."
+          ]
+        },
+        {
+          "type": "npc",
+          "gfx": "OBJ_EVENT_GFX_GENTLEMAN_HNS",
+          "x": 3,
+          "y": 8,
+          "facing": "right",
+          "text": [
+            "I come here after the dance at the theater.",
+            "On FRIDAY nights the KIMONO GIRLS dance outside, and half the town ends up in here after."
+          ]
+        },
+        {
+          "type": "npc",
+          "gfx": "OBJ_EVENT_GFX_WOMAN_2_HNS",
+          "x": 11,
+          "y": 8,
+          "facing": "left",
+          "text": [
+            "My grandmother says the old trees in ILEX FOREST remember everyone who's ever walked under them."
+          ],
+          "hints": [
+            "RUMOR_FOREST_OFFERINGS"
+          ]
+        }
+      ],
+      "signs": [],
+      "upstairs": "EcruteakCity_TeaHouse_2F_hoenn",
+      "door": {
+        "map": "EcruteakCity_hns",
+        "x": 21,
+        "y": 33
+      }
+    },
+    {
+      "name": "EcruteakCity_TeaHouse_2F_hoenn",
+      "purpose": "2.3 P4 step 2: the tea house owner's family room.",
+      "objects": [
+        {
+          "type": "npc",
+          "gfx": "OBJ_EVENT_GFX_OLD_WOMAN_HNS",
+          "x": 6,
+          "y": 5,
+          "facing": "down",
+          "text": [
+            "I've poured tea in this house for sixty years.",
+            "When I was a girl, the BURNED TOWER still had its roof. The whole sky was full of bells."
+          ]
+        }
+      ],
+      "signs": [],
+      "upstairs_of": "EcruteakCity_TeaHouse_1F_hoenn"
+    },
+    {
+      "name": "EcruteakCity_CalligraphySchool_hoenn",
+      "purpose": "2.3 P4 step 2: a calligraphy school; the teacher studies the UNOWN script.",
+      "objects": [
+        {
+          "type": "npc",
+          "gfx": "OBJ_EVENT_GFX_YOUNGSTER_HNS",
+          "x": 2,
+          "y": 6,
+          "facing": "up",
+          "text": "Brush strokes go top to bottom, left to right. I keep doing it backwards!"
+        },
+        {
+          "type": "npc",
+          "gfx": "OBJ_EVENT_GFX_LASS_HNS",
+          "x": 5,
+          "y": 6,
+          "facing": "up",
+          "text": "My teacher says a letter has to breathe. I don't know what that means yet."
+        },
+        {
+          "type": "npc",
+          "gfx": "OBJ_EVENT_GFX_LITTLE_BOY_HNS",
+          "x": 8,
+          "y": 6,
+          "facing": "up",
+          "text": "I drew a GENGAR instead of the character for ghost. Teacher said it was close enough."
+        },
+        {
+          "type": "npc",
+          "gfx": "OBJ_EVENT_GFX_SAGE_HNS",
+          "x": 6,
+          "y": 3,
+          "facing": "down",
+          "text": [
+            "Writing is older than any of us. The UNOWN wrote long before people did.",
+            "The scholars at the RUINS OF ALPH copy their shapes the way my pupils copy mine."
+          ],
+          "hints": [
+            "STORY_CIPHER_WALL",
+            "STORY_CIPHER_NIGHT",
+            "RUMOR_UNOWN_CIPHER"
+          ]
+        }
+      ],
+      "signs": [],
+      "door": {
+        "map": "EcruteakCity_hns",
+        "x": 29,
+        "y": 32
+      }
+    },
+    {
+      "name": "EcruteakCity_LanternMaker_hoenn",
+      "purpose": "2.3 P4 step 2: a lantern maker; lanterns for the FRIDAY dance (2.3 P6).",
+      "objects": [
+        {
+          "type": "npc",
+          "gfx": "OBJ_EVENT_GFX_OLD_MAN_2_HNS",
+          "x": 6,
+          "y": 5,
+          "facing": "down",
+          "text": [
+            "Every paper lantern on the dance night comes from this room.",
+            "Bamboo, rice paper, and patience. Mostly patience."
+          ]
+        },
+        {
+          "type": "npc",
+          "gfx": "OBJ_EVENT_GFX_WORKER_F_HNS",
+          "x": 9,
+          "y": 5,
+          "facing": "left",
+          "text": "I fold forty lanterns a week. My fingers dream about folding."
+        },
+        {
+          "type": "npc",
+          "gfx": "OBJ_EVENT_GFX_WOMAN_1_HNS",
+          "x": 9,
+          "y": 8,
+          "facing": "up",
+          "text": "We hang the lanterns outside the theater for the dance.",
+          "hints": [
+            "STORY_FESTIVAL_DANCE"
+          ]
+        }
+      ],
+      "signs": [],
+      "door": {
+        "map": "EcruteakCity_hns",
+        "x": 47,
+        "y": 47
+      }
+    },
+    {
+      "name": "EcruteakCity_WoodsmansHut_hoenn",
+      "purpose": "2.3 P4 step 2: the woodsman's hut; he knew the BURNED TOWER before the fire.",
+      "objects": [
+        {
+          "type": "npc",
+          "gfx": "OBJ_EVENT_GFX_HIKER_HNS",
+          "x": 9,
+          "y": 5,
+          "facing": "right",
+          "text": [
+            "I cut the beams for the old tower when I was young. Then the lightning came.",
+            "Three POKéMON ran from the fire that night. And something bigger flew away and never came back.",
+            "Folk say it still circles TIN TOWER at dawn, for anyone who rings the right bell."
+          ],
+          "hints": [
+            "RUMOR_HOOH_DAWN"
+          ]
+        },
+        {
+          "type": "mon",
+          "species": "HOOTHOOT",
+          "x": 13,
+          "y": 6,
+          "facing": "look"
+        }
+      ],
+      "signs": [],
+      "door": {
+        "map": "EcruteakCity_hns",
+        "x": 8,
+        "y": 54
+      }
+    },
+    {
+      "name": "CeruleanCity_SwimCoach_hoenn",
+      "purpose": "2.3 P4 step 2: MISTY's old swim coach.",
+      "objects": [
+        {
+          "type": "npc",
+          "gfx": "OBJ_EVENT_GFX_COOLTRAINER_F_HNS",
+          "x": 3,
+          "y": 7,
+          "facing": "right",
+          "text": [
+            "I taught MISTY to swim, you know. She hated putting her face in the water!",
+            "Now she runs the GYM. I still watch every one of her matches from the back row."
+          ]
+        },
+        {
+          "type": "mon",
+          "species": "PSYDUCK",
+          "x": 8,
+          "y": 6,
+          "facing": "look"
+        }
+      ],
+      "signs": [
+        {
+          "x": 1,
+          "y": 1,
+          "text": "Swimming trophies, a row of them. The newest one says MISTY."
+        }
+      ],
+      "door": {
+        "map": "CeruleanCity_hns",
+        "x": 47,
+        "y": 20
+      }
+    },
+    {
+      "name": "CeruleanCity_BerryFarmer_hoenn",
+      "purpose": "2.3 P4 step 2: a berry farmer; a berry every day.",
+      "objects": [
+        {
+          "type": "npc",
+          "gfx": "OBJ_EVENT_GFX_OLD_WOMAN_HNS",
+          "x": 2,
+          "y": 7,
+          "facing": "right",
+          "daily_gift": {
+            "flag": "FLAG_HOENN_DAILY_BERRY_FARMER",
+            "items": [
+              "SITRUS_BERRY",
+              "ORAN_BERRY",
+              "PECHA_BERRY",
+              "CHERI_BERRY",
+              "RAWST_BERRY",
+              "ASPEAR_BERRY",
+              "LEPPA_BERRY"
+            ],
+            "intro": [
+              "My trees grow in the meadow north of the bridge. I pick a little of everything each morning.",
+              "Here's one for your POKéMON!"
+            ],
+            "after": "My SITRUS BERRIES only ripen on SUNDAYS. Don't ask me why. Trees are like that.",
+            "full": "Your BAG's too full for even one berry! Make some room.",
+            "done": "I've given out today's pick. Come back tomorrow!"
+          }
+        },
+        {
+          "type": "mon",
+          "species": "ODDISH",
+          "x": 10,
+          "y": 7,
+          "facing": "look"
+        }
+      ],
+      "signs": [
+        {
+          "x": 1,
+          "y": 1,
+          "text": "Jars of dried berries, labeled by color."
+        }
+      ],
+      "door": {
+        "map": "CeruleanCity_hns",
+        "x": 30,
+        "y": 40
+      }
+    },
+    {
+      "name": "CeruleanCity_FieldStation_hoenn",
+      "purpose": "2.3 P4 step 2: the CERULEAN CAVE field station.",
+      "objects": [
+        {
+          "type": "npc",
+          "gfx": "OBJ_EVENT_GFX_SCIENTIST_M_HNS",
+          "x": 4,
+          "y": 7,
+          "facing": "right",
+          "text": [
+            "We study the cave across the water. The readings in there make no sense at all.",
+            "Something very strong lives deep inside. We've never gone past the first room."
+          ]
+        },
+        {
+          "type": "npc",
+          "gfx": "OBJ_EVENT_GFX_SCIENTIST_F_HNS",
+          "x": 12,
+          "y": 7,
+          "facing": "left",
+          "text": "Every POKéMON in that cave is stronger than it should be. We think something is making them so."
+        },
+        {
+          "type": "npc",
+          "gfx": "OBJ_EVENT_GFX_SUPER_NERD_HNS",
+          "x": 15,
+          "y": 4,
+          "facing": "left",
+          "text": "Someone found old journal pages about the cave's creature. They're scattered all over KANTO.",
+          "hints": [
+            "RUMOR_MANSION_JOURNAL"
+          ]
+        }
+      ],
+      "signs": [],
+      "door": {
+        "map": "CeruleanCity_hns",
+        "x": 36,
+        "y": 40
+      }
+    },
+    {
+      "name": "VermilionCity_Bunkhouse_hoenn",
+      "purpose": "2.3 P4 step 2: the sailors' bunkhouse by the harbor.",
+      "objects": [
+        {
+          "type": "npc",
+          "gfx": "OBJ_EVENT_GFX_SAILOR_HNS",
+          "x": 3,
+          "y": 6,
+          "facing": "right",
+          "text": [
+            "Sailors sleep here between voyages. The bunks are hard, but they don't rock.",
+            "Thirty years on the sea, and I still get seasick on land!"
+          ]
+        },
+        {
+          "type": "mon",
+          "species": "WINGULL",
+          "x": 6,
+          "y": 7,
+          "facing": "look"
+        },
+        {
+          "type": "npc",
+          "gfx": "OBJ_EVENT_GFX_FISHERMAN_HNS",
+          "x": 4,
+          "y": 8,
+          "facing": "up",
+          "text": "The ferry runs from the port to HOENN now. A good sailor can smell the islands before he sees them.",
+          "hints": [
+            "STORY_SQUIRTLE_SQUAD",
+            "STORY_FERRY"
+          ]
+        }
+      ],
+      "signs": [],
+      "door": {
+        "map": "VermilionCity_hns",
+        "x": 37,
+        "y": 4
+      }
+    },
+    {
+      "name": "ViridianCity_Herbalist_hoenn",
+      "purpose": "2.3 P4 step 2: an herbalist; an herb a day, VIRIDIAN FOREST hints.",
+      "objects": [
+        {
+          "type": "npc",
+          "gfx": "OBJ_EVENT_GFX_OLD_WOMAN_HNS",
+          "x": 6,
+          "y": 4,
+          "facing": "down",
+          "daily_gift": {
+            "flag": "FLAG_HOENN_DAILY_HERBALIST",
+            "items": [
+              "REVIVAL_HERB",
+              "ENERGY_POWDER",
+              "HEAL_POWDER",
+              "ENERGY_ROOT",
+              "ENERGY_POWDER",
+              "HEAL_POWDER",
+              "MIRACLE_SEED"
+            ],
+            "intro": [
+              "I gather herbs in VIRIDIAN FOREST. Bitter medicine works best, they say!",
+              "Here, take some of today's."
+            ],
+            "after": "Your POKéMON will make a face, but it'll do them good.",
+            "full": "Your BAG's too full. Make some room, dear.",
+            "done": "That's today's batch gone. Come back tomorrow!"
+          }
+        },
+        {
+          "type": "mon",
+          "species": "BELLSPROUT",
+          "x": 6,
+          "y": 7,
+          "facing": "look"
+        },
+        {
+          "type": "npc",
+          "gfx": "OBJ_EVENT_GFX_LASS_HNS",
+          "x": 2,
+          "y": 4,
+          "facing": "right",
+          "text": "Grandma says the forest is older than the city. Someone leaves offerings on the soil there.",
+          "hints": [
+            "RUMOR_FOREST_OFFERINGS"
+          ]
+        }
+      ],
+      "signs": [],
+      "door": {
+        "map": "ViridianCity_hns",
+        "x": 32,
+        "y": 9
+      }
+    },
+    {
+      "name": "CeladonCity_Perfumer_hoenn",
+      "purpose": "2.3 P4 step 2: a perfume maker.",
+      "objects": [
+        {
+          "type": "npc",
+          "gfx": "OBJ_EVENT_GFX_BEAUTY_HNS",
+          "x": 6,
+          "y": 6,
+          "facing": "down",
+          "text": [
+            "Every scent in my shop starts as a flower from ERIKA's garden.",
+            "GLOOM? No, never GLOOM. Well, once. For a very strange customer."
+          ]
+        },
+        {
+          "type": "npc",
+          "gfx": "OBJ_EVENT_GFX_WOMAN_1_HNS",
+          "x": 3,
+          "y": 8,
+          "facing": "right",
+          "text": "Perfume is just flowers that decided to stay.",
+          "hints": [
+            "STORY_BILL_GARDEN"
+          ]
+        }
+      ],
+      "signs": [],
+      "door": {
+        "map": "CeladonCity_hns",
+        "x": 45,
+        "y": 19
+      }
+    },
+    {
+      "name": "CeladonCity_StockHouse_hoenn",
+      "purpose": "2.3 P4 step 2: the DEPT. STORE's stock house.",
+      "objects": [
+        {
+          "type": "npc",
+          "gfx": "OBJ_EVENT_GFX_MART_EMPLOYEE_HNS",
+          "x": 5,
+          "y": 4,
+          "facing": "down",
+          "text": [
+            "Everything for the DEPT. STORE comes through here first.",
+            "Six floors of shelves, and every box goes up one staircase."
+          ]
+        },
+        {
+          "type": "npc",
+          "gfx": "OBJ_EVENT_GFX_WORKER_M_HNS",
+          "x": 4,
+          "y": 9,
+          "facing": "up",
+          "text": "I saw a little KANGASKHAN once, all alone in the SAFARI ZONE. I wonder if it found its mom.",
+          "hints": [
+            "RUMOR_KANGA_BABY"
+          ]
+        }
+      ],
+      "signs": [],
+      "door": {
+        "map": "CeladonCity_hns",
+        "x": 49,
+        "y": 19
+      }
+    },
+    {
+      "name": "CeladonCity_StaffDorm_hoenn",
+      "purpose": "2.3 P4 step 2: the GAME CORNER's staff dorm.",
+      "objects": [
+        {
+          "type": "npc",
+          "gfx": "OBJ_EVENT_GFX_MAN_HNS",
+          "x": 8,
+          "y": 5,
+          "facing": "left",
+          "text": [
+            "I deal cards at the GAME CORNER all night and sleep all day.",
+            "The house always wins. I just work for the house."
+          ]
+        },
+        {
+          "type": "npc",
+          "gfx": "OBJ_EVENT_GFX_WOMAN_2_HNS",
+          "x": 6,
+          "y": 10,
+          "facing": "up",
+          "text": "My shift ends at dawn. You see strange things in LAVENDER on the way home.",
+          "hints": [
+            "RUMOR_GENGAR"
+          ]
+        }
+      ],
+      "signs": [],
+      "door": {
+        "map": "CeladonCity_hns",
+        "x": 45,
+        "y": 29
+      }
+    },
+    {
+      "name": "CeladonCity_ArtStudio_hoenn",
+      "purpose": "2.3 P4 step 2: an art student's studio, with a SMEARGLE.",
+      "objects": [
+        {
+          "type": "npc",
+          "gfx": "OBJ_EVENT_GFX_GIRL_1_HNS",
+          "x": 7,
+          "y": 4,
+          "facing": "down",
+          "text": [
+            "My SMEARGLE paints better than I do. Its tail does all the work!",
+            "I'm painting every GYM LEADER in KANTO. ERIKA sat for me twice."
+          ]
+        },
+        {
+          "type": "mon",
+          "species": "SMEARGLE",
+          "x": 7,
+          "y": 7,
+          "facing": "look"
+        }
+      ],
+      "signs": [],
+      "door": {
+        "map": "CeladonCity_hns",
+        "x": 49,
+        "y": 29
+      }
+    },
+    {
+      "name": "SaffronCity_SilphAnnex_1F_hoenn",
+      "purpose": "2.3 P4 step 2: SILPH CO.'s R&D annex; a PORYGON lab upstairs.",
+      "objects": [
+        {
+          "type": "npc",
+          "gfx": "OBJ_EVENT_GFX_SCIENTIST_M_HNS",
+          "x": 2,
+          "y": 7,
+          "facing": "right",
+          "text": [
+            "This is SILPH's research annex. The main tower is for selling things. We invent them.",
+            "Half the POKé BALLS in your bag were drawn on a desk in this room."
+          ]
+        },
+        {
+          "type": "npc",
+          "gfx": "OBJ_EVENT_GFX_SCIENTIST_F_HNS",
+          "x": 6,
+          "y": 7,
+          "facing": "left",
+          "text": "The lab upstairs builds PORYGON. Well, rebuilds. They keep updating themselves."
+        },
+        {
+          "type": "npc",
+          "gfx": "OBJ_EVENT_GFX_SUPER_NERD_HNS",
+          "x": 4,
+          "y": 10,
+          "facing": "up",
+          "text": "We picked up a signal from space last month. It repeats, like it's looking for someone.",
+          "hints": [
+            "RUMOR_DEOXYS"
+          ]
+        }
+      ],
+      "signs": [],
+      "upstairs": "SaffronCity_SilphAnnex_2F_hoenn",
+      "door": {
+        "map": "SaffronCity_hns",
+        "x": 14,
+        "y": 30
+      }
+    },
+    {
+      "name": "SaffronCity_SilphAnnex_2F_hoenn",
+      "purpose": "2.3 P4 step 2: the PORYGON lab.",
+      "objects": [
+        {
+          "type": "mon",
+          "species": "PORYGON",
+          "x": 4,
+          "y": 6,
+          "facing": "look"
+        },
+        {
+          "type": "npc",
+          "gfx": "OBJ_EVENT_GFX_ENGINEER_HNS",
+          "x": 2,
+          "y": 7,
+          "facing": "right",
+          "text": [
+            "This PORYGON is version three. Version two kept walking into walls.",
+            "An UP-GRADE makes it think faster. A DUBIOUS DISC makes it think in a very different way."
+          ]
+        }
+      ],
+      "signs": [],
+      "upstairs_of": "SaffronCity_SilphAnnex_1F_hoenn"
+    },
+    {
+      "name": "SaffronCity_PsychicSchool_1F_hoenn",
+      "purpose": "2.3 P4 step 2: a school for young psychics; a meditation room upstairs.",
+      "objects": [
+        {
+          "type": "npc",
+          "gfx": "OBJ_EVENT_GFX_WOMAN_3_HNS",
+          "x": 7,
+          "y": 4,
+          "facing": "down",
+          "text": [
+            "Children who can bend spoons come here to learn not to.",
+            "SABRINA studied here once. She was the quietest pupil we ever had."
+          ]
+        },
+        {
+          "type": "npc",
+          "gfx": "OBJ_EVENT_GFX_LITTLE_GIRL_HNS",
+          "x": 4,
+          "y": 7,
+          "facing": "up",
+          "text": "I moved a pencil with my mind today! Then it fell on the floor."
+        },
+        {
+          "type": "npc",
+          "gfx": "OBJ_EVENT_GFX_LITTLE_BOY_HNS",
+          "x": 7,
+          "y": 9,
+          "facing": "up",
+          "text": "I knew you were going to talk to me. I'm psychic. Also I saw you walk in."
+        }
+      ],
+      "signs": [],
+      "upstairs": "SaffronCity_PsychicSchool_2F_hoenn",
+      "door": {
+        "map": "SaffronCity_hns",
+        "x": 18,
+        "y": 30
+      }
+    },
+    {
+      "name": "SaffronCity_PsychicSchool_2F_hoenn",
+      "purpose": "2.3 P4 step 2: the psychic school's meditation room.",
+      "objects": [
+        {
+          "type": "npc",
+          "gfx": "OBJ_EVENT_GFX_CHANNELER_HNS",
+          "x": 4,
+          "y": 5,
+          "facing": "down",
+          "text": "Breathe in... breathe out... Shh. The ABRA is asleep. Again."
+        },
+        {
+          "type": "mon",
+          "species": "ABRA",
+          "x": 6,
+          "y": 6,
+          "facing": "look"
+        },
+        {
+          "type": "npc",
+          "gfx": "OBJ_EVENT_GFX_PSYCHIC_M_HNS",
+          "x": 3,
+          "y": 8,
+          "facing": "up",
+          "text": "In my dreams a pink POKéMON plays in the morning mist. Every time I wake, it's gone.",
+          "hints": [
+            "RUMOR_MEW_BLUR"
+          ]
+        }
+      ],
+      "signs": [],
+      "upstairs_of": "SaffronCity_PsychicSchool_1F_hoenn"
+    },
+    {
+      "name": "SaffronCity_TrainStaff_1F_hoenn",
+      "purpose": "2.3 P4 step 2: the MAGNET TRAIN staff house; an engineer's flat upstairs.",
+      "objects": [
+        {
+          "type": "npc",
+          "gfx": "OBJ_EVENT_GFX_MART_EMPLOYEE_HNS",
+          "x": 6,
+          "y": 8,
+          "facing": "up",
+          "text": [
+            "The MAGNET TRAIN crew rooms here. First train leaves before sunrise.",
+            "GOLDENROD to SAFFRON in no time at all. It still feels like magic to me."
+          ]
+        },
+        {
+          "type": "npc",
+          "gfx": "OBJ_EVENT_GFX_MAN_HNS",
+          "x": 9,
+          "y": 6,
+          "facing": "left",
+          "text": "I ride the train both ways every day. I've read the same newspaper four times."
+        }
+      ],
+      "signs": [],
+      "upstairs": "SaffronCity_TrainStaff_2F_hoenn",
+      "door": {
+        "map": "SaffronCity_hns",
+        "x": 24,
+        "y": 30
+      }
+    },
+    {
+      "name": "SaffronCity_TrainStaff_2F_hoenn",
+      "purpose": "2.3 P4 step 2: the train engineer's flat.",
+      "objects": [
+        {
+          "type": "npc",
+          "gfx": "OBJ_EVENT_GFX_WOMAN_1_HNS",
+          "x": 7,
+          "y": 6,
+          "facing": "down",
+          "text": [
+            "My husband drives the MAGNET TRAIN. He fixes everything in this flat with a magnet.",
+            "The fridge, the clock, the door... It all hums a little."
+          ]
+        }
+      ],
+      "signs": [],
+      "upstairs_of": "SaffronCity_TrainStaff_1F_hoenn"
+    },
+    {
+      "name": "SaffronCity_DollHouse_hoenn",
+      "purpose": "2.3 P4 step 2: a doll collector.",
+      "objects": [
+        {
+          "type": "npc",
+          "gfx": "OBJ_EVENT_GFX_WOMAN_2_HNS",
+          "x": 7,
+          "y": 9,
+          "facing": "left",
+          "text": [
+            "I collect POKéMON DOLLS from every DEPT. STORE there is.",
+            "GOLDENROD sells JOHTO's, CELADON sells KANTO's, LILYCOVE sells HOENN's. I've been to all three!",
+            "Some dolls you can't buy anywhere. You have to earn them."
+          ]
+        }
+      ],
+      "signs": [
+        {
+          "x": 1,
+          "y": 1,
+          "text": "A shelf full of POKéMON DOLLS, every one facing the door."
+        }
+      ],
+      "door": {
+        "map": "SaffronCity_hns",
+        "x": 14,
+        "y": 38
+      }
+    },
+    {
+      "name": "SaffronCity_DojoMaster_hoenn",
+      "purpose": "2.3 P4 step 2: the retired dojo master.",
+      "objects": [
+        {
+          "type": "npc",
+          "gfx": "OBJ_EVENT_GFX_BLACK_BELT_HNS",
+          "x": 3,
+          "y": 7,
+          "facing": "right",
+          "text": [
+            "I ran the FIGHTING DOJO next door for forty years. Then SABRINA's GYM won it.",
+            "I'm not bitter. My MACHOP is a little bitter."
+          ]
+        },
+        {
+          "type": "mon",
+          "species": "MACHOP",
+          "x": 8,
+          "y": 6,
+          "facing": "look"
+        }
+      ],
+      "signs": [],
+      "door": {
+        "map": "SaffronCity_hns",
+        "x": 23,
+        "y": 38
+      }
+    },
+    {
+      "name": "SaffronCity_SilphFamily_hoenn",
+      "purpose": "2.3 P4 step 2: a SILPH CO. worker's family.",
+      "objects": [
+        {
+          "type": "npc",
+          "gfx": "OBJ_EVENT_GFX_MAN_HNS",
+          "x": 3,
+          "y": 7,
+          "facing": "right",
+          "text": [
+            "I work at SILPH CO. When TEAM ROCKET took the building, I hid in a supply closet for a week.",
+            "I still can't look at a mop."
+          ]
+        },
+        {
+          "type": "npc",
+          "gfx": "OBJ_EVENT_GFX_LITTLE_BOY_HNS",
+          "x": 7,
+          "y": 7,
+          "facing": "left",
+          "text": "My dad helped make the MASTER BALL! Well, he made the coffee for the people who made it."
+        }
+      ],
+      "signs": [],
+      "door": {
+        "map": "SaffronCity_hns",
+        "x": 14,
+        "y": 44
+      }
+    },
+    {
+      "name": "SaffronCity_PsychicFamily_hoenn",
+      "purpose": "2.3 P4 step 2: a psychic girl and her NATU.",
+      "objects": [
+        {
+          "type": "npc",
+          "gfx": "OBJ_EVENT_GFX_TWIN_HNS",
+          "x": 3,
+          "y": 7,
+          "facing": "right",
+          "text": [
+            "My NATU looks at the future and the past at the same time. That's why it never blinks.",
+            "It's looking at you right now. It says you'll be fine."
+          ]
+        },
+        {
+          "type": "mon",
+          "species": "NATU",
+          "x": 8,
+          "y": 6,
+          "facing": "look"
+        }
+      ],
+      "signs": [],
+      "door": {
+        "map": "SaffronCity_hns",
+        "x": 18,
+        "y": 44
+      }
+    },
+    {
+      "name": "SaffronCity_ReporterHouse_hoenn",
+      "purpose": "2.3 P4 step 2: a RADIO TOWER news reporter.",
+      "objects": [
+        {
+          "type": "npc",
+          "gfx": "OBJ_EVENT_GFX_WOMAN_3_HNS",
+          "x": 3,
+          "y": 7,
+          "facing": "right",
+          "text": [
+            "I report the news for the RADIO TOWER. Every story starts with somebody seeing something odd.",
+            "Today's odd thing: you, in my living room!"
+          ]
+        },
+        {
+          "type": "npc",
+          "gfx": "OBJ_EVENT_GFX_YOUNGSTER_HNS",
+          "x": 7,
+          "y": 7,
+          "facing": "left",
+          "text": "My sister's chasing a story about the legendary birds. They say storms follow one of them.",
+          "hints": [
+            "STORY_ZAPDOS_STORM",
+            "RUMOR_MOLTRES_FLYOVER"
+          ]
+        }
+      ],
+      "signs": [],
+      "door": {
+        "map": "SaffronCity_hns",
+        "x": 22,
+        "y": 44
+      }
     }
   ]
 }
