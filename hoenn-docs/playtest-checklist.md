@@ -1149,3 +1149,5 @@ Tested in the emulator on a Saturday: both voyages watched end to end (LILYCOVE 
 - [ ] Daily gifts: CIANWOOD shell collector, CERULEAN berry farmer, VIRIDIAN herbalist give one item a day.
 - [ ] SAFFRON's railing gaps and brick walk look right next to the buildings.
 - [ ] No NPC or pet blocks a door, a table seat you'd expect to stand on, or the stairs.
+- [ ] Cleanup (Dec 6, Aidan): every room's walls, corners and door mat are whole, no furniture is cut off, and the staircases are drawn whole on both floors. Before/afters: `hoenn-2.3/p4-cleanup/` in project files.
+- [ ] Cleanup: you can't walk onto the Ecruteak low tables, cushions, bonsai or lanterns, or onto any table, sofa or shelf in the Kanto rooms; the tile below each up-stairs mat and the down-stairs mat itself are walkable.

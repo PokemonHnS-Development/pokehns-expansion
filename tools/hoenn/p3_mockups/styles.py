@@ -243,3 +243,84 @@ def barn_room2(w, h, door, hay=True):
     for i, m in enumerate((26, 27, 28)):
         r.set(door - 1 + i, h - 1, (K, m, 'f'))
     return r
+
+
+# ---- Viridian herbalist, cleaned up for 2.3 P4 ---------------------------------------------------
+# The frame of HnS's GoldenrodCity_FlowerShop_hns (PokemonDayCare_Hns): the cream wall with its
+# window and shelves, flower boxes and tall pots down the sides, the door mat on the last floor
+# row and this tileset's own mat bottom (144-146) in the black row.
+def flower_room(w, h, door):
+    K = 'DAY'
+    r = Room(w, h, (K, 648, 'f'))
+    top = [641] + [690] * (w - 2) + [643]
+    face = [834] + [833] * (w - 2) + [836]
+    for x in range(w):
+        r.set(x, 0, (K, top[x], 'f')); r.set(x, 1, (K, face[x], 'f')); r.set(x, h - 1, (K, 8, 'f'))
+        if 0 < x < w - 1: r.set(x, 2, (K, 658, 'f'))
+    r.stamp(2, 0, K, [[812, 813], [820, 821]], 'f')                   # window
+    r.stamp(w - 4, 0, K, [[642, 642], [650, 650]], 'f')               # shelves
+    r.stamp(0, 2, K, [[837], [828], [822], [737], [745], [689], [697]][:h - 3], 'f')
+    r.stamp(w - 1, 2, K, [[838], [822], [737], [745], [823], [688], [696]][:h - 3], 'f')
+    for i, m in enumerate((685, 686, 687)):
+        r.set(door - 1 + i, h - 2, (K, m, 'f'))
+    for i, m in enumerate((144, 145, 146)):
+        r.set(door - 1 + i, h - 1, (K, m, 'f'))
+    return r
+
+
+# ---- Celadon rooms, cleaned up for 2.3 P4 ----------------------------------------------------------
+# The frame of HnS's CeladonCity_Apartments_1F/2F_hns rooms: the white wall (top, face, the base
+# row with its green strip), the shadow column down the left, plants in the corners, the
+# mansion's own door mat on the last floor row and its bottom half in the black row.
+CEL = {
+    'window': [[760], [761], [642]], 'picture': [[696, 697], [704, 705], [642, 642]],
+    'glass': [[698, 699], [706, 707], [700, 701]], 'shelf': [[649, 649], [757, 758], [751, 759]],
+    'tv': [[651], [659], [642]], 'sofa': [[649, 649, 649], [741, 742, 743], [736, 737, 738]],
+}
+CEL_TABLE = [[709, 710, 710, 711], [717, 718, 718, 719], [725, 726, 726, 727], [733, 734, 734, 735], [692, 645, 645, 692]]
+CEL_DESK = [[661, 662, 663], [669, 670, 671], [677, 678, 679]]
+def cel_room2(w, h, door, wall_items=()):
+    K = 'CELA'
+    r = Room(w, h, (K, 641, 'f'))
+    for x in range(w):
+        r.set(x, 0, (K, 649, 'f')); r.set(x, 1, (K, 657, 'f')); r.set(x, 2, (K, 642, 'f'))
+        r.set(x, h - 1, (K, 8, 'f'))
+    for y in range(3, h - 1):
+        r.set(0, y, (K, 642, 'f'))
+    for x, name in wall_items:
+        r.stamp(x, 0, K, CEL[name], 'f')
+    r.stamp(0, h - 4, K, [[713], [721]], 'f'); r.stamp(w - 1, h - 4, K, [[712], [720]], 'f')
+    for i, m in enumerate((744, 745, 746)):
+        r.set(door - 1 + i, h - 2, (K, m, 'f'))
+    for i, m in enumerate((26, 27, 28)):
+        r.set(door - 1 + i, h - 1, (K, m, 'f'))
+    return r
+
+
+# ---- Saffron Silph Co. rooms, cleaned up for 2.3 P4 --------------------------------------------
+# The frame of HnS's SaffronCity_SilphCo_hns lobby: wall top, the face with its pink stripe, the
+# base row, the shadow column down the left, Silph's own door mat and its bottom half in the black
+# row. Pieces: pictures, the lobby's blue sofas (2 x 3 with their shadow), the glass coffee table
+# with chairs, the reception counter and the potted plants.
+SILPH_ITEMS = {'picture': [[861], [869], [821]], 'bigpicture': [[862, 863], [870, 871], [821, 821]],
+               'plant': [[816], [824], [854]]}
+SILPH_SOFA = [[866, 867, 855], [874, 875, 822], [829, 827, 828]]
+SILPH_GLASS = [[837, 835, 836, 842], [None, 843, 844, None], [None, 829, 827, 828]]
+SILPH_COUNTER = [[872, 873, 873, 873, 873, 883], [880, 881, 881, 881, 881, 882], [829, 827, 827, 827, 827, 828]]
+def silph_room2(w, h, door=None, wall_items=()):
+    K = 'SILPH'
+    r = Room(w, h, (K, 820, 'f'))
+    for x in range(w):
+        r.set(x, 0, (K, 816, 'f')); r.set(x, 1, (K, 824, 'f')); r.set(x, 2, (K, 821, 'f'))
+        r.set(x, h - 1, (K, 8, 'f'))
+    for y in range(3, h - 1):
+        r.set(0, y, (K, 821, 'f'))
+    for x, name in wall_items:
+        r.stamp(x, 0, K, SILPH_ITEMS[name], 'f')
+    r.stamp(w - 1, h - 3, K, [[845], [853]], 'f')
+    if door is not None:
+        for i, m in enumerate((938, 939, 940)):
+            r.set(door - 1 + i, h - 2, (K, m, 'f'))
+        for i, m in enumerate((26, 27, 28)):
+            r.set(door - 1 + i, h - 1, (K, m, 'f'))
+    return r

@@ -60,7 +60,7 @@
   "warp_events": [
     {
       "x": 6,
-      "y": 11,
+      "y": 10,
       "elevation": 0,
       "dest_map": "MAP_SAFFRON_CITY_HNS",
       "dest_warp_id": "15"

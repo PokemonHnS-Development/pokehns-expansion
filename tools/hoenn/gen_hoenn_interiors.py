@@ -272,6 +272,8 @@ def main():
             sys.exit("%s: no mockup titled %r" % (rc["name"], rc["mockup"]))
         fname, room = b["floors"][rc.get("floor", 0)]
         keys = collections.Counter(k for row in room.c for cell in row for (k, m, md) in cell if m >= 640)
+        if not keys:    # a room drawn only with primary pieces (a wood-floor house): its cells' own pair
+            keys = collections.Counter(cell[0][0] for row in room.c for cell in row if cell)
         key = rc.get("key") or keys.most_common(1)[0][0]
         prim, sec = p_syms[key]
         P_ts, S_ts = ts(prim, True), ts(sec)
