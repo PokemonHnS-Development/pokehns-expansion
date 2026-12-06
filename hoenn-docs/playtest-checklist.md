@@ -871,6 +871,7 @@ Lane B's `## 2.0 part NN` sections go below this line, at the end of the file.
 - [ ] **Changing settings mid-game:** at any PC, CHALLENGES lets every setting go both ways (randomizer on, Nuzlocke on, level cap on, PARTY LIMIT, POKéCENTER off...). After SAVE, does the game behave as set (randomized wild Pokémon on the next route, no healing at Centers)?
 - [ ] **Party limit:** with a full party, a limit lower than your party size won't take (failure sound); deposit Pokémon first.
 - [ ] **Known, not bugs:** the RARE CANDY option only matters on a new game; a Nuzlocke can't be started after beating RED at Mt. Silver; turning on the randomizer leaves the Pokémon you already have as they are.
+- [ ] **On again in v2.2.1 (Dec 6):** the switch was off for v2.2 and is back on for the playtest pre-release. Emulator-checked: a debug save's LEVEL CAP went from OFF to NORMAL at Violet's PC and was saved (SaveBlock3 +24 bit 5). Try raising and lowering DIFFICULTY settings (LEVEL CAP, EXP. MULTIPLIER, PLAYER ITEMS) mid-game.
 
 
 
