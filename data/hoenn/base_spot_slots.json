@@ -1,0 +1,1029 @@
+{
+  "_comment": [
+    "Written by tools/hoenn/gen_hoenn_base_spots.py: the block each placed spot overwrote,",
+    "so moving a spot puts the old wall back. Seeded in part 17r from the layouts before parts 12, 12b and 13a."
+  ],
+  "spots": {
+    "DESERT_RUINS": {
+      "bin": "data/layouts/DesertRuins/map.bin",
+      "x": 5,
+      "y": 2,
+      "orig": 1561
+    },
+    "ISLAND_CAVE": {
+      "bin": "data/layouts/IslandCave/map.bin",
+      "x": 5,
+      "y": 2,
+      "orig": 1561
+    },
+    "ANCIENT_TOMB": {
+      "bin": "data/layouts/AncientTomb/map.bin",
+      "x": 5,
+      "y": 2,
+      "orig": 1561
+    },
+    "CAVE_OF_ORIGIN": {
+      "bin": "data/layouts/CaveOfOrigin_B1F/map.bin",
+      "x": 7,
+      "y": 12,
+      "orig": 1818
+    },
+    "SEAFLOOR_CAVERN": {
+      "bin": "data/layouts/SeafloorCavern_Room9/map.bin",
+      "x": 13,
+      "y": 40,
+      "orig": 1644
+    },
+    "SKY_PILLAR": {
+      "bin": "data/layouts/SkyPillar_Top/map.bin",
+      "x": 8,
+      "y": 14,
+      "orig": 1583
+    },
+    "SEALED_CHAMBER": {
+      "bin": "data/layouts/SealedChamber_InnerRoom/map.bin",
+      "x": 5,
+      "y": 2,
+      "orig": 1785
+    },
+    "ILEX_FOREST": {
+      "bin": "data/layouts/IlexForest_hns/map.bin",
+      "x": 36,
+      "y": 15,
+      "cells": [
+        [
+          36,
+          14,
+          12942
+        ],
+        [
+          37,
+          14,
+          12943
+        ],
+        [
+          36,
+          15,
+          12934
+        ],
+        [
+          37,
+          15,
+          12935
+        ]
+      ]
+    },
+    "ROUTE45": {
+      "bin": "data/layouts/Route45_hns/map.bin",
+      "x": 30,
+      "y": 78,
+      "orig": 1145
+    },
+    "VIRIDIAN_FOREST": {
+      "bin": "data/layouts/ViridianForest_hns/map.bin",
+      "x": 52,
+      "y": 65,
+      "cells": [
+        [
+          52,
+          64,
+          12947
+        ],
+        [
+          53,
+          64,
+          12948
+        ],
+        [
+          52,
+          65,
+          12947
+        ],
+        [
+          53,
+          65,
+          12948
+        ]
+      ]
+    },
+    "MT_MOON": {
+      "bin": "data/layouts/MtMoon_Cave_hns/map.bin",
+      "x": 18,
+      "y": 20,
+      "orig": 1764
+    },
+    "ROUTE26_SOUTH": {
+      "bin": "data/layouts/Route26_hns/map.bin",
+      "x": 21,
+      "y": 48,
+      "cells": [
+        [
+          21,
+          47,
+          1052
+        ],
+        [
+          22,
+          47,
+          1053
+        ],
+        [
+          21,
+          48,
+          1060
+        ],
+        [
+          22,
+          48,
+          1061
+        ],
+        [
+          21,
+          46,
+          1044
+        ],
+        [
+          22,
+          46,
+          1045
+        ]
+      ]
+    },
+    "ROUTE26_NORTH": {
+      "bin": "data/layouts/Route26_hns/map.bin",
+      "x": 27,
+      "y": 16,
+      "cells": [
+        [
+          27,
+          15,
+          1050
+        ],
+        [
+          28,
+          15,
+          1053
+        ],
+        [
+          27,
+          16,
+          1060
+        ],
+        [
+          28,
+          16,
+          1061
+        ],
+        [
+          27,
+          14,
+          1042
+        ],
+        [
+          28,
+          14,
+          1045
+        ]
+      ]
+    },
+    "ROUTE27_SHORE": {
+      "bin": "data/layouts/Route27_hns/map.bin",
+      "x": 78,
+      "y": 17,
+      "cells": [
+        [
+          78,
+          16,
+          1052
+        ],
+        [
+          79,
+          16,
+          1051
+        ],
+        [
+          78,
+          17,
+          1060
+        ],
+        [
+          79,
+          17,
+          1061
+        ],
+        [
+          78,
+          15,
+          12308
+        ],
+        [
+          79,
+          15,
+          1043
+        ]
+      ]
+    },
+    "ROUTE27_STAIRS": {
+      "bin": "data/layouts/Route27_hns/map.bin",
+      "x": 156,
+      "y": 25,
+      "orig": 1145
+    },
+    "ROUTE27_LEDGE": {
+      "bin": "data/layouts/Route27_hns/map.bin",
+      "x": 104,
+      "y": 20,
+      "orig": 1145
+    },
+    "ROUTE29": {
+      "bin": "data/layouts/Route29_hns/map.bin",
+      "x": 43,
+      "y": 19,
+      "cells": [
+        [
+          43,
+          18,
+          1050
+        ],
+        [
+          44,
+          18,
+          1051
+        ],
+        [
+          43,
+          19,
+          1060
+        ],
+        [
+          44,
+          19,
+          1061
+        ],
+        [
+          43,
+          17,
+          12299
+        ],
+        [
+          44,
+          17,
+          12300
+        ]
+      ]
+    },
+    "ROUTE30": {
+      "bin": "data/layouts/Route30_hns/map.bin",
+      "x": 28,
+      "y": 29,
+      "cells": [
+        [
+          28,
+          28,
+          1050
+        ],
+        [
+          29,
+          28,
+          1051
+        ],
+        [
+          28,
+          29,
+          1058
+        ],
+        [
+          29,
+          29,
+          1059
+        ],
+        [
+          28,
+          27,
+          1044
+        ],
+        [
+          29,
+          27,
+          1045
+        ]
+      ]
+    },
+    "ROUTE31": {
+      "bin": "data/layouts/Route31_hns/map.bin",
+      "x": 34,
+      "y": 9,
+      "cells": [
+        [
+          34,
+          8,
+          1052
+        ],
+        [
+          35,
+          8,
+          1053
+        ],
+        [
+          34,
+          9,
+          1060
+        ],
+        [
+          35,
+          9,
+          1061
+        ],
+        [
+          34,
+          7,
+          1044
+        ],
+        [
+          35,
+          7,
+          1045
+        ]
+      ]
+    },
+    "ROUTE38": {
+      "bin": "data/layouts/Route38_hns/map.bin",
+      "x": 22,
+      "y": 22,
+      "cells": [
+        [
+          22,
+          21,
+          1052
+        ],
+        [
+          23,
+          21,
+          1051
+        ],
+        [
+          22,
+          22,
+          1060
+        ],
+        [
+          23,
+          22,
+          1059
+        ],
+        [
+          22,
+          20,
+          1044
+        ],
+        [
+          23,
+          20,
+          1043
+        ]
+      ]
+    },
+    "ROUTE39": {
+      "bin": "data/layouts/Route39_hns/map.bin",
+      "x": 22,
+      "y": 31,
+      "cells": [
+        [
+          22,
+          30,
+          1050
+        ],
+        [
+          23,
+          30,
+          1051
+        ],
+        [
+          22,
+          31,
+          1060
+        ],
+        [
+          23,
+          31,
+          1059
+        ],
+        [
+          22,
+          29,
+          1238
+        ],
+        [
+          23,
+          29,
+          1239
+        ]
+      ]
+    },
+    "ROUTE41_EAST": {
+      "bin": "data/layouts/Route41_hns/map.bin",
+      "x": 39,
+      "y": 74,
+      "orig": 1875
+    },
+    "ROUTE41_WEST": {
+      "bin": "data/layouts/Route41_hns/map.bin",
+      "x": 28,
+      "y": 37,
+      "orig": 1875
+    },
+    "ROUTE42_EAST": {
+      "bin": "data/layouts/Route42_hns/map.bin",
+      "x": 92,
+      "y": 9,
+      "orig": 1145
+    },
+    "ROUTE42_WEST": {
+      "bin": "data/layouts/Route42_hns/map.bin",
+      "x": 41,
+      "y": 14,
+      "orig": 1145
+    },
+    "ROUTE43": {
+      "bin": "data/layouts/Route43_hns/map.bin",
+      "x": 22,
+      "y": 7,
+      "cells": [
+        [
+          22,
+          6,
+          1050
+        ],
+        [
+          23,
+          6,
+          1053
+        ],
+        [
+          22,
+          7,
+          1058
+        ],
+        [
+          23,
+          7,
+          1061
+        ],
+        [
+          22,
+          5,
+          1044
+        ],
+        [
+          23,
+          5,
+          1045
+        ]
+      ]
+    },
+    "ROUTE44": {
+      "bin": "data/layouts/Route44_hns/map.bin",
+      "x": 2,
+      "y": 12,
+      "cells": [
+        [
+          2,
+          11,
+          1050
+        ],
+        [
+          3,
+          11,
+          1051
+        ],
+        [
+          2,
+          12,
+          1060
+        ],
+        [
+          3,
+          12,
+          1061
+        ],
+        [
+          2,
+          10,
+          1204
+        ],
+        [
+          3,
+          10,
+          1205
+        ]
+      ]
+    },
+    "ROUTE46": {
+      "bin": "data/layouts/Route46_hns/map.bin",
+      "x": 7,
+      "y": 17,
+      "orig": 1145
+    },
+    "ROUTE47_LEDGE": {
+      "bin": "data/layouts/Route47_hns/map.bin",
+      "x": 61,
+      "y": 37,
+      "orig": 1746
+    },
+    "ROUTE47_PLATEAU": {
+      "bin": "data/layouts/Route47_hns/map.bin",
+      "x": 98,
+      "y": 42,
+      "orig": 1746
+    },
+    "LAKE_OF_RAGE": {
+      "bin": "data/layouts/LakeOfRage_hns/map.bin",
+      "x": 48,
+      "y": 27,
+      "cells": [
+        [
+          48,
+          26,
+          1050
+        ],
+        [
+          49,
+          26,
+          1051
+        ],
+        [
+          48,
+          27,
+          1058
+        ],
+        [
+          49,
+          27,
+          1061
+        ],
+        [
+          48,
+          25,
+          13027
+        ],
+        [
+          49,
+          25,
+          13028
+        ]
+      ]
+    },
+    "UNION_CAVE_1F": {
+      "bin": "data/layouts/UnionCave_1F_hns/map.bin",
+      "x": 8,
+      "y": 2,
+      "orig": 1689
+    },
+    "UNION_CAVE_B1F": {
+      "bin": "data/layouts/UnionCave_B1F_hns/map.bin",
+      "x": 18,
+      "y": 9,
+      "orig": 1689
+    },
+    "UNION_CAVE_B2F": {
+      "bin": "data/layouts/UnionCave_B2F_hns/map.bin",
+      "x": 35,
+      "y": 17,
+      "orig": 1689
+    },
+    "DARK_CAVE_SOUTH": {
+      "bin": "data/layouts/DarkCave_SouthSide_hns/map.bin",
+      "x": 55,
+      "y": 27,
+      "orig": 1689
+    },
+    "DARK_CAVE_NORTH": {
+      "bin": "data/layouts/DarkCave_NorthSide_hns/map.bin",
+      "x": 11,
+      "y": 4,
+      "orig": 1689
+    },
+    "TOHJO_FALLS": {
+      "bin": "data/layouts/TohjoFalls_Cavern_hns/map.bin",
+      "x": 14,
+      "y": 9,
+      "orig": 1689
+    },
+    "CLIFF_EDGE_CAVE": {
+      "bin": "data/layouts/CliffEdgeCave_hns/map.bin",
+      "x": 34,
+      "y": 6,
+      "orig": 1689
+    },
+    "DRAGONS_DEN": {
+      "bin": "data/layouts/DragonsDen_Cavern_hns/map.bin",
+      "x": 7,
+      "y": 26,
+      "orig": 1689
+    },
+    "ROUTE1": {
+      "bin": "data/layouts/Route1_hns/map.bin",
+      "x": 16,
+      "y": 26,
+      "cells": [
+        [
+          16,
+          25,
+          1054
+        ],
+        [
+          17,
+          25,
+          1055
+        ],
+        [
+          16,
+          26,
+          1060
+        ],
+        [
+          17,
+          26,
+          1061
+        ],
+        [
+          16,
+          24,
+          12302
+        ],
+        [
+          17,
+          24,
+          12303
+        ]
+      ]
+    },
+    "ROUTE2": {
+      "bin": "data/layouts/Route2_hns/map.bin",
+      "x": 10,
+      "y": 66,
+      "cells": [
+        [
+          10,
+          65,
+          1052
+        ],
+        [
+          11,
+          65,
+          1053
+        ],
+        [
+          10,
+          66,
+          1060
+        ],
+        [
+          11,
+          66,
+          1061
+        ],
+        [
+          10,
+          64,
+          1044
+        ],
+        [
+          11,
+          64,
+          1045
+        ]
+      ]
+    },
+    "ROUTE6": {
+      "bin": "data/layouts/Route6_hns/map.bin",
+      "x": 54,
+      "y": 29,
+      "cells": [
+        [
+          54,
+          28,
+          1052
+        ],
+        [
+          55,
+          28,
+          1053
+        ],
+        [
+          54,
+          29,
+          1060
+        ],
+        [
+          55,
+          29,
+          1061
+        ],
+        [
+          54,
+          27,
+          1044
+        ],
+        [
+          55,
+          27,
+          1045
+        ]
+      ]
+    },
+    "ROUTE7": {
+      "bin": "data/layouts/Route7_hns/map.bin",
+      "x": 6,
+      "y": 3,
+      "cells": [
+        [
+          6,
+          2,
+          1052
+        ],
+        [
+          7,
+          2,
+          1053
+        ],
+        [
+          6,
+          3,
+          1060
+        ],
+        [
+          7,
+          3,
+          1061
+        ],
+        [
+          6,
+          1,
+          1044
+        ],
+        [
+          7,
+          1,
+          1045
+        ]
+      ]
+    },
+    "ROUTE11_EAST": {
+      "bin": "data/layouts/Route11_hns/map.bin",
+      "x": 56,
+      "y": 6,
+      "cells": [
+        [
+          56,
+          5,
+          1052
+        ],
+        [
+          57,
+          5,
+          1053
+        ],
+        [
+          56,
+          6,
+          1058
+        ],
+        [
+          57,
+          6,
+          1059
+        ],
+        [
+          56,
+          4,
+          1044
+        ],
+        [
+          57,
+          4,
+          1045
+        ]
+      ]
+    },
+    "ROUTE11_WEST": {
+      "bin": "data/layouts/Route11_hns/map.bin",
+      "x": 4,
+      "y": 13,
+      "cells": [
+        [
+          4,
+          12,
+          1052
+        ],
+        [
+          5,
+          12,
+          1053
+        ],
+        [
+          4,
+          13,
+          1060
+        ],
+        [
+          5,
+          13,
+          1061
+        ],
+        [
+          4,
+          11,
+          1044
+        ],
+        [
+          5,
+          11,
+          1045
+        ]
+      ]
+    },
+    "ROUTE15_EAST": {
+      "bin": "data/layouts/Route15_hns/map.bin",
+      "x": 89,
+      "y": 12,
+      "cells": [
+        [
+          89,
+          11,
+          1052
+        ],
+        [
+          90,
+          11,
+          1051
+        ],
+        [
+          89,
+          12,
+          1060
+        ],
+        [
+          90,
+          12,
+          1059
+        ],
+        [
+          89,
+          10,
+          1063
+        ],
+        [
+          90,
+          10,
+          1062
+        ]
+      ]
+    },
+    "ROUTE15_WEST": {
+      "bin": "data/layouts/Route15_hns/map.bin",
+      "x": 46,
+      "y": 3,
+      "cells": [
+        [
+          46,
+          2,
+          1052
+        ],
+        [
+          47,
+          2,
+          1053
+        ],
+        [
+          46,
+          3,
+          1060
+        ],
+        [
+          47,
+          3,
+          1061
+        ],
+        [
+          46,
+          1,
+          1044
+        ],
+        [
+          47,
+          1,
+          1045
+        ]
+      ]
+    },
+    "ROUTE22_EAST": {
+      "bin": "data/layouts/Route22_hns/map.bin",
+      "x": 45,
+      "y": 5,
+      "orig": 1145
+    },
+    "ROUTE22_WEST": {
+      "bin": "data/layouts/Route22_hns/map.bin",
+      "x": 26,
+      "y": 7,
+      "orig": 1145
+    },
+    "ROUTE3_WEST": {
+      "bin": "data/layouts/Route3_hns/map.bin",
+      "x": 34,
+      "y": 2,
+      "orig": 1145
+    },
+    "ROUTE3_EAST": {
+      "bin": "data/layouts/Route3_hns/map.bin",
+      "x": 78,
+      "y": 10,
+      "orig": 1145
+    },
+    "ROUTE4_EAST": {
+      "bin": "data/layouts/Route4_hns/map.bin",
+      "x": 84,
+      "y": 2,
+      "orig": 1145
+    },
+    "ROUTE4_WEST": {
+      "bin": "data/layouts/Route4_hns/map.bin",
+      "x": 5,
+      "y": 3,
+      "orig": 1145
+    },
+    "MT_MOON_OUTSIDE": {
+      "bin": "data/layouts/MtMoon_Outside_hns/map.bin",
+      "x": 10,
+      "y": 7,
+      "orig": 1145
+    },
+    "ROUTE8": {
+      "bin": "data/layouts/Route8_hns/map.bin",
+      "x": 59,
+      "y": 11,
+      "orig": 1145
+    },
+    "ROUTE9_EAST": {
+      "bin": "data/layouts/Route9_hns/map.bin",
+      "x": 60,
+      "y": 36,
+      "orig": 1145
+    },
+    "ROUTE9_WEST": {
+      "bin": "data/layouts/Route9_hns/map.bin",
+      "x": 10,
+      "y": 43,
+      "orig": 1145
+    },
+    "ROUTE9_MIDDLE": {
+      "bin": "data/layouts/Route9_hns/map.bin",
+      "x": 35,
+      "y": 41,
+      "orig": 1145
+    },
+    "ROUTE10_SOUTH": {
+      "bin": "data/layouts/Route10_hns/map.bin",
+      "x": 24,
+      "y": 81,
+      "orig": 1145
+    },
+    "ROUTE10_NORTH": {
+      "bin": "data/layouts/Route10_hns/map.bin",
+      "x": 4,
+      "y": 17,
+      "orig": 1145
+    },
+    "ROUTE16_WEST": {
+      "bin": "data/layouts/Route16_hns/map.bin",
+      "x": 11,
+      "y": 39,
+      "orig": 1145
+    },
+    "ROUTE16_EAST": {
+      "bin": "data/layouts/Route16_hns/map.bin",
+      "x": 55,
+      "y": 26,
+      "orig": 1145
+    },
+    "VICTORY_ROAD_1F": {
+      "bin": "data/layouts/VictoryRoadKanto_1F_hns/map.bin",
+      "x": 23,
+      "y": 9,
+      "orig": 1689
+    },
+    "VICTORY_ROAD_B1F": {
+      "bin": "data/layouts/VictoryRoadKanto_B1F_hns/map.bin",
+      "x": 38,
+      "y": 11,
+      "orig": 1689
+    },
+    "VICTORY_ROAD_B2F": {
+      "bin": "data/layouts/VictoryRoadKanto_B2F_hns/map.bin",
+      "x": 24,
+      "y": 17,
+      "orig": 1689
+    }
+  }
+}

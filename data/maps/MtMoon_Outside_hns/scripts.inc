@@ -1,4 +1,5 @@
 MtMoon_Outside_hns_MapScripts::
+	map_script MAP_SCRIPT_ON_TRANSITION, HoennSeek_MtMoon_Outside_OnTransition @ Hoenn & Seek: Monday dance
 	.byte 0
 
 MtMoon_EventScript_Moonstone::
@@ -144,8 +145,8 @@ MtMoon_Outside_Text_DontLitterSign:
 	.string "DON'T LITTER$"
 
 MtMoon_Outside_Text_Jirachi:
-    .string "JIRACHI: Chi!$"
+    .string "Chi!$"
 
 MtMoon_Outside_Text_Clefairy:
-    .string "CLEFAIRY: Pi pippippi!$"
+    .string "Pi pippippi!$"
 

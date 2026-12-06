@@ -159,6 +159,11 @@ static const u8 sGenericMulchDesc[]   = _("A fertilizer that\n"
                                           "is unsuitable for\n"
                                           "local soil.");
 
+#if IS_HNS
+STATIC_ASSERT(ITEM_HM09 == ITEM_HM09_SLOT, HoennHM09Slot) // Hoenn & Seek
+STATIC_ASSERT(ITEM_HM10 == ITEM_HM10_SLOT, HoennHM10Slot) // Hoenn & Seek 2.3 P13
+#endif
+
 const struct ItemInfo gItemsInfo[] =
 {
     [ITEM_NONE] =
@@ -13541,77 +13546,98 @@ const struct ItemInfo gItemsInfo[] =
         .fieldUseFunc = ItemUseOutOfBattle_TMHM,
     },
 
-    [ITEM_TM93] =
+    [ITEM_TM93] = // Earth Power (Hoenn & Seek 2.3 P14)
     {
         .name = ITEM_NAME("TM93"),
         .price = 3000,
-        .description = sQuestionMarksDesc, // Todo
+        .description = COMPOUND_STRING(
+            "Makes the ground\n"
+            "erupt. May lower\n"
+            "Sp. Def."),
         .importance = I_REUSABLE_TMS,
         .pocket = POCKET_TM_HM,
         .type = ITEM_USE_PARTY_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_TMHM,
     },
 
-    [ITEM_TM94] =
+    [ITEM_TM94] = // Zen Headbutt (Hoenn & Seek 2.3 P14)
     {
         .name = ITEM_NAME("TM94"),
         .price = 3000,
-        .description = sQuestionMarksDesc, // Todo
+        .description = COMPOUND_STRING(
+            "A mental headbutt\n"
+            "that may make the\n"
+            "foe flinch."),
         .importance = I_REUSABLE_TMS,
         .pocket = POCKET_TM_HM,
         .type = ITEM_USE_PARTY_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_TMHM,
     },
 
-    [ITEM_TM95] =
+    [ITEM_TM95] = // Iron Head (Hoenn & Seek 2.3 P14)
     {
         .name = ITEM_NAME("TM95"),
         .price = 3000,
-        .description = sQuestionMarksDesc, // Todo
+        .description = COMPOUND_STRING(
+            "Rams with a steel\n"
+            "head. May make the\n"
+            "foe flinch."),
         .importance = I_REUSABLE_TMS,
         .pocket = POCKET_TM_HM,
         .type = ITEM_USE_PARTY_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_TMHM,
     },
 
-    [ITEM_TM96] =
+    [ITEM_TM96] = // Seed Bomb (Hoenn & Seek 2.3 P14)
     {
         .name = ITEM_NAME("TM96"),
         .price = 3000,
-        .description = sQuestionMarksDesc, // Todo
+        .description = COMPOUND_STRING(
+            "Fires a barrage of\n"
+            "hard-shelled seeds\n"
+            "down on the foe."),
         .importance = I_REUSABLE_TMS,
         .pocket = POCKET_TM_HM,
         .type = ITEM_USE_PARTY_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_TMHM,
     },
 
-    [ITEM_TM97] =
+    [ITEM_TM97] = // Knock Off (Hoenn & Seek 2.3 P14)
     {
         .name = ITEM_NAME("TM97"),
         .price = 3000,
-        .description = sQuestionMarksDesc, // Todo
+        .description = COMPOUND_STRING(
+            "Knocks away the\n"
+            "foe's held item for\n"
+            "the rest of battle."),
         .importance = I_REUSABLE_TMS,
         .pocket = POCKET_TM_HM,
         .type = ITEM_USE_PARTY_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_TMHM,
     },
 
-    [ITEM_TM98] =
+    [ITEM_TM98] = // Superpower (Hoenn & Seek 2.3 P14)
     {
         .name = ITEM_NAME("TM98"),
         .price = 3000,
-        .description = sQuestionMarksDesc, // Todo
+        .description = COMPOUND_STRING(
+            "A mighty attack\n"
+            "that lowers the\n"
+            "user's Atk and Def."),
         .importance = I_REUSABLE_TMS,
         .pocket = POCKET_TM_HM,
         .type = ITEM_USE_PARTY_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_TMHM,
     },
 
-    [ITEM_TM99] =
+    [ITEM_TM99] = // Heat Wave (Hoenn & Seek 2.3 P14)
     {
         .name = ITEM_NAME("TM99"),
         .price = 3000,
-        .description = sQuestionMarksDesc, // Todo
+        .description = COMPOUND_STRING(
+            "Hot breath hits both\n"
+            "foes. May inflict\n"
+            "a burn."),
         .importance = I_REUSABLE_TMS,
         .pocket = POCKET_TM_HM,
         .type = ITEM_USE_PARTY_MENU,
@@ -13736,6 +13762,36 @@ const struct ItemInfo gItemsInfo[] =
             "Traps the foe in a\n"
             "violent swirling\n"
             "whirlpool."),
+        .importance = 1,
+        .pocket = POCKET_TM_HM,
+        .type = ITEM_USE_PARTY_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_TMHM,
+    },
+
+    // Hoenn & Seek: HM09 Dive (given at Steven's house in Mossdeep)
+    [ITEM_HM_DIVE] =
+    {
+        .name = ITEM_NAME("HM09"),
+        .price = 0,
+        .description = COMPOUND_STRING(
+            "Dives underwater\n"
+            "the 1st turn, then\n"
+            "attacks next turn."),
+        .importance = 1,
+        .pocket = POCKET_TM_HM,
+        .type = ITEM_USE_PARTY_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_TMHM,
+    },
+
+    // Hoenn & Seek 2.3 P13: HM10 Teleport (SABRINA gives it after her gym)
+    [ITEM_HM_TELEPORT] =
+    {
+        .name = ITEM_NAME("HM10"),
+        .price = 0,
+        .description = COMPOUND_STRING(
+            "Warps the user to\n"
+            "the last POKéMON\n"
+            "CENTER visited."),
         .importance = 1,
         .pocket = POCKET_TM_HM,
         .type = ITEM_USE_PARTY_MENU,
@@ -14389,6 +14445,211 @@ const struct ItemInfo gItemsInfo[] =
         .iconPic = gItemIcon_SSTicket,
         .iconPalette = gItemIconPalette_SSTicket,
     },
+
+#if IS_HNS
+    // Hoenn & Seek: Oak gives it after the 16th badge.
+    [ITEM_TIDAL_TICKET] =
+    {
+        .name = ITEM_NAME("TIDAL TICKET"),
+        .price = 0,
+        .description = COMPOUND_STRING(
+            "A ticket for the\n"
+            "S.S. TIDAL, sailing\n"
+            "to HOENN."),
+        .importance = 1,
+        .pocket = POCKET_KEY_ITEMS,
+        .type = ITEM_USE_BAG_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
+        .iconPic = gItemIcon_SSTicket,
+        .iconPalette = gItemIconPalette_SSTicket,
+    },
+
+    // Hoenn & Seek 2.0 part 20: the Route 113 glassblower makes it from 500 ash.
+    [ITEM_GLASS_FLUTE] =
+    {
+        .name = ITEM_NAME("GLASS FLUTE"),
+        .price = 0,
+        .description = COMPOUND_STRING(
+            "A flute of clear\n"
+            "glass. It can wake\n"
+            "a sleeping glutton."),
+        .importance = 1,
+        .pocket = POCKET_KEY_ITEMS,
+        .type = ITEM_USE_BAG_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
+        .iconPic = gItemIcon_Flute,
+        .iconPalette = gItemIconPalette_WhiteFlute,
+    },
+
+    // Hoenn & Seek 2.0 part 24a: the Desert Underpass Vibrava drops it after
+    // its battle. Part 24b's glassblower fuses it into the Sand Chime.
+    [ITEM_SINGING_SAND] =
+    {
+        .name = ITEM_NAME("SINGING SAND"),
+        .price = 0,
+        .description = COMPOUND_STRING(
+            "Fine desert sand.\n"
+            "It hums softly\n"
+            "when it trickles."),
+        .importance = 1,
+        .pocket = POCKET_KEY_ITEMS,
+        .type = ITEM_USE_BAG_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
+        .iconPic = gItemIcon_Sand,
+        .iconPalette = gItemIconPalette_SoftSand,
+    },
+
+    // Hoenn & Seek 2.0 part 24b: the Route 113 glassblower fuses the Singing
+    // Sand into it. Rung on Route 111's desert in the evening, it raises the
+    // Mirage Tower (HoennSeek_EventScript_RingSandChime).
+    [ITEM_SAND_CHIME] =
+    {
+        .name = ITEM_NAME("SAND CHIME"),
+        .price = 0,
+        .description = COMPOUND_STRING(
+            "A glass chime of\n"
+            "singing sand. Its\n"
+            "ring carries far."),
+        .importance = 1,
+        .pocket = POCKET_KEY_ITEMS,
+        .type = ITEM_USE_FIELD,
+        .fieldUseFunc = ItemUseOutOfBattle_HoennSandChime,
+        .iconPic = gItemIcon_SootheBell,
+        .iconPalette = gItemIconPalette_SootheBell,
+    },
+
+    // Hoenn & Seek 2.0 part 26b: frozen into the ice behind the Froslass in
+    // Shoal Cave's ice chamber. One of the three birds' feathers that the
+    // legendary parts (Articuno's roost, Lugia's shrine) ask for.
+    [ITEM_FROST_FEATHER] =
+    {
+        .name = ITEM_NAME("FROST FEATHER"),
+        .price = 0,
+        .description = COMPOUND_STRING(
+            "A great bird's ice-\n"
+            "blue feather. It\n"
+            "never melts."),
+        .importance = 1,
+        .pocket = POCKET_KEY_ITEMS,
+        .type = ITEM_USE_BAG_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
+        .iconPic = gItemIcon_EVFeather,
+        .iconPalette = gItemIconPalette_GeniusFeather,
+    },
+
+    // Hoenn & Seek 2.0 part 34a (lane B): the Power Plant manager's find on
+    // Route 10's thunderstorm day. Brought to the plant's back yard, it calls
+    // Zapdos down; Lugia's shrine (part 34b) asks for it too.
+    [ITEM_THUNDER_FEATHER] =
+    {
+        .name = ITEM_NAME("THUNDER FEATHER"),
+        .price = 0,
+        .description = COMPOUND_STRING(
+            "A great bird's gold\n"
+            "feather. Sparks fly\n"
+            "when it's touched."),
+        .importance = 1,
+        .pocket = POCKET_KEY_ITEMS,
+        .type = ITEM_USE_BAG_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
+        .iconPic = gItemIcon_EVFeather,
+        .iconPalette = gItemIconPalette_HealthFeather,
+    },
+
+    // Hoenn & Seek 2.0 part 34a (lane B): dropped into Route 113's ash by
+    // Moltres's flyover. Brought to Mt. Silver's Moltres room, it calls Moltres
+    // down; Lugia's shrine (part 34b) asks for it too.
+    [ITEM_FLAME_FEATHER] =
+    {
+        .name = ITEM_NAME("FLAME FEATHER"),
+        .price = 0,
+        .description = COMPOUND_STRING(
+            "A great bird's red\n"
+            "feather. It stays\n"
+            "warm and glowing."),
+        .importance = 1,
+        .pocket = POCKET_KEY_ITEMS,
+        .type = ITEM_USE_BAG_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
+        .iconPic = gItemIcon_EVFeather,
+        .iconPalette = gItemIconPalette_MuscleFeather,
+    },
+
+    // Hoenn & Seek 2.0 part 36 (lane B): set into the mural at the top of Sky
+    // Pillar, once Kyogre and Groudon are settled. Carried into the Embedded
+    // Tower (Route 47) at noon on a clear day, it calls Rayquaza down.
+    [ITEM_JADE_ORB] =
+    {
+        .name = ITEM_NAME("JADE ORB"),
+        .price = 0,
+        .description = COMPOUND_STRING(
+            "A green orb from\n"
+            "SKY PILLAR. It hums\n"
+            "in clear skies."),
+        .importance = 1,
+        .pocket = POCKET_KEY_ITEMS,
+        .type = ITEM_USE_BAG_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
+        .iconPic = gItemIcon_JadeOrb,
+        .iconPalette = gItemIconPalette_JadeOrb,
+    },
+
+    // Hoenn & Seek 2.0 part 36 (lane B): three shards from HnS's Southern
+    // Island, joined by the Pewter Museum's stone expert. Carried into the
+    // island's grove, it calls the Lati that doesn't roam.
+    [ITEM_ENIGMA_STONE] =
+    {
+        .name = ITEM_NAME("ENIGMA STONE"),
+        .price = 0,
+        .description = COMPOUND_STRING(
+            "A red and blue gem\n"
+            "that glows with a\n"
+            "dreamlike light."),
+        .importance = 1,
+        .pocket = POCKET_KEY_ITEMS,
+        .type = ITEM_USE_BAG_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
+        .iconPic = gItemIcon_SoulDew,
+        .iconPalette = gItemIconPalette_SoulDew,
+    },
+
+    // Hoenn & Seek 2.1-05: was the journal's key item. Since 2.1-06b the
+    // journal is a POKéGEAR page (src/hoenn_journal_page.c) and nothing gives
+    // this item; it stays defined so item IDs after it don't move.
+    [ITEM_SEEKERS_JOURNAL] =
+    {
+        .name = ITEM_NAME("SEEKER'S JOURNAL"),
+        .price = 0,
+        .description = COMPOUND_STRING(
+            "A notebook of the\n"
+            "POKéMON rumors you\n"
+            "hear and find."),
+        .importance = 1,
+        .pocket = POCKET_KEY_ITEMS,
+        .type = ITEM_USE_BAG_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
+        .iconPic = gItemIcon_FameChecker,
+        .iconPalette = gItemIconPalette_FameChecker,
+    },
+
+    // Hoenn & Seek 2.3 P17: JUAN gives it with his BADGE (data/scripts/hoenn_cruise.inc);
+    // LILYCOVE's attendant and OLIVINE's steward ask for it.
+    [ITEM_CRUISE_TICKET] =
+    {
+        .name = ITEM_NAME("CRUISE TICKET"),
+        .price = 0,
+        .description = COMPOUND_STRING(
+            "The S.S. TIDAL's\n"
+            "weekend cruise from\n"
+            "LILYCOVE to OLIVINE."),
+        .importance = 1,
+        .pocket = POCKET_KEY_ITEMS,
+        .type = ITEM_USE_BAG_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
+        .iconPic = gItemIcon_EonTicket,
+        .iconPalette = gItemIconPalette_EonTicket,
+    },
+#endif
 
     [ITEM_EON_TICKET] =
     {

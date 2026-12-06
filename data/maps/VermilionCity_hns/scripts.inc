@@ -4,7 +4,9 @@ VermilionCity_hns_MapScripts::
 	.byte 0
 
 VermilionCity_MapScript_OnTransition::
+	call HoennSeek_EventScript_NeighborTownArmVermilion @ Hoenn & Seek 2.1-16
 	setflag FLAG_VISITED_VERMILION_CITY
+	call HoennSeek_EventScript_VermilionOnTransition @ Hoenn & Seek 2.0 part 17: the Squirtle Squad
 	goto_if_eq VAR_SUICUNE_ENCOUNTERS, 3, VermilionCity_EventScript_SetSuicuneScene
 	setflag FLAG_HIDE_VERMILION_EUSINE_SUICUNE
 	callnative SetTimeBasedEncounters
@@ -194,6 +196,8 @@ VermilionCity_EventScript_SnorlaxWakeUp::
     waitmoncry
     setwildbattle SPECIES_SNORLAX, 50
     dowildbattle
+    setvar VAR_0x8004, FLAG_HOENN_RESPAWN_SNORLAX @ Hoenn & Seek 2.3 P16: knocked out = back tomorrow
+    special HoennRespawnBattleEnded
     specialvar VAR_RESULT, GetBattleOutcome
     goto_if_eq VAR_RESULT, B_OUTCOME_RAN, VermilionCity_EventScript_SnorlaxRan
     fadescreenswapbuffers FADE_TO_BLACK
@@ -335,7 +339,7 @@ VermilionCity_Text_MachopOwner:
 	.string "project…$"
 
 VermilionCity_Text_Machop1:
-	.string "MACHOP: Guooh gogogoh!$"
+	.string "Guooh gogogoh!$"
 
 VermilionCity_Text_Machop2:
 	.string "A MACHOP is growling while\n"

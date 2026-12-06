@@ -67,6 +67,20 @@
       "trainer_sight_or_berry_tree_id": "0",
       "script": "LilycoveCity_LilycoveMuseum_2F_EventScript_RichBoy",
       "flag": "FLAG_HIDE_LILYCOVE_MUSEUM_TOURISTS"
+    },
+    {
+      "local_id": "LOCALID_HOENN_CHAIN_JUAN_MUSEUM",
+      "graphics_id": "OBJ_EVENT_GFX_JUAN",
+      "x": 18,
+      "y": 8,
+      "movement_type": "MOVEMENT_TYPE_FACE_UP",
+      "elevation": 3,
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "HoennSeek_EventScript_ChainJuanMuseum",
+      "flag": "FLAG_HOENN_CHAIN_JUAN_MUSEUM"
     }
   ],
   "warp_events": [

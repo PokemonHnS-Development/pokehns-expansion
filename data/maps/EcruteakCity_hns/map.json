@@ -46,7 +46,7 @@
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
       "script": "EcruteakCity_EventScript_Lass",
-      "flag": "0"
+      "flag": "FLAG_HOENN_FESTIVAL_AWAY_DANCE"
     },
     {
       "graphics_id": "OBJ_EVENT_GFX_SAGE_HNS",
@@ -171,7 +171,7 @@
       "x": 41,
       "y": 38,
       "elevation": 0,
-      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_type": "MOVEMENT_TYPE_WALK_IN_PLACE_DOWN",
       "movement_range_x": 4,
       "movement_range_y": 4,
       "trainer_type": "TRAINER_TYPE_NONE",
@@ -333,7 +333,7 @@
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
       "script": "EcruteakCity_EventScript_Eevee",
-      "flag": "0"
+      "flag": "FLAG_HOENN_FESTIVAL_AWAY_DANCE"
     },
     {
       "graphics_id": "OBJ_EVENT_GFX_MON_BASE+SPECIES_MISDREAVUS",
@@ -449,7 +449,7 @@
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
-      "script": "EcruteakCity_EventScript_Youngster",
+      "script": "HoennSeek_EventScript_Hint_React_EcruteakYoungster",
       "flag": "0"
     },
     {
@@ -673,6 +673,98 @@
       "trainer_sight_or_berry_tree_id": "0",
       "script": "NULL",
       "flag": "0"
+    },
+    {
+      "local_id": "LOCALID_HOENN_ECRUTEAK_HOOH",
+      "graphics_id": "OBJ_EVENT_GFX_MON_BASE+SPECIES_HO_OH",
+      "x": -8,
+      "y": 0,
+      "elevation": 13,
+      "movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "0x0",
+      "flag": "0"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_KIMONO_HNS",
+      "x": 35,
+      "y": 43,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_ROTATE_CLOCKWISE",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "HoennSeek_EventScript_FestivalDancerSide",
+      "flag": "FLAG_HOENN_FESTIVAL_HIDE_DANCE"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_KIMONO_HNS",
+      "x": 36,
+      "y": 43,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_ROTATE_COUNTERCLOCKWISE",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "HoennSeek_EventScript_FestivalDancerSide",
+      "flag": "FLAG_HOENN_FESTIVAL_HIDE_DANCE"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_KIMONO_HNS",
+      "x": 37,
+      "y": 43,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "HoennSeek_EventScript_FestivalDancer",
+      "flag": "FLAG_HOENN_FESTIVAL_HIDE_DANCE"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_MON_BASE+SPECIES_BELLSPROUT",
+      "x": 19,
+      "y": 50,
+      "elevation": 0,
+      "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "HoennSeek_EventScript_PeoplesPet",
+      "flag": "FLAG_HIDE_ECRUTEAK_CITY_SAGE"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_MON_BASE+SPECIES_SWINUB",
+      "x": 21,
+      "y": 42,
+      "elevation": 0,
+      "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "HoennSeek_EventScript_PeoplesPet",
+      "flag": "0"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_MON_BASE+SPECIES_BELLSPROUT",
+      "x": 51,
+      "y": 35,
+      "elevation": 0,
+      "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "HoennSeek_EventScript_PeoplesPet",
+      "flag": "0"
     }
   ],
   "warp_events": [
@@ -779,6 +871,41 @@
       "y": 46,
       "elevation": 0,
       "dest_map": "MAP_TEST_MAP1_HNS",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 57,
+      "y": 25,
+      "elevation": 0,
+      "dest_map": "MAP_ECRUTEAK_CITY_DANCE_TEACHER_HOENN",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 21,
+      "y": 33,
+      "elevation": 0,
+      "dest_map": "MAP_ECRUTEAK_CITY_TEA_HOUSE_1_F_HOENN",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 29,
+      "y": 32,
+      "elevation": 0,
+      "dest_map": "MAP_ECRUTEAK_CITY_CALLIGRAPHY_SCHOOL_HOENN",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 47,
+      "y": 47,
+      "elevation": 0,
+      "dest_map": "MAP_ECRUTEAK_CITY_LANTERN_MAKER_HOENN",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 8,
+      "y": 54,
+      "elevation": 0,
+      "dest_map": "MAP_ECRUTEAK_CITY_WOODSMANS_HUT_HOENN",
       "dest_warp_id": "0"
     }
   ],

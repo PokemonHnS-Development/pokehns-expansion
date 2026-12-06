@@ -281,7 +281,7 @@ const struct Tileset gTileset_Lab_Frlg =
     .callback = NULL,
 };
 
-#if !IS_FRLG && !IS_HNS
+#if !IS_FRLG // Hoenn & Seek: Emerald (Hoenn) tilesets are also built for HnS
 
 const struct Tileset gTileset_Petalburg =
 {
@@ -844,7 +844,9 @@ const struct Tileset gTileset_UnionRoom =
     .callback = NULL,
 };
 
-#elif IS_FRLG
+#endif // !IS_FRLG
+
+#if IS_FRLG
 
 // FRLG tilesets
 const struct Tileset gTileset_BuildingFrlg =
@@ -1861,6 +1863,11 @@ const struct Tileset gTileset_CherrygroveCity_Hns =
     .metatiles = gMetatiles_CherrygroveCity_Hns,
     .metatileAttributes = gMetatileAttributes_CherrygroveCity_Hns,
     .callback = NULL,
+    // Hoenn & Seek 2.2.1 (Brock's v2.2 playtest): the cherry blossoms and their
+    // petal-strewn grass (palette 12) glowed at night. Palette 12 swaps to a
+    // darker copy at night: palettes/05.pal, the slot DNS pairs with 12
+    // ((12 + 9) % 16), unused by a secondary tileset. Bit 5 = palette 7 + 5.
+    .swapPalettes = 1 << 5,
 };
 
 const struct Tileset gTileset_CianwoodCity_Hns =

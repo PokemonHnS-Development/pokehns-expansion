@@ -1,4 +1,6 @@
 #include "global.h"
+#include "hoenn.h"
+#include "hoenn_radio.h" // Hoenn & Seek 2.1-02
 #if IS_HNS
 #include "event_data.h"
 #include "pokenav.h"
@@ -447,6 +449,8 @@ static u16 PickWildSpeciesFromRoute(u8 mapGroup, u8 mapNum)
     return SPECIES_CHIKORITA;
 }
 
+HOENN_RADIO_STATION_CHECKS // Hoenn & Seek 2.1-02: include/hoenn_radio.h's station IDs match this file's
+
 static void GenerateOPTSegment(struct Pokenav_Radio *radio)
 {
     u32 n = 0;
@@ -458,6 +462,7 @@ static void GenerateOPTSegment(struct Pokenav_Radio *radio)
     case OPT_PHASE_INTRO:
         radio->lines[n++] = sRadioText_OPT_Intro;
         radio->lines[n++] = sRadioText_OPT_WithMeMary;
+        n = HOENN_RADIO_SEGMENTS(RADIO_STATION_POKEMON_TALK, radio, n, n, buf); // Hoenn & Seek 2.1-02: radio segments (EUSINE's notes, ...)
         radio->optPhase = OPT_PHASE_POKEMON;
         break;
 
@@ -827,7 +832,7 @@ static void GenerateStationContent(struct Pokenav_Radio *radio, u8 station)
         radio->lines[n++] = sRadioText_PnP_Intro;
         radio->lines[n++] = sRadioText_PnP_Intro2;
 
-        while (n < MAX_RADIO_LINES - 1 && buf < NUM_RADIO_LINE_BUFS)
+        while (n + HoennRadioReservedLines(HOENN_RADIO_PLACES) < MAX_RADIO_LINES - 1 && buf < NUM_RADIO_LINE_BUFS) // Hoenn & Seek 2.1-31: room for DAN's show
         {
             if (doPeople)
             {
@@ -894,7 +899,6 @@ static void GenerateStationContent(struct Pokenav_Radio *radio, u8 station)
         radio->lines[n++] = sRadioText_Hoenn4;
         break;
 
-    case RADIO_STATION_UNOWN:
     case RADIO_STATION_POKE_FLUTE:
     case RADIO_STATION_EVOLUTION:
         break;
@@ -903,6 +907,7 @@ static void GenerateStationContent(struct Pokenav_Radio *radio, u8 station)
         break;
     }
 
+    n = HOENN_RADIO_SEGMENTS(station, radio, n, 0, buf); // Hoenn & Seek 2.1-02: radio segments (the Unown signal, ...)
     radio->numLines = n;
     radio->currentLine = 0;
     radio->scrollTimer = RADIO_SCROLL_DELAY;

@@ -228,6 +228,11 @@ enum __attribute__((packed)) TrainerPicID
     TRAINER_PIC_FRONT_TWINS_HNS,
     TRAINER_PIC_FRONT_YOUNGSTER_HNS,
     TRAINER_PIC_FRONT_SAMSON_OAK_HNS,
+    // Hoenn & Seek 2.1-13: the friend trainers (graphics/hoenn/friends/)
+    TRAINER_PIC_FRONT_HYPE_BEAST_BRIDGETTE,
+    TRAINER_PIC_FRONT_SKYDIVER_AIDAN,
+    TRAINER_PIC_FRONT_ATHLETE_BROCK,
+    TRAINER_PIC_FRONT_OFFICER_JENNY, // Hoenn & Seek 2.3 P11
     TRAINER_PIC_FRONT_COUNT,
     TRAINER_PIC_BACK_BRENDAN = TRAINER_PIC_FRONT_COUNT, // The player back pics are assumed to alternate according to the gender values (MALE/FEMALE)
     TRAINER_PIC_BACK_MAY,
@@ -667,6 +672,10 @@ enum TrainerClassID
     TRAINER_CLASS_PROFESSOR_HNS,
     TRAINER_CLASS_DEVELOPER_HNS,
     TRAINER_CLASS_PYRAMID_KING_HNS,
+    // Hoenn & Seek 2.1-12: the three friend trainers (2.1 plan section 10)
+    TRAINER_CLASS_HYPE_BEAST,
+    TRAINER_CLASS_SKYDIVER,
+    TRAINER_CLASS_ATHLETE,
 
     TRAINER_CLASS_COUNT,
 };

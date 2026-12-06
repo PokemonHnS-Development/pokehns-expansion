@@ -102,6 +102,7 @@ GoldenrodCity_GameCorner_PrizeRoom_EventScript_GiveMunchlax::
 
 GoldenrodCity_GameCorner_PrizeRoom_EventScript_GivePorygon::
 	givemon VAR_TEMP_1, 15
+	call HoennSeek_EventScript_PrizeUpgrade @ Hoenn & Seek 2.2.1: an UP-GRADE comes with it
 	goto GoldenrodCity_GameCorner_PrizeRoom_EventScript_CheckReceivedMon
 	end
 

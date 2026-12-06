@@ -1,5 +1,6 @@
 SSTidalCorridor_MapScripts::
-	map_script MAP_SCRIPT_ON_FRAME_TABLE, SSTidalCorridor_OnFrame
+	map_script MAP_SCRIPT_ON_FRAME_TABLE, HoennSeek_SSTidalCorridor_OnFrame @ Hoenn & Seek 2.3 P17: the weekend cruise (hoenn_cruise.inc); Emerald's table stays below
+	map_script MAP_SCRIPT_ON_TRANSITION, HoennSeek_EventScript_SSTidalCorridorOnTransition
 	.byte 0
 
 SSTidalCorridor_OnFrame:

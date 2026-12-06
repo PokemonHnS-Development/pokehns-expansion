@@ -709,3 +709,199 @@ gSpecials::
 	def_special GivePartyMonNationalRibbon
 	def_special GetMaxPartySize
 	def_special IsPartyLimitChallengeActive
+	@ Hoenn & Seek
+	def_special HoennSetupScaledWildBattle
+	def_special HoennGetStampCount
+	def_special HoennHatchedEggCount @ Hoenn & Seek 2.2.1
+	def_special HoennGiveShinyEgg
+	def_special HoennMaxFriendshipOfGift
+	def_special HoennOWMonCry
+	def_special HoennBufferFollower
+	def_special HoennPushStoneList
+	def_special HoennStoneFromIndex
+	def_special HoennPushIVList
+	def_special HoennMaxIV
+	def_special HoennPushAbilityList
+	def_special HoennCountOtherAbilities
+	def_special HoennBufferAbilitySlot
+	def_special HoennSetAbilitySlot
+	def_special HoennCheckIV
+	@ Hoenn & Seek 2.0 part 2: script helpers (src/hoenn_time.c, src/hoenn_specials.c)
+	def_special GetDayOfWeek
+	def_special HoennBufferWeekdayName
+	def_special HoennLeadIsSpecies
+	def_special HoennFindPartySpecies
+	def_special HoennGetWeatherCycleStage
+	def_special HoennIsSpecialWeatherHere
+	def_special HoennIsSpecialWeatherOn
+	def_special HoennDebugBufferStatus
+	def_special HoennDebugStartClock
+	def_special HoennDebugSetWeekday
+	def_special HoennDebugSetHour
+	def_special HoennDebugNextWeek
+	def_special HoennDebugAdvanceWeatherStage
+	def_special HoennDebugReloadMap
+	def_special HoennIsItWeekday
+	def_special HoennIsItNightWeekday
+	def_special HoennNightWeekday
+	def_special HoennSetWeekdayFromChoice
+	def_special HoennPlayerIsRushing
+	def_special HoennTuneWildMon
+	def_special HoennTuneWildMonSlot
+	def_special HoennSetupScaledWildDouble
+	def_special HoennOrchardBerry
+	def_special HoennAbsolState
+	def_special HoennWakeAbsol
+	def_special HoennAbsolIsOut
+	def_special HoennSandChimePlace
+	def_special HoennCipherIsOpen
+	def_special HoennCipherDrawRoom
+	def_special HoennCipherTonightWord
+	def_special HoennCipherNoteWord
+	def_special HoennCipherWordCount
+	@ Hoenn & Seek 2.0, builder lane A (parts 27b+): lane A's specials go here
+	def_special HoennGlyphRingShows
+	def_special HoennGlyphRingPrepare
+	def_special HoennGlyphSetupBattle
+	def_special HoennGlyphTakeFragment
+	def_special HoennCipherFragmentCount
+	def_special HoennSanctumLetter
+	def_special HoennAmpharosRunDir
+	def_special HoennAmpharosSaveReturn
+	def_special HoennAmpharosReturn
+	def_special HoennAmpharosToLighthouse
+	def_special HoennAmpharosHidePlayer
+	def_special HoennHasAnyBerry
+	@ part 35b (src/hoenn_johto_legends.c)
+	def_special HoennEusineState
+	def_special HoennHoOhClue
+	def_special HoennForestSoilState
+	def_special HoennForestSoilPlant
+	def_special HoennForestSoilTake
+	def_special HoennForestOfferings
+	def_special HoennLugiaCameoPrepare
+	def_special HoennWishCount
+	def_special HoennDeoxysSignalNight
+	@ (end of lane A's specials)
+
+	@ Hoenn & Seek 2.0, builder lane B (parts 31b+): lane B's specials go here
+	def_special HoennBirdRoostState
+	def_special HoennBirdLand
+	def_special HoennBirdBattleEnded
+	def_special HoennSetupProgressWildBattle
+	def_special HoennOnixHoleTonight
+	def_special HoennDrawOnixHole
+	def_special HoennOnixHoleExit
+	def_special HoennDrawBurrowHole
+	def_special HoennDrawBurrowRubble
+	def_special HoennBurrowPrepare
+	def_special HoennBurrowDig
+	def_special HoennStampedeReset
+	def_special HoennStartStampede
+	def_special HoennStampedeBreed
+	def_special HoennTuneLeadBull
+	def_special HoennLeadBullBattleEnded
+	def_special HoennStartScriptedSafariBattle
+	def_special HoennSafariBallsLeft
+	def_special HoennLegendState
+	def_special HoennLegendBattleEnded
+	def_special HoennEnigmaShardCount
+	def_special HoennJournalPageCount
+	def_special HoennMewtwoCameoDue
+	def_special HoennMewtwoState
+	def_special HoennMewtwoBattleEnded
+	def_special HoennSeaMapPieceCount
+	def_special HoennMewBlurState
+	@ (end of lane B's specials)
+
+	@ Hoenn & Seek 2.1, shared (2.1-02 on)
+	def_special HoennScaledAceForScript
+	def_special HoennToggleBaseEntranceAt @ 2.3 P2a (src/secret_base.c)
+	@ (end of 2.1's shared specials)
+
+	@ Hoenn & Seek 2.1, builder lane A: lane A's 2.1 specials go here
+	def_special HoennJournalPageDone @ 2.1-06
+	def_special HoennSwarmBufferNames @ 2.1-07
+	def_special HoennPlantBerryInSoil @ 2.1-07
+	def_special HoennSilverTierForScript @ 2.1-08
+	def_special HoennSilverStarterForScript @ 2.1-09
+	def_special HoennFriendTalkState @ 2.1-12/14
+	def_special HoennFriendBattleEnded
+	def_special HoennFriendHasNameLine
+	def_special HoennFriendHardUnlocked
+	def_special HoennFriendSetHard
+	def_special HoennFriendTypeReaction
+	def_special HoennNeighborStage @ 2.1-15
+	def_special HoennNeighborTownArm @ 2.1-16
+	def_special HoennNeighborLeaveDir @ 2.1-16
+	def_special HoennLoadNeighborMarill
+	def_special HoennStartNeighborDemo
+	def_special HoennEndNeighborDemo
+	def_special HoennOrganizeBoxes @ 2.1-32
+	def_special HoennDanState @ 2.1-31
+	def_special HoennDanPartDone
+	def_special HoennDanFinishedCount
+	def_special HoennDanPushEpisodes
+	def_special HoennDanReplayNext
+	def_special HoennWallpaperTakeNews @ 2.1-33
+	def_special HoennEvTrainingState @ strength mediums (hoenn_ev_editor.c)
+	def_special HoennEvPushStatList
+	def_special HoennEvStatState
+	def_special HoennEvMove
+	def_special HoennEvClear
+	def_special HoennTutorClear
+	def_special HoennIsBugContestDay @ 2.1.3 (hoenn_time.c)
+	@ (end of 2.1 lane A's specials)
+
+	@ Hoenn & Seek 2.1, builder lane B: lane B's 2.1 specials go here
+	def_special HoennTeleportGo
+	def_special HoennChainStepReady @ 2.1-21
+	def_special HoennChainStepDone
+	def_special HoennRyanMet @ 2.1-30
+	@ (end of 2.1 lane B's specials)
+
+	@ Hoenn & Seek 2.2 (Pangea), shared (2.2-01 on)
+	def_special HoennPangeaVisitedCount @ 2.2-01
+	@ (end of 2.2's shared specials)
+
+	@ Hoenn & Seek 2.2, builder lane A: lane A's 2.2 specials go here
+	def_special HoennPangeaHeartGate @ 2.2-22
+	def_special HoennPangeaUnlockState @ 2.2-11
+	def_special HoennPangeaDebugUnlock @ 2.2-11
+	def_special HoennPangeaRollCredits @ 2.2-30
+	def_special HoennPangeaCelebiFollows @ 2.2-40
+	@ (end of 2.2 lane A's specials)
+
+	@ Hoenn & Seek 2.2, builder lane B: lane B's 2.2 specials go here
+	def_special HoennPangeaIsNight @ 2.2-38
+	def_special HoennPangeaFlipTime @ 2.2-38
+	@ (end of 2.2 lane B's specials)
+
+	@ Hoenn & Seek 2.3 P6: festival days (hoenn_festivals.c)
+	def_special HoennFestivalOn
+	def_special HoennFestivalLanternGift
+	def_special HoennFestivalDanceFriendship
+	@ Hoenn & Seek 2.3 P16: unique Pokémon come back (hoenn_respawn.c)
+	def_special HoennRespawnBattleEnded
+
+	@ Hoenn & Seek 2.3 P11: OFFICER JENNY (hoenn_jenny.c)
+	def_special HoennJennyState
+	def_special HoennJennyBriefed
+	def_special HoennJennyLeadDone
+	def_special HoennJennyReward
+	def_special HoennJennySolve
+	def_special HoennJennyFinale
+	def_special HoennJennyFinaleOwed
+	def_special HoennJennyCallBegin
+
+	@ Hoenn & Seek 2.3 P17: the S.S. TIDAL's weekend cruise (hoenn_cruise.c)
+	def_special HoennCruiseIsSailingDay
+	def_special HoennCruiseBegin
+	def_special HoennCruiseBoard
+	def_special HoennCruiseDisembark
+	def_special HoennCruiseTripState
+	def_special HoennCruiseNap
+	def_special HoennCruiseShotSetup
+	def_special HoennCruiseSail
+	def_special HoennCruiseNextShot
+	def_special HoennCruiseArrive

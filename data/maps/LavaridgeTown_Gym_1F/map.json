@@ -12,7 +12,7 @@
   "allow_escaping": false,
   "allow_running": false,
   "show_map_name": false,
-  "battle_scene": "MAP_BATTLE_SCENE_GYM",
+  "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
   "connections": null,
   "object_events": [
     {
@@ -26,7 +26,7 @@
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
       "script": "LavaridgeTown_Gym_1F_EventScript_Flannery",
-      "flag": "0"
+      "flag": "FLAG_HOENN_WEEKEND_GYM_FLANNERY"
     },
     {
       "local_id": "LOCALID_COLE",
@@ -94,8 +94,21 @@
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
-      "script": "LavaridgeTown_Gym_1F_EventScript_GymGuide",
+      "script": "HoennSeek_EventScript_WeekendGuide_FLANNERY",
       "flag": "0"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_MON_BASE+SPECIES_TORKOAL",
+      "x": 14,
+      "y": 9,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_WALK_IN_PLACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "HoennSeek_EventScript_TrainerFollower",
+      "flag": "FLAG_HOENN_WEEKEND_GYM_FLANNERY"
     }
   ],
   "warp_events": [
@@ -261,7 +274,7 @@
       "dest_warp_id": "19"
     },
     {
-      "x": 14,
+      "x": 15,
       "y": 6,
       "elevation": 3,
       "dest_map": "MAP_LAVARIDGE_TOWN_GYM_B1F",
@@ -280,6 +293,13 @@
       "elevation": 3,
       "dest_map": "MAP_LAVARIDGE_TOWN_GYM_B1F",
       "dest_warp_id": "23"
+    },
+    {
+      "x": 14,
+      "y": 17,
+      "elevation": 3,
+      "dest_map": "MAP_LAVARIDGE_TOWN_GYM_B1F",
+      "dest_warp_id": "22"
     }
   ],
   "coord_events": [],
@@ -294,7 +314,7 @@
     },
     {
       "type": "sign",
-      "x": 16,
+      "x": 17,
       "y": 15,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",

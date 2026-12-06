@@ -23,6 +23,7 @@
 #include "pokedex.h"
 #include "event_data.h"
 #include "random.h"
+#include "hoenn.h" // Hoenn & Seek 2.2-30
 
 #if IS_HNS
 
@@ -390,6 +391,22 @@ static void PrintCreditsText(const u8 *string, u8 y, bool8 isTitle)
 
 #define tMainTaskId data[1]
 
+// Hoenn & Seek 2.2-30: credits rolled from THE HEART print Hoenn & Seek's pages
+// (src/hoenn_pangea_lane_a.c) before HnS's own; HoennCreditsPageCount() is 0 otherwise.
+static u8 CreditsPageCount(void)
+{
+    return HoennCreditsPageCount() + PAGE_COUNT;
+}
+
+static const u8 *CreditsLine(u8 page, u8 line, bool8 *isTitle)
+{
+    if (page < HoennCreditsPageCount())
+        return HoennCreditsLine(page, line, isTitle);
+    page -= HoennCreditsPageCount();
+    *isTitle = sCreditsEntryPointerTable[page][line]->isTitle;
+    return sCreditsEntryPointerTable[page][line]->text;
+}
+
 void CB2_StartCreditsSequence(void)
 {
     u8 taskId;
@@ -739,13 +756,14 @@ static void Task_UpdatePage(u8 taskId)
     case 2:
         if (gTasks[gTasks[taskId].tMainTaskId].func == Task_CreditsMain)
         {
-            if (gTasks[taskId].tCurrentPage < PAGE_COUNT)
+            if (gTasks[taskId].tCurrentPage < CreditsPageCount())
             {
                 for (i = 0; i < ENTRIES_PER_PAGE; i++)
-                    PrintCreditsText(
-                        sCreditsEntryPointerTable[gTasks[taskId].tCurrentPage][i]->text,
-                         5 + i * 16,
-                         sCreditsEntryPointerTable[gTasks[taskId].tCurrentPage][i]->isTitle);
+                {
+                    bool8 isTitle;
+                    const u8 *text = CreditsLine(gTasks[taskId].tCurrentPage, i, &isTitle);
+                    PrintCreditsText(text, 5 + i * 16, isTitle);
+                }
                 CopyWindowToVram(0, COPYWIN_GFX);
 
                 gTasks[taskId].tCurrentPage++;
@@ -809,7 +827,7 @@ static void Task_UpdatePage(u8 taskId)
 
 #undef tDelay
 
-#define PAGE_INTERVAL (PAGE_COUNT / 9)
+#define PAGE_INTERVAL (CreditsPageCount() / 9) // Hoenn & Seek 2.2-30: was PAGE_COUNT
 
 static u8 CheckChangeScene(u8 page, u8 taskId)
 {

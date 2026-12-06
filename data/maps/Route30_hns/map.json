@@ -337,6 +337,20 @@
       "trainer_sight_or_berry_tree_id": "0",
       "script": "NULL",
       "flag": "FLAG_NIGHT_POKEMON"
+    },
+    {
+      "local_id": "LOCALID_HOENN_JENNY_LEAD_SENTRET",
+      "graphics_id": "OBJ_EVENT_GFX_MON_BASE+SPECIES_SENTRET",
+      "x": 29,
+      "y": 43,
+      "elevation": 0,
+      "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "HoennSeek_EventScript_JennyLead_SENTRET",
+      "flag": "FLAG_HOENN_JENNY_LEAD_JOHTO"
     }
   ],
   "warp_events": [
@@ -424,6 +438,13 @@
       "elevation": 0,
       "item": "ITEM_POTION",
       "flag": "FLAG_HIDDEN_ITEM_ROUTE30_POTION_2"
+    },
+    {
+      "type": "secret_base",
+      "x": 28,
+      "y": 29,
+      "elevation": 0,
+      "secret_base_id": "SECRET_BASE_HOENN_ROUTE30"
     }
   ],
   "game_version": "hns",

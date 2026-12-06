@@ -220,7 +220,7 @@
       "x": 17,
       "y": 55,
       "elevation": 0,
-      "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
+      "movement_type": "MOVEMENT_TYPE_JOG_IN_PLACE_LEFT",
       "movement_range_x": 0,
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
@@ -532,7 +532,7 @@
       "x": 17,
       "y": 55,
       "elevation": 0,
-      "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
+      "movement_type": "MOVEMENT_TYPE_JOG_IN_PLACE_LEFT",
       "movement_range_x": 0,
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
@@ -584,7 +584,7 @@
       "x": 3,
       "y": 66,
       "elevation": 0,
-      "movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
+      "movement_type": "MOVEMENT_TYPE_WALK_IN_PLACE_RIGHT",
       "movement_range_x": 0,
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
@@ -597,7 +597,7 @@
       "x": 4,
       "y": 66,
       "elevation": 0,
-      "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
+      "movement_type": "MOVEMENT_TYPE_JOG_IN_PLACE_LEFT",
       "movement_range_x": 1,
       "movement_range_y": 1,
       "trainer_type": "TRAINER_TYPE_NONE",
@@ -610,7 +610,7 @@
       "x": 5,
       "y": 38,
       "elevation": 0,
-      "movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
+      "movement_type": "MOVEMENT_TYPE_WALK_IN_PLACE_RIGHT",
       "movement_range_x": 5,
       "movement_range_y": 5,
       "trainer_type": "TRAINER_TYPE_NONE",
@@ -882,6 +882,13 @@
       "elevation": 0,
       "dest_map": "MAP_ECRUTEAK_CITY_SAGE_OFFICE2_HNS",
       "dest_warp_id": "0"
+    },
+    {
+      "x": 54,
+      "y": 58,
+      "elevation": 0,
+      "dest_map": "MAP_BELLCHIME_TRAIL_LODGE_HOENN",
+      "dest_warp_id": "0"
     }
   ],
   "coord_events": [
@@ -895,16 +902,7 @@
       "script": "EcruteakBellchimeTrail_EventScript_DoorTrigger"
     }
   ],
-  "bg_events": [
-    {
-      "type": "sign",
-      "x": 54,
-      "y": 58,
-      "elevation": 0,
-      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
-      "script": "Route7_EventScript_Door"
-    }
-  ],
+  "bg_events": [],
   "game_version": "hns",
   "region": "REGION_JOHTO"
 }

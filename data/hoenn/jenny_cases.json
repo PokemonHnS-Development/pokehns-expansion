@@ -1,0 +1,1128 @@
+{
+  "_comment": [
+    "Hoenn & Seek 2.3 P11: OFFICER JENNY's city cases (design: hoenn-docs/2.3-jenny.md; engine: src/hoenn_jenny.c).",
+    "Read by tools/hoenn/gen_hoenn_jenny.py, which writes src/data/hoenn_jenny.h (the case table),",
+    "data/scripts/hoenn_jenny_cases.inc (every text, plus one script per case lead) and places her objects and the",
+    "lead objects in each map.json (local IDs LOCALID_HOENN_JENNY_<KEY> and LOCALID_HOENN_JENNY_LEAD_<KEY>, found",
+    "and updated by name, so re-runs are idempotent). Re-run after editing, then rebuild.",
+    "",
+    "regions: in HOENN_JENNY_* order. var: the tracker (cases solved * 4 + step). hide / lead_flag: the shared flags",
+    "  her objects and the lead objects use (set on every map load except where they should be). gfx: her sprite",
+    "  (a placeholder until her own). done: her line once every case is solved (she stays in the last city).",
+    "cases: in each region's order (never reorder a region's cases once shipped: the tracker counts them).",
+    "  key: letters, digits, _ (its journal row is JENNY_<KEY> in data/hoenn/journal.json). city: where she stands",
+    "  {map, x, y, facing}. appears (optional): hint-engine conditions for her to be in the city at all (until",
+    "  then she isn't there; JOHTO's first case waits for ELM's lab, where she asks you SILVER's name). gate:",
+    "  hint-engine conditions (data/hoenn/npc_hints.json's comment) for the case to open;",
+    "  until then she says wait. lead: kind talk / trainer / wild / event. talk, trainer and wild put an object at",
+    "  {map, x, y, facing, gfx}; trainer names a trainer (battled with trainerbattle_no_intro, so it can be one",
+    "  already beaten), wild a species and level. event has no object: done holds when the case is solved",
+    "  (an event the game already has, which may be done before she asks). texts: wait, brief, remind, lead (said by",
+    "  the lead object; trainer: before the battle), lead_after (after the battle / once caught), lead_won (trainer:",
+    "  the defeat line), lead_fled (wild: it got away), report, move (after the report: where she's off to; the",
+    "  last case's is her thanks before the finale), call (her call from THIS case's city, after the previous case),",
+    "  already (event: brief when it's done already). A string or a list of strings (one text box each).",
+    "  reward: [item, count] given at the report.",
+    "  mentions (optional): story NPCs who talk about the case once it's solved, each said once:",
+    "  {by: a note on who says it, flag: the said-it flag, text}. The generator writes",
+    "  HoennSeek_EventScript_JennyMention_<KEY>_<n> (n from 0); hook it with one `call` line at the top of that",
+    "  NPC's script, after its faceplayer (it returns either way, so the NPC's own talk follows)."
+  ],
+  "regions": [
+    {
+      "key": "JOHTO",
+      "var": "VAR_HOENN_JENNY_JOHTO",
+      "hide": "FLAG_HOENN_JENNY_HIDE_JOHTO",
+      "lead_flag": "FLAG_HOENN_JENNY_LEAD_JOHTO",
+      "gfx": "OBJ_EVENT_GFX_OFFICER_JENNY",
+      "done": [
+        "Johto's quieter thanks to you, {PLAYER}. ROCKET's leftovers are behind bars, and the ICE PATH's thief is fed.",
+        "If you ever meet my big sister in KANTO, say hi for me."
+      ]
+    },
+    {
+      "key": "KANTO",
+      "var": "VAR_HOENN_JENNY_KANTO",
+      "hide": "FLAG_HOENN_JENNY_HIDE_KANTO",
+      "lead_flag": "FLAG_HOENN_JENNY_LEAD_KANTO",
+      "gfx": "OBJ_EVENT_GFX_OFFICER_JENNY",
+      "done": [
+        "KANTO's quiet, {PLAYER}. Quieter than it's been in three years.",
+        "My sisters owe me a dinner for every case you closed. I'm collecting."
+      ]
+    },
+    {
+      "key": "HOENN",
+      "var": "VAR_HOENN_JENNY_HOENN",
+      "hide": "FLAG_HOENN_JENNY_HIDE_HOENN",
+      "lead_flag": "FLAG_HOENN_JENNY_LEAD_HOENN",
+      "gfx": "OBJ_EVENT_GFX_OFFICER_JENNY",
+      "done": [
+        "HOENN's sleeping soundly, {PLAYER}. My sisters still don't believe me about the WAILORD.",
+        "If anything comes up, I'll call you first. It'll be a POKéMON, though. It's always a POKéMON."
+      ]
+    }
+  ],
+  "cases": [
+    {
+      "key": "SENTRET",
+      "region": "JOHTO",
+      "city": {
+        "map": "CherrygroveCity_hns",
+        "x": 30,
+        "y": 16,
+        "facing": "down"
+      },
+      "appears": [
+        {
+          "var": "VAR_NEWBARKTOWN_LABSTATE",
+          "min": 5
+        }
+      ],
+      "gate": [],
+      "lead": {
+        "kind": "talk",
+        "map": "Route30_hns",
+        "x": 29,
+        "y": 43,
+        "facing": "left",
+        "gfx": "OBJ_EVENT_GFX_MON_BASE+SPECIES_SENTRET",
+        "species": "SENTRET"
+      },
+      "reward": [
+        "ITEM_POTION",
+        3
+      ],
+      "mentions": [
+        {
+          "by": "PROF. ELM (NewBarkTown_Lab_hns, through HoennSeek_EventScript_ElmJournal)",
+          "flag": "FLAG_HOENN_JENNY_TOLD_SENTRET",
+          "text": [
+            "OFFICER JENNY phoned me! You remember her, the one who asked you about {RIVAL}?",
+            "She says you found a runaway SENTRET for her. She asked about men in black, too. Please be careful out there."
+          ]
+        }
+      ],
+      "texts": {
+        "brief": [
+          "{PLAYER}! Thanks again for that name at PROF. ELM's lab. {RIVAL}'s gone to ground, but I'll find him.",
+          "Meanwhile, a little girl's SENTRET bolted this morning. Some men in black came through town, and it panicked.",
+          "Men in black... I'll keep an eye out. Could you check ROUTE 30's berry trees? A hungry SENTRET goes where the food is."
+        ],
+        "remind": "The SENTRET ran north, toward ROUTE 30's berry trees. It's small and brown with a big striped tail.",
+        "lead": "The SENTRET stands up on its tail, stares at you, then scampers off toward CHERRYGROVE!",
+        "report": [
+          "It came home on its own! The girl was so happy she cried. Thank you, {PLAYER}.",
+          "I wrote your name in my report, so I have your POKéGEAR number now. Here, for your trouble."
+        ],
+        "move": [
+          {
+            "if": [
+              {
+                "var": "VAR_AZALEA_TOWN_STATE",
+                "min": 3
+              }
+            ],
+            "text": [
+              "Now, about those men in black. People say they're TEAM ROCKET. ROCKET broke up three years ago... didn't it?",
+              "I'm being sent south, to AZALEA TOWN. ROCKET was in the SLOWPOKE WELL, but a TRAINER already chased them out. ...That was you, wasn't it?",
+              "Then I'll go and round up whatever they left behind."
+            ]
+          },
+          {
+            "text": [
+              "Now, about those men in black. People say they're TEAM ROCKET. ROCKET broke up three years ago... didn't it?",
+              "I'm being sent south, to AZALEA TOWN. Something's going on at the SLOWPOKE WELL."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "key": "TAILS",
+      "region": "JOHTO",
+      "city": {
+        "map": "AzaleaTown_hns",
+        "x": 51,
+        "y": 12,
+        "facing": "down"
+      },
+      "gate": [
+        {
+          "var": "VAR_AZALEA_TOWN_STATE",
+          "min": 5
+        }
+      ],
+      "lead": {
+        "kind": "trainer",
+        "map": "Route33_hns",
+        "x": 14,
+        "y": 24,
+        "facing": "right",
+        "gfx": "OBJ_EVENT_GFX_ROCKET_M_HNS",
+        "trainer": "TRAINER_GRUNT_HNS"
+      },
+      "reward": [
+        "ITEM_SUPER_POTION",
+        2
+      ],
+      "mentions": [
+        {
+          "by": "KURT (AzaleaTown_KurtsHouse_hns)",
+          "flag": "FLAG_HOENN_JENNY_TOLD_TAILS",
+          "text": [
+            "JENNY tells me you caught the last of the tail sellers. Good.",
+            "The SLOWPOKE will grow their tails back. Trusting people again, that takes longer."
+          ]
+        }
+      ],
+      "texts": {
+        "call": [
+          {
+            "if": [
+              {
+                "var": "VAR_AZALEA_TOWN_STATE",
+                "min": 3
+              }
+            ],
+            "text": "It's OFFICER JENNY, in AZALEA TOWN. KURT told me who cleared ROCKET out of the WELL. Thank you! One of them got away, though. Come see me when you're by."
+          },
+          {
+            "text": "It's OFFICER JENNY, in AZALEA TOWN. The WELL is full of TEAM ROCKET! KURT went in alone. If you come this way, help him!"
+          }
+        ],
+        "wait": [
+          {
+            "if": [
+              {
+                "var": "VAR_AZALEA_TOWN_STATE",
+                "min": 3
+              }
+            ],
+            "text": [
+              "You cleared ROCKET out of the WELL before I even got here! KURT can't stop talking about it.",
+              "One of them got away, though. Take on BUGSY's GYM first, then come find me. I may need you."
+            ]
+          },
+          {
+            "text": [
+              "TEAM ROCKET is cutting off SLOWPOKETAILS down in the WELL to sell them. KURT's gone after them.",
+              "I'm on my own here until backup comes. Once the WELL is clear and the GYM is safe, come find me."
+            ]
+          }
+        ],
+        "brief": [
+          "You cleared out the WELL! And beat BUGSY, too. AZALEA owes you.",
+          "But one grunt got away. Travellers say a man in black on ROUTE 33 is still selling SLOWPOKETAILS.",
+          "I can't leave the WELL unguarded. Would you go and stop him?"
+        ],
+        "remind": "The tail seller is on ROUTE 33, between here and UNION CAVE. Careful, he's still a ROCKET.",
+        "lead": [
+          "Psst! Kid! Want a SLOWPOKETAIL? Fresh today! Real cheap!",
+          "...Hey, you're the brat from the WELL! You're not taking my last stock!"
+        ],
+        "lead_won": "No way! I'm a disgrace!",
+        "lead_after": "Fine, fine! Take the tails! Tell that OFFICER I'm done with ROCKET. I'm going home to my mom!",
+        "report": [
+          "He handed himself in? And the tails came back with him. The SLOWPOKE won't miss them, but I'm glad they're off the market.",
+          "Here. You're better at this than half my backup."
+        ],
+        "move": [
+          "The grunt talked. He said ROCKET is raising money all over JOHTO. Selling things that aren't what they say.",
+          "I'm off to OLIVINE next. It's a port, and money moves through ports."
+        ]
+      }
+    },
+    {
+      "key": "MEDICINE",
+      "region": "JOHTO",
+      "city": {
+        "map": "OlivineCity_hns",
+        "x": 20,
+        "y": 44,
+        "facing": "down"
+      },
+      "gate": [
+        {
+          "badges_min": 4
+        }
+      ],
+      "lead": {
+        "kind": "trainer",
+        "map": "Route40_hns",
+        "x": 15,
+        "y": 8,
+        "facing": "left",
+        "gfx": "OBJ_EVENT_GFX_ROCKET_M_HNS",
+        "trainer": "TRAINER_GRUNT_32_HNS"
+      },
+      "reward": [
+        "ITEM_FULL_HEAL",
+        3
+      ],
+      "mentions": [
+        {
+          "by": "the CIANWOOD pharmacist (CianwoodShop_hns)",
+          "flag": "FLAG_HOENN_JENNY_TOLD_MEDICINE",
+          "text": [
+            "OFFICER JENNY sent me a bottle of that fake SECRETPOTION to test. Sugar water!",
+            "The real medicine comes only from this shop. Anyone selling it anywhere else is lying."
+          ]
+        }
+      ],
+      "texts": {
+        "call": "OFFICER JENNY here, in OLIVINE. People are paying a fortune for some “SECRETPOTION” by the beach. Come by when you can.",
+        "wait": "It's OFFICER JENNY. Quiet port, OLIVINE. Too quiet. Come back once you've earned a few more BADGES, and I may have work for you.",
+        "brief": [
+          "{PLAYER}! Good timing. You've heard the LIGHTHOUSE's AMPHAROS is sick?",
+          "Someone on the path to ROUTE 40's beach is selling “SECRETPOTION” to worried TRAINERS. The real one only comes from CIANWOOD's PHARMACY.",
+          "I tested a bottle. Sugar water. I'd bet my badge it's ROCKET again. Go and shut that stall down."
+        ],
+        "remind": "The fake SECRETPOTION seller is on ROUTE 40, on the path down to the beach, just west of here.",
+        "lead": [
+          "SECRETPOTION! Cures anything! Only 5,000 a bottle!",
+          "No refunds! ...Wait, why are you looking at me like that?"
+        ],
+        "lead_won": "You can't prove it's sugar water!",
+        "lead_after": "OK, it's sugar water. The boss wanted cash for some radio thing in GOLDENROD. Don't tell him I told you!",
+        "report": [
+          "Sugar water and a confession. Nice work, {PLAYER}. Now go get AMPHAROS the real medicine.",
+          "This is for you. The real stuff, from my own kit."
+        ],
+        "move": [
+          {
+            "if": [
+              {
+                "var": "VAR_GOLDENROD_CITY_STATE",
+                "min": 10
+              }
+            ],
+            "text": [
+              "The grunt said “a radio thing in GOLDENROD”. But you already ran ROCKET out of the RADIO TOWER!",
+              "I'm being moved to GOLDENROD anyway. Grunts scatter after a beating like that. I'll set up in the UNDERGROUND's entrance and round up the stragglers."
+            ]
+          },
+          {
+            "text": [
+              "“A radio thing in GOLDENROD”... I don't like the sound of that.",
+              "I'm being moved to GOLDENROD to watch the RADIO TOWER. I'll set up in the UNDERGROUND's entrance, where I can see both ways."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "key": "UNDERGROUND",
+      "region": "JOHTO",
+      "city": {
+        "map": "GoldenrodCity_UndergroundEntrance_hns",
+        "x": 7,
+        "y": 4,
+        "facing": "down"
+      },
+      "gate": [
+        {
+          "var": "VAR_GOLDENROD_CITY_STATE",
+          "min": 10
+        }
+      ],
+      "lead": {
+        "kind": "trainer",
+        "map": "GoldenrodCity_UndergroundTunnel_hns",
+        "x": 14,
+        "y": 14,
+        "facing": "left",
+        "gfx": "OBJ_EVENT_GFX_ROCKET_M_HNS",
+        "trainer": "TRAINER_GRUNT_30_HNS"
+      },
+      "reward": [
+        "ITEM_ULTRA_BALL",
+        3
+      ],
+      "mentions": [
+        {
+          "by": "the RADIO TOWER DIRECTOR (GoldenrodCity_RadioTower_5F_hns)",
+          "flag": "FLAG_HOENN_JENNY_TOLD_UNDERGROUND",
+          "text": [
+            "OFFICER JENNY tells me you found the last grunt hiding in the UNDERGROUND.",
+            "You and that officer are the talk of GOLDENROD. Our listeners will hear all about it!"
+          ]
+        }
+      ],
+      "texts": {
+        "call": [
+          {
+            "if": [
+              {
+                "var": "VAR_GOLDENROD_CITY_STATE",
+                "min": 10
+              }
+            ],
+            "text": "It's OFFICER JENNY, at GOLDENROD's UNDERGROUND entrance. The RADIO TOWER is free, and everyone says it was you! We're one grunt short, though. Come see me."
+          },
+          {
+            "if": [
+              {
+                "var": "VAR_GOLDENROD_CITY_STATE",
+                "min": 6
+              },
+              {
+                "var": "VAR_GOLDENROD_CITY_STATE",
+                "below": 10
+              }
+            ],
+            "text": "OFFICER JENNY! I'm in GOLDENROD. ROCKET has the RADIO TOWER, and my ARCANINE is holding one of them in the street. Hurry!"
+          },
+          {
+            "text": "It's OFFICER JENNY, in GOLDENROD's UNDERGROUND entrance. I've got eyes on the RADIO TOWER. Something's about to happen."
+          }
+        ],
+        "wait": [
+          {
+            "text": [
+              "It's OFFICER JENNY. I'm watching the RADIO TOWER from down here. That grunt in OLIVINE said “a radio thing”.",
+              "Nothing yet. If ROCKET makes a move on GOLDENROD, I'll be the first to know. Keep earning those BADGES."
+            ]
+          }
+        ],
+        "brief": [
+          "You did it! The RADIO TOWER is free, and ROCKET's leaders ran off. GOLDENROD is cheering for you.",
+          "But we counted the grunts on the way out, and we're one short.",
+          "Shopkeepers in the UNDERGROUND say someone's hiding in a dead end down there. Would you check it out?"
+        ],
+        "remind": "The last grunt is somewhere in the UNDERGROUND tunnel, in one of the dead ends past the shops.",
+        "lead": [
+          "Huh? Is it over? Did we win? ...We lost, didn't we.",
+          "Then I'm not going down without a fight!"
+        ],
+        "lead_won": "That's it. I'm done. I'm really done.",
+        "lead_after": "Tell the OFFICER I'll come quietly. Nobody told me ROCKET broke up. Again.",
+        "report": [
+          "That's the last of them in GOLDENROD. Thank you, {PLAYER}. For the tower, and for this.",
+          "Take these. You'll catch better things than grunts with them."
+        ],
+        "move": [
+          "One more lead. The grunts said they'd lost things in the cold up north. Supplies left on the ICE PATH, gone overnight.",
+          "I'm heading to BLACKTHORN. If ROCKET has a stash up there, I want it."
+        ]
+      },
+      "call_near": [
+        "GoldenrodCity_hns",
+        "Route34_hns",
+        "Route35_hns"
+      ]
+    },
+    {
+      "key": "ICE_THIEF",
+      "region": "JOHTO",
+      "city": {
+        "map": "BlackthornCity_hns",
+        "x": 20,
+        "y": 42,
+        "facing": "down"
+      },
+      "gate": [
+        {
+          "badges_min": 7
+        }
+      ],
+      "lead": {
+        "kind": "event",
+        "done": [
+          {
+            "flag": "FLAG_HOENN_SNEASEL_STASH"
+          }
+        ]
+      },
+      "reward": [
+        "ITEM_NONE",
+        0
+      ],
+      "mentions": [
+        {
+          "by": "CLAIR (BlackthornCity_Gym_hns)",
+          "flag": "FLAG_HOENN_JENNY_TOLD_ICE_THIEF",
+          "text": [
+            "OFFICER JENNY told me about her ICE PATH thief. A SNEASEL, just as I said.",
+            "Claws, not boots. A dragon TAMER learns to read tracks long before she learns to battle."
+          ]
+        }
+      ],
+      "texts": {
+        "call": "OFFICER JENNY, in BLACKTHORN. Brr! CLAIR says the ICE PATH thief isn't ROCKET at all. Come see me when you're up here.",
+        "wait": "It's OFFICER JENNY. The ICE PATH is closed to anyone without the right BADGES. Come back once you can get through it.",
+        "brief": [
+          "{PLAYER}! Things keep vanishing off the ICE PATH's ice, but only at night. I thought it was ROCKET's leftovers.",
+          "CLAIR thinks it's a POKéMON. Claws, not boots, she says. Would you go and see, some night?",
+          "If it's a POKéMON, find where it hides its haul. That'll close the case."
+        ],
+        "already": [
+          "{PLAYER}! I came about the ICE PATH thief. Things keep vanishing off the ice at night.",
+          "...You found the hoard already? A SNEASEL? So it was never ROCKET at all. Ha!"
+        ],
+        "remind": "The ICE PATH thief only comes out at night. CLAIR says to look for where it hides its haul.",
+        "report": [
+          "A SNEASEL with a hoard! The ROCKET supplies were in there too, chewed open. Case closed!",
+          "You know, {PLAYER}, that's every case JOHTO's had for me. ROCKET's gone, and you were there for all of it."
+        ],
+        "move": "My sisters and I have a little tradition for TRAINERS who help us. Here, take this one with you."
+      }
+    },
+    {
+      "key": "SQUAD",
+      "region": "KANTO",
+      "city": {
+        "map": "VermilionCity_hns",
+        "local_id": "LOCALID_HOENN_VERMILION_OFFICER",
+        "script": "HoennSeek_EventScript_JennyVermilion"
+      },
+      "gate": [],
+      "lead": {
+        "kind": "event",
+        "done": [
+          {
+            "flag": "FLAG_HOENN_SQUIRTLE_DONE"
+          }
+        ]
+      },
+      "reward": [
+        "ITEM_ABILITY_CAPSULE",
+        1
+      ],
+      "mentions": [
+        {
+          "by": "LT. SURGE (VermilionCity_Gym_hns)",
+          "flag": "FLAG_HOENN_JENNY_TOLD_SQUIRTLE",
+          "text": [
+            "Hey, kid! The OFFICER says a gang of SQUIRTLE out-hosed my whole fire drill!",
+            "Those little guys are TOUGH! I'd take 'em in my platoon any day!"
+          ]
+        }
+      ],
+      "texts": {
+        "brief": [
+          "Hi, I'm OFFICER JENNY! ...Oh? No, we haven't met before. You probably met one of my sisters!",
+          "You're {PLAYER}? My little sister in JOHTO wrote that you're good at this.",
+          "Something odd here. People soaked on ROUTE 6, TRAINERS falling into holes, and SQUIRTLE in sunglasses seen around the docks at night.",
+          "Pranks, maybe. Or a gang. I want to know who's leading them."
+        ],
+        "remind": "The SQUIRTLE gang. ROUTE 6 by day, the docks at night. Find out who's in charge.",
+        "already": [
+          "The SQUIRTLE gang? You found them before I did?",
+          "And their leader joined you. The fire brigade's going to be jealous."
+        ],
+        "report": [
+          "Not ROCKET. Just a gang of SQUIRTLE with good hearts. ...Good. I've had enough of ROCKET for one lifetime.",
+          "Here. I confiscated this from a smuggler. It's better in a TRAINER's hands than in my evidence locker."
+        ],
+        "move": [
+          {
+            "if": [
+              {
+                "flag": "FLAG_RETURNED_MACHINE_PART"
+              }
+            ],
+            "text": [
+              "Something's off in CERULEAN. A ROCKET stole a part from the POWER PLANT, and a TRAINER beat him and brought it back. You, I'd guess.",
+              "But a thief like that never works alone. I'm heading there to find out who was watching his back."
+            ]
+          },
+          {
+            "if": [
+              {
+                "var": "VAR_KANTO_ROCKET_STORY_STATE",
+                "min": 5
+              }
+            ],
+            "text": [
+              "Something's off in CERULEAN. A ROCKET stole a part from the POWER PLANT. ...You already beat him on ROUTE 24?",
+              "Then the part's somewhere in town. Get it back to the plant. I'm heading there to find out who he was working with."
+            ]
+          },
+          {
+            "text": "Something's off in CERULEAN. The POWER PLANT, a stolen part, people in black on the cape. I'm heading there."
+          }
+        ]
+      }
+    },
+    {
+      "key": "LOOKOUT",
+      "region": "KANTO",
+      "city": {
+        "map": "CeruleanCity_hns",
+        "x": 35,
+        "y": 8,
+        "facing": "down"
+      },
+      "gate": [
+        {
+          "flag": "FLAG_RETURNED_MACHINE_PART"
+        }
+      ],
+      "lead": {
+        "kind": "trainer",
+        "map": "Route25_hns",
+        "x": 100,
+        "y": 14,
+        "facing": "up",
+        "gfx": "OBJ_EVENT_GFX_PROTON_HNS",
+        "trainer": "TRAINER_LUCAS_2"
+      },
+      "reward": [
+        "ITEM_CHOICE_SCARF",
+        1
+      ],
+      "mentions": [
+        {
+          "by": "the POWER PLANT manager (HoennSeek_EventScript_PowerPlantManager)",
+          "flag": "FLAG_HOENN_JENNY_TOLD_LOOKOUT",
+          "text": "OFFICER JENNY collared the lookout too! The whole crew's behind bars now. The generator's never run so well!"
+        },
+        {
+          "by": "MISTY (CeruleanCity_Gym_EventScript_Misty)",
+          "flag": "FLAG_HOENN_JENNY_TOLD_LOOKOUT_2",
+          "text": "A ROCKET on MY cape, watching MY GYM? Good thing JENNY's on it. And you, I guess."
+        }
+      ],
+      "texts": {
+        "call": [
+          {
+            "if": [
+              {
+                "flag": "FLAG_RETURNED_MACHINE_PART"
+              }
+            ],
+            "text": "It's OFFICER JENNY, in CERULEAN. The POWER PLANT is humming again, thanks to you. But the thief had a friend. Come by once you're up this way."
+          },
+          {
+            "if": [
+              {
+                "var": "VAR_KANTO_ROCKET_STORY_STATE",
+                "min": 5
+              }
+            ],
+            "text": "It's OFFICER JENNY, in CERULEAN. You beat the part thief already? Then get that part back to the POWER PLANT and come see me."
+          },
+          {
+            "text": "It's OFFICER JENNY, in CERULEAN. Someone stole a part from the POWER PLANT. Come by once you're up this way."
+          }
+        ],
+        "wait": [
+          {
+            "if": [
+              {
+                "var": "VAR_KANTO_ROCKET_STORY_STATE",
+                "min": 5
+              }
+            ],
+            "text": [
+              "You beat the ROCKET who stole the part? Nice. Now get the part itself back to the POWER PLANT.",
+              "Then come and see me."
+            ]
+          },
+          {
+            "text": [
+              "The POWER PLANT's down because someone stole a part. That's your first job in this town, not mine.",
+              "Find the part and get it back to the plant. Then come and see me."
+            ]
+          }
+        ],
+        "brief": [
+          "You got the part back. The plant's humming again. Nice work.",
+          "But the thief didn't work alone. Someone was posted on the cape past NUGGET BRIDGE, watching the road.",
+          "Black uniform, and a man who laughed at the guards. That's an executive, not a grunt. Go and see."
+        ],
+        "remind": "The lookout's on ROUTE 25, out by the cape past NUGGET BRIDGE. He's an executive. Be ready.",
+        "lead": [
+          "You! The SLOWPOKE WELL, the RADIO TOWER... and now my cape?",
+          "I'm still the scariest guy in ROCKET, kid. Disbanded or not!"
+        ],
+        "lead_won": "Again?! You again?!",
+        "lead_after": [
+          "Fine! The part was a job for cash. ROCKET's gone...",
+          "But PETREL says the boss will come back, and ARIANA believes him. ...See you, kid!"
+        ],
+        "report": [
+          "He threw a smoke bomb and was gone before I got there? That's PROTON. My sister in JOHTO had his file.",
+          "He'll turn up again. They always do. Take this. A SCARF that fast should be on someone who can keep up."
+        ],
+        "move": "PETREL's next. He loves a disguise, and ROCKET always liked CELADON. I'll meet you there."
+      }
+    },
+    {
+      "key": "BACK_ROOM",
+      "region": "KANTO",
+      "city": {
+        "map": "CeladonCity_hns",
+        "x": 35,
+        "y": 25,
+        "facing": "up"
+      },
+      "gate": [
+        {
+          "badges_min": 12
+        }
+      ],
+      "lead": {
+        "kind": "trainer",
+        "map": "CeladonCity_hns",
+        "x": 41,
+        "y": 16,
+        "facing": "down",
+        "gfx": "OBJ_EVENT_GFX_WORKER_M_HNS",
+        "trainer": "TRAINER_MIKE_1",
+        "appears": [
+          {
+            "time": "night"
+          }
+        ]
+      },
+      "reward": [
+        "ITEM_LIFE_ORB",
+        1
+      ],
+      "mentions": [
+        {
+          "by": "ERIKA (CeladonCity_Gym_EventScript_Erika)",
+          "flag": "FLAG_HOENN_JENNY_TOLD_BACK_ROOM",
+          "text": [
+            "OFFICER JENNY told me she caught someone outside the GAME CORNER...",
+            "I do wish they'd tear that place down and plant a garden instead."
+          ]
+        }
+      ],
+      "texts": {
+        "call": "OFFICER JENNY, in CELADON. Somebody's trying the GAME CORNER's back door at night. Come by when you've a few KANTO BADGES.",
+        "wait": [
+          "You're new to KANTO, aren't you? This one's rough.",
+          "Come back with a few more KANTO BADGES."
+        ],
+        "brief": [
+          "The GAME CORNER was ROCKET's front three years ago, with their hideout right under it. Sealed tight now.",
+          "But somebody's been trying the back door at night. The night janitor says it isn't him.",
+          "Go round the side after dark and take a look. I'll watch the front."
+        ],
+        "remind": "The alley beside the GAME CORNER, after dark. Whoever's in it, he isn't the janitor.",
+        "lead": [
+          "...Evening. Just the janitor. Nothing to see.",
+          "...Bah. You saw through me as the DIRECTOR, too. Fine, no costume this time!",
+          "This was OUR building. GIOVANNI's office was right under your feet!"
+        ],
+        "lead_won": "Unmasked twice by the same kid...",
+        "lead_after": "ARIANA and ARCHER are waiting where it all started. Not that you'll get past them!",
+        "report": [
+          "PETREL slipped off in his mop and overalls while I radioed it in. Of course he did.",
+          "Where it all started... VIRIDIAN. Not yet. They'll keep. Take this ORB. It hits hard, like you."
+        ],
+        "move": "LAVENDER's had reports too, and those are stranger. Meet me there."
+      }
+    },
+    {
+      "key": "SHADOWS",
+      "region": "KANTO",
+      "city": {
+        "map": "LavenderTown_hns",
+        "x": 27,
+        "y": 8,
+        "facing": "left"
+      },
+      "gate": [
+        {
+          "badges_min": 14
+        }
+      ],
+      "lead": {
+        "kind": "event",
+        "done": [
+          {
+            "flag": "FLAG_HOENN_GENGAR_DONE"
+          }
+        ]
+      },
+      "reward": [
+        "ITEM_PP_MAX",
+        2
+      ],
+      "mentions": [
+        {
+          "by": "MR. FUJI (HoennSeek_EventScript_FujiJournal)",
+          "flag": "FLAG_HOENN_JENNY_TOLD_SHADOWS",
+          "text": [
+            "JENNY told me about the GENGAR. It's only lonely, I think.",
+            "LAVENDER is a quiet town for a POKéMON that likes to laugh."
+          ]
+        }
+      ],
+      "texts": {
+        "call": "It's OFFICER JENNY, in LAVENDER. People say their shadows grin at them at night. Come by once you've a few more BADGES.",
+        "wait": [
+          "LAVENDER's a quiet town. Something here isn't, at night.",
+          "Come back with a couple more KANTO BADGES. This one needs a steady TRAINER."
+        ],
+        "brief": [
+          "People here say their shadows grin at them at night. I came thinking ROCKET was spooking the town again.",
+          "They did terrible things in the old tower. But nothing in black's been seen.",
+          "I don't think this one's human. Follow the shadows at night and tell me what you find."
+        ],
+        "remind": "The grinning shadows. At night, here and along ROUTE 8. Follow them.",
+        "already": [
+          "The grinning shadows? You caught the culprit already?",
+          "...A GENGAR. Of course it was."
+        ],
+        "report": [
+          "A GENGAR. Not ROCKET, a GENGAR with a sense of humour. MR. FUJI laughed for a full minute.",
+          "Here. Two PP MAX, for keeping a straight face better than he did."
+        ],
+        "move": [
+          "The last word I've got is VIRIDIAN. ROCKET's old boss ran the GYM there, you know.",
+          "Find me there once you've earned the right to walk in."
+        ]
+      }
+    },
+    {
+      "key": "GAUNTLET",
+      "region": "KANTO",
+      "city": {
+        "map": "ViridianCity_hns",
+        "x": 45,
+        "y": 17,
+        "facing": "down",
+        "script": "HoennSeek_EventScript_JennyViridian"
+      },
+      "gate": [
+        {
+          "badges_min": 15
+        }
+      ],
+      "lead": {
+        "kind": "event",
+        "done": [
+          {
+            "flag": "FLAG_HOENN_JENNY_GAUNTLET_WON"
+          }
+        ]
+      },
+      "reward": [
+        "ITEM_ABILITY_PATCH",
+        1
+      ],
+      "mentions": [
+        {
+          "by": "BLUE (ViridianCity_Gym_EventScript_Blue)",
+          "flag": "FLAG_HOENN_JENNY_TOLD_GAUNTLET",
+          "text": [
+            "JENNY cleared the creeps off my doorstep? About time.",
+            "ARIANA kept asking me when the “real leader” was coming back. As if!"
+          ]
+        }
+      ],
+      "texts": {
+        "call": "OFFICER JENNY. I'm in VIRIDIAN, outside the GYM. Everyone ROCKET has left is gathering here. Come when you can walk into that GYM.",
+        "wait": [
+          "ROCKET's old boss ran this GYM. Everyone they've got left is drifting back here.",
+          "Come back once you've earned the right to walk in. Seven KANTO BADGES."
+        ],
+        "brief": [
+          "The GYM's leader was ROCKET's boss once. Everyone ROCKET has left in KANTO is gathering at his door tonight.",
+          "Grunts, PROTON, PETREL, and ARIANA and ARCHER at the front. They think he's coming back.",
+          "I'm going in, and I want you beside me. Once we start, there's no stopping to heal."
+        ],
+        "remind": "They're still at the GYM's door. Once we start there's no stopping to heal.",
+        "report": [
+          "Their boss had a son. Red hair, a temper. Left home young.",
+          "My sister in JOHTO asked you a boy's name at PROF. ELM's lab. {RIVAL}, wasn't it?",
+          "...Same boy. Funny how things come around. He's not his father. I hope he knows that.",
+          "This is for you. I won't need it. I'm a police officer, not a TRAINER."
+        ],
+        "move": "KANTO's yours to enjoy now, {PLAYER}. Thank you. I mean it.",
+        "already": "They're all beaten already? ...Then you've done my job for me."
+      }
+    },
+    {
+      "key": "ZIGZAGOON",
+      "region": "HOENN",
+      "city": {
+        "map": "OldaleTown",
+        "x": 7,
+        "y": 11,
+        "facing": "down"
+      },
+      "gate": [],
+      "lead": {
+        "kind": "talk",
+        "map": "Route101",
+        "x": 17,
+        "y": 10,
+        "facing": "left",
+        "gfx": "OBJ_EVENT_GFX_MON_BASE+SPECIES_ZIGZAGOON",
+        "species": "ZIGZAGOON"
+      },
+      "reward": [
+        "ITEM_NUGGET",
+        1
+      ],
+      "mentions": [
+        {
+          "by": "PROF. BIRCH (his lab, HoennSeek_EventScript_Birch)",
+          "flag": "FLAG_HOENN_JENNY_TOLD_ZIGZAGOON",
+          "text": [
+            "OFFICER JENNY tells me OLDALE's mystery gift-giver was a ZIGZAGOON. Ha!",
+            "One chased me up a tree once, you know. Maybe it just wanted to give me something."
+          ]
+        }
+      ],
+      "texts": {
+        "brief": [
+          "Hi there! I'm OFFICER JENNY!",
+          "...Oh? You look like you know me. No, we've never met! You probably met one of my sisters.",
+          "This is my very first posting, and I've already got a case!",
+          "Every morning, someone leaves little gifts on OLDALE's doorsteps. A pebble. An ORAN BERRY. A shiny bottle cap.",
+          "Nobody's hurt and nothing's missing. But a mystery is a mystery! The tracks lead to ROUTE 101. Would you take a look?"
+        ],
+        "remind": "The tracks zig, then zag, toward ROUTE 101. Whoever it is has small feet and a lot of energy.",
+        "lead": "The ZIGZAGOON drops a shiny bottle cap at your feet, wags its tail and zigzags off toward OLDALE!",
+        "report": [
+          "A ZIGZAGOON? With PICKUP! It finds things and brings them to people it likes. That's not a crime. That's adorable!",
+          "OLDALE's putting out a water bowl for it. Case closed! My first one! Here, it left this on my doorstep too."
+        ],
+        "move": [
+          "I took your POKéGEAR number for my report, by the way. Partners keep in touch!",
+          "They're sending me to DEWFORD next. Somebody keeps squashing the kids' sandcastles!"
+        ]
+      }
+    },
+    {
+      "key": "SANDCASTLES",
+      "region": "HOENN",
+      "city": {
+        "map": "DewfordTown",
+        "x": 5,
+        "y": 12,
+        "facing": "down"
+      },
+      "gate": [
+        {
+          "stamps_min": 2
+        }
+      ],
+      "lead": {
+        "kind": "talk",
+        "map": "Route106",
+        "x": 57,
+        "y": 12,
+        "facing": "down",
+        "gfx": "OBJ_EVENT_GFX_MON_BASE+SPECIES_MAKUHITA",
+        "species": "MAKUHITA"
+      },
+      "reward": [
+        "ITEM_SHELL_BELL",
+        1
+      ],
+      "mentions": [
+        {
+          "by": "BRAWLY (DewfordTown_Gym)",
+          "flag": "FLAG_HOENN_JENNY_TOLD_SANDCASTLES",
+          "text": [
+            "JENNY told me my MAKUHITA's been beating up the kids' sandcastles. It's got the spirit, at least!",
+            "We're building them a real fort this weekend. Big wave, big fort!"
+          ]
+        }
+      ],
+      "texts": {
+        "call": "It's OFFICER JENNY! I'm in DEWFORD now. Somebody squashes the kids' sandcastles every night. This town needs us!",
+        "wait": "It's OFFICER JENNY! DEWFORD's kids are upset, but I need a partner who knows HOENN. Come back once you've earned two HOENN BADGES!",
+        "brief": [
+          "{PLAYER}! Every morning, the sandcastles on DEWFORD's beach are flat. Squashed right in the middle, like a giant hand!",
+          "The kids are heartbroken. Someone was seen on ROUTE 106's beach at dawn. Could you go and ask around?"
+        ],
+        "remind": "Try ROUTE 106's beach, west of town, past GRANITE CAVE. Look for anyone with really big hands.",
+        "lead": "The MAKUHITA slaps the sand. Thwack! Thwack! It sees you, bows politely and waddles off toward the GYM.",
+        "report": [
+          "One of BRAWLY's MAKUHITA, practicing ARM THRUST on the sandcastles! It thought they were training targets.",
+          "BRAWLY bought the kids a bucket each and promised them a fort. They made this for you, to say thanks."
+        ],
+        "move": [
+          "I'm off to MAUVILLE next. Things keep vanishing off the MART's shelves, and nobody's ever there!",
+          "A real whodunit! Well, probably a POKéMON again. But still!"
+        ]
+      }
+    },
+    {
+      "key": "SHOPLIFTER",
+      "region": "HOENN",
+      "city": {
+        "map": "MauvilleCity",
+        "x": 25,
+        "y": 15,
+        "facing": "down"
+      },
+      "gate": [
+        {
+          "stamps_min": 3
+        }
+      ],
+      "lead": {
+        "kind": "wild",
+        "map": "Route118",
+        "x": 4,
+        "y": 8,
+        "facing": "down",
+        "gfx": "OBJ_EVENT_GFX_MON_BASE+SPECIES_KECLEON",
+        "species": "KECLEON",
+        "level": 48
+      },
+      "reward": [
+        "ITEM_MAX_POTION",
+        3
+      ],
+      "mentions": [
+        {
+          "by": "WATTSON (MauvilleCity_Gym)",
+          "flag": "FLAG_HOENN_JENNY_TOLD_SHOPLIFTER",
+          "text": [
+            "Wahahahaha! JENNY says the MART's thief was a KECLEON! Invisible, eh?",
+            "Maybe I'll hire one to sweep the static off my GYM floor! Wahahaha, I'm kidding!"
+          ]
+        }
+      ],
+      "texts": {
+        "call": "OFFICER JENNY, in MAUVILLE! Things vanish off the MART's shelves with nobody in the shop. I stayed up all night and saw nothing!",
+        "wait": "It's OFFICER JENNY. I'm staking out the MART, but it's slow going. Come back once you've earned three HOENN BADGES!",
+        "brief": [
+          "{PLAYER}! POKéBLOCKS, BERRIES, a whole box of LAVA COOKIES... all gone from the MART, and nobody was inside!",
+          "But there's a trail of crumbs heading east, toward ROUTE 118. Would you follow it? I'll keep an eye on the shelves."
+        ],
+        "remind": "Follow the crumbs east to ROUTE 118's grass. Look for anything that doesn't quite blend in.",
+        "lead": "A patch of grass has a red zigzag on it... The grass blinks! A KECLEON, cheeks stuffed with LAVA COOKIES!",
+        "lead_after": "The KECLEON drops the rest of the snacks. Its cheeks are still full.",
+        "lead_fled": "The KECLEON fades into the grass. Its red stripe still shows, though. It's around here somewhere.",
+        "report": [
+          "A KECLEON! It turned invisible and helped itself. No wonder I never saw anyone!",
+          "The MART put up a sign: NO SHOPLIFTING. THAT MEANS YOU, KECLEON. The owner wanted you to have these."
+        ],
+        "move": [
+          "Next stop, FORTREE. People there say a POKéMON brings bad luck.",
+          "I don't believe in bad luck. But I'd better go and check!"
+        ]
+      }
+    },
+    {
+      "key": "BAD_LUCK",
+      "region": "HOENN",
+      "city": {
+        "map": "FortreeCity",
+        "x": 8,
+        "y": 8,
+        "facing": "down"
+      },
+      "gate": [
+        {
+          "stamps_min": 5
+        }
+      ],
+      "lead": {
+        "kind": "event",
+        "done": [
+          {
+            "flag": "FLAG_HOENN_ABSOL_WOKEN"
+          }
+        ]
+      },
+      "reward": [
+        "ITEM_SCOPE_LENS",
+        1
+      ],
+      "mentions": [
+        {
+          "by": "WINONA (FortreeCity_Gym)",
+          "flag": "FLAG_HOENN_JENNY_TOLD_BAD_LUCK",
+          "text": [
+            "OFFICER JENNY asked me about ROUTE 120's ABSOL. I've seen it from the sky, right before storms.",
+            "I always land when I do. The sky tells you things, if you listen."
+          ]
+        }
+      ],
+      "texts": {
+        "call": "It's OFFICER JENNY, up in FORTREE! A boy here won't leave his treehouse. He says a white POKéMON on ROUTE 120 brings disasters!",
+        "wait": "OFFICER JENNY here! FORTREE's so pretty. The trees! But ROUTE 120 is rough for a rookie. Come back with five HOENN BADGES.",
+        "brief": [
+          "{PLAYER}! People say a white POKéMON with a black horn stands on ROUTE 120's ridge, and then something bad happens.",
+          "A little boy here is too scared to go outside. I don't do scared. Or rumors.",
+          "It shows up on stormy evenings. On ROUTE 120's storm day, would you find it and see what it's really doing?"
+        ],
+        "remind": "The white POKéMON stands on ROUTE 120's ridge when a storm rolls in. Evenings or nights, on the storm day.",
+        "already": [
+          "Wait, you've seen it already? The white one on ROUTE 120's ridge? It's an ABSOL!",
+          "And it shows up BEFORE the storms. Before! Hang on, let me write that down."
+        ],
+        "report": [
+          "An ABSOL. It senses disasters coming and tries to warn people. It isn't the bad luck. It's the warning!",
+          "I told the boy, and he's making a sign for the ridge: THANK YOU, ABSOL. Here's a lucky charm for you. Well, a SCOPE LENS."
+        ],
+        "move": [
+          "Last stop: PACIFIDLOG. The whole town floats, and every night the houses rock like cradles. Nobody can sleep!",
+          "My sisters would laugh, but a case is a case!"
+        ]
+      }
+    },
+    {
+      "key": "SNORING",
+      "region": "HOENN",
+      "city": {
+        "map": "PacifidlogTown",
+        "x": 10,
+        "y": 17,
+        "facing": "down"
+      },
+      "gate": [
+        {
+          "stamps_min": 7
+        }
+      ],
+      "lead": {
+        "kind": "event",
+        "done": [
+          {
+            "flag": "FLAG_HOENN_WAILORD_MOVED"
+          }
+        ]
+      },
+      "reward": [
+        "ITEM_NONE",
+        0
+      ],
+      "mentions": [
+        {
+          "by": "the girl on PACIFIDLOG's south raft (PacifidlogTown_EventScript_Girl)",
+          "flag": "FLAG_HOENN_JENNY_TOLD_SNORING",
+          "text": [
+            "OFFICER JENNY says the sea wasn't snoring. It was a WAILORD!",
+            "I slept all night last night. The whole town did!"
+          ]
+        }
+      ],
+      "texts": {
+        "call": "OFFICER JENNY, in PACIFIDLOG! The rafts rock all night, and there's a low rumble from the west. Like... snoring?",
+        "wait": "OFFICER JENNY! PACIFIDLOG floats, did you know? The rocking keeps everyone up. Come back with seven HOENN BADGES and help me listen.",
+        "brief": [
+          "{PLAYER}! Every night the rafts rock, and there's a deep rumble from the west. Brrrrr... Brrrrr...",
+          "The old folks say the sea is snoring. The sea doesn't snore. Something IN the sea does.",
+          "It's coming from the rocks off ROUTE 131. Would you go and find it? Bring something that knows big POKéMON."
+        ],
+        "remind": "The rumble comes from the rocks off ROUTE 131, west of here. Something big sleeps there. A WAILMER might know how to wake it.",
+        "already": [
+          "The sleeping WAILORD off ROUTE 131? You've woken it already?",
+          "So THAT's our snorer! I'll update my notes."
+        ],
+        "report": [
+          "A sleeping WAILORD, snoring so hard it rocked the whole town! Now it's awake and back at its atoll, and PACIFIDLOG can sleep.",
+          "Five cases, {PLAYER}. A ZIGZAGOON, a MAKUHITA, a KECLEON, an ABSOL and a WAILORD. Not one villain!"
+        ],
+        "move": [
+          "I'm staying in PACIFIDLOG. The people are kind, the sea is quiet, and somebody has to watch the rafts.",
+          "My sisters can keep TEAM ROCKET. This job is perfect for me. Thanks, partner."
+        ]
+      }
+    }
+  ]
+}

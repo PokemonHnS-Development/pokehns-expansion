@@ -54,8 +54,8 @@
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
-      "script": "Route10_EventScript_Zapdos",
-      "flag": "FLAG_HIDE_ZAPDOS"
+      "script": "HoennSeek_EventScript_ZapdosRoost",
+      "flag": "FLAG_HOENN_HIDE_ZAPDOS"
     },
     {
       "graphics_id": "OBJ_EVENT_GFX_HIKER_HNS",
@@ -193,7 +193,7 @@
       "x": 26,
       "y": 91,
       "elevation": 0,
-      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_type": "MOVEMENT_TYPE_JOG_IN_PLACE_DOWN",
       "movement_range_x": 0,
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
@@ -202,7 +202,7 @@
       "flag": "FLAG_NIGHT_POKEMON"
     },
     {
-      "graphics_id": "OBJ_EVENT_GFX_MON_BASE+SPECIES_ELECTRIKE",
+      "graphics_id": "OBJ_EVENT_GFX_MON_BASE+SPECIES_MAGNEMITE",
       "x": 29,
       "y": 25,
       "elevation": 0,
@@ -291,7 +291,116 @@
       "dest_warp_id": "1"
     }
   ],
-  "coord_events": [],
+  "coord_events": [
+    {
+      "type": "trigger",
+      "x": 3,
+      "y": 51,
+      "elevation": 0,
+      "var": "VAR_TEMP_6",
+      "var_value": "1",
+      "script": "HoennSeek_EventScript_ZapdosRoostCall"
+    },
+    {
+      "type": "trigger",
+      "x": 4,
+      "y": 51,
+      "elevation": 0,
+      "var": "VAR_TEMP_6",
+      "var_value": "1",
+      "script": "HoennSeek_EventScript_ZapdosRoostCall"
+    },
+    {
+      "type": "trigger",
+      "x": 5,
+      "y": 51,
+      "elevation": 0,
+      "var": "VAR_TEMP_6",
+      "var_value": "1",
+      "script": "HoennSeek_EventScript_ZapdosRoostCall"
+    },
+    {
+      "type": "trigger",
+      "x": 6,
+      "y": 51,
+      "elevation": 0,
+      "var": "VAR_TEMP_6",
+      "var_value": "1",
+      "script": "HoennSeek_EventScript_ZapdosRoostCall"
+    },
+    {
+      "type": "trigger",
+      "x": 7,
+      "y": 51,
+      "elevation": 0,
+      "var": "VAR_TEMP_6",
+      "var_value": "1",
+      "script": "HoennSeek_EventScript_ZapdosRoostCall"
+    },
+    {
+      "type": "trigger",
+      "x": 8,
+      "y": 51,
+      "elevation": 0,
+      "var": "VAR_TEMP_6",
+      "var_value": "1",
+      "script": "HoennSeek_EventScript_ZapdosRoostCall"
+    },
+    {
+      "type": "trigger",
+      "x": 3,
+      "y": 52,
+      "elevation": 0,
+      "var": "VAR_TEMP_6",
+      "var_value": "1",
+      "script": "HoennSeek_EventScript_ZapdosRoostCall"
+    },
+    {
+      "type": "trigger",
+      "x": 4,
+      "y": 52,
+      "elevation": 0,
+      "var": "VAR_TEMP_6",
+      "var_value": "1",
+      "script": "HoennSeek_EventScript_ZapdosRoostCall"
+    },
+    {
+      "type": "trigger",
+      "x": 5,
+      "y": 52,
+      "elevation": 0,
+      "var": "VAR_TEMP_6",
+      "var_value": "1",
+      "script": "HoennSeek_EventScript_ZapdosRoostCall"
+    },
+    {
+      "type": "trigger",
+      "x": 6,
+      "y": 52,
+      "elevation": 0,
+      "var": "VAR_TEMP_6",
+      "var_value": "1",
+      "script": "HoennSeek_EventScript_ZapdosRoostCall"
+    },
+    {
+      "type": "trigger",
+      "x": 7,
+      "y": 52,
+      "elevation": 0,
+      "var": "VAR_TEMP_6",
+      "var_value": "1",
+      "script": "HoennSeek_EventScript_ZapdosRoostCall"
+    },
+    {
+      "type": "trigger",
+      "x": 8,
+      "y": 52,
+      "elevation": 0,
+      "var": "VAR_TEMP_6",
+      "var_value": "1",
+      "script": "HoennSeek_EventScript_ZapdosRoostCall"
+    }
+  ],
   "bg_events": [
     {
       "type": "sign",
@@ -332,6 +441,20 @@
       "elevation": 0,
       "item": "ITEM_TM_ROCK_POLISH",
       "flag": "FLAG_HIDDEN_ITEM_ROUTE10_TM_ROCK_POLISH"
+    },
+    {
+      "type": "secret_base",
+      "x": 24,
+      "y": 81,
+      "elevation": 0,
+      "secret_base_id": "SECRET_BASE_HOENN_ROUTE10_SOUTH"
+    },
+    {
+      "type": "secret_base",
+      "x": 4,
+      "y": 17,
+      "elevation": 0,
+      "secret_base_id": "SECRET_BASE_HOENN_ROUTE10_NORTH"
     }
   ],
   "game_version": "hns",

@@ -1,4 +1,5 @@
 #include "global.h"
+#include "hoenn.h"
 #include "malloc.h"
 #include "battle_anim.h"
 #include "battle_pyramid.h"
@@ -40,6 +41,7 @@
 #include "trainer_hill.h"
 #include "util.h"
 #include "wild_encounter.h"
+#include "hoenn.h" // Hoenn & Seek 2.0 part 27b (HoennObjectPaletteSpecies)
 #include "constants/event_object_movement.h"
 #include "constants/abilities.h"
 #include "constants/battle.h"
@@ -260,6 +262,9 @@ static void (*const sCameraObjectFuncs[])(struct Sprite *) = {
 };
 
 #include "data/object_events/object_event_graphics.h"
+#include "data/object_events/hoenn_friend_pics.h" // Hoenn & Seek 2.1-13
+#include "data/object_events/hoenn_claude.h" // Hoenn & Seek 2.2-30
+#include "data/object_events/hoenn_people_pics.h" // Hoenn & Seek 2.2
 
 // movement type callbacks
 static void (*const sMovementTypeCallbacks[])(struct Sprite *) =
@@ -487,6 +492,12 @@ const u8 gInitialMovementTypeFacingDirections[NUM_MOVEMENT_TYPES] = {
 #include "data/object_events/object_event_subsprites.h"
 #include "data/object_events/object_event_graphics_info.h"
 #include "data/object_events/object_event_graphics_info_followers.h"
+#include "data/object_events/hoenn_friend_graphics_info.h" // Hoenn & Seek 2.1-13
+#include "data/object_events/hoenn_claude_graphics_info.h" // Hoenn & Seek 2.2-30
+#include "data/object_events/hoenn_people_graphics_info.h" // Hoenn & Seek 2.2
+#if IS_HNS
+#include "data/hoenn_kanga_baby.h" // Hoenn & Seek (2.0 part 30a)
+#endif
 
 static const struct SpritePalette sObjectEventSpritePalettes[] = {
     {gObjectEventPal_Npc1,                  OBJ_EVENT_PAL_TAG_NPC_1},
@@ -585,6 +596,13 @@ static const struct SpritePalette sObjectEventSpritePalettes[] = {
     {gObjectEventPal_Kris_hns, OBJ_EVENT_PAL_TAG_KRIS_HNS},
     {gObjectEventPal_KrisReflection_hns, OBJ_EVENT_PAL_TAG_KRIS_REFLECTION_HNS},
     {gObjectEventPal_AlolaOak_hns, OBJ_EVENT_PAL_TAG_ALOLA_OAK_HNS},
+    {gObjectEventPal_HypeBeastBridgette, OBJ_EVENT_PAL_TAG_HYPE_BEAST_BRIDGETTE}, // Hoenn & Seek 2.1-13
+    {gObjectEventPal_SkydiverAidan, OBJ_EVENT_PAL_TAG_SKYDIVER_AIDAN},
+    {gObjectEventPal_AthleteBrock, OBJ_EVENT_PAL_TAG_ATHLETE_BROCK},
+    {gObjectEventPal_Claude, OBJ_EVENT_PAL_TAG_CLAUDE}, // Hoenn & Seek 2.2-30
+    {gObjectEventPal_Ryan, OBJ_EVENT_PAL_TAG_RYAN}, // Hoenn & Seek 2.2
+    {gObjectEventPal_Dan, OBJ_EVENT_PAL_TAG_DAN},
+    {gObjectEventPal_OfficerJenny, OBJ_EVENT_PAL_TAG_OFFICER_JENNY}, // Hoenn & Seek 2.3 P11
 #endif // IS_HNS
 #if OW_FOLLOWERS_POKEBALLS
     {gObjectEventPal_MasterBall,            OBJ_EVENT_PAL_TAG_BALL_MASTER},
@@ -2130,7 +2148,11 @@ static u32 LoadDynamicFollowerPaletteFromGraphicsId(u16 graphicsId, struct Sprit
     u16 species = graphicsId & OBJ_EVENT_MON_SPECIES_MASK;
     bool32 shiny = graphicsId & OBJ_EVENT_MON_SHINY;
     bool32 female = graphicsId & OBJ_EVENT_MON_FEMALE;
-    u8 paletteNum = LoadDynamicFollowerPalette(species, shiny, female);
+    u8 paletteNum;
+#if IS_HNS
+    species = HoennFollowerPaletteSpecies(species); // Hoenn & Seek (2.0 part 30a)
+#endif
+    paletteNum = LoadDynamicFollowerPalette(species, shiny, female);
     if (template)
     {
         template->paletteTag = species + OBJ_EVENT_MON;
@@ -2288,6 +2310,10 @@ struct ObjectEvent *GetFollowerObject(void)
 const struct ObjectEventGraphicsInfo *SpeciesToGraphicsInfo(u32 species, bool32 shiny, bool32 female)
 {
     const struct ObjectEventGraphicsInfo *graphicsInfo = NULL;
+#if IS_HNS
+    if (HoennIsKangaBabyGfx(species)) // Hoenn & Seek (2.0 part 30a)
+        return &sHoennKangaBabyGraphicsInfo;
+#endif
 #if OW_POKEMON_OBJECT_EVENTS
     switch (species)
     {
@@ -2323,6 +2349,10 @@ const struct ObjectEventGraphicsInfo *SpeciesToGraphicsInfo(u32 species, bool32 
 static u32 LoadDynamicFollowerPalette(u32 species, bool32 shiny, bool32 female)
 {
     u32 paletteNum;
+#if IS_HNS
+    species = HoennFollowerPaletteSpecies(species); // Hoenn & Seek (2.0 part 30a)
+    species = HoennObjectPaletteSpecies(species); // Hoenn & Seek 2.0 part 27b: forms sharing a palette share its tag
+#endif
     // Use standalone palette, unless entry is OOB or NULL (fallback to front-sprite-based)
 #if OW_POKEMON_OBJECT_EVENTS == TRUE && OW_PKMN_OBJECTS_SHARE_PALETTES == FALSE
     if ((shiny && gSpeciesInfo[species].overworldPalette)
@@ -2494,6 +2524,10 @@ static bool8 GetMonInfo(struct Pokemon *mon, u32 *species, bool32 *shiny, bool32
 // Retrieve graphic information about the following pokemon, if any
 bool8 GetFollowerInfo(u32 *species, bool32 *shiny, bool32 *female)
 {
+#if IS_HNS
+    if (HoennFollowerOverride(species, shiny, female)) // Hoenn & Seek (2.0 part 30a): the Kangaskhan baby
+        return TRUE;
+#endif
     return GetMonInfo(GetFirstLiveMon(), species, shiny, female);
 }
 
@@ -3974,6 +4008,12 @@ void SetObjectEventDirection(struct ObjectEvent *objectEvent, enum Direction dir
 
 static const u8 *GetObjectEventScriptPointerByLocalIdAndMap(u8 localId, u8 mapNum, u8 mapGroup)
 {
+#if IS_HNS
+    if (localId == OBJ_EVENT_ID_FOLLOWER && HoennFollowerScript() != NULL) // Hoenn & Seek (2.0 part 30a)
+        return HoennFollowerScript();
+    if (localId == LOCALID_HOENN_SILVER_STARTER) // Hoenn & Seek (2.1-09)
+        return HoennSeek_EventScript_SilverStarter;
+#endif
     if (localId == OBJ_EVENT_ID_FOLLOWER)
         return EventScript_Follower;
     return GetObjectEventTemplateByLocalIdAndMap(localId, mapNum, mapGroup)->script;
@@ -7011,6 +7051,9 @@ u32 GetObjectObjectCollidesWith(struct ObjectEvent *objectEvent, s16 x, s16 y, b
         curObject = &gObjectEvents[i];
         if (curObject->active && (curObject->movementType != MOVEMENT_TYPE_FOLLOW_PLAYER || objectEvent != &gObjectEvents[gPlayerAvatar.objectEventId]) && curObject != objectEvent
          && !FollowerNPC_IsCollisionExempt(curObject, objectEvent)
+#if IS_HNS
+         && !HoennPangeaPassesThrough(curObject) // Hoenn & Seek 2.2 fixes: an underground DIGLETT doesn't block its tile
+#endif
          )
         {
             // check for collision if curObject is active, not the object in question, and not exempt from collisions

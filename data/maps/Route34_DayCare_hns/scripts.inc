@@ -198,7 +198,7 @@ Route34_DayCare_EventScript_Ditto::
 	end
 
 Route34_DayCare_Text_Ditto:
-	.string "DITTO: Tto!$"
+	.string "Tto!$"
 
 Route34_EventScript_DaycareMan::
 	lock
@@ -278,6 +278,7 @@ Route34_EventScript_CheckOnTwoMons::
 Route34_DayCare_EventScript_DaycareWoman::
 	lock
 	faceplayer
+	call HoennSeek_EventScript_DaycareHappiny @ Hoenn & Seek 2.2.1: her CHANSEY's egg, after your first hatch
 	specialvar VAR_RESULT, IsPartyLimitChallengeActive @ tx_randomizer_and_challenges
 	goto_if_eq VAR_RESULT, TRUE, Route34_DayCare_EventScript_ClosedForChallenge
 	specialvar VAR_RESULT, GetDaycareState

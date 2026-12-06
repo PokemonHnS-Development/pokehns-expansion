@@ -55,5 +55,5 @@ BattleFrontier_PokemonCenter_1F_Text_GoingThroughEveryChallenge_hns:
 	.string "challenge with just this baby!$"
 
 BattleFrontier_PokemonCenter_1F_Text_Skitty_hns:
-	.string "SKITTY: Mya myaaah!$"
+	.string "Mya myaaah!$"
 

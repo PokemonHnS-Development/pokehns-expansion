@@ -21,5 +21,5 @@ SSAnne_B1F_Room5_Text_MachokeHasStrengthToMoveRocks::
 	.string "big rocks!$"
 
 SSAnne_B1F_Room5_Text_Machoke::
-	.string "MACHOKE: Gwoh! Goggoh!$"
+	.string "Gwoh! Goggoh!$"
 

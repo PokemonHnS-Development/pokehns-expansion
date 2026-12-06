@@ -10,6 +10,7 @@
 #include "battle_hold_effects.h"
 #include "battle_interface.h"
 #include "battle_main.h"
+#include "hoenn.h" // Hoenn & Seek
 #include "battle_message.h"
 #include "battle_pyramid.h"
 #include "battle_scripts.h"
@@ -481,6 +482,10 @@ const struct TrainerClass gTrainerClasses[TRAINER_CLASS_COUNT] =
     [TRAINER_CLASS_PROFESSOR_HNS] =        { _("{PKMN} PROF."), 25, BALL_FRIEND},
     [TRAINER_CLASS_DEVELOPER_HNS] =        { _("DEVELOPER"), 50, BALL_MASTER},
     [TRAINER_CLASS_PYRAMID_KING_HNS] =     { _("PYRAMID KING") },
+    // Hoenn & Seek 2.1-12: the friend trainers (prize money only, so a generous rate)
+    [TRAINER_CLASS_HYPE_BEAST] =           { _("HYPE BEAST"), 25 },
+    [TRAINER_CLASS_SKYDIVER] =             { _("SKYDIVER"), 25 },
+    [TRAINER_CLASS_ATHLETE] =              { _("ATHLETE"), 25 },
 };
 
 static void (*const sTurnActionsFuncsTable[])(void) =
@@ -2064,7 +2069,7 @@ u8 CreateNPCTrainerPartyFromTrainer(struct Pokemon *party, const struct Trainer 
                 #if RANDOMIZER_AVAILABLE == TRUE
                 species = RandomizeTrainerMon(trainer->trainerClass, i, monsCount, species);
                 #endif
-                CreateMon(&party[i], species, partyData[monIndex].lvl, personalityValue, otId);
+                CreateMon(&party[i], species, HOENN_TRAINER_MON_LEVEL(trainer, partyData[monIndex].lvl), personalityValue, otId); // Hoenn & Seek: gym scaling
             }
             SetMonData(&party[i], MON_DATA_HELD_ITEM, &partyData[monIndex].heldItem);
 
@@ -2158,6 +2163,12 @@ u8 CreateNPCTrainerPartyFromTrainer(struct Pokemon *party, const struct Trainer 
             u8 ev = GetCurrentTrainerEVs();
             for (i = 0; i < monsCount; i++)
             {
+#if IS_HNS
+                // Hoenn & Seek 2.1.1: the setting raises EVs but never lowers a trainer's own
+                // build (leaders, Elite Fours, elites, Red...: tools/hoenn/gen_trainer_builds.py).
+                HoennApplyTrainerEvSetting(&party[i], ev);
+                continue;
+#endif
                 SetMonData(&party[i], MON_DATA_HP_EV, &ev);
                 SetMonData(&party[i], MON_DATA_SPEED_EV, &ev);
                 if (GetMonData(&party[i], MON_DATA_ATK) > GetMonData(&party[i], MON_DATA_SPATK))
@@ -4591,7 +4602,8 @@ static void HandleTurnActionSelectionState(void)
                 }
 
                 if (gBattleTypeFlags & BATTLE_TYPE_TRAINER
-                    && gBattleTypeFlags & (BATTLE_TYPE_FRONTIER | BATTLE_TYPE_TRAINER_HILL)
+                    && (gBattleTypeFlags & (BATTLE_TYPE_FRONTIER | BATTLE_TYPE_TRAINER_HILL)
+                     || HOENN_IS_FRIEND_BATTLE()) // Hoenn & Seek 2.1-12: a friend's battle asks like the Frontier
                     && gBattleResources->bufferB[battler][1] == B_ACTION_RUN)
                 {
                     gSelectionBattleScripts[battler] = BattleScript_AskIfWantsToForfeitMatch;
@@ -5759,7 +5771,7 @@ static void HandleEndTurn_RanFromBattle(void)
         gBattleOutcome = B_OUTCOME_FORFEITED;
         gSaveBlock2Ptr->frontier.disableRecordBattle = TRUE;
     }
-    else if (gBattleTypeFlags & BATTLE_TYPE_TRAINER_HILL)
+    else if (gBattleTypeFlags & BATTLE_TYPE_TRAINER_HILL || HOENN_IS_FRIEND_BATTLE()) // Hoenn & Seek 2.1-12: no money lost
     {
         gBattlescriptCurrInstr = BattleScript_PrintPlayerForfeited;
         gBattleOutcome = B_OUTCOME_FORFEITED;

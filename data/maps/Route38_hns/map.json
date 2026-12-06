@@ -280,6 +280,13 @@
       "elevation": 0,
       "dest_map": "MAP_GATE_ECRUTEAK_CITY_ROUTE38_HNS",
       "dest_warp_id": "1"
+    },
+    {
+      "x": 34,
+      "y": 41,
+      "elevation": 0,
+      "dest_map": "MAP_ROUTE38_MOOMOO_STOREROOM_HOENN",
+      "dest_warp_id": "0"
     }
   ],
   "coord_events": [],
@@ -315,6 +322,13 @@
       "elevation": 0,
       "item": "ITEM_MAX_POTION",
       "flag": "FLAG_HIDDEN_ITEM_ROUTE38_MAX_POTION"
+    },
+    {
+      "type": "secret_base",
+      "x": 22,
+      "y": 22,
+      "elevation": 0,
+      "secret_base_id": "SECRET_BASE_HOENN_ROUTE38"
     }
   ],
   "game_version": "hns",

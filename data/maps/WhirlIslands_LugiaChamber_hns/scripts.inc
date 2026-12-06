@@ -18,6 +18,7 @@ WhirlIslands_LugiaChamber_MapScript_LugiaPostStoryGone::
 	end
 
 WhirlIslands_LugiaChamber_MapScript_LugiaPostStoryEncounter::
+	goto_if_unset FLAG_HOENN_LUGIA_SHRINE_OPEN, HoennSeek_EventScript_LugiaChamberAsleep @ Hoenn & Seek 2.0 part 34b: the lagoon's shrine (hoenn_lane_a.inc)
 	setflag FLAG_HIDE_WHIRL_ISLANDS_KIMONO_GIRLS
 	clearflag FLAG_HIDE_LUGIA
 	setobjectxyperm LOCALID_LUGIA, 29, 12
@@ -183,6 +184,8 @@ WhirlIslands_LugiaChamber_EventScript_Lugia::
 	waitstate
 	clearflag FLAG_SYS_CTRL_OBJ_DELETE
 	setvar VAR_LAST_TALKED, LOCALID_LUGIA
+	setvar VAR_0x8004, FLAG_HOENN_RESPAWN_LUGIA @ Hoenn & Seek 2.3 P16: knocked out = back tomorrow
+	special HoennRespawnBattleEnded
 	specialvar VAR_RESULT, GetBattleOutcome
 	goto_if_eq VAR_RESULT, B_OUTCOME_RAN, WhirlIslands_LugiaChamber_EventScript_RanFromLugia
 	goto_if_eq VAR_RESULT, B_OUTCOME_PLAYER_TELEPORTED, WhirlIslands_LugiaChamber_EventScript_RanFromLugia
@@ -210,6 +213,8 @@ WhirlIslands_LugiaChamber_EventScript_LugiaPostgame::
 	waitstate
 	clearflag FLAG_SYS_CTRL_OBJ_DELETE
 	setvar VAR_LAST_TALKED, LOCALID_LUGIA
+	setvar VAR_0x8004, FLAG_HOENN_RESPAWN_LUGIA @ Hoenn & Seek 2.3 P16: knocked out = back tomorrow
+	special HoennRespawnBattleEnded
 	specialvar VAR_RESULT, GetBattleOutcome
 	goto_if_eq VAR_RESULT, B_OUTCOME_RAN, WhirlIslands_LugiaChamber_EventScript_RanFromLugia
 	goto_if_eq VAR_RESULT, B_OUTCOME_PLAYER_TELEPORTED, WhirlIslands_LugiaChamber_EventScript_RanFromLugia

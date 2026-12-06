@@ -35,6 +35,7 @@
 #include "constants/field_tasks.h"
 #include "constants/field_weather.h"
 #include "constants/flags.h"
+#include "constants/hoenn_phone.h"
 #include "constants/follower_npc.h"
 #include "constants/frontier_util.h"
 #include "constants/game_stat.h"
@@ -294,6 +295,79 @@ gStdScripts_End::
 	.include "data/maps/LilycoveCity_LilycoveMuseum_2F/scripts.inc"
 	.include "data/maps/LilycoveCity_ContestLobby/scripts.inc"
 	.include "data/maps/LilycoveCity_ContestLobby_hns/scripts.inc"
+	.include "data/maps/LilycoveCity_ContestLobby_hoenn/scripts.inc" @ Hoenn & Seek
+	.include "data/maps/LilycoveCity_ContestHall_hoenn/scripts.inc" @ Hoenn & Seek
+	.include "data/maps/SaffronCity_ReporterHouse_hoenn/scripts.inc" @ Hoenn & Seek 2.0 (generated building)
+	.include "data/maps/SaffronCity_PsychicFamily_hoenn/scripts.inc" @ Hoenn & Seek 2.0 (generated building)
+	.include "data/maps/SaffronCity_SilphFamily_hoenn/scripts.inc" @ Hoenn & Seek 2.0 (generated building)
+	.include "data/maps/SaffronCity_DojoMaster_hoenn/scripts.inc" @ Hoenn & Seek 2.0 (generated building)
+	.include "data/maps/SaffronCity_DollHouse_hoenn/scripts.inc" @ Hoenn & Seek 2.0 (generated building)
+	.include "data/maps/SaffronCity_TrainStaff_2F_hoenn/scripts.inc" @ Hoenn & Seek 2.0 (generated building)
+	.include "data/maps/SaffronCity_TrainStaff_1F_hoenn/scripts.inc" @ Hoenn & Seek 2.0 (generated building)
+	.include "data/maps/SaffronCity_PsychicSchool_2F_hoenn/scripts.inc" @ Hoenn & Seek 2.0 (generated building)
+	.include "data/maps/SaffronCity_PsychicSchool_1F_hoenn/scripts.inc" @ Hoenn & Seek 2.0 (generated building)
+	.include "data/maps/SaffronCity_SilphAnnex_2F_hoenn/scripts.inc" @ Hoenn & Seek 2.0 (generated building)
+	.include "data/maps/SaffronCity_SilphAnnex_1F_hoenn/scripts.inc" @ Hoenn & Seek 2.0 (generated building)
+	.include "data/maps/CeladonCity_ArtStudio_hoenn/scripts.inc" @ Hoenn & Seek 2.0 (generated building)
+	.include "data/maps/CeladonCity_StaffDorm_hoenn/scripts.inc" @ Hoenn & Seek 2.0 (generated building)
+	.include "data/maps/CeladonCity_StockHouse_hoenn/scripts.inc" @ Hoenn & Seek 2.0 (generated building)
+	.include "data/maps/CeladonCity_Perfumer_hoenn/scripts.inc" @ Hoenn & Seek 2.0 (generated building)
+	.include "data/maps/ViridianCity_Herbalist_hoenn/scripts.inc" @ Hoenn & Seek 2.0 (generated building)
+	.include "data/maps/VermilionCity_Bunkhouse_hoenn/scripts.inc" @ Hoenn & Seek 2.0 (generated building)
+	.include "data/maps/CeruleanCity_FieldStation_hoenn/scripts.inc" @ Hoenn & Seek 2.0 (generated building)
+	.include "data/maps/CeruleanCity_BerryFarmer_hoenn/scripts.inc" @ Hoenn & Seek 2.0 (generated building)
+	.include "data/maps/CeruleanCity_SwimCoach_hoenn/scripts.inc" @ Hoenn & Seek 2.0 (generated building)
+	.include "data/maps/EcruteakCity_WoodsmansHut_hoenn/scripts.inc" @ Hoenn & Seek 2.0 (generated building)
+	.include "data/maps/EcruteakCity_LanternMaker_hoenn/scripts.inc" @ Hoenn & Seek 2.0 (generated building)
+	.include "data/maps/EcruteakCity_CalligraphySchool_hoenn/scripts.inc" @ Hoenn & Seek 2.0 (generated building)
+	.include "data/maps/EcruteakCity_TeaHouse_2F_hoenn/scripts.inc" @ Hoenn & Seek 2.0 (generated building)
+	.include "data/maps/EcruteakCity_TeaHouse_1F_hoenn/scripts.inc" @ Hoenn & Seek 2.0 (generated building)
+	.include "data/maps/CianwoodCity_ShellHouse_hoenn/scripts.inc" @ Hoenn & Seek 2.0 (generated building)
+	.include "data/maps/Route45_BeekeeperHouse_hoenn/scripts.inc" @ Hoenn & Seek 2.0 (generated building)
+	.include "data/maps/MelemeleIsle_SurfShop_hoenn/scripts.inc" @ Hoenn & Seek 2.0 (generated building)
+	.include "data/maps/MelemeleIsle_IslandHome_hoenn/scripts.inc" @ Hoenn & Seek 2.0 (generated building)
+	.include "data/maps/CeladonCity_FloristsHouse_hoenn/scripts.inc" @ Hoenn & Seek 2.0 (generated building)
+	.include "data/maps/Route6_EngineersHouse_hoenn/scripts.inc" @ Hoenn & Seek 2.0 (generated building)
+	.include "data/maps/Route6_BugClub_hoenn/scripts.inc" @ Hoenn & Seek 2.0 (generated building)
+	.include "data/maps/BellchimeTrail_Lodge_hoenn/scripts.inc" @ Hoenn & Seek 2.0 (generated building)
+	.include "data/maps/Route38_MoomooStoreroom_hoenn/scripts.inc" @ Hoenn & Seek 2.0 (generated building)
+	.include "data/maps/Route34_BreedersHouse_hoenn/scripts.inc" @ Hoenn & Seek 2.0 (generated building)
+	.include "data/maps/EcruteakCity_DanceTeacher_hoenn/scripts.inc" @ Hoenn & Seek 2.0 (generated building)
+	.include "data/maps/OlivineCity_KeepersHouse_hoenn/scripts.inc" @ Hoenn & Seek 2.0 (generated building)
+	.include "data/maps/OlivineCity_Shipwright_hoenn/scripts.inc" @ Hoenn & Seek 2.0 (generated building)
+	.include "data/maps/OlivineCity_TackleShop_hoenn/scripts.inc" @ Hoenn & Seek 2.0 (generated building)
+	.include "data/maps/OlivineCity_CaptainsHouse_hoenn/scripts.inc" @ Hoenn & Seek 2.0 (generated building)
+	.include "data/maps/OlivineCity_SailorsHouse_hoenn/scripts.inc" @ Hoenn & Seek 2.0 (generated building)
+	.include "data/maps/OlivineCity_HarborOffice_hoenn/scripts.inc" @ Hoenn & Seek 2.0 (generated building)
+	.include "data/maps/Route34_FishingShack_hoenn/scripts.inc" @ Hoenn & Seek 2.0 (generated building)
+	.include "data/maps/TidalStrait_West_hoenn/scripts.inc" @ Hoenn & Seek 2.0 part 14
+	.include "data/maps/TidalStrait_East_hoenn/scripts.inc" @ Hoenn & Seek 2.0 part 14
+	.include "data/maps/Route46_Meadow_hoenn/scripts.inc" @ Hoenn & Seek 2.0 part 15a
+	.include "data/maps/Route25_Garden_hoenn/scripts.inc" @ Hoenn & Seek 2.0 part 16
+	.include "data/maps/Route6_Hideout_hoenn/scripts.inc" @ Hoenn & Seek 2.0 part 17
+	.include "data/maps/Route113_Grotto_hoenn/scripts.inc" @ Hoenn & Seek 2.0 part 20
+	.include "data/maps/Route119_Orchard_hoenn/scripts.inc" @ Hoenn & Seek 2.0 part 21
+	.include "data/maps/Route131_Atoll_hoenn/scripts.inc" @ Hoenn & Seek 2.0 part 22b
+	.include "data/maps/MeteorFalls_Clifftop_hoenn/scripts.inc" @ Hoenn & Seek 2.0 part 23
+	.include "data/maps/Route124_Trench_hoenn/scripts.inc" @ Hoenn & Seek 2.0 part 25a
+	.include "data/maps/ShoalCave_IceChamber_hoenn/scripts.inc" @ Hoenn & Seek 2.0 part 26a
+	.include "data/maps/RuinsOfAlph_Sanctum_hoenn/scripts.inc" @ Hoenn & Seek 2.0 part 28
+	.include "data/maps/Route41_Lagoon_hoenn/scripts.inc" @ Hoenn & Seek 2.0 part 32
+	.include "data/maps/Pangea_Edge_hoenn/scripts.inc" @ Hoenn & Seek 2.2-12
+	.include "data/maps/Pangea_Highlands_hoenn/scripts.inc" @ Hoenn & Seek 2.2-14
+	.include "data/maps/Pangea_Dunes_hoenn/scripts.inc" @ Hoenn & Seek 2.2-15
+	.include "data/maps/Pangea_Ember_hoenn/scripts.inc" @ Hoenn & Seek 2.2-16
+	.include "data/maps/Pangea_Frost_hoenn/scripts.inc" @ Hoenn & Seek 2.2-17
+	.include "data/maps/Pangea_Forest_hoenn/scripts.inc" @ Hoenn & Seek 2.2-13
+	.include "data/maps/Pangea_Riverlands_hoenn/scripts.inc" @ Hoenn & Seek 2.2-18
+	.include "data/maps/Pangea_Shore_hoenn/scripts.inc" @ Hoenn & Seek 2.2-19
+	.include "data/maps/Pangea_Deep_hoenn/scripts.inc" @ Hoenn & Seek 2.2-20
+	.include "data/maps/Pangea_Caverns_hoenn/scripts.inc" @ Hoenn & Seek 2.2-21
+	.include "data/maps/Pangea_Ruins_hoenn/scripts.inc" @ Hoenn & Seek 2.2-22
+	.include "data/maps/Pangea_Heart_hoenn/scripts.inc" @ Hoenn & Seek 2.2-23
+	.include "data/scripts/hoenn_pangea_joins.inc" @ Hoenn & Seek 2.2-13: edge triggers between Pangea maps (generated)
+	.include "data/maps/Pangea_Test_hoenn/scripts.inc" @ Hoenn & Seek 2.2-07 (streaming test map)
+	.include "data/maps/Pangea_TestB_hoenn/scripts.inc" @ Hoenn & Seek 2.2-09 (behaviours B test map)
 	.include "data/maps/LilycoveCity_ContestHall/scripts.inc"
 	.include "data/maps/LilycoveCity_ContestHall_hns/scripts.inc"
 	.include "data/maps/LilycoveCity_PokemonCenter_1F/scripts.inc"
@@ -1054,6 +1128,56 @@ gStdScripts_End::
 	.include "data/scripts/std_msgbox.inc"
 	.include "data/scripts/trainer_battle.inc"
 	.include "data/scripts/new_game.inc"
+	.include "data/scripts/hoenn_new_game.inc" @ Hoenn & Seek
+	.include "data/scripts/hoenn_ferry.inc" @ Hoenn & Seek
+	.include "data/scripts/hoenn_story.inc" @ Hoenn & Seek
+	.include "data/scripts/hoenn_dialogue.inc" @ Hoenn & Seek
+	.include "data/scripts/hoenn_mind_reader.inc" @ Hoenn & Seek
+	.include "data/scripts/hoenn_trainers.inc" @ Hoenn & Seek
+	.include "data/scripts/hoenn_gyms.inc" @ Hoenn & Seek
+	.include "data/scripts/hoenn_teams.inc" @ Hoenn & Seek
+	.include "data/scripts/hoenn_arrival.inc" @ Hoenn & Seek
+	.include "data/scripts/hoenn_phone.inc" @ Hoenn & Seek
+	.include "data/scripts/hoenn_safari.inc" @ Hoenn & Seek
+	.include "data/scripts/hoenn_gifts.inc" @ Hoenn & Seek
+	.include "data/scripts/hoenn_ow_mons.inc" @ Hoenn & Seek
+	.include "data/scripts/hoenn_debug.inc" @ Hoenn & Seek 2.0
+	.include "data/scripts/hoenn_weekday.inc" @ Hoenn & Seek 2.0 part 3
+	.include "data/scripts/hoenn_followers.inc" @ Hoenn & Seek 2.0 part 4b
+	.include "data/scripts/hoenn_hints.inc" @ Hoenn & Seek 2.0 part 7 (generated)
+	.include "data/scripts/hoenn_buildings.inc" @ Hoenn & Seek 2.0 parts 8b-11
+	.include "data/scripts/hoenn_bases.inc" @ Hoenn & Seek 2.0 part 13a
+	.include "data/scripts/hoenn_starters.inc" @ Hoenn & Seek 2.0 part 15a
+	.include "data/scripts/hoenn_kanto_starters.inc" @ Hoenn & Seek 2.0 part 16
+	.include "data/scripts/hoenn_species.inc" @ Hoenn & Seek 2.0 part 18
+	.include "data/scripts/hoenn_hidden.inc" @ Hoenn & Seek 2.0 part 20
+	.include "data/scripts/hoenn_cipher.inc" @ Hoenn & Seek 2.0 part 27a
+	.include "data/scripts/hoenn_lane_a.inc" @ Hoenn & Seek 2.0, builder lane A (parts 27b+)
+	.include "data/scripts/hoenn_johto_legends.inc" @ Hoenn & Seek 2.0 part 35b (lane A)
+	.include "data/scripts/hoenn_lane_b.inc" @ Hoenn & Seek 2.0, builder lane B (parts 31b+)
+	.include "data/scripts/hoenn_2_1_lane_a.inc" @ Hoenn & Seek 2.1, builder lane A
+	.include "data/scripts/hoenn_neighbor_towns.inc" @ Hoenn & Seek 2.1-16 (lane A): ETHAN/LYRA in person
+	.include "data/scripts/hoenn_organizer.inc" @ Hoenn & Seek 2.1-32 (lane A): ANAMARIA sorts your PC boxes
+	.include "data/scripts/hoenn_dan.inc" @ Hoenn & Seek 2.1-31 (lane A): DAN, the history broadcaster
+	.include "data/scripts/hoenn_ev_editor.inc" @ Hoenn & Seek (Nov 29): SERA and SOLA move or clear effort values
+	.include "data/scripts/hoenn_move_tutor.inc" @ Hoenn & Seek (Nov 29): MAVIS teaches egg and event moves
+	.include "data/scripts/hoenn_dan_texts.inc" @ (his episodes; generated by tools/hoenn/gen_hoenn_dan.py)
+	.include "data/scripts/hoenn_wallpapers.inc" @ Hoenn & Seek 2.1-33 (lane A): box wallpapers' news
+	.include "data/scripts/hoenn_2_1_lane_b.inc" @ Hoenn & Seek 2.1, builder lane B
+	.include "data/scripts/hoenn_tweaks.inc" @ Hoenn & Seek 2.1.3: small changes from playtests
+	.include "data/scripts/hoenn_pangea_lane_a.inc" @ Hoenn & Seek 2.2 (Pangea), builder lane A
+	.include "data/scripts/hoenn_pangea_claude.inc" @ Hoenn & Seek 2.2-30: CLAUDE, the finale and the credits (lane A)
+	.include "data/scripts/hoenn_pangea_lane_b.inc" @ Hoenn & Seek 2.2 (Pangea), builder lane B
+	.include "data/scripts/hoenn_pangea_lines.inc" @ Hoenn & Seek 2.2-09: what Pangea Pokémon say (generated)
+	.include "data/scripts/hoenn_hm10.inc" @ Hoenn & Seek 2.3 P13: SABRINA gives HM10 TELEPORT
+	.include "data/scripts/hoenn_post_emerald.inc" @ Hoenn & Seek 2.3 P10: post-Emerald Hoenn on display
+	.include "data/scripts/hoenn_festivals.inc" @ Hoenn & Seek 2.3 P6: festival days
+	.include "data/scripts/hoenn_respawn.inc" @ Hoenn & Seek 2.3 P16: unique Pokémon come back
+	.include "data/scripts/hoenn_chains_23.inc" @ Hoenn & Seek 2.3 P9: more weekend chains
+	.include "data/scripts/hoenn_bases_23.inc" @ Hoenn & Seek 2.3 P2a: secret bases start in GOLDENROD
+	.include "data/scripts/hoenn_221.inc" @ Hoenn & Seek 2.2.1: Brock's v2.2 playtest fixes (trade-evolution rewards)
+	.include "data/scripts/hoenn_jenny.inc" @ Hoenn & Seek 2.3 P11: OFFICER JENNY's city cases
+	.include "data/scripts/hoenn_cruise.inc" @ Hoenn & Seek 2.3 P17: the S.S. TIDAL's weekend cruise
 	.include "data/scripts/hall_of_fame.inc"
 	.include "data/scripts/hall_of_fame_frlg.inc"
 
@@ -1839,6 +1963,7 @@ EventScript_PalletTown_PlayersHouse_2F_TurnOnPC::
 	.include "data/scripts/lilycove_lady.inc"
 	.include "data/text/match_call.inc"
 	.include "data/text/match_call_hns.inc"
+	.include "data/text/match_call_hoenn.inc" @ Hoenn & Seek
 	.include "data/scripts/mom_savings.inc"
 	.include "data/scripts/apprentice.inc"
 	.include "data/text/apprentice.inc"

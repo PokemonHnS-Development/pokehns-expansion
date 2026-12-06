@@ -12,7 +12,7 @@
   "allow_escaping": false,
   "allow_running": false,
   "show_map_name": false,
-  "battle_scene": "MAP_BATTLE_SCENE_GYM",
+  "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
   "connections": null,
   "object_events": [
     {
@@ -27,7 +27,7 @@
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
       "script": "PetalburgCity_Gym_EventScript_Norman",
-      "flag": "FLAG_HIDE_PETALBURG_GYM_NORMAN"
+      "flag": "FLAG_HOENN_WEEKEND_GYM_NORMAN"
     },
     {
       "graphics_id": "OBJ_EVENT_GFX_WOMAN_5",
@@ -130,7 +130,7 @@
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
-      "script": "PetalburgCity_Gym_EventScript_GymGuide",
+      "script": "HoennSeek_EventScript_WeekendGuide_NORMAN",
       "flag": "FLAG_HIDE_PETALBURG_GYM_GREETER"
     },
     {
@@ -160,6 +160,19 @@
       "trainer_sight_or_berry_tree_id": "0",
       "script": "0x0",
       "flag": "FLAG_HIDE_PETALBURG_GYM_WALLYS_DAD"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_MON_BASE+SPECIES_SLAKING",
+      "x": 5,
+      "y": 2,
+      "elevation": 0,
+      "movement_type": "MOVEMENT_TYPE_WALK_IN_PLACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "HoennSeek_EventScript_TrainerFollower",
+      "flag": "FLAG_HOENN_WEEKEND_GYM_NORMAN"
     }
   ],
   "warp_events": [
@@ -171,7 +184,7 @@
       "dest_warp_id": "2"
     },
     {
-      "x": 5,
+      "x": 6,
       "y": 111,
       "elevation": 3,
       "dest_map": "MAP_PETALBURG_CITY",
@@ -185,14 +198,7 @@
       "dest_warp_id": "3"
     },
     {
-      "x": 7,
-      "y": 85,
-      "elevation": 3,
-      "dest_map": "MAP_PETALBURG_CITY_GYM",
-      "dest_warp_id": "2"
-    },
-    {
-      "x": 6,
+      "x": 8,
       "y": 85,
       "elevation": 3,
       "dest_map": "MAP_PETALBURG_CITY_GYM",
@@ -200,6 +206,13 @@
     },
     {
       "x": 7,
+      "y": 85,
+      "elevation": 3,
+      "dest_map": "MAP_PETALBURG_CITY_GYM",
+      "dest_warp_id": "2"
+    },
+    {
+      "x": 8,
       "y": 105,
       "elevation": 3,
       "dest_map": "MAP_PETALBURG_CITY_GYM",
@@ -227,21 +240,21 @@
       "dest_warp_id": "10"
     },
     {
-      "x": 7,
+      "x": 8,
       "y": 79,
       "elevation": 3,
       "dest_map": "MAP_PETALBURG_CITY_GYM",
       "dest_warp_id": "12"
     },
     {
-      "x": 7,
+      "x": 8,
       "y": 46,
       "elevation": 3,
       "dest_map": "MAP_PETALBURG_CITY_GYM",
       "dest_warp_id": "8"
     },
     {
-      "x": 6,
+      "x": 7,
       "y": 46,
       "elevation": 3,
       "dest_map": "MAP_PETALBURG_CITY_GYM",
@@ -269,21 +282,21 @@
       "dest_warp_id": "16"
     },
     {
-      "x": 7,
+      "x": 8,
       "y": 92,
       "elevation": 3,
       "dest_map": "MAP_PETALBURG_CITY_GYM",
       "dest_warp_id": "18"
     },
     {
-      "x": 7,
+      "x": 8,
       "y": 59,
       "elevation": 3,
       "dest_map": "MAP_PETALBURG_CITY_GYM",
       "dest_warp_id": "14"
     },
     {
-      "x": 6,
+      "x": 7,
       "y": 59,
       "elevation": 3,
       "dest_map": "MAP_PETALBURG_CITY_GYM",
@@ -304,7 +317,7 @@
       "dest_warp_id": "15"
     },
     {
-      "x": 7,
+      "x": 8,
       "y": 40,
       "elevation": 3,
       "dest_map": "MAP_PETALBURG_CITY_GYM",
@@ -318,7 +331,7 @@
       "dest_warp_id": "26"
     },
     {
-      "x": 7,
+      "x": 8,
       "y": 53,
       "elevation": 3,
       "dest_map": "MAP_PETALBURG_CITY_GYM",
@@ -346,14 +359,14 @@
       "dest_warp_id": "20"
     },
     {
-      "x": 7,
+      "x": 8,
       "y": 20,
       "elevation": 3,
       "dest_map": "MAP_PETALBURG_CITY_GYM",
       "dest_warp_id": "21"
     },
     {
-      "x": 6,
+      "x": 7,
       "y": 20,
       "elevation": 3,
       "dest_map": "MAP_PETALBURG_CITY_GYM",
@@ -374,14 +387,7 @@
       "dest_warp_id": "22"
     },
     {
-      "x": 7,
-      "y": 33,
-      "elevation": 3,
-      "dest_map": "MAP_PETALBURG_CITY_GYM",
-      "dest_warp_id": "23"
-    },
-    {
-      "x": 6,
+      "x": 8,
       "y": 33,
       "elevation": 3,
       "dest_map": "MAP_PETALBURG_CITY_GYM",
@@ -389,6 +395,13 @@
     },
     {
       "x": 7,
+      "y": 33,
+      "elevation": 3,
+      "dest_map": "MAP_PETALBURG_CITY_GYM",
+      "dest_warp_id": "23"
+    },
+    {
+      "x": 8,
       "y": 14,
       "elevation": 3,
       "dest_map": "MAP_PETALBURG_CITY_GYM",
@@ -416,6 +429,13 @@
       "dest_warp_id": "32"
     },
     {
+      "x": 8,
+      "y": 7,
+      "elevation": 3,
+      "dest_map": "MAP_PETALBURG_CITY_GYM",
+      "dest_warp_id": "33"
+    },
+    {
       "x": 7,
       "y": 7,
       "elevation": 3,
@@ -423,11 +443,11 @@
       "dest_warp_id": "33"
     },
     {
-      "x": 6,
-      "y": 7,
+      "x": 5,
+      "y": 111,
       "elevation": 3,
-      "dest_map": "MAP_PETALBURG_CITY_GYM",
-      "dest_warp_id": "33"
+      "dest_map": "MAP_PETALBURG_CITY",
+      "dest_warp_id": "2"
     }
   ],
   "coord_events": [],
@@ -442,7 +462,7 @@
     },
     {
       "type": "sign",
-      "x": 7,
+      "x": 8,
       "y": 105,
       "elevation": 3,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
@@ -458,7 +478,7 @@
     },
     {
       "type": "sign",
-      "x": 7,
+      "x": 8,
       "y": 79,
       "elevation": 3,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
@@ -474,7 +494,7 @@
     },
     {
       "type": "sign",
-      "x": 7,
+      "x": 8,
       "y": 92,
       "elevation": 3,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
@@ -482,7 +502,7 @@
     },
     {
       "type": "sign",
-      "x": 7,
+      "x": 8,
       "y": 40,
       "elevation": 3,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
@@ -498,7 +518,7 @@
     },
     {
       "type": "sign",
-      "x": 7,
+      "x": 8,
       "y": 53,
       "elevation": 3,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
@@ -514,7 +534,7 @@
     },
     {
       "type": "sign",
-      "x": 7,
+      "x": 8,
       "y": 14,
       "elevation": 3,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
@@ -538,7 +558,7 @@
     },
     {
       "type": "sign",
-      "x": 7,
+      "x": 8,
       "y": 110,
       "elevation": 3,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",

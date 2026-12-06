@@ -5,6 +5,7 @@ NationalPark_Normal_hns_MapScripts::
 
 NationalPark_Normal_OnTransition: 
 	callnative SetTimeBasedEncounters
+	call HoennSeek_EventScript_NationalParkOnTransition @ Hoenn & Seek 2.0 part 18
 	end
 
 NationalPark_Normal_EventScript_Lass::
@@ -104,7 +105,7 @@ NationalPark_Normal_Text_Teacher2:
 	.string "Let me heal your POKéMON for you.$"
 
 NationalPark_Normal_Text_Persian:
-	.string "PERSIAN: Fufushaa!$"
+	.string "Fufushaa!$"
 
 NationalPark_Normal_EventScript_Jack::
 	trainerbattle_single TRAINER_JACK_HNS, NationalPark_Normal_Text_SchoolboyJack1_Seen, NationalPark_Normal_Text_SchoolboyJack1_Beaten, NationalPark_Normal_EventScript_RegisterJack

@@ -69,7 +69,7 @@
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
-      "script": "AzaleaTown_EventScript_Youngster",
+      "script": "HoennSeek_EventScript_Hint_React_AzaleaYoungster",
       "flag": "0"
     },
     {
@@ -82,7 +82,7 @@
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
-      "script": "AzaleaTown_EventScript_Lass",
+      "script": "HoennSeek_EventScript_HintNpc35",
       "flag": "0"
     },
     {
@@ -320,6 +320,33 @@
       "trainer_sight_or_berry_tree_id": "0",
       "script": "AzaleaTown_EventScript_Slowpoke",
       "flag": "FLAG_HIDE_AZALEA_TOWN_TAILED_SLOWPOKES"
+    },
+    {
+      "local_id": "LOCALID_HOENN_JENNY_TAILS",
+      "graphics_id": "OBJ_EVENT_GFX_OFFICER_JENNY",
+      "x": 51,
+      "y": 12,
+      "elevation": 0,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "HoennSeek_EventScript_Jenny_JOHTO",
+      "flag": "FLAG_HOENN_JENNY_HIDE_JOHTO"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_MON_BASE+SPECIES_GROWLITHE",
+      "x": 50,
+      "y": 12,
+      "elevation": 0,
+      "movement_type": "MOVEMENT_TYPE_JOG_IN_PLACE_RIGHT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "HoennSeek_EventScript_PeoplesPet",
+      "flag": "FLAG_HOENN_JENNY_HIDE_JOHTO"
     }
   ],
   "warp_events": [

@@ -6,6 +6,9 @@ NewBarkTown_Lab_hns_MapScripts::
 	.byte 0
 
 NewBarkTown_Lab_OnTransition::
+	call HoennSeek_EventScript_LabNeighborArm @ Hoenn & Seek 2.1-15
+	call HoennSeek_EventScript_ElmAideJournalArm @ Hoenn & Seek 2.2.1: she walks up with the journal
+	call HoennSeek_EventScript_HideEscapeeBall @ Hoenn & Seek 2.2.1: the escapee's ball is gone after Elm's call
 	goto_if_eq VAR_NEWBARKTOWN_LABSTATE, 6, NewBarkTown_Lab_EventScript_ElmAtComputer
 	goto_if_eq VAR_NEWBARKTOWN_LABSTATE, 2, NewBarkTown_Lab_EventScript_ElmAtComputer
 	goto_if_eq VAR_NEWBARKTOWN_LABSTATE, 3, NewBarkTown_Lab_EventScript_ElmAtComputer
@@ -13,6 +16,7 @@ NewBarkTown_Lab_OnTransition::
 	
 NewBarkTown_Lab_OnFrame::
 	map_script_2 VAR_NEWBARKTOWN_LABSTATE, 4, NewBarkTown_Lab_EventScript_PoliceEpisode
+	map_script_2 VAR_TEMP_5, 1, HoennSeek_EventScript_ElmAideJournalWalkUp @ Hoenn & Seek 2.2.1
 	.2byte 0
 
 NewBarkTown_Lab_EventScript_ElmAtComputer::
@@ -300,6 +304,7 @@ NewBarkTown_Lab_EventScript_MrPokemon::
 	waitfanfare
 	setflag FLAG_ENABLE_PROF_BIRCH_MATCH_CALL
 	msgbox NewBarkTown_Lab_Text_ElmDirections2, MSGBOX_DEFAULT
+	call HoennSeek_EventScript_ElmNeighborAhead @ Hoenn & Seek 2.3 P2a
 	closemessage
 	goto_if_eq VAR_FACING, DIR_EAST, NewBarkTown_Lab_EventScript_MrPokemonMovementSafe
 	applymovement LOCALID_ELM, NewBarkTown_Lab_Movement_CheckEmailSlow
@@ -308,6 +313,7 @@ NewBarkTown_Lab_EventScript_MrPokemon::
 	clearflag FLAG_RECEIVED_FIRST_POTION
 	setvar VAR_NEWBARK_TOWN_STATE, 3
 	setflag FLAG_ENABLE_CONDITION
+	call HoennSeek_EventScript_NeighborAfterElm @ Hoenn & Seek 2.1-15
 	release
 	end
 
@@ -317,12 +323,14 @@ NewBarkTown_Lab_EventScript_MrPokemonMovementSafe::
 	clearflag FLAG_RECEIVED_FIRST_BALLS
 	clearflag FLAG_RECEIVED_FIRST_POTION
 	setvar VAR_NEWBARK_TOWN_STATE, 3
+	call HoennSeek_EventScript_NeighborAfterElm @ Hoenn & Seek 2.1-15
 	release
 	end
 
 CopNewBarkTown_Lab_EventScript_ElmState2::
 	msgbox NewBarkTown_Lab_Text_ElmDirections1, MSGBOX_DEFAULT
 	msgbox NewBarkTown_Lab_Text_ElmDirections2, MSGBOX_DEFAULT
+	call HoennSeek_EventScript_ElmNeighborAhead @ Hoenn & Seek 2.3 P2a
 	applymovement LOCALID_ELM, Common_Movement_WalkInPlaceFasterUp
 	waitmovement 0
 	closemessage
@@ -419,7 +427,7 @@ NewBarkTown_Lab_EventScript_PoliceYes::
 	closemessage
 	applymovement LOCALID_ELM, NewBarkTown_Lab_Movement_ElmStepForward
 	waitmovement 0
-	msgbox NewBarkTown_Lab_Text_ElmAfterTheft4, MSGBOX_DEFAULT
+	call HoennSeek_EventScript_ElmAfterTheftDex @ Hoenn & Seek 2.3 P2a (was msgbox NewBarkTown_Lab_Text_ElmAfterTheft4)
 	closemessage
 	setvar VAR_NEWBARKTOWN_LABSTATE, 5
 	setvar VAR_NEWBARK_TOWN_STATE, 4
@@ -1009,24 +1017,29 @@ NewBarkTown_Lab_Text_AideExplainBalls:
 	.string "POKéMON to get them.$"
 
 NewBarkTown_Lab_Text_Officer1:
-	.string "I heard a POKéMON was stolen\n"
-	.string "here…\p"
-	.string "I was just getting some\n"
-	.string "information from PROF.ELM.\p"
-	.string "Apparently, it was a young\n"
-	.string "male with long, red hair…\p"
+	@ Hoenn & Seek 2.3 P11: the officer is OFFICER JENNY (Aidan, Dec 4).
+	.string "I'm OFFICER JENNY. I was just\n"
+	.string "posted to JOHTO, and look what\l"
+	.string "my first morning brings me.\p"
+	.string "A POKéMON stolen right out of\n"
+	.string "PROF. ELM's lab…\p"
+	.string "He says it was a young male\n"
+	.string "with long, red hair…\p"
 	.string "What?\p"
-	.string "You battled a trainer like\n"
-	.string "that?\p"
-	.string "Did you happen to get his\n"
-	.string "name?$"
+	.string "You battled a TRAINER\n"
+	.string "like that?\p"
+	.string "Did you happen to\n"
+	.string "get his name?$"
 
 NewBarkTown_Lab_Text_Officer2_1:
 	.string "OK! So {RIVAL} was his name?$"
 
 NewBarkTown_Lab_Text_Officer2:
 	.string "Thanks for helping my\n"
-	.string "investigation!$"
+	.string "investigation, {PLAYER}!\p"
+	.string "I'll be in CHERRYGROVE for\n"
+	.string "a while. If you hear anything,\l"
+	.string "come and find me there!$"
 
 NewBarkTown_Lab_Text_OfficerNo:
 	.string "Surely you got his name?!$"

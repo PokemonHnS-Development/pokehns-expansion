@@ -1,0 +1,464 @@
+{
+  "_comment": [
+    "Hoenn & Seek 2.1 (parts 18-20): gym leaders take weekends off once you've beaten them (2.1-plan section 6).",
+    "Read by tools/hoenn/gen_hoenn_weekends.py (its header explains what it writes). Re-run tools/hoenn/regen_all.sh after editing.",
+    "slot: the leader's place in the flag block (3 flags each: gym, spot, dojo). Saved: never change or reuse one.",
+    "gym / trainer: the gym map and the leader's graphics_id there. story_flag: the flag the leader's object had before",
+    "2.1 (HnS's own story hide), or 0; the generated flag keeps hiding the leader whenever that one is set.",
+    "beaten: the flag set when you beat the leader in their gym (Clair: before the Dragon's Den gives the badge). guide: the gym guide's own script (null: the gym has no guide).",
+    "dojo: HnS's FLAG_HIDE_DOJO_* for the leader's Fighting Dojo rematch (Saffron), or null. The Dojo copy takes",
+    "the weekend off too, and the weekend spot offers the same rematch once that flag is clear.",
+    "cameo: HnS's flag for the leader's one-time cameo (where you meet them to open that rematch), or null. While",
+    "the cameo is out (flag clear), the leader keeps their usual days, so they're never in two places at once.",
+    "leader_script: only where other gym objects share the leader's graphics (Fuchsia's trainers, Cerulean's chain Misty): the gym object's script.",
+    "rematch: {if_set, script}: the spot jumps to the leader's own rematch once that flag is set (Hoenn: after WALLACE).",
+    "partner: {trainer, at}: a second trainer object that moves with the leader, at the spot + at (Tate & Liza).",
+    "chain: (2.1-21) a fan chain's script the spot calls first (data/hoenn/fan_chains.json); it returns VAR_RESULT TRUE when it said its own line.",
+    "spot: where the leader spends Saturdays and Sundays: map, x, y, facing, elevation. The leader's follower there",
+    "comes from data/hoenn/trainer_followers.json (the trainer graphics_id is unique on the spot map).",
+    "line: what the leader says at the spot (before the rematch question). guide_line: the gym guide on a weekend. guide_chain_lines (2.1-35, leaders with a chain): the guide's line while the leader is at that chain place instead of the spot (place hide flag -> lines)."
+  ],
+  "leaders": [
+    {
+      "key": "FALKNER", "slot": 0, "part": "2.1-18",
+      "gym": "VioletCity_Gym_hns", "trainer": "OBJ_EVENT_GFX_FALKNER_HNS", "story_flag": "FLAG_HIDE_JOHTO_GYM_LEADERS",
+      "beaten": "FLAG_DEFEATED_VIOLET_GYM", "guide": "VioletCity_Gym_EventScript_GymGuy", "dojo": "FLAG_HIDE_DOJO_FALKNER", "cameo": "FLAG_HIDE_CELADON_FALKNER",
+      "spot": {"map": "CherrygroveCity_hns", "x": 27, "y": 13, "facing": "LEFT", "elevation": 3},
+      "line": [
+        "Oh, {PLAYER}! Weekends are my day off from the GYM.",
+        "I come down to the beach to watch the sea birds ride the wind off the bay. My father used to bring me here.",
+        "You can learn a lot about flying just by watching."
+      ],
+      "guide_line": [
+        "FALKNER's out today! On weekends he goes down to the beach at CHERRYGROVE CITY to watch the birds.",
+        "He's back on MONDAY, same as always."
+      ]
+    },
+    {
+      "key": "BUGSY", "slot": 1, "part": "2.1-18",
+      "gym": "AzaleaTown_Gym_hns", "trainer": "OBJ_EVENT_GFX_BUGSY_HNS", "story_flag": "0",
+      "beaten": "FLAG_DEFEATED_AZALEA_TOWN_GYM", "guide": "AzaleaTown_Gym_EventScript_GymGuy", "dojo": "FLAG_HIDE_DOJO_BUGSY", "cameo": "FLAG_HIDE_VIRIDIAN_BUGSY",
+      "spot": {"map": "NationalPark_Normal_hns", "x": 35, "y": 20, "facing": "LEFT", "elevation": 3},
+      "line": [
+        "Hi, {PLAYER}! Shh… There's a SCYTHER molting in that grass!",
+        "I spend my weekends in the NATIONAL PARK. The bugs here are different on a quiet day.",
+        "I've filled three notebooks already!"
+      ],
+      "guide_line": [
+        "BUGSY? On weekends he's at the NATIONAL PARK with his notebooks.",
+        "He'll be back on MONDAY, probably covered in leaves."
+      ]
+    },
+    {
+      "key": "WHITNEY", "slot": 2, "part": "2.1-18",
+      "gym": "GoldenrodCity_Gym_hns", "trainer": "OBJ_EVENT_GFX_WHITNEY_HNS", "story_flag": "0",
+      "beaten": "FLAG_DEFEATED_GOLDENROD_CITY_GYM", "guide": "GoldenrodCity_Gym_EventScript_Gym_Guy", "dojo": "FLAG_HIDE_DOJO_WHITNEY", "cameo": "FLAG_HIDE_DEPTSTORE_WHITNEY",
+      "chain": "HoennSeek_EventScript_ChainSpot_WHITNEY",
+      "spot": {"map": "Route39_hns", "x": 14, "y": 18, "facing": "DOWN", "elevation": 3},
+      "line": [
+        "Oh! It's you! What're you doing at MOOMOO FARM?",
+        "Me? I help out here every weekend! MILTANK just loves the farm, and the milk is SO good.",
+        "Don't tell anyone, but I used to cry when I lost. Now I just come here and feel better!"
+      ],
+      "guide_line": [
+        "WHITNEY's at MOOMOO FARM on ROUTE 39 this weekend. She helps out with the MILTANK.",
+        "Come back on MONDAY if you want her here."
+      ],
+      "guide_chain_lines": {
+        "FLAG_HOENN_CHAIN_WHITNEY_BARN": [
+          "WHITNEY's in the BARN at MOOMOO FARM this weekend, talking to the MILTANK.",
+          "She says she's practicing for the radio. She'll be back on MONDAY."
+        ],
+        "FLAG_HOENN_CHAIN_WHITNEY_RADIO": [
+          "WHITNEY was on the radio this weekend! She's still at the RADIO TOWER, signing autographs.",
+          "She'll be back on MONDAY. Probably with a cold from all the crying."
+        ]
+      }
+    },
+    {
+      "key": "MORTY", "slot": 3, "part": "2.1-18",
+      "gym": "EcruteakCity_Gym_hns", "trainer": "OBJ_EVENT_GFX_MORTY_HNS", "story_flag": "0",
+      "beaten": "FLAG_DEFEATED_ECRUTEAK_CITY_GYM", "guide": "EcruteakCity_Gym_EventScript_GymGuy", "dojo": "FLAG_HIDE_DOJO_MORTY", "cameo": "FLAG_HIDE_BELLCHIME_MORTY",
+      "chain": "HoennSeek_EventScript_ChainSpot_MORTY",
+      "spot": {"map": "EcruteakCity_Theater_hns", "x": 12, "y": 12, "facing": "UP", "elevation": 3},
+      "line": [
+        "{PLAYER}… You found me.",
+        "I watch the KIMONO GIRLS dance on weekends. Their steps tell old stories, if you know how to see them.",
+        "Some of those stories are about the bird of rainbow colors. I'm still learning to read them."
+      ],
+      "guide_line": [
+        "MORTY's not here. On weekends he watches the KIMONO GIRLS at the DANCE THEATER.",
+        "He says he's studying. He's back on MONDAY."
+      ],
+      "guide_chain_lines": {
+        "FLAG_HOENN_CHAIN_MORTY_TOWER": [
+          "MORTY's at the BURNED TOWER this weekend. He says he's listening to it.",
+          "Don't ask me what that means. He's back on MONDAY."
+        ],
+        "FLAG_HOENN_CHAIN_MORTY_DANCE": [
+          "MORTY's at the dance teacher's house this weekend, learning the KIMONO GIRLS' steps.",
+          "He'll be back on MONDAY. Probably with sore feet."
+        ]
+      }
+    },
+    {
+      "key": "CHUCK", "slot": 4, "part": "2.1-18",
+      "gym": "CianwoodGym_hns", "trainer": "OBJ_EVENT_GFX_CHUCK_HNS", "story_flag": "0",
+      "beaten": "FLAG_DEFEATED_CIANWOOD_GYM", "guide": null, "dojo": "FLAG_HIDE_DOJO_CHUCK", "cameo": null,
+      "spot": {"map": "MtMortar_1F_South_hns", "x": 40, "y": 44, "facing": "UP", "elevation": 3},
+      "line": [
+        "WAHAHAH! {PLAYER}! You came all the way into MT. MORTAR?",
+        "Every weekend I train by these waterfalls! My wife says I need a day off. THIS is my day off!",
+        "KIYO the KARATE KING trains deeper in. One day I'll beat him!"
+      ],
+      "guide_line": []
+    },
+    {
+      "key": "JASMINE", "slot": 5, "part": "2.1-18",
+      "gym": "OlivineCity_Gym_hns", "trainer": "OBJ_EVENT_GFX_JASMINE_HNS", "story_flag": "FLAG_HIDE_OLIVINE_CITY_GYM_JASMINE",
+      "beaten": "FLAG_DEFEATED_OLIVINE_CITY_GYM", "guide": "OlivineCity_Gym_EventScript_GymGuide", "dojo": "FLAG_HIDE_DOJO_JASMINE", "cameo": "FLAG_HIDE_CAFE_JASMINE",
+      "spot": {"map": "Route40_hns", "x": 30, "y": 19, "facing": "DOWN", "elevation": 3},
+      "line": [
+        "Oh… {PLAYER}. Hello.",
+        "I like the beach on weekends. STEELIX likes the warm sand, and I can still see AMPHY's light from here.",
+        "Everyone thinks steel is cold. But it's warm here in the sun."
+      ],
+      "guide_line": [
+        "JASMINE spends her weekends on the beach on ROUTE 40, just west of town.",
+        "She'll be back on MONDAY. Quiet as ever."
+      ]
+    },
+    {
+      "key": "PRYCE", "slot": 6, "part": "2.1-18",
+      "gym": "MahoganyTown_Gym_hns", "trainer": "OBJ_EVENT_GFX_PRYCE_HNS", "story_flag": "0",
+      "beaten": "FLAG_DEFEATED_MAHOGANY_TOWN_GYM", "guide": "MahoganyTown_GymEventScript_GymGuy", "dojo": "FLAG_HIDE_DOJO_PRYCE", "cameo": "FLAG_HIDE_LAKE_PRYCE",
+      "spot": {"map": "Route44_hns", "x": 10, "y": 18, "facing": "DOWN", "elevation": 3},
+      "line": [
+        "Ah, the young one who melted my ice.",
+        "I sit by this pond on weekends. In winter it freezes over, and my old friend and I would skate on it.",
+        "At my age, a quiet pond is better company than most."
+      ],
+      "guide_line": [
+        "PRYCE is out by the pond on ROUTE 44 this weekend. He's been going there for fifty years.",
+        "He'll be back on MONDAY."
+      ]
+    },
+    {
+      "key": "CLAIR", "slot": 7, "part": "2.1-18",
+      "gym": "BlackthornCity_Gym_hns", "trainer": "OBJ_EVENT_GFX_CLAIR_HNS", "story_flag": "0",
+      "beaten": "FLAG_DEFEATED_BLACKTHORN_GYM", "guide": "BlackthornGym_EventScript_GymGuy", "dojo": "FLAG_HIDE_DOJO_CLAIR", "cameo": "FLAG_HIDE_DEN_CLAIR",
+      "spot": {"map": "LakeOfRage_hns", "x": 46, "y": 34, "facing": "LEFT", "elevation": 3},
+      "line": [
+        "Hmph. {PLAYER}. Don't think I'm resting.",
+        "LANCE once found a red GYARADOS in this lake. I come here on weekends to see what else it hides.",
+        "A dragon tamer never stops looking for dragons."
+      ],
+      "guide_line": [
+        "CLAIR's at the LAKE OF RAGE this weekend. She's hunting for dragons. Of course she is.",
+        "She'll be back on MONDAY, ready to battle."
+      ]
+    },
+    {
+      "key": "BROCK", "slot": 8, "part": "2.1-19",
+      "gym": "PewterCity_Gym_hns", "trainer": "OBJ_EVENT_GFX_BROCK_HNS", "story_flag": "0",
+      "beaten": "FLAG_DEFEATED_PEWTER_GYM", "guide": "PewterCity_Gym_EventScript_GymGuy", "dojo": "FLAG_HIDE_DOJO_BROCK", "cameo": "FLAG_HIDE_DIGLETT_BROCK",
+      "chain": "HoennSeek_EventScript_ChainSpot_BROCK",
+      "spot": {"map": "PewterCity_Museum_1F_hns", "x": 6, "y": 6, "facing": "LEFT", "elevation": 3},
+      "line": [
+        "Hey, {PLAYER}! Weekends are when I help out here at the MUSEUM.",
+        "These fossils are millions of years old, and the team here still finds new ones.",
+        "Rocks remember everything. You just have to know how to listen to them."
+      ],
+      "guide_line": [
+        "BROCK? He spends his weekends at the PEWTER MUSEUM, staring at fossils.",
+        "He'll be back on MONDAY, solid as a rock."
+      ],
+      "guide_chain_lines": {
+        "FLAG_HOENN_CHAIN_BROCK_MTMOON": [
+          "BROCK's not at the MUSEUM this weekend. He went up to MT. MOON, by the fossil dig.",
+          "Something about CLEFAIRY. He'll be back on MONDAY."
+        ],
+        "FLAG_HOENN_CHAIN_BROCK_DAYCARE": [
+          "BROCK went all the way to the DAY CARE on ROUTE 34 this weekend. In JOHTO!",
+          "He wants to learn breeding from the experts. He'll be back on MONDAY."
+        ]
+      }
+    },
+    {
+      "key": "MISTY", "slot": 9, "part": "2.1-19",
+      "gym": "CeruleanCity_Gym_hns", "trainer": "OBJ_EVENT_GFX_MISTY_HNS", "story_flag": "FLAG_HIDE_CERULEAN_GYM_TRAINERS",
+      "beaten": "FLAG_DEFEATED_CERULEAN_GYM", "guide": "CeruleanCity_Gym_EventScript_GymGuy", "dojo": "FLAG_HIDE_DOJO_MISTY", "cameo": "FLAG_HIDE_CAPE_MISTY", "chain": "HoennSeek_EventScript_ChainSpot_MISTY", "leader_script": "CeruleanCity_Gym_EventScript_Misty",
+      "spot": {"map": "Route20_hns", "x": 60, "y": 10, "facing": "DOWN", "elevation": 3},
+      "line": [
+        "Oh, it's you! Don't stare, I'm on my day off!",
+        "Every weekend I swim out to the SEAFOAM ISLANDS. It's the best training there is.",
+        "A GYM pool is nice, but nothing beats the real ocean!"
+      ],
+      "guide_line": [
+        "MISTY's gone swimming! On weekends she swims out to the SEAFOAM ISLANDS on ROUTE 20.",
+        "She'll be back on MONDAY. Probably sunburned."
+      ],
+      "guide_chain_lines": {
+        "FLAG_HOENN_CHAIN_MISTY_SEAFOAM": [
+          "MISTY swam right into the SEAFOAM ISLANDS this weekend. She's in the hall inside the west entrance, off ROUTE 20.",
+          "She'll be back on MONDAY."
+        ],
+        "FLAG_HOENN_CHAIN_MISTY_GYM": [
+          "The GYM's closed this weekend. MISTY's rehearsing her water show, and that's her in the pool!",
+          "She won't battle until MONDAY, but you can go and say hi."
+        ]
+      }
+    },
+    {
+      "key": "SURGE", "slot": 10, "part": "2.1-19",
+      "gym": "VermilionCity_Gym_hns", "trainer": "OBJ_EVENT_GFX_SURGE_HNS", "story_flag": "0",
+      "beaten": "FLAG_DEFEATED_VERMILION_GYM", "guide": "VermilionCity_Gym_EventScript_GymGuy", "dojo": "FLAG_HIDE_DOJO_SURGE", "cameo": "FLAG_HIDE_PLANT_SURGE",
+      "spot": {"map": "VermilionCity_PortOutside_hns", "x": 16, "y": 6, "facing": "DOWN", "elevation": 3},
+      "line": [
+        "Hey, kid! At ease! It's the weekend!",
+        "I come down to the docks to watch the big ships come in. Reminds me of my navy days.",
+        "One of these days I'll ship out again. Just not this weekend!"
+      ],
+      "guide_line": [
+        "LT. SURGE is down at the VERMILION docks this weekend, watching the ships.",
+        "He's back on MONDAY, loud as ever."
+      ]
+    },
+    {
+      "key": "ERIKA", "slot": 11, "part": "2.1-19",
+      "gym": "CeladonCity_Gym_hns", "trainer": "OBJ_EVENT_GFX_ERIKA_HNS", "story_flag": "0",
+      "beaten": "FLAG_DEFEATED_CELADON_GYM", "guide": null, "dojo": "FLAG_HIDE_DOJO_ERIKA", "cameo": "FLAG_HIDE_FOUNTAIN_ERIKA",
+      "spot": {"map": "PalletTown_hns", "x": 4, "y": 14, "facing": "LEFT", "elevation": 3},
+      "line": [
+        "Oh, hello… I'm sorry, I was nearly asleep.",
+        "On weekends I visit PALLET TOWN. The flowers here grow so freely, with no one to tend them.",
+        "It's very calming. I may take a little nap."
+      ],
+      "guide_line": [
+
+      ]
+    },
+    {
+      "key": "JANINE", "slot": 12, "part": "2.1-19",
+      "gym": "FuchsiaCity_Gym_hns", "trainer": "OBJ_EVENT_GFX_JANINE_HNS", "story_flag": "0",
+      "leader_script": "FuchsiaCity_Gym_EventScript_Janine",
+      "beaten": "FLAG_DEFEATED_FUCHSIA_GYM", "guide": "FuchsiaCity_Gym_EventScript_GymGuy", "dojo": "FLAG_HIDE_DOJO_JANINE", "cameo": "FLAG_HIDE_ROUTE22_JANINE",
+      "spot": {"map": "Route15_hns", "x": 36, "y": 14, "facing": "LEFT", "elevation": 3},
+      "line": [
+        "Fufufu! You spotted me! My disguise needs work.",
+        "I practice my ninja arts out here on weekends. Hiding in the trees, moving without a sound…",
+        "Father trained me the same way. Don't tell him you found me!"
+      ],
+      "guide_line": [
+        "The real JANINE's not here. On weekends she trains on ROUTE 15, east of town.",
+        "She'll be back on MONDAY. Or maybe she's here already, in disguise!"
+      ]
+    },
+    {
+      "key": "SABRINA", "slot": 13, "part": "2.1-19",
+      "gym": "SaffronCity_Gym_hns", "trainer": "OBJ_EVENT_GFX_SABRINA_HNS", "story_flag": "0",
+      "beaten": "FLAG_DEFEATED_SAFFRON_GYM", "guide": "SaffronCity_Gym_EventScript_GymGuy", "dojo": "FLAG_HIDE_DOJO_SABRINA", "cameo": "FLAG_HIDE_OLIVINE_SABRINA",
+      "chain": "HoennSeek_EventScript_ChainSpot_SABRINA",
+      "spot": {"map": "LavenderTown_SoulHouse_hns", "x": 10, "y": 13, "facing": "UP", "elevation": 3},
+      "line": [
+        "…I knew you would come here today, {PLAYER}.",
+        "On weekends I sit with MR. FUJI's spirits. The POKéMON who rest here have a lot to say.",
+        "Their voices are quiet. Most people never stop to hear them."
+      ],
+      "guide_line": [
+        "SABRINA's not here. She told me you'd ask. On weekends she goes to the SOUL HOUSE in LAVENDER TOWN.",
+        "She'll be back on MONDAY. She knew that before I did."
+      ],
+      "guide_chain_lines": {
+        "FLAG_HOENN_CHAIN_SABRINA_RADIO": [
+          "SABRINA's at LAVENDER's RADIO TOWER this weekend. She says the building remembers something.",
+          "She'll be back on MONDAY. She told me that, and the time, and what I'd have for lunch."
+        ],
+        "FLAG_HOENN_CHAIN_SABRINA_STATION": [
+          "SABRINA's at the MAGNET TRAIN station this weekend, right here in SAFFRON. She's never been inside.",
+          "She'll be back on MONDAY. For once she didn't say what time."
+        ]
+      }
+    },
+    {
+      "key": "BLAINE", "slot": 14, "part": "2.1-19",
+      "gym": "SeafoamIslands_Gym_hns", "trainer": "OBJ_EVENT_GFX_BLAINE_HNS", "story_flag": "FLAG_HIDE_SEAFOAM_BLAINE",
+      "beaten": "FLAG_DEFEATED_CINNABAR_ISLAND_GYM", "guide": "SeafomIslands2_EventScript_GymGuide", "dojo": "FLAG_HIDE_DOJO_BLAINE", "cameo": "FLAG_HIDE_CINNABAR_BLAINE",
+      "spot": {"map": "CinnabarIsland_PokemonCenter_hns", "x": 5, "y": 5, "facing": "DOWN", "elevation": 3},
+      "line": [
+        "Hah! {PLAYER}! Here's a quiz: where does a fire GYM LEADER go on a weekend off?",
+        "Answer: right back home to CINNABAR! The volcano took my GYM, but not my island.",
+        "I sit here, drink my coffee, and think up new riddles!"
+      ],
+      "guide_line": [
+        "BLAINE goes home to CINNABAR ISLAND on weekends. He sits in the POKéMON CENTER there.",
+        "He'll be back on MONDAY with a new riddle."
+      ]
+    },
+    {
+      "key": "BLUE", "slot": 15, "part": "2.1-19",
+      "gym": "ViridianCity_Gym_hns", "trainer": "OBJ_EVENT_GFX_BLUE_HNS", "story_flag": "FLAG_HIDE_VIRIDIAN_BLUE",
+      "beaten": "FLAG_DEFEATED_VIRIDIAN_GYM", "guide": "ViridianCity_Gym_EventScript_GymGuy", "dojo": "FLAG_HIDE_DOJO_BLUE", "cameo": null, "chain": "HoennSeek_EventScript_ChainSpot_BLUE",
+      "spot": {"map": "Route22_hns", "x": 30, "y": 10, "facing": "LEFT", "elevation": 3},
+      "line": [
+        "Hey! What, you think a GYM LEADER can't take a weekend?",
+        "I come out to ROUTE 22 to train. This is the road to the POKéMON LEAGUE. I walked it as CHAMPION once.",
+        "Someday I'll walk it again. Smell ya later!"
+      ],
+      "guide_line": [
+        "BLUE takes weekends off. He trains on ROUTE 22, west of town, on the way to the LEAGUE.",
+        "He'll be back on MONDAY. Bragging, probably."
+      ],
+      "guide_chain_lines": {
+        "FLAG_HOENN_CHAIN_BLUE_DAISY": [
+          "BLUE went home to PALLET TOWN this weekend, to his sister DAISY's house. Can you believe it?",
+          "He'll be back on MONDAY."
+        ],
+        "FLAG_HOENN_CHAIN_BLUE_LAB": [
+          "BLUE's in PALLET TOWN this weekend, at PROF. OAK's lab. Don't tell him I told you.",
+          "He'll be back on MONDAY."
+        ]
+      }
+    },
+    {
+      "key": "ROXANNE", "slot": 16, "part": "2.1-20",
+      "gym": "RustboroCity_Gym", "trainer": "OBJ_EVENT_GFX_ROXANNE", "story_flag": "0",
+      "beaten": "FLAG_HOENN_STAMP_GYM_1", "guide": "RustboroCity_Gym_EventScript_GymGuide", "dojo": null, "cameo": null,
+      "rematch": {"if_set": "FLAG_HOENN_STAMP_WALLACE", "script": "HoennSeek_EventScript_RematchRoxanne"},
+      "spot": {"map": "Route114", "x": 28, "y": 9, "facing": "DOWN", "elevation": 3},
+      "line": [
+        "Oh! Hello, {PLAYER}. I'm on a field trip of my own today.",
+        "On weekends I visit the FOSSIL MANIAC here on ROUTE 114. He has dug up more than any textbook shows!",
+        "A GYM LEADER should never stop being a student."
+      ],
+      "guide_line": [
+        "ROXANNE spends her weekends on ROUTE 114, talking fossils with the FOSSIL MANIAC.",
+        "She'll be back on MONDAY with new notes."
+      ]
+    },
+    {
+      "key": "BRAWLY", "slot": 17, "part": "2.1-20",
+      "gym": "DewfordTown_Gym", "trainer": "OBJ_EVENT_GFX_BRAWLY", "story_flag": "0",
+      "beaten": "FLAG_HOENN_STAMP_GYM_2", "guide": "DewfordTown_Gym_EventScript_GymGuide", "dojo": null, "cameo": null,
+      "rematch": {"if_set": "FLAG_HOENN_STAMP_WALLACE", "script": "HoennSeek_EventScript_RematchBrawly"},
+      "spot": {"map": "Route109", "x": 10, "y": 10, "facing": "DOWN", "elevation": 3},
+      "line": [
+        "Yo, {PLAYER}! Check out these waves!",
+        "DEWFORD's swell is small on weekends, so I come over to SLATEPORT's beach to ride the big ones.",
+        "Getting knocked down and paddling back out. That's how you get tough!"
+      ],
+      "guide_line": [
+        "BRAWLY? He's riding the waves at SLATEPORT's beach on ROUTE 109 this weekend.",
+        "He'll be back on MONDAY. Probably still dripping."
+      ]
+    },
+    {
+      "key": "WATTSON", "slot": 18, "part": "2.1-20",
+      "gym": "MauvilleCity_Gym", "trainer": "OBJ_EVENT_GFX_WATTSON", "story_flag": "FLAG_HIDE_MAUVILLE_GYM_WATTSON",
+      "beaten": "FLAG_HOENN_STAMP_GYM_3", "guide": "MauvilleCity_Gym_EventScript_GymGuide", "dojo": null, "cameo": null,
+      "rematch": {"if_set": "FLAG_HOENN_STAMP_WALLACE", "script": "HoennSeek_EventScript_RematchWattson"},
+      "spot": {"map": "Route110", "x": 20, "y": 17, "facing": "RIGHT", "elevation": 3},
+      "line": [
+        "Wahahahah! Well, if it isn't {PLAYER}!",
+        "Every weekend I come out here to watch the young ones on the CYCLING ROAD. All that pedaling could power a city!",
+        "Don't tell anyone, but I've been sketching a bike that charges a battery."
+      ],
+      "guide_line": [
+        "WATTSON's out on ROUTE 110 by the CYCLING ROAD. He goes every weekend to watch the bikes.",
+        "He'll be back on MONDAY, laughing as loud as ever."
+      ]
+    },
+    {
+      "key": "FLANNERY", "slot": 19, "part": "2.1-20",
+      "gym": "LavaridgeTown_Gym_1F", "trainer": "OBJ_EVENT_GFX_FLANNERY", "story_flag": "0",
+      "beaten": "FLAG_HOENN_STAMP_GYM_4", "guide": "LavaridgeTown_Gym_1F_EventScript_GymGuide", "dojo": null, "cameo": null,
+      "rematch": {"if_set": "FLAG_HOENN_STAMP_WALLACE", "script": "HoennSeek_EventScript_RematchFlannery"},
+      "spot": {"map": "MtChimney", "x": 21, "y": 25, "facing": "UP", "elevation": 3},
+      "line": [
+        "{PLAYER}! You came all the way up MT. CHIMNEY? Wow!",
+        "My grandfather used to bring me up here on weekends. I still come to feel the heat.",
+        "Being near the crater reminds me why I love fire. And why I have to keep it under control!"
+      ],
+      "guide_line": [
+        "FLANNERY goes up MT. CHIMNEY every weekend. She says it's where her grandpa trained.",
+        "She'll be back on MONDAY, all fired up."
+      ]
+    },
+    {
+      "key": "NORMAN", "slot": 20, "part": "2.1-20",
+      "gym": "PetalburgCity_Gym", "trainer": "OBJ_EVENT_GFX_NORMAN", "story_flag": "FLAG_HIDE_PETALBURG_GYM_NORMAN",
+      "beaten": "FLAG_HOENN_STAMP_GYM_5", "guide": "PetalburgCity_Gym_EventScript_GymGuide", "dojo": null, "cameo": null,
+      "rematch": {"if_set": "FLAG_HOENN_STAMP_WALLACE", "script": "HoennSeek_EventScript_RematchNorman"},
+      "spot": {"map": "Route104", "x": 20, "y": 23, "facing": "UP", "elevation": 3},
+      "line": [
+        "Ah, {PLAYER}. Caught me on my day off.",
+        "On weekends I come out to fish on ROUTE 104. MAY always guesses that's where I'll be.",
+        "A fishing line teaches patience. So does raising POKéMON."
+      ],
+      "guide_line": [
+        "NORMAN goes fishing on ROUTE 104 every weekend. He says it clears his head.",
+        "He's back on MONDAY, ready for challengers."
+      ]
+    },
+    {
+      "key": "WINONA", "slot": 21, "part": "2.1-20",
+      "gym": "FortreeCity_Gym", "trainer": "OBJ_EVENT_GFX_WINONA", "story_flag": "FLAG_HOENN_WINONA_GYM_HIDDEN",
+      "beaten": "FLAG_HOENN_STAMP_GYM_6", "guide": "FortreeCity_Gym_EventScript_GymGuide", "dojo": null, "cameo": null,
+      "rematch": {"if_set": "FLAG_HOENN_STAMP_WALLACE", "script": "HoennSeek_EventScript_RematchWinona"},
+      "spot": {"map": "Route120", "x": 33, "y": 34, "facing": "UP", "elevation": 3},
+      "line": [
+        "Hello, {PLAYER}. Look up. Do you see them?",
+        "On weekends I come to ROUTE 120 to watch the wild bird POKéMON ride the storm winds.",
+        "Every flight is different. That's what makes the sky beautiful."
+      ],
+      "guide_line": [
+        "WINONA spends her weekends on ROUTE 120, watching the birds in the wind.",
+        "She'll be back on MONDAY."
+      ]
+    },
+    {
+      "key": "TATE_LIZA", "slot": 22, "part": "2.1-20",
+      "gym": "MossdeepCity_Gym", "trainer": "OBJ_EVENT_GFX_TATE", "story_flag": "0",
+      "partner": {"trainer": "OBJ_EVENT_GFX_LIZA", "at": [1, 0]},
+      "beaten": "FLAG_HOENN_STAMP_GYM_7", "guide": "MossdeepCity_Gym_EventScript_GymGuide", "dojo": null, "cameo": null,
+      "rematch": {"if_set": "FLAG_HOENN_STAMP_WALLACE", "script": "HoennSeek_EventScript_RematchTateAndLiza"},
+      "spot": {"map": "MossdeepCity_SpaceCenter_1F", "x": 7, "y": 5, "facing": "UP", "elevation": 3},
+      "line": [
+        "TATE: Hehehe… We knew you'd come here, {PLAYER}!",
+        "LIZA: Fufufu… On weekends we help at the SPACE CENTER. We count the rockets together.",
+        "TATE: The scientists say we're the only helpers who never disagree!"
+      ],
+      "guide_line": [
+        "TATE and LIZA are at the SPACE CENTER this weekend. They help count the launches.",
+        "They'll be back on MONDAY. Both of them, at the same time."
+      ]
+    },
+    {
+      "key": "JUAN", "slot": 23, "part": "2.1-20",
+      "gym": "SootopolisCity_Gym_1F", "trainer": "OBJ_EVENT_GFX_JUAN", "story_flag": "0",
+      "beaten": "FLAG_HOENN_STAMP_GYM_8", "guide": "SootopolisCity_Gym_1F_EventScript_GymGuide", "dojo": null, "cameo": null,
+      "rematch": {"if_set": "FLAG_HOENN_STAMP_WALLACE", "script": "HoennSeek_EventScript_RematchJuan"},
+      "chain": "HoennSeek_EventScript_ChainSpot_JUAN",
+      "spot": {"map": "LilycoveCity_ContestLobby_hoenn", "x": 2, "y": 8, "facing": "UP", "elevation": 3},
+      "line": [
+        "Ah, {PLAYER}. What a pleasant surprise.",
+        "On weekends I come to LILYCOVE to watch the CONTESTS. Beauty in battle is an art I still study.",
+        "My student WALLACE taught me a few things here, too. Don't tell him I said so."
+      ],
+      "guide_line": [
+        "JUAN is at the CONTEST HALL in LILYCOVE CITY this weekend. He never misses a show.",
+        "He'll be back on MONDAY."
+      ],
+      "guide_chain_lines": {
+        "FLAG_HOENN_CHAIN_JUAN_MUSEUM": [
+          "JUAN's at the LILYCOVE MUSEUM this weekend, looking at the CONTEST paintings.",
+          "He says he's studying. He'll be back on MONDAY."
+        ],
+        "FLAG_HOENN_CHAIN_JUAN_ISLAND": [
+          "JUAN's right outside, on the island, rehearsing over the water. Don't tell him I told you.",
+          "He'll be back inside on MONDAY."
+        ]
+      }
+    }
+  ]
+}

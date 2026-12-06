@@ -289,6 +289,60 @@
       "trainer_sight_or_berry_tree_id": "0",
       "script": "Rotue40_EventScript_Monica",
       "flag": "0"
+    },
+    {
+      "local_id": "LOCALID_HOENN_STRANDED_AMPHAROS",
+      "graphics_id": "OBJ_EVENT_GFX_MON_BASE+SPECIES_AMPHAROS",
+      "x": 31,
+      "y": 32,
+      "elevation": 4,
+      "movement_type": "MOVEMENT_TYPE_FACE_UP",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "HoennSeek_EventScript_StrandedAmpharos",
+      "flag": "FLAG_HOENN_HIDE_STRANDED_AMPHAROS"
+    },
+    {
+      "local_id": "LOCALID_HOENN_JENNY_LEAD_MEDICINE",
+      "graphics_id": "OBJ_EVENT_GFX_ROCKET_M_HNS",
+      "x": 15,
+      "y": 8,
+      "elevation": 0,
+      "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "HoennSeek_EventScript_JennyLead_MEDICINE",
+      "flag": "FLAG_HOENN_JENNY_LEAD_JOHTO"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_JASMINE_HNS",
+      "x": 30,
+      "y": 19,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "HoennSeek_EventScript_Weekend_JASMINE",
+      "flag": "FLAG_HOENN_WEEKEND_SPOT_JASMINE"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_MON_BASE+SPECIES_STEELIX",
+      "x": 30,
+      "y": 18,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_WALK_IN_PLACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "HoennSeek_EventScript_TrainerFollower",
+      "flag": "FLAG_HOENN_WEEKEND_SPOT_JASMINE"
     }
   ],
   "warp_events": [

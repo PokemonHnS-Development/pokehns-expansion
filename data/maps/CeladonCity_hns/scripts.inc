@@ -76,7 +76,7 @@ CeladonCity_Text_Fisher:
 	.string "into a frog POKéMON.$"
 
 CeladonCity_Text_Poliwrath:
-	.string "POLIWRATH: Croak!$"
+	.string "Croak!$"
 
 CeladonCity_Text_Teacher1:
 	.string "I lost at the slot machines again…\p"

@@ -399,7 +399,7 @@ Route14_Movement_StuckPidgeottoJump:
 	step_end
 
 Route14_Text_Pidgeotto:
-	.string "PIDGEOTTO: Kaaaaa!$"
+	.string "Kaaaaa!$"
 Route14_Text_PidgeottoBerry:
 	.string "Give the PIDGEOTTO a BERRY?$"
 Route14_Text_PidgeottoAteBerry:

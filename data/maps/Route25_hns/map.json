@@ -166,7 +166,7 @@
       "flag": "FLAG_HIDE_ROUTE25_MISTY"
     },
     {
-      "graphics_id": "OBJ_EVENT_GFX_MON_BASE+SPECIES_SWABLU",
+      "graphics_id": "OBJ_EVENT_GFX_MON_BASE+SPECIES_NATU",
       "x": 18,
       "y": 12,
       "elevation": 0,
@@ -183,7 +183,7 @@
       "x": 85,
       "y": 10,
       "elevation": 0,
-      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_type": "MOVEMENT_TYPE_WALK_IN_PLACE_DOWN",
       "movement_range_x": 0,
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
@@ -233,7 +233,7 @@
       "flag": "FLAG_HIDE_ROUTE25_SUICUNE"
     },
     {
-      "graphics_id": "OBJ_EVENT_GFX_MON_BASE+SPECIES_LUVDISC",
+      "graphics_id": "OBJ_EVENT_GFX_MON_BASE+SPECIES_GOLDEEN",
       "x": 107,
       "y": 27,
       "elevation": 0,
@@ -246,7 +246,7 @@
       "flag": "0"
     },
     {
-      "graphics_id": "OBJ_EVENT_GFX_MON_BASE+SPECIES_LUVDISC",
+      "graphics_id": "OBJ_EVENT_GFX_MON_BASE+SPECIES_GOLDEEN",
       "x": 108,
       "y": 28,
       "elevation": 0,
@@ -284,6 +284,20 @@
       "trainer_sight_or_berry_tree_id": "0",
       "script": "Route25_EventScript_MistyRematch",
       "flag": "FLAG_HIDE_CAPE_MISTY"
+    },
+    {
+      "local_id": "LOCALID_HOENN_JENNY_LEAD_LOOKOUT",
+      "graphics_id": "OBJ_EVENT_GFX_PROTON_HNS",
+      "x": 100,
+      "y": 14,
+      "elevation": 0,
+      "movement_type": "MOVEMENT_TYPE_FACE_UP",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "HoennSeek_EventScript_JennyLead_LOOKOUT",
+      "flag": "FLAG_HOENN_JENNY_LEAD_KANTO"
     }
   ],
   "warp_events": [
@@ -349,6 +363,24 @@
       "var": "VAR_SUICUNE_ENCOUNTERS",
       "var_value": "6",
       "script": "Route25_Trigger_SuicuneRightRight"
+    },
+    {
+      "type": "trigger",
+      "x": 98,
+      "y": 9,
+      "elevation": 0,
+      "var": "VAR_TEMP_5",
+      "var_value": "0",
+      "script": "HoennSeek_EventScript_Route25ToGarden"
+    },
+    {
+      "type": "trigger",
+      "x": 99,
+      "y": 9,
+      "elevation": 0,
+      "var": "VAR_TEMP_5",
+      "var_value": "0",
+      "script": "HoennSeek_EventScript_Route25ToGarden"
     }
   ],
   "bg_events": [

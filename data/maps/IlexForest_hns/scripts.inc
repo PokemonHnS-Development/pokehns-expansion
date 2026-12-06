@@ -1,12 +1,15 @@
 IlexForest_hns_MapScripts::
 	map_script MAP_SCRIPT_ON_TRANSITION, IlexForest_OnTransition
 	map_script MAP_SCRIPT_ON_RESUME, SetTimeEncounters
+	map_script MAP_SCRIPT_ON_FRAME_TABLE, HoennSeek_IlexForest_PangeaFrameTable @ Hoenn & Seek 2.2-30
 	.byte 0
 
 IlexForest_OnTransition: 
+	call HoennSeek_EventScript_PangeaWakeArm @ Hoenn & Seek 2.2-30: waking after the credits
 	call_if_eq VAR_ILEX_FOREST_FARFETCHD, 1, IlexForest_EventScript_ReenterWhenFarfetchdLeaving
 	call_if_eq VAR_ILEX_FOREST_FARFETCHD, 2, IlexForest_EventScript_ReenterDuringCutScene
 	callnative SetTimeBasedEncounters
+	call HoennSeek_EventScript_IlexBaseLessonArm @ Hoenn & Seek 2.3 P2a (hoenn_bases_23.inc)
 	end	
 
 IlexForest_EventScript_ReenterWhenFarfetchdLeaving::
@@ -250,6 +253,7 @@ IlexForest_EventScript_Celebi_Event::
 waitstate
 	specialvar VAR_RESULT, GetBattleOutcome
 	call_if_eq VAR_RESULT, B_OUTCOME_CAUGHT, IlexForest_EventScript_Shrine_Caught
+	call_if_ne VAR_RESULT, B_OUTCOME_CAUGHT, HoennSeek_EventScript_CelebiComesBack @ Hoenn & Seek 2.3 P16: back tomorrow as the "second" Celebi
 	fadescreenswapbuffers FADE_TO_BLACK
 	removeobject LOCALID_ILEX_FOREST_CELEBI
 	setflag FLAG_HIDE_CELEBI
@@ -290,6 +294,8 @@ IlexForest_EventScript_SecondCelebi::
 	seteventmon SPECIES_CELEBI, 40
 	special BattleSetup_StartLegendaryBattle
 waitstate
+	setvar VAR_0x8004, FLAG_HOENN_RESPAWN_CELEBI @ Hoenn & Seek 2.3 P16: knocked out = back tomorrow
+	special HoennRespawnBattleEnded
 	specialvar VAR_RESULT, GetBattleOutcome
 	goto_if_eq VAR_RESULT, B_OUTCOME_RAN, IlexForest_EventScript_SecondCelebiRan
 	fadescreenswapbuffers FADE_TO_BLACK
@@ -668,7 +674,7 @@ IlexForest_Text_ItsTheMissingPokemon:
 	.string "It's the missing POKéMON!$"
 
 IlexForest_Text_Kwaaaa:
-	.string "FARFETCH'D: Kwaa!$"
+	.string "Kwaa!$"
 
 IlexForest_Text_CharcoalMasterIntro:
 	.string "Ah! My FARFETCH'D!\p"

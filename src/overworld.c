@@ -1,4 +1,5 @@
 #include "global.h"
+#include "hoenn.h" // Hoenn & Seek 2.1-09 (HoennSilverStarterUpdate)
 #include "overworld.h"
 #include "constants/heal_locations.h"
 #include "battle_pyramid.h"
@@ -85,6 +86,7 @@
 #include "constants/vars_hns.h"
 #include "nuzlocke.h"
 #include "pokemon_storage_system.h"
+#include "hoenn.h" // Hoenn & Seek 2.1-34
 
 STATIC_ASSERT((B_FLAG_FOLLOWERS_DISABLED == 0 || OW_FOLLOWERS_ENABLED), FollowersFlagAssignedWithoutEnablingThem);
 
@@ -642,8 +644,16 @@ const struct MapLayout *GetMapLayout(u16 mapLayoutId)
     return gMapLayouts[mapLayoutId - 1];
 }
 
+#if IS_HNS
+static void SetWarpData(struct WarpData *warp, s8 mapGroup, s8 mapNum, s8 warpId, s8 x, s8 y);
+#endif
+
 void ApplyCurrentWarp(void)
 {
+#if IS_HNS // Hoenn & Seek: never warp into a map that isn't in this build (NULL header crashes); stay put instead
+    if (Overworld_GetMapHeaderByGroupAndId(sWarpDestination.mapGroup, sWarpDestination.mapNum) == NULL)
+        SetWarpData(&sWarpDestination, gSaveBlock1Ptr->location.mapGroup, gSaveBlock1Ptr->location.mapNum, WARP_ID_NONE, gSaveBlock1Ptr->pos.x, gSaveBlock1Ptr->pos.y);
+#endif
     gLastUsedWarp = gSaveBlock1Ptr->location;
     gSaveBlock1Ptr->location = sWarpDestination;
     sFixedDiveWarp = sDummyWarpData;
@@ -793,6 +803,10 @@ void SetWarpDestinationToLastHealLocation(void)
 
 void SetWarpDestinationForTeleport(void)
 {
+#if IS_HNS
+    if (HoennTeleportBaseDestination()) // Hoenn & Seek 2.1-34: to your secret base
+        return;
+#endif
     sWarpDestination = gSaveBlock1Ptr->lastHealLocation;
 }
 
@@ -938,6 +952,10 @@ void LoadMapFromCameraTransition(u8 mapGroup, u8 mapNum)
     ChooseAmbientCrySpecies();
     SetDefaultFlashLevel();
     Overworld_ClearSavedMusic();
+#if IS_HNS
+    HoennUpdateLeaderWeekends(); // Hoenn & Seek 2.1-18: leaders away on weekends (before objects spawn)
+    HoennPangeaOnMapLoad(); // Hoenn & Seek 2.2-01: Pangea's visited flags (and 2.2-07's scenes)
+#endif
     RunOnTransitionMapScript();
     InitMap();
     CopySecondaryTilesetToVramUsingHeap(gMapHeader.mapLayout);
@@ -1008,6 +1026,10 @@ static void LoadMapFromWarp(bool32 a1)
         FlagClear(FLAG_SYS_USE_FLASH);
     SetDefaultFlashLevel();
     Overworld_ClearSavedMusic();
+#if IS_HNS
+    HoennUpdateLeaderWeekends(); // Hoenn & Seek 2.1-18: leaders away on weekends (before objects spawn)
+    HoennPangeaOnMapLoad(); // Hoenn & Seek 2.2-01: Pangea's visited flags (and 2.2-07's scenes)
+#endif
     RunOnTransitionMapScript();
     UpdateLocationHistoryForRoamer();
     MoveAllRoamersToOtherLocationSets();
@@ -1735,6 +1757,13 @@ void UpdateTimeOfDay(void)
     RtcCalcLocalTime();
     hours = sHoursOverride ? sHoursOverride : gLocalTime.hours;
     minutes = sHoursOverride ? 0 : gLocalTime.minutes;
+#if IS_HNS
+    if (!sHoursOverride && HoennPangeaForcedHour() >= 0) // Hoenn & Seek 2.2-38: CELEBI's day and night in PANGEA
+    {
+        hours = HoennPangeaForcedHour();
+        minutes = 0;
+    }
+#endif
 
     if (IsBetweenHours(hours, MORNING_HOUR_BEGIN, MORNING_HOUR_MIDDLE)) // night->morning
     {
@@ -1887,6 +1916,11 @@ static void OverworldBasic(void)
 {
     ScriptContext_RunScript();
     RunTasks();
+#if IS_HNS
+    HoennSilverStarterUpdate(); // Hoenn & Seek (2.1-09)
+    HoennPangeaStreamUpdate(); // Hoenn & Seek (2.2-07)
+    HoennCruiseUpdate(); // Hoenn & Seek (2.3 P17): the S.S. TIDAL's voyage shots
+#endif
     AnimateSprites();
     CameraUpdate();
     UpdateCameraPanning();

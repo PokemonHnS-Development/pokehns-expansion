@@ -550,5 +550,5 @@ ThreeIsland_Text_WhenDodouEvolvesGoingToPlayGame::
 	.string "a game on TWO ISLAND.$"
 
 ThreeIsland_Text_Doduo::
-	.string "DODUO: Gigiih!$"
+	.string "Gigiih!$"
 

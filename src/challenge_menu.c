@@ -26,6 +26,8 @@
 #include "overworld.h"
 #include "script.h"
 #include "challenge_menu.h"
+#include "pokemon.h"
+#include "config/hoenn_playtest.h"
 
 
 // =============================================================================
@@ -516,7 +518,7 @@ static const u8 *const sChoices_OffRandom[] = {
 };
 
 static const u8 *const sChoices_GenScope[] = {
-    COMPOUND_STRING("GEN 1-9"),
+    COMPOUND_STRING("GEN 1-4"),
     COMPOUND_STRING("GEN 1-3"),
 };
 
@@ -733,7 +735,7 @@ static const u8 *const sDesc_RandomLegendaries[] = {
     COMPOUND_STRING("Include legendary {PKMN} in\nrandomization!"),
 };
 static const u8 *const sDesc_RandomGenScope[] = {
-    COMPOUND_STRING("Randomize into {PKMN} from every\ngeneration."),
+    COMPOUND_STRING("Only GEN 1-4 {PKMN} and their\ncross-gen evolutions."),
     COMPOUND_STRING("Only GEN 1-3 {PKMN} and their\ncross-gen evolutions."),
 };
 static const u8 *const sDesc_RandomType[] = {
@@ -1000,7 +1002,7 @@ static const u8 *const sDesc_ScalingIVs[] = {
     COMPOUND_STRING("All Trainer {PKMN} have perfect IVs!"),
 };
 static const u8 *const sDesc_ScalingEVs[] = {
-    COMPOUND_STRING("The {PKMN} of enemy Trainer have\nno EVs."),
+    COMPOUND_STRING("Only gym leaders and other key\nTrainers have EVs."),
     COMPOUND_STRING("The EVs of Trainer {PKMN} increase\nwith gym badges!"),
     COMPOUND_STRING("All Trainer {PKMN} have high EVs!"),
     COMPOUND_STRING("All Trainer {PKMN} have 252 EVs!\nVery Hard!"),
@@ -1267,6 +1269,9 @@ static u8 GetLockPolicy(u8 tab, u8 itemIndex)
 {
     if (sIsInitialSetup)
         return LOCK_FREE;
+#if IS_HNS && HOENN_PLAYTEST_UNLOCK_SETTINGS
+    return LOCK_FREE; // Hoenn & Seek playtest: every setting changes both ways mid-game
+#endif
     return sMidGameLockPolicy[tab * MAX_ITEMS_PER_TAB + itemIndex];
 }
 
@@ -1815,6 +1820,17 @@ static void ProcessLeftRight(void)
         return;
     }
 
+#if IS_HNS
+    // Hoenn & Seek: a party limit below the current party would hide or overwrite party slots
+    if (*sel != prev && !sIsInitialSetup && sMenu->currentTab == TAB_DIFFICULTY
+     && itemIndex == ITEM_DIFFICULTY_PARTY_LIMIT && PARTY_SIZE - *sel < CalculatePlayerPartyCount())
+    {
+        *sel = prev;
+        PlaySE(SE_FAILURE);
+        return;
+    }
+#endif
+
     if (*sel != prev)
     {
         // When GAMEMODE changes to RECOMMENDED, apply presets
@@ -1990,9 +2006,9 @@ static void Task_ConfirmSaveYes(u8 taskId)
         cs->tx_Random_Static           = 0;
         cs->tx_Random_Similar          = 0;
         cs->tx_Random_IncludeLegendaries = 0;
-        // Not cleared to 0 like the rest: 0 means "all generations", so zeroing
-        // it here would quietly drop the default the next time the randomizer is
-        // switched back on. It is inert while the randomizer is off, and it is
+        // Not cleared to 0 like the rest: 0 means GEN 1-4, so zeroing it here
+        // would quietly drop the GEN 1-3 default the next time the randomizer
+        // is switched back on. It is inert while the randomizer is off, and it is
         // not part of the master-toggle derivation on load.
         cs->tx_Random_GenScope         = RANDOMIZER_DEFAULT_GEN_SCOPE_1_3;
         cs->tx_Random_Type             = 0;

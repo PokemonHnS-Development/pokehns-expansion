@@ -47,6 +47,8 @@
 #include "chooseboxmon.h"
 #include "party_menu.h"
 #include "nuzlocke.h"
+#include "hoenn.h"
+#include "constants/hoenn_wallpapers.h"
 #include "challenge_menu.h"
 
 /*
@@ -151,6 +153,9 @@ enum {
     MENU_SCENERY_2,
     MENU_SCENERY_3,
     MENU_ETCETERA,
+#if IS_HNS
+    HOENN_WALLPAPER_SET_MENU_ENUM // 2.1-33: JOHTO-KANTO, HOENN, AWARDS (src/hoenn_wallpapers.c)
+#endif
     MENU_FRIENDS,
     MENU_FOREST,
     MENU_CITY,
@@ -168,6 +173,9 @@ enum {
     MENU_POKECENTER,
     MENU_MACHINE,
     MENU_SIMPLE,
+#if IS_HNS
+    HOENN_WALLPAPER_MENU_ENUM // 2.1-33: MENU_FOREST + wallpaper ID, FRIENDS (16) first
+#endif
     MENU_SELECT,
 };
 #define MENU_WALLPAPER_SETS_START MENU_SCENERY_1
@@ -3532,6 +3540,11 @@ static void Task_HandleWallpapers(u8 taskId)
         case MENU_SCENERY_2:
         case MENU_SCENERY_3:
         case MENU_ETCETERA:
+#if IS_HNS
+        case MENU_HOENN_SET_JOHTO_KANTO:
+        case MENU_HOENN_SET_HOENN:
+        case MENU_HOENN_SET_AWARDS:
+#endif
             PlaySE(SE_SELECT);
             RemoveMenu();
             sStorage->wallpaperSetId -= MENU_WALLPAPER_SETS_START;
@@ -4447,8 +4460,16 @@ static void AddWallpaperSetsMenu(void)
     SetMenuText(MENU_SCENERY_2);
     SetMenuText(MENU_SCENERY_3);
     SetMenuText(MENU_ETCETERA);
+#if IS_HNS
+    // 2.1-33: three more sets; WALDA's FRIENDS is inside AWARDS (seven rows at most).
+    SetMenuText(MENU_HOENN_SET_JOHTO_KANTO);
+    SetMenuText(MENU_HOENN_SET_HOENN);
+    if (HoennWallpaperSetShown(HOENN_WALLPAPER_SET_AWARDS))
+        SetMenuText(MENU_HOENN_SET_AWARDS);
+#else
     if (IsWaldaWallpaperUnlocked())
         SetMenuText(MENU_FRIENDS);
+#endif
     AddMenu();
 }
 
@@ -4481,6 +4502,16 @@ static void AddWallpapersMenu(u8 wallpaperSet)
         SetMenuText(MENU_MACHINE);
         SetMenuText(MENU_SIMPLE);
         break;
+#if IS_HNS
+    default:
+    {
+        u8 list[7];
+        u32 i, n = HoennWallpaperSetList(wallpaperSet - (MENU_HOENN_SET_JOHTO_KANTO - MENU_WALLPAPER_SETS_START), list);
+        for (i = 0; i < n; i++)
+            SetMenuText(MENU_WALLPAPERS_START + list[i]);
+        break;
+    }
+#endif
     }
     AddMenu();
 }
@@ -8248,6 +8279,9 @@ static const u8 *const sMenuTexts[] =
     [MENU_POKECENTER] = COMPOUND_STRING("POKéCENTER"),
     [MENU_MACHINE]    = COMPOUND_STRING("MACHINE"),
     [MENU_SIMPLE]     = COMPOUND_STRING("SIMPLE"),
+#if IS_HNS
+    HOENN_WALLPAPER_MENU_TEXTS
+#endif
     [MENU_SELECT]     = COMPOUND_STRING("SELECT"),
 };
 

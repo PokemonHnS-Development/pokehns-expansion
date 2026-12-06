@@ -318,7 +318,7 @@
       "x": 41,
       "y": 33,
       "elevation": 0,
-      "movement_type": "MOVEMENT_TYPE_FACE_UP",
+      "movement_type": "MOVEMENT_TYPE_JOG_IN_PLACE_UP",
       "movement_range_x": 0,
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
@@ -331,7 +331,7 @@
       "x": 41,
       "y": 28,
       "elevation": 0,
-      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_type": "MOVEMENT_TYPE_WALK_IN_PLACE_DOWN",
       "movement_range_x": 0,
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
@@ -389,6 +389,13 @@
       "elevation": 0,
       "item": "ITEM_PARALYZE_HEAL",
       "flag": "FLAG_HIDDEN_ITEM_UNIONCAVE1F_PARALYZE_HEAL"
+    },
+    {
+      "type": "secret_base",
+      "x": 8,
+      "y": 2,
+      "elevation": 0,
+      "secret_base_id": "SECRET_BASE_HOENN_UNION_CAVE_1F"
     }
   ],
   "game_version": "hns",

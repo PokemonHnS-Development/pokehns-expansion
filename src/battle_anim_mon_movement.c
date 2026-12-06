@@ -1014,10 +1014,20 @@ static void AnimTask_ScaleMonAndRestore_Step(u8 taskId)
     }
 }
 
+// Hoenn & Seek (Dec 2): these three rotation tasks had no SPRITE_NONE guard,
+// unlike AnimTask_ShakeMon. With no sprite (e.g. a target that already left the
+// field), gSprites[255] lands past the array in EWRAM's 256 KB mirror, and every
+// frame of the rotation cleared a bit of gTrainerBattleParameter: a friend battle
+// with STEALTH ROCK ended as "You defeated COOLTRAINER WILTON!" with his prize.
 void AnimTask_RotateMonSpriteToSide(u8 taskId)
 {
     enum AnimBattler animBattler = gBattleAnimArgs[2];
     u8 spriteId = GetAnimBattlerSpriteId(animBattler);
+    if (spriteId == SPRITE_NONE) // Hoenn & Seek (Dec 2): see the note above AnimTask_RotateMonSpriteToSide
+    {
+        DestroyAnimVisualTask(taskId);
+        return;
+    }
     PrepareBattlerSpriteForRotScale(spriteId, ST_OAM_OBJ_NORMAL);
     gTasks[taskId].data[1] = 0;
     gTasks[taskId].data[2] = gBattleAnimArgs[0];
@@ -1059,6 +1069,11 @@ void AnimTask_RotateMonToSideAndRestore(u8 taskId)
 {
     enum AnimBattler animBattler = gBattleAnimArgs[2];
     u8 spriteId = GetAnimBattlerSpriteId(animBattler);
+    if (spriteId == SPRITE_NONE) // Hoenn & Seek (Dec 2): see the note above AnimTask_RotateMonSpriteToSide
+    {
+        DestroyAnimVisualTask(taskId);
+        return;
+    }
     PrepareBattlerSpriteForRotScale(spriteId, ST_OAM_OBJ_NORMAL);
     gTasks[taskId].data[1] = 0;
     gTasks[taskId].data[2] = gBattleAnimArgs[0];
@@ -1223,6 +1238,11 @@ void AnimTask_RotateVertically(u8 taskId)
 {
     enum AnimBattler animBattler = gBattleAnimArgs[0];
     u8 spriteId = GetAnimBattlerSpriteId(animBattler);
+    if (spriteId == SPRITE_NONE) // Hoenn & Seek (Dec 2): see the note above AnimTask_RotateMonSpriteToSide
+    {
+        DestroyAnimVisualTask(taskId);
+        return;
+    }
 
     PrepareBattlerSpriteForRotScale(spriteId, ST_OAM_OBJ_NORMAL);
     gTasks[taskId].tSpriteId = spriteId;

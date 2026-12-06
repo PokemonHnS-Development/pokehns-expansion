@@ -38,6 +38,7 @@
 #include "constants/vars.h"
 #include "constants/weather.h"
 #include "trainer_slide.h"
+#include "hoenn.h"
 #include "battle_message.h"
 
 static u32 BattlerHPPercentage(enum BattlerId battler, u32 operation, u32 threshold);
@@ -55,6 +56,14 @@ static bool32 ShouldRunTrainerSlideLastLowHp(u32 firstId, u32 lastId, enum Battl
 static void SetTrainerSlideParameters(enum BattlerId battler, u32* firstId, u32* lastId, u32* trainerId, u32* retValue);
 static bool32 IsSlideInitalizedOrPlayed(enum BattlerId battler, enum TrainerSlideType slideId);
 
+#if IS_HNS
+// Hoenn & Seek 2.2-02: HnS fills neither table below (the friend trainers'
+// lines come from HoennFriendSlides), and the two dense tables were ~205 KB of
+// NULL pointers (every trainer x 3 difficulties x every slide type). One empty
+// row stands in for every trainer. Slides added to the tables upstream are
+// ignored in HnS: give a Hoenn & Seek trainer slides the friends' way.
+static const u8* const sNoTrainerSlides[TRAINER_SLIDE_COUNT] = {0};
+#else
 // Partner trainers must be added as TRAINER_PARTNER(PARTNER_XXXX)
 static const u8* const sTrainerSlides[DIFFICULTY_COUNT][TRAINER_PARTNER(PARTNER_COUNT)][TRAINER_SLIDE_COUNT] =
 {
@@ -69,12 +78,13 @@ static const u8* const sFrontierTrainerSlides[DIFFICULTY_COUNT][FRONTIER_TRAINER
     {
     },
 };
+#endif // IS_HNS
 
 #define TRAINER_RED_TEST    1
 #define TRAINER_LEAF_TEST   2
 #define PARTNER_STEVEN_TEST 1
 
-static const u8* const sTestTrainerSlides[DIFFICULTY_COUNT][MAX_TRAINERS_COUNT_EMERALD + PARTNER_COUNT][TRAINER_SLIDE_COUNT] =
+static const u8* const sTestTrainerSlides[DIFFICULTY_COUNT][TRAINER_PARTNER(PARTNER_COUNT)][TRAINER_SLIDE_COUNT] = // Hoenn & Seek: sized by the build's real partner range
 {
 #include "../test/battle/trainer_slides.h"
 };
@@ -140,6 +150,10 @@ static const u8* const *GetTrainerSlideArray(enum DifficultyLevel difficulty, u3
 {
 #if TESTING
     return (FlagGet(TESTING_FLAG_TRAINER_SLIDES) ? sTestTrainerSlides[difficulty][trainerId] : NULL);
+#elif IS_HNS
+    if (!(gBattleTypeFlags & BATTLE_TYPE_FRONTIER) && HoennFriendSlides(trainerId) != NULL) // Hoenn & Seek 2.1-14b: the friend trainers' lines (src/hoenn_friends.c)
+        return HoennFriendSlides(trainerId);
+    return sNoTrainerSlides; // Hoenn & Seek 2.2-02: no other trainer has slides
 #else
     if (gBattleTypeFlags & BATTLE_TYPE_FRONTIER)
         return sFrontierTrainerSlides[difficulty][trainerId];

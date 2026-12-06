@@ -1,6 +1,8 @@
 #ifndef GUARD_CONSTANTS_TMS_HMS_H
 #define GUARD_CONSTANTS_TMS_HMS_H
 
+#include "constants/global.h" // Hoenn & Seek: IS_HNS must be set wherever the HM list is expanded
+
 #if IS_HNS
 
 #define FOREACH_TM(F) \
@@ -95,7 +97,15 @@
     F(U_TURN) \
     F(SUBSTITUTE) \
     F(FLASH_CANNON) \
-    F(TRICK_ROOM)
+    F(TRICK_ROOM) \
+    /* Hoenn & Seek 2.3 P14: TM93-TM99 */ \
+    F(EARTH_POWER) \
+    F(ZEN_HEADBUTT) \
+    F(IRON_HEAD) \
+    F(SEED_BOMB) \
+    F(KNOCK_OFF) \
+    F(SUPERPOWER) \
+    F(HEAT_WAVE)
 
 #define FOREACH_HM(F) \
     F(CUT) \
@@ -105,7 +115,9 @@
     F(FLASH) \
     F(ROCK_SMASH) \
     F(WATERFALL) \
-    F(WHIRLPOOL)
+    F(WHIRLPOOL) \
+    F(DIVE) /* Hoenn & Seek: HM09 */ \
+    F(TELEPORT) /* Hoenn & Seek 2.3 P13: HM10 */
 
 #else
 

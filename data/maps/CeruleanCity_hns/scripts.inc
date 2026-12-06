@@ -3,7 +3,9 @@ CeruleanCity_hns_MapScripts::
 	.byte 0
 
 CeruleanCity_EventScript_CityEnter::
+	call HoennSeek_EventScript_NeighborTownArmCerulean @ Hoenn & Seek 2.1-16
 	setflag FLAG_VISITED_CERULEAN_CITY
+	call HoennSeek_EventScript_CeruleanOnTransition @ Hoenn & Seek 2.0 part 16
 	end
 
 CeruleanCity_EventScript_CooltrainerM1::
@@ -64,7 +66,7 @@ CeruleanCity_EventScript_Slowbro::
 	end
 
 CeruleanCity_Text_Slowbro:
-	.string "SLOWBRO: Yarah?$"
+	.string "Yarah?$"
 
 CeruleanCity_EventScript_SlowbroWoman::
 	msgbox CeruleanCity_Text_CooltrainerF1, MSGBOX_NPC

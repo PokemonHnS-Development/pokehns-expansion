@@ -290,7 +290,7 @@ struct ChallengeSettings
     u8 tx_Random_Items:1;
     u8 tx_Random_Static:1;
     u8 tx_Random_Starter:1;
-    u8 tx_Random_GenScope:1; // 0 = all gens, 1 = Gen 1-3 families only
+    u8 tx_Random_GenScope:1; // 0 = Gen 1-4 families, 1 = Gen 1-3 families (2.3 P15: no "all gens", the build has no Gen 5-9)
     // Challenges
     u8 tx_Challenges_EvoLimit:2;
     u8 tx_Challenges_Nuzlocke:1;
@@ -358,6 +358,22 @@ struct SaveBlock3
 #endif
     struct ChallengeSettings challengeSettings;
     u16 registeredItemHold;
+#if IS_HNS // Hoenn & Seek: Hoenn's own flags and vars (see constants/hoenn_layout.h)
+    u8 hoennFlags[HOENN_FLAGS_BYTES];
+    u16 hoennVars[HOENN_VARS_COUNT];
+    // 2.0 event flags and vars. Keep them after the 1.0 arrays: save version 6
+    // clears them on 1.0 saves (src/save.c), and the harness reads fixed offsets.
+    u8 hoennEventFlags[HOENN_EVENT_FLAGS_BYTES];
+    u16 hoennEventVars[HOENN_EVENT_VARS_COUNT];
+    // 2.1 flags and vars (2.1-02). After the 2.0 arrays for the same reasons:
+    // save version 7 clears them on 2.0 saves.
+    u8 hoenn21Flags[HOENN_21_FLAGS_BYTES];
+    u16 hoenn21Vars[HOENN_21_VARS_COUNT];
+    // 2.1-04: the key-item pocket's slots after SaveBlock1's 60 (hoenn_bag.h).
+    // Save version 8 clears them on older saves. One u32 per slot: the size
+    // and alignment of struct ItemSlot (item ID, quantity), defined further down.
+    u32 hoennKeyItemsExtra[HOENN_KEY_ITEMS_EXTRA];
+#endif
 }; /* max size 1624 bytes */
 
 extern struct SaveBlock3 *gSaveBlock3Ptr;
@@ -537,7 +553,7 @@ struct BattleDomeTrainer
 };
 
 #define DOME_TOURNAMENT_TRAINERS_COUNT 16
-#define BATTLE_TOWER_RECORD_COUNT 5
+#define BATTLE_TOWER_RECORD_COUNT 2 // Hoenn & Seek 2.1-36d (was 5), to make room for 18 PC boxes
 
 struct BattleFrontier
 {
@@ -1289,9 +1305,13 @@ struct SaveBlock1
     /*0x322C*/ struct MysteryGiftSave mysteryGift;
 #endif //FREE_MYSTERY_GIFT
     /*0x3???*/ u8 dexSeen[NUM_DEX_FLAG_BYTES];
+#if !IS_HNS // Hoenn & Seek 2.1-36d: the padding goes, to make room for 18 PC boxes
     /*0x3???*/ u8 dexPadding1[0xBF - NUM_DEX_FLAG_BYTES]; // Padding so the dex can be expanded later
+#endif
     /*0x3???*/ u8 dexCaught[NUM_DEX_FLAG_BYTES];
+#if !IS_HNS
     /*0x3???*/ u8 dexPadding2[0xBF - NUM_DEX_FLAG_BYTES]; // Padding so the dex can be expanded later
+#endif
 #if FREE_TRAINER_HILL == FALSE
     /*0x3???*/ u32 trainerHillTimes[NUM_TRAINER_HILL_MODES];
 #endif //FREE_TRAINER_HILL
@@ -1300,7 +1320,7 @@ struct SaveBlock1
 #endif //FREE_MYSTERY_EVENT_BUFFERS
     /*0x3???*/ struct RecordMixingGift recordMixingGift;
     /*0x3???*/ LilycoveLady lilycoveLady;
-    /*0x3???*/ struct TrainerNameRecord trainerNameRecords[20];
+    /*0x3???*/ struct TrainerNameRecord trainerNameRecords[10]; // Hoenn & Seek 2.1-36d (was 20), to make room for 18 PC boxes
 #if FREE_UNION_ROOM_CHAT == FALSE
     /*0x3???*/ u8 registeredTexts[UNION_ROOM_KB_ROW_COUNT][21];
 #endif //FREE_UNION_ROOM_CHAT

@@ -111,7 +111,7 @@
       "x": 34,
       "y": 22,
       "elevation": 0,
-      "movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
+      "movement_type": "MOVEMENT_TYPE_WALK_IN_PLACE_RIGHT",
       "movement_range_x": 0,
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
@@ -190,6 +190,13 @@
       "elevation": 0,
       "item": "ITEM_CALCIUM",
       "flag": "FLAG_HIDDEN_ITEM_UNIONCAVEB2F_CALCIUM"
+    },
+    {
+      "type": "secret_base",
+      "x": 35,
+      "y": 17,
+      "elevation": 0,
+      "secret_base_id": "SECRET_BASE_HOENN_UNION_CAVE_B2F"
     }
   ],
   "game_version": "hns",

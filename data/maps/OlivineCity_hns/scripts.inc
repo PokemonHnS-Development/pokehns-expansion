@@ -5,6 +5,7 @@ OlivineCity_hns_MapScripts::
 	.byte 0
 
 OlivineCity_MapScript_OnTransition::
+	call HoennSeek_EventScript_NeighborTownArmOlivine @ Hoenn & Seek 2.1-16
 	callnative SetTimeBasedEncounters
 	goto_if_ge VAR_OLIVINE_CITY_STATE, 5, OlivineCity_MapScript_ClearWeather
 	end
@@ -336,4 +337,4 @@ OlivineCity_Text_BattleTowerSign:
 	.string "Opening Now!$"
 
 OlivineCity_Text_Machoke:
-	.string "MACHOKE: CHO!$"
+	.string "CHO!$"

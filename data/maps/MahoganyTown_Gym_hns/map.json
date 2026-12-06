@@ -29,7 +29,7 @@
     },
     {
       "graphics_id": "OBJ_EVENT_GFX_SKIER_M_HNS",
-      "x": 17,
+      "x": 18,
       "y": 9,
       "elevation": 0,
       "movement_type": "MOVEMENT_TYPE_ROTATE_COUNTERCLOCKWISE",
@@ -42,7 +42,7 @@
     },
     {
       "graphics_id": "OBJ_EVENT_GFX_SKIER_M_HNS",
-      "x": 17,
+      "x": 18,
       "y": 23,
       "elevation": 0,
       "movement_type": "MOVEMENT_TYPE_ROTATE_COUNTERCLOCKWISE",
@@ -90,11 +90,11 @@
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
       "script": "MahoganyTown_Gym_EventScript_Pryce",
-      "flag": "0"
+      "flag": "FLAG_HOENN_WEEKEND_GYM_PRYCE"
     },
     {
       "graphics_id": "OBJ_EVENT_GFX_GYM_GUY_HNS",
-      "x": 13,
+      "x": 14,
       "y": 26,
       "elevation": 0,
       "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
@@ -102,7 +102,7 @@
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
-      "script": "MahoganyTown_GymEventScript_GymGuy",
+      "script": "HoennSeek_EventScript_WeekendGuide_PRYCE",
       "flag": "0"
     },
     {
@@ -117,11 +117,31 @@
       "trainer_sight_or_berry_tree_id": "0",
       "script": "NULL",
       "flag": "0"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_MON_BASE+SPECIES_PILOSWINE",
+      "x": 13,
+      "y": 4,
+      "elevation": 0,
+      "movement_type": "MOVEMENT_TYPE_WALK_IN_PLACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "HoennSeek_EventScript_TrainerFollower",
+      "flag": "FLAG_HOENN_WEEKEND_GYM_PRYCE"
     }
   ],
   "warp_events": [
     {
       "x": 12,
+      "y": 28,
+      "elevation": 0,
+      "dest_map": "MAP_MAHOGANYTOWN_HNS",
+      "dest_warp_id": "3"
+    },
+    {
+      "x": 13,
       "y": 28,
       "elevation": 0,
       "dest_map": "MAP_MAHOGANYTOWN_HNS",
@@ -140,7 +160,7 @@
     },
     {
       "type": "sign",
-      "x": 14,
+      "x": 15,
       "y": 26,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",

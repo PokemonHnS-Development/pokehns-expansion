@@ -33,6 +33,21 @@ extern const u8 EventScript_MomGiftCall_Decoration[];
 #define MAX_PLAYER_MONEY 9999999
 #define MOM_GIFT_STARTER_DOLL 0xFFFF
 
+// Hoenn & Seek (Brock, Dec 3): how Mom's shopping scales.
+//
+// 2.1.3 capped her at one gift a day and berries once a week, because late-game prize
+// money had her calling after nearly every battle. Brock preferred fewer, bigger
+// purchases to a hard cap, so instead every threshold and cost below is multiplied by
+// MOM_BULK_FACTOR (15) and she buys MOM_BULK_FACTOR of each item:
+//   - items: 15 at a time, 15x the threshold and the cost (15 SUPER POTIONS for 9,000 once
+//     she has 13,500 saved);
+//   - berries: 75 of one kind for 1,500, once per 34,500 saved from battles;
+//   - decorations (the starter doll, the SNORLAX DOLL): a 15x threshold, but one doll at
+//     its normal price, since 15 copies of the same doll would only clutter the PC.
+// Thresholds above her savings cap (the MASTER BALL's 1,500,000) become the cap, so she
+// still buys it once her savings are full, and the count shrinks in proportion (Brock,
+// Dec 3): 15 x 999,999 / 1,500,000 rounds to 10 MASTER BALLS, for 10x the price.
+
 
 static const struct MomGiftSequential sMomGifts_Sequential[] = {
     {ITEM_SUPER_POTION,      900,    600,   FALSE},
@@ -61,8 +76,11 @@ static const u16 sMomGifts_Berries[] = {
 
 #define MOM_BERRIES_COUNT ARRAY_COUNT(sMomGifts_Berries)
 
-static bool8 Mom_CheckSequentialGifts(u32 balance, u16 *purchasedItem);
+static bool8 Mom_CheckSequentialGifts(u32 balance, u16 *purchasedItem, u16 *quantity);
 static bool8 Mom_CheckRandomBerries(u32 newBalance, u32 oldBalance, u16 *purchasedItem);
+#if IS_HNS
+static void Mom_CountBerrySavings(u32 newBalance, u32 oldBalance);
+#endif
 static void Mom_AddItemToPC(u16 itemId, u16 quantity, bool8 isDecoration);
 
 void InitMomSavings(void)
@@ -145,10 +163,15 @@ bool8 Mom_CheckForGiftPurchase(u32 newBalance, u32 oldBalance, bool8 isAutomatic
     u16 quantity = 1;
     bool8 isDecoration = FALSE;
 
+#if IS_HNS
+    // Count battle savings even while a gift call is still waiting, so none are lost.
+    if (isAutomatic)
+        Mom_CountBerrySavings(newBalance, oldBalance);
+#endif
     if (FlagGet(FLAG_MOM_HAS_GIFT))
         return FALSE;
 
-    if (Mom_CheckSequentialGifts(newBalance, &purchasedItem))
+    if (Mom_CheckSequentialGifts(newBalance, &purchasedItem, &quantity))
     {
         if (purchasedItem == MOM_GIFT_STARTER_DOLL)
         {
@@ -187,7 +210,6 @@ bool8 Mom_CheckForGiftPurchase(u32 newBalance, u32 oldBalance, bool8 isAutomatic
 #endif
         }
 
-        quantity = 1;
         Mom_AddItemToPC(purchasedItem, quantity, isDecoration);
 
         VarSet(VAR_MOM_GIFT_ITEM, purchasedItem);
@@ -212,7 +234,31 @@ bool8 Mom_CheckForGiftPurchase(u32 newBalance, u32 oldBalance, bool8 isAutomatic
     return FALSE;
 }
 
-static bool8 Mom_CheckSequentialGifts(u32 balance, u16 *purchasedItem)
+// The savings Mom waits for before buying gift i: 15x HnS's, capped at what she can hold.
+static u32 Mom_GiftThreshold(u32 i)
+{
+    u32 threshold = sMomGifts_Sequential[i].threshold * MOM_BULK_FACTOR;
+    return min(threshold, (u32)MOM_MAX_MONEY);
+}
+
+// How many of gift i she buys: one doll, or MOM_BULK_FACTOR items scaled down by how much
+// the cap lowered the threshold (rounded): 15 for every item but the MASTER BALL's 10.
+static u32 Mom_GiftQuantity(u32 i)
+{
+    u32 fullThreshold = sMomGifts_Sequential[i].threshold * MOM_BULK_FACTOR;
+
+    if (sMomGifts_Sequential[i].isDecoration)
+        return 1;
+    return (MOM_BULK_FACTOR * Mom_GiftThreshold(i) + fullThreshold / 2) / fullThreshold;
+}
+
+// What gift i costs her: the item's price times how many she buys (a doll's normal price).
+static u32 Mom_GiftCost(u32 i)
+{
+    return sMomGifts_Sequential[i].cost * Mom_GiftQuantity(i);
+}
+
+static bool8 Mom_CheckSequentialGifts(u32 balance, u16 *purchasedItem, u16 *quantity)
 {
     struct MomSavingsData *mom = &gSaveBlock1Ptr->momSavings;
 
@@ -221,12 +267,13 @@ static bool8 Mom_CheckSequentialGifts(u32 balance, u16 *purchasedItem)
         if (mom->normalGiftFlags & (1 << i))
             continue;
 
-        if (balance < sMomGifts_Sequential[i].threshold)
+        if (balance < Mom_GiftThreshold(i))
             continue;
 
         mom->normalGiftFlags |= (1 << i);
-        mom->momsMoney -= sMomGifts_Sequential[i].cost;
+        mom->momsMoney -= Mom_GiftCost(i);
         *purchasedItem = sMomGifts_Sequential[i].itemId;
+        *quantity = Mom_GiftQuantity(i);
 
         return TRUE;
     }
@@ -234,15 +281,44 @@ static bool8 Mom_CheckSequentialGifts(u32 balance, u16 *purchasedItem)
     return FALSE;
 }
 
+#if IS_HNS
+// Adds what the last battle put in her savings to VAR_HOENN_MOM_BERRY_SAVED, capped at
+// one berry run's worth (34,500 fits a u16).
+//
+// HnS bought berries whenever the balance crossed another multiple of the threshold.
+// Paying for them dropped the balance back under that multiple when she'd only just
+// crossed it, so the next small deposit crossed it again: two runs for one threshold's
+// worth of savings, and more again after every withdrawal. Counting deposits instead
+// makes it exactly one run per 34,500 saved, whatever the balance does.
+static void Mom_CountBerrySavings(u32 newBalance, u32 oldBalance)
+{
+    u32 saved = VarGet(VAR_HOENN_MOM_BERRY_SAVED);
+
+    if (newBalance > oldBalance)
+        saved += newBalance - oldBalance;
+    if (saved > MOM_RANDOM_THRESHOLD)
+        saved = MOM_RANDOM_THRESHOLD;
+    VarSet(VAR_HOENN_MOM_BERRY_SAVED, saved);
+}
+#endif
+
 static bool8 Mom_CheckRandomBerries(u32 newBalance, u32 oldBalance, u16 *purchasedItem)
 {
     struct MomSavingsData *mom = &gSaveBlock1Ptr->momSavings;
 
+#if IS_HNS
+    // One run per MOM_RANDOM_THRESHOLD saved from battles (Mom_CountBerrySavings),
+    // and only when she can pay for it. Otherwise the savings wait for the next battle.
+    if (VarGet(VAR_HOENN_MOM_BERRY_SAVED) < MOM_RANDOM_THRESHOLD || mom->momsMoney < MOM_BERRY_COST)
+        return FALSE;
+    VarSet(VAR_HOENN_MOM_BERRY_SAVED, 0);
+#else
     u32 newTier = newBalance / MOM_RANDOM_THRESHOLD;
     u32 oldTier = oldBalance / MOM_RANDOM_THRESHOLD;
 
     if (newTier <= oldTier)
         return FALSE;
+#endif
 
     u32 randomIndex = Random() % MOM_BERRIES_COUNT;
     u16 berryId = sMomGifts_Berries[randomIndex];

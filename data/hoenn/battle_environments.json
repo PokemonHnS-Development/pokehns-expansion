@@ -1,0 +1,699 @@
+{
+ "_comment": "Hoenn & Seek (part 20a): battle backgrounds for Hoenn maps, reusing HnS's art. Keys ending in '_' are map-name prefixes (longest wins); other keys are exact map names. tools/hoenn/gen_hoenn_battle_bgs.py writes src/data/hoenn_battle_environments.h (appended to sMapDefaultEnvironments) and sets battle_scene NORMAL on the maps in scene_normal, so they use this table instead of Emerald's gym/Aqua stadium. Water, surfing and underwater battles keep their own backgrounds.",
+ "rules": {
+  "Route111": "MOUNTAIN",
+  "Route112": "MOUNTAIN",
+  "Route113": "MOUNTAIN",
+  "Route114": "MOUNTAIN",
+  "JaggedPass": "MOUNTAIN",
+  "MtPyre_Exterior": "MOUNTAIN",
+  "MtPyre_Summit": "MOUNTAIN",
+  "SafariZone_North": "MOUNTAIN",
+  "MtChimney": "VOLCANO_CAVE",
+  "FieryPath": "VOLCANO_CAVE",
+  "MagmaHideout_": "VOLCANO_CAVE",
+  "LavaridgeTown_Gym_": "VOLCANO_CAVE",
+  "MeteorFalls_": "GRAY_CAVE",
+  "VictoryRoad_": "GRAY_CAVE",
+  "ShoalCave_": "GRAY_CAVE",
+  "SeafloorCavern_": "GRAY_CAVE",
+  "CaveOfOrigin_": "GRAY_CAVE",
+  "SkyPillar_": "MOUNTAIN",
+  "ShoalCave_LowTideIceRoom": "SNOW_CAVE",
+  "ShoalCave_IceChamber_hoenn": "SNOW_CAVE",
+  "Pangea_Dunes_hoenn": "SAND",
+  "Pangea_Ember_hoenn": "MOUNTAIN",
+  "Pangea_Frost_hoenn": "ROCK_SNOW",
+  "AquaHideout_": "BLUE_BUILDING",
+  "NewMauville_": "BLUE_BUILDING",
+  "MossdeepCity_SpaceCenter_": "BLUE_BUILDING",
+  "Route119_WeatherInstitute_": "BLUE_BUILDING",
+  "MauvilleCity_Gym": "BLUE_BUILDING",
+  "MossdeepCity_Gym": "BLUE_BUILDING",
+  "SootopolisCity_Gym_": "BLUE_BUILDING",
+  "AbandonedShip_": "BUILDING"
+ },
+ "scene_normal": [
+  "AquaHideout_1F",
+  "AquaHideout_B1F",
+  "AquaHideout_B2F",
+  "DewfordTown_Gym",
+  "FortreeCity_Gym",
+  "LavaridgeTown_Gym_1F",
+  "LavaridgeTown_Gym_B1F",
+  "MauvilleCity_Gym",
+  "MossdeepCity_Gym",
+  "PetalburgCity_Gym",
+  "RustboroCity_Gym",
+  "SootopolisCity_Gym_1F",
+  "SootopolisCity_Gym_B1F"
+ ],
+ "art": {
+  "_comment": "2.0 part 13b: backgrounds of their own (tools/hoenn/gen_hoenn_battle_art.py explains the format). 'maps' picks where each one shows: on maps matching 'map' (a trailing '_' is a prefix), in battles whose environment is 'environment' (one or a list; the first rule naming a map and environment wins, and background 'none' keeps later rules off), so water, leaders and other overrides keep their own. They only replace HnS's modern backgrounds (the default); with classic backgrounds on, the 'rules' environments show as before. 'sand_maps': sand tiles there give the sand environment even though the map has a default (Route 111's desert, between its grassy ends).",
+  "sprites": {
+   "grave": [
+    "...111111...",
+    "..1EEEEEE1..",
+    ".1EEEEEEEE1.",
+    ".1EEDDDDED1.",
+    ".1EEEEEEED1.",
+    ".1EEDDDDED1.",
+    ".1EEEEEEED1.",
+    ".1EEEEEEED1.",
+    ".1EEEEEEED1.",
+    ".1EEEEEEED1.",
+    ".1DDDDDDDD1.",
+    "1DDDDDDDDDD1",
+    "111111111111",
+    ".2222222222."
+   ],
+   "cross": [
+    "...1111...",
+    "...1ED1...",
+    "1111ED1111",
+    "1EEEEEEDD1",
+    "1111ED1111",
+    "...1ED1...",
+    "...1ED1...",
+    "...1ED1...",
+    "...1ED1...",
+    "..1EEDD1..",
+    ".11111111.",
+    ".22222222."
+   ],
+   "small": [
+    "..1111..",
+    ".1EEEE1.",
+    "1EEEEED1",
+    "1EDDDED1",
+    "1EEEEED1",
+    "1EEEEED1",
+    "1DDDDDD1",
+    "11111111",
+    ".222222."
+   ]
+  },
+  "backgrounds": {
+   "desert": {
+    "import": "graphics/hoenn/battle_bg_src/cfru/desert.png",
+    "entry": "sand_modern",
+    "evening": "graphics/hoenn/battle_bg_src/cfru/desert_evening.png",
+    "night": "graphics/hoenn/battle_bg_src/cfru/desert_night.png"
+   },
+   "ash": {
+    "import": "graphics/hoenn/battle_bg_src/cfru/snow.png",
+    "entry": "mountain_snow_modern",
+    "recolor": "ash",
+    "tint": "outdoor"
+   },
+   "sky_pillar": {
+    "import": "graphics/hoenn/battle_bg_src/arnie/sky_pillar.png",
+    "entry": "sky_modern",
+    "tint": "outdoor"
+   },
+   "tower_roof": {
+    "import": "graphics/hoenn/battle_bg_src/arnie/tower_roof.png",
+    "entry": "rock_modern",
+    "tint": "outdoor"
+   },
+   "soul_house": {
+    "import": "graphics/hoenn/battle_bg_src/arnie/soul_house.png",
+    "entry": "building_modern"
+   },
+   "gray_cave": {
+    "import": "graphics/hoenn/battle_bg_src/arnie/gray_cave.png",
+    "entry": "cave_modern"
+   },
+   "slate_cave": {
+    "import": "graphics/hoenn/battle_bg_src/cfru/slate_cave.png",
+    "entry": "cave_modern"
+   },
+   "seafloor": {
+    "import": "graphics/hoenn/battle_bg_src/arnie/seafloor.png",
+    "entry": "cave_modern"
+   },
+   "crystal_cave": {
+    "import": "graphics/hoenn/battle_bg_src/arnie/crystal_cave.png",
+    "entry": "cave_modern"
+   },
+   "ice_cave": {
+    "import": "graphics/hoenn/battle_bg_src/arnie/ice_cave.png",
+    "entry": "snow_cave_modern"
+   },
+   "ice_cave_deep": {
+    "import": "graphics/hoenn/battle_bg_src/arnie/ice_cave_deep.png",
+    "entry": "snow_cave_modern"
+   },
+   "volcano": {
+    "import": "graphics/hoenn/battle_bg_src/arnie/volcano.png",
+    "entry": "cave_modern"
+   },
+   "gym": {
+    "import": "graphics/hoenn/battle_bg_src/arnie/gym.png",
+    "entry": "building_modern"
+   },
+   "arena_red": {
+    "import": "graphics/hoenn/battle_bg_src/arnie/arena_red.png",
+    "entry": "building_modern"
+   },
+   "arena_purple": {
+    "import": "graphics/hoenn/battle_bg_src/arnie/arena_purple.png",
+    "entry": "building_modern"
+   },
+   "arena_green": {
+    "import": "graphics/hoenn/battle_bg_src/arnie/arena_green.png",
+    "entry": "building_modern"
+   },
+   "virtual": {
+    "import": "graphics/hoenn/battle_bg_src/arnie/virtual.png",
+    "entry": "building_modern"
+   },
+   "ship_hold": {
+    "import": "graphics/hoenn/battle_bg_src/arnie/ship_hold.png",
+    "entry": "building_modern"
+   },
+   "burned_tower": {
+    "import": "graphics/hoenn/battle_bg_src/arnie/burned_tower.png",
+    "entry": "building_modern"
+   },
+   "woods": {
+    "import": "graphics/hoenn/battle_bg_src/arnie/woods.png",
+    "entry": "tall_grass_modern",
+    "tint": "outdoor"
+   },
+   "forest": {
+    "import": "graphics/hoenn/battle_bg_src/cfru/forest.png",
+    "entry": "tall_grass_modern",
+    "evening": "graphics/hoenn/battle_bg_src/cfru/forest_evening.png",
+    "night": "graphics/hoenn/battle_bg_src/cfru/forest_night.png"
+   },
+   "farm": {
+    "import": "graphics/hoenn/battle_bg_src/arnie/farm.png",
+    "entry": "tall_grass_modern",
+    "tint": "outdoor"
+   },
+   "savanna": {
+    "import": "graphics/hoenn/battle_bg_src/arnie/savanna.png",
+    "entry": "tall_grass_modern",
+    "tint": "outdoor"
+   },
+   "beach": {
+    "import": "graphics/hoenn/battle_bg_src/arnie/beach.png",
+    "entry": "sand_modern",
+    "tint": "outdoor"
+   },
+   "sea_cave": {
+    "import": "graphics/hoenn/battle_bg_src/arnie/sea_cave.png",
+    "entry": "cave_modern"
+   },
+   "cave_water": {
+    "import": "graphics/hoenn/battle_bg_src/arnie/cave_water.png",
+    "entry": "cave_water_modern"
+   },
+   "dive": {
+    "import": "graphics/hoenn/battle_bg_src/arnie/dive.png",
+    "entry": "underwater_modern"
+   },
+   "lab": {
+    "import": "graphics/hoenn/battle_bg_src/arnie/lab.png",
+    "entry": "building_modern"
+   },
+   "wallace": {
+    "base": "stadium_modern",
+    "style": "A",
+    "styles": {
+     "A": {
+      "pal_from": "graphics/hoenn/battle_bg_src/ravepossum/wallace.pal"
+     }
+    },
+    "entry": "building_modern"
+   },
+   "aqua": {
+    "base": "blue_building_modern",
+    "style": "A",
+    "styles": {
+     "A": {
+      "pal_from": "graphics/hoenn/battle_bg_src/ravepossum/aqua.pal"
+     }
+    }
+   },
+   "graves": {
+    "import": "graphics/hoenn/battle_bg_src/cfru/mountain.png",
+    "entry": "rock_modern",
+    "tint": "outdoor",
+    "recolor": "fog",
+    "overlays": [
+     {
+      "from": "graphics/hoenn/battle_bg_src/arnie/soul_house.png",
+      "box": [
+       60,
+       12,
+       88,
+       40
+      ],
+      "to": [
+       14,
+       26
+      ]
+     },
+     {
+      "from": "graphics/hoenn/battle_bg_src/arnie/soul_house.png",
+      "box": [
+       10,
+       12,
+       27,
+       40
+      ],
+      "to": [
+       104,
+       20
+      ]
+     }
+    ]
+   }
+  },
+  "maps": [
+   {
+    "map": "Route111",
+    "environment": "SAND",
+    "background": "desert"
+   },
+   {
+    "map": "Pangea_Dunes_hoenn",
+    "environment": "SAND",
+    "background": "desert"
+   },
+   {
+    "map": "Route113",
+    "environment": "MOUNTAIN",
+    "background": "ash"
+   },
+   {
+    "map": "Pangea_Ember_hoenn",
+    "environment": "MOUNTAIN",
+    "background": "ash"
+   },
+   {
+    "map": [
+     "MtPyre_Exterior",
+     "MtPyre_Summit"
+    ],
+    "environment": "MOUNTAIN",
+    "background": "graves"
+   },
+   {
+    "map": [
+     "MtPyre_1F",
+     "MtPyre_2F",
+     "MtPyre_3F",
+     "MtPyre_4F",
+     "MtPyre_5F",
+     "MtPyre_6F",
+     "LavenderTown_SoulHouse_hns"
+    ],
+    "environment": [
+     "BUILDING",
+     "GYM",
+     "BLUE_BUILDING"
+    ],
+    "background": "soul_house"
+   },
+   {
+    "map": [
+     "SkyPillar_Top",
+     "SkyPillar_Outside"
+    ],
+    "environment": [
+     "GRASS",
+     "LONG_GRASS",
+     "PLAIN",
+     "MOUNTAIN",
+     "SAND"
+    ],
+    "background": "sky_pillar"
+   },
+   {
+    "map": [
+     "SkyPillar_",
+     "TinTower_RoofDay_hns",
+     "TinTower_RoofNight_hns"
+    ],
+    "environment": [
+     "GRASS",
+     "LONG_GRASS",
+     "PLAIN",
+     "MOUNTAIN",
+     "SAND",
+     "BUILDING",
+     "GYM",
+     "BLUE_BUILDING",
+     "RAYQUAZA"
+    ],
+    "background": "tower_roof"
+   },
+   {
+    "map": "MeteorFalls_",
+    "environment": [
+     "CAVE",
+     "GRAY_CAVE",
+     "SNOW_CAVE",
+     "VOLCANO_CAVE"
+    ],
+    "background": "gray_cave"
+   },
+   {
+    "map": [
+     "ShoalCave_LowTideIceRoom"
+    ],
+    "environment": [
+     "CAVE",
+     "GRAY_CAVE",
+     "SNOW_CAVE",
+     "VOLCANO_CAVE"
+    ],
+    "background": "ice_cave"
+   },
+   {
+    "map": [
+     "ShoalCave_IceChamber_hoenn"
+    ],
+    "environment": [
+     "CAVE",
+     "GRAY_CAVE",
+     "SNOW_CAVE",
+     "VOLCANO_CAVE"
+    ],
+    "background": "ice_cave_deep"
+   },
+   {
+    "map": [
+     "VictoryRoad_",
+     "ShoalCave_"
+    ],
+    "environment": [
+     "CAVE",
+     "GRAY_CAVE",
+     "SNOW_CAVE",
+     "VOLCANO_CAVE"
+    ],
+    "background": "slate_cave"
+   },
+   {
+    "map": "IcePath_",
+    "environment": [
+     "CAVE",
+     "GRAY_CAVE",
+     "SNOW_CAVE",
+     "VOLCANO_CAVE",
+     "ICE"
+    ],
+    "background": "ice_cave"
+   },
+   {
+    "map": "SeafloorCavern_",
+    "environment": [
+     "CAVE",
+     "GRAY_CAVE",
+     "SNOW_CAVE",
+     "VOLCANO_CAVE"
+    ],
+    "background": "seafloor"
+   },
+   {
+    "map": [
+     "CaveOfOrigin_",
+     "CeruleanCave_"
+    ],
+    "environment": [
+     "CAVE",
+     "GRAY_CAVE",
+     "SNOW_CAVE",
+     "VOLCANO_CAVE"
+    ],
+    "background": "crystal_cave"
+   },
+   {
+    "map": "WhirlIslands_",
+    "environment": [
+     "CAVE",
+     "GRAY_CAVE",
+     "SNOW_CAVE",
+     "VOLCANO_CAVE"
+    ],
+    "background": "sea_cave"
+   },
+   {
+    "map": [
+     "MeteorFalls_",
+     "ShoalCave_",
+     "SeafloorCavern_",
+     "CaveOfOrigin_",
+     "GraniteCave_",
+     "VictoryRoad_"
+    ],
+    "environment": [
+     "CAVE_WATER",
+     "GRAY_CAVE_WATER"
+    ],
+    "background": "cave_water"
+   },
+   {
+    "map": [
+     "Underwater_",
+     "Route124_Trench_hoenn"
+    ],
+    "environment": [
+     "UNDERWATER",
+     "POND",
+     "WATER"
+    ],
+    "background": "dive"
+   },
+   {
+    "map": "MagmaHideout_",
+    "environment": [
+     "CAVE",
+     "GRAY_CAVE",
+     "SNOW_CAVE",
+     "VOLCANO_CAVE",
+     "BUILDING",
+     "GYM",
+     "BLUE_BUILDING"
+    ],
+    "background": "volcano"
+   },
+   {
+    "map": "AquaHideout_",
+    "environment": [
+     "BUILDING",
+     "GYM",
+     "BLUE_BUILDING"
+    ],
+    "background": "aqua"
+   },
+   {
+    "map": "EverGrandeCity_ChampionsRoom",
+    "environment": "CHAMPION",
+    "background": "wallace"
+   },
+   {
+    "map": [
+     "MauvilleCity_Gym",
+     "NewMauville_"
+    ],
+    "environment": [
+     "BUILDING",
+     "GYM",
+     "BLUE_BUILDING",
+     "LEADER"
+    ],
+    "background": "virtual"
+   },
+   {
+    "map": [
+     "RustboroCity_Gym",
+     "FortreeCity_Gym"
+    ],
+    "environment": "LEADER",
+    "background": "arena_green"
+   },
+   {
+    "map": [
+     "DewfordTown_Gym",
+     "PetalburgCity_Gym",
+     "LavaridgeTown_Gym_"
+    ],
+    "environment": "LEADER",
+    "background": "arena_red"
+   },
+   {
+    "map": [
+     "MossdeepCity_Gym",
+     "SootopolisCity_Gym_"
+    ],
+    "environment": "LEADER",
+    "background": "arena_purple"
+   },
+   {
+    "map": [
+     "RustboroCity_Gym",
+     "FortreeCity_Gym",
+     "DewfordTown_Gym",
+     "PetalburgCity_Gym",
+     "MossdeepCity_Gym",
+     "SootopolisCity_Gym_"
+    ],
+    "environment": [
+     "BUILDING",
+     "GYM",
+     "BLUE_BUILDING"
+    ],
+    "background": "gym"
+   },
+   {
+    "map": [
+     "MossdeepCity_SpaceCenter_",
+     "Route119_WeatherInstitute_"
+    ],
+    "environment": [
+     "BUILDING",
+     "GYM",
+     "BLUE_BUILDING"
+    ],
+    "background": "lab"
+   },
+   {
+    "map": "AbandonedShip_Deck",
+    "environment": [
+     "BUILDING",
+     "GYM",
+     "BLUE_BUILDING",
+     "GRASS",
+     "LONG_GRASS",
+     "PLAIN",
+     "MOUNTAIN",
+     "SAND"
+    ],
+    "background": "none"
+   },
+   {
+    "map": "AbandonedShip_",
+    "environment": [
+     "BUILDING",
+     "GYM",
+     "BLUE_BUILDING"
+    ],
+    "background": "ship_hold"
+   },
+   {
+    "map": "BurnedTower_",
+    "environment": [
+     "BUILDING",
+     "GYM",
+     "BLUE_BUILDING",
+     "CAVE",
+     "GRAY_CAVE",
+     "SNOW_CAVE",
+     "VOLCANO_CAVE"
+    ],
+    "background": "burned_tower"
+   },
+   {
+    "map": [
+     "PetalburgWoods",
+     "IlexForest_hns",
+     "Route119_Orchard_hoenn"
+    ],
+    "environment": [
+     "GRASS",
+     "LONG_GRASS",
+     "PLAIN",
+     "MOUNTAIN",
+     "SAND"
+    ],
+    "background": "woods"
+   },
+   {
+    "map": "ViridianForest_hns",
+    "environment": [
+     "GRASS",
+     "LONG_GRASS",
+     "PLAIN",
+     "MOUNTAIN",
+     "SAND"
+    ],
+    "background": "forest"
+   },
+   {
+    "map": "Route39_hns",
+    "environment": [
+     "GRASS",
+     "LONG_GRASS",
+     "PLAIN",
+     "MOUNTAIN",
+     "SAND"
+    ],
+    "background": "farm"
+   },
+   {
+    "map": [
+     "SafariZone_South",
+     "SafariZone_Southwest",
+     "SafariZone_Southeast",
+     "SafariZone_Northwest",
+     "SafariZone_Northeast"
+    ],
+    "environment": [
+     "GRASS",
+     "LONG_GRASS",
+     "PLAIN",
+     "MOUNTAIN",
+     "SAND"
+    ],
+    "background": "savanna"
+   },
+   {
+    "map": [
+     "Route103",
+     "Route104",
+     "Route105",
+     "Route106",
+     "Route107",
+     "Route108",
+     "Route109",
+     "Route115",
+     "Route117",
+     "Route118",
+     "Route132",
+     "Route133",
+     "Route134",
+     "SlateportCity",
+     "DewfordTown",
+     "LilycoveCity",
+     "PacifidlogTown",
+     "MossdeepCity",
+     "EverGrandeCity",
+     "Route131_Atoll_hoenn",
+     "Route41_Lagoon_hoenn",
+     "CherrygroveCity_hns",
+     "Route40_hns",
+     "Route41_hns",
+     "OlivineCity_hns",
+     "CianwoodCity_hns",
+     "Route19_hns",
+     "Route20_hns",
+     "CinnabarIsland_hns",
+     "VermilionCity_hns",
+     "Route34_hns",
+     "Route27_hns",
+     "Route26_hns"
+    ],
+    "environment": "SAND",
+    "background": "beach"
+   }
+  ],
+  "sand_maps": [
+   "Route111"
+  ]
+ }
+}

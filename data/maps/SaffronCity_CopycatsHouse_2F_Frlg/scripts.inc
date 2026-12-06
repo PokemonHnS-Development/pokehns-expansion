@@ -98,7 +98,7 @@ Text_MimicTaughtFemale::
 	.string "It's a scream!$"
 
 SaffronCity_CopycatsHouse_2F_Text_Doduo::
-	.string "DODUO: Giiih!\p"
+	.string "Giiih!\p"
 	.string "PRETTY MIRROR LOOK AT ME,\n"
 	.string "SEE HOW PRETTY I CAN BE?$"
 

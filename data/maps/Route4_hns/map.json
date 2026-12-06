@@ -87,7 +87,7 @@
       "x": 58,
       "y": 0,
       "elevation": 0,
-      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_type": "MOVEMENT_TYPE_JOG_IN_PLACE_DOWN",
       "movement_range_x": 0,
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
@@ -122,7 +122,7 @@
       "flag": "0"
     },
     {
-      "graphics_id": "OBJ_EVENT_GFX_MON_BASE+SPECIES_SEVIPER",
+      "graphics_id": "OBJ_EVENT_GFX_MON_BASE+SPECIES_EKANS",
       "x": 83,
       "y": 0,
       "elevation": 0,
@@ -135,7 +135,7 @@
       "flag": "FLAG_NIGHT_POKEMON"
     },
     {
-      "graphics_id": "OBJ_EVENT_GFX_MON_BASE+SPECIES_ZANGOOSE",
+      "graphics_id": "OBJ_EVENT_GFX_MON_BASE+SPECIES_MANKEY",
       "x": 30,
       "y": 16,
       "elevation": 0,
@@ -214,6 +214,20 @@
       "elevation": 0,
       "item": "ITEM_BIG_MUSHROOM",
       "flag": "FLAG_HIDDEN_ITEM_ROUTE4_BIG_MUSHROOM"
+    },
+    {
+      "type": "secret_base",
+      "x": 84,
+      "y": 2,
+      "elevation": 0,
+      "secret_base_id": "SECRET_BASE_HOENN_ROUTE4_EAST"
+    },
+    {
+      "type": "secret_base",
+      "x": 5,
+      "y": 3,
+      "elevation": 0,
+      "secret_base_id": "SECRET_BASE_HOENN_ROUTE4_WEST"
     }
   ],
   "game_version": "hns",

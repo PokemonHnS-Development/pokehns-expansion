@@ -1,0 +1,576 @@
+{
+  "_comment": [
+    "Secret base entrances drawn into Johto/Kanto tilesets (2.0 part 13a). Read by",
+    "tools/hoenn/gen_hoenn_base_entrances.py, which explains the format. Each host is a",
+    "secondary tileset; the closed and open metatiles are drawn over base_metatile (from the",
+    "host or its primary). Spots that use them are in base_spots.json (johto_kanto_spots).",
+    "Art: '.' keeps the base pixel; K/D/M = darkest/2nd/3rd darkest, H lightest, G/L vine greens.",
+    "Bryan (part 17r): tree style A; rock style B, filled dark so it reads as a recess.",
+    "2.3 P2b: one host per Johto route/cave tileset pair with room; a secondary can hold several.",
+    "2.3 P2c: every host uses style H, Hoenn's own look (Brock, Dec 3); A–D are kept as mockups. Kanto hosts on Kanto_General (trees style C on 0x024, rock faces 0x079); Victory Road reuses CAVE_ROCK, Mt. Moon's outside is Johto_General + Cherrygrove.",
+    "2.3 P2c (Brock, Dec 3): trees are no longer drawn into a regional tree. Every tree host is kind hoenn_tree, a standalone Hoenn base tree stamped on open ground at the spot (base_spots.json: x,y is the tree's bottom-left block, the entrance). The old 'tree' kind and its styles A-H are kept as mockups only."
+  ],
+  "kinds": {
+    "hoenn_tree": {
+      "note": "Hoenn's base tree as a standalone 2x2 tree (2.3 P2c, Brock Dec 3): Emerald General's metatiles 0x1E/0x1F (canopy), 0x26/0x27 (trunk, closed) and 0x36/0x37 (trunk, open). Only its tree pixels are copied (palette 2's grass colours 12-15 are left out), drawn on the top layer over each spot's own ground, in the host primary's palette 0 (Emerald's colours 6 and 8 become HnS's 5 and 7), so it takes the region's greens.",
+      "source": "gTileset_General",
+      "tiles": {
+        "canopy": [12, 13, 28, 29],
+        "trunk": [44, 45, 60, 61],
+        "trunk_open": [46, 47, 62, 63]
+      },
+      "colour_map": {
+        "6": 5,
+        "8": 7
+      },
+      "behavior": "MB_SECRET_BASE_SPOT_TREE_LEFT"
+    },
+    "tree": {
+      "behavior": "MB_SECRET_BASE_SPOT_TREE_LEFT",
+      "style": "H",
+      "styles": {
+        "A": {
+          "note": "knot hole closed; hollow with hanging vines open",
+          "closed": [
+            "................",
+            "................",
+            "................",
+            "................",
+            "................",
+            "................",
+            "................",
+            "................",
+            "......DDDD......",
+            ".....DKKKKD.....",
+            ".....DKKKKD.....",
+            "......DKKD......",
+            "................",
+            "................",
+            "................",
+            "................"
+          ],
+          "open": [
+            "................",
+            "................",
+            "................",
+            "................",
+            "................",
+            ".....DDDDDD.....",
+            "....DKKKKKKD....",
+            "...DKLKKKKLKD...",
+            "...DKGKKKKGKD...",
+            "...DKLKKLKLKD...",
+            "...DKGKKGKGKD...",
+            "...DKLKKLKLKD...",
+            "...DKGKKGKGKD...",
+            "...DKKKKLKKKD...",
+            "...DKKKKGKKKD...",
+            "...DKKKKKKKKD..."
+          ]
+        },
+        "B": {
+          "note": "faint crack closed; plain dark hollow open",
+          "closed": [
+            "................",
+            "................",
+            "................",
+            "................",
+            "................",
+            "................",
+            "................",
+            "................",
+            "................",
+            "......D..D......",
+            ".......DD.......",
+            "......D..D......",
+            "................",
+            "................",
+            "................",
+            "................"
+          ],
+          "open": [
+            "................",
+            "................",
+            "................",
+            "................",
+            "................",
+            ".....DDDDDD.....",
+            "....DKKKKKKD....",
+            "...DKKKKKKKKD...",
+            "...DKKKKKKKKD...",
+            "...DKKKKKKKKD...",
+            "...DKKKKKKKKD...",
+            "...DKKKKKKKKD...",
+            "...DKKKKKKKKD...",
+            "...DKKKKKKKKD...",
+            "...DKKKKKKKKD...",
+            "...DKKKKKKKKD..."
+          ]
+        },
+        "C": {
+          "note": "2.3 P2b, Johto's round trees (the trunk straddles the base metatile's right edge, under the canopy): a dark knot on the trunk's left half closed; vine-hung hollow open",
+          "closed": [
+            "................",
+            "................",
+            "................",
+            "................",
+            "................",
+            "................",
+            "................",
+            "................",
+            ".............KKK",
+            ".............KKK",
+            "............DKKK",
+            "..............DD",
+            "................",
+            "................",
+            "................",
+            "................"
+          ],
+          "open": [
+            "................",
+            "................",
+            "................",
+            "................",
+            "..........DDDDDD",
+            ".........DKKKKKK",
+            "........DKLKKLKK",
+            "........DKGKKGKK",
+            "........DKLKKLKK",
+            "........DKGKLGKK",
+            "........DKLKGLKK",
+            "........DKGKLGKK",
+            "........DKKKGKKK",
+            "........DKKKKKKK",
+            "........DKKKKKKK",
+            "........DKKKKKKK"
+          ]
+        },
+        "D": {
+          "note": "2.3 P2c, Kanto's trees (the small trunk straddles the base metatile's right edge and the shadow round it is the palette's darkest colour, so style C's knot vanished): a knot in the trunk closed; a bark-rimmed hollow with vines open",
+          "closed": [
+            "................",
+            "................",
+            "................",
+            "................",
+            "................",
+            "................",
+            "................",
+            "................",
+            ".............MMM",
+            ".............DDM",
+            "............MDDM",
+            "............MMMM",
+            "................",
+            "................",
+            "................",
+            "................"
+          ],
+          "open": [
+            "................",
+            "................",
+            "................",
+            "................",
+            "...........MMMMM",
+            "..........MDDDDD",
+            ".........MDDLDDL",
+            ".........MDDGDDG",
+            ".........MDDLDDL",
+            ".........MDDGDDD",
+            ".........MDDDDDD",
+            ".........MDDDDDD",
+            "..........MDDDDD",
+            "...........MMMMM",
+            "................",
+            "................"
+          ]
+        },
+        "H": {
+          "note": "2.3 P2c, Hoenn's look (Brock: visual continuity with Hoenn): closed is a plain tree, as in Emerald; open drapes Emerald's light vine strands down the trunk, one on each side (Brock, Dec 3): \"open\" is 0x036's left-of-trunk strand on the entrance block, \"open_right\" is 0x037's strand, drawn on the block right of it (the host's \"partners\")",
+          "closed": [
+            "................",
+            "................",
+            "................",
+            "................",
+            "................",
+            "................",
+            "................",
+            "................",
+            "................",
+            "................",
+            "................",
+            "................",
+            "................",
+            "................",
+            "................",
+            "................"
+          ],
+          "open": [
+            "................",
+            "........DD......",
+            ".........GD.....",
+            ".........GDD.D..",
+            ".........G.HHLD.",
+            "..........HHL...",
+            "........D.DDD...",
+            ".....DDDD.D.....",
+            ".....LHHDLD.....",
+            "......LHHLD.....",
+            ".........LD.....",
+            ".........L......",
+            ".........L......",
+            ".......DHH......",
+            ".......DLLD.....",
+            "........DD......"
+          ],
+          "open_right": [
+            "................",
+            "......DD........",
+            ".....DG.........",
+            "..D.DDG.........",
+            ".DLHH.G.........",
+            "...LHH..........",
+            "...DDD.D........",
+            ".....D.DDDD.....",
+            ".....DLDHHL.....",
+            ".....DLHHL......",
+            ".....DL.........",
+            "......L.........",
+            "......L.........",
+            "......HHD.......",
+            ".....DLLD.......",
+            "......DD........"
+          ]
+        }
+      }
+    },
+    "rock": {
+      "behavior": "MB_SECRET_BASE_SPOT_BROWN_CAVE",
+      "style": "H",
+      "styles": {
+        "A": {
+          "note": "sealed arch with cracks closed; wide arched hole open",
+          "closed": [
+            "................",
+            "................",
+            ".....KKKKKK.....",
+            "...KK..D...KK...",
+            "..K....D.....K..",
+            ".K....D.D.....K.",
+            ".K...D...D....K.",
+            ".K..D.....D...K.",
+            ".K.........D..K.",
+            ".K........D...K.",
+            ".K............K.",
+            ".K............K.",
+            ".K............K.",
+            ".K............K.",
+            ".K............K.",
+            ".K............K."
+          ],
+          "open": [
+            "................",
+            "................",
+            ".....DDDDDD.....",
+            "...DDKKKKKKDD...",
+            "..DKKKKKKKKKKD..",
+            ".DKKKKKKKKKKKKD.",
+            ".DKKKKKKKKKKKKD.",
+            ".DKKKKKKKKKKKKD.",
+            ".DKKKKKKKKKKKKD.",
+            ".DKKKKKKKKKKKKD.",
+            ".DKKKKKKKKKKKKD.",
+            ".DKKKKKKKKKKKKD.",
+            ".DKKKKKKKKKKKKD.",
+            ".DKKKKKKKKKKKKD.",
+            ".DKKKKKKKKKKKKD.",
+            ".DKKKKKKKKKKKKD."
+          ]
+        },
+        "B": {
+          "note": "square recess closed (like Emerald's indent); wide arched hole open",
+          "closed": [
+            "................",
+            "................",
+            "................",
+            "..KKKKKKKKKKKK..",
+            "..KDDDDDDDDDDK..",
+            "..KDMMMMMMMMDK..",
+            "..KDMMMMMMMMDK..",
+            "..KDMMMMMMMMDK..",
+            "..KDMMMMMMMMDK..",
+            "..KDMMMMMMMMDK..",
+            "..KDMMMMMMMMDK..",
+            "..KDMMMMMMMMDK..",
+            "..KDMMMMMMMMDK..",
+            "..KDMMMMMMMMDK..",
+            "..KDMMMMMMMMDK..",
+            "..KDMMMMMMMMDK.."
+          ],
+          "open": [
+            "................",
+            "................",
+            ".....DDDDDD.....",
+            "...DDKKKKKKDD...",
+            "..DKKKKKKKKKKD..",
+            ".DKKKKKKKKKKKKD.",
+            ".DKKKKKKKKKKKKD.",
+            ".DKKKKKKKKKKKKD.",
+            ".DKKKKKKKKKKKKD.",
+            ".DKKKKKKKKKKKKD.",
+            ".DKKKKKKKKKKKKD.",
+            ".DKKKKKKKKKKKKD.",
+            ".DKKKKKKKKKKKKD.",
+            ".DKKKKKKKKKKKKD.",
+            ".DKKKKKKKKKKKKD.",
+            ".DKKKKKKKKKKKKD."
+          ]
+        },
+        "H": {
+          "note": "2.3 P2c, Hoenn's look: Emerald's small square indent closed, its wide dark hollow open (redrawn from metatiles 0x1A0/0x1A1 in the host's colours)",
+          "closed": [
+            "................",
+            "................",
+            "................",
+            "................",
+            "....KKKKKKKD....",
+            "....K.....D.....",
+            "....K.KKKKD.....",
+            "....K.KKKKD.....",
+            "....K.KKKKD.....",
+            "....K.KKKKD.....",
+            "....KDDDDDD.....",
+            "....DDDDDDD.....",
+            "................",
+            "................",
+            "................",
+            "................"
+          ],
+          "open": [
+            "................",
+            "................",
+            "................",
+            "....DKKKKKKD....",
+            "..DKKKKKKKKKKD..",
+            ".DKKKKKKKKKKKKD.",
+            "DKKKKKKKKKKKKKKD",
+            "DKKKKKKKKKKKKKKD",
+            ".DKKKKKKKKKKKKD.",
+            ".DKDKKKKKKKKDKD.",
+            "..DDKKKKKKDKD...",
+            "...DKDKKDKDKD...",
+            "...DDDDDDDDD....",
+            "................",
+            "................",
+            "................"
+          ]
+        }
+      }
+    }
+  },
+  "hosts": [
+    {
+      "name": "ILEX_TREE",
+      "tileset": "ilex_forest_hns",
+      "primary": "gTileset_Johto_South_Hns",
+      "secondary": "gTileset_IlexForest_Hns",
+      "kind": "hoenn_tree"
+    },
+    {
+      "name": "VIRIDIAN_TREE",
+      "tileset": "viridian_forest_hns",
+      "primary": "gTileset_Kanto_General_Hns",
+      "secondary": "gTileset_ViridianForest_Hns",
+      "kind": "hoenn_tree"
+    },
+    {
+      "name": "ROUTE45_ROCK",
+      "tileset": "blackthorn_hns",
+      "primary": "gTileset_Johto_NorthEast_Hns",
+      "secondary": "gTileset_Blackthorn_Hns",
+      "kind": "rock",
+      "base_metatile": "0x079"
+    },
+    {
+      "name": "MT_MOON_ROCK",
+      "tileset": "cave_mt_moon_hns",
+      "primary": "gTileset_Johto_General_Hns",
+      "secondary": "gTileset_Cave_MtMoon_Hns",
+      "kind": "rock",
+      "base_metatile": "0x2E4"
+    },
+    {
+      "name": "NBT_TREE",
+      "tileset": "new_bark_town_hns",
+      "primary": "gTileset_Johto_General_Hns",
+      "secondary": "gTileset_NewBarkTown_Hns",
+      "kind": "hoenn_tree"
+    },
+    {
+      "name": "NBT_ROCK",
+      "tileset": "new_bark_town_hns",
+      "primary": "gTileset_Johto_General_Hns",
+      "secondary": "gTileset_NewBarkTown_Hns",
+      "kind": "rock",
+      "base_metatile": "0x079"
+    },
+    {
+      "name": "CHERRYGROVE_TREE",
+      "tileset": "cherrygrove_city_hns",
+      "primary": "gTileset_Johto_General_Hns",
+      "secondary": "gTileset_CherrygroveCity_Hns",
+      "kind": "hoenn_tree"
+    },
+    {
+      "name": "ROUTE46_ROCK",
+      "tileset": "cherrygrove_city_hns",
+      "primary": "gTileset_Johto_NorthEast_Hns",
+      "secondary": "gTileset_CherrygroveCity_Hns",
+      "kind": "rock",
+      "base_metatile": "0x079"
+    },
+    {
+      "name": "FARMLAND_TREE",
+      "tileset": "route38_farmland_hns",
+      "primary": "gTileset_Johto_General_Hns",
+      "secondary": "gTileset_Route38_Farmland_Hns",
+      "kind": "hoenn_tree"
+    },
+    {
+      "name": "CIANWOOD_ROCK",
+      "tileset": "cianwood_city_hns",
+      "primary": "gTileset_Johto_NorthEast_Hns",
+      "secondary": "gTileset_CianwoodCity_Hns",
+      "kind": "rock",
+      "base_metatile": "0x353"
+    },
+    {
+      "name": "CIANWOOD_CLIFF",
+      "tileset": "cianwood_city_hns",
+      "primary": "gTileset_Johto_NorthEast_Hns",
+      "secondary": "gTileset_CianwoodCity_Hns",
+      "kind": "rock",
+      "base_metatile": "0x2D2"
+    },
+    {
+      "name": "CIANWOOD_TREE",
+      "tileset": "cianwood_city_hns",
+      "primary": "gTileset_Johto_NorthEast_Hns",
+      "secondary": "gTileset_CianwoodCity_Hns",
+      "kind": "hoenn_tree"
+    },
+    {
+      "name": "MAHOGANY_ROCK",
+      "tileset": "mahogany_town_hns",
+      "primary": "gTileset_Johto_NorthEast_Hns",
+      "secondary": "gTileset_MahoganyTown_Hns",
+      "kind": "rock",
+      "base_metatile": "0x079"
+    },
+    {
+      "name": "MAHOGANY_TREE",
+      "tileset": "mahogany_town_hns",
+      "primary": "gTileset_Johto_NorthEast_Hns",
+      "secondary": "gTileset_MahoganyTown_Hns",
+      "kind": "hoenn_tree"
+    },
+    {
+      "name": "CAVE_ROCK",
+      "tileset": "cave_default_hns",
+      "primary": "gTileset_Johto_General_Hns",
+      "secondary": "gTileset_Cave_Default_Hns",
+      "kind": "rock",
+      "base_metatile": "0x299"
+    },
+    {
+      "name": "DRAGONS_DEN_ROCK",
+      "tileset": "cave_dragons_den_hns",
+      "primary": "gTileset_Johto_NorthEast_Hns",
+      "secondary": "gTileset_Cave_DragonsDen_Hns",
+      "kind": "rock",
+      "base_metatile": "0x299"
+    },
+    {
+      "name": "ROUTE26_TREE",
+      "tileset": "blackthorn_hns",
+      "primary": "gTileset_Johto_General_Hns",
+      "secondary": "gTileset_Blackthorn_Hns",
+      "kind": "hoenn_tree"
+    },
+    {
+      "name": "PALLET_TREE",
+      "tileset": "pallet_town_hns",
+      "primary": "gTileset_Kanto_General_Hns",
+      "secondary": "gTileset_PalletTown_Hns",
+      "kind": "hoenn_tree"
+    },
+    {
+      "name": "VIRIDIAN_CITY_TREE",
+      "tileset": "viridian_city_hns",
+      "primary": "gTileset_Kanto_General_Hns",
+      "secondary": "gTileset_ViridianCity_Hns",
+      "kind": "hoenn_tree"
+    },
+    {
+      "name": "VIRIDIAN_CITY_ROCK",
+      "tileset": "viridian_city_hns",
+      "primary": "gTileset_Kanto_General_Hns",
+      "secondary": "gTileset_ViridianCity_Hns",
+      "kind": "rock",
+      "base_metatile": "0x079"
+    },
+    {
+      "name": "PEWTER_ROCK",
+      "tileset": "pewter_city_hns",
+      "primary": "gTileset_Kanto_General_Hns",
+      "secondary": "gTileset_PewterCity_Hns",
+      "kind": "rock",
+      "base_metatile": "0x079"
+    },
+    {
+      "name": "VERMILION_TREE",
+      "tileset": "vermilion_hns",
+      "primary": "gTileset_Kanto_General_Hns",
+      "secondary": "gTileset_Vermilion_Hns",
+      "kind": "hoenn_tree"
+    },
+    {
+      "name": "CELADON_TREE",
+      "tileset": "celadon_city_hns",
+      "primary": "gTileset_Kanto_General_Hns",
+      "secondary": "gTileset_CeladonCity_Hns",
+      "kind": "hoenn_tree"
+    },
+    {
+      "name": "CELADON_ROCK",
+      "tileset": "celadon_city_hns",
+      "primary": "gTileset_Kanto_General_Hns",
+      "secondary": "gTileset_CeladonCity_Hns",
+      "kind": "rock",
+      "base_metatile": "0x079"
+    },
+    {
+      "name": "LAVENDER_ROCK",
+      "tileset": "lavender_town_hns",
+      "primary": "gTileset_Kanto_General_Hns",
+      "secondary": "gTileset_LavenderTown_Hns",
+      "kind": "rock",
+      "base_metatile": "0x079"
+    },
+    {
+      "name": "FUCHSIA_TREE",
+      "tileset": "fuchsia_hns",
+      "primary": "gTileset_Kanto_General_Hns",
+      "secondary": "gTileset_Fuchsia_Hns",
+      "kind": "hoenn_tree"
+    },
+    {
+      "name": "MT_MOON_OUTSIDE_ROCK",
+      "tileset": "cherrygrove_city_hns",
+      "primary": "gTileset_Johto_General_Hns",
+      "secondary": "gTileset_CherrygroveCity_Hns",
+      "kind": "rock",
+      "base_metatile": "0x079"
+    }
+  ]
+}

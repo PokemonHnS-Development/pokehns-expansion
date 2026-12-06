@@ -1,0 +1,1381 @@
+{
+ "_comment": [
+  "Hoenn & Seek 2.2-04: hand rules for Pangea's groups (tools/hoenn/gen_hoenn_pangea_groups.py reads this; its header explains the automatic part).",
+  "splits: a family too big for one group (max 4 species) becomes several, each with its biome.",
+  "joins: groups that belong together (canon pairs, a ferry); max 4 species in all.",
+  "biomes: a family's (or a split part's, or a join's) home, set by naming any member. Every line says why.",
+  "solo: species whose group stays on its own (canon loners); legendaries and mythicals always do.",
+  "counts / behaviours / times: per species. Behaviours are the plan's library (5.4): follow, patrol, wander, swim_laps, fly_perches, graze, chase, pop_up, splash, sleep, bounce, pair, ferry.",
+  "All of it is Claude's first pass (2.2-04) for Bryan's review."
+ ],
+ "splits": [
+  {
+   "family": "SPECIES_EEVEE",
+   "why": "Eevee's eight don't fit one group: Eevee with Espeon and Umbreon in the meadow, each other evolution in its element's biome.",
+   "parts": [
+    {
+     "name": "Eevee",
+     "members": [
+      "SPECIES_EEVEE",
+      "SPECIES_ESPEON",
+      "SPECIES_UMBREON"
+     ],
+     "biome": "EDGE"
+    },
+    {
+     "name": "Vaporeon",
+     "members": [
+      "SPECIES_VAPOREON"
+     ],
+     "biome": "RIVERLANDS"
+    },
+    {
+     "name": "Jolteon",
+     "members": [
+      "SPECIES_JOLTEON"
+     ],
+     "biome": "HIGHLANDS"
+    },
+    {
+     "name": "Flareon",
+     "members": [
+      "SPECIES_FLAREON"
+     ],
+     "biome": "EMBER"
+    },
+    {
+     "name": "Leafeon",
+     "members": [
+      "SPECIES_LEAFEON"
+     ],
+     "biome": "FOREST"
+    },
+    {
+     "name": "Glaceon",
+     "members": [
+      "SPECIES_GLACEON"
+     ],
+     "biome": "FROST"
+    }
+   ]
+  },
+  {
+   "family": "SPECIES_WURMPLE",
+   "why": "Wurmple's two lines: the butterfly by day, the moth at night.",
+   "parts": [
+    {
+     "name": "Wurmple",
+     "members": [
+      "SPECIES_WURMPLE",
+      "SPECIES_SILCOON",
+      "SPECIES_BEAUTIFLY"
+     ],
+     "biome": "FOREST"
+    },
+    {
+     "name": "Cascoon",
+     "members": [
+      "SPECIES_CASCOON",
+      "SPECIES_DUSTOX"
+     ],
+     "biome": "FOREST"
+    }
+   ]
+  }
+ ],
+ "joins": [
+  {
+   "name": "Zangoose and Seviper",
+   "species": [
+    "SPECIES_ZANGOOSE",
+    "SPECIES_SEVIPER"
+   ],
+   "biome": "HIGHLANDS",
+   "why": "Canon rivals, facing off (Route 114, 2.0 part 21)."
+  },
+  {
+   "name": "Plusle and Minun",
+   "species": [
+    "SPECIES_PLUSLE",
+    "SPECIES_MINUN"
+   ],
+   "biome": "EDGE",
+   "why": "Canon pair, cheering each other on."
+  },
+  {
+   "name": "Volbeat and Illumise",
+   "species": [
+    "SPECIES_VOLBEAT",
+    "SPECIES_ILLUMISE"
+   ],
+   "biome": "EDGE",
+   "why": "Their light dance on summer nights."
+  },
+  {
+   "name": "Lunatone and Solrock",
+   "species": [
+    "SPECIES_LUNATONE",
+    "SPECIES_SOLROCK"
+   ],
+   "biome": "DUNES",
+   "why": "Sun and moon over the open desert."
+  },
+  {
+   "name": "Heracross and Pinsir",
+   "species": [
+    "SPECIES_HERACROSS",
+    "SPECIES_PINSIR"
+   ],
+   "biome": "FOREST",
+   "why": "Rival beetles at a sap tree."
+  },
+  {
+   "name": "Lapras ferry",
+   "species": [
+    "SPECIES_LAPRAS",
+    "SPECIES_LOTAD"
+   ],
+   "biome": "RIVERLANDS",
+   "why": "Round 9's Lapras ferrying Lotad across the lake (Lotad's family rides along)."
+  },
+  {
+   "name": "Ranch",
+   "species": [
+    "SPECIES_TAUROS",
+    "SPECIES_MILTANK"
+   ],
+   "biome": "EDGE",
+   "why": "A herd of Tauros and Miltank grazing together."
+  },
+  {
+   "name": "Reef",
+   "species": [
+    "SPECIES_CORSOLA",
+    "SPECIES_LUVDISC"
+   ],
+   "biome": "DEEP",
+   "why": "A coral reef with Luvdisc around it."
+  },
+  {
+   "name": "Regi trio",
+   "species": [
+    "SPECIES_REGIROCK",
+    "SPECIES_REGICE",
+    "SPECIES_REGISTEEL"
+   ],
+   "biome": "RUINS",
+   "why": "Plan 3.5: the Regis in the ruins, together as their trio."
+  },
+  {
+   "name": "Fossil pool",
+   "species": [
+    "SPECIES_OMANYTE",
+    "SPECIES_KABUTO"
+   ],
+   "biome": "DEEP",
+   "why": "Pangea is the ancient world: Kanto's fossils alive on the deep seabed (2.2-28: moved from THE SHORE, which had one group more than it has spots)."
+  },
+  {
+   "name": "Ancient seabed",
+   "species": [
+    "SPECIES_LILEEP",
+    "SPECIES_ANORITH"
+   ],
+   "biome": "SHORE",
+   "why": "Hoenn's fossils alive on the ancient shore."
+  }
+ ],
+ "biomes": [
+  {
+   "species": "SPECIES_KYOGRE",
+   "biome": "DEEP",
+   "why": "Plan 3.5: Kyogre in the deep sea."
+  },
+  {
+   "species": "SPECIES_LUGIA",
+   "biome": "DEEP",
+   "why": "Plan 3.5: Lugia in the deep sea (its Whirl Islands home)."
+  },
+  {
+   "species": "SPECIES_GROUDON",
+   "biome": "EMBER",
+   "why": "Plan 3.5: Groudon in the volcano."
+  },
+  {
+   "species": "SPECIES_RAYQUAZA",
+   "biome": "HIGHLANDS",
+   "why": "Plan 3.5: Rayquaza on the highest sky ledge."
+  },
+  {
+   "species": "SPECIES_HO_OH",
+   "biome": "HIGHLANDS",
+   "why": "On the peak where the sun rises (the highlands' second sky ledge)."
+  },
+  {
+   "species": "SPECIES_MEWTWO",
+   "biome": "CAVERNS",
+   "why": "Plan 4.1: Mewtwo deep in the caverns, as in Cerulean Cave."
+  },
+  {
+   "species": "SPECIES_MEW",
+   "biome": "HEART",
+   "why": "The heart's garden: Mew plays where the world began."
+  },
+  {
+   "species": "SPECIES_CELEBI",
+   "biome": "HEART",
+   "why": "Celebi's own vignette at the heart (the Celebi that carries you in is a scripted object at THE EDGE)."
+  },
+  {
+   "species": "SPECIES_JIRACHI",
+   "biome": "HEART",
+   "why": "Asleep in the heart's garden."
+  },
+  {
+   "species": "SPECIES_DEOXYS_ATTACK",
+   "biome": "HEART",
+   "why": "Fallen from the sky into the heart's garden."
+  },
+  {
+   "species": "SPECIES_PORYGON",
+   "biome": "HEART",
+   "why": "Claude's choice: the one digital Pokémon family keeps Claude company at the heart."
+  },
+  {
+   "species": "SPECIES_TOGEPI",
+   "biome": "HEART",
+   "why": "A blessing at the heart's garden (Togekiss)."
+  },
+  {
+   "species": "SPECIES_CLEFFA",
+   "biome": "HEART",
+   "why": "Clefairy dancing at night in the heart's garden (Mt. Moon's dance)."
+  },
+  {
+   "species": "SPECIES_HAPPINY",
+   "biome": "HEART",
+   "why": "Chansey's family tends the heart's garden."
+  },
+  {
+   "species": "SPECIES_ARTICUNO",
+   "biome": "FROST",
+   "why": "Its element."
+  },
+  {
+   "species": "SPECIES_ZAPDOS",
+   "biome": "HIGHLANDS",
+   "why": "The storm peaks."
+  },
+  {
+   "species": "SPECIES_MOLTRES",
+   "biome": "EMBER",
+   "why": "Its element."
+  },
+  {
+   "species": "SPECIES_RAIKOU",
+   "biome": "HIGHLANDS",
+   "why": "The beasts each in their element: thunder on the highlands."
+  },
+  {
+   "species": "SPECIES_ENTEI",
+   "biome": "EMBER",
+   "why": "The beasts each in their element: the volcano."
+  },
+  {
+   "species": "SPECIES_SUICUNE",
+   "biome": "RIVERLANDS",
+   "why": "The beasts each in their element: clear running water."
+  },
+  {
+   "species": "SPECIES_LATIAS",
+   "biome": "SHORE",
+   "why": "The eon pair over the open sea (Southern Island)."
+  },
+  {
+   "species": "SPECIES_LATIOS",
+   "biome": "SHORE",
+   "why": "The eon pair over the open sea (Southern Island)."
+  },
+  {
+   "species": "SPECIES_REGIGIGAS",
+   "biome": "RUINS",
+   "why": "Plan 3.5: with the Regis in the ruins (alone: 448 tiles)."
+  },
+  {
+   "species": "SPECIES_AERODACTYL",
+   "biome": "HIGHLANDS",
+   "why": "The ancient sky over the high ledges."
+  },
+  {
+   "species": "SPECIES_SQUIRTLE",
+   "biome": "SHORE",
+   "why": "Turtles on the beach."
+  },
+  {
+   "species": "SPECIES_KRABBY",
+   "biome": "SHORE",
+   "why": "Crabs on the beach."
+  },
+  {
+   "species": "SPECIES_CARVANHA",
+   "biome": "SHORE",
+   "why": "Open sea."
+  },
+  {
+   "species": "SPECIES_SEEL",
+   "biome": "FROST",
+   "why": "Ice floes (Seafoam)."
+  },
+  {
+   "species": "SPECIES_SNEASEL",
+   "biome": "FROST",
+   "why": "Ice Path and Mt. Silver's snow (2.0 part 31a)."
+  },
+  {
+   "species": "SPECIES_NUMEL",
+   "biome": "EMBER",
+   "why": "Mt. Chimney."
+  },
+  {
+   "species": "SPECIES_PONYTA",
+   "biome": "EMBER",
+   "why": "Fire horses on the volcano's slopes."
+  },
+  {
+   "species": "SPECIES_HOUNDOUR",
+   "biome": "EMBER",
+   "why": "Hellhounds on the volcano."
+  },
+  {
+   "species": "SPECIES_KOFFING",
+   "biome": "EMBER",
+   "why": "Volcanic gas."
+  },
+  {
+   "species": "SPECIES_DRATINI",
+   "biome": "RIVERLANDS",
+   "why": "Dragon's Den: the lake under the waterfall."
+  },
+  {
+   "species": "SPECIES_ABSOL",
+   "biome": "HIGHLANDS",
+   "why": "Round 9: one Absol on a ridge."
+  },
+  {
+   "species": "SPECIES_MACHOP",
+   "biome": "HIGHLANDS",
+   "why": "Training on the mountain."
+  },
+  {
+   "species": "SPECIES_MAKUHITA",
+   "biome": "HIGHLANDS",
+   "why": "Training on the mountain."
+  },
+  {
+   "species": "SPECIES_BAGON",
+   "biome": "HIGHLANDS",
+   "why": "Meteor Falls' Bagon leaping from ledges, dreaming of flight."
+  },
+  {
+   "species": "SPECIES_LARVITAR",
+   "biome": "HIGHLANDS",
+   "why": "Mt. Silver's slopes."
+  },
+  {
+   "species": "SPECIES_SKARMORY",
+   "biome": "HIGHLANDS",
+   "why": "Steel birds on the cliffs."
+  },
+  {
+   "species": "SPECIES_GLIGAR",
+   "biome": "DUNES",
+   "why": "Canyon gliders."
+  },
+  {
+   "species": "SPECIES_RHYHORN",
+   "biome": "DUNES",
+   "why": "Rocky desert."
+  },
+  {
+   "species": "SPECIES_CUBONE",
+   "biome": "DUNES",
+   "why": "Bones in the sand."
+  },
+  {
+   "species": "SPECIES_CACNEA",
+   "biome": "DUNES",
+   "why": "Cacti."
+  },
+  {
+   "species": "SPECIES_BALTOY",
+   "biome": "DUNES",
+   "why": "Desert ruins' dolls (Route 111)."
+  },
+  {
+   "species": "SPECIES_PHANPY",
+   "biome": "DUNES",
+   "why": "Dry plains."
+  },
+  {
+   "species": "SPECIES_DIGLETT",
+   "biome": "CAVERNS",
+   "why": "Diglett's Cave."
+  },
+  {
+   "species": "SPECIES_ABRA",
+   "biome": "RUINS",
+   "why": "Psychic types in the ruins."
+  },
+  {
+   "species": "SPECIES_SABLEYE",
+   "biome": "CAVERNS",
+   "why": "Granite Cave."
+  },
+  {
+   "species": "SPECIES_WYNAUT",
+   "biome": "CAVERNS",
+   "why": "Dark caves (Mt. Pyre's Wynaut, Dark Cave's Wobbuffet)."
+  },
+  {
+   "species": "SPECIES_DUNSPARCE",
+   "biome": "CAVERNS",
+   "why": "Dark Cave's burrows (2.0 part 29)."
+  },
+  {
+   "species": "SPECIES_KANGASKHAN",
+   "biome": "EDGE",
+   "why": "Mother and baby in the meadow (2.0 part 30a's baby)."
+  },
+  {
+   "species": "SPECIES_TEDDIURSA",
+   "biome": "FOREST",
+   "why": "Round 9: Ursaring with Teddiursa at a honey tree (2.0 part 31b)."
+  },
+  {
+   "species": "SPECIES_TANGELA",
+   "biome": "FOREST",
+   "why": "Vines."
+  },
+  {
+   "species": "SPECIES_SPOINK",
+   "biome": "HIGHLANDS",
+   "why": "Jagged Pass: bouncing along the mountain path."
+  },
+  {
+   "species": "SPECIES_IGGLYBUFF",
+   "biome": "EDGE",
+   "why": "Singing in the meadow."
+  },
+  {
+   "species": "SPECIES_MIME_JR",
+   "biome": "EDGE",
+   "why": "Miming by the path."
+  },
+  {
+   "species": "SPECIES_MAGNEMITE",
+   "biome": "HIGHLANDS",
+   "why": "Drawn to the storm peaks' lightning."
+  },
+  {
+   "species": "SPECIES_ELEKID",
+   "biome": "HIGHLANDS",
+   "why": "Drawn to the storm peaks' lightning."
+  },
+  {
+   "species": "SPECIES_TROPIUS",
+   "biome": "FOREST",
+   "why": "The orchard (2.0 part 21)."
+  },
+  {
+   "species": "SPECIES_SPINDA",
+   "biome": "EMBER",
+   "why": "Route 113's ash: dizzy in the falling ash (2.0 part 20)."
+  },
+  {
+   "species": "SPECIES_CHINCHOU",
+   "biome": "DEEP",
+   "why": "Lights of the deep sea (2.0 part 25)."
+  },
+  {
+   "species": "SPECIES_CLAMPERL",
+   "biome": "DEEP",
+   "why": "The pearl bed (2.0 part 25b)."
+  },
+  {
+   "species": "SPECIES_RELICANTH",
+   "biome": "DEEP",
+   "why": "The ancient fish of the deep."
+  },
+  {
+   "species": "SPECIES_HORSEA",
+   "biome": "DEEP",
+   "why": "Kingdra lives in the deep sea."
+  },
+  {
+   "species": "SPECIES_REMORAID",
+   "biome": "DEEP",
+   "why": "Octillery in the deep sea."
+  },
+  {
+   "species": "SPECIES_QWILFISH",
+   "biome": "SHORE",
+   "why": "Open sea."
+  },
+  {
+   "species": "SPECIES_SHELLDER",
+   "biome": "SHORE",
+   "why": "Beach shells."
+  },
+  {
+   "species": "SPECIES_STARYU",
+   "biome": "SHORE",
+   "why": "Stars on the beach at night."
+  },
+  {
+   "species": "SPECIES_WINGULL",
+   "biome": "SHORE",
+   "why": "Gulls over the beach."
+  },
+  {
+   "species": "SPECIES_WAILMER",
+   "biome": "SHORE",
+   "why": "Open sea."
+  },
+  {
+   "species": "SPECIES_MANTYKE",
+   "biome": "SHORE",
+   "why": "Open sea."
+  },
+  {
+   "species": "SPECIES_TENTACOOL",
+   "biome": "SHORE",
+   "why": "Open sea."
+  },
+  {
+   "species": "SPECIES_CASTFORM_NORMAL",
+   "biome": "HIGHLANDS",
+   "why": "The fog-bound highlands' changing weather."
+  },
+  {
+   "species": "SPECIES_SMEARGLE",
+   "biome": "RUINS",
+   "why": "Painting the ruins' walls (Ruins of Alph)."
+  },
+  {
+   "species": "SPECIES_ODDISH",
+   "biome": "FOREST",
+   "why": "Night flowers in the forest."
+  },
+  {
+   "species": "SPECIES_SWABLU",
+   "biome": "HIGHLANDS",
+   "why": "Clouds over the highlands."
+  },
+  {
+   "species": "SPECIES_MAREEP",
+   "biome": "EDGE",
+   "why": "Sheep in the meadow."
+  },
+  {
+   "species": "SPECIES_GIRAFARIG",
+   "biome": "EDGE",
+   "why": "Grazing on the meadow's trees."
+  },
+  {
+   "species": "SPECIES_STANTLER",
+   "biome": "FOREST",
+   "why": "Deer in the forest clearings."
+  },
+  {
+   "species": "SPECIES_NOSEPASS",
+   "biome": "CAVERNS",
+   "why": "Compass stones in the caves."
+  },
+  {
+   "species": "SPECIES_CHINGLING",
+   "biome": "RUINS",
+   "why": "Mt. Pyre's chimes (2.0 part 22b)."
+  },
+  {
+   "species": "SPECIES_RALTS",
+   "biome": "EDGE",
+   "why": "Route 102's mornings (2.0 part 18): Ralts with Gardevoir in the meadow."
+  },
+  {
+   "species": "SPECIES_ZIGZAGOON",
+   "biome": "EDGE",
+   "why": "Zigzagging through the meadow grass."
+  },
+  {
+   "species": "SPECIES_MUNCHLAX",
+   "biome": "EDGE",
+   "why": "Round 9: one Snorlax asleep across the path."
+  },
+  {
+   "species": "SPECIES_FARFETCHD",
+   "biome": "RIVERLANDS",
+   "why": "Leeks by the riverside reeds."
+  },
+  {
+   "species": "SPECIES_DODUO",
+   "biome": "EDGE",
+   "why": "Running across the meadow."
+  },
+  {
+   "species": "SPECIES_EKANS",
+   "biome": "DUNES",
+   "why": "Snakes in the dry grass."
+  },
+  {
+   "species": "SPECIES_SANDSHREW",
+   "biome": "DUNES",
+   "why": "Its element."
+  },
+  {
+   "species": "SPECIES_TRAPINCH",
+   "biome": "DUNES",
+   "why": "Its element (2.0 part 24's desert song)."
+  },
+  {
+   "species": "SPECIES_GRIMER",
+   "biome": "RUINS",
+   "why": "Sludge in the ruined city."
+  },
+  {
+   "species": "SPECIES_PARAS",
+   "biome": "CAVERNS",
+   "why": "Mushrooms in the caves (Mt. Moon)."
+  },
+  {
+   "species": "SPECIES_YANMA",
+   "biome": "RIVERLANDS",
+   "why": "Dragonflies over the water."
+  },
+  {
+   "species": "SPECIES_SURSKIT",
+   "biome": "RIVERLANDS",
+   "why": "Skating on the ponds."
+  },
+  {
+   "species": "SPECIES_MURKROW",
+   "biome": "RUINS",
+   "why": "Crows on the ruins at night."
+  },
+  {
+   "species": "SPECIES_EXEGGCUTE",
+   "biome": "SHORE",
+   "why": "Palm trees on the beach (Alolan Exeggutor's tropics)."
+  },
+  {
+   "species": "SPECIES_NINCADA",
+   "biome": "CAVERNS",
+   "why": "Burrowing underground."
+  },
+  {
+   "species": "SPECIES_NIDORAN_F",
+   "biome": "EDGE",
+   "why": "Route 22's grassland, the two Nidoran families side by side."
+  },
+  {
+   "species": "SPECIES_NIDORAN_M",
+   "biome": "EDGE",
+   "why": "Route 22's grassland, the two Nidoran families side by side."
+  },
+  {
+   "species": "SPECIES_GROWLITHE",
+   "biome": "EMBER",
+   "why": "Its element."
+  },
+  {
+   "species": "SPECIES_VULPIX",
+   "biome": "EMBER",
+   "why": "Its element."
+  }
+ ],
+ "counts": [
+  {
+   "species": "SPECIES_PIDGEY",
+   "count": 4
+  },
+  {
+   "species": "SPECIES_MAGIKARP",
+   "count": 6
+  },
+  {
+   "species": "SPECIES_GYARADOS",
+   "count": 1
+  },
+  {
+   "species": "SPECIES_DIGLETT",
+   "count": 4
+  },
+  {
+   "species": "SPECIES_DUGTRIO",
+   "count": 1
+  },
+  {
+   "species": "SPECIES_TAUROS",
+   "count": 4
+  },
+  {
+   "species": "SPECIES_MILTANK",
+   "count": 2
+  },
+  {
+   "species": "SPECIES_KANGASKHAN",
+   "count": 2
+  },
+  {
+   "species": "SPECIES_SNORLAX",
+   "count": 1
+  },
+  {
+   "species": "SPECIES_MUNCHLAX",
+   "count": 1
+  },
+  {
+   "species": "SPECIES_ABSOL",
+   "count": 1
+  },
+  {
+   "species": "SPECIES_LAPRAS",
+   "count": 1
+  },
+  {
+   "species": "SPECIES_LOTAD",
+   "count": 3
+  },
+  {
+   "species": "SPECIES_LOMBRE",
+   "count": 1
+  },
+  {
+   "species": "SPECIES_LUDICOLO",
+   "count": 1
+  },
+  {
+   "species": "SPECIES_TENTACOOL",
+   "count": 4
+  },
+  {
+   "species": "SPECIES_UNOWN",
+   "count": 6
+  },
+  {
+   "species": "SPECIES_WAILMER",
+   "count": 2
+  },
+  {
+   "species": "SPECIES_WAILORD",
+   "count": 1
+  },
+  {
+   "species": "SPECIES_SPINDA",
+   "count": 3
+  },
+  {
+   "species": "SPECIES_ZANGOOSE",
+   "count": 1
+  },
+  {
+   "species": "SPECIES_SEVIPER",
+   "count": 1
+  },
+  {
+   "species": "SPECIES_PLUSLE",
+   "count": 1
+  },
+  {
+   "species": "SPECIES_MINUN",
+   "count": 1
+  },
+  {
+   "species": "SPECIES_VOLBEAT",
+   "count": 3
+  },
+  {
+   "species": "SPECIES_ILLUMISE",
+   "count": 3
+  },
+  {
+   "species": "SPECIES_LUNATONE",
+   "count": 1
+  },
+  {
+   "species": "SPECIES_SOLROCK",
+   "count": 1
+  },
+  {
+   "species": "SPECIES_HERACROSS",
+   "count": 1
+  },
+  {
+   "species": "SPECIES_PINSIR",
+   "count": 1
+  },
+  {
+   "species": "SPECIES_DITTO",
+   "count": 1
+  },
+  {
+   "species": "SPECIES_SMEARGLE",
+   "count": 1
+  },
+  {
+   "species": "SPECIES_KECLEON",
+   "count": 1
+  },
+  {
+   "species": "SPECIES_SHUCKLE",
+   "count": 2
+  },
+  {
+   "species": "SPECIES_CASTFORM_NORMAL",
+   "count": 1
+  },
+  {
+   "species": "SPECIES_CORSOLA",
+   "count": 3
+  },
+  {
+   "species": "SPECIES_LUVDISC",
+   "count": 4
+  },
+  {
+   "species": "SPECIES_OMANYTE",
+   "count": 2
+  },
+  {
+   "species": "SPECIES_KABUTO",
+   "count": 2
+  },
+  {
+   "species": "SPECIES_LILEEP",
+   "count": 2
+  },
+  {
+   "species": "SPECIES_ANORITH",
+   "count": 2
+  },
+  {
+   "species": "SPECIES_STANTLER",
+   "count": 3
+  },
+  {
+   "species": "SPECIES_CHINGLING",
+   "count": 2
+  },
+  {
+   "species": "SPECIES_CHIMECHO",
+   "count": 1
+  },
+  {
+   "species": "SPECIES_TROPIUS",
+   "count": 2
+  },
+  {
+   "species": "SPECIES_RELICANTH",
+   "count": 1
+  },
+  {
+   "species": "SPECIES_CLAMPERL",
+   "count": 4
+  },
+  {
+   "species": "SPECIES_MEW",
+   "count": 1
+  },
+  {
+   "species": "SPECIES_CELEBI",
+   "count": 1
+  },
+  {
+   "species": "SPECIES_JIRACHI",
+   "count": 1
+  },
+  {
+   "species": "SPECIES_DEOXYS_ATTACK",
+   "count": 1
+  },
+  {
+   "species": "SPECIES_ZUBAT",
+   "count": 4
+  },
+  {
+   "species": "SPECIES_GEODUDE",
+   "count": 3
+  },
+  {
+   "species": "SPECIES_SLAKOTH",
+   "count": 2
+  },
+  {
+   "species": "SPECIES_SLAKING",
+   "count": 1
+  },
+  {
+   "species": "SPECIES_WINGULL",
+   "count": 4
+  }
+ ],
+ "behaviours": [
+  {
+   "species": "SPECIES_DIGLETT",
+   "behaviour": "pop_up"
+  },
+  {
+   "species": "SPECIES_DUGTRIO",
+   "behaviour": "pop_up"
+  },
+  {
+   "species": "SPECIES_MAGIKARP",
+   "behaviour": "splash"
+  },
+  {
+   "species": "SPECIES_SNORLAX",
+   "behaviour": "sleep"
+  },
+  {
+   "species": "SPECIES_MUNCHLAX",
+   "behaviour": "sleep"
+  },
+  {
+   "species": "SPECIES_SLAKOTH",
+   "behaviour": "sleep"
+  },
+  {
+   "species": "SPECIES_SLAKING",
+   "behaviour": "sleep"
+  },
+  {
+   "species": "SPECIES_VIGOROTH",
+   "behaviour": "chase"
+  },
+  {
+   "species": "SPECIES_SLOWPOKE",
+   "behaviour": "sleep"
+  },
+  {
+   "species": "SPECIES_SLOWBRO",
+   "behaviour": "sleep"
+  },
+  {
+   "species": "SPECIES_SPOINK",
+   "behaviour": "bounce"
+  },
+  {
+   "species": "SPECIES_GRUMPIG",
+   "behaviour": "bounce"
+  },
+  {
+   "species": "SPECIES_ZANGOOSE",
+   "behaviour": "pair"
+  },
+  {
+   "species": "SPECIES_SEVIPER",
+   "behaviour": "pair"
+  },
+  {
+   "species": "SPECIES_PLUSLE",
+   "behaviour": "pair"
+  },
+  {
+   "species": "SPECIES_MINUN",
+   "behaviour": "pair"
+  },
+  {
+   "species": "SPECIES_LAPRAS",
+   "behaviour": "ferry"
+  },
+  {
+   "species": "SPECIES_LOTAD",
+   "behaviour": "ferry"
+  },
+  {
+   "species": "SPECIES_VOLBEAT",
+   "behaviour": "patrol"
+  },
+  {
+   "species": "SPECIES_ILLUMISE",
+   "behaviour": "patrol"
+  },
+  {
+   "species": "SPECIES_TAUROS",
+   "behaviour": "graze"
+  },
+  {
+   "species": "SPECIES_MILTANK",
+   "behaviour": "graze"
+  },
+  {
+   "species": "SPECIES_PONYTA",
+   "behaviour": "patrol"
+  },
+  {
+   "species": "SPECIES_RAPIDASH",
+   "behaviour": "patrol"
+  },
+  {
+   "species": "SPECIES_DODUO",
+   "behaviour": "chase"
+  },
+  {
+   "species": "SPECIES_DODRIO",
+   "behaviour": "chase"
+  },
+  {
+   "species": "SPECIES_HERACROSS",
+   "behaviour": "pair"
+  },
+  {
+   "species": "SPECIES_PINSIR",
+   "behaviour": "pair"
+  },
+  {
+   "species": "SPECIES_JIRACHI",
+   "behaviour": "sleep"
+  },
+  {
+   "species": "SPECIES_WAILORD",
+   "behaviour": "swim_laps"
+  },
+  {
+   "species": "SPECIES_DITTO",
+   "behaviour": "sleep"
+  },
+  {
+   "species": "SPECIES_ABSOL",
+   "behaviour": "wander"
+  },
+  {
+   "species": "SPECIES_UNOWN",
+   "behaviour": "wander"
+  },
+  {
+   "species": "SPECIES_SPINDA",
+   "behaviour": "wander"
+  },
+  {
+   "species": "SPECIES_LUNATONE",
+   "behaviour": "wander"
+  },
+  {
+   "species": "SPECIES_SOLROCK",
+   "behaviour": "wander"
+  },
+  {
+   "species": "SPECIES_MEW",
+   "behaviour": "chase"
+  },
+  {
+   "species": "SPECIES_TRAPINCH",
+   "behaviour": "pop_up"
+  },
+  {
+   "species": "SPECIES_WOOPER",
+   "behaviour": "wander"
+  },
+  {
+   "species": "SPECIES_FEEBAS",
+   "behaviour": "swim_laps"
+  },
+  {
+   "species": "SPECIES_GROUDON",
+   "behaviour": "sleep"
+  },
+  {
+   "species": "SPECIES_KYOGRE",
+   "behaviour": "swim_laps"
+  },
+  {
+   "species": "SPECIES_LUGIA",
+   "behaviour": "swim_laps"
+  },
+  {
+   "species": "SPECIES_RAYQUAZA",
+   "behaviour": "fly_perches"
+  },
+  {
+   "species": "SPECIES_HO_OH",
+   "behaviour": "fly_perches"
+  },
+  {
+   "species": "SPECIES_REGIGIGAS",
+   "behaviour": "sleep"
+  },
+  {
+   "species": "SPECIES_REGIROCK",
+   "behaviour": "sleep"
+  },
+  {
+   "species": "SPECIES_REGICE",
+   "behaviour": "sleep"
+  },
+  {
+   "species": "SPECIES_REGISTEEL",
+   "behaviour": "sleep"
+  },
+  {
+   "species": "SPECIES_MEWTWO",
+   "behaviour": "wander"
+  },
+  {
+   "species": "SPECIES_SUDOWOODO",
+   "behaviour": "wander"
+  },
+  {
+   "species": "SPECIES_BONSLY",
+   "behaviour": "follow"
+  },
+  {
+   "species": "SPECIES_SHUCKLE",
+   "behaviour": "sleep"
+  },
+  {
+   "species": "SPECIES_TORKOAL",
+   "behaviour": "sleep"
+  },
+  {
+   "species": "SPECIES_CASTFORM_NORMAL",
+   "behaviour": "fly_perches"
+  },
+  {
+   "species": "SPECIES_PORYGON",
+   "behaviour": "wander"
+  },
+  {
+   "species": "SPECIES_PORYGON2",
+   "behaviour": "wander"
+  },
+  {
+   "species": "SPECIES_PORYGON_Z",
+   "behaviour": "wander"
+  }
+ ],
+ "times": [
+  {
+   "species": "SPECIES_HOOTHOOT",
+   "time": "night"
+  },
+  {
+   "species": "SPECIES_NOCTOWL",
+   "time": "night"
+  },
+  {
+   "species": "SPECIES_GASTLY",
+   "time": "night"
+  },
+  {
+   "species": "SPECIES_HAUNTER",
+   "time": "night"
+  },
+  {
+   "species": "SPECIES_GENGAR",
+   "time": "night"
+  },
+  {
+   "species": "SPECIES_MISDREAVUS",
+   "time": "night"
+  },
+  {
+   "species": "SPECIES_MISMAGIUS",
+   "time": "night"
+  },
+  {
+   "species": "SPECIES_MURKROW",
+   "time": "night"
+  },
+  {
+   "species": "SPECIES_HONCHKROW",
+   "time": "night"
+  },
+  {
+   "species": "SPECIES_VOLBEAT",
+   "time": "night"
+  },
+  {
+   "species": "SPECIES_ILLUMISE",
+   "time": "night"
+  },
+  {
+   "species": "SPECIES_ODDISH",
+   "time": "night"
+  },
+  {
+   "species": "SPECIES_GLOOM",
+   "time": "night"
+  },
+  {
+   "species": "SPECIES_VILEPLUME",
+   "time": "night"
+  },
+  {
+   "species": "SPECIES_BELLOSSOM",
+   "time": "night"
+  },
+  {
+   "species": "SPECIES_SPINARAK",
+   "time": "night"
+  },
+  {
+   "species": "SPECIES_ARIADOS",
+   "time": "night"
+  },
+  {
+   "species": "SPECIES_SHUPPET",
+   "time": "night"
+  },
+  {
+   "species": "SPECIES_BANETTE",
+   "time": "night"
+  },
+  {
+   "species": "SPECIES_DUSKULL",
+   "time": "night"
+  },
+  {
+   "species": "SPECIES_DUSCLOPS",
+   "time": "night"
+  },
+  {
+   "species": "SPECIES_DUSKNOIR",
+   "time": "night"
+  },
+  {
+   "species": "SPECIES_CASCOON",
+   "time": "night"
+  },
+  {
+   "species": "SPECIES_DUSTOX",
+   "time": "night"
+  },
+  {
+   "species": "SPECIES_ZUBAT",
+   "time": "night"
+  },
+  {
+   "species": "SPECIES_GOLBAT",
+   "time": "night"
+  },
+  {
+   "species": "SPECIES_CROBAT",
+   "time": "night"
+  },
+  {
+   "species": "SPECIES_VENONAT",
+   "time": "night"
+  },
+  {
+   "species": "SPECIES_VENOMOTH",
+   "time": "night"
+  },
+  {
+   "species": "SPECIES_CLEFFA",
+   "time": "night"
+  },
+  {
+   "species": "SPECIES_CLEFAIRY",
+   "time": "night"
+  },
+  {
+   "species": "SPECIES_CLEFABLE",
+   "time": "night"
+  },
+  {
+   "species": "SPECIES_STARYU",
+   "time": "night"
+  },
+  {
+   "species": "SPECIES_STARMIE",
+   "time": "night"
+  },
+  {
+   "species": "SPECIES_HOUNDOUR",
+   "time": "night"
+  },
+  {
+   "species": "SPECIES_HOUNDOOM",
+   "time": "night"
+  },
+  {
+   "species": "SPECIES_SNEASEL",
+   "time": "night"
+  },
+  {
+   "species": "SPECIES_WEAVILE",
+   "time": "night"
+  },
+  {
+   "species": "SPECIES_CHINCHOU",
+   "time": "night"
+  },
+  {
+   "species": "SPECIES_LANTURN",
+   "time": "night"
+  },
+  {
+   "species": "SPECIES_JIRACHI",
+   "time": "night"
+  },
+  {
+   "species": "SPECIES_RALTS",
+   "time": "day"
+  },
+  {
+   "species": "SPECIES_KIRLIA",
+   "time": "day"
+  },
+  {
+   "species": "SPECIES_GARDEVOIR",
+   "time": "day"
+  },
+  {
+   "species": "SPECIES_GALLADE",
+   "time": "day"
+  },
+  {
+   "species": "SPECIES_SUNKERN",
+   "time": "day"
+  },
+  {
+   "species": "SPECIES_SUNFLORA",
+   "time": "day"
+  },
+  {
+   "species": "SPECIES_HOPPIP",
+   "time": "day"
+  },
+  {
+   "species": "SPECIES_SKIPLOOM",
+   "time": "day"
+  },
+  {
+   "species": "SPECIES_JUMPLUFF",
+   "time": "day"
+  },
+  {
+   "species": "SPECIES_WURMPLE",
+   "time": "day"
+  },
+  {
+   "species": "SPECIES_SILCOON",
+   "time": "day"
+  },
+  {
+   "species": "SPECIES_BEAUTIFLY",
+   "time": "day"
+  },
+  {
+   "species": "SPECIES_BUTTERFREE",
+   "time": "day"
+  },
+  {
+   "species": "SPECIES_CATERPIE",
+   "time": "day"
+  },
+  {
+   "species": "SPECIES_METAPOD",
+   "time": "day"
+  }
+ ]
+}

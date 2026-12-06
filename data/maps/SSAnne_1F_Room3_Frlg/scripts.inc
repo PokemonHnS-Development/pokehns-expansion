@@ -28,5 +28,5 @@ SSAnne_1F_Room3_Text_AlwaysTravelWithWigglytuff::
 	.string "I never leave home without it.$"
 
 SSAnne_1F_Room3_Text_Wigglytuff::
-	.string "WIGGLYTUFF: Puup pupuu!$"
+	.string "Puup pupuu!$"
 

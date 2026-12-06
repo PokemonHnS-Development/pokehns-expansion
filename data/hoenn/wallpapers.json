@@ -1,0 +1,125 @@
+{
+  "_comment": [
+    "Hoenn & Seek 2.1-33: the box wallpapers it adds (2.1 plan section 13).",
+    "Read by tools/hoenn/gen_hoenn_wallpapers.py (its header explains how a picture is made).",
+    "wallpapers: APPEND ONLY. A wallpaper's ID (17 on) is its place in this list and is saved",
+    "  in every box, so never reorder or remove one.",
+    "  key: C name; name: the menu text (at most 11 characters); set: JOHTO_KANTO, HOENN or AWARDS",
+    "    (which list it's in; AWARDS are unlocked in src/hoenn_wallpapers.c, the others always shown).",
+    "  base: one of Emerald's wallpapers, whose frame and box pattern are reused.",
+    "  tint: hue (degrees, applied to every coloured pixel), sat and val (factors).",
+    "  header: the title strip's picture, a crop of a map: layout, x, y (pixels, top-left) and",
+    "    scale (2 = a 236x32 area shrunk into the 118x16 picture).",
+    "  icons: POKeMON box icons stamped on the box: species (graphics/pokemon/<species>),",
+    "    at = [x, y] in tiles inside the box (x 0-16, y 0-11), flip = mirror it.",
+    "Placeholder art: Bryan may replace any of them; keep the key and the order."
+  ],
+  "wallpapers": [
+    {
+      "key": "RUINS", "name": "RUINS", "set": "JOHTO_KANTO",
+      "base": "crag", "tint": {"hue": 36, "sat": 1.0, "val": 1.05, "colorize": 0.35},
+      "header": {"layout": "LAYOUT_RUINS_OF_ALPH_OUTSIDE_HNS", "x": 224, "y": 300, "scale": 2},
+      "icons": [{"species": "unown", "at": [2, 1]}, {"species": "unown/n", "at": [12, 2]},
+                {"species": "unown/o", "at": [6, 6]}, {"species": "unown/w", "at": [13, 8]},
+                {"species": "unown/question", "at": [1, 8]}]
+    },
+    {
+      "key": "TIN_TOWER", "name": "TIN TOWER", "set": "JOHTO_KANTO",
+      "base": "city", "tint": {"hue": 32, "sat": 1.6, "val": 1.0},
+      "header": {"layout": "LAYOUT_TIN_TOWER_ROOF_DAY_HNS", "x": 50, "y": 76, "scale": 2},
+      "icons": [{"species": "ho_oh", "at": [6, 3]}, {"species": "suicune", "at": [1, 8]},
+                {"species": "entei", "at": [12, 8], "flip": true}, {"species": "raikou", "at": [7, 8]}]
+    },
+    {
+      "key": "ILEX", "name": "ILEX FOREST", "set": "JOHTO_KANTO",
+      "base": "forest", "tint": {"hue": 130, "sat": 1.0, "val": 0.8},
+      "header": {"layout": "LAYOUT_ILEX_FOREST_HNS", "x": 300, "y": 520, "scale": 2},
+      "icons": [{"species": "celebi", "at": [7, 4]}, {"species": "oddish", "at": [2, 9]},
+                {"species": "paras", "at": [13, 9], "flip": true}]
+    },
+    {
+      "key": "LAVENDER", "name": "LAVENDER", "set": "JOHTO_KANTO",
+      "base": "polkadot", "tint": {"hue": 275, "sat": 1.1, "val": 0.75},
+      "header": {"layout": "LAYOUT_LAVENDER_TOWN_HNS", "x": 60, "y": 40, "scale": 2},
+      "icons": [{"species": "gastly", "at": [2, 2]}, {"species": "haunter", "at": [11, 4]},
+                {"species": "gengar", "at": [5, 8]}, {"species": "misdreavus", "at": [13, 9], "flip": true}]
+    },
+    {
+      "key": "SKY_PILLAR", "name": "SKY PILLAR", "set": "HOENN",
+      "base": "sky", "tint": {"hue": 160, "sat": 0.9, "val": 0.95},
+      "header": {"layout": "LAYOUT_SKY_PILLAR_OUTSIDE", "x": 110, "y": 62, "scale": 2},
+      "icons": [{"species": "rayquaza", "at": [7, 3]}, {"species": "altaria", "at": [2, 8]},
+                {"species": "swablu", "at": [13, 7], "flip": true}]
+    },
+    {
+      "key": "CLIFFTOP", "name": "CLIFFTOP", "set": "HOENN",
+      "base": "savanna", "tint": {"hue": 95, "sat": 0.9, "val": 1.0},
+      "header": {"layout": "LAYOUT_METEOR_FALLS_CLIFFTOP_HOENN", "x": 20, "y": 138, "scale": 2},
+      "icons": [{"species": "altaria", "at": [6, 2]}, {"species": "swablu", "at": [2, 7]},
+                {"species": "swablu", "at": [11, 8], "flip": true}, {"species": "bagon", "at": [13, 2], "flip": true}]
+    },
+    {
+      "key": "DUNES", "name": "DUNES", "set": "HOENN",
+      "base": "desert", "tint": {"hue": 34, "sat": 1.0, "val": 1.0},
+      "header": {"layout": "LAYOUT_ROUTE111", "x": 160, "y": 600, "scale": 2},
+      "icons": [{"species": "flygon", "at": [7, 2]}, {"species": "vibrava", "at": [2, 6]},
+                {"species": "trapinch", "at": [12, 8], "flip": true}, {"species": "cacnea", "at": [5, 9]}]
+    },
+    {
+      "key": "STRAIT", "name": "STRAIT", "set": "HOENN",
+      "base": "seafloor", "tint": {"hue": 205, "sat": 0.9, "val": 1.15},
+      "header": {"layout": "LAYOUT_TIDAL_STRAIT_EAST_HOENN", "x": 40, "y": 110, "scale": 2},
+      "icons": [{"species": "wailord", "at": [6, 3]}, {"species": "lapras", "at": [1, 8]},
+                {"species": "tentacool", "at": [12, 8], "flip": true}]
+    },
+    {
+      "key": "ONIX", "name": "ONIX", "set": "AWARDS",
+      "base": "crag", "tint": {"hue": 30, "sat": 1.0, "val": 0.95, "colorize": 0.15},
+      "header": {"layout": "LAYOUT_PEWTER_CITY_GYM_HNS", "x": 45, "y": 106, "scale": 1},
+      "icons": [{"species": "onix", "at": [7, 4]}, {"species": "geodude", "at": [2, 9]},
+                {"species": "onix", "at": [12, 9], "flip": true}]
+    },
+    {
+      "key": "STARMIE", "name": "STARMIE", "set": "AWARDS",
+      "base": "river", "tint": {"hue": 190, "sat": 1.0, "val": 1.0},
+      "header": {"layout": "LAYOUT_CERULEAN_CITY_GYM_HNS", "x": 40, "y": 95, "scale": 1},
+      "icons": [{"species": "starmie", "at": [7, 4]}, {"species": "staryu", "at": [2, 9]},
+                {"species": "psyduck", "at": [12, 9], "flip": true}]
+    },
+    {
+      "key": "PIDGEOT", "name": "PIDGEOT", "set": "AWARDS",
+      "base": "sky", "tint": {"hue": 215, "sat": 1.0, "val": 1.0},
+      "header": {"layout": "LAYOUT_ROUTE22_HNS", "x": 100, "y": 125, "scale": 2},
+      "icons": [{"species": "pidgeot", "at": [7, 3]}, {"species": "pidgey", "at": [2, 8]},
+                {"species": "pidgeotto", "at": [12, 8], "flip": true}]
+    },
+    {
+      "key": "GARCHOMP", "name": "GARCHOMP", "set": "AWARDS",
+      "base": "desert", "tint": {"hue": 20, "sat": 0.8, "val": 0.9},
+      "header": {"layout": "LAYOUT_ROUTE111", "x": 100, "y": 1400, "scale": 2},
+      "icons": [{"species": "garchomp", "at": [7, 4]}, {"species": "gible", "at": [2, 9]},
+                {"species": "gabite", "at": [12, 9], "flip": true}]
+    },
+    {
+      "key": "SALAMENCE", "name": "SALAMENCE", "set": "AWARDS",
+      "base": "sky", "tint": {"hue": 350, "sat": 0.7, "val": 0.9},
+      "header": {"layout": "LAYOUT_ROUTE119", "x": 40, "y": 300, "scale": 2},
+      "icons": [{"species": "salamence", "at": [7, 3]}, {"species": "bagon", "at": [2, 8]},
+                {"species": "shelgon", "at": [12, 8], "flip": true}]
+    },
+    {
+      "key": "MACHAMP", "name": "MACHAMP", "set": "AWARDS",
+      "base": "beach", "tint": {"hue": 45, "sat": 1.0, "val": 1.0},
+      "header": {"layout": "LAYOUT_ROUTE115", "x": 40, "y": 520, "scale": 2},
+      "icons": [{"species": "machamp", "at": [7, 4]}, {"species": "machop", "at": [2, 9]},
+                {"species": "machoke", "at": [12, 9], "flip": true}]
+    },
+    {
+      "key": "PANGEA", "name": "PANGEA", "set": "HOENN",
+      "base": "forest", "tint": {"hue": 290, "sat": 0.8, "val": 1.0},
+      "header": {"layout": "LAYOUT_PANGEA_HEART_HOENN", "x": 240, "y": 240, "scale": 2},
+      "icons": [{"species": "mew", "at": [7, 4]}, {"species": "celebi", "at": [2, 9]},
+                {"species": "jirachi", "at": [12, 9], "flip": true}]
+    }
+  ]
+}

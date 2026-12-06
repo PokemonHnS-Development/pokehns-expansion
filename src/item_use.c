@@ -1,4 +1,5 @@
 #include "global.h"
+#include "hoenn.h" // Hoenn & Seek 2.2-11: IsPangeaMapSec
 #include "item_use.h"
 #include "battle.h"
 #include "battle_anim.h"
@@ -1128,7 +1129,7 @@ bool8 CanUseDigOrEscapeRopeOnCurMap(void)
     if (!CheckFollowerNPCFlag(FOLLOWER_NPC_FLAG_CAN_LEAVE_ROUTE))
         return FALSE;
 
-    if (gMapHeader.allowEscaping)
+    if (gMapHeader.allowEscaping && !IsPangeaMapSec(gMapHeader.regionMapSectionId)) // Hoenn & Seek 2.2-11: no Dig or Escape Rope out of Pangea
         return TRUE;
     else
         return FALSE;
@@ -1702,6 +1703,20 @@ static void Task_PlayPokeFlute(u8 taskId)
 {
     PlayFanfareByFanfareNum(FANFARE_RG_POKE_FLUTE);
     gTasks[taskId].func = Task_DisplayPokeFluteMessage;
+}
+
+// Hoenn & Seek 2.0 part 24b: the Sand Chime closes the bag and runs its
+// script on the field (data/scripts/hoenn_hidden.inc decides what happens).
+static void Task_HoennRingSandChime(u8 taskId)
+{
+    ScriptContext_SetupScript(HoennSeek_EventScript_RingSandChime);
+    DestroyTask(taskId);
+}
+
+void ItemUseOutOfBattle_HoennSandChime(u8 taskId)
+{
+    sItemUseOnFieldCB = Task_HoennRingSandChime;
+    SetUpItemUseOnFieldCallback(taskId);
 }
 
 void ItemUseOutOfBattle_PokeFlute(u8 taskId)

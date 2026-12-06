@@ -66,7 +66,7 @@
       "movement_range_y": 1,
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
-      "script": "OlivineCity_EventScript_Sailor1",
+      "script": "HoennSeek_EventScript_HintNpc24",
       "flag": "0"
     },
     {
@@ -270,7 +270,7 @@
       "x": 14,
       "y": 7,
       "elevation": 0,
-      "movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
+      "movement_type": "MOVEMENT_TYPE_JOG_IN_PLACE_RIGHT",
       "movement_range_x": 0,
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
@@ -314,7 +314,7 @@
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
-      "script": "OlivineCity_EventScript_EonTicketWoman",
+      "script": "HoennSeek_EventScript_OlivineAuroraFan",
       "flag": "0"
     },
     {
@@ -485,6 +485,60 @@
       "trainer_sight_or_berry_tree_id": "4",
       "script": "NULL",
       "flag": "FLAG_HIDE_OLIVINE_CITY_GYM_JASMINE"
+    },
+    {
+      "local_id": "LOCALID_HOENN_OLIVINE_NEIGHBOR",
+      "graphics_id": "OBJ_EVENT_GFX_VAR_E",
+      "x": 20,
+      "y": 24,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "4",
+      "script": "HoennSeek_EventScript_NeighborTownOlivine",
+      "flag": "FLAG_HOENN_HIDE_NEIGHBOR_TOWN"
+    },
+    {
+      "local_id": "LOCALID_HOENN_JENNY_MEDICINE",
+      "graphics_id": "OBJ_EVENT_GFX_OFFICER_JENNY",
+      "x": 20,
+      "y": 44,
+      "elevation": 0,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "HoennSeek_EventScript_Jenny_JOHTO",
+      "flag": "FLAG_HOENN_JENNY_HIDE_JOHTO"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_MON_BASE+SPECIES_SENTRET",
+      "x": 21,
+      "y": 27,
+      "elevation": 0,
+      "movement_type": "MOVEMENT_TYPE_JOG_IN_PLACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "HoennSeek_EventScript_PeoplesPet",
+      "flag": "0"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_MON_BASE+SPECIES_WOOPER",
+      "x": 33,
+      "y": 45,
+      "elevation": 0,
+      "movement_type": "MOVEMENT_TYPE_WALK_IN_PLACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "HoennSeek_EventScript_PeoplesPet",
+      "flag": "0"
     }
   ],
   "warp_events": [
@@ -542,6 +596,48 @@
       "y": 43,
       "elevation": 0,
       "dest_map": "MAP_OLIVINE_CITY_POKEMON_CENTER_HNS",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 2,
+      "y": 15,
+      "elevation": 0,
+      "dest_map": "MAP_OLIVINE_CITY_HARBOR_OFFICE_HOENN",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 6,
+      "y": 15,
+      "elevation": 0,
+      "dest_map": "MAP_OLIVINE_CITY_SAILORS_HOUSE_HOENN",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 10,
+      "y": 15,
+      "elevation": 0,
+      "dest_map": "MAP_OLIVINE_CITY_CAPTAINS_HOUSE_HOENN",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 27,
+      "y": 15,
+      "elevation": 0,
+      "dest_map": "MAP_OLIVINE_CITY_TACKLE_SHOP_HOENN",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 31,
+      "y": 15,
+      "elevation": 0,
+      "dest_map": "MAP_OLIVINE_CITY_SHIPWRIGHT_HOENN",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 35,
+      "y": 15,
+      "elevation": 0,
+      "dest_map": "MAP_OLIVINE_CITY_KEEPERS_HOUSE_HOENN",
       "dest_warp_id": "0"
     }
   ],

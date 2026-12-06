@@ -1,0 +1,36 @@
+{
+  "comment": [
+    "Read by tools/hoenn/gen_trainer_builds.py (its header explains the scheme).",
+    "Aidan (Nov 29): good items and smart EVs on every Kanto and Hoenn gym leader,",
+    "the Kanto E4 rematch, the Hoenn E4 + Wallace, Maxie + Archie, Hoenn's elite",
+    "trainers, Red and Brendan & May. Partial EVs (382 of 510), one item of each per",
+    "team. 'rebuild' replaces builds that already had EVs; 'overrides' pins an item,",
+    "EVs ('252 Atk / 128 Spe') or nature for one Pokemon (keyed by trainer, species)."
+  ],
+  "trainers": {
+    "src/data/trainers_hns.party": [
+      "TRAINER_BROCK_HNS", "TRAINER_MISTY_HNS", "TRAINER_LTSURGE_HNS", "TRAINER_ERIKA_HNS",
+      "TRAINER_SABRINA_HNS", "TRAINER_JANINE_HNS", "TRAINER_BLAINE_HNS", "TRAINER_BLUE_HNS",
+      "TRAINER_WILL_2_HNS", "TRAINER_KOGA_2_HNS", "TRAINER_BRUNO_2_HNS", "TRAINER_KAREN_2_HNS",
+      "TRAINER_LANCE_2_HNS", "TRAINER_RED_HNS",
+      "TRAINER_BROCK_POSTOBC_HNS", "TRAINER_MISTY_POSTOBC_HNS", "TRAINER_LTSURGE_POSTOBC_HNS",
+      "TRAINER_ERIKA_POSTOBC_HNS", "TRAINER_JANINE_POSTOBC_HNS", "TRAINER_SABRINA_POSTOBC_HNS",
+      "TRAINER_BLAINE_POSTOBC_HNS", "TRAINER_BLUE_POSTOBC_HNS",
+      "TRAINER_WILL_POSTOBC_HNS", "TRAINER_KOGA_POSTOBC_HNS", "TRAINER_BRUNO_POSTOBC_HNS",
+      "TRAINER_KAREN_POSTOBC_HNS", "TRAINER_LANCE_POSTOBC_HNS"
+    ],
+    "data/hoenn/trainer_parties.party": [
+      "TRAINER_ROXANNE_1", "TRAINER_BRAWLY_1", "TRAINER_WATTSON_1", "TRAINER_FLANNERY_1",
+      "TRAINER_NORMAN_1", "TRAINER_WINONA_1", "TRAINER_TATE_AND_LIZA_1", "TRAINER_JUAN_1",
+      "TRAINER_SIDNEY", "TRAINER_PHOEBE", "TRAINER_GLACIA", "TRAINER_DRAKE", "TRAINER_WALLACE",
+      "TRAINER_ARCHIE", "TRAINER_MAXIE_MT_CHIMNEY", "TRAINER_MAXIE_MOSSDEEP",
+      "TRAINER_SHELLY_SEAFLOOR_CAVERN",
+      "TRAINER_CAROLINA", "TRAINER_LEONEL", "TRAINER_MARCEL", "TRAINER_BRAXTON", "TRAINER_FREDRICK",
+      "TRAINER_AURON", "TRAINER_ATHENA", "TRAINER_RUBEN", "TRAINER_PAXTON", "TRAINER_CONOR",
+      "TRAINER_AARON", "TRAINER_QUINCY", "TRAINER_KATELYNN", "TRAINER_VITO", "TRAINER_SAMUEL",
+      "TRAINER_BRENDAN_LILYCOVE_MUDKIP", "TRAINER_MAY_LILYCOVE_MUDKIP"
+    ]
+  },
+  "rebuild": ["TRAINER_BRENDAN_LILYCOVE_MUDKIP", "TRAINER_MAY_LILYCOVE_MUDKIP"],
+  "overrides": {}
+}

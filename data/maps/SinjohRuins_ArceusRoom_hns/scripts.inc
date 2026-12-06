@@ -293,6 +293,7 @@ SinjohRuins_ArceusRoom_EventScript_Arceus::
 	clearflag FLAG_SMART_WILD_AI
 	clearflag FLAG_NO_SHINY
 SinjohRuins_ArceusRoom_EventScript_ArceusPhase2::
+	goto_if_unset FLAG_HOENN_CIPHER_INSCRIPTION, HoennSeek_EventScript_ArceusWaits @ Hoenn & Seek 2.0 part 37
 	playmoncry SPECIES_ARCEUS, CRY_MODE_ENCOUNTER
 	msgbox SinjohRuins_ArceusRoom_Text_CryArceus2, MSGBOX_AUTOCLOSE
 	delay 40
@@ -302,6 +303,8 @@ SinjohRuins_ArceusRoom_EventScript_ArceusPhase2::
 	special BattleSetup_StartLegendaryBattle
 	playbgm MUS_HG_VS_ARCEUS, 0
 	waitstate
+	setvar VAR_0x8004, FLAG_HOENN_RESPAWN_ARCEUS @ Hoenn & Seek 2.3 P16: knocked out = back tomorrow
+	special HoennRespawnBattleEnded
 	specialvar VAR_RESULT, GetBattleOutcome
 	goto_if_eq VAR_RESULT, B_OUTCOME_RAN, SinjohRuins_ArceusRoom_EventScript_ArceusRan
 	fadescreenswapbuffers FADE_TO_BLACK
@@ -317,10 +320,10 @@ SinjohRuins_ArceusRoom_EventScript_ArceusRan::
 	end
 
 SinjohRuins_ArceusRoom_Text_CryArceus:
-    .string "ARCEUS: Dodogyuuun!$"
+    .string "Dodogyuuun!$"
 
 SinjohRuins_ArceusRoom_Text_CryArceus2:
-	.string "ARCEUS: Dodogyuuun!\p"
+	.string "Dodogyuuun!\p"
 	.string "The ARCEUS is weakened...\n"
 	.string "Can be caught?$"
 

@@ -16,7 +16,11 @@ PacifidlogTown_EventScript_NinjaBoy::
 	end
 
 PacifidlogTown_EventScript_Girl::
-	msgbox PacifidlogTown_Text_FastRunningCurrent, MSGBOX_NPC
+	lock
+	faceplayer
+	call HoennSeek_EventScript_JennyMention_SNORING_0 @ Hoenn & Seek 2.3 P11c
+	msgbox PacifidlogTown_Text_FastRunningCurrent, MSGBOX_DEFAULT
+	release
 	end
 
 PacifidlogTown_EventScript_Fisherman::
