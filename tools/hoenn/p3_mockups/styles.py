@@ -126,3 +126,201 @@ def hl_house(w, h, door=None, shelf=True, picture=None, window=None, drawers=Tru
         r.stamp(0, h-3, K, [[246],[254]], 'f'); r.stamp(w-1, h-3, K, [[245],[253]], 'f')
     if door is not None: r.stamp(door-1, h-2, K, [[223,231,239]], 'f'); r.stamp(door-1, h-1, K, [[26,27,28]], 'f')
     return r
+
+# ---- HnS's own house template (House_Lab), cleaned up for 2.3 P4 ---------------------------
+# Every piece below is copied from HnS's real houses (CianwoodHouse3_hns for the tatami look,
+# BlackthornCity_House2_hns for the wood one), so walls, corners, plants and the door mat are
+# always whole. A room is: 2 wall rows + the wall's base row, the floor, a row of plant
+# bottoms + the mat's top half, and a black row holding the mat's bottom half (as in HnS).
+HL_STYLES = {
+    'tatami': dict(
+        wall=(168, 176, 177), floor=169, left=177, plant_l=(246, 254), plant_r=(245, 253), mat=(223, 231, 239),
+        table=[[195, 196, 196, 196, 196, 197], [203, 198, 200, 201, 199, 205],
+               [203, 198, 208, 209, 199, 205], [211, 212, 212, 212, 212, 213]],
+        items={'shelf': [[221, 222], [229, 230], [237, 238]], 'fridge': [[170], [837], [186]],
+               'picture': [[240, 241], [248, 249], [177, 177]], 'window': [[184, 215], [192, 217], [177, 177]],
+               'drawers': [[168, 838, 839], [179, 180, 181], [187, 188, 189]], 'clock': [[844], [843], [177]]}),
+    'wood': dict(
+        wall=(264, 272, 273), floor=265, left=273, plant_l=(342, 350), plant_r=(341, 349), mat=(319, 327, 335),
+        table=[[291, 292, 292, 292, 292, 293], [299, 294, 296, 297, 295, 301],
+               [299, 294, 304, 305, 295, 301], [307, 308, 308, 308, 308, 309]],
+        items={'cabinet': [[271], [279], [287]], 'picture': [[336, 337], [344, 345], [273, 273]],
+               'window': [[280, 352], [288, 360], [273, 273]], 'fridge': [[266], [837], [282]],
+               'desk': [[264], [275], [283]], 'shelf': [[317, 318], [325, 326], [333, 334]]}),
+}
+
+
+def hl_room(w, h, door, wall_items, style='tatami', table=None, plants=True):
+    """A House_Lab room w x h (h counts the black row). wall_items: [(x, name), ...] along the
+    back wall; table: (x, y) of the 6x4 table with its rug, or None."""
+    K, S = 'HL', HL_STYLES[style]
+    r = Room(w, h, (K, S['floor'], 'f'))
+    for x in range(w):
+        for y in range(3):
+            r.set(x, y, (K, S['wall'][y], 'f'))
+        r.set(x, h - 1, (K, 8, 'f'))
+    for y in range(3, h - 1):
+        r.set(0, y, (K, S['left'], 'f'))
+    for x, name in wall_items:
+        r.stamp(x, 0, K, S['items'][name], 'f')
+    if table is not None:
+        r.stamp(table[0], table[1], K, S['table'], 'f')
+    if plants:
+        r.stamp(0, h - 3, K, [[S['plant_l'][0]], [S['plant_l'][1]]], 'f')
+        r.stamp(w - 1, h - 3, K, [[S['plant_r'][0]], [S['plant_r'][1]]], 'f')
+    r.stamp(door - 1, h - 2, K, [list(S['mat'])], 'f')
+    r.stamp(door - 1, h - 1, K, [[26, 27, 28]], 'f')
+    return r
+
+
+# ---- Ecruteak rooms, cleaned up for 2.3 P4 ---------------------------------------------------
+# The frame is HnS's NewSinjoh_KimonoHideout_hns: cream pillars down both sides with their red
+# bases, the door mat on the last floor row and its bottom half in the black row below. The back
+# wall is the hideout's green wall with hanging scrolls ('scrolls') or the sage office's paper
+# screens over a rail ('screens', 3 rows).
+def th_room2(w, h, door, wall='screens', scrolls=()):
+    K = 'TH'
+    r = Room(w, h, (K, 729, 'f'))
+    if wall == 'screens':
+        rows = [105, 113, 712]
+        for x in range(1, w - 1):
+            for y, m in enumerate(rows):
+                r.set(x, y, (K, m, 'f'))
+    else:
+        for x in range(1, w - 1):
+            r.set(x, 0, (K, 711 if x in scrolls else 705, 'f'))
+            r.set(x, 1, (K, 719 if x in scrolls else 713, 'f'))
+    for x in (0, w - 1):
+        r.set(x, 0, (K, 709, 'f'))
+        for y in range(1, h - 3):
+            r.set(x, y, (K, 717, 'f'))
+        r.set(x, h - 3, (K, 725, 'f'))
+        r.set(x, h - 2, (K, 733, 'f'))
+        r.set(x, h - 1, (K, 0, 'f'))
+    for x in range(1, w - 1):
+        r.set(x, h - 1, (K, 0, 'f'))
+    r.set(1, h - 2, (K, 720, 'f'))            # the left pillar's shadow on the floor
+    for i, m in enumerate((736, 737, 738)):
+        r.set(door - 1 + i, h - 2, (K, m, 'f'))
+    for i, m in enumerate((26, 27, 28)):
+        r.set(door - 1 + i, h - 1, (K, m, 'f'))
+    return r
+
+
+def tatami2(r, x, y, w, h, cushions=()):
+    """A tatami mat with its green border (the hideout's pieces), cushions as whole metatiles."""
+    for j in range(h):
+        for i in range(w):
+            col = 0 if i == 0 else 2 if i == w - 1 else 1
+            row = 0 if j == 0 else 2 if j == h - 1 else 1
+            r.set(x + i, y + j, ('TH', [[706, 707, 708], [714, 715, 716], [722, 723, 724]][row][col], 'f'))
+    for (i, j) in cushions:
+        r.set(x + i, y + j, ('TH', 959, 'f'))
+
+
+# ---- Barn hut, cleaned up for 2.3 P4 ------------------------------------------------------------
+# The frame of HnS's AzaleaTown_House1_hns: plank wall (3 rows) with its corner posts, the hay
+# stack filling the top-left corner, the floor's shadow along the left wall, the door mat on the
+# last floor row and its bottom half in the black row.
+def barn_room2(w, h, door, hay=True):
+    K = 'BARN'
+    r = Room(w, h, (K, 673, 'f'))
+    for x in range(1, w - 1):
+        r.set(x, 0, (K, 641, 'f')); r.set(x, 1, (K, 649, 'f')); r.set(x, 2, (K, 692, 'f'))
+        r.set(x, h - 1, (K, 8, 'f'))
+    r.set(0, 0, (K, 642, 'f')); r.set(w - 1, 0, (K, 655, 'f')); r.set(w - 1, 1, (K, 663, 'f'))
+    for y in range(1, h - 1):
+        r.set(0, y, (K, 642, 'f'))
+    for y in range(2, h - 1):
+        r.set(w - 1, y, (K, 679, 'f'))
+    for y in range(3, h - 1):
+        r.set(1, y, (K, 699, 'f'))
+    r.set(0, h - 1, (K, 8, 'f')); r.set(w - 1, h - 1, (K, 8, 'f'))
+    if hay:
+        r.stamp(0, 1, K, [[704, 705, 706, 707], [712, 713, 714, 715], [720, 721, 722, 723], [728, 729]], 'f')
+    for i, m in enumerate((675, 676, 677)):
+        r.set(door - 1 + i, h - 2, (K, m, 'f'))
+    for i, m in enumerate((26, 27, 28)):
+        r.set(door - 1 + i, h - 1, (K, m, 'f'))
+    return r
+
+
+# ---- Viridian herbalist, cleaned up for 2.3 P4 ---------------------------------------------------
+# The frame of HnS's GoldenrodCity_FlowerShop_hns (PokemonDayCare_Hns): the cream wall with its
+# window and shelves, flower boxes and tall pots down the sides, the door mat on the last floor
+# row and this tileset's own mat bottom (144-146) in the black row.
+def flower_room(w, h, door):
+    K = 'DAY'
+    r = Room(w, h, (K, 648, 'f'))
+    top = [641] + [690] * (w - 2) + [643]
+    face = [834] + [833] * (w - 2) + [836]
+    for x in range(w):
+        r.set(x, 0, (K, top[x], 'f')); r.set(x, 1, (K, face[x], 'f')); r.set(x, h - 1, (K, 8, 'f'))
+        if 0 < x < w - 1: r.set(x, 2, (K, 658, 'f'))
+    r.stamp(2, 0, K, [[812, 813], [820, 821]], 'f')                   # window
+    r.stamp(w - 4, 0, K, [[642, 642], [650, 650]], 'f')               # shelves
+    r.stamp(0, 2, K, [[837], [828], [822], [737], [745], [689], [697]][:h - 3], 'f')
+    r.stamp(w - 1, 2, K, [[838], [822], [737], [745], [823], [688], [696]][:h - 3], 'f')
+    for i, m in enumerate((685, 686, 687)):
+        r.set(door - 1 + i, h - 2, (K, m, 'f'))
+    for i, m in enumerate((144, 145, 146)):
+        r.set(door - 1 + i, h - 1, (K, m, 'f'))
+    return r
+
+
+# ---- Celadon rooms, cleaned up for 2.3 P4 ----------------------------------------------------------
+# The frame of HnS's CeladonCity_Apartments_1F/2F_hns rooms: the white wall (top, face, the base
+# row with its green strip), the shadow column down the left, plants in the corners, the
+# mansion's own door mat on the last floor row and its bottom half in the black row.
+CEL = {
+    'window': [[760], [761], [642]], 'picture': [[696, 697], [704, 705], [642, 642]],
+    'glass': [[698, 699], [706, 707], [700, 701]], 'shelf': [[649, 649], [757, 758], [751, 759]],
+    'tv': [[651], [659], [642]], 'sofa': [[649, 649, 649], [741, 742, 743], [736, 737, 738]],
+}
+CEL_TABLE = [[709, 710, 710, 711], [717, 718, 718, 719], [725, 726, 726, 727], [733, 734, 734, 735], [692, 645, 645, 692]]
+CEL_DESK = [[661, 662, 663], [669, 670, 671], [677, 678, 679]]
+def cel_room2(w, h, door, wall_items=()):
+    K = 'CELA'
+    r = Room(w, h, (K, 641, 'f'))
+    for x in range(w):
+        r.set(x, 0, (K, 649, 'f')); r.set(x, 1, (K, 657, 'f')); r.set(x, 2, (K, 642, 'f'))
+        r.set(x, h - 1, (K, 8, 'f'))
+    for y in range(3, h - 1):
+        r.set(0, y, (K, 642, 'f'))
+    for x, name in wall_items:
+        r.stamp(x, 0, K, CEL[name], 'f')
+    r.stamp(0, h - 4, K, [[713], [721]], 'f'); r.stamp(w - 1, h - 4, K, [[712], [720]], 'f')
+    for i, m in enumerate((744, 745, 746)):
+        r.set(door - 1 + i, h - 2, (K, m, 'f'))
+    for i, m in enumerate((26, 27, 28)):
+        r.set(door - 1 + i, h - 1, (K, m, 'f'))
+    return r
+
+
+# ---- Saffron Silph Co. rooms, cleaned up for 2.3 P4 --------------------------------------------
+# The frame of HnS's SaffronCity_SilphCo_hns lobby: wall top, the face with its pink stripe, the
+# base row, the shadow column down the left, Silph's own door mat and its bottom half in the black
+# row. Pieces: pictures, the lobby's blue sofas (2 x 3 with their shadow), the glass coffee table
+# with chairs, the reception counter and the potted plants.
+SILPH_ITEMS = {'picture': [[861], [869], [821]], 'bigpicture': [[862, 863], [870, 871], [821, 821]],
+               'plant': [[816], [824], [854]]}
+SILPH_SOFA = [[866, 867, 855], [874, 875, 822], [829, 827, 828]]
+SILPH_GLASS = [[837, 835, 836, 842], [None, 843, 844, None], [None, 829, 827, 828]]
+SILPH_COUNTER = [[872, 873, 873, 873, 873, 883], [880, 881, 881, 881, 881, 882], [829, 827, 827, 827, 827, 828]]
+def silph_room2(w, h, door=None, wall_items=()):
+    K = 'SILPH'
+    r = Room(w, h, (K, 820, 'f'))
+    for x in range(w):
+        r.set(x, 0, (K, 816, 'f')); r.set(x, 1, (K, 824, 'f')); r.set(x, 2, (K, 821, 'f'))
+        r.set(x, h - 1, (K, 8, 'f'))
+    for y in range(3, h - 1):
+        r.set(0, y, (K, 821, 'f'))
+    for x, name in wall_items:
+        r.stamp(x, 0, K, SILPH_ITEMS[name], 'f')
+    r.stamp(w - 1, h - 3, K, [[845], [853]], 'f')
+    if door is not None:
+        for i, m in enumerate((938, 939, 940)):
+            r.set(door - 1 + i, h - 2, (K, m, 'f'))
+        for i, m in enumerate((26, 27, 28)):
+            r.set(door - 1 + i, h - 1, (K, m, 'f'))
+    return r

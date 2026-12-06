@@ -16604,7 +16604,7 @@
       "id": "LAYOUT_CIANWOOD_CITY_SHELL_HOUSE_HOENN",
       "name": "CianwoodCity_ShellHouse_hoenn_Layout",
       "width": 10,
-      "height": 9,
+      "height": 10,
       "primary_tileset": "gTileset_Johto_Building_Hns",
       "secondary_tileset": "gTileset_House_Lab_Hns",
       "border_filepath": "data/layouts/CianwoodCity_ShellHouse_hoenn/border.bin",
