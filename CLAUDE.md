@@ -245,6 +245,7 @@ Phase G sizes (38 on, one part at a time; measured on `hoenn` with every lane pa
 | 2.3 P18 (Dec 6, Bryan: the journal follows your progress: 48 entries get progress steps (OFFICER JENNY's 15 cases say "tell her", the 7 weekend chains count weekends, DUNSPARCE's burrow, the UNOWN nights, wishes, feathers and more list what's done and what's missing); on top of P4 step 2: +12,208 B release, +12,112 B debug, nearly all text) | 25,720,996 / 7,649 KB | 25,853,668 / 7,520 KB | 255,748 B (97.56%, release) |
 | 2.3 P4 cleanup (Dec 6, Aidan: the 26 new rooms rebuilt from HnS's own room frames, whole stairs; −176 B release, −128 B debug) | 25,708,612 / 7,661 KB | 25,841,428 / 7,532 KB | 255,748 B (97.56%, release, unchanged) |
 | JENNY knows the story (Dec 6, Brock): her move line, call and wait line say so when the city she's off to has had its ROCKET beaten (AZALEA's WELL, GOLDENROD's RADIO TOWER, CERULEAN's part thief); her call rings only near her new city; re-measured on `hoenn` after #269 (P18): +2,272 B release, +2,384 B debug | 25,723,268 / 7,647 KB | 25,856,052 / 7,517 KB | 255,748 B (97.56%, release, unchanged) |
+| Dec 6 merge (#268 P4 cleanup + #270 JENNY knows the story, on `hoenn` at #269 P18; reviewed together: `regen_all.sh --check` clean, `jenny_calls_run.py` 28/28, three rebuilt rooms walked in and out, journal progress re-read: +2,288 B release, +2,400 B debug over P18) | 25,723,284 / 7,647 KB | 25,856,068 / 7,517 KB | 255,748 B (97.56%, release, unchanged) |
 
 2.2 lane B sizes:
 
