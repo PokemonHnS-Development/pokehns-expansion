@@ -503,7 +503,9 @@ def main():
         m["object_events"] = [o for o in old if o.get("script") != SCRIPT]
         kind = wanted(folder, m, cfg)
         if kind and m["layout"] in F.LAYOUTS:
-            pl = Placer(folder, m, cfg, never, baseline)
+            # 2.2.1 (Brock's playtest): a map can keep species off its own pets
+            # (Azalea: no tailed SLOWPOKE before Team Rocket leaves the well).
+            pl = Placer(folder, m, cfg, never | set(cfg.get("map_never", {}).get(folder, [])), baseline)
             if kind == "town":
                 pl.town(pl.cfg["towns"]["pairs"].get(folder, cfg["towns"]["pairs_default"]))
                 towns += bool(pl.added)

@@ -48,6 +48,50 @@ HoennSeek_EventScript_ElmAideJournal::
 HoennSeek_EventScript_ElmAideJournalReturn::
 	return
 
+@ 2.2.1 (Brock's v2.2 playtest: "the journal is too easy to miss"): she no
+@ longer waits to be talked to. Once you have a Johto badge and no journal,
+@ entering the lab puts her by the door (OnTransition calls the arm), and on
+@ the first frame she spots you and walks up to hand it over. VAR_TEMP_5 = 1
+@ while she's waiting (NewBarkTown_Lab_hns's OnFrame table). Talking to her
+@ still works the old way (ElmAideJournal above), e.g. after a warp in.
+HoennSeek_EventScript_ElmAideJournalArm::
+	goto_if_unset FLAG_BADGE01_GET, HoennSeek_EventScript_ElmAideJournalReturn
+	goto_if_set FLAG_HOENN_GOT_SEEKERS_JOURNAL, HoennSeek_EventScript_ElmAideJournalReturn
+	goto_if_lt VAR_NEWBARKTOWN_LABSTATE, 6, HoennSeek_EventScript_ElmAideJournalReturn
+	setobjectxyperm LOCALID_AIDE2, 6, 10
+	setobjectmovementtype LOCALID_AIDE2, MOVEMENT_TYPE_FACE_DOWN
+	setvar VAR_TEMP_5, 1
+	return
+
+HoennSeek_EventScript_ElmAideJournalWalkUp::
+	lockall
+	setvar VAR_TEMP_5, 0
+	getplayerxy VAR_0x8004, VAR_0x8005
+	goto_if_ne VAR_0x8004, 6, HoennSeek_EventScript_ElmAideJournalWalkUpEnd
+	goto_if_ne VAR_0x8005, 12, HoennSeek_EventScript_ElmAideJournalWalkUpEnd
+	playse SE_PIN
+	applymovement LOCALID_AIDE2, Common_Movement_ExclamationMark
+	waitmovement 0
+	applymovement LOCALID_AIDE2, HoennSeek_Movement_ElmAideToDoor
+	waitmovement 0
+	turnobject OBJ_EVENT_ID_PLAYER, DIR_NORTH
+	msgbox HoennSeek_Text_ElmAideJournal, MSGBOX_DEFAULT
+	setflag FLAG_HOENN_GOT_SEEKERS_JOURNAL
+	playfanfare MUS_HG_OBTAIN_KEY_ITEM
+	message HoennSeek_Text_ElmAideJournalAdded
+	waitfanfare
+	waitmessage
+	msgbox HoennSeek_Text_ElmAideJournalHowTo, MSGBOX_DEFAULT
+	closemessage
+	setobjectmovementtype LOCALID_AIDE2, MOVEMENT_TYPE_WANDER_AROUND
+HoennSeek_EventScript_ElmAideJournalWalkUpEnd:
+	releaseall
+	end
+
+HoennSeek_Movement_ElmAideToDoor:
+	walk_down
+	step_end
+
 HoennSeek_Text_ElmAideJournal:
 	.string "Oh, {PLAYER}! Congratulations on\n"
 	.string "your first BADGE!\p"

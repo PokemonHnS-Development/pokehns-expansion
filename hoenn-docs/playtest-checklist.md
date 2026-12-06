@@ -1134,3 +1134,10 @@ Tested in the emulator on a Saturday: both voyages watched end to end (LILYCOVE 
 - [ ] OLIVINE's cruise steward without a CRUISE TICKET names both ports.
 - [ ] On the published patch, the PC's CHALLENGES can't turn RANDOMIZER or NUZLOCKE on mid-game.
 - [ ] Still open from 2.2: the dialogue pass (2.2-33) and the items under "Not covered" in `2.2-full-playtest.md`.
+
+## 2.2.1 fixes (Dec 6, `2.2.1-fixes.md`)
+- [ ] GOLDENROD GAME CORNER: the PORYGON prize also gives an UP-GRADE (once).
+- [ ] ROUTE 34 DAY-CARE: after hatching any egg, the lady offers a HAPPINY egg and an OVAL STONE; with a full party she asks you to come back.
+- [ ] Cherrygrove at night on real hardware / mGBA: the blossom trees look dim, not too dark.
+- [ ] ILEX FOREST: the SECRET POWER lesson starts on the north path and doesn't cross water.
+- [ ] Chikorita meadow: ELM's "joined you" call rings only after you leave ROUTE 46.

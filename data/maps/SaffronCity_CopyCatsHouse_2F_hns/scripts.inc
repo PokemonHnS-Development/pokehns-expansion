@@ -261,7 +261,7 @@ Copycat_Text_ItsAScream:
 	.string "COPYCAT: You bet! It's a scream!$"
 
 Copycat_Text_Dodrio1:
-	.string "DODRIO: Gii giii!$"
+	.string "Gii giii!$"
 
 Copycat_Text_Dodrio2:
 	.string "MIRROR, MIRROR ON THE WALL,\n"

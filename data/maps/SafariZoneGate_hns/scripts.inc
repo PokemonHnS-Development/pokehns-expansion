@@ -73,7 +73,7 @@ SafariZone_Text_SilentNPC:
 	.string "(I am not a talker.)$"
 
 SafariZone_Text_Kangaskhan:
-	.string "KANGASKHAN: ..................$"
+	.string "..................$"
 
 SafariZone_Text_JigglypuffTrainer:
 	.string "This SAFARI ZONE is great!\n"

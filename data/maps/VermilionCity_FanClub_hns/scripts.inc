@@ -168,7 +168,7 @@ PokemonFanClub_Text_ClefairyDoll:
 	.string "DOLL.$"
 
 PokemonFanClub_Text_Bayleef:
-	.string "BAYLEEF: Li liif!$"
+	.string "Li liif!$"
 
 PokemonFanClub_Text_Listen:
 	.string "Let's all listen politely to\n"

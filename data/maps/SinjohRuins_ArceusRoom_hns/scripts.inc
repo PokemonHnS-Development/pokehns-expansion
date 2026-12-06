@@ -320,10 +320,10 @@ SinjohRuins_ArceusRoom_EventScript_ArceusRan::
 	end
 
 SinjohRuins_ArceusRoom_Text_CryArceus:
-    .string "ARCEUS: Dodogyuuun!$"
+    .string "Dodogyuuun!$"
 
 SinjohRuins_ArceusRoom_Text_CryArceus2:
-	.string "ARCEUS: Dodogyuuun!\p"
+	.string "Dodogyuuun!\p"
 	.string "The ARCEUS is weakened...\n"
 	.string "Can be caught?$"
 

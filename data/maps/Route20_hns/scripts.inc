@@ -109,10 +109,10 @@ Route20_Text_Headlocker:
 	.string "I've been fishing here for hours!$"
 
 Route20_Text_Seel:
-	.string "SEEL: Seel seel!$"
+	.string "Seel seel!$"
 
 Route20_Text_Dewgong:
-	.string "DEWGONG: Goooong!$"
+	.string "Goooong!$"
 
 Route20_Text_SeafoamSign:
 	.string "SEAFOAM ISLANDS$"

@@ -25,7 +25,7 @@ LavenderTown_House1_EventScript_Cubone::
 	end
 
 LavenderTown_House1_Text_Cubone::
-	.string "CUBONE: Kyarugoo!$"
+	.string "Kyarugoo!$"
 
 LavenderTown_House1_Text_RocketsKilledCubonesMother::
 	.string "Those horrible ROCKETS!\n"

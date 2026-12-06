@@ -6,6 +6,7 @@
   "interiors: which indoor maps get a pet (a name containing one of include, and none of exclude), and species for rooms whose people aren't owners (room_species, else a pick from fallback by the first key found in the map's name; the empty key is for any other room).",
   "local_ok: in towns, an owner whose own species don't fit the screen budget may take a species the town already shows (its palette is often loaded already), if it's in this list or any owner's list.",
   "skip: maps never touched. CherrygroveCity_House3_hns (Anamaria, 2.1-32) and the Pewter Museum (Dan, 2.1-31) are lane A's parts. Every *_hoenn map is skipped too (the buildings generator gives them their own pets).",
+  "map_never: species one map's pets may not be (2.2.1, Brock: AzaleaTown_hns shows no SLOWPOKE until Team Rocket leaves the well; HnS's own Slowpoke objects handle that).",
   "never: species no pet may be (one-of-a-kind event Pokémon, starters, legendaries); the generator also refuses anything in data/hoenn/distribution.json's one_of_a_kind.",
   "regions: johto_kanto (2.1-28) and hoenn (2.1-29).",
   "hoenn: Hoenn's own owners (Emerald graphics), local_ok, room_species and fallback replace the top-level ones on Hoenn maps; its pairs are merged over towns.pairs. Rooms that already show one of Emerald's own Pokémon sprites (Zigzagoon, Wingull, Skitty, Azurill, Kecleon...) count as having a Pokémon."
@@ -91,6 +92,7 @@
  },
  "local_ok": ["SLOWPOKE", "PIDGEY", "SPEAROW", "HOOTHOOT", "NOCTOWL", "DODUO", "MILTANK", "MAREEP", "KRABBY", "AIPOM", "STANTLER", "GIRAFARIG"],
  "skip": ["CherrygroveCity_House3_hns", "PewterCity_Museum_1F_hns", "PewterCity_Museum_2F_hns", "MossdeepCity_StevensHouse"],
+ "map_never": {"AzaleaTown_hns": ["SLOWPOKE"]},
  "never": ["ABSOL", "TROPIUS", "FEEBAS", "RALTS", "SNEASEL", "MUNCHLAX", "TEDDIURSA", "SKITTY"],
  "hoenn": {
   "owners": {

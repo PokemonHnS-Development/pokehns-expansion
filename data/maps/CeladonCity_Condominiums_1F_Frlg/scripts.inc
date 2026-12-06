@@ -62,7 +62,7 @@ CeladonCity_Condominiums_1F_EventScript_SuiteSign::
 	end
 
 CeladonCity_Condominiums_1F_Text_Meowth::
-	.string "MEOWTH: Meow!$"
+	.string "Meow!$"
 
 CeladonCity_Condominiums_1F_Text_TryThisDrinkInstead::
 	.string "You shouldn't spend all your money\n"
@@ -89,10 +89,10 @@ CeladonCity_Condominiums_1F_Text_DaisyComesToBuyTea::
 	.string "to buy some TEA.$"
 
 CeladonCity_Condominiums_1F_Text_Clefairy::
-	.string "CLEFAIRY: Pi pippippi!$"
+	.string "Pi pippippi!$"
 
 CeladonCity_Condominiums_1F_Text_Nidoran::
-	.string "NIDORAN♀: Kya kyaoo!$"
+	.string "Kya kyaoo!$"
 
 CeladonCity_Condominiums_1F_Text_ManagersSuite::
 	.string "CELADON MANSION\n"

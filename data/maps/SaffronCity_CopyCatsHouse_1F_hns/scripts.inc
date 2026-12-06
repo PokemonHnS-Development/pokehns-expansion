@@ -41,4 +41,4 @@ CopycatsHouse1F_Text_PokefanF_ReturnedPart:
 	.string "better at mimicry…$"
 
 CopycatsHouse1F_Text_Blissey:
-	.string "BLISSEY: Bliisii!$"
+	.string "Bliisii!$"

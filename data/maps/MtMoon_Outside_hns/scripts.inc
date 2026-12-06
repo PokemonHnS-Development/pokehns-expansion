@@ -145,8 +145,8 @@ MtMoon_Outside_Text_DontLitterSign:
 	.string "DON'T LITTER$"
 
 MtMoon_Outside_Text_Jirachi:
-    .string "JIRACHI: Chi!$"
+    .string "Chi!$"
 
 MtMoon_Outside_Text_Clefairy:
-    .string "CLEFAIRY: Pi pippippi!$"
+    .string "Pi pippippi!$"
 

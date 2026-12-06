@@ -712,6 +712,7 @@ gSpecials::
 	@ Hoenn & Seek
 	def_special HoennSetupScaledWildBattle
 	def_special HoennGetStampCount
+	def_special HoennHatchedEggCount @ Hoenn & Seek 2.2.1
 	def_special HoennGiveShinyEgg
 	def_special HoennMaxFriendshipOfGift
 	def_special HoennOWMonCry

@@ -174,6 +174,10 @@
 #define HOENN_ORGANIZE_BY_NUMBER 0 // VAR_0x8004 for HoennOrganizeBoxes (her menu's order)
 #define HOENN_ORGANIZE_BY_TYPE   1
 #define HOENN_ORGANIZE_BY_LEVEL  2
+#define HOENN_ORGANIZE_DEX_NATIONAL 0 // VAR_0x8007 for BY NUMBER (2.2.1): which POKéDEX's numbers
+#define HOENN_ORGANIZE_DEX_JOHTO    1
+#define HOENN_ORGANIZE_DEX_KANTO    2
+#define HOENN_ORGANIZE_DEX_HOENN    3
 #define HOENN_ORGANIZE_DONE      0 // HoennOrganizeBoxes' result
 #define HOENN_ORGANIZE_PACKED    1 // BY TYPE: the box breaks didn't fit, so the boxes are packed tightly
 #define HOENN_ORGANIZE_EMPTY     2 // nothing to sort in the chosen boxes

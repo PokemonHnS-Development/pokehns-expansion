@@ -5,6 +5,8 @@
 //
 //   setvar VAR_0x8004, HOENN_ORGANIZE_BY_NUMBER / _BY_TYPE / _BY_LEVEL
 //   copyvar VAR_0x8005, <boxes to leave alone, 0-17>
+//   setvar VAR_0x8007, HOENN_ORGANIZE_DEX_NATIONAL / _JOHTO / _KANTO / _HOENN
+//                      (BY NUMBER only: which POKéDEX's numbers, 2.2.1)
 //   specialvar VAR_RESULT, HoennOrganizeBoxes   @ HOENN_ORGANIZE_* below
 //
 // The sorted region is every box from the first one not left alone to the last.
@@ -137,10 +139,30 @@ static u8 TypeGroup(u16 species)
     return GROUP_OTHER;
 }
 
+// 2.2.1 (Brock's v2.2 playtest: "which POKéDEX number?"): BY NUMBER can follow
+// a regional POKéDEX. Pokémon that aren't in it come after the ones that are, in
+// national order (0xF000 + national number stays below any regional number's
+// bits and below bit 32, where BY LEVEL's level goes).
+static EWRAM_DATA u8 sOrganizeDex = 0;
+
+static u32 DexNumber(u16 species)
+{
+    u32 national = SpeciesToNationalPokedexNum(species), regional;
+
+    switch (sOrganizeDex)
+    {
+    case HOENN_ORGANIZE_DEX_JOHTO: regional = SpeciesToJohtoPokedexNum(species); break;
+    case HOENN_ORGANIZE_DEX_KANTO: regional = SpeciesToKantoPokedexNum(species); break;
+    case HOENN_ORGANIZE_DEX_HOENN: regional = SpeciesToHoennPokedexNum(species); break;
+    default:                       return national;
+    }
+    return regional != 0 ? regional : 0xF000 + national;
+}
+
 static u64 MonKey(struct BoxPokemon *mon, u16 mode, u8 *group)
 {
     u16 species = SanitizeSpeciesId(GetBoxMonData(mon, MON_DATA_SPECIES));
-    u64 dex = SpeciesToNationalPokedexNum(species);
+    u64 dex = (mode == HOENN_ORGANIZE_BY_NUMBER) ? DexNumber(species) : SpeciesToNationalPokedexNum(species);
     u64 egg = IsEggSlot(mon) ? 1 : 0;
     u64 key = (dex << 16) | species;
 
@@ -381,6 +403,9 @@ u16 HoennOrganizeBoxes(void)
 {
     u16 mode = gSpecialVar_0x8004, result;
     u8 skip = gSpecialVar_0x8005;
+
+    sOrganizeDex = (mode == HOENN_ORGANIZE_BY_NUMBER && gSpecialVar_0x8007 <= HOENN_ORGANIZE_DEX_HOENN)
+                 ? gSpecialVar_0x8007 : HOENN_ORGANIZE_DEX_NATIONAL;
     struct OrganizerWork *w;
 
     if (mode > HOENN_ORGANIZE_BY_LEVEL || skip >= TOTAL_BOXES_COUNT)

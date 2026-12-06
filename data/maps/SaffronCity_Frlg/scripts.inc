@@ -172,7 +172,7 @@ SaffronCity_Text_FlewHereOnPidgeot::
 	.string "I missed the media action…$"
 
 SaffronCity_Text_Pidgeot::
-	.string "PIDGEOT: Bi bibii!$"
+	.string "Bi bibii!$"
 
 SaffronCity_Text_SawRocketBossEscaping::
 	.string "I saw the ROCKET BOSS escaping\n"

@@ -101,4 +101,4 @@ SevenIsland_SevaultCanyon_House_Text_YoureAllChipperNow::
 	.string "Lucky!$"
 
 SevenIsland_SevaultCanyon_House_Text_Chansey::
-	.string "CHANSEY: Chansi! Chansi!$"
+	.string "Chansi! Chansi!$"

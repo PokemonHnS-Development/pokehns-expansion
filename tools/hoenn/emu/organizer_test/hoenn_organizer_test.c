@@ -8,7 +8,9 @@
 #include "constants/hoenn_events_2_1.h"
 u16 HoennOrganizeBoxes(void);
 struct OrgTestRec { u16 species, dex; u8 level, egg, type, has; u32 pers; };
-struct OrgTest { u32 seed; u8 mode, skip, fill, done; u16 result, pad; struct OrgTestRec *pre, *post; };
+// dex (2.2.1): BY NUMBER's POKéDEX (HOENN_ORGANIZE_DEX_*); the dump's dex field is that
+// POKéDEX's number, or 0xF000 + national for a Pokémon that isn't in it.
+struct OrgTest { u32 seed; u8 mode, skip, fill, done; u16 result, dex; struct OrgTestRec *pre, *post; };
 EWRAM_DATA struct OrgTest gHoennOrgTest = {0};
 static u32 sSeed;
 static u32 Rnd(void) { sSeed = sSeed * 1103515245 + 12345; return sSeed >> 8; }
@@ -22,6 +24,13 @@ static void Dump(struct OrgTestRec *d)
         d[i].has = GetBoxMonData(m, MON_DATA_SANITY_HAS_SPECIES) != 0;
         d[i].species = sp;
         d[i].dex = SpeciesToNationalPokedexNum(SanitizeSpeciesId(sp));
+        if (gHoennOrgTest.mode == HOENN_ORGANIZE_BY_NUMBER && gHoennOrgTest.dex != HOENN_ORGANIZE_DEX_NATIONAL)
+        {
+            u32 reg = gHoennOrgTest.dex == HOENN_ORGANIZE_DEX_JOHTO ? SpeciesToJohtoPokedexNum(SanitizeSpeciesId(sp))
+                    : gHoennOrgTest.dex == HOENN_ORGANIZE_DEX_KANTO ? SpeciesToKantoPokedexNum(SanitizeSpeciesId(sp))
+                    : SpeciesToHoennPokedexNum(SanitizeSpeciesId(sp));
+            d[i].dex = reg ? reg : 0xF000 + d[i].dex;
+        }
         d[i].level = d[i].has ? GetLevelFromBoxMonExp(m) : 0;
         d[i].egg = GetBoxMonData(m, MON_DATA_IS_EGG);
         d[i].type = GetSpeciesType(SanitizeSpeciesId(sp), 0);
@@ -48,7 +57,7 @@ void HoennOrganizerTestRun(void)
     if (gHoennOrgTest.pre == NULL) { gHoennOrgTest.pre = Alloc(TOTAL_BOXES_COUNT * IN_BOX_COUNT * sizeof(struct OrgTestRec)); gHoennOrgTest.post = Alloc(TOTAL_BOXES_COUNT * IN_BOX_COUNT * sizeof(struct OrgTestRec)); }
     if (gHoennOrgTest.fill) Fill();
     Dump(gHoennOrgTest.pre);
-    if (gHoennOrgTest.mode < 3) { gSpecialVar_0x8004 = gHoennOrgTest.mode; gSpecialVar_0x8005 = gHoennOrgTest.skip; gHoennOrgTest.result = HoennOrganizeBoxes(); }
+    if (gHoennOrgTest.mode < 3) { gSpecialVar_0x8004 = gHoennOrgTest.mode; gSpecialVar_0x8005 = gHoennOrgTest.skip; gSpecialVar_0x8007 = gHoennOrgTest.dex; gHoennOrgTest.result = HoennOrganizeBoxes(); }
     Dump(gHoennOrgTest.post);
     gHoennOrgTest.done = 1;
 }

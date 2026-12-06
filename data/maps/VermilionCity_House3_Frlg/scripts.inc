@@ -28,7 +28,7 @@ VermilionCity_House3_Text_PidgeyFlyLetterToSaffron::
 	.string "letter to SAFFRON in the north.$"
 
 VermilionCity_House3_Text_Pidgey::
-	.string "PIDGEY: Kurukkoo!$"
+	.string "Kurukkoo!$"
 
 VermilionCity_House3_Text_DearPippiLetter::
 	.string "Dear PIPPI,\n"

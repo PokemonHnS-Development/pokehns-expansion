@@ -457,13 +457,13 @@ VioletCity_Text_EarlsAcademySign:
 	.string "EARL'S POKéMON ACADEMY$"
 
 VioletCity_Text_Pichu:
-	.string "PICHU: Chuuuu!$"
+	.string "Chuuuu!$"
 
 VioletCity_Text_Bellsprout:
-	.string "BELLSPROUT: Sprouuuut.$"
+	.string "Sprouuuut.$"
 
 VioletCity_Text_Rattata:
-	.string "RATTATA: RATTATARATTA!$"
+	.string "RATTATARATTA!$"
 
 VioletCity_Text_ElmName:
 	.string "PROF.ELM$"

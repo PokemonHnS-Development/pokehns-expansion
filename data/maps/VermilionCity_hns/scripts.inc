@@ -339,7 +339,7 @@ VermilionCity_Text_MachopOwner:
 	.string "project…$"
 
 VermilionCity_Text_Machop1:
-	.string "MACHOP: Guooh gogogoh!$"
+	.string "Guooh gogogoh!$"
 
 VermilionCity_Text_Machop2:
 	.string "A MACHOP is growling while\n"
