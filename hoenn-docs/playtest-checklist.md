@@ -1149,3 +1149,9 @@ Tested in the emulator on a Saturday: both voyages watched end to end (LILYCOVE 
 - [ ] Daily gifts: CIANWOOD shell collector, CERULEAN berry farmer, VIRIDIAN herbalist give one item a day.
 - [ ] SAFFRON's railing gaps and brick walk look right next to the buildings.
 - [ ] No NPC or pet blocks a door, a table seat you'd expect to stand on, or the stairs.
+
+## OFFICER JENNY knows the story (Dec 6, Brock; `2.3-jenny.md`)
+- [ ] Her call after each case rings only once you're in her new city or on a route next to it, not right after her report (emulator: no call after ~240 steps in the old city, rang next to the new one, all three regions). Does the wait feel right on a real save, and does flying straight into her new city feel OK (it rings there after a few steps unless you talk to her first)?
+- [ ] Clear the SLOWPOKE WELL before solving CHERRYGROVE's SENTRET: her move line, AZALEA call and AZALEA wait line (before BUGSY) say you already did it (emulator-tested with the var poked).
+- [ ] Free the RADIO TOWER before reporting OLIVINE's fake medicine: she knows on the way out and from GOLDENROD; and report OLIVINE first, then start the takeover: her GOLDENROD call says her ARCANINE is holding a grunt (both emulator-tested).
+- [ ] Beat ROUTE 24's thief (or return the MACHINE PART) before VERMILION's SQUIRTLE case: her move line, CERULEAN call and CERULEAN wait line follow it (emulator-tested).

@@ -44,7 +44,15 @@
 // THE CALL
 //   HOENN_CALL_JENNY rings after each case but the region's last: she calls from the
 //   new city (the case's "call" text). VAR_HOENN_JENNY_CALLS keeps 4 bits per region,
-//   the number of cases she has called about.
+//   the number of cases she has called about. Brock (Dec 6): it rang right after the
+//   report and felt immediate, so it now waits until you're near her new city: in
+//   it or on a map connected to it (the case's call maps, see "call_near").
+//
+// TEXTS THAT KNOW THE STORY
+//   Any of a case's texts can have variants, each with hint-engine conditions; the
+//   first that holds wins, else the plain text. Brock (Dec 6): when she says she's
+//   off to a city whose TEAM ROCKET you've already beaten (the SLOWPOKE WELL, the
+//   RADIO TOWER, CERULEAN's thief), she and her call from there say so.
 #include "global.h"
 #include "event_data.h"
 #include "hoenn.h"
@@ -69,10 +77,12 @@ enum
 
 #define HOENN_JENNY_TEXT_COUNT (HOENN_JENNY_TEXT_CALL + 1)
 
-struct HoennJennyWait
+// A text that replaces one of the case's HOENN_JENNY_TEXT_* while its conditions hold.
+struct HoennJennyVariant
 {
-    const struct HoennHintCond *conds;
+    u8 slot; // HOENN_JENNY_TEXT_*
     u8 condCount;
+    const struct HoennHintCond *conds;
     const u8 *text;
 };
 
@@ -91,9 +101,11 @@ struct HoennJennyCase
     u8 doneCount;
     const struct HoennHintCond *leadAppears; // the lead object is only out while these hold (P11b: PETREL at night)
     u8 leadAppearsCount;
-    const struct HoennJennyWait *waits; // the first whose conditions hold (the last always does)
-    u8 waitCount;
-    const u8 *texts[HOENN_JENNY_TEXT_COUNT]; // HOENN_JENNY_TEXT_* (TEXT_WAIT and TEXT_DONE come from elsewhere)
+    const struct HoennJennyVariant *variants; // checked in order before texts[]
+    u8 variantCount;
+    const u16 *callMaps; // MAP_*: her call from this city only rings on these (NULL: anywhere)
+    u8 callMapCount;
+    const u8 *texts[HOENN_JENNY_TEXT_COUNT]; // HOENN_JENNY_TEXT_* (TEXT_DONE comes from the region)
 };
 
 struct HoennJennyRegion
@@ -261,17 +273,17 @@ void HoennSeek_JennyText(struct ScriptContext *ctx)
     {
         text = r->doneText;
     }
-    else if (kind == HOENN_JENNY_TEXT_WAIT)
-    {
-        for (i = 0; i < c->waitCount && text == NULL; i++)
-        {
-            if (i + 1 == c->waitCount || HoennHintConditionsHold(c->waits[i].conds, c->waits[i].condCount))
-                text = c->waits[i].text;
-        }
-    }
     else if (kind < HOENN_JENNY_TEXT_COUNT)
     {
-        text = c->texts[kind];
+        // The first variant of this text whose conditions hold, else the plain one.
+        for (i = 0; i < c->variantCount && text == NULL; i++)
+        {
+            if (c->variants[i].slot == kind
+             && HoennHintConditionsHold(c->variants[i].conds, c->variants[i].condCount))
+                text = c->variants[i].text;
+        }
+        if (text == NULL)
+            text = c->texts[kind];
     }
     ctx->data[0] = (u32)(text != NULL ? text : r->doneText); // the generator fills every text a case can reach
 }
@@ -365,11 +377,29 @@ static void SetCallsRung(u32 region, u32 count)
     VarSet(VAR_HOENN_JENNY_CALLS, calls | ((count & 0xF) << (region * 4)));
 }
 
+// Brock (Dec 6): her call from a city waits until you're near it (the case's call
+// maps: the city and the maps joined to it), so it doesn't ring the moment she leaves.
+static bool32 NearCallCity(const struct HoennJennyCase *c)
+{
+    u32 i;
+    u16 map = CurrentMap();
+
+    if (c->callMaps == NULL)
+        return TRUE;
+    for (i = 0; i < c->callMapCount; i++)
+    {
+        if (c->callMaps[i] == map)
+            return TRUE;
+    }
+    return FALSE;
+}
+
 // The region whose call is due, or HOENN_JENNY_REGIONS. A call is due once she has
-// moved on (cases solved > calls rung) and isn't done with the region (the last
-// case's goodbye is said in person, so it's marked rung without a call). If you
-// reach her new city and she briefs you before the call rings (calls wait for
-// each other), the call would be old news: it's marked rung without ringing.
+// moved on (cases solved > calls rung), isn't done with the region (the last
+// case's goodbye is said in person, so it's marked rung without a call) and you're
+// near her new city. If you reach her and she briefs you before the call rings
+// (calls wait for each other), the call would be old news: it's marked rung
+// without ringing.
 static u32 DueCallRegion(void)
 {
     u32 i;
@@ -386,6 +416,8 @@ static u32 DueCallRegion(void)
             SetCallsRung(i, solved);
             continue;
         }
+        if (!NearCallCity(CurrentCase(r)))
+            continue;
         return i;
     }
     return HOENN_JENNY_REGIONS;
