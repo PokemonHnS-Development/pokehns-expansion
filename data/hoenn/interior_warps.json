@@ -2,7 +2,7 @@
  "CianwoodCity_ShellHouse_hoenn": {
   "exit": [
    4,
-   7
+   8
   ],
   "up": null,
   "down": null,
@@ -18,8 +18,8 @@
     "Corsola"
    ],
    [
-    7,
-    2,
+    0,
+    1,
     "shells"
    ]
   ]
@@ -27,11 +27,11 @@
  "EcruteakCity_TeaHouse_1F_hoenn": {
   "exit": [
    7,
-   9
+   8
   ],
   "up": [
    11,
-   3
+   2
   ],
   "down": null,
   "marks": [
@@ -57,12 +57,12 @@
   "up": null,
   "down": [
    13,
-   1
+   2
   ],
   "marks": [
    [
-    6,
     5,
+    6,
     "grandma"
    ]
   ]
@@ -70,29 +70,29 @@
  "EcruteakCity_CalligraphySchool_hoenn": {
   "exit": [
    6,
-   9
+   8
   ],
   "up": null,
   "down": null,
   "marks": [
    [
-    2,
-    6,
-    "pupil"
-   ],
-   [
-    5,
-    6,
-    "pupil"
-   ],
-   [
-    8,
-    6,
-    "pupil"
-   ],
-   [
-    6,
     3,
+    5,
+    "pupil"
+   ],
+   [
+    6,
+    5,
+    "pupil"
+   ],
+   [
+    9,
+    5,
+    "pupil"
+   ],
+   [
+    6,
+    2,
     "sensei"
    ]
   ]
@@ -100,7 +100,7 @@
  "EcruteakCity_LanternMaker_hoenn": {
   "exit": [
    6,
-   9
+   8
   ],
   "up": null,
   "down": null,
@@ -117,12 +117,12 @@
    ],
    [
     3,
-    6,
+    5,
     "lanterns"
    ],
    [
     9,
-    8,
+    7,
     "hint"
    ]
   ]
@@ -130,19 +130,19 @@
  "EcruteakCity_WoodsmansHut_hoenn": {
   "exit": [
    16,
-   7
+   6
   ],
   "up": null,
   "down": null,
   "marks": [
    [
     9,
-    5,
+    4,
     "old woodsman"
    ],
    [
     13,
-    6,
+    5,
     "Hoothoot"
    ]
   ]
@@ -359,7 +359,7 @@
   ],
   "up": [
    6,
-   3
+   2
   ],
   "down": null,
   "marks": [
@@ -385,7 +385,7 @@
   "up": null,
   "down": [
    9,
-   1
+   2
   ],
   "marks": [
    [
@@ -407,7 +407,7 @@
   ],
   "up": [
    8,
-   3
+   2
   ],
   "down": null,
   "marks": [
@@ -433,7 +433,7 @@
   "up": null,
   "down": [
    11,
-   1
+   2
   ],
   "marks": [
    [
@@ -460,7 +460,7 @@
   ],
   "up": [
    8,
-   3
+   2
   ],
   "down": null,
   "marks": [
@@ -481,7 +481,7 @@
   "up": null,
   "down": [
    11,
-   1
+   2
   ],
   "marks": [
    [

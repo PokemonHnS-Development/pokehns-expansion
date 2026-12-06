@@ -20,9 +20,10 @@ top layer only). This tool turns those rooms into real layouts:
     of other pieces);
   - the exit is the cell with a south-arrow warp behaviour (the door mat). A room whose mat
     isn't one (the S.S. Aqua cabin's) gets one: data/hoenn/interiors.json names it;
-  - stairs: a mockup's "to 2F" mark becomes HnS's own staircase (NewBarkTown_PlayersHouse_1F's):
-    the steps on the two columns from the mark up, and the warp mat beside them (stand on it,
-    press right). A "to 1F" room keeps the mockup's down stairs, whose mat is a west-arrow warp.
+  - stairs: the mockups stack HnS's own staircases (NewBarkTown_PlayersHouse_1F/2F's) with
+    room.py's up_stairs/down_stairs. A stacked primary piece keeps the drawing on both of its
+    layers (see the merge below), so the steps come out whole over the room's own wall. The up
+    mat is an east-arrow warp (stand on it, press right), the down mat a west-arrow warp.
 
 data/hoenn/interiors.json lists the rooms: {name: the map folder, mockup: the start of the
 mockup building's title, floor: which of its floors (0 = 1F), exit: [x, y] (optional),
@@ -42,9 +43,18 @@ MOCKUPS = P("tools/hoenn/p3_mockups")
 MB_EAST_ARROW_WARP, MB_WEST_ARROW_WARP, MB_SOUTH_ARROW_WARP = 98, 99, 101
 FLOOR_ELEVATION = 3
 BORDER = 0x0008                       # HnS houses' border: the black primary block
-UP_STAIRS = [[235, 236], [243, 244], [251, 252]]   # NewBarkTown_PlayersHouse_1F (11-12, 1-3)
-UP_MAT = 242                          # the mat left of them, an east-arrow warp
-DOWN_MAT = 220                        # the 2F mat right of the down stairs, a west-arrow warp
+UP_MAT_BELOW = 250                    # the mat's lower edge, the row below it; 228 is the down mat's
+WALKABLE_PIECES = {UP_MAT_BELOW, 228} # primary pieces that stay walkable when stacked
+# Primary pieces whose drawing is on both layers: HnS's staircases (NewBarkTown_PlayersHouse_1F's
+# up stairs and mat, 2F's down stairs). Other primary furniture (tables, counters) has its own
+# room's floor on the bottom layer, so only its top layer is stacked.
+# Furniture of a room's own secondary that must block wherever it stands, whatever the vote says
+# (the vote comes from rooms that use these pieces differently: the theater's audience walks over
+# its cushions and its stage table's front row). 2.3 P4 cleanup.
+SOLID_PIECES = {
+    'gTileset_EcruteakTheater_Hns': {802, 803, 804, 805, 959, 778, 759, 780, 726, 734},
+}
+TWO_LAYER_PIECES = {235, 236, 243, 244, 251, 252, 242, 250, 218, 219, 220, 226, 227, 228}
 
 
 def u16(path):
@@ -285,20 +295,8 @@ def main():
 
         cells = [[list(c) for c in row] for row in room.c]
         marks = list(room.marks)
-        stairs = []
-        # Stairs up: replace the mockup's stamp with the real staircase.
-        for (mx, my, label, col) in marks:
-            if label == "to 2F":
-                for y in range(3):
-                    for x in (mx, mx + 1):
-                        cells[y][x] = [l for l in cells[y][x] if not (l[0] == "PH" and l[1] in sum(UP_STAIRS, []))]
-                for dy, r in enumerate(UP_STAIRS):
-                    for dx, m in enumerate(r):
-                        cells[1 + dy][mx + dx].append(("PH", m, "t"))
-                cells[3][mx - 1].append(("PH", UP_MAT, "t"))
-                stairs.append(("up", mx - 1, 3))
-            elif label == "to 1F":
-                stairs.append(("down", mx + 1, 1))
+        # Stairs are stacked in the mockup itself (room.py's up_stairs/down_stairs, HnS's
+        # NewBarkTown_PlayersHouse staircases); their mats' behaviours give the warps below.
         blocks = []
         warp_tiles = []
         for y, row in enumerate(cells):
@@ -316,15 +314,29 @@ def main():
                     attr, cv = a0, vote(m0)
                     for (k, m, md) in tops:
                         _, lp, ap = look(k, m)
-                        piece = lp[4:8] if any(e & 0x3FF for e in lp[4:8]) else lp[0:4]
-                        for i in range(4):
-                            if piece[i] & 0x3FF:
-                                entries[4 + i] = piece[i]
+                        if m in TWO_LAYER_PIECES:
+                            # HnS's staircases draw on both layers: their primary
+                            # bottom-layer tiles are steps; the rest is the players' house wall,
+                            # which would be garbage here. Where only one layer draws, it goes on
+                            # top so the room's floor shows through; where both do, the
+                            # bottom one replaces the room's floor in that quarter.
+                            for i in range(4):
+                                pb = lp[i] if 0 < (lp[i] & 0x3FF) < 0x200 else 0
+                                pt = lp[4 + i] if lp[4 + i] & 0x3FF else 0
+                                if pb and pt:
+                                    entries[i], entries[4 + i] = pb, pt
+                                elif pb or pt:
+                                    entries[4 + i] = pb or pt
+                        else:
+                            piece = lp[4:8] if any(e & 0x3FF for e in lp[4:8]) else lp[0:4]
+                            for i in range(4):
+                                if piece[i] & 0x3FF:
+                                    entries[4 + i] = piece[i]
                         if (ap & 0xFF) or not (attr & 0xFF):
                             attr = ap
                         # Primary furniture on a floor blocks; a piece of the room's own
                         # tileset (a door mat's edge) keeps how its tileset uses it.
-                        cv = (vote(m) or (1, 0)) if m >= 640 else (1, 0)
+                        cv = (vote(m) or (1, 0)) if m >= 640 else (0, FLOOR_ELEVATION) if m in WALKABLE_PIECES else (1, 0)
                     mt = None
                     sym = sec
                     mt = composite(sym, entries, attr)
@@ -340,6 +352,8 @@ def main():
                 if cv is None:
                     cv = (1, 0)
                 if [x, y] in rc.get("solid", []):  # a wall piece its tileset uses as floor
+                    cv = (1, 0)
+                if any(m in SOLID_PIECES.get(sec, ()) for (_, m, _) in cell):
                     cv = (1, 0)
                 blocks.append(mt | (cv[0] << 10) | (cv[1] << 12))
         exits = [(x, y) for (b_, x, y) in warp_tiles if b_ == MB_SOUTH_ARROW_WARP]

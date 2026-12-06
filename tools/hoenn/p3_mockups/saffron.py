@@ -7,8 +7,8 @@ def npc(r, x, y, t, c=(220,60,60)): r.mark(x, y, t, c)
 PET = (90,170,90); ITEM = (150,110,40); STAIR = (60,140,220)
 DESK = [[866, 867, 855], [874, 875, 822], [829, 827, 828]]
 PLANT = [[845], [853]]
-def up(r, x): r.stamp(x, 0, 'PH', [[235,236],[243,244],[251,252]]); r.mark(x, 3, "to 2F", STAIR)
-def dn(r, x): r.stamp(x, 1, 'PH', [[218,219,220],[226,227,228]], 'f'); r.mark(x+1, 3, "to 1F", STAIR)
+def up(r, x): up_stairs(r, x)
+def dn(r, x): down_stairs(r, x)
 def pics(r, *xs): [S(r, x, 0, 'SILPH', [[861], [869]]) for x in xs]
 
 # Yellow blocks: 3 window rows, 6 rows tall -> 2 floors, Silph Co. look

@@ -46,7 +46,7 @@
   "warp_events": [
     {
       "x": 9,
-      "y": 1,
+      "y": 2,
       "elevation": 0,
       "dest_map": "MAP_SAFFRON_CITY_SILPH_ANNEX_1_F_HOENN",
       "dest_warp_id": "1"

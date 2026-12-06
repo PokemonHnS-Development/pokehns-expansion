@@ -1159,8 +1159,8 @@
           "type": "npc",
           "gfx": "OBJ_EVENT_GFX_GENTLEMAN_HNS",
           "x": 3,
-          "y": 8,
-          "facing": "right",
+          "y": 7,
+          "facing": "up",
           "text": [
             "I come here after the dance at the theater.",
             "On FRIDAY nights the KIMONO GIRLS dance outside, and half the town ends up in here after."
@@ -1169,9 +1169,9 @@
         {
           "type": "npc",
           "gfx": "OBJ_EVENT_GFX_WOMAN_2_HNS",
-          "x": 11,
-          "y": 8,
-          "facing": "left",
+          "x": 10,
+          "y": 7,
+          "facing": "up",
           "text": [
             "My grandmother says the old trees in ILEX FOREST remember everyone who's ever walked under them."
           ],
@@ -1195,9 +1195,9 @@
         {
           "type": "npc",
           "gfx": "OBJ_EVENT_GFX_OLD_WOMAN_HNS",
-          "x": 6,
+          "x": 5,
           "y": 5,
-          "facing": "down",
+          "facing": "up",
           "text": [
             "I've poured tea in this house for sixty years.",
             "When I was a girl, the BURNED TOWER still had its roof. The whole sky was full of bells."
@@ -1214,24 +1214,24 @@
         {
           "type": "npc",
           "gfx": "OBJ_EVENT_GFX_YOUNGSTER_HNS",
-          "x": 2,
-          "y": 6,
+          "x": 3,
+          "y": 5,
           "facing": "up",
           "text": "Brush strokes go top to bottom, left to right. I keep doing it backwards!"
         },
         {
           "type": "npc",
           "gfx": "OBJ_EVENT_GFX_LASS_HNS",
-          "x": 5,
-          "y": 6,
+          "x": 6,
+          "y": 5,
           "facing": "up",
           "text": "My teacher says a letter has to breathe. I don't know what that means yet."
         },
         {
           "type": "npc",
           "gfx": "OBJ_EVENT_GFX_LITTLE_BOY_HNS",
-          "x": 8,
-          "y": 6,
+          "x": 9,
+          "y": 5,
           "facing": "up",
           "text": "I drew a GENGAR instead of the character for ghost. Teacher said it was close enough."
         },
@@ -1239,7 +1239,7 @@
           "type": "npc",
           "gfx": "OBJ_EVENT_GFX_SAGE_HNS",
           "x": 6,
-          "y": 3,
+          "y": 2,
           "facing": "down",
           "text": [
             "Writing is older than any of us. The UNOWN wrote long before people did.",
@@ -1266,9 +1266,9 @@
         {
           "type": "npc",
           "gfx": "OBJ_EVENT_GFX_OLD_MAN_2_HNS",
-          "x": 6,
-          "y": 5,
-          "facing": "down",
+          "x": 7,
+          "y": 6,
+          "facing": "up",
           "text": [
             "Every paper lantern on the dance night comes from this room.",
             "Bamboo, rice paper, and patience. Mostly patience."
@@ -1286,7 +1286,7 @@
           "type": "npc",
           "gfx": "OBJ_EVENT_GFX_WOMAN_1_HNS",
           "x": 9,
-          "y": 8,
+          "y": 7,
           "facing": "up",
           "text": "We hang the lanterns outside the theater for the dance.",
           "hints": [
@@ -1309,8 +1309,8 @@
           "type": "npc",
           "gfx": "OBJ_EVENT_GFX_HIKER_HNS",
           "x": 9,
-          "y": 5,
-          "facing": "right",
+          "y": 4,
+          "facing": "left",
           "text": [
             "I cut the beams for the old tower when I was young. Then the lightning came.",
             "Three POKéMON ran from the fire that night. And something bigger flew away and never came back.",
@@ -1324,7 +1324,7 @@
           "type": "mon",
           "species": "HOOTHOOT",
           "x": 13,
-          "y": 6,
+          "y": 5,
           "facing": "look"
         }
       ],

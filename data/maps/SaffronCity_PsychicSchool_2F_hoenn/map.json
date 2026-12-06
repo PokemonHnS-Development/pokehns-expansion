@@ -60,7 +60,7 @@
   "warp_events": [
     {
       "x": 11,
-      "y": 1,
+      "y": 2,
       "elevation": 0,
       "dest_map": "MAP_SAFFRON_CITY_PSYCHIC_SCHOOL_1_F_HOENN",
       "dest_warp_id": "1"
