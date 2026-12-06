@@ -36,6 +36,15 @@
 //   - the professors' rewards: when a region's page is all found, that
 //     region's professor calls (Elm, Oak, Birch: Hoenn21LaneADueCall) and gives
 //     a doll at the lab (CELEBI, MEW, JIRACHI; data/scripts/hoenn_2_1_lane_a.inc).
+//
+// 2.3 P18 (Bryan, Dec 6): entries follow your progress. An entry may have
+// "progress" steps (journal.json): each has conditions, an optional list of
+// named checks (what's done / still missing) and a text. While the entry is
+// heard and not found, reading it shows the last step whose conditions hold
+// instead of the rumor ("You found the SENTRET. Tell OFFICER JENNY."). A
+// step's list fills STR_VAR_1 (how many are done), STR_VAR_2 (their names)
+// and STR_VAR_3 (the names still missing); a step with a list only holds once
+// list_min of them are done. A step that holds also counts as heard.
 #include "global.h"
 #include "event_data.h"
 #include "hoenn.h"
@@ -44,6 +53,7 @@
 #include "rtc.h"
 #include "script.h"
 #include "string_util.h"
+#include "constants/characters.h"
 #include "constants/flags.h"
 #include "constants/hoenn_events.h"
 #include "constants/hoenn_events_2_1.h"
@@ -67,6 +77,24 @@ struct HoennJournalWhen
 
 #define WHEN_NIGHT 8
 
+// 2.3 P18: one named check in a progress step's list.
+struct HoennJournalCheck
+{
+    struct HoennHintCond cond;
+    const u8 *name;
+};
+
+// 2.3 P18: one progress step (see the header).
+struct HoennJournalStep
+{
+    const struct HoennHintCond *conds; // all must hold
+    u8 condCount;
+    u8 listMin;                        // with a list: at least this many done
+    const struct HoennJournalCheck *list;
+    u8 listCount;
+    const u8 *text;
+};
+
 struct HoennJournalEntry
 {
     const struct HoennHintCond *found;
@@ -80,6 +108,8 @@ struct HoennJournalEntry
     const u8 *foundText; // what you saw, in Birch's aide's voice
     u16 heardFlag;
     u8 page;
+    const struct HoennJournalStep *steps; // 2.3 P18: progress, in story order (NULL: none)
+    u8 stepCount;
 };
 
 struct HoennJournalCall
@@ -99,11 +129,62 @@ static bool32 IsFound(const struct HoennJournalEntry *e)
     return HoennHintConditionsHold(e->found, e->foundCount);
 }
 
+// 2.3 P18: how many of a step's checks are done.
+static u32 StepDone(const struct HoennJournalStep *step)
+{
+    u32 i, done = 0;
+
+    for (i = 0; i < step->listCount; i++)
+        if (HoennHintConditionsHold(&step->list[i].cond, 1))
+            done++;
+    return done;
+}
+
+// 2.3 P18: the last progress step that holds, or NULL.
+static const struct HoennJournalStep *CurrentStep(const struct HoennJournalEntry *e)
+{
+    s32 i;
+
+    for (i = (s32)e->stepCount - 1; i >= 0; i--)
+    {
+        const struct HoennJournalStep *step = &e->steps[i];
+        if (!HoennHintConditionsHold(step->conds, step->condCount))
+            continue;
+        if (step->listCount != 0 && StepDone(step) < step->listMin)
+            continue;
+        return step;
+    }
+    return NULL;
+}
+
+// 2.3 P18: "A", "A and B", "A, B and C" into dst, from the checks that are
+// done (or not done).
+static void JoinNames(u8 *dst, const struct HoennJournalStep *step, bool32 done)
+{
+    static const u8 sComma[] = _(", ");
+    static const u8 sAnd[] = _(" and ");
+    u32 i, n = 0, total = 0;
+
+    for (i = 0; i < step->listCount; i++)
+        if (!HoennHintConditionsHold(&step->list[i].cond, 1) == !done)
+            total++;
+    *dst = EOS;
+    for (i = 0; i < step->listCount; i++)
+    {
+        if (!HoennHintConditionsHold(&step->list[i].cond, 1) != !done)
+            continue;
+        if (n != 0)
+            dst = StringCopy(dst, (n == total - 1) ? sAnd : sComma);
+        dst = StringCopy(dst, step->list[i].name);
+        n++;
+    }
+}
+
 static bool32 IsHeard(const struct HoennJournalEntry *e)
 {
     u32 i;
 
-    if (FlagGet(e->heardFlag) || IsFound(e))
+    if (FlagGet(e->heardFlag) || IsFound(e) || CurrentStep(e) != NULL)
         return TRUE;
     for (i = 0; i < e->heardIfCount; i++)
         if (HoennHintConditionsHold(&e->heardIf[i], 1))
@@ -224,7 +305,16 @@ const u8 *HoennJournalEntryText(u32 entry)
     case HOENN_JOURNAL_FOUND:
         return sJournalEntries[entry].foundText;
     case HOENN_JOURNAL_HEARD:
-        return sJournalEntries[entry].rumor;
+    {
+        // 2.3 P18: the progress so far, if any, instead of the rumor.
+        const struct HoennJournalStep *step = CurrentStep(&sJournalEntries[entry]);
+        if (step == NULL)
+            return sJournalEntries[entry].rumor;
+        ConvertIntToDecimalStringN(gStringVar1, StepDone(step), STR_CONV_MODE_LEFT_ALIGN, 2);
+        JoinNames(gStringVar2, step, TRUE);
+        JoinNames(gStringVar3, step, FALSE);
+        return step->text;
+    }
     default:
         return sText_NotHeard;
     }

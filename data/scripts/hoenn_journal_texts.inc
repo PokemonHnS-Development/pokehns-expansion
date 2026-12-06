@@ -106,6 +106,9 @@ HoennSeek_Text_JournalSlowkingSageFoundText::
 HoennSeek_Text_JournalSlowkingSageWhen::
 	.string "A new riddle every day.$"
 
+HoennSeek_Text_JournalSlowkingSageStep1::
+	.string "You've answered {STR_VAR_1} of the\nSLOWKING's seven riddles. Days\lstill to visit:\l{STR_VAR_3}.$"
+
 HoennSeek_Text_JournalUnownRosettaHint::
 	.string "New writing?$"
 
@@ -133,6 +136,12 @@ HoennSeek_Text_JournalUnownWordsFoundText::
 HoennSeek_Text_JournalUnownWordsWhen::
 	.string "At night.$"
 
+HoennSeek_Text_JournalUnownWordsStep1::
+	.string "You've read {STR_VAR_1} of the seven\nnight words in the RUINS OF ALPH.\lNights still to read:\l{STR_VAR_3}.$"
+
+HoennSeek_Text_JournalUnownWordsStep2::
+	.string "All seven night words are read!\nThe RUINS OF ALPH's lab will want\lto hear them.$"
+
 HoennSeek_Text_JournalUnownRingsHint::
 	.string "Rings of UNOWN?$"
 
@@ -148,6 +157,12 @@ HoennSeek_Text_JournalUnownRingsFoundText::
 HoennSeek_Text_JournalUnownRingsWhen::
 	.string "At night.$"
 
+HoennSeek_Text_JournalUnownRingsStep1::
+	.string "You have {STR_VAR_1} of the seven\ntablet pieces. Rings still to find\lon these nights:\l{STR_VAR_3}.$"
+
+HoennSeek_Text_JournalUnownRingsStep2::
+	.string "All seven tablet pieces! Bring\nthem to the RUINS OF ALPH's lab.$"
+
 HoennSeek_Text_JournalUnownSanctumHint::
 	.string "A split boulder?$"
 
@@ -162,6 +177,9 @@ HoennSeek_Text_JournalUnownSanctumFoundText::
 
 HoennSeek_Text_JournalUnownSanctumWhen::
 	.string "At night.$"
+
+HoennSeek_Text_JournalUnownSanctumStep1::
+	.string "The boulder outside the RUINS OF\nALPH has opened. A ladder leads\ldown into the dark.$"
 
 HoennSeek_Text_JournalSneaselThiefHint::
 	.string "An ice thief?$"
@@ -208,6 +226,18 @@ HoennSeek_Text_JournalAmpharosRescueFoundText::
 HoennSeek_Text_JournalAmpharosRescueWhen::
 	.string "At night.$"
 
+HoennSeek_Text_JournalAmpharosRescueStep1::
+	.string "The AMPHAROS stranded on ROUTE\n40's sea rocks took a BERRY from\lyou. Bring another on a\llater night.$"
+
+HoennSeek_Text_JournalAmpharosRescueStep2::
+	.string "The stranded AMPHAROS took two\nBERRIES. One more night, and it\lmay trust you.$"
+
+HoennSeek_Text_JournalAmpharosRescueStep3::
+	.string "The stranded AMPHAROS trusts you!\nTalk to it on its rock, and it'll\lride with you to shore.$"
+
+HoennSeek_Text_JournalAmpharosRescueStep4::
+	.string "The AMPHAROS is riding with you.\nStep onto land, and it'll head for\lthe OLIVINE LIGHTHOUSE.$"
+
 HoennSeek_Text_JournalLugiaShrineHint::
 	.string "A silver song?$"
 
@@ -220,6 +250,9 @@ HoennSeek_Text_JournalLugiaShrineRumor::
 HoennSeek_Text_JournalLugiaShrineFoundText::
 	.string "Three feathers and the SILVER WING\nin the lagoon stone. The sea\lflashed white, and LUGIA's\lsong answered.$"
 
+HoennSeek_Text_JournalLugiaShrineStep1::
+	.string "Feathers for the lagoon stone:\n{STR_VAR_2}. Still to\lfind: {STR_VAR_3}.\lThe fourth hollow wants a\lSILVER WING.$"
+
 HoennSeek_Text_JournalBeastsHint::
 	.string "Roaming beasts?$"
 
@@ -231,6 +264,9 @@ HoennSeek_Text_JournalBeastsRumor::
 
 HoennSeek_Text_JournalBeastsFoundText::
 	.string "RAIKOU and ENTEI, both met face to\nface. They never stay anywhere\lfor long.$"
+
+HoennSeek_Text_JournalBeastsStep1::
+	.string "You've met {STR_VAR_2}.\n{STR_VAR_3} still roams\lJOHTO's routes.$"
 
 HoennSeek_Text_JournalHoohDawnHint::
 	.string "A rainbow at dawn?$"
@@ -259,6 +295,15 @@ HoennSeek_Text_JournalCelebiOfferingsRumor::
 HoennSeek_Text_JournalCelebiOfferingsFoundText::
 	.string "Berries grown in ILEX FOREST,\nVIRIDIAN FOREST and PETALBURG\lWOODS, set before the shrine.$"
 
+HoennSeek_Text_JournalCelebiOfferingsStep1::
+	.string "Berries planted in the soil of:\n{STR_VAR_2}. Come\lback the next day to see\lwhat grew.$"
+
+HoennSeek_Text_JournalCelebiOfferingsStep2::
+	.string "Glowing berries gathered: {STR_VAR_1}\nof 3. Forests still to grow\lone: {STR_VAR_3}.$"
+
+HoennSeek_Text_JournalCelebiOfferingsStep3::
+	.string "All three glowing berries! Lay\nthem in the ILEX FOREST\lshrine's dishes.$"
+
 HoennSeek_Text_JournalHoneyTrailHint::
 	.string "Honey on a pine?$"
 
@@ -273,6 +318,15 @@ HoennSeek_Text_JournalHoneyTrailFoundText::
 
 HoennSeek_Text_JournalHoneyTrailWhen::
 	.string "In the morning or at night.$"
+
+HoennSeek_Text_JournalHoneyTrailStep1::
+	.string "There's HONEY on the old pine on\nROUTE 45. Come back on a later\lmorning to see who comes.$"
+
+HoennSeek_Text_JournalHoneyTrailStep2::
+	.string "TEDDIURSA came for the HONEY on\nROUTE 45's pine. Keep spreading\lit, and watch on other mornings.$"
+
+HoennSeek_Text_JournalHoneyTrailStep3::
+	.string "An URSARING came for the HONEY! At\nnight, she waits by the old pine\lon ROUTE 45.$"
 
 HoennSeek_Text_JournalDunsparceBurrowHint::
 	.string "Holes that move?$"
@@ -289,6 +343,12 @@ HoennSeek_Text_JournalDunsparceBurrowFoundText::
 HoennSeek_Text_JournalDunsparceBurrowWhen::
 	.string "Its hole moves with the time\nof day.$"
 
+HoennSeek_Text_JournalDunsparceBurrowStep1::
+	.string "DARK CAVE's burrow is dug out for:\n{STR_VAR_2}.\lIts hole moves with the time of\lday. Still to dig:\l{STR_VAR_3}.$"
+
+HoennSeek_Text_JournalDunsparceBurrowStep2::
+	.string "The burrow is dug out at every\ntime of day! Whatever's been\ldigging waits at the end of it.$"
+
 HoennSeek_Text_JournalRayquazaTowerHint::
 	.string "A JADE ORB?$"
 
@@ -304,6 +364,9 @@ HoennSeek_Text_JournalRayquazaTowerFoundText::
 HoennSeek_Text_JournalRayquazaTowerWhen::
 	.string "At noon.$"
 
+HoennSeek_Text_JournalRayquazaTowerStep1::
+	.string "You have the JADE ORB. Carry it to\nthe EMBEDDED TOWER off ROUTE 47 at\lnoon, on a day without rain.$"
+
 HoennSeek_Text_JournalRegiDoorsHint::
 	.string "Sealed caves?$"
 
@@ -315,6 +378,9 @@ HoennSeek_Text_JournalRegiDoorsRumor::
 
 HoennSeek_Text_JournalRegiDoorsFoundText::
 	.string "All three boulders rolled aside.\nSomething big stirred behind\leach one.$"
+
+HoennSeek_Text_JournalRegiDoorsStep1::
+	.string "Caves opened at the SINJOH RUINS:\n{STR_VAR_2}.\lStill sealed:\l{STR_VAR_3}.$"
 
 HoennSeek_Text_JournalDailySwarmHint::
 	.string "Today's swarm?$"
@@ -496,6 +562,15 @@ HoennSeek_Text_JournalWhitneyWeekendsFoundText::
 HoennSeek_Text_JournalWhitneyWeekendsWhen::
 	.string "All day.$"
 
+HoennSeek_Text_JournalWhitneyWeekendsStep1::
+	.string "1 of 4 weekends with WHITNEY done.\nOn another weekend, she will be at\lMOOMOO FARM's barn.$"
+
+HoennSeek_Text_JournalWhitneyWeekendsStep2::
+	.string "2 of 4 weekends with WHITNEY done.\nOn another weekend, look for\lWHITNEY at GOLDENROD's\lRADIO TOWER.$"
+
+HoennSeek_Text_JournalWhitneyWeekendsStep3::
+	.string "3 of 4 weekends with WHITNEY done.\nOne left: she will be back at\lROUTE 39 on a weekend.$"
+
 HoennSeek_Text_JournalMortyWeekendsHint::
 	.string "MORTY's new dance?$"
 
@@ -511,6 +586,15 @@ HoennSeek_Text_JournalMortyWeekendsFoundText::
 HoennSeek_Text_JournalMortyWeekendsWhen::
 	.string "All day.$"
 
+HoennSeek_Text_JournalMortyWeekendsStep1::
+	.string "1 of 4 weekends with MORTY done.\nOn another weekend, he will be at\lthe BURNED TOWER.$"
+
+HoennSeek_Text_JournalMortyWeekendsStep2::
+	.string "2 of 4 weekends with MORTY done.\nOn another weekend, look for MORTY\lat the dance teacher's house.$"
+
+HoennSeek_Text_JournalMortyWeekendsStep3::
+	.string "3 of 4 weekends with MORTY done.\nOne left: he will be back at the\lDANCE THEATER on a weekend.$"
+
 HoennSeek_Text_JournalJennySentretHint::
 	.string "A lost SENTRET?$"
 
@@ -522,6 +606,9 @@ HoennSeek_Text_JournalJennySentretRumor::
 
 HoennSeek_Text_JournalJennySentretFoundText::
 	.string "A SENTRET by ROUTE 30's berry\ntrees. Once it was found, it ran\lhome by itself.$"
+
+HoennSeek_Text_JournalJennySentretStep1::
+	.string "You found the girl's SENTRET by\nROUTE 30's berry trees, and it ran\lhome. Let OFFICER JENNY in\lCHERRYGROVE know!$"
 
 HoennSeek_Text_JournalJennyTailsHint::
 	.string "A tail seller?$"
@@ -535,6 +622,9 @@ HoennSeek_Text_JournalJennyTailsRumor::
 HoennSeek_Text_JournalJennyTailsFoundText::
 	.string "The last SLOWPOKE WELL grunt,\nbeaten on ROUTE 33. He gave the\ltails back and went home to\lhis mom.$"
 
+HoennSeek_Text_JournalJennyTailsStep1::
+	.string "You beat the SLOWPOKETAIL seller\non ROUTE 33. He says he's done\lwith ROCKET. Tell OFFICER JENNY\lin AZALEA.$"
+
 HoennSeek_Text_JournalJennyMedicineHint::
 	.string "Fake medicine?$"
 
@@ -546,6 +636,9 @@ HoennSeek_Text_JournalJennyMedicineRumor::
 
 HoennSeek_Text_JournalJennyMedicineFoundText::
 	.string "A ROCKET grunt selling sugar water\nas SECRETPOTION. The money was for\l“a radio thing” in GOLDENROD.$"
+
+HoennSeek_Text_JournalJennyMedicineStep1::
+	.string "The ROUTE 40 seller owned up: his\nSECRETPOTION is sugar water, sold\lfor a boss in GOLDENROD. Report to\lOFFICER JENNY in OLIVINE.$"
 
 HoennSeek_Text_JournalJennyUndergroundHint::
 	.string "One grunt short?$"
@@ -559,6 +652,9 @@ HoennSeek_Text_JournalJennyUndergroundRumor::
 HoennSeek_Text_JournalJennyUndergroundFoundText::
 	.string "The last ROCKET grunt in\nGOLDENROD, beaten in the\lUNDERGROUND. Nobody had told him\lROCKET broke up.$"
 
+HoennSeek_Text_JournalJennyUndergroundStep1::
+	.string "You found the last ROCKET grunt in\nGOLDENROD's UNDERGROUND, and he'll\lcome quietly. Tell OFFICER JENNY\lat the entrance.$"
+
 HoennSeek_Text_JournalJennyIceThiefHint::
 	.string "Who's the thief?$"
 
@@ -570,6 +666,9 @@ HoennSeek_Text_JournalJennyIceThiefRumor::
 
 HoennSeek_Text_JournalJennyIceThiefFoundText::
 	.string "Not ROCKET at all: a SNEASEL.\nROCKET's lost supplies were in its\lhoard, chewed open.$"
+
+HoennSeek_Text_JournalJennyIceThiefStep1::
+	.string "The ICE PATH thief was a SNEASEL,\nand you got its stash back. Tell\lOFFICER JENNY in BLACKTHORN.$"
 
 HoennSeek_Text_JournalJennySquadHint::
 	.string "A SQUIRTLE gang?$"
@@ -583,6 +682,9 @@ HoennSeek_Text_JournalJennySquadRumor::
 HoennSeek_Text_JournalJennySquadFoundText::
 	.string "Not ROCKET: the SQUIRTLE SQUAD.\nTheir leader joined you,\lsunglasses and all.$"
 
+HoennSeek_Text_JournalJennySquadStep1::
+	.string "The SQUIRTLE SQUAD's leader joined\nyou after the VERMILION fire. Tell\lOFFICER JENNY in VERMILION who\lit was.$"
+
 HoennSeek_Text_JournalJennyLookoutHint::
 	.string "Who kept watch?$"
 
@@ -594,6 +696,9 @@ HoennSeek_Text_JournalJennyLookoutRumor::
 
 HoennSeek_Text_JournalJennyLookoutFoundText::
 	.string "PROTON, posted on ROUTE 25's cape.\nThe part was a job for cash, and\lhe got away in smoke.$"
+
+HoennSeek_Text_JournalJennyLookoutStep1::
+	.string "You beat the lookout on ROUTE 25's\ncape. He says PETREL thinks the\lboss will be back. Tell OFFICER\lJENNY in CERULEAN.$"
 
 HoennSeek_Text_JournalJennyBackRoomHint::
 	.string "Who's the janitor?$"
@@ -607,6 +712,9 @@ HoennSeek_Text_JournalJennyBackRoomRumor::
 HoennSeek_Text_JournalJennyBackRoomFoundText::
 	.string "PETREL in a janitor's overalls,\nbehind the GAME CORNER at night.\lARIANA and ARCHER wait where it\lall started.$"
 
+HoennSeek_Text_JournalJennyBackRoomStep1::
+	.string "You caught the GAME CORNER's night\nvisitor. ARIANA and ARCHER wait\lwhere it all began. Tell OFFICER\lJENNY in CELADON.$"
+
 HoennSeek_Text_JournalJennyShadowsHint::
 	.string "Grinning shadows?$"
 
@@ -619,6 +727,9 @@ HoennSeek_Text_JournalJennyShadowsRumor::
 HoennSeek_Text_JournalJennyShadowsFoundText::
 	.string "A GENGAR with a sense of humour.\nMR. FUJI laughed for a\lfull minute.$"
 
+HoennSeek_Text_JournalJennyShadowsStep1::
+	.string "The grinning shadow was a GENGAR,\nand it's with you now. Tell\lOFFICER JENNY in LAVENDER.$"
+
 HoennSeek_Text_JournalJennyGauntletHint::
 	.string "ROCKET regroups?$"
 
@@ -630,6 +741,9 @@ HoennSeek_Text_JournalJennyGauntletRumor::
 
 HoennSeek_Text_JournalJennyGauntletFoundText::
 	.string "Grunts, PROTON, PETREL, ARIANA and\nARCHER, beaten one after another\lat VIRIDIAN's GYM. The boss\lnever came.$"
+
+HoennSeek_Text_JournalJennyGauntletStep1::
+	.string "ROCKET's last stand at the\nVIRIDIAN GYM is over. Tell OFFICER\lJENNY in VIRIDIAN.$"
 
 HoennSeek_Text_JournalBulbasaurGardenHint::
 	.string "A secret garden?$"
@@ -676,6 +790,12 @@ HoennSeek_Text_JournalSquirtleSquadFoundText::
 HoennSeek_Text_JournalSquirtleSquadWhen::
 	.string "In the morning, by day or\nat night.$"
 
+HoennSeek_Text_JournalSquirtleSquadStep1::
+	.string "You met the SQUIRTLE SQUAD in\ntheir hideout under ROUTE 6. At\lnight, they turn up in VERMILION.$"
+
+HoennSeek_Text_JournalSquirtleSquadStep2::
+	.string "The SQUAD put out a fire in\nVERMILION! Their leader is still\lthere. Go talk to it.$"
+
 HoennSeek_Text_JournalGengarShadowHint::
 	.string "A grinning shadow?$"
 
@@ -690,6 +810,15 @@ HoennSeek_Text_JournalGengarShadowFoundText::
 
 HoennSeek_Text_JournalGengarShadowWhen::
 	.string "At night.$"
+
+HoennSeek_Text_JournalGengarShadowStep1::
+	.string "Your shadow grinned at you in\nLAVENDER, then stretched west\ltoward ROUTE 8. Follow it on\lanother night.$"
+
+HoennSeek_Text_JournalGengarShadowStep2::
+	.string "On ROUTE 8 your shadow played a\ntrick, then pointed to the\lUNDERGROUND PATH. Follow it\lat night.$"
+
+HoennSeek_Text_JournalGengarShadowStep3::
+	.string "Something cackled at the\nUNDERGROUND PATH's entrance. Your\lshadow points back to LAVENDER's\lRADIO TOWER.$"
 
 HoennSeek_Text_JournalZapdosStormHint::
 	.string "A storm feather?$"
@@ -706,6 +835,9 @@ HoennSeek_Text_JournalZapdosStormFoundText::
 HoennSeek_Text_JournalZapdosStormWhen::
 	.string "Thunderstorm day at ROUTE 10's\nPOWER PLANT.$"
 
+HoennSeek_Text_JournalZapdosStormStep1::
+	.string "You have the THUNDER FEATHER.\nCarry it to the roost on ROUTE 10.$"
+
 HoennSeek_Text_JournalArticunoRoostHint::
 	.string "An ice feather?$"
 
@@ -718,6 +850,9 @@ HoennSeek_Text_JournalArticunoRoostRumor::
 HoennSeek_Text_JournalArticunoRoostFoundText::
 	.string "ARTICUNO landed in the SEAFOAM\nISLANDS, drawn down by the\lFROST FEATHER.$"
 
+HoennSeek_Text_JournalArticunoRoostStep1::
+	.string "You have the FROST FEATHER. Carry\nit to the roost deep in the\lSEAFOAM ISLANDS.$"
+
 HoennSeek_Text_JournalMoltresRoostHint::
 	.string "A fire feather?$"
 
@@ -729,6 +864,9 @@ HoennSeek_Text_JournalMoltresRoostRumor::
 
 HoennSeek_Text_JournalMoltresRoostFoundText::
 	.string "MOLTRES came back to its roost on\nMT. SILVER for the FLAME FEATHER.$"
+
+HoennSeek_Text_JournalMoltresRoostStep1::
+	.string "You have the FLAME FEATHER. Carry\nit to the roost inside MT. SILVER.$"
 
 HoennSeek_Text_JournalOnixBoreHint::
 	.string "Tunnel holes?$"
@@ -775,6 +913,9 @@ HoennSeek_Text_JournalKangaBabyFoundText::
 HoennSeek_Text_JournalKangaBabyWhen::
 	.string "In the evening, 6 to 7 PM.$"
 
+HoennSeek_Text_JournalKangaBabyStep1::
+	.string "The baby KANGASKHAN is following\nyou. Its mother paces in the woods\lof the BRUSH. Don't leave the\lSAFARI ZONE first!$"
+
 HoennSeek_Text_JournalTaurosStampedeHint::
 	.string "A stampede?$"
 
@@ -805,6 +946,9 @@ HoennSeek_Text_JournalSeafoamTitansFoundText::
 HoennSeek_Text_JournalSeafoamTitansWhen::
 	.string "Fog day on the SEAFOAM waters.$"
 
+HoennSeek_Text_JournalSeafoamTitansStep1::
+	.string "You have both ORBS. On a day the\nfog over the SEAFOAM waters is\lthick, carry them into ROUTE 19's\lcave or SEAFOAM's secret cave.$"
+
 HoennSeek_Text_JournalEnigmaLatiHint::
 	.string "Glowing sparks?$"
 
@@ -817,6 +961,12 @@ HoennSeek_Text_JournalEnigmaLatiRumor::
 HoennSeek_Text_JournalEnigmaLatiFoundText::
 	.string "Three shards joined into the\nENIGMA STONE. SOUTHERN ISLAND's\lother guardian answers to it.$"
 
+HoennSeek_Text_JournalEnigmaLatiStep1::
+	.string "Warm shards found on SOUTHERN\nISLAND: {STR_VAR_1} of 3.$"
+
+HoennSeek_Text_JournalEnigmaLatiStep2::
+	.string "All three shards! The PEWTER\nMUSEUM's fossil expert might know\lwhat they make.$"
+
 HoennSeek_Text_JournalMansionJournalHint::
 	.string "Burned pages?$"
 
@@ -828,6 +978,12 @@ HoennSeek_Text_JournalMansionJournalRumor::
 
 HoennSeek_Text_JournalMansionJournalFoundText::
 	.string "Six pages of MR. FUJI's journal,\nand the POKéMON they were about,\lin CERULEAN's deepest cave.$"
+
+HoennSeek_Text_JournalMansionJournalStep1::
+	.string "You've found {STR_VAR_1} of the six\njournal pages. MR. FUJI in\lLAVENDER might know more.$"
+
+HoennSeek_Text_JournalMansionJournalStep2::
+	.string "All six pages! The journal ends in\nCERULEAN CAVE's deepest floor.$"
 
 HoennSeek_Text_JournalMewBlurHint::
 	.string "A pink blur?$"
@@ -871,6 +1027,12 @@ HoennSeek_Text_JournalJirachiWishesFoundText::
 HoennSeek_Text_JournalJirachiWishesWhen::
 	.string "At night.$"
 
+HoennSeek_Text_JournalJirachiWishesStep1::
+	.string "Wishes made: {STR_VAR_1} of 3. Still\nto wish at:\l{STR_VAR_3}.$"
+
+HoennSeek_Text_JournalJirachiWishesStep2::
+	.string "Three wishes made! On a MONDAY\nnight, when the CLEFAIRY dance,\lvisit the white rock at MT. MOON.$"
+
 HoennSeek_Text_JournalBrockWeekendsHint::
 	.string "BROCK's weekends?$"
 
@@ -885,6 +1047,15 @@ HoennSeek_Text_JournalBrockWeekendsFoundText::
 
 HoennSeek_Text_JournalBrockWeekendsWhen::
 	.string "All day.$"
+
+HoennSeek_Text_JournalBrockWeekendsStep1::
+	.string "1 of 4 weekends with BROCK done.\nOn another weekend, he will be at\lMT. MOON.$"
+
+HoennSeek_Text_JournalBrockWeekendsStep2::
+	.string "2 of 4 weekends with BROCK done.\nOn another weekend, look for BROCK\lat the ROUTE 34 DAY-CARE.$"
+
+HoennSeek_Text_JournalBrockWeekendsStep3::
+	.string "3 of 4 weekends with BROCK done.\nOne left: he will be back at the\lPEWTER MUSEUM on a weekend.$"
 
 HoennSeek_Text_JournalMistyWeekendsHint::
 	.string "MISTY's weekends?$"
@@ -901,6 +1072,15 @@ HoennSeek_Text_JournalMistyWeekendsFoundText::
 HoennSeek_Text_JournalMistyWeekendsWhen::
 	.string "All day.$"
 
+HoennSeek_Text_JournalMistyWeekendsStep1::
+	.string "1 of 4 weekends with MISTY done.\nOn another weekend, she will be at\lthe SEAFOAM ISLANDS.$"
+
+HoennSeek_Text_JournalMistyWeekendsStep2::
+	.string "2 of 4 weekends with MISTY done.\nOn another weekend, look for MISTY\lat the CERULEAN GYM's pool.$"
+
+HoennSeek_Text_JournalMistyWeekendsStep3::
+	.string "3 of 4 weekends with MISTY done.\nOne left: she will be back at\lROUTE 20's beach on a weekend.$"
+
 HoennSeek_Text_JournalBlueWeekendsHint::
 	.string "BLUE's weekends?$"
 
@@ -916,6 +1096,15 @@ HoennSeek_Text_JournalBlueWeekendsFoundText::
 HoennSeek_Text_JournalBlueWeekendsWhen::
 	.string "All day.$"
 
+HoennSeek_Text_JournalBlueWeekendsStep1::
+	.string "1 of 4 weekends with BLUE done. On\nanother weekend, he will be at\lDAISY's house in PALLET.$"
+
+HoennSeek_Text_JournalBlueWeekendsStep2::
+	.string "2 of 4 weekends with BLUE done. On\nanother weekend, look for BLUE at\lPROF. OAK's lab.$"
+
+HoennSeek_Text_JournalBlueWeekendsStep3::
+	.string "3 of 4 weekends with BLUE done.\nOne left: he will be back at ROUTE\l22 on a weekend.$"
+
 HoennSeek_Text_JournalSabrinaWeekendsHint::
 	.string "SABRINA's letter?$"
 
@@ -930,6 +1119,15 @@ HoennSeek_Text_JournalSabrinaWeekendsFoundText::
 
 HoennSeek_Text_JournalSabrinaWeekendsWhen::
 	.string "All day.$"
+
+HoennSeek_Text_JournalSabrinaWeekendsStep1::
+	.string "1 of 4 weekends with SABRINA done.\nOn another weekend, she will be at\lLAVENDER's RADIO TOWER.$"
+
+HoennSeek_Text_JournalSabrinaWeekendsStep2::
+	.string "2 of 4 weekends with SABRINA done.\nOn another weekend, look for\lSABRINA at SAFFRON's MAGNET\lTRAIN station.$"
+
+HoennSeek_Text_JournalSabrinaWeekendsStep3::
+	.string "3 of 4 weekends with SABRINA done.\nOne left: she will be back at the\lSOUL HOUSE on a weekend.$"
 
 HoennSeek_Text_JournalDanShowHint::
 	.string "History on air?$"
@@ -1282,6 +1480,9 @@ HoennSeek_Text_JournalDesertSongFoundText::
 HoennSeek_Text_JournalDesertSongWhen::
 	.string "In the evening, 6 to 7 PM.$"
 
+HoennSeek_Text_JournalDesertSongStep1::
+	.string "You heard the desert hum, and a\nTRAPINCH led you to a hollow in\lthe sand. Something in the DESERT\lUNDERPASS hums the same song.$"
+
 HoennSeek_Text_JournalMirageFlygonHint::
 	.string "A tower's song?$"
 
@@ -1296,6 +1497,12 @@ HoennSeek_Text_JournalMirageFlygonFoundText::
 
 HoennSeek_Text_JournalMirageFlygonWhen::
 	.string "In the evening, 6 to 7 PM.$"
+
+HoennSeek_Text_JournalMirageFlygonStep1::
+	.string "You have the SAND CHIME. Ring it\nin ROUTE 111's desert, and the\lMIRAGE TOWER may rise.$"
+
+HoennSeek_Text_JournalMirageFlygonStep2::
+	.string "The SAND CHIME raised the MIRAGE\nTOWER! Something sings at the top.\lRing it again on another day if\lthe tower's gone.$"
 
 HoennSeek_Text_JournalNightDiveHint::
 	.string "Deep-sea lights?$"
@@ -1312,6 +1519,9 @@ HoennSeek_Text_JournalNightDiveFoundText::
 HoennSeek_Text_JournalNightDiveWhen::
 	.string "At night.$"
 
+HoennSeek_Text_JournalNightDiveStep1::
+	.string "The lights led you to a crack in\nROUTE 124's seabed. It's too dark\lto swim down without a CHINCHOU or\lLANTURN with you.$"
+
 HoennSeek_Text_JournalTrenchGuardiansHint::
 	.string "Trench guardians?$"
 
@@ -1326,6 +1536,9 @@ HoennSeek_Text_JournalTrenchGuardiansFoundText::
 
 HoennSeek_Text_JournalTrenchGuardiansWhen::
 	.string "A different guardian every day.$"
+
+HoennSeek_Text_JournalTrenchGuardiansStep1::
+	.string "Trench guardians caught:\n{STR_VAR_2}.\lStill to catch:\l{STR_VAR_3}.$"
 
 HoennSeek_Text_JournalIceChamberHint::
 	.string "A hole in the ice?$"
@@ -1483,6 +1696,9 @@ HoennSeek_Text_JournalJennyZigzagoonRumor::
 HoennSeek_Text_JournalJennyZigzagoonFoundText::
 	.string "A ZIGZAGOON with PICKUP, leaving\npresents for people it likes.\lOLDALE put out a water bowl\lfor it.$"
 
+HoennSeek_Text_JournalJennyZigzagoonStep1::
+	.string "The doorstep gifts came from a\nZIGZAGOON with PICKUP on ROUTE\l101! Tell OFFICER JENNY in OLDALE.$"
+
 HoennSeek_Text_JournalJennySandcastlesHint::
 	.string "Squashed castles?$"
 
@@ -1494,6 +1710,9 @@ HoennSeek_Text_JournalJennySandcastlesRumor::
 
 HoennSeek_Text_JournalJennySandcastlesFoundText::
 	.string "One of BRAWLY's MAKUHITA,\npracticing ARM THRUST. The kids\lgot a fort out of it.$"
+
+HoennSeek_Text_JournalJennySandcastlesStep1::
+	.string "It was BRAWLY's MAKUHITA, training\non ROUTE 106's beach. Tell OFFICER\lJENNY in DEWFORD.$"
 
 HoennSeek_Text_JournalJennyShoplifterHint::
 	.string "An empty shop?$"
@@ -1507,6 +1726,9 @@ HoennSeek_Text_JournalJennyShoplifterRumor::
 HoennSeek_Text_JournalJennyShoplifterFoundText::
 	.string "A KECLEON, invisible and stuffed\nwith LAVA COOKIES. The MART has a\lsign up now.$"
 
+HoennSeek_Text_JournalJennyShoplifterStep1::
+	.string "The snack thief was a KECLEON on\nROUTE 118, cheeks still full. Tell\lOFFICER JENNY in MAUVILLE.$"
+
 HoennSeek_Text_JournalJennyBadLuckHint::
 	.string "A bad-luck omen?$"
 
@@ -1519,6 +1741,9 @@ HoennSeek_Text_JournalJennyBadLuckRumor::
 HoennSeek_Text_JournalJennyBadLuckFoundText::
 	.string "An ABSOL, warning people before\nthe storms. A boy in FORTREE made\lit a thank-you sign.$"
 
+HoennSeek_Text_JournalJennyBadLuckStep1::
+	.string "The ABSOL on ROUTE 120's ridge\nonly warns of storms. It doesn't\lbring them. Tell OFFICER JENNY\lin FORTREE.$"
+
 HoennSeek_Text_JournalJennySnoringHint::
 	.string "The sea snores?$"
 
@@ -1530,6 +1755,9 @@ HoennSeek_Text_JournalJennySnoringRumor::
 
 HoennSeek_Text_JournalJennySnoringFoundText::
 	.string "A WAILORD, snoring in the rocks\noff ROUTE 131. PACIFIDLOG sleeps\lthrough the night now.$"
+
+HoennSeek_Text_JournalJennySnoringStep1::
+	.string "The rumble was a WAILORD snoring\nin ROUTE 131's strait, and it's\lmoved on. Tell OFFICER JENNY\lin PACIFIDLOG.$"
 
 HoennSeek_Text_JournalFriendBridgetteHint::
 	.string "Still waiting?$"
@@ -1710,4 +1938,13 @@ HoennSeek_Text_JournalJuanWeekendsFoundText::
 
 HoennSeek_Text_JournalJuanWeekendsWhen::
 	.string "All day.$"
+
+HoennSeek_Text_JournalJuanWeekendsStep1::
+	.string "1 of 4 weekends with JUAN done. On\nanother weekend, he will be at the\lLILYCOVE MUSEUM.$"
+
+HoennSeek_Text_JournalJuanWeekendsStep2::
+	.string "2 of 4 weekends with JUAN done. On\nanother weekend, look for JUAN at\lSOOTOPOLIS's GYM island.$"
+
+HoennSeek_Text_JournalJuanWeekendsStep3::
+	.string "3 of 4 weekends with JUAN done.\nOne left: he will be back at the\lCONTEST LOBBY on a weekend.$"
 
