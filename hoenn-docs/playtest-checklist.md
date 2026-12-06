@@ -1149,3 +1149,10 @@ Tested in the emulator on a Saturday: both voyages watched end to end (LILYCOVE 
 - [ ] Daily gifts: CIANWOOD shell collector, CERULEAN berry farmer, VIRIDIAN herbalist give one item a day.
 - [ ] SAFFRON's railing gaps and brick walk look right next to the buildings.
 - [ ] No NPC or pet blocks a door, a table seat you'd expect to stand on, or the stairs.
+
+## 2.3 P18 — the journal follows your progress (Dec 6)
+- [ ] Find the SENTRET for OFFICER JENNY: before you report, its journal entry says to tell her in CHERRYGROVE; after, it shows the solved text. Same for one KANTO and one HOENN case.
+- [ ] DARK CAVE's burrow: after digging at one time of day, the entry lists what's dug and what's left; all four → "dug out at every time of day".
+- [ ] A weekend chain (e.g. BROCK): after each weekend the entry names where the leader will be next.
+- [ ] UNOWN words/rings, JIRACHI's wishes, the feathers, the MANSION pages: counts and missing names read right and fit the box.
+- [ ] An event you found before hearing its hint now shows in the journal (no longer ???).
