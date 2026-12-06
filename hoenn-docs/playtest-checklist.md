@@ -1150,6 +1150,13 @@ Tested in the emulator on a Saturday: both voyages watched end to end (LILYCOVE 
 - [ ] SAFFRON's railing gaps and brick walk look right next to the buildings.
 - [ ] No NPC or pet blocks a door, a table seat you'd expect to stand on, or the stairs.
 
+## 2.3 P18 — the journal follows your progress (Dec 6)
+- [ ] Find the SENTRET for OFFICER JENNY: before you report, its journal entry says to tell her in CHERRYGROVE; after, it shows the solved text. Same for one KANTO and one HOENN case.
+- [ ] DARK CAVE's burrow: after digging at one time of day, the entry lists what's dug and what's left; all four → "dug out at every time of day".
+- [ ] A weekend chain (e.g. BROCK): after each weekend the entry names where the leader will be next.
+- [ ] UNOWN words/rings, JIRACHI's wishes, the feathers, the MANSION pages: counts and missing names read right and fit the box.
+- [ ] An event you found before hearing its hint now shows in the journal (no longer ???).
+
 ## OFFICER JENNY knows the story (Dec 6, Brock; `2.3-jenny.md`)
 - [ ] Her call after each case rings only once you're in her new city or on a route next to it, not right after her report (emulator: no call after ~240 steps in the old city, rang next to the new one, all three regions). Does the wait feel right on a real save, and does flying straight into her new city feel OK (it rings there after a few steps unless you talk to her first)?
 - [ ] Clear the SLOWPOKE WELL before solving CHERRYGROVE's SENTRET: her move line, AZALEA call and AZALEA wait line (before BUGSY) say you already did it (emulator-tested with the var poked).
